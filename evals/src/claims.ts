@@ -717,7 +717,7 @@ export function checkDocument(file: string, text: string, claims: Claim[], setti
 }
 
 /** The documents checked in full: every number in them is a claim or a setting named for its line. */
-export const CHECKED_DOCUMENTS = ['README.md', 'docs/evaluation.md', 'docs/experiments.md'];
+export const CHECKED_DOCUMENTS = ['README.md', 'docs/evaluation.md', 'docs/experiments.md', 'docs/api.md', 'docs/setup.md'];
 
 /** The text under a Markdown heading, up to the next heading of the same or higher level. */
 export function section(markdown: string, heading: string): string | null {

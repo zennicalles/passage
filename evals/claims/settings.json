@@ -14,7 +14,7 @@
    "why": "the per-task spend cap, reserved in full at admission"
   },
   {
-   "file": "README.md",
+   "file": "docs/api.md",
    "figure": "202",
    "phrase": "Idempotency-Key",
    "why": "an HTTP status code of the API"
@@ -26,13 +26,13 @@
    "why": "an HTTP status code of the API"
   },
   {
-   "file": "README.md",
+   "file": "docs/api.md",
    "figure": "401",
    "phrase": "unauthorized",
    "why": "an HTTP status code of the API"
   },
   {
-   "file": "README.md",
+   "file": "docs/api.md",
    "figure": "409",
    "phrase": "idempotency_conflict",
    "why": "an HTTP status code of the API"
@@ -68,7 +68,7 @@
    "why": "HTTP status a supplier returns, as a metric to watch"
   },
   {
-   "file": "README.md",
+   "file": "docs/api.md",
    "figure": "503",
    "phrase": "enqueue_failed",
    "why": "an HTTP status code of the API"
@@ -92,7 +92,7 @@
    "why": "an HTTP status code of the API"
   },
   {
-   "file": "README.md",
+   "file": "docs/api.md",
    "figure": "304",
    "phrase": "If-None-Match",
    "why": "an HTTP status code of the API"
@@ -146,7 +146,7 @@
    "why": "the SDK's version (2.13.1)"
   },
   {
-   "file": "README.md",
+   "file": "docs/experiments.md",
    "figure": "4,000",
    "phrase": "| 4,000 |",
    "why": "a search setting: response length in characters (families.ts)"
@@ -212,7 +212,7 @@
    "why": "a percentile name (p95), not a figure"
   },
   {
-   "file": "README.md",
+   "file": "docs/setup.md",
    "figure": "3000",
    "phrase": "port 3000",
    "why": "the local dev server's port"
@@ -252,6 +252,12 @@
    "figure": "350",
    "phrase": "model 60–350 s",
    "why": "a timeout setting: the model call's limit, max(60 s, 30 s + 10 ms a token) at the writer's 32,000-token output limit"
+  },
+  {
+   "file": "docs/api.md",
+   "figure": "429",
+   "phrase": "daily_cap_reached",
+   "why": "an HTTP status code of the API"
   }
  ]
 }
