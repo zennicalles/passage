@@ -13,6 +13,7 @@ import type { MemoryLedger } from '@research-service/providers/testing';
 import { runPipelineInMemory } from '@research-service/research/evals';
 import type { TaskOptions, ValyuClient } from '@research-service/shared';
 import { loadQuestions } from '../questions/load.ts';
+import { runCommit } from './guard.ts';
 
 /** A Valyu client that never searches: a replay that reaches it is missing a saved step, and stops. */
 export const noValyu: ValyuClient = {
@@ -34,6 +35,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   if (!resolve(out).replace(/\\/g, '/').includes('/.private/')) throw new Error('--out must be inside a .private folder');
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) throw new Error('ANTHROPIC_API_KEY is not set');
+  const commit = runCommit();
   const model = createAnthropicClient({ apiKey: key });
   const questions = new Map(loadQuestions().questions.map((q) => [q.id, q]));
   const dir = join(run, '.private', 'ledgers');
@@ -52,7 +54,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     const secs = (Date.now() - started) / 1000;
     spent += r.costUsd.model;
     appendFileSync(spendLog, JSON.stringify({ at: new Date().toISOString(), script: 'replay-writer', label: `${run.replace(/\\/g, '/').split('/').pop()} ${id} ${arm}`, costUsd: r.costUsd.model }) + '\n');
-    writeFileSync(join(out, `${id}.json`), JSON.stringify({ result: r.result, question: q.question, costUsd: r.costUsd.model, secs }) + '\n');
+    writeFileSync(join(out, `${id}.json`), JSON.stringify({ commit, result: r.result, question: q.question, costUsd: r.costUsd.model, secs }) + '\n');
     console.log(`${id} ${r.result.outcome} sentences ${r.result.sentences.length} $${r.costUsd.model.toFixed(4)} (replayed: valyu $${r.costUsd.valyu.toFixed(4)} counted, $0 spent)`);
   }
   console.log(`writer spend this run: $${spent.toFixed(4)}`);

@@ -10,7 +10,6 @@
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { execFileSync } from 'node:child_process';
 import { createAnthropicClient, createValyuClient } from '@research-service/providers';
 import { createConverseClient, type ConverseClient, type RetrievalRun } from '@research-service/research/evals';
 import { loadQuestions } from '../questions/load.ts';
@@ -18,6 +17,7 @@ import type { Question } from '../questions/schema.ts';
 import { runQuestionArms, type ArmName, type QuestionArms } from '../retrieval/arms.ts';
 import { gateRows, rowsWithoutChange, TableRefused, type ArmRow, type ArmSpec, type Plan } from '../score/gate.ts';
 import { summariseRetrieval } from '../retrieval/summarise.ts';
+import { runCommit } from './guard.ts';
 import { q2, q2Model, savedValyu } from '../testing/q2.ts';
 import { openRun, readRepeats } from './run-folder.ts';
 
@@ -80,7 +80,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const run = openRun(runsDir, runId, live);
   const ledgers = join(run.dir, '.private', 'ledgers');
   mkdirSync(ledgers, { recursive: true });
-  const commit = execFileSync('git', ['rev-parse', '--short=12', 'HEAD'], { encoding: 'utf8' }).trim();
+  const commit = runCommit(fake);
   const startedAt = new Date().toISOString();
   let converseUsd = 0;
   const spent = () => ({ valyu: run.valyu.liveSpentUsd, model: run.model.liveSpentUsd + converseUsd });

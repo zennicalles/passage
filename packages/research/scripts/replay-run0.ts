@@ -1,12 +1,17 @@
 // Replays run 0 (12 Dec, 00:58) without paying: the planner's real answers from the log, Valyu refusing PubMed as it
 // did (HTTP 400, not charged) and the gap check refused as Vertex did (HTTP 403). Prints what the pipeline recorded.
 //   node --conditions=source scripts/replay-run0.ts <runs folder>
+import { commitGuard } from '../../../scripts/commit-guard.mjs';
 import { readFileSync } from 'node:fs';
 import { valyuWorstCaseUsd } from '@research-service/providers';
 import { createInMemoryRunStep, createScriptedModel } from '@research-service/providers/testing';
 import { ProviderFailure, type SearchRecord, type ValyuClient } from '@research-service/shared';
 import { research } from '../src/pipeline.ts';
 import { loadFixture } from '../src/test-support/fixtures.ts';
+
+// The replay names the commit it ran at; uncommitted code in what it reads stops it.
+const { label: commit } = commitGuard({ paths: ['packages/research/src', 'packages/research/scripts', 'packages/research/fixtures', 'packages/shared/src', 'packages/providers/src'] });
+process.stdout.write(`At commit ${commit}\n`);
 
 const QUESTIONS: Record<string, string> = {
   Q1: 'Does semaglutide reduce major adverse cardiovascular events in people with obesity who do not have diabetes?',

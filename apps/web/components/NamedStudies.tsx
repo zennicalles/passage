@@ -1,6 +1,6 @@
 // "Studies it set out to find": each study the planner or the follow-up step named, and what
 // became of it. Code sets every status from the search records and the report's citations; nothing is guessed.
-import type { NamedStudy, TaskView } from '@/lib/contract';
+import type { NamedStudy, Source, TaskView } from '@/lib/contract';
 import { cleanTitle } from '@/lib/evidence-table';
 
 const STATUS: Record<NamedStudy['status'], { label: string; tone: string }> = {
@@ -9,6 +9,16 @@ const STATUS: Record<NamedStudy['status'], { label: string; tone: string }> = {
   not_found: { label: 'Searched, not found', tone: 'text-warn' },
   not_searched: { label: 'Not searched', tone: 'text-faint' },
 };
+
+function SourceLine({ source, onPassage }: { source: Source; onPassage?: (id: string) => void }) {
+  return (
+    <p className="text-xs">
+      {onPassage && source.passages[0] ? (
+        <button type="button" onClick={() => onPassage(source.passages[0]!.id)} className="text-left text-accent underline">{cleanTitle(source.title)}</button>
+      ) : cleanTitle(source.title)}
+    </p>
+  );
+}
 
 const REASON: Record<NonNullable<NamedStudy['reason']>, string> = {
   already_held: 'already among the sources',
@@ -30,6 +40,7 @@ export function NamedStudies({ task, onPassage }: { task: TaskView; onPassage?: 
         {studies.map((study) => {
           const status = STATUS[study.status];
           const found = study.sourceIds.flatMap((id) => sourceById.get(id) ?? []);
+          const related = (study.relatedSourceIds ?? []).flatMap((id) => sourceById.get(id) ?? []);
           const queries = study.searchIds.flatMap((id) => queryById.get(id) ?? []);
           return (
             <li key={`${study.origin}-${study.name}`} data-named-study={study.status} className="space-y-0.5 px-3 py-2">
@@ -49,13 +60,13 @@ export function NamedStudies({ task, onPassage }: { task: TaskView; onPassage?: 
                 {study.title && <>; expected paper: <q>{study.title}</q></>}
                 {queries.length > 0 && <>; searched as <q className="font-mono">{queries[0]}</q>{queries.length > 1 ? ` and ${queries.length - 1} more` : ''}</>}
               </p>
-              {found.map((source) => (
-                <p key={source.id} className="text-xs">
-                  {onPassage && source.passages[0] ? (
-                    <button type="button" onClick={() => onPassage(source.passages[0]!.id)} className="text-left text-accent underline">{cleanTitle(source.title)}</button>
-                  ) : cleanTitle(source.title)}
-                </p>
-              ))}
+              {found.map((source) => <SourceLine key={source.id} source={source} onPassage={onPassage} />)}
+              {related.length > 0 && (
+                <div data-related-sources className="pt-0.5 text-xs">
+                  <p className="text-muted">Found writing about it, not its own report:</p>
+                  {related.map((source) => <SourceLine key={source.id} source={source} onPassage={onPassage} />)}
+                </div>
+              )}
             </li>
           );
         })}

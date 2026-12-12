@@ -1,6 +1,7 @@
 {
   "model": "claude-haiku-5-5",
-  "measuredAt": "2026-12-12T14:04:03.765Z",
+  "commit": "bcafc5153b1f",
+  "measuredAt": "2026-12-12T17:23:11.126Z",
   "overheadTokens": 8,
   "lowestCharsPerToken": 1.914,
   "samples": [
@@ -72,9 +73,9 @@
     },
     {
       "sample": "english-instructions",
-      "chars": 9911,
-      "tokens": 3772,
-      "charsPerToken": 2.628
+      "chars": 9098,
+      "tokens": 3447,
+      "charsPerToken": 2.639
     }
   ]
 }
