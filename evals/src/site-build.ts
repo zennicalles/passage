@@ -29,8 +29,6 @@ export function spendNow(): SpendSnapshot {
 export const RUNS_URL: string | null = null;
 export const RETRIEVAL_RUN = 'heldout-1';
 export const ON_REPEATS = ['heldout-1', 'heldout-1-on-r2', 'heldout-1-on-r3'];
-/** Shown where a figure waits for the writer's final report shape, instead of "not measured yet". */
-export const AFTER_SHAPE = 'Measured after the report shape is final.';
 
 const rate = (k: number, n: number) => ({ k, n, rate: n ? k / n : 0, range: wilson(k, n) as [number, number] });
 const round = (x: number, d = 4) => Math.round(x * 10 ** d) / 10 ** d;
@@ -48,24 +46,27 @@ export function buildSite(): EvalsSite {
   const shape = json<{ reports: number; withTable: number; sources: number; sourcesWithExcerpt: number; sourcesWithDeepLink: number; sentences: number; sentencesUncited: number }>('runs/deepresearch-heldout-1/shape.json');
   const dep = json<{ summary: { tasks: number; outcomes: Record<string, number>; wallSecs: { median: number }; completedCostUsd: { mean: number; max: number } } }>('runs/deployed-run-1/scores.json').summary;
   const drUsd = dr.credits * 10 / 1600 / dr.nReports;
+  // Our held-out reports: the shipped writer on the held-out run's saved evidence (claims heldout-writer, heldout-w10).
+  const hw = json<{ reports: number; completed: number; supported: { k: number; n: number }; meanCostUsd: number; meanSecs: number }>('runs/heldout-final/tally.json');
+  const hk = json<{ reports: number; keyStudyCells: { rows: number; perQuestion: Record<string, unknown> } }>('runs/heldout-w10/code.json');
 
   const none = { studiesFound: null, supportedShare: null, rubric: null, newestEvidence: null };
   const outside: EvalsSite['outside'] = {
     product: 'Valyu DeepResearch (fast mode)', nQuestions: dr.nReports, notLikeForLike: true,
-    ours: { label: 'Our pipeline, named-study search on', scores: { ...none, studiesFound: rate(on.found, on.total), meanCostUsd: null, meanSecs: null, failed: { k: 0, n: nHeld } } },
+    ours: { label: 'Our pipeline, named-study search on', scores: { ...none, studiesFound: rate(on.found, on.total), meanCostUsd: round(on.meanCostUsd + hw.meanCostUsd), meanSecs: Math.round(on.meanSecs + hw.meanSecs), failed: { k: hw.reports - hw.completed, n: hw.reports } } },
     theirs: { label: 'Valyu DeepResearch, fast mode, one run', scores: { ...none, studiesFound: rate(dr.foundReachable, dr.expectedReachable), meanCostUsd: round(drUsd), meanSecs: Math.round(drSecs.reduce((a, b) => a + b, 0) / drSecs.length), failed: { k: dr.nReports - dr.completed, n: dr.nReports } } },
     // Their stronger rows first, then ours; each says whether it is measured the same way for both.
     metrics: [
       { name: 'Report form', sameMethod: false, comparison: null,
-        note: `Theirs: ${shape.withTable} of ${shape.reports} reports carry a table; ${shape.sourcesWithExcerpt} of ${shape.sources} sources come with an excerpt and ${shape.sourcesWithDeepLink} link to the passage itself. Ours: ${AFTER_SHAPE}` },
+        note: `Theirs: ${shape.withTable} of ${shape.reports} reports carry a table; ${shape.sourcesWithExcerpt} of ${shape.sources} sources come with an excerpt and ${shape.sourcesWithDeepLink} link to the passage itself. Ours: ${Object.keys(hk.keyStudyCells.perQuestion).length} of ${hk.reports} reports carry a key-studies table (${hk.keyStudyCells.rows} rows in all), and every citation opens the passage it cites.` },
       { name: 'Sentences that cite a source', sameMethod: false, comparison: null,
         note: `Theirs: ${shape.sentences - shape.sentencesUncited} of ${shape.sentences} by our sentence split. Ours: every sentence cites a passage, enforced by code.` },
       { name: 'Expected studies found', sameMethod: true, comparison: null,
         note: `Ours ${on.found} of ${on.total} in each of ${onFound.length} repeats (counted on the sources the pipeline kept); theirs ${dr.foundReachable} of ${dr.expectedReachable} in one run (counted on the sources the report cites). Same questions, same scorer; ${on.total} studies is too few to call the gap.` },
       { name: 'Supported sentences', sameMethod: false, comparison: null,
-        note: `Ours: ${AFTER_SHAPE} Theirs were judged against the full cited pages (cut to 12,000 characters), not the excerpts, so the two will not be compared on one scale.` },
+        note: `Ours: blind readers marked ${hw.supported.k} of ${hw.supported.n} cited sentences supported, each read against the passages it cites. Theirs were judged against the full cited pages (cut to 12,000 characters), not the excerpts, so the two are not on one scale.` },
       { name: 'Time and cost per report', sameMethod: false, comparison: null,
-        note: `Theirs: median ${dr.medianSecs} s and $${drUsd.toFixed(3)} a report at Valyu's price. Ours, on the deployed service over ${dep.tasks} development questions: median ${Math.round(dep.wallSecs.median)} s and $${dep.completedCostUsd.mean.toFixed(3)} a completed task; held-out cost ${AFTER_SHAPE.toLowerCase()}` },
+        note: `Theirs: median ${dr.medianSecs} s and $${drUsd.toFixed(3)} a report at Valyu's price. Ours, on the deployed service over ${dep.tasks} development questions: median ${Math.round(dep.wallSecs.median)} s and $${dep.completedCostUsd.mean.toFixed(3)} a completed task. Ours on the held-out questions: retrieval $${on.meanCostUsd.toFixed(3)} and ${Math.round(on.meanSecs)} s, then writing $${hw.meanCostUsd.toFixed(3)} and ${Math.round(hw.meanSecs)} s a report, measured as two runs on the same evidence.` },
     ],
     shows: 'How a fixed, cited pipeline and Valyu\'s own research product fare on the same held-out questions, measure by measure.',
     doesNotShow: 'Which is better overall: theirs is built for a broader job, in its own time and output form, and was run once in its fast mode.',
@@ -94,15 +95,13 @@ export function buildSite(): EvalsSite {
     runsUrl: RUNS_URL,
     rerun: 'cd evals && node --conditions=source src/claims.ts && node --conditions=source src/site-build.ts',
     retrieval,
-    rubric: null,
     harness,
     outside,
-    expertReview: null,
     cost: { runValyuUsd: round(spend.valyuUsd, 2), runModelUsd: round(spend.modelUsd, 2), spentAsOf: spend.asOf, perTaskMeanUsd: round(dep.completedCostUsd.mean), perTaskMaxUsd: round(dep.completedCostUsd.max) },
-    limits: [limitOf('heldout-retrieval'), limitOf('deepresearch-heldout'), limitOf('deployed-run')],
-    provisional: {
+    // Each limit names the result it qualifies, since the page lists them together at the end.
+    limits: [`Finding the studies (held-out questions): ${limitOf('heldout-retrieval')}`, `Against Valyu DeepResearch: ${limitOf('deepresearch-heldout')}`, `The deployed run (development questions): ${limitOf('deployed-run')}`],
+    notes: {
       retrieval: `Named-study search found ${onFound.join(', ')} of ${on.total} in its ${onFound.length} repeats; every other arm ran once.`,
-      outside: `Report-quality measures for ours are ${AFTER_SHAPE.toLowerCase()}`,
     },
   };
   // questionSet, judge, blind readers and reliability come from site-fill, which reads their own run folders.
