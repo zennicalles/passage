@@ -1,13 +1,13 @@
-import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { commitsByTree, EXCLUDED, hasHistory, MAP_FILE, resolveRecorded, type CommitMap } from './commit-map.ts';
+import { commitsByTree, EXCLUDED, hasHistory, MAP_FILE, peelMany, resolveRecordedMany, type CommitMap } from './commit-map.ts';
 
 const app = fileURLToPath(new URL('../../../', import.meta.url));
 const map = JSON.parse(readFileSync(`${app}${MAP_FILE}`, 'utf8')) as CommitMap;
 const withGit = hasHistory();
-const treeOf = (c: string) => execFileSync('git', ['rev-parse', `${c}^{tree}`], { cwd: app, encoding: 'utf8' }).trim();
+// Trees of many revisions at once (one git process), keyed by revision.
+const treesOf = (revs: string[]) => { const t = peelMany(revs, 'tree'); return Object.fromEntries(revs.map((r, i) => [r, t[i]])); };
 
 describe('commit ids named in the records', () => {
   it('leaves out exactly the listed early states, each with its reason and no submitted commit', () => {
@@ -38,21 +38,28 @@ describe('commit ids named in the records', () => {
   // state must be reachable from a branch or a tag, which is what a fresh clone has.
   it.skipIf(!withGit)('every named state is a commit in this repository, with the same tree', () => {
     const byTree = commitsByTree();
-    const missing = map.entries.filter((e) => !e.excluded && (e.submitted ? !byTree.has(e.tree) : treeOf(e.commit) !== e.tree)).map((e) => `${e.named[0]} (${e.what.slice(0, 60)})`);
+    const before = treesOf(map.entries.filter((e) => !e.excluded && !e.submitted).map((e) => e.commit));
+    const missing = map.entries.filter((e) => !e.excluded && (e.submitted ? !byTree.has(e.tree) : before[e.commit] !== e.tree)).map((e) => `${e.named[0]} (${e.what.slice(0, 60)})`);
     expect(missing).toEqual([]);
   });
 
   it.skipIf(!withGit)('each submitted commit has the tree of the commit it stands for', () => {
-    for (const e of map.entries.filter((x) => x.submitted)) expect(treeOf(e.submitted!), e.named[0]).toBe(e.tree);
+    const linked = map.entries.filter((x) => x.submitted);
+    const trees = treesOf(linked.map((e) => e.submitted!));
+    expect(linked.map((e) => [e.named[0], trees[e.submitted!]])).toEqual(linked.map((e) => [e.named[0], e.tree]));
   });
 });
 
 describe('finding a recorded commit', () => {
   it.skipIf(!withGit)('resolves an id the records name, at any length, to a commit with its tree', () => {
-    for (const e of map.entries.filter((x) => !x.excluded)) for (const n of e.named) expect(treeOf(resolveRecorded(n)), n).toBe(e.tree);
+    const pairs = map.entries.filter((x) => !x.excluded).flatMap((e) => e.named.map((n) => [n, e.tree] as const));
+    const trees = peelMany(resolveRecordedMany(pairs.map(([n]) => n)), 'tree');
+    expect(Object.fromEntries(pairs.map(([n], i) => [n, trees[i]]))).toEqual(Object.fromEntries(pairs));
   });
 
   it.skipIf(!withGit)('once linked, every entry has its record/ tag on a commit with its tree', () => {
-    for (const e of map.entries.filter((x) => x.submitted)) expect(treeOf(e.tag), e.tag).toBe(e.tree);
+    const linked = map.entries.filter((x) => x.submitted);
+    const trees = treesOf(linked.map((e) => e.tag));
+    expect(linked.map((e) => [e.tag, trees[e.tag]])).toEqual(linked.map((e) => [e.tag, e.tree]));
   });
 });

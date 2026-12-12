@@ -118,26 +118,36 @@ function link(map: CommitMap): CommitMap {
 }
 
 /**
- * The commit a record means by `id`, in this repository: the id itself while the original history is here, else its
- * record/ tag, else the submitted commit the map gives. Throws if none resolves.
+ * Look up many revisions with one git process: for each, the object it names (as `<rev>^{<kind>}`), or null if this
+ * repository has none. One process, because each one costs about 0.1 s on a busy Windows machine.
  */
-export function resolveRecorded(id: string): string {
-  const tryRev = (rev: string) => {
-    try {
-      return git('rev-parse', '--verify', '--quiet', `${rev}^{commit}`);
-    } catch {
-      return '';
-    }
-  };
-  const direct = tryRev(id) || tryRev(tagFor(id));
-  if (direct) return direct;
-  const map = JSON.parse(readFileSync(`${app}${MAP_FILE}`, 'utf8')) as CommitMap;
-  const e = map.entries.find((x) => x.commit.startsWith(id) || x.named.includes(id));
-  if (e?.excluded) throw new Error(`commit ${id}: ${e.excluded}`);
-  const viaMap = e?.submitted ? tryRev(e.submitted) : '';
-  if (!viaMap) throw new Error(`commit ${id}: not in this repository, no ${tagFor(id)} tag, and no submitted commit in ${MAP_FILE}`);
-  return viaMap;
+export function peelMany(revs: string[], kind: 'commit' | 'tree'): (string | null)[] {
+  if (!revs.length) return [];
+  const out = execFileSync('git', ['cat-file', '--batch-check=%(objectname)'], { cwd: app, encoding: 'utf8', input: revs.map((r) => `${r}^{${kind}}\n`).join('') }).split('\n');
+  return revs.map((_, i) => (/^[0-9a-f]{40}$/.test(out[i] ?? '') ? out[i]! : null));
 }
+
+/**
+ * The commits records mean by `ids`, in this repository: each id itself while the original history is here, else its
+ * record/ tag, else the submitted commit the map gives. Throws if one resolves to none.
+ */
+export function resolveRecordedMany(ids: string[]): string[] {
+  const direct = peelMany(ids.flatMap((id) => [id, tagFor(id)]), 'commit');
+  const map = JSON.parse(readFileSync(`${app}${MAP_FILE}`, 'utf8')) as CommitMap;
+  const entryOf = (id: string) => map.entries.find((x) => x.commit.startsWith(id) || x.named.includes(id));
+  const viaMap = peelMany(ids.map((id) => entryOf(id)?.submitted ?? 'no-submitted-commit'), 'commit');
+  return ids.map((id, i) => {
+    const found = direct[2 * i] ?? direct[2 * i + 1] ?? null;
+    if (found) return found;
+    const e = entryOf(id);
+    if (e?.excluded) throw new Error(`commit ${id}: ${e.excluded}`);
+    if (!viaMap[i]) throw new Error(`commit ${id}: not in this repository, no ${tagFor(id)} tag, and no submitted commit in ${MAP_FILE}`);
+    return viaMap[i];
+  });
+}
+
+/** The commit a record means by `id` (see resolveRecordedMany). */
+export const resolveRecorded = (id: string): string => resolveRecordedMany([id])[0]!;
 
 function main(): void {
   const mode = process.argv[2];
