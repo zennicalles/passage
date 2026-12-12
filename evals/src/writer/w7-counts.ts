@@ -19,7 +19,7 @@ type Src = { id: string; url: string; passages: { id: string }[] };
 type Result = { sources: Src[]; sentences: { passageIds: string[] }[]; report: { markdown: string; numbersNotFound: { foundIn?: unknown; name?: unknown }[] } };
 type Named = { name: string; status: string; sourceIds?: string[] };
 
-function count(evidenceDir: string, spec: string, only?: string[]) {
+export function count(evidenceDir: string, spec: string, only?: string[]) {
   // <dir>, or <dir>::<suffix> when one folder holds several arms' runs (<Q>-A-r1-<label><suffix>).
   const [dir, suffix = ''] = spec.split('::') as [string, string?];
   const per: Record<string, { namedFound: number; namedCited: number; flags: number; flagsNeither: number; flagsFoundIn: number; flagsName: number; reAsked: boolean; emptyCells: number | null }> = {};
