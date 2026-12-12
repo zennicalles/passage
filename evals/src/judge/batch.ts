@@ -11,7 +11,7 @@ import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, writ
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { KeyEntry } from '../planted/build.ts';
-import { JUDGE_SCHEMA, JUDGE_SYSTEM, judgePrompt, parseVerdict, PROMPT_HASH, quoteFound, type JudgeInput } from './judge.ts';
+import { instrumentOf, JUDGE_SCHEMA, judgePrompt, parseVerdict, promptHashFor, quoteFound, systemFor, type JudgeInput } from './judge.ts';
 import { scorePlanted } from './score.ts';
 
 /** Batch prices, dollars per token: half the list prices read from Anthropic's pricing page on 12 Dec 2026. */
@@ -31,7 +31,7 @@ const tokensAtMost = (chars: number) => Math.ceil(chars / 1.8) + 50;
 export function worstCaseUsd(model: string, inputs: JudgeInput[], maxTokens = MAX_TOKENS): number {
   const p = BATCH_PRICE[model];
   if (!p) throw new Error(`no price for ${model}`);
-  return inputs.reduce((sum, i) => sum + tokensAtMost(JUDGE_SYSTEM.length + judgePrompt(i).length) * p.input + maxTokens * p.output, 0);
+  return inputs.reduce((sum, i) => sum + tokensAtMost(systemFor(i).length + judgePrompt(i).length) * p.input + maxTokens * p.output, 0);
 }
 
 export function costUsd(model: string, usage: { input_tokens: number; output_tokens: number; cache_creation_input_tokens?: number | null; cache_read_input_tokens?: number | null }): number {
@@ -63,19 +63,21 @@ async function submit(args: Record<string, string>) {
     copyFileSync(args.pairs!, join(args.out!, '.private', 'pairs.jsonl'));
     pairsRef = 'run:.private/pairs.jsonl';
   }
+  const instruments = [...new Set(inputs.map(instrumentOf))];
+  if (instruments.length !== 1) throw new Error('one batch, one instrument: these pairs mix passages-only and with-sources');
   const client = new Anthropic();
   const batch = await client.messages.batches.create({
     requests: inputs.map((i) => ({
       custom_id: i.id,
       params: {
-        model, max_tokens: maxTokens, system: JUDGE_SYSTEM,
+        model, max_tokens: maxTokens, system: systemFor(i),
         messages: [{ role: 'user' as const, content: judgePrompt(i) }],
         output_config: { effort, format: { type: 'json_schema' as const, schema: JUDGE_SCHEMA } },
       },
     })),
   });
   writeFileSync(join(args.out!, 'batch.json'), JSON.stringify({
-    batchId: batch.id, model, effort, maxTokens, promptHash: PROMPT_HASH,
+    batchId: batch.id, model, effort, maxTokens, promptHash: promptHashFor(inputs[0]!), instrument: instruments[0],
     pairs: pairsRef, requests: inputs.length,
     worstCaseUsd: worst, submittedAt: new Date().toISOString(),
   }, null, 1) + '\n');

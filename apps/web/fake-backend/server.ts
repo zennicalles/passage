@@ -5,7 +5,7 @@
 // sample-nothing (nothing found: completed/no_evidence) and sample-failed (a simulated provider failure).
 
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { SimulatedFailure as SimulatedFailureSchema, TaskView } from '@research-service/shared';
@@ -54,6 +54,22 @@ function validate(body: unknown): { ok: true; request: CreateTaskRequest } | { o
     return { ok: false, message: 'The question must be between 10 and 2,000 characters.' };
   }
   return { ok: true, request: { question: trimmed, options: (options ?? undefined) as CreateTaskRequest['options'] } };
+}
+
+/**
+ * Saved task views from a real run (GET /tasks/{id} bodies), for checking the page on real data locally:
+ * FAKE_EXTRA_EXAMPLES=<folder>[,<folder>]. Each file must pass the shared TaskView schema; one that does not is
+ * reported by name and skipped. Served by their own ids, like the built-in examples.
+ */
+export function loadExtraExamples(folders?: string): TaskView[] {
+  if (!folders) return [];
+  return folders.split(',').map((f) => f.trim()).filter(Boolean).flatMap((folder) =>
+    readdirSync(folder).filter((f) => f.endsWith('.json')).flatMap((f) => {
+      const parsed = TaskView.safeParse(JSON.parse(readFileSync(`${folder}/${f}`, 'utf8')));
+      // eslint-disable-next-line no-console -- a developer's local check: say which file was left out
+      if (!parsed.success) { console.error(`FAKE_EXTRA_EXAMPLES: ${f} is not a valid TaskView; skipped`); return []; }
+      return [parsed.data];
+    }));
 }
 
 /** Finished tasks served as they are: real sources and passages from saved Valyu responses (see examples/). */
@@ -165,7 +181,7 @@ if (import.meta.main) {
     tickMs: Number(process.env.FAKE_TICK_MS ?? 1500),
     allowSimulatedFailures: process.env.FAKE_ALLOW_SIMULATED_FAILURES !== 'false',
     dailyCapReached: process.env.FAKE_DAILY_CAP_REACHED === 'true',
-    examples: loadExamples(),
+    examples: [...loadExamples(), ...loadExtraExamples(process.env.FAKE_EXTRA_EXAMPLES)],
   // eslint-disable-next-line no-console -- the one line a developer needs when starting the fake by hand
   }).listen(port, () => console.log(`fake backend listening on http://localhost:${port}`));
 }

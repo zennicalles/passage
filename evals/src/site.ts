@@ -6,9 +6,10 @@ import { z } from 'zod';
 export const Range = z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]);
 const Rate = z.object({ k: z.number().int(), n: z.number().int(), rate: z.number().min(0).max(1), range: Range });
 
-// baseline = one plain search of the question as typed. off = our pipeline without the follow-up round.
-// on = off's round 1 replayed, plus follow-up searches for the studies its sources name.
-// control = off's round 1 replayed, plus the same number of extra searches worded from the plan's sub-questions.
+// Each arm runs whole (CONTRACT item 21). baseline = one plain search of the question as typed (10 results).
+// off = our pipeline with named-study search switched off. on = named-study search on: the planner's names and the
+// follow-up step's are searched by name. control = switched off, with the same number of extra searches worded as
+// ordinary queries.
 export const Arm = z.enum(['baseline', 'off', 'control', 'on', 'loop']); // loop: E10's B arm, measured for comparison, not in the product
 
 const ArmSummary = z.object({

@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
+import { join } from 'node:path';
 import type { AddressInfo } from 'node:net';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { ProviderFailure, type ModelRequest } from '@research-service/shared';
@@ -182,6 +184,14 @@ describe('schemas Anthropic refuses', () => {
 });
 
 describe('Haiku 5.5 prices', () => {
+  it('keeps the characters-per-token bound below every ratio measured on saved Valyu text', () => {
+    // measurements/haiku-chars-per-token.json is written by scripts/count-tokens.mjs (Anthropic's free token counter).
+    const record = JSON.parse(readFileSync(join(import.meta.dirname, '..', 'measurements', 'haiku-chars-per-token.json'), 'utf8')) as { lowestCharsPerToken: number; samples: { charsPerToken: number }[] };
+    expect(record.samples.length).toBeGreaterThanOrEqual(10);
+    expect(Math.min(...record.samples.map((s) => s.charsPerToken))).toBe(record.lowestCharsPerToken);
+    expect(HAIKU_CHARS_PER_TOKEN).toBeLessThan(record.lowestCharsPerToken);
+  });
+
   it('reserves input at the measured characters-per-token bound and every output token', () => {
     const worst = haikuWorstCaseUsd({ system: 'x'.repeat(180), prompt: 'y'.repeat(1620), maxOutputTokens: 1000 });
     expect(HAIKU_CHARS_PER_TOKEN).toBe(1.8);

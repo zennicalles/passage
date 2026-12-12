@@ -1,10 +1,16 @@
 {
- "placeholder": true,
- "runId": "placeholder",
- "commit": "placeholder",
- "ranAt": "2026-12-12T00:00:00Z",
+ "placeholder": false,
+ "provisional": {
+  "retrieval": "Named-study search found 17, 17, 17 of 18 in its 3 repeats; every other arm ran once.",
+  "outside": "Report-quality measures for ours are measured after the report shape is final.",
+  "judge": "Judge prompt version 1; the judge will be re-measured if its prompt changes, and a table never mixes versions.",
+  "blindReaders": "The first batch of 91 real report sentences, from three of the pipeline's tuning questions (not the scored set); more batches follow."
+ },
+ "runId": "heldout-1",
+ "commit": "09da69991bed",
+ "ranAt": "2026-12-12T13:32:10.224Z",
  "runsUrl": null,
- "rerun": null,
+ "rerun": "cd evals && node --conditions=source src/claims.ts && node --conditions=source src/site-build.ts",
  "questionSet": {
   "nQuestions": 41,
   "nDev": 28,
@@ -12,7 +18,644 @@
   "nStudies": 57,
   "nReachable": 55
  },
- "retrieval": null,
+ "retrieval": {
+  "arms": {
+   "baseline": {
+    "found": 9,
+    "total": 18,
+    "recall": 0.5,
+    "range": [
+     0.2903070395897999,
+     0.7096929604102
+    ],
+    "meanCostUsd": 0.014317307692307693,
+    "meanSecs": 7.1676153846153845
+   },
+   "off": {
+    "found": 12,
+    "total": 18,
+    "recall": 0.6666666666666666,
+    "range": [
+     0.4374906934425036,
+     0.8372144563633714
+    ],
+    "meanCostUsd": 0.027397084615384624,
+    "meanSecs": 16.382846153846156
+   },
+   "control": {
+    "found": 15,
+    "total": 18,
+    "recall": 0.8333333333333334,
+    "range": [
+     0.6077750036164076,
+     0.9416352959953425
+    ],
+    "meanCostUsd": 0.06504828461538463,
+    "meanSecs": 31.847461538461534
+   },
+   "on": {
+    "found": 17,
+    "total": 18,
+    "recall": 0.9444444444444444,
+    "range": [
+     0.7424220019799247,
+     0.9901250641690756
+    ],
+    "meanCostUsd": 0.057904653846153856,
+    "meanSecs": 47.13953846153845
+   },
+   "loop": {
+    "found": 17,
+    "total": 18,
+    "recall": 0.9444444444444444,
+    "range": [
+     0.7424220019799247,
+     0.9901250641690756
+    ],
+    "meanCostUsd": 0.055225330769230765,
+    "meanSecs": 48.164076923076905
+   }
+  },
+  "noiseFloor": null,
+  "comparisons": [
+   {
+    "a": "baseline",
+    "b": "off",
+    "diff": 0.15384615384615385,
+    "range": [
+     -0.18138461538461537,
+     0.4890769230769231
+    ],
+    "p": 0.625,
+    "nQuestions": 13,
+    "verdict": "cannot_tell"
+   },
+   {
+    "a": "off",
+    "b": "control",
+    "diff": 0.16666666666666666,
+    "range": [
+     -0.0868172896241923,
+     0.4201506229575256
+    ],
+    "p": 0.25,
+    "nQuestions": 13,
+    "verdict": "cannot_tell"
+   },
+   {
+    "a": "off",
+    "b": "on",
+    "diff": 0.21794871794871795,
+    "range": [
+     -0.05907248330788223,
+     0.49496991920531813
+    ],
+    "p": 0.125,
+    "nQuestions": 13,
+    "verdict": "cannot_tell"
+   },
+   {
+    "a": "control",
+    "b": "on",
+    "diff": 0.05128205128205129,
+    "range": [
+     -0.024368716597016067,
+     0.12693281916111865
+    ],
+    "p": 0.5,
+    "nQuestions": 13,
+    "verdict": "cannot_tell"
+   },
+   {
+    "a": "loop",
+    "b": "on",
+    "diff": -0.012820512820512818,
+    "range": [
+     -0.11734706981769767,
+     0.09170604417667204
+    ],
+    "p": 1,
+    "nQuestions": 13,
+    "verdict": "cannot_tell"
+   }
+  ],
+  "perQuestion": [
+   {
+    "id": "q02",
+    "kind": "landmark",
+    "split": "heldOut",
+    "question": "What did the phase 3 trial of donanemab in early symptomatic Alzheimer's disease find?",
+    "arms": {
+     "baseline": {
+      "found": 0,
+      "total": 1,
+      "costUsd": 0.005625,
+      "secs": 5.571
+     },
+     "off": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.026537699999999997,
+      "secs": 14.288
+     },
+     "control": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.047708900000000005,
+      "secs": 28.791
+     },
+     "on": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.0441801,
+      "secs": 24.311
+     },
+     "loop": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.0662084,
+      "secs": 43.35
+     }
+    }
+   },
+   {
+    "id": "q03",
+    "kind": "landmark",
+    "split": "heldOut",
+    "question": "How much weight loss does tirzepatide produce in adults with obesity who do not have diabetes?",
+    "arms": {
+     "baseline": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.014375,
+      "secs": 10.414
+     },
+     "off": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.021548,
+      "secs": 17.286
+     },
+     "control": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.04878980000000001,
+      "secs": 20.935
+     },
+     "on": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.0470148,
+      "secs": 40.697
+     },
+     "loop": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.05339139999999999,
+      "secs": 51.03
+     }
+    }
+   },
+   {
+    "id": "q05",
+    "kind": "landmark",
+    "split": "heldOut",
+    "question": "Does bempedoic acid reduce cardiovascular events in patients who cannot tolerate statins?",
+    "arms": {
+     "baseline": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.0150625,
+      "secs": 9.493
+     },
+     "off": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.0280597,
+      "secs": 23.371
+     },
+     "control": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.05057830000000001,
+      "secs": 19.569
+     },
+     "on": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.04504680000000001,
+      "secs": 44.451
+     },
+     "loop": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.044067999999999996,
+      "secs": 35.647
+     }
+    }
+   },
+   {
+    "id": "q06",
+    "kind": "landmark",
+    "split": "heldOut",
+    "question": "Does tafamidis reduce mortality in transthyretin amyloid cardiomyopathy?",
+    "arms": {
+     "baseline": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.012375,
+      "secs": 10.437
+     },
+     "off": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.0215861,
+      "secs": 13.452
+     },
+     "control": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.05056240000000001,
+      "secs": 15.81
+     },
+     "on": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.05021540000000001,
+      "secs": 42.777
+     },
+     "loop": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.0485768,
+      "secs": 44.671
+     }
+    }
+   },
+   {
+    "id": "q08",
+    "kind": "landmark",
+    "split": "heldOut",
+    "question": "Is first-line pembrolizumab better than chemotherapy for advanced non-small-cell lung cancer with high PD-L1 expression?",
+    "arms": {
+     "baseline": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.014375,
+      "secs": 8.402
+     },
+     "off": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.027648000000000002,
+      "secs": 12.864
+     },
+     "control": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.0658398,
+      "secs": 44.534
+     },
+     "on": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.06964020000000001,
+      "secs": 53.611
+     },
+     "loop": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.045504,
+      "secs": 64.987
+     }
+    }
+   },
+   {
+    "id": "q13",
+    "kind": "landmark",
+    "split": "heldOut",
+    "question": "Does nirmatrelvir with ritonavir prevent hospitalisation or death in high-risk unvaccinated adults with COVID-19?",
+    "arms": {
+     "baseline": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.005,
+      "secs": 5.397
+     },
+     "off": {
+      "found": 0,
+      "total": 1,
+      "costUsd": 0.0241946,
+      "secs": 10.25
+     },
+     "control": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.05093380000000001,
+      "secs": 48.801
+     },
+     "on": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.05445670000000001,
+      "secs": 50.503
+     },
+     "loop": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.07606680000000002,
+      "secs": 35.936
+     }
+    }
+   },
+   {
+    "id": "q22",
+    "kind": "landmark",
+    "split": "heldOut",
+    "question": "Does quadrivalent HPV vaccination reduce the risk of invasive cervical cancer at the population level?",
+    "arms": {
+     "baseline": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.01,
+      "secs": 8.548
+     },
+     "off": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.023202999999999998,
+      "secs": 10.357
+     },
+     "control": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.055954600000000014,
+      "secs": 33.373
+     },
+     "on": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.032584,
+      "secs": 39.64
+     },
+     "loop": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.0368693,
+      "secs": 51.472
+     }
+    }
+   },
+   {
+    "id": "q24",
+    "kind": "landmark",
+    "split": "heldOut",
+    "question": "Does MDMA-assisted therapy reduce symptoms of severe PTSD?",
+    "arms": {
+     "baseline": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.02375,
+      "secs": 4.635
+     },
+     "off": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.023514200000000002,
+      "secs": 21.394
+     },
+     "control": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.0847192,
+      "secs": 29.775
+     },
+     "on": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.0764363,
+      "secs": 47.873
+     },
+     "loop": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.060694399999999996,
+      "secs": 35.047
+     }
+    }
+   },
+   {
+    "id": "q28",
+    "kind": "time_scoped",
+    "split": "heldOut",
+    "question": "Since 2024, what have large randomized trials found about colchicine after an acute myocardial infarction?",
+    "arms": {
+     "baseline": {
+      "found": 0,
+      "total": 1,
+      "costUsd": 0.0096875,
+      "secs": 4.82
+     },
+     "off": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.0215336,
+      "secs": 10.186
+     },
+     "control": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.08433510000000001,
+      "secs": 41.877
+     },
+     "on": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.06271930000000002,
+      "secs": 59.678
+     },
+     "loop": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.0697838,
+      "secs": 50.876
+     }
+    }
+   },
+   {
+    "id": "q29",
+    "kind": "disagreement",
+    "split": "heldOut",
+    "question": "Does low-dose colchicine prevent cardiovascular events in coronary disease? The trials do not all agree.",
+    "arms": {
+     "baseline": {
+      "found": 1,
+      "total": 3,
+      "costUsd": 0.014375,
+      "secs": 3.81
+     },
+     "off": {
+      "found": 1,
+      "total": 3,
+      "costUsd": 0.03814800000000001,
+      "secs": 11.503
+     },
+     "control": {
+      "found": 2,
+      "total": 3,
+      "costUsd": 0.08092690000000001,
+      "secs": 45.071
+     },
+     "on": {
+      "found": 3,
+      "total": 3,
+      "costUsd": 0.0682151,
+      "secs": 60.82
+     },
+     "loop": {
+      "found": 3,
+      "total": 3,
+      "costUsd": 0.0627095,
+      "secs": 55.899
+     }
+    }
+   },
+   {
+    "id": "q30",
+    "kind": "disagreement",
+    "split": "heldOut",
+    "question": "Should healthy older adults take daily aspirin for primary prevention of cardiovascular disease?",
+    "arms": {
+     "baseline": {
+      "found": 1,
+      "total": 3,
+      "costUsd": 0.014375,
+      "secs": 7.145
+     },
+     "off": {
+      "found": 1,
+      "total": 3,
+      "costUsd": 0.02316,
+      "secs": 15.839
+     },
+     "control": {
+      "found": 2,
+      "total": 3,
+      "costUsd": 0.06580200000000001,
+      "secs": 46.719
+     },
+     "on": {
+      "found": 3,
+      "total": 3,
+      "costUsd": 0.058814000000000005,
+      "secs": 52.33
+     },
+     "loop": {
+      "found": 2,
+      "total": 3,
+      "costUsd": 0.0523381,
+      "secs": 62.3
+     }
+    }
+   },
+   {
+    "id": "q36",
+    "kind": "no_answer",
+    "split": "heldOut",
+    "question": "Which randomized trial showed that intravenous vitamin C cures sepsis?",
+    "arms": {
+     "baseline": {
+      "found": 0,
+      "total": 1,
+      "costUsd": 0.0190625,
+      "secs": 3.302
+     },
+     "off": {
+      "found": 0,
+      "total": 1,
+      "costUsd": 0.021972500000000002,
+      "secs": 31.692
+     },
+     "control": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.10139549999999999,
+      "secs": 22.189
+     },
+     "on": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.09034429999999997,
+      "secs": 65.722
+     },
+     "loop": {
+      "found": 1,
+      "total": 1,
+      "costUsd": 0.046311899999999996,
+      "secs": 23.839
+     }
+    }
+   },
+   {
+    "id": "q40",
+    "kind": "outside_medicine",
+    "split": "heldOut",
+    "question": "What are the foundational papers and patents on CRISPR-Cas9 genome editing?",
+    "arms": {
+     "baseline": {
+      "found": 0,
+      "total": 2,
+      "costUsd": 0.0280625,
+      "secs": 11.205
+     },
+     "off": {
+      "found": 2,
+      "total": 2,
+      "costUsd": 0.0550567,
+      "secs": 20.495
+     },
+     "control": {
+      "found": 1,
+      "total": 2,
+      "costUsd": 0.05808140000000002,
+      "secs": 16.573
+     },
+     "on": {
+      "found": 1,
+      "total": 2,
+      "costUsd": 0.053093500000000016,
+      "secs": 30.401
+     },
+     "loop": {
+      "found": 2,
+      "total": 2,
+      "costUsd": 0.05540689999999999,
+      "secs": 71.079
+     }
+    }
+   }
+  ],
+  "foundOnlyByFollowUp": [
+   {
+    "question": "q29",
+    "study": "LoDoCo2",
+    "searchedFor": "LoDoCo2",
+    "namedIn": "…spontaneous myocardial infarctions and ischemia-driven revascularizations, without a statistically significant reduction in mortality [[3]]. LoDoCo2 provided evidence supporting colchicine as an adjunct to secondary prevention in chronic coronary disease. However, its open-label run-in period…"
+   },
+   {
+    "question": "q30",
+    "study": "ARRIVE",
+    "searchedFor": "ARRIVE",
+    "namedIn": "…adults is not well defined. As a result, the guideline recommendations for the use of aspirin in this setting are inconsistent. In 2018, the ARRIVE, ASCEND, and ASPREE studies were published. These studies tried to address some of the inconsistencies regarding the use of aspirin in primary…"
+   }
+  ],
+  "onOrigins": {
+   "found": 17,
+   "plan": 15,
+   "followUp": 2,
+   "onlyOrdinary": 1
+  }
+ },
  "judge": {
   "model": "claude-opus-5-5",
   "misses": [
@@ -261,8 +904,152 @@
    ]
   }
  },
- "harness": null,
- "outside": null,
+ "harness": {
+  "split": "heldOut",
+  "nQuestions": 13,
+  "rows": [
+   {
+    "id": "on",
+    "label": "Fixed pipeline, named-study search on",
+    "pipeline": "fixed",
+    "writer": "not run here",
+    "scores": {
+     "studiesFound": {
+      "k": 17,
+      "n": 18,
+      "rate": 0.9444444444444444,
+      "range": [
+       0.7424220019799247,
+       0.9901250641690756
+      ]
+     },
+     "supportedShare": null,
+     "rubric": null,
+     "newestEvidence": null,
+     "meanCostUsd": 0.0579,
+     "meanSecs": 47,
+     "failed": {
+      "k": 0,
+      "n": 13
+     }
+    }
+   },
+   {
+    "id": "loop",
+    "label": "Agent loop with one search tool",
+    "pipeline": "agent_one_tool",
+    "writer": "not run here",
+    "scores": {
+     "studiesFound": {
+      "k": 17,
+      "n": 18,
+      "rate": 0.9444444444444444,
+      "range": [
+       0.7424220019799247,
+       0.9901250641690756
+      ]
+     },
+     "supportedShare": null,
+     "rubric": null,
+     "newestEvidence": null,
+     "meanCostUsd": 0.0552,
+     "meanSecs": 48,
+     "failed": {
+      "k": 0,
+      "n": 13
+     }
+    }
+   }
+  ],
+  "comparisons": [],
+  "shows": "On the held-out questions the loop finds as many expected studies as the fixed pipeline, at about the same retrieval cost.",
+  "doesNotShow": "Report quality: these rows stop at retrieval. The fixed pipeline ships because each step is a saved, resumable unit, and because on a tuning question with an invented drug the loop wrote a report about another drug."
+ },
+ "outside": {
+  "product": "Valyu DeepResearch (fast mode)",
+  "nQuestions": 13,
+  "notLikeForLike": true,
+  "ours": {
+   "label": "Our pipeline, named-study search on",
+   "scores": {
+    "studiesFound": {
+     "k": 17,
+     "n": 18,
+     "rate": 0.9444444444444444,
+     "range": [
+      0.7424220019799247,
+      0.9901250641690756
+     ]
+    },
+    "supportedShare": null,
+    "rubric": null,
+    "newestEvidence": null,
+    "meanCostUsd": null,
+    "meanSecs": null,
+    "failed": {
+     "k": 0,
+     "n": 13
+    }
+   }
+  },
+  "theirs": {
+   "label": "Valyu DeepResearch, fast mode, one run",
+   "scores": {
+    "studiesFound": {
+     "k": 12,
+     "n": 18,
+     "rate": 0.6666666666666666,
+     "range": [
+      0.4374906934425036,
+      0.8372144563633714
+     ]
+    },
+    "supportedShare": null,
+    "rubric": null,
+    "newestEvidence": null,
+    "meanCostUsd": 0.1563,
+    "meanSecs": null,
+    "failed": {
+     "k": 0,
+     "n": 13
+    }
+   }
+  },
+  "metrics": [
+   {
+    "name": "Report form",
+    "sameMethod": false,
+    "note": "Theirs: 11 of 13 reports carry a table; 182 of 182 sources come with an excerpt and 114 link to the passage itself. Ours: Measured after the report shape is final.",
+    "comparison": null
+   },
+   {
+    "name": "Sentences that cite a source",
+    "sameMethod": false,
+    "note": "Theirs: 667 of 817 by our sentence split. Ours: every sentence cites a passage, enforced by code.",
+    "comparison": null
+   },
+   {
+    "name": "Expected studies found",
+    "sameMethod": true,
+    "note": "Ours 17 of 18 in each of 3 repeats (counted on the sources the pipeline kept); theirs 12 of 18 in one run (counted on the sources the report cites). Same questions, same scorer; 18 studies is too few to call the gap.",
+    "comparison": null
+   },
+   {
+    "name": "Supported sentences",
+    "sameMethod": false,
+    "note": "Ours: Measured after the report shape is final. Theirs were judged against the full cited pages (cut to 12,000 characters), not the excerpts, so the two will not be compared on one scale.",
+    "comparison": null
+   },
+   {
+    "name": "Time and cost per report",
+    "sameMethod": false,
+    "note": "Theirs: median 197 s and $0.156 a report at Valyu's price. Ours, on the deployed service over 20 development questions: median 76 s and $0.066 a completed task; held-out cost measured after the report shape is final.",
+    "comparison": null
+   }
+  ],
+  "shows": "How a fixed, cited pipeline and Valyu's own research product fare on the same held-out questions, measure by measure.",
+  "doesNotShow": "Which is better overall: theirs is built for a broader job, in its own time and output form, and was run once in its fast mode."
+ },
  "expertReview": null,
  "reliability": [
   {
@@ -414,18 +1201,14 @@
   }
  ],
  "cost": {
-  "runValyuUsd": 0,
-  "runModelUsd": 0,
-  "perTaskMeanUsd": null,
-  "perTaskMaxUsd": null
+  "runValyuUsd": 6.39,
+  "runModelUsd": 37.77,
+  "perTaskMeanUsd": 0.0659,
+  "perTaskMaxUsd": 0.099
  },
  "limits": [
-  "40 questions written by us, mostly biomedical. Not a benchmark; not comparable to DRACO or any published score.",
-  "Recall counts only the studies we listed in advance; a report can cite other good evidence the score does not credit.",
-  "Live search results change over time; every run records its date and index versions."
- ],
- "provisional": {
-  "judge": "Judge prompt version 1; the judge will be re-measured if its prompt changes, and a table never mixes versions.",
-  "blindReaders": "The first batch of 91 real report sentences, from three of the pipeline's tuning questions (not the scored set); more batches follow."
- }
+  "18 studies only, so the intervals of named-study search and the extra-searches control overlap; one repeat for every arm but named-study search; our arms are counted on the sources the pipeline kept, the plain search on its raw results; our questions and our scorer.",
+  "Run as an outside benchmark only; it wrote no part of any report. Cost is Valyu's price (0.156 USD a report), not a raw API cost; 1 of 7 misses were false on hand check.",
+  "Development questions the pipeline was tuned on, so not a held-out figure; one run each. The task that did not complete (1 no_sources) is the invented-drug question, which now ends as a completed \"nothing found\" result."
+ ]
 }

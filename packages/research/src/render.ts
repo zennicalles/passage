@@ -167,7 +167,9 @@ export function asOfLine(asOf: AsOf | undefined, searches: Pick<SearchRecord, 'f
     const h = monthYear(asOf.newestEvidence);
     const newestCited = newestDate(cited);
     const c = newestCited ? monthYear(newestCited) : undefined;
-    parts.push(c && c !== h ? `The newest source found is from ${h}; the newest cited, ${c}.` : `The newest source found is from ${h}.`);
+    parts.push(
+      !c ? `The newest source found is from ${h}.` : c === h ? `The newest source cited is from ${c}, also the newest found.` : `The newest source cited is from ${c}; the newest found, ${h}.`,
+    );
   }
   return `*${parts.join(' ')}*`;
 }
@@ -176,18 +178,6 @@ export function asOfLine(asOf: AsOf | undefined, searches: Pick<SearchRecord, 'f
 function headerPassage(s: Source) {
   return s.passages.find((p) => /Registry ID:|Status:/.test(p.text)) ?? s.passages[0];
 }
-
-const STATUS_WORDS: Readonly<Record<string, string>> = {
-  COMPLETED: 'completed',
-  RECRUITING: 'recruiting',
-  NOT_YET_RECRUITING: 'not yet recruiting',
-  ACTIVE_NOT_RECRUITING: 'active, not recruiting',
-  ENROLLING_BY_INVITATION: 'enrolling by invitation',
-  TERMINATED: 'terminated',
-  WITHDRAWN: 'withdrawn',
-  SUSPENDED: 'suspended',
-  UNKNOWN: 'status unknown',
-};
 
 /** 'PHASE2, PHASE3' or 'PHASE2|PHASE3' → 'phase 2/3'; 'NA' → undefined. */
 function phaseWords(phase?: string): string | undefined {
@@ -200,8 +190,6 @@ function phaseWords(phase?: string): string | undefined {
  * citing it: "DAPA-VO2 (NCT04197635): phase 4, completed, 74 enrolled; no results posted [P75](url)."
  */
 /** Studies the task searched for by name that no search returned (item 20b status not_found), one line each. */
-/** The section of gaps, not claims: the web app skips it when counting citations (contract items 20b, 22). */
-const NOT_FOUND_HEADING = '## Looked for, not found';
 
 function missingStudyLines(studies: NamedStudy[]): string[] {
   return studies
@@ -212,24 +200,45 @@ function missingStudyLines(studies: NamedStudy[]): string[] {
     });
 }
 
-function notFoundLines(held: Source[]): string[] {
-  const lines: string[] = [];
+/** The section that lists gaps, not claims: the web app skips it when counting citations (contract item 20b). */
+export const GAPS_HEADING = 'Gaps in the evidence';
+
+const MONTH_MS = 30.44 * 24 * 3600 * 1000;
+
+/**
+ * Completed interventional trials held with no results posted, biggest first, each with the months between its
+ * completion date and the search; `others` counts every other held registry record with no results (not completed,
+ * observational, or its type not stated), given as one line.
+ */
+function noResultsLines(held: Source[], searchedAt?: string): { lines: string[]; others: number } {
+  const rows: { n: number; line: string }[] = [];
+  let others = 0;
+  const now = Date.parse(searchedAt ?? '');
   for (const s of held) {
     const c = s.card;
     // Valyu writes "N/A" for an absent date or acronym.
     if (c.kind !== 'trial' || /^\d{4}/.test(c.resultsFirstPosted ?? '')) continue;
     const p = headerPassage(s);
     if (!p) continue;
+    const interventional = s.passages.some((q) => /^Study type:\s*INTERVENTIONAL\b/im.test(q.text));
+    const done = /^\d{4}(-\d{2}(-\d{2})?)?/.exec(c.completionDate ?? '')?.[0];
+    const from = done ? Date.parse(done.length === 4 ? `${done}-12-31` : done.length === 7 ? `${done}-01` : done) : NaN;
+    const months = Number.isFinite(from) && Number.isFinite(now) ? Math.floor((now - from) / MONTH_MS) : undefined;
+    if (c.overallStatus !== 'COMPLETED' || !interventional || !done || months === undefined || months < 0) {
+      others++;
+      continue;
+    }
     const acronym = c.acronym?.trim();
     const name = acronym && !/^N\/A$/i.test(acronym) ? acronym : cleanTitle(s.title);
     const facts = [
       phaseWords(c.phase),
-      c.overallStatus ? (STATUS_WORDS[c.overallStatus] ?? c.overallStatus.toLowerCase().replace(/_/g, ' ')) : undefined,
       c.enrollmentCount !== undefined ? `${c.enrollmentCount.toLocaleString('en-GB')} ${c.enrollmentType === 'estimated' ? 'planned' : 'enrolled'}` : undefined,
+      `completed ${monthYear(done!)}`,
+      months >= 1 ? `no results posted ${months} ${months === 1 ? 'month' : 'months'} later` : 'no results posted yet',
     ].filter(Boolean);
-    lines.push(`- ${linkText(name)} (${c.nctId}): ${[...facts, 'no results posted'].join(', ')} [${p.id}](${markdownUrl(s.url)}).`);
+    rows.push({ n: c.enrollmentCount ?? 0, line: `- ${linkText(name)} (${c.nctId}): ${facts.join(', ')} [${p.id}](${markdownUrl(s.url)}).` });
   }
-  return lines;
+  return { lines: rows.sort((a, b) => b.n - a.n).map((r) => r.line), others };
 }
 
 /** Put the citation before the sentence's closing punctuation: "… 0.90) [P30](url)." */
@@ -241,8 +250,8 @@ function withCitation(text: string, citation: string): string {
 
 /**
  * Build the report's Markdown from the writer's sentences: headings, paragraphs, each `[P12]` as a link to its
- * source's URL (`[P52, P63]` as one link per passage); then the "as of" line; then "## Looked for, not found" (registry
- * records held with no results posted, and named studies no search returned, each kind under its own label); then a numbered "## Sources" list of the sources cited, in the order first
+ * source's URL (`[P52, P63]` as one link per passage); then the "as of" line; then "## Gaps in the evidence" (completed
+ * trials held with no results posted, and named studies no search returned, each under its own subheading); then a numbered "## Sources" list of the sources cited, in the order first
  * cited. Citations to passages we do not hold are left out here; checkSentences reports them.
  */
 export function renderMarkdown(input: RenderInput): string {
@@ -252,6 +261,8 @@ export function renderMarkdown(input: RenderInput): string {
 
   const blocks: string[] = [];
   const citedSources: Source[] = [];
+  /** The passage ids the body cites from each source, so a reader of the plain Markdown can map [P83] to its line. */
+  const citedAs = new Map<Source, Set<string>>();
   let section: number | undefined;
   let paragraph: number | undefined;
   let current: string[] = [];
@@ -278,6 +289,7 @@ export function renderMarkdown(input: RenderInput): string {
       if (!src) continue;
       links.push(`[${id}](${markdownUrl(src.url)})`);
       if (!citedSources.includes(src)) citedSources.push(src);
+      citedAs.set(src, (citedAs.get(src) ?? new Set<string>()).add(id));
     }
     const text = stripCitations(s.text);
     if (text) current.push(withCitation(text, links.join(', ')));
@@ -287,14 +299,19 @@ export function renderMarkdown(input: RenderInput): string {
   const asOf = asOfLine(buildAsOf(input), input.searches ?? [], citedSources);
   if (asOf) blocks.push(asOf);
 
-  // Two kinds, never mixed, each under its own code-written label: trials we found that have posted no results, and
-  // studies we searched for by name that no search returned.
-  const noResults = notFoundLines(sources);
+  // Two kinds, never mixed, each under its own code-written label: trials we found that finished without posting
+  // results, and studies we searched for by name that no search returned.
+  const noResults = noResultsLines(sources, input.searchedAt);
   const missing = missingStudyLines(input.namedStudies ?? []);
-  if (noResults.length || missing.length) {
-    blocks.push(NOT_FOUND_HEADING);
-    if (noResults.length) blocks.push(`Registered trials with no results posted:\n\n${noResults.join('\n')}`);
-    if (missing.length) blocks.push(`Named studies searched for and not found:\n\n${missing.join('\n')}`);
+  if (noResults.lines.length || missing.length) {
+    blocks.push(`## ${GAPS_HEADING}`);
+    if (noResults.lines.length) {
+      const rest = noResults.others
+        ? `\n\n${noResults.others} other registered ${noResults.others === 1 ? 'study' : 'studies'} found ${noResults.others === 1 ? 'has' : 'have'} no results posted either: not yet completed, observational, or of unstated type.`
+        : '';
+      blocks.push(`### Completed trials with no results posted\n\n${noResults.lines.join('\n')}${rest}`);
+    }
+    if (missing.length) blocks.push(`### Named studies searched for and not found\n\n${missing.join('\n')}`);
   }
 
   if (citedSources.length) {
@@ -303,7 +320,8 @@ export function renderMarkdown(input: RenderInput): string {
       citedSources
         .map((s, i) => {
           const details = [venue(s), year(s)].filter(Boolean).join(', ');
-          return `${i + 1}. [${linkText(cleanTitle(s.title).replace(/[.\s]+$/, ''))}](${markdownUrl(s.url)}). ${details}.`;
+          const ids = [...(citedAs.get(s) ?? [])].sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
+          return `${i + 1}. [${linkText(cleanTitle(s.title).replace(/[.\s]+$/, ''))}](${markdownUrl(s.url)}). ${details}. Cited as ${ids.join(', ')}.`;
         })
         .join('\n'),
     );
@@ -376,7 +394,7 @@ export function noEvidenceReport(input: NoEvidenceInput): PipelineResult {
   const line = asOfLine(asOf, input.searches, []);
   if (line) blocks.push(line);
   const missing = input.simulated ? [] : missingStudyLines(input.namedStudies ?? []);
-  if (missing.length) blocks.push(NOT_FOUND_HEADING, `Named studies searched for and not found:\n\n${missing.join('\n')}`);
+  if (missing.length) blocks.push(`## ${GAPS_HEADING}`, `### Named studies searched for and not found\n\n${missing.join('\n')}`);
   const report: Report = { markdown: `${blocks.join('\n\n')}\n`, citationCheck: { cited: 0, resolved: 0 }, numbersNotFound: [] };
   if (asOf) report.asOf = asOf;
   if (!input.simulated && input.namedStudies?.length) report.namedStudies = input.namedStudies;

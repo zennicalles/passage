@@ -1,7 +1,7 @@
 // The facts behind the evidence table, computed from the task's own data: which sources the report cites, how
 // many sentences cite each, and each trial's registry facts. Nothing here is a grade or a model's opinion.
 import type { Source, SourceCard, TaskView } from './contract';
-import { cleanSource, formatPhase, formatRegistryValue } from './evidence';
+import { cleanSource, formatPhase, formatRegistryValue, realAuthors } from './evidence';
 
 const CITATION = /\[(P\d+)\]\(/g;
 const SENTENCE_END = /(?<=[.!?]["”’')\]]*)\s+(?=[A-Z0-9“"‘([])/;
@@ -134,10 +134,13 @@ function phaseRank(phase?: string): number {
   return digits ? Math.max(...digits.map(Number)) : 0;
 }
 
-function lastNames(authors?: string[]): string | undefined {
-  const first = authors?.[0]?.trim().split(/\s+/).pop();
-  if (!first) return undefined;
-  return authors!.length > 1 ? `${first} et al.` : first;
+/** "Horby et al."; a group author ("RECOVERY Collaborative Group") is named whole, not as "Group". */
+function lastNames(given?: string[]): string | undefined {
+  const authors = realAuthors(given);
+  const lead = authors[0];
+  if (!lead) return undefined;
+  const name = /\b(group|collaborat\w*|investigators|consortium|committee|team)\b/i.test(lead) ? lead : lead.split(/\s+/).pop()!;
+  return authors.length > 1 ? `${name} et al.` : name;
 }
 
 /**
@@ -186,7 +189,8 @@ export function evidenceRows(task: TaskView): EvidenceRow[] {
   const dateOf = (r: EvidenceRow) => ('publicationDate' in r.source.card ? r.source.card.publicationDate : undefined) ?? r.source.publicationDate ?? '';
   return [...rows.values()]
     .sort((a, b) => group(a) - group(b)
-      || (group(a) === 0 ? phaseRank(b.phase) - phaseRank(a.phase) : 0)
+      // Trials: the ones the report leans on most first, then by phase (phase 4 is post-approval, not stronger).
+      || (group(a) === 0 ? b.citedIn - a.citedIn || phaseRank(b.phase) - phaseRank(a.phase) : 0)
       || (group(a) === 1 ? dateOf(b).localeCompare(dateOf(a)) : 0)
       || a.firstAt - b.firstAt)
     .map(({ firstAt: _firstAt, ...row }) => row);

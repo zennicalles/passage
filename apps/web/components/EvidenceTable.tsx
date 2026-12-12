@@ -102,7 +102,7 @@ export function EvidenceTable({ task, openSourceId, onOpen }: {
                   <td className="whitespace-nowrap px-3 py-2.5 text-muted">
                     <span className="inline-flex items-center gap-1.5"><KindIcon kind={kind} />{tierLabel(row.source, true)}</span>
                   </td>
-                  <td className="whitespace-nowrap px-3 py-2.5">
+                  <td className="px-3 py-2.5">
                     {row.phase || row.size ? (
                       <>
                         {row.phase && <span className="block">{row.phase}</span>}
@@ -113,8 +113,8 @@ export function EvidenceTable({ task, openSourceId, onOpen }: {
                   <td className="px-3 py-2.5">
                     {row.status ? (
                       <>
-                        <span className="block whitespace-nowrap">{row.status}</span>
-                        <span className="block whitespace-nowrap text-xs"><ResultsNote results={row.results} /></span>
+                        <span className="block">{row.status}</span>
+                        <span className="block text-xs"><ResultsNote results={row.results} /></span>
                       </>
                     ) : kind === 'preprint' ? <span className="text-warn">Not peer reviewed</span>
                       : kind === 'paper' ? <span className="text-muted">Published</span>

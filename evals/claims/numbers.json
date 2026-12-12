@@ -167,6 +167,173 @@
    ]
   },
   {
+   "id": "heldout-retrieval",
+   "statement": "Expected studies found on 13 held-out questions: one plain search of the question as typed (10 results) 9 of 18; our pipeline without named-study search 12; with the same number of extra ordinary searches 15; with named-study search 17 (over 3 repeats); an agent loop with one search tool 17",
+   "value": "baseline 9, off 12, control 15, on 17-17, loop 17 of 18",
+   "run": "evals/runs/heldout-1, evals/runs/heldout-1-on-r2, evals/runs/heldout-1-on-r3 (research package at 501d63a)",
+   "countedOn": "the 13 held-out questions, 18 expected studies, every one reachable by a Valyu search",
+   "countedBy": "code",
+   "limit": "18 studies only, so the intervals of named-study search and the extra-searches control overlap; one repeat for every arm but named-study search; our arms are counted on the sources the pipeline kept, the plain search on its raw results; our questions and our scorer.",
+   "figures": [
+    "13",
+    "18",
+    "9",
+    "12",
+    "15",
+    "17",
+    "3",
+    "$0.01",
+    "$0.014",
+    "7 s",
+    "$0.03",
+    "$0.027",
+    "16 s",
+    "$0.07",
+    "$0.065",
+    "32 s",
+    "$0.06",
+    "$0.058",
+    "47 s",
+    "$0.055",
+    "48 s"
+   ]
+  },
+  {
+   "id": "deployed-run",
+   "statement": "One run of 20 tasks on the deployed service: 19 completed and kept 22 of 27 expected studies; 0 failed a code check; $1.26 in all, at most $0.10 a task, median 76 s",
+   "value": "22/27; $1.26",
+   "run": "evals/runs/deployed-run-1 (task views from GET /tasks/<id>; task list agents/handoff/evals-deployed/tasks.json)",
+   "countedOn": "20 development questions (tuning set), one task each",
+   "countedBy": "code",
+   "limit": "Development questions the pipeline was tuned on, so not a held-out figure; one run each. The task that did not complete (1 no_sources) is the invented-drug question, which now ends as a completed \"nothing found\" result.",
+   "figures": [
+    "20",
+    "19",
+    "22",
+    "27",
+    "0",
+    "76",
+    "$1.26",
+    "$1.257",
+    "$0.10",
+    "$0.099",
+    "81%",
+    "81.5%"
+   ]
+  },
+  {
+   "id": "deployed-run-per-task",
+   "statement": "Per task on the same run: $0.066 mean for a completed task ($0.024 to $0.099); worker compute $0.0018 mean; 12 searches and 3.9 model calls mean; 0 of 317 paid calls needed a retry",
+   "value": "$0.066 mean; 0/317 retried",
+   "run": "evals/runs/deployed-run-1 (views, and ledger steps from agents/handoff/evals-deployed/steps.json)",
+   "countedOn": "20 tasks, one run",
+   "countedBy": "code",
+   "limit": "Development questions, one run, 4 tasks at a time; compute is our estimate from active seconds at the Cloud Run price, not a bill.",
+   "figures": [
+    "20",
+    "317",
+    "0",
+    "12",
+    "4",
+    "3.9",
+    "3.85",
+    "$0.07",
+    "$0.066",
+    "$0.02",
+    "$0.024",
+    "$0.10",
+    "$0.099",
+    "$0.0018"
+   ]
+  },
+  {
+   "id": "deployed-run-receipts",
+   "statement": "On the same run, the ledger matches the providers' receipts to the cent: Valyu $0.98 over 224 transaction ids, Anthropic $0.24, 317 paid calls, each with a receipt",
+   "value": "$0.98 + $0.24; 317 receipts",
+   "run": "evals/runs/deployed-run-1/reconcile.txt (apps/api/scripts/reconcile-costs.mjs), run-info.json",
+   "countedOn": "20 tasks, one run on 32c75a691162",
+   "countedBy": "code",
+   "limit": "Receipts are what each provider returned per call (Valyu tx id and cost, Anthropic token usage priced at list); not an invoice.",
+   "figures": [
+    "20",
+    "317",
+    "224",
+    "$0.98",
+    "$0.977",
+    "$0.24",
+    "$0.244"
+   ]
+  },
+  {
+   "id": "chars-per-token",
+   "statement": "The input bound counts 1.8 characters a token; on 12 saved evidence samples Haiku used 1.914 to 2.985 characters a token",
+   "value": "1.8 < 1.914",
+   "run": "packages/providers/measurements/haiku-chars-per-token.json (scripts/count-tokens.mjs, the free token-count endpoint)",
+   "countedOn": "12 samples of saved Valyu evidence",
+   "countedBy": "code",
+   "limit": "Measured on our saved evidence; text unlike it (dense tables, other scripts) can tokenise differently.",
+   "figures": [
+    "1.8",
+    "12",
+    "1.914",
+    "2.985",
+    "3"
+   ]
+  },
+  {
+   "id": "deployed-crash",
+   "statement": "3 of 3 tasks whose worker was killed mid-task on the deployed service completed under a second lease, with the cut call shown as possibly charged ($0.002 to $0.021)",
+   "value": "3/3",
+   "run": "evals/runs/deployed-crash (task ids aj3q3m2hvqy5hnlx4zqg, nnscc7b66zouq4y7xtm7, t72tg676jhgx6aplf2oy)",
+   "countedOn": "3 live checks, simulateFailure worker_crash",
+   "countedBy": "code",
+   "limit": "The kill is triggered by a flag (a hard exit after a paid call), not a real outage; three checks over three versions of the service.",
+   "figures": [
+    "3",
+    "2",
+    "$0.00",
+    "$0.002",
+    "$0.02",
+    "$0.021"
+   ]
+  },
+  {
+   "id": "deployed-run-store-tx",
+   "statement": "0 of 1533 Firestore transactions were retried during the run (24 finished worker runs, at most 1 attempt each)",
+   "value": "0/1533",
+   "run": "evals/runs/deployed-run-1/worker-run-done.json (the worker's run: done log lines)",
+   "countedOn": "24 worker runs: the 20 tasks, a smoke task and the crash task's deliveries",
+   "countedBy": "code",
+   "limit": "Four tasks at a time; contention at higher load is measured only in the emulator tests.",
+   "figures": [
+    "0",
+    "1533",
+    "24",
+    "1,533"
+   ]
+  },
+  {
+   "id": "deepresearch-shape",
+   "statement": "Of Valyu DeepResearch's 13 held-out reports, 11 carry a Markdown table; 182 of their 182 sources come with an excerpt and 114 with a link to the passage itself (111 text fragments, 3 PDF search links); 150 of 817 report sentences cite nothing",
+   "value": "11/13; 182/182; 150/817",
+   "run": "evals/runs/deepresearch-heldout-1 (shape.json)",
+   "countedOn": "their 13 reports on the held-out questions, fast mode",
+   "countedBy": "code",
+   "limit": "Our sentence split (headings, tables and the closing Sources list are not sentences); one run in their fast mode; a table is counted by its Markdown, not by what it compares.",
+   "figures": [
+    "13",
+    "11",
+    "182",
+    "114",
+    "111",
+    "3",
+    "817",
+    "150",
+    "18%",
+    "18.4%"
+   ]
+  },
+  {
    "id": "fault-rows",
    "statement": "21 of 21 injected faults ended in their expected outcome",
    "value": "21/21",
@@ -176,6 +343,130 @@
    "limit": "Faults are injected against fakes and the Firestore emulator, not the deployed service.",
    "figures": [
     "21"
+   ]
+  },
+  {
+   "id": "tuning-e3-e12",
+   "statement": "Key studies kept over two repeats: families chosen by the model 12, fixed by code 16, plus named-study search 32, plus title search 34, each of 50",
+   "value": "12 / 16 / 32 / 34 of 50",
+   "run": "packages/research/experiments/runs/e3 (recounted in evals/runs/tuning-recount)",
+   "countedOn": "10 tuning questions × 2 repeats",
+   "countedBy": "code",
+   "limit": "Tuning set: the questions these choices were tuned on, so the figures favour the chosen settings; key records and landmark studies named by us before the runs; our scorer.",
+   "figures": [
+    "12",
+    "16",
+    "32",
+    "34",
+    "50"
+   ]
+  },
+  {
+   "id": "tuning-e14",
+   "statement": "The revised named-study search kept 36 of 50 key studies over two repeats, against 32 before",
+   "value": "36 vs 32 of 50",
+   "run": "packages/research/experiments/runs/e14 (recounted in evals/runs/tuning-recount)",
+   "countedOn": "10 tuning questions × 2 repeats, replayed offline from saved searches",
+   "countedBy": "code",
+   "limit": "Tuning set: the questions these choices were tuned on, so the figures favour the chosen settings; key records and landmark studies named by us before the runs; our scorer. Replayed offline from saved searches.",
+   "figures": [
+    "32",
+    "36",
+    "50"
+   ]
+  },
+  {
+   "id": "tuning-e15bc",
+   "statement": "Named-study search plus title search kept 39 of 50 key studies over two repeats, against 36 for named-study search alone and 37 for title search alone",
+   "value": "39 vs 36 vs 37 of 50",
+   "run": "packages/research/experiments/runs/e15b (recounted in evals/runs/tuning-recount)",
+   "countedOn": "10 tuning questions × 2 repeats, replayed offline from saved searches",
+   "countedBy": "code",
+   "limit": "Tuning set: the questions these choices were tuned on, so the figures favour the chosen settings; key records and landmark studies named by us before the runs; our scorer. Replayed offline from saved searches.",
+   "figures": [
+    "39",
+    "36",
+    "37",
+    "50"
+   ]
+  },
+  {
+   "id": "tuning-e10",
+   "statement": "Key studies kept per run, of 25: the fixed pipeline 17 to 18 over 3 repeats, an agent loop with one search tool 14 to 18 over 3, the model with no search plan 11 to 13 over 2",
+   "value": "A 17 to 18, B 14 to 18, C 11 to 13 of 25",
+   "run": "packages/research/experiments/runs/e10 (recounted in evals/runs/tuning-recount)",
+   "countedOn": "10 tuning questions, full runs",
+   "countedBy": "code",
+   "limit": "Tuning set: the questions these choices were tuned on, so the figures favour the chosen settings; key records and landmark studies named by us before the runs; our scorer.",
+   "figures": [
+    "18",
+    "17",
+    "14",
+    "15",
+    "11",
+    "13",
+    "25"
+   ]
+  },
+  {
+   "id": "tuning-e16",
+   "statement": "Patent search by title kept 0 of q41's 3 patents in each repeat, against 0 without it",
+   "value": "0 vs 0 of 3",
+   "run": "packages/research/experiments/runs/e16 (recounted in evals/runs/tuning-recount)",
+   "countedOn": "q41, 2 repeats",
+   "countedBy": "code",
+   "limit": "Tuning set: the questions these choices were tuned on, so the figures favour the chosen settings; key records and landmark studies named by us before the runs; our scorer.",
+   "figures": [
+    "0",
+    "3"
+   ]
+  },
+  {
+   "id": "tuning-e18",
+   "statement": "Deeper searches (15 papers, 10 web, 6 trials, 9 patents) kept 11 of 17 key studies and 9 of 11 landmarks, against 11 and 9 today",
+   "value": "11 vs 11 of 17; 9 vs 9 of 11",
+   "run": "packages/research/experiments/runs/e18 (recounted in evals/runs/tuning-recount)",
+   "countedOn": "11 tuning questions and q41, one repeat",
+   "countedBy": "code",
+   "limit": "Tuning set: the questions these choices were tuned on, so the figures favour the chosen settings; key records and landmark studies named by us before the runs; our scorer. One repeat; cost per arm was printed by the run script, not saved, so it is not stated here.",
+   "figures": [
+    "11",
+    "17",
+    "9",
+    "15",
+    "10",
+    "6"
+   ]
+  },
+  {
+   "id": "tuning-e19",
+   "statement": "Worse of two repeats: 13 of 22 key studies with two wordings per planned search against 13 with one; studies kept in one repeat but not the other: 5 of 18 against 4 of 17",
+   "value": "worst 13 vs 13 of 22; flips 5/18 vs 4/17",
+   "run": "packages/research/experiments/runs/e19 (recounted in evals/runs/tuning-recount)",
+   "countedOn": "8 tuning questions × 2 repeats",
+   "countedBy": "code",
+   "limit": "Tuning set: the questions these choices were tuned on, so the figures favour the chosen settings; key records and landmark studies named by us before the runs; our scorer.",
+   "figures": [
+    "13",
+    "22",
+    "4",
+    "17",
+    "5",
+    "18",
+    "8"
+   ]
+  },
+  {
+   "id": "tuning-variance",
+   "statement": "Run to run, the fixed pipeline kept a key study in one repeat but not another 10 times in 58 pairwise chances",
+   "value": "10 of 58",
+   "run": "packages/research/experiments/runs/e10 (recounted in evals/runs/tuning-recount)",
+   "countedOn": "10 tuning questions × 3 repeats (arm A), each pair of repeats",
+   "countedBy": "code",
+   "limit": "Tuning set: the questions these choices were tuned on, so the figures favour the chosen settings; key records and landmark studies named by us before the runs; our scorer.",
+   "figures": [
+    "10",
+    "58"
    ]
   }
  ]

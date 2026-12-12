@@ -53,7 +53,7 @@ REVIEWER_KEY="$(gcloud secrets versions access latest --secret="$API_KEYS_SECRET
 authed_curl() { api_curl with-key "$@"; }
 
 say "4. simulated failure runs end to end"
-BODY='{"question":"Smoke test: does the queue reach the worker?","options":{"simulateFailure":"no_sources"}}'
+BODY='{"question":"Smoke test: does the queue reach the worker?","options":{"simulateFailure":"provider_error"}}'
 CREATED="$(authed_curl -X POST "$API_URL/tasks" -H 'Content-Type: application/json' -d "$BODY")"
 TASK_ID="$(printf '%s' "$CREATED" | json task.id)"
 [ -n "$TASK_ID" ] || fail "no task id in: $CREATED"
@@ -66,8 +66,8 @@ for _ in $(seq 1 60); do
 done
 OUTCOME="$(printf '%s' "$TASK" | json outcome)"
 SIMULATED="$(printf '%s' "$TASK" | json simulated)"
-[ "$STATUS" = "failed" ] && [ "$OUTCOME" = "no_sources" ] && [ "$SIMULATED" = "true" ] \
-  || fail "expected failed/no_sources/simulated, got $STATUS/$OUTCOME/$SIMULATED"
-echo "ok: failed / no_sources / simulated"
+[ "$STATUS" = "failed" ] && [ "$OUTCOME" = "provider_error" ] && [ "$SIMULATED" = "true" ] \
+  || fail "expected failed/provider_error/simulated, got $STATUS/$OUTCOME/$SIMULATED"
+echo "ok: failed / provider_error / simulated"
 
 say "Smoke test passed"
