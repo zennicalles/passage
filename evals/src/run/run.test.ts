@@ -3,7 +3,11 @@
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
+
+// Slowest evals tests take up to 1.5 s alone; a busy PC can make that several times longer. The 5 s default
+// would make the deploy gate depend on machine speed, so this file allows 60 s (a hang still fails).
+vi.setConfig({ testTimeout: 60_000 });
 import { EvalsSite } from '../site.ts';
 import placeholder from '../../site/evals.json' with { type: 'json' };
 import { runQuestionArms, type QuestionArms } from '../retrieval/arms.ts';

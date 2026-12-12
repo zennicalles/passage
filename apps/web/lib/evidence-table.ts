@@ -1,7 +1,7 @@
 // The facts behind the evidence table, computed from the task's own data: which sources the report cites, how
 // many sentences cite each, and each trial's registry facts. Nothing here is a grade or a model's opinion.
 import type { Source, SourceCard, TaskView } from './contract';
-import { formatPhase, formatRegistryValue } from './evidence';
+import { cleanSource, formatPhase, formatRegistryValue } from './evidence';
 
 const CITATION = /\[(P\d+)\]\(/g;
 const SENTENCE_END = /(?<=[.!?]["”’')\]]*)\s+(?=[A-Z0-9“"‘([])/;
@@ -47,7 +47,7 @@ const ENDED = new Set(['COMPLETED', 'TERMINATED']);
  * cut short before it. Months are counted to `asOf`, the time of the report, not today.
  */
 export function trialResults(card: Extract<SourceCard, { kind: 'trial' }>, asOf: Date): TrialResults {
-  if (card.resultsFirstPosted) return { kind: 'posted', date: card.resultsFirstPosted };
+  if (card.resultsFirstPosted && /^\d{4}/.test(card.resultsFirstPosted)) return { kind: 'posted', date: card.resultsFirstPosted };
   const status = card.overallStatus?.toUpperCase();
   if (!status || !card.phase) return { kind: 'unknown' };
   if (!ENDED.has(status)) return { kind: 'not_due' };
@@ -70,9 +70,11 @@ export function shortDate(value?: string): string | undefined {
 /** "FOURIER" from the card, else the registry title's own prefix ("ODYSSEY Outcomes: Evaluation of ..."). */
 export function trialName(source: Source): string | undefined {
   if (source.card.kind !== 'trial') return undefined;
-  if (source.card.acronym) return source.card.acronym;
-  const prefix = source.title.split(':')[0]?.trim();
-  return prefix && prefix.length <= 40 && prefix !== source.title ? prefix : undefined;
+  const acronym = source.card.acronym?.trim();
+  if (acronym && !/^(N\/A|None|null)$/i.test(acronym)) return acronym;
+  const title = cleanTitle(source.title);
+  const prefix = title.split(':')[0]?.trim();
+  return prefix && prefix.length <= 40 && prefix !== title ? prefix : undefined;
 }
 
 /** A cited paper or page that reports a trial in the table, shown under that trial's row. */
@@ -144,7 +146,7 @@ function lastNames(authors?: string[]): string | undefined {
  * Order: trials first (highest phase first), then papers and preprints (newest first), then the rest.
  */
 export function evidenceRows(task: TaskView): EvidenceRow[] {
-  const sources = task.sources ?? [];
+  const sources = (task.sources ?? []).map(cleanSource);
   const sourceOf = new Map(sources.flatMap((s) => s.passages.map((p) => [p.id, s] as const)));
   const sentences = citationsPerSentence(task.report?.markdown ?? '');
   const asOf = new Date(task.finishedAt ?? task.createdAt);
@@ -196,7 +198,7 @@ function describe(source: Source, asOf: Date): Omit<EvidenceRow, 'source' | 'cit
     case 'trial': {
       const status = card.overallStatus?.toUpperCase();
       return {
-        name: trialName(source) ?? source.title,
+        name: trialName(source) ?? cleanTitle(source.title),
         detail: card.nctId,
         phase: card.phase ? formatPhase(card.phase) : undefined,
         size: card.enrollmentCount === undefined ? undefined

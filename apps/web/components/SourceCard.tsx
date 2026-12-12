@@ -2,7 +2,7 @@
 // a field the source did not give reads "not provided", never a guess.
 import type { Source, SourceCard as Card } from '@/lib/contract';
 import {
-  formatPhase, formatRegistryValue, hostOf, identifierLinks, KIND_LABEL, patentKind, shortAuthors, tierLabel,
+  formatPhase, formatRegistryValue, hostOf, identifierLinks, KIND_LABEL, patentKind, shortAuthors, tierLabel, cleanSource,
 } from '@/lib/evidence';
 import { safeUrl } from '@/lib/safe-url';
 import { cleanTitle, trialResults } from '@/lib/evidence-table';
@@ -86,7 +86,8 @@ function rowsFor(card: Card, asOf: Date): Row[] {
 }
 
 /** `asOf` is when the report was made: "months since it ended" counts to then, not to today. */
-export function SourceCard({ source, asOf = new Date() }: { source: Source; asOf?: Date }) {
+export function SourceCard({ source: given, asOf = new Date() }: { source: Source; asOf?: Date }) {
+  const source = cleanSource(given);
   const card = source.card;
   const url = safeUrl(source.url);
   return (
