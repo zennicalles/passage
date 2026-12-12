@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import type { SimulatedFailure } from '@/lib/contract';
 import { rangeFromYears } from '@/lib/date-range';
+import { ACCESS_HINT } from '@/lib/product';
 import { submitQuestion } from '@/lib/submit';
 import { QUESTION_MAX, QUESTION_MIN } from '@/lib/validate';
 
@@ -73,6 +74,7 @@ export function SubmitForm({ examples, codeHint }: { examples: string[]; codeHin
       return;
     }
     setBusy(false);
+    if (result.needsCode) setNeedCode(true);
     setError(result.message);
   }
 
@@ -100,6 +102,17 @@ export function SubmitForm({ examples, codeHint }: { examples: string[]; codeHin
           </button>
         </div>
       </div>
+      {needCode && (
+        <div data-code-field className="flex flex-wrap items-end gap-x-4 gap-y-1">
+          <label className="space-y-1 text-sm">
+            <span className="block font-medium">Access code</span>
+            <input name="code" type="password" value={code} onChange={(e) => setCode(e.target.value)} required minLength={8} maxLength={128}
+              autoComplete="off" spellCheck={false} aria-describedby="code-hint"
+              className="w-64 rounded-full border border-rule-strong bg-panel px-4 py-1.5 font-mono" />
+          </label>
+          <p id="code-hint" className="max-w-[26rem] pb-1.5 text-xs text-muted">{codeHint ?? ACCESS_HINT}</p>
+        </div>
+      )}
       {examples.length > 0 && (
         <div className="flex flex-wrap gap-2 text-sm">
           <span className="text-muted">Try:</span>
@@ -141,17 +154,6 @@ export function SubmitForm({ examples, codeHint }: { examples: string[]; codeHin
           </button>
         </span>
       </fieldset>
-      {needCode && (
-        <div className="flex flex-wrap items-end gap-x-4 gap-y-1">
-          <label className="space-y-1 text-sm">
-            <span className="block font-medium">Access code</span>
-            <input name="code" type="password" value={code} onChange={(e) => setCode(e.target.value)} required minLength={8} maxLength={128}
-              autoComplete="off" spellCheck={false}
-              className="w-64 rounded-full border border-rule-strong bg-panel px-4 py-1.5 font-mono" />
-          </label>
-          <p className="pb-1.5 text-xs text-muted">{codeHint}</p>
-        </div>
-      )}
       <details className="text-sm text-muted">
         <summary className="cursor-pointer">For reviewers: simulate a fault</summary>
         <label htmlFor="simulate" className="mt-2 block">Fault to simulate</label>

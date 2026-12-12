@@ -1,12 +1,12 @@
-# How we know it works
+# How I know it works
 
 Every number here is rebuilt from the committed run files ([raw data](#raw-data)), and each sits beside its limit.
-The summary is in the [README](../README.md#how-we-know-it-works).
+The summary is in the [README](../README.md#how-i-know-it-works).
 
 ## The question set
 
 41 questions (28 development, 13 held out) with 57 expected studies, 55 reachable by a Valyu search
-<!-- claim: question-set -->. Written by us, mostly biomedical: not a benchmark. Choices were tuned on development
+<!-- claim: question-set -->. Written by me, mostly biomedical: not a benchmark. Choices were tuned on development
 questions only; the held-out 13 were run once the pipeline was pinned.
 
 ## Retrieval on the held-out questions
@@ -23,8 +23,8 @@ Expected studies found of 18, on the 13 held-out questions, with the mean retrie
 | Agent loop with one search tool | 17 | $0.055 | 48 s |
 
 Limits, as counted by the evaluation scripts: 18 studies only, so the intervals of named-study search and the
-extra-searches control overlap; one repeat for every arm but named-study search; our arms are counted on the sources
-the pipeline kept, the plain search on its raw results; our questions and our scorer. Three identical repeats on 13
+extra-searches control overlap; one repeat for every arm but named-study search; the pipeline's arms are counted on the sources
+the pipeline kept, the plain search on its raw results; my questions and my scorer. Three identical repeats on 13
 questions are weak evidence of stability and do not cancel the run-to-run variance in the
 [README's limitations](../README.md#known-limitations). The agent loop tied on this set. On a tuning run (an
 observation, not a counted result) it wrote a report about another drug for an invented one, having no list of the
@@ -32,8 +32,8 @@ user's names. No held-out plan searches preprints, so the later preprint search 
 
 ## A reference point: Valyu DeepResearch
 
-We ran Valyu's own DeepResearch (`fast`) on the same 13 held-out questions as a reference for this exact task. It
-wrote no part of any of our reports.
+I ran Valyu's own DeepResearch (`fast`) on the same 13 held-out questions as a reference for this exact task. It
+wrote no part of any of my reports.
 
 Where their reports are stronger, read side by side:
 - the title states the finding, and 11 of 13 reports carry a table <!-- claim: deepresearch-shape -->;
@@ -42,15 +42,15 @@ Where their reports are stronger, read side by side:
   itself <!-- claim: deepresearch-shape -->.
 
 Per measure:
-- Expected studies cited in the report, of 18: theirs 12 <!-- claim: deepresearch-heldout -->; ours 17
-  <!-- claim: heldout-studies-cited -->. One run each, our questions and our scorer; on a hand check, 1 of their 7
+- Expected studies cited in the report, of 18: theirs 12 <!-- claim: deepresearch-heldout -->; mine 17
+  <!-- claim: heldout-studies-cited -->. One run each, my questions and my scorer; on a hand check, 1 of their 7
   misses was not a miss.
-- Time: median 197 s a report <!-- claim: deepresearch-heldout -->; ours median 76 s a task on the deployed run,
+- Time: median 197 s a report <!-- claim: deepresearch-heldout -->; mine median 76 s a task on the deployed run,
   development questions <!-- claim: deployed-run -->.
-- Price: $0.156 a report at Valyu's price <!-- claim: deepresearch-heldout -->; ours at most $0.10 a task on the
+- Price: $0.156 a report at Valyu's price <!-- claim: deepresearch-heldout -->; mine at most $0.10 a task on the
   deployed run, development questions <!-- claim: deployed-run -->.
-- Sentences without a citation: 150 of 817 of theirs, by our sentence split <!-- claim: deepresearch-shape -->; in
-  ours, every claim in the findings carries one, enforced by code.
+- Sentences without a citation: 150 of 817 of theirs, by my sentence split <!-- claim: deepresearch-shape -->; in
+  mine, every claim in the findings carries one, enforced by code.
 
 ## The reports on the held-out questions
 
@@ -108,15 +108,15 @@ The number check flagged 16 numbers after the table rules, 29 after the input-cu
 writer flagged 1 and 13 numbers in two identical runs <!-- claim: writer-flag-variance -->. The figures in the
 section above stay as measured before the changes.
 
-## The report shape, and a fault in our own instrument
+## The report shape, and a fault in my own instrument
 
 A blind reader preferred the headline-answer-table shape for 18 of 18 questions <!-- claim: writer-shape-preference -->,
 but its first test found 54% of its sentences supported by their passages against 78% for the old shape
 <!-- claim: writer-first-w4 -->. Two causes, both found and both measured:
-- **A setting.** We had lowered the writer's effort to keep cost flat. On the old shape, effort low alone cost 16
-  points (87% to 71%) <!-- claim: writer-effort-split -->: 3 questions only, too few to call by our rule, enough to
+- **A setting.** I had lowered the writer's effort to keep cost flat. On the old shape, effort low alone cost 16
+  points (87% to 71%) <!-- claim: writer-effort-split -->: 3 questions only, too few to call by my rule, enough to
   go back to the default effort.
-- **Our instrument.** The readers saw only the cited passages, while the page prints each source's title, venue and
+- **My instrument.** The readers saw only the cited passages, while the page prints each source's title, venue and
   year beside the citation, so a sentence that named a study's year or venue could not be supported from what the
   reader saw. Later rounds show the readers that line too. Figures from the two instruments are never compared with
   each other.

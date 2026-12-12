@@ -5,7 +5,7 @@ worker on Google Cloud then searches Valyu's papers, trial registry, preprints, 
 index, and writes a short Markdown report. Every claim in the findings carries a citation that opens the
 passage it cites. Sections written by code (the as-of line, "Gaps in the evidence") say so.
 
-- **Web app:** https://passage-tau-nine.vercel.app (every page asks for the access code, sent separately)
+- **Web app:** https://passage-tau-nine.vercel.app (open to read; asking a new question needs the access code, sent separately)
 - **API:** https://api-swvnonoweq-ew.a.run.app (public; every route but `/health` needs the reviewer key, sent separately)
 
 **Start here:** open the web app, open a finished example, and click any numbered citation to see the passage
@@ -49,9 +49,9 @@ The web app's /evals page reads data that the evaluation scripts (`evals/`) buil
 Five service accounts, one per role (api, worker, queue invoker, image builder, a read-only one for the
 evaluation scripts). A budget alert was set on the project before anything was deployed.
 
-## What we measured
+## What I measured
 
-Two terms used throughout. **Held-out questions:** 13 of the questions we wrote, kept out of all tuning until the
+Two terms used throughout. **Held-out questions:** 13 of the questions I wrote, kept out of all tuning until the
 pipeline was pinned; after their first scoring they informed three later fixes, so every later figure on them is
 labelled "a check after fixes", not a held-out result. **Named-study search:** the Task 3 improvement, which searches
 by name for the specific studies a question turns on ([how it works](#retrieval-strategy)).
@@ -74,7 +74,7 @@ by name for the specific studies a question turns on ([how it works](#retrieval-
 | Cost per task is bounded and recorded | **19 of 20** completed on the live service; at most **$0.10** a task against a **$0.40** cap; Valyu dollars match Valyu's per-call charge; model tokens match Anthropic's reported usage, priced at list <!-- claim: deployed-run, deployed-run-receipts --> | tuned questions, one run ([more](docs/evaluation.md#the-deployed-run)) |
 | The citation checker's own error rate | **196 of 197** planted faults caught, **0 of 100** false alarms <!-- claim: judge-planted-opus --> | planted single edits: a floor ([more](docs/evaluation.md#the-citation-checker)) |
 
-**Weaknesses we measured and did not fix**, each with its figure under [Known limitations](#known-limitations):
+**Weaknesses I measured and did not fix**, each with its figure under [Known limitations](#known-limitations):
 the same question does not always find the same records; the report's shape costs about twice the writing of the old
 one; some results are cited to a review rather than the study's own paper; some key patents are missed whatever the
 query.
@@ -88,7 +88,7 @@ query.
 5. [Reliability](#reliability)
 6. [Cost and budget (COGS)](#cost-and-budget-cogs)
 7. [The web app](#the-web-app)
-8. [How we know it works](#how-we-know-it-works)
+8. [How I know it works](#how-i-know-it-works)
 9. [Task 3: scaling to 10x and 100x](#task-3-scaling-to-10x-and-100x)
 10. [Task 3: research orchestration](#task-3-research-orchestration)
 11. [Example output](#example-output)
@@ -97,14 +97,15 @@ query.
 14. [Known limitations](#known-limitations)
 
 Two longer files hold the detail: [docs/evaluation.md](docs/evaluation.md) (every measurement, with its limits) and
-[docs/experiments.md](docs/experiments.md) (every technique we tried, and what we would try next).
+[docs/experiments.md](docs/experiments.md) (every technique I tried, and what I would try next).
 
 ## Try it
 
 **In the browser:** open a finished example on the home page, click any numbered mark to see the passage behind
-the claim, then ask your own question. Under "For reviewers: simulate a fault" you can make the worker crash
-mid-task and watch it recover, watch a task fail with a readable reason, or see a search that finds nothing end as a
-completed "Nothing found" result.
+the claim, then ask your own question: the form asks once for the access code. Under "For reviewers: simulate a
+fault" you can make the worker crash mid-task and watch it recover, watch a task fail with a readable reason, or see
+a search that finds nothing end as a completed "Nothing found" result; these start real tasks, so they need the code
+too.
 
 **With the API.** Every route but `/health` needs `Authorization: Bearer <key>`. Errors are
 `{ "error": { "code", "message", "retryAfterSeconds"? } }`; switch on `code`.
@@ -159,7 +160,7 @@ showed what went missing without them ([the record](docs/experiments.md)).
    questions: model's choice 12, fixed by code 16 <!-- claim: tuning-e3-e12 -->).
 4. **Named-study search** (the Task 3 improvement, [below](#task-3-research-orchestration)). Each study the plan
    names is searched by its name and by its main paper's title, which a second short model call supplies. After
-   round 1, up to 3 studies that our own passages name but whose record we do not hold are searched for by name.
+   round 1, up to 3 studies that the held passages name, but whose own record is not held, are searched for by name.
    The found studies are handed to the writer, so each gets a row in the key-studies table.
 
    **Where it looks.** The trial registry and PubMed; the web for the follow-ups; and preprints, by title or arXiv
@@ -172,7 +173,7 @@ showed what went missing without them ([the record](docs/experiments.md)).
    not found".
 
    **What it cost and gained.** What it found on the held-out questions is the first table under
-   [What we measured](#what-we-measured); it costs $0.058 and 47 s of retrieval a task against $0.027 and 16 s
+   [What I measured](#what-i-measured); it costs $0.058 and 47 s of retrieval a task against $0.027 and 16 s
    without it <!-- claim: heldout-retrieval -->. Its weak point is the recalled title: when the model recalls it wrongly, the
    study is reported as not found ([Known limitations](#known-limitations)).
 5. **Selection by code.** A result naming none of the user's names is dropped, so a question about an invented drug
@@ -180,21 +181,21 @@ showed what went missing without them ([the record](docs/experiments.md)).
    merged; a paper that prints a trial's NCT number is linked to that trial. Each source keeps at most 8 passages,
    numbered once, so the writer cites IDs that code can check.
 
-**Valyu Search API: what we used.** `search` with `includedSources` as dataset IDs (the presets failed in the SDK),
+**Valyu Search API: what I used.** `search` with `includedSources` as dataset IDs (the presets failed in the SDK),
 `scopePolicy: "strict"` for the families that span several datasets, `maxNumResults`, `responseLength` on every
 call (without it, one trial record came back longer than a whole report's input), `maxPrice`, `startDate`/`endDate`
 from the user's date range, `includeAbstracts` for PubMed, and `sourceBiases` for the web family. Each source keeps
 the structured fields Valyu returns for its type, shown on its card: for a trial, phase, status, enrolment, dates,
 whether results are posted, conditions, interventions and sponsor; for a paper, authors, citation, DOI, PMID and
 citation count; for a patent, number, assignee, dates and claims; for a web page, its domain (its date is marked
-unreliable: often the crawl date). We did not use DeepResearch or Answer. Contents was tried for full text
+unreliable: often the crawl date). I did not use DeepResearch or Answer. Contents was tried for full text
 ([experiments](docs/experiments.md)).
 
 ### How Valyu is called
 
-`valyu-client.ts` undoes three things the SDK does, found against a fake server: `search()` has no timeout (we set
-30 s); it never throws and hides the HTTP status (we put the status in the error, so a 402 and a 500 are told
-apart); it retries 429 itself (turned off: we retry with Retry-After and pace request starts to one a second per
+`valyu-client.ts` undoes three things the SDK does, found against a fake server: `search()` has no timeout (the adapter sets
+30 s); it never throws and hides the HTTP status (the adapter puts the status in the error, so a 402 and a 500 are told
+apart); it retries 429 itself (turned off: the adapter retries with Retry-After and paces request starts to one a second per
 task). A search Valyu refuses for price is a free, visible failure.
 
 ## The report
@@ -208,7 +209,7 @@ labels. Registry cells are filled by code. A † marks a trial result whose cite
 trial's own: read it as "check this", since it is often the trial's own paper that code cannot link.
 
 Code then checks what the model wrote, and asks the writer once more if it finds a sentence without a citation or
-citing a passage we do not hold; a "disagreement" resting on one source; wording that talks to the reader about
+citing a passage the task does not hold; a "disagreement" resting on one source; wording that talks to the reader about
 passages or IDs; a kind word ("meta-analysis", "randomised", "preprint") that neither the source's title nor a cited
 passage backs; a year that describes a source but is not its own date; or a table cell without a citation. After
 that one re-ask, sentences that still have such a fault are dropped and uncited cells emptied. If the re-ask is cut
@@ -219,13 +220,13 @@ Numbers are checked but never re-asked: a number not found in the passages the s
 with where else the same source has it, or the trial name it belongs to.
 
 Code, not the model, writes the as-of line ("Searched on …", the newest evidence found and cited), "Gaps in the
-evidence" (completed trials with no results posted, with the months since completion, listed apart when we hold the
+evidence" (completed trials with no results posted, with the months since completion, listed apart when the task holds the
 trial's own paper and say whether it is cited; and named studies not found) and the numbered Sources list.
 
 ## Model choice and limits per task
 
 The planner, the two short retrieval checks (main-paper titles, studies to follow up) and the writer run on **Claude
-Haiku 5.5** (`claude-haiku-5-5`) through Anthropic's API; everything else runs on Google Cloud. We planned on Gemini
+Haiku 5.5** (`claude-haiku-5-5`) through Anthropic's API; everything else runs on Google Cloud. I planned on Gemini
 through Vertex AI, but the Google Cloud free-trial credit does not cover Vertex AI, so the one model dependency sits
 outside Google Cloud, behind one interface, `ModelClient` (one call, its worst-case cost, its cost lines). The live
 service builds the Anthropic client in one place (`apps/api/src/wiring.ts`); planning and writing see only the
@@ -233,13 +234,13 @@ interface, so another provider is one adapter that brings its own prices and tok
 need adapting: the response schemas follow Anthropic's structured-output rules).
 
 Why Haiku: it is cheap enough to keep a task far under its cap; blind readers marked most of its cited sentences on the held-out questions supported by their passages
-([the figure](#what-we-measured)); neither more thinking nor a larger
+([the figure](#what-i-measured)); neither more thinking nor a larger
 model did better beyond noise (below); and it supports the structured output the citation check needs. The key is in
 Secret Manager, injected into the worker as `ANTHROPIC_API_KEY`, never logged.
 
 - **Price** (read on Anthropic's pricing page, 12 Dec): $0.10 / $0.50 per million input / output tokens; thinking is
   billed as output.
-- **Input bound, measured:** Haiku's tokenizer gave 1.914 to 2.985 characters per token on our Valyu text, so a
+- **Input bound, measured:** Haiku's tokenizer gave 1.914 to 2.985 characters per token on the Valyu text the pipeline sends it, so a
   reservation counts 1.8 characters per token plus overhead <!-- claim: chars-per-token -->.
 - **A refusal** ends the task as `model_refused` with its own plain message.
 
@@ -271,7 +272,7 @@ before the next step starts.
 
 | The brief asks | How | Shown by |
 |---|---|---|
-| Task status survives process restarts | lease, generation, ledger | `apps/api/src/worker/run-task.test.ts`; `worker_crash` on the live service ([result](#what-we-measured)) |
+| Task status survives process restarts | lease, generation, ledger | `apps/api/src/worker/run-task.test.ts`; `worker_crash` on the live service ([result](#what-i-measured)) |
 | Retried messages do not duplicate results | named queue message, lease, generation-checked final commit | `run-task.test.ts` (concurrent deliveries); duplicate enqueue refused live (`infra/live-checks.sh`) |
 | Timeouts and bounded retries | Valyu 30 s; model 60–350 s by output size; free retries (on 429, 529 or a refused connection): up to 3 attempts, so 2 retries; retries of possibly charged calls up to 2 more, each under a fresh reservation | `valyu-client.test.ts`, `anthropic-client.test.ts`, `run-step.test.ts` |
 | Failed tasks end visibly failed | a closed list of stop reasons, each with one user message; the internal cause is stored, never shown | `run-task.test.ts`, `api-app.test.ts` |
@@ -292,6 +293,15 @@ at its worst case as `possiblyChargedUsd`, so the cap holds under failure (`apps
 20 seeded runs of random faults, never over the cap). At 80% of research's share, optional steps stop and the task
 writes with what it has (`complete_partial`).
 
+**What the cap rests on.** Our own price table: the model's prices and token bound (`MODEL_PRICING` in
+`packages/providers/src/anthropic-client.ts`; the service refuses to start on a `MODEL_ID` it has no prices for)
+and Valyu's per-result prices. Each call reserves its worst case under that table before it starts. If a call is
+ever charged more than it reserved, the whole charge is still counted, the step and the task's cost show the amount
+above (`cost.overChargeUsd`), a warning is logged, and the task makes no optional call after it. Required steps (the writer) and calls already in flight still run
+and could also cost more than they reserved, so the cap can be passed only by what calls cost above their
+reservations, and the task's cost shows that total. In the deployed run, none of the 317 paid calls cost more than it reserved
+<!-- claim: deployed-run-receipts -->.
+
 **Each task stores its own cost** (`cost` in the task view): spent, possibly charged, and line by line: Valyu results
 per dataset at Valyu's own `total_deduction_dollars`; model input, output and thinking tokens at the model's price;
 compute seconds × Cloud Run's per-second rate (an estimate). Every paid step keeps the provider's ID for the call
@@ -304,9 +314,9 @@ compute seconds × Cloud Run's per-second rate (an estimate). Every paid step ke
   task; 0 of 317 paid calls needed a retry <!-- claim: deployed-run-per-task -->.
 - 317 paid calls, each with the provider's own record of it <!-- claim: deployed-run-receipts -->. Valyu dollars
   match Valyu's per-call charge (`total_deduction_dollars`); model tokens match Anthropic's reported usage, priced
-  at list by our code, so the model's dollars are our arithmetic, not Anthropic's. Limit: these are what each provider
+  at list by my code, so the model's dollars are my arithmetic, not Anthropic's. Limit: these are what each provider
   returned per call, not an invoice;
-  compute is our estimate from active seconds at the Cloud Run price, not a bill.
+  compute is my estimate from active seconds at the Cloud Run price, not a bill.
 
 | Service | Expected at take-home volume |
 |---|---|
@@ -342,7 +352,7 @@ claim, so the page makes that one click, not a hunt.
 3. **The research trail.** "How this was researched": the sub-questions, every search with its family and result
    count, empty and failed searches shown apart, the studies set out to find by name and what became of each, and
    the cost line by line. While a task runs, the page shows its five steps (plan, search, select, write, check), how
-   long a report usually takes, and the trail as it grows. Why: the reader can tell "nothing exists" from "we did
+   long a report usually takes, and the trail as it grows. Why: the reader can tell "nothing exists" from "the search did
    not look".
 
 **Checked by code**, a folded section under every report, is the page's own audit: citations that resolve to a stored
@@ -350,12 +360,17 @@ passage, numbers not found in the passage cited (each with why), and sentences t
 record. It opens by itself when anything is flagged. These checks show that a citation points to a stored passage
 and that its numbers appear there; they are not a judgement that the passage supports the sentence.
 
-The question form can also narrow by publication year; we do not count that as a feature.
+The question form can also narrow by publication year; I do not count that as a feature.
 
-**Status updates: polling.** The browser polls our own Next.js route, which forwards to the API. The backend sets
+**Status updates: polling.** The browser polls the site's own Next.js route, which forwards to the API. The backend sets
 the pace (2 s, then 4 s, then 8 s, then stop). Each poll sends the task's last ETag, and a task that has not
 changed answers 304 with no body. Why not a stream: Vercel functions stop at 300 s and a task can run longer, and a
 dropped poll is simply the next poll.
+
+**Open to read, a code to ask.** Anyone can open the home page, the examples, any task page and /evals. Starting a
+task, a simulated fault included, needs the access code, entered once in the question form; a right code sets an
+http-only cookie. Why: each new question spends real money against the day's budget. The check runs before every
+request (`apps/web/proxy.ts`) and again in the route that starts a task.
 
 **Secrets stay on the server.** One file, `apps/web/lib/backend.ts`, reads the backend URL and key; it is marked
 `server-only`, so browser code that imports it fails the build. `check-bundle` runs twice. `verify:clean` builds the
@@ -363,24 +378,24 @@ site with made-up secrets and searches every file the build can serve for them. 
 `infra/site-deploy.sh` searches the live pages and every script they load for the real backend key, access code and
 access cookie (read from Secret Manager, never printed), and fails if one is there.
 
-## How we know it works
+## How I know it works
 
-The headline figures are in [What we measured](#what-we-measured), each with its limit. One more: of the 18 expected
+The headline figures are in [What I measured](#what-i-measured), each with its limit. One more: of the 18 expected
 studies among the held-out reports' sources, the reports cite 17 <!-- claim: heldout-studies-cited -->, which says a
 report used the study, not that it described it correctly; the readers cover that sentence by sentence.
 
-The question set is 41 questions written by us, mostly biomedical: 28 for development and 13 held out until the
+The question set is 41 questions I wrote, mostly biomedical: 28 for development and 13 held out until the
 pipeline was pinned <!-- claim: question-set -->. The readers are a model, shown each cited passage and the source's
 title, venue and year. Every run's files are committed, and every
 number in this README is rebuilt from them by one command ([raw data](docs/evaluation.md#raw-data)). The full
 account, with each limit beside its number, is in [docs/evaluation.md](docs/evaluation.md); the same figures are on
 the site's [/evals page](https://passage-tau-nine.vercel.app/evals).
 
-**A reference point: Valyu DeepResearch** (`fast`), run on the same 13 held-out questions; it wrote no part of our
+**A reference point: Valyu DeepResearch** (`fast`), run on the same 13 held-out questions; it wrote no part of my
 reports. Its reports are stronger in shape: the title states the finding, most carry a table, results come with
 denominators, and every source has an excerpt <!-- claim: deepresearch-shape -->. Expected studies cited in the
-report, of 18: theirs 12 <!-- claim: deepresearch-heldout -->, ours the 17 above; one
-run each, our scorer ([per measure](docs/evaluation.md#a-reference-point-valyu-deepresearch)).
+report, of 18: theirs 12 <!-- claim: deepresearch-heldout -->, mine the 17 above; one
+run each, my scorer ([per measure](docs/evaluation.md#a-reference-point-valyu-deepresearch)).
 
 ## Task 3: scaling to 10x and 100x
 
@@ -390,19 +405,19 @@ deployed-run-per-task -->. The rest is arithmetic <!-- claim: scaling-arithmetic
 
 | Busiest hour | 1x | 10x | 100x | Limit today |
 |---|---|---|---|---|
-| Tasks running at once | 0.4 | 4.2 | 42 | 4 (our queue), on purpose |
+| Tasks running at once | 0.4 | 4.2 | 42 | 4 (the queue's limit), on purpose |
 | Vercel function calls a month | 0.08M | 0.8M | 8M | 1M on Hobby: near 12x, counting the page and API requests a task makes¹ |
 | Tasks admitted at once by the day budget | 0.4 | 4.3 | 43 | 12, because admission reserves the full $0.40 |
-| Model tokens a minute | ~1% | ~10% | ~100% | Anthropic's limits on our key: 2M input, 400k output tokens a minute (read 12 Dec); 4 tasks at once used about 10% |
+| Model tokens a minute | ~1% | ~10% | ~100% | Anthropic's limits on the service's key: 2M input, 400k output tokens a minute (read 12 Dec); 4 tasks at once used about 10% |
 | Valyu searches a day | 1,200 | 12,000 | 120,000 | the key's plan |
 | Writes a second to the one daily-budget document | 0.01 | 0.1 | 1.1 | contention near 1 a second |
 
 ¹ If the access-code check, which runs before every request, is also billed as a function call, the limit comes
-near 6x. Vercel's documentation does not say, and we did not measure it.
+near 6x. Vercel's documentation does not say, and I did not measure it.
 
 **What breaks first, in order:**
 1. **The $5 day cap**, already at 1x: a guard for a public demo. In a product it is a budget per customer.
-2. **Our queue's 4 at once, near 10x.** Tasks wait; they do not fail.
+2. **The queue's 4 at once, near 10x.** Tasks wait; they do not fail.
 3. **The browsers, near 12x¹.** Polling through Vercel passes Hobby's call allowance. A 304 on a running task still costs one Firestore
    read to compare versions. Fix: a few-second in-memory version cache per api instance, then server-sent events
    fed by a Firestore listener, and webhooks for API clients (Valyu's own
@@ -436,14 +451,14 @@ and 0 of 317 paid calls needed a retry <!-- claim: deployed-run-per-task -->, at
 
 **Implemented: named-study search**, behind one switch (`FOLLOW_UP_ARM`). The system searches by name for the
 specific studies a question turns on: the ones the plan expects, and the ones the first round's sources mention but
-we do not hold. A name is accepted only if it appears in a passage we hold (or the plan named it); at most 3
+the task does not hold. A name is accepted only if it appears in a passage the task holds (or the plan named it); at most 3
 follow-ups. The switch also hands the found studies, with their sources, to the writer, so each found study with a
 result gets a row in the key-studies table; with the switch off, the writer gets no names.
 
-**Before and after** across the held-out questions: the first table under [What we measured](#what-we-measured),
+**Before and after** across the held-out questions: the first table under [What I measured](#what-i-measured),
 where "Pipeline without named-study search" is the switch off and "Same number of extra ordinary searches" is the
 control. The control shows that much of the gain comes simply from searching more. With 18 studies, the intervals of "on" and the control
-overlap, so we cannot say how much more searching by name adds.
+overlap, so I cannot say how much more searching by name adds.
 
 **One question, before and after.** Chosen by a rule committed before any per-question result was looked at: the
 first held-out question, in id order, where the switch found an expected study that "off" missed; and, as the
@@ -468,7 +483,7 @@ missed the Broad Institute patent (1 of 2), while "off" found both with ordinary
 looks for papers and trials, not patents, and its name query adds the word "trial" even to a paper: known faults
 ([both questions in full](docs/experiments.md#the-before-and-after-example-in-full)).
 
-**Techniques we explored.** Each rule was written before its run. The six that matter most; the rest, with their
+**Techniques I explored.** Each rule was written before its run. The six that matter most; the rest, with their
 rules and runs, are in [docs/experiments.md](docs/experiments.md).
 
 | Tried | Result | Kept? |
@@ -476,13 +491,13 @@ rules and runs, are in [docs/experiments.md](docs/experiments.md).
 | An agent loop in place of the fixed pipeline | tied on the held-out set <!-- claim: heldout-retrieval -->; on the tuning set kept 14 to 18 of 25 key studies against the pipeline's 17 to 18 <!-- claim: tuning-e10 -->; on a tuning run it wrote a report about another drug for an invented one (an observation) | no |
 | Source families fixed in code, not chosen by the model | key studies kept of 50: 12 when the model chose, 16 fixed by code <!-- claim: tuning-e3-e12 --> | yes, as the base design |
 | Deeper searches (up to 3 times the results) | 11 of 17 key studies and 9 of 11 landmarks, the same as today <!-- claim: tuning-e18 --> | no |
-| The trial's own paper in full through Valyu Contents | for main papers in paywalled journals, Contents returned the abstract, which we already held | no |
-| A report shape a scientist reads first: headline, answer, key-studies table | first test 54% supported against 78% for the old, partly a fault in our own instrument; after two fixes, 89% against 88% <!-- claim: writer-first-w4, writer-full-set --> | yes, at about twice the writing cost |
+| The trial's own paper in full through Valyu Contents | for main papers in paywalled journals, Contents returned the abstract, which the pipeline already held | no |
+| A report shape a scientist reads first: headline, answer, key-studies table | first test 54% supported against 78% for the old, partly a fault in my own instrument; after two fixes, 89% against 88% <!-- claim: writer-first-w4, writer-full-set --> | yes, at about twice the writing cost |
 | Telling a study's own report from a source that only names it | on the held-out check, 16 of 16 "found" labels on expected studies rest on a source carrying that study's ID (its registration number, DOI, PMID, arXiv ID or patent number, as the question set's answer key gives it; checked independently of the pipeline's own-report rule), against 1 of 17 resting on another work before <!-- claim: heldout-w10 --> | yes |
 
-**What we would try next:** a named-study query worded for what the study is (trial, paper or patent); a plan cache,
+**What I would try next:** a named-study query worded for what the study is (trial, paper or patent); a plan cache,
 so a repeat question runs the same searches and run-to-run variance falls; and choosing which passages of a long
-source reach the writer by content rather than position ([more](docs/experiments.md#what-we-would-try-next)).
+source reach the writer by content rather than position ([more](docs/experiments.md#what-i-would-try-next)).
 
 ## Example output
 
@@ -532,10 +547,12 @@ pnpm test:store                               # store, worker and API tests on t
 pnpm verify:clean                             # a fresh clone of HEAD: install, typecheck, lint, every test, bundle check (see below)
 ```
 
-`pnpm verify:clean` clones the commit to a temporary folder and runs a frozen install, the typecheck of every
+`pnpm verify:clean` clones the commit to a temporary folder and runs that commit's own `scripts/verify-clean.mjs`
+there, so the result reflects the checks as they stood at that commit. That is a frozen install, the typecheck of every
 package, lint, every test (the workspace's with the Firestore emulator, and the website's under its own config,
-counted apart), and the website's bundle check. It prints one PASS or FAIL line with each count. Both deploy scripts
-refuse a commit without a passing record. The browser tests (`pnpm --filter web e2e`; install Chromium once with
+counted apart), and the website's bundle check. It prints one PASS or FAIL line with each count. `deploy.sh` and
+`site-deploy.sh` deploy only a commit with a passing record made by that commit's own checker (the record stores
+the checker file's git hash); otherwise they run the check first. The browser tests (`pnpm --filter web e2e`; install Chromium once with
 `pnpm --filter web exec playwright install chromium`) are not part of it: they need two fixed ports, so they are run
 by hand.
 
@@ -559,7 +576,7 @@ As the deploy scripts set them; a local run reads `.env` or the defaults.
 | `GOOGLE_CLOUD_PROJECT`, `GIT_COMMIT` | api, worker | the project; the commit `/health` reports |
 | `PORT` | api, worker | set by Cloud Run |
 | `BACKEND_URL`, `BACKEND_API_KEY`, `SITE_ACCESS_CODE` | Vercel, server only (sensitive) | the API, its web key, the access code |
-| `SITE_GATE` | Vercel | `all` (every page asks for the access code); `submit` and `off` are the other modes |
+| `SITE_GATE` | Vercel | `submit` (reading is open; starting a task needs the access code); `all` (every page asks for it) and `off` are the other modes |
 | `EXAMPLE_TASK_IDS` | Vercel | the finished tasks on the home page |
 
 Vercel's variables are set by `infra/vercel-env.sh`.
@@ -594,7 +611,7 @@ Also: `apps/web/lib/backend.ts` (the only file with the backend key), `apps/web/
 **The three a user is most likely to meet**
 - **The same question can give a different report on another run.** A key study was kept in one repeat and not
   another 10 times in 58 chances on the development questions <!-- claim: tuning-variance -->; the two example sets
-  above show it. A plan cache is the next thing we would try.
+  above show it. A plan cache is the next thing I would try.
 - **A named study is found only if the model recalls its paper's title.** A wrong title means "not found", which the
   gaps section shows (LK-99, one run each way). A study the model gives no title for (often an author-style name)
   gets no title search, and a web copy of its paper is not recognised as its own report.
@@ -620,7 +637,7 @@ Also: `apps/web/lib/backend.ts` (the only file with the backend key), `apps/web/
   80 characters.
 
 **How it was evaluated**
-- 41 questions written by us, mostly biomedical; the blind readers are a model, not people.
+- 41 questions I wrote, mostly biomedical; the blind readers are a model, not people.
 - The held-out set is no longer unseen: its tallies informed three later fixes, so every later figure on it is
   labelled a check ([details](docs/evaluation.md#checks-after-changes-these-results-suggested)).
 - A single run's number-flag count decides nothing: identical runs gave 1 and 13 <!-- claim: writer-flag-variance -->.

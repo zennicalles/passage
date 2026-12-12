@@ -52,7 +52,7 @@ export function CostLines({ task, bare = false }: { task: TaskView; bare?: boole
                     {w.label}{l.estimated && <span className="text-muted"> (estimated)</span>}
                     {l.detail && l.kind.startsWith('model_') && <span className="block font-mono text-xs text-muted">{l.detail}</span>}
                   </th>
-                  <td className="whitespace-nowrap py-1.5 pr-3 text-right font-mono">{l.units.toLocaleString('en-GB')} <span className="font-sans text-xs text-muted">{w.unit}</span></td>
+                  <td className="whitespace-nowrap py-1.5 pr-3 text-right font-mono">{l.units.toLocaleString('en-GB')} <span className="font-sans text-xs text-muted">{l.units === 1 ? w.unit.replace(/s$/, '') : w.unit}</span></td>
                   <td className="whitespace-nowrap py-1.5 pr-3 text-right font-mono text-xs text-muted">{per}</td>
                   <td className="whitespace-nowrap py-1.5 text-right font-mono">{formatUsd(l.usd)}</td>
                 </tr>
@@ -71,6 +71,15 @@ export function CostLines({ task, bare = false }: { task: TaskView; bare?: boole
         Search is Valyu’s own charge for each result; model cost is tokens times the published price.
         {anyEstimated && ' Worker time is estimated from the seconds the worker ran and the cloud’s published rate.'}
       </p>
+      {/* Absent unless a price or a bound in the code was wrong. It totals every call that cost more than it reserved:
+          after the first, optional spending stops, but the writer and calls already running can still add to it. */}
+      {task.cost.overChargeUsd !== undefined && task.cost.overChargeUsd > 0 && (
+        <p data-over-charge className="mt-2 text-xs text-ink">
+          <span aria-hidden className="alert-dot" />
+          Calls cost {formatUsd(task.cost.overChargeUsd)} more than the task had set aside for them. That is included in the
+          total above, and the task stopped any optional spending after the first.
+        </p>
+      )}
     </Wrap>
   );
 }

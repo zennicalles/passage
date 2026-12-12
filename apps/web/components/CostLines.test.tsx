@@ -23,6 +23,14 @@ describe('cost lines', () => {
     expect(out).toContain('$0.0000253 per second');
     expect(out).toContain('Total');
     expect(out).not.toMatch(/undefined|NaN/);
+    expect(out).toContain('1 result $0.003'); // one of a thing is singular
+    expect(out).not.toMatch(/\b1 results\b/);
+  });
+  it('says so when a call cost more than the task set aside for it, and only then', () => {
+    const done = viewAt(task, 10 * TICK, TICK);
+    expect(renderToStaticMarkup(<CostLines task={done} />)).not.toContain('data-over-charge');
+    const over = { ...done, cost: { ...done.cost, overChargeUsd: 0.0123 } };
+    expect(text(<CostLines task={over} />)).toContain('Calls cost $0.012 more than the task had set aside for them. That is included in the total above, and the task stopped any optional spending after the first.');
   });
   it('a running task shows no line-by-line cost', () => {
     expect(renderToStaticMarkup(<CostLines task={viewAt(task, 3 * TICK, TICK)} />)).toBe('');

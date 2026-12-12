@@ -17,6 +17,10 @@ describe('refusal messages', () => {
     refuse({ code: 'daily_cap_reached', message: 'cap' });
     expect(await ask()).toEqual({ ok: false, message: "Today's research budget is used up. Please try again tomorrow." });
   });
+  it('asks for the code again when the server refuses a question for want of it', async () => {
+    refuse({ code: 'access_required', message: 'Asking a question needs the access code that came with the link to this site.' }, 401);
+    expect(await ask()).toEqual({ ok: false, message: 'Asking a question needs the access code that came with the link to this site.', needsCode: true });
+  });
   it('keeps short waits in minutes', () => {
     expect(aboutWait(60)).toBe('1 min');
     expect(aboutWait(89 * 60)).toBe('89 min');

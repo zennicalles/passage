@@ -77,9 +77,13 @@ export function safeNext(next: string | null | undefined): string {
   return next && next.startsWith('/') && !next.startsWith('//') && !next.startsWith('/\\') ? next : '/';
 }
 
-export function accessRequired(): Response {
+/** The 401 for a request without access, worded for what was refused: asking a question, or the site itself. */
+export function accessRequired(need: AccessNeed = 'read'): Response {
+  const message = need === 'submit'
+    ? 'Asking a question needs the access code that came with the link to this site.'
+    : 'This site is a private preview. Enter the access code first.';
   return Response.json(
-    { error: { code: 'access_required', message: 'This site is a private preview. Enter the access code first.' } },
+    { error: { code: 'access_required', message } },
     { status: 401, headers: { 'cache-control': 'no-store' } },
   );
 }
@@ -87,5 +91,5 @@ export function accessRequired(): Response {
 /** For route handlers: a 401 response when the request lacks access, else null. */
 export function guard(request: Request, need: AccessNeed): Response | null {
   const cookie = request.headers.get('cookie')?.split(/;\s*/).find((c) => c.startsWith(`${ACCESS_COOKIE}=`))?.slice(ACCESS_COOKIE.length + 1);
-  return hasAccess(cookie, need) ? null : accessRequired();
+  return hasAccess(cookie, need) ? null : accessRequired(need);
 }

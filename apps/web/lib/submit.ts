@@ -1,7 +1,7 @@
 // Sends a question to our server route and turns every outcome into either a task id or a message for the user.
 import type { ApiErrorBody, CreateTaskRequest, TaskSummary } from './contract';
 
-export type SubmitResult = { ok: true; task: TaskSummary } | { ok: false; message: string };
+export type SubmitResult = { ok: true; task: TaskSummary } | { ok: false; message: string; needsCode?: true };
 
 const MESSAGES: Record<string, string> = {
   daily_cap_reached: "Today's research budget is used up. Please try again tomorrow.",
@@ -33,6 +33,8 @@ export async function submitQuestion(request: CreateTaskRequest, idempotencyKey:
   if (error.code === 'daily_cap_reached' && error.retryAfterSeconds) {
     return { ok: false, message: `Today's research budget is used up. It resets in about ${aboutWait(error.retryAfterSeconds)}.` };
   }
+  // The code this browser gave is no longer good (it was changed): the form asks for it again.
+  if (error.code === 'access_required') return { ok: false, message: error.message, needsCode: true };
   const wait = error.retryAfterSeconds ? ` (about ${aboutWait(error.retryAfterSeconds)})` : '';
   return { ok: false, message: `${MESSAGES[error.code] ?? error.message}${wait}` };
 }

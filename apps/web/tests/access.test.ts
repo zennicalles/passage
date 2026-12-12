@@ -51,7 +51,10 @@ describe('mode all', () => {
     for (const [path, method] of [['/api/tasks', 'POST'], ['/api/tasks', 'GET'], ['/api/tasks/abc', 'GET']] as const) {
       const res = proxy(req(path, { method }));
       expect(res.status, `${method} ${path}`).toBe(401);
-      expect((await res.json()).error.code).toBe('access_required');
+      const { error } = await res.json();
+      expect(error.code).toBe('access_required');
+      // A locked site says so; asking a question says that is what needs the code.
+      expect(error.message).toBe(method === 'POST' ? 'Asking a question needs the access code that came with the link to this site.' : 'This site is a private preview. Enter the access code first.');
     }
     expect((await postTask(req('/api/tasks', { method: 'POST' }))).status).toBe(401);
     expect((await getTasks(req('/api/tasks'))).status).toBe(401);
@@ -119,8 +122,13 @@ describe('mode submit', () => {
     for (const path of ['/', '/t/sample-pcsk9', '/evals', '/api/tasks/abc']) {
       expect(proxy(req(path)).headers.get('x-middleware-next'), path).toBe('1');
     }
-    expect(proxy(req('/api/tasks', { method: 'POST' })).status).toBe(401);
-    expect((await postTask(req('/api/tasks', { method: 'POST' }))).status).toBe(401);
+    const refused = proxy(req('/api/tasks', { method: 'POST' }));
+    expect(refused.status).toBe(401);
+    // The site is open to read, so the refusal never calls it private.
+    expect((await refused.json()).error.message).toBe('Asking a question needs the access code that came with the link to this site.');
+    const fromRoute = await postTask(req('/api/tasks', { method: 'POST' }));
+    expect(fromRoute.status).toBe(401);
+    expect((await fromRoute.json()).error.message).not.toContain('private');
     const cookie = await goodCookie();
     expect(proxy(req('/api/tasks', { method: 'POST', cookie })).headers.get('x-middleware-next')).toBe('1');
   });

@@ -12,7 +12,7 @@ export function proxy(request: NextRequest) {
   const cookie = request.cookies.get(ACCESS_COOKIE)?.value;
   const startsTask = pathname === '/api/tasks' && request.method === 'POST';
   if (hasAccess(cookie, startsTask ? 'submit' : 'read')) return NextResponse.next();
-  if (pathname.startsWith('/api/')) return accessRequired();
+  if (pathname.startsWith('/api/')) return accessRequired(startsTask ? 'submit' : 'read');
   const to = new URL('/access', request.url);
   to.searchParams.set('next', pathname + search);
   return NextResponse.redirect(to, 307);

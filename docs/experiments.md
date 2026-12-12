@@ -1,4 +1,4 @@
-# What we tried
+# What I tried
 
 Each technique was measured under a rule written before its run. The full records, rule first, are in
 `packages/research/experiments/INDEX.md` (retrieval, entries E1 to E22) and
@@ -40,7 +40,7 @@ both with ordinary searches (2 of 2, $0.055, 20 s); the control found 1 of 2.
 | Deeper searches, up to 3 times the results (E18) | 11 of 17 key studies and 9 of 11 landmarks, the same as today <!-- claim: tuning-e18 --> | no |
 | A second wording per search, for steadier repeats (E19) | worse of two repeats 13 of 22 either way <!-- claim: tuning-e19 --> | no |
 | Patent search by titles the model recalls (E16) | 0 of the question's 3 key patents with it or without it; the recalled titles were wrong <!-- claim: tuning-e16 --> | no |
-| The trial's own paper in full through Valyu Contents (E17) | for main papers in paywalled journals, Contents returned the abstract, which we already held; full text came back only for some open papers, mostly secondary analyses | no |
+| The trial's own paper in full through Valyu Contents (E17) | for main papers in paywalled journals, Contents returned the abstract, which the pipeline already held; full text came back only for some open papers, mostly secondary analyses | no |
 | Named-study search in preprints, keeping every result (E20) | 25 sources kept from those searches on 4 tuning questions, no more named studies found <!-- claim: retrieval-preprints --> | no |
 | The same, by title or arXiv ID only where the plan searches preprints, keeping only the study itself (E20b) | 6 searches, 3 sources kept, none lost, no expected record changed; no gain on tuning, so it rests on a direct probe and one live example <!-- claim: retrieval-preprints --> | yes |
 | The title comparison reads through LaTeX, tags and dashes; a correction notice is never the paper (E21) | 0 of 2,095 title decisions change on the 20 saved tuning runs <!-- claim: retrieval-e21 --> | yes |
@@ -59,7 +59,7 @@ papers with their own queries.
 
 | Tried | Result | Kept? |
 |---|---|---|
-| A report shape a scientist reads first: headline, answer, key-studies table | first test 54% supported against 78% for the old, partly a fault in our own instrument; after two fixes, 89% against 88% <!-- claim: writer-first-w4, writer-full-set --> ([the story](evaluation.md#the-report-shape-and-a-fault-in-our-own-instrument)) | yes, at about twice the writing cost |
+| A report shape a scientist reads first: headline, answer, key-studies table | first test 54% supported against 78% for the old, partly a fault in my own instrument; after two fixes, 89% against 88% <!-- claim: writer-first-w4, writer-full-set --> ([the story](evaluation.md#the-report-shape-and-a-fault-in-my-own-instrument)) | yes, at about twice the writing cost |
 | Key-studies table rules: a row for each found named study, trials first, plain labels outside medicine (W7) | on ten tuning questions: found named studies the report cites 15 to 19 of 25; numbers not found 16 to 5; re-asks 4 to 3 of 10; empty cells on the five questions outside drug trials 6 to 0; cells supported 63 of 70 (90%) to 60 of 64 (94%), ranges overlapping, so no loss rather than a gain <!-- claim: writer-w7 --> | yes |
 | A rule to cite a study's own source first (part of W7) | on the held-out checks, rows citing a review went from 8 of 62 to 7 of 34 <!-- claim: heldout-after-table-fix -->; the one writer slip is gone, and in every other row no passage of the study's own that reached the writer stated the result, so the rule had nothing to act on | kept, with the table rules |
 | A found named study's sources kept ahead when the writer's input is cut: after trial-linked papers, at most 30% of the input, records and papers before web pages (W8) | two runs on six tuning questions: found named studies cited 21 against 17, and 20 against 16, of 23; numbers found in no cited passage and not a trial's name 4 against 10 over both runs; re-asks 3 against 6 of 12 <!-- claim: writer-w8 -->. See the note below | yes |
@@ -91,7 +91,7 @@ times as much, takes about twice as long, and at the shipped output limit was cu
 larger model is the fastest and costs about twelve times as much. Limit: three questions and part of each report, so
 this is a lean, not a ranking.
 
-## What we would try next
+## What I would try next
 
 - A named-study query worded for what the study is: trial, paper or patent.
 - A hybrid: the plan, then a loop that knows the user's names.
