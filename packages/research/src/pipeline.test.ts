@@ -1,9 +1,9 @@
 import { createScriptedModel, type ScriptedReply } from '@research-service/providers/testing';
 import { NamedStudy, PipelineStop, ProviderFailure, Report, Source, type ModelRequest, type SearchRecord, type SourceFamily } from '@research-service/shared';
 import { describe, expect, it } from 'vitest';
-import { GAP_SYSTEM, PLANNER_SYSTEM, PLANNER_SYSTEM_STUDIES, PLANNER_SYSTEM_STUDY_TITLES, TITLE_SYSTEM } from './prompts.ts';
+import { GAP_SYSTEM, PLANNER_SYSTEM, PLANNER_SYSTEM_STUDIES, PLANNER_SYSTEM_STUDY_TITLES, TITLE_SYSTEM, VARIANT_SYSTEM } from './prompts.ts';
 import { WRITER_SYSTEM } from './write-prompts.ts';
-import { CUT_OFF_PROBLEM, acceptNames, fixFamilies, isBlog, namedStudyTrail, readPlan, readStudies, readTitles, searchStatus, type Plan } from './pipeline.ts';
+import { CUT_OFF_PROBLEM, acceptNames, fixFamilies, isBlog, namedStudyTrail, readPlan, readStudies, readTitles, readVariants, searchStatus, type Plan } from './pipeline.ts';
 import { runPipelineInMemory, runRetrieval } from './retrieval.ts';
 import { fakeValyu } from './test-support/fake-valyu.ts';
 import { fixtureIndex } from './test-support/fixtures.ts';
@@ -477,6 +477,37 @@ describe('E12: the planner names the studies it expects', () => {
       { name: 'IMAGINED', origin: 'follow_up', namedIn: ['P9'], searchIds: [], status: 'not_searched', sourceIds: [], reason: 'not_in_passage' },
     ]);
     for (const n of trail) expect(() => NamedStudy.parse(n)).not.toThrow();
+  });
+
+  it('E19: each planned papers, trials or patents search gets a second wording; web and named-study searches do not', async () => {
+    const run = async (queryVariants: boolean) => {
+      const m = createScriptedModel((request) => {
+        if (request.system === PLANNER_SYSTEM_STUDIES) return { json: q2Plan({ expectedStudies: [{ name: 'DELIVER', query: 'DELIVER dapagliflozin heart failure' }] }) };
+        if (request.system === TITLE_SYSTEM) return { json: { titles: [] } };
+        if (request.system === VARIANT_SYSTEM) {
+          const { queries } = JSON.parse(request.prompt) as { queries: string[] };
+          return { json: { variants: queries.map((q) => ({ query: q, variant: `reworded ${q}`.split(' ').slice(0, 8).join(' ') })) } };
+        }
+        throw new Error('unknown step');
+      });
+      const r = await runRetrieval(QUESTION, {}, { arm: 'off', valyu: fakeValyu(), model: m, clock: noWait, research: { namedStudies: true, queryVariants } });
+      return { r, asked: m.calls.map((c) => c.system) };
+    };
+    const off = await run(false);
+    expect(off.asked).not.toContain(VARIANT_SYSTEM);
+    const on = await run(true);
+    expect(on.asked).toContain(VARIANT_SYSTEM);
+    const variants = on.r.plan.searches.filter((s) => s.variant);
+    const base = on.r.plan.searches.filter((s) => !s.study && !s.variant && s.family !== 'web');
+    expect(variants.length).toBe(new Set(base.map((s) => s.query)).size);
+    expect(variants.every((s) => s.query.startsWith('reworded') && s.family !== 'web')).toBe(true);
+    expect(on.r.plan.searches.filter((s) => !s.variant)).toEqual(off.r.plan.searches);
+    expect(on.r.plan.searches.length).toBeLessThanOrEqual(21);
+  });
+
+  it('readVariants keeps 3 to 10 words, different from the query, for asked queries only', () => {
+    const text = JSON.stringify({ variants: [{ query: 'SGLT2 heart failure', variant: 'sodium glucose cotransporter 2 inhibitor cardiac failure' }, { query: 'SGLT2 heart failure', variant: 'second answer ignored here' }, { query: 'other', variant: 'not an asked query at all' }, { query: 'too short', variant: 'two words' }, { query: 'same words here', variant: 'Same Words Here' }] });
+    expect([...readVariants(text, ['SGLT2 heart failure', 'too short', 'same words here']).entries()]).toEqual([['SGLT2 heart failure', 'sodium glucose cotransporter 2 inhibitor cardiac failure']]);
   });
 
   it('readTitles keeps titles of 4 words or more for names that were asked about, matched loosely', () => {

@@ -162,8 +162,7 @@ describe.skipIf(!emulator)('API', { timeout: 30_000 }, () => {
     const { task } = (await (await on.post({ question: QUESTION, options: { simulateFailure: 'no_sources' } })).json()) as { task: TaskSummary };
     await on.idle();
     const view = (await (await on.call(`/tasks/${task.id}`)).json()) as TaskView;
-    expect(view).toMatchObject({ status: 'failed', outcome: 'no_sources', simulated: true, error: { reason: 'no_sources' } });
-    expect(view.error!.message.startsWith('Simulated: ')).toBe(true);
+    expect(view).toMatchObject({ status: 'completed', outcome: 'no_evidence', simulated: true, sources: [] });
     expect(on.fake.calls).toHaveLength(0);
   });
 

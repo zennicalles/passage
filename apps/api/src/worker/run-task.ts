@@ -25,6 +25,7 @@ import {
   type SearchRecord,
   type ValyuClient,
 } from '@research-service/shared';
+import { noEvidenceReport } from '@research-service/research';
 import { createFirestoreLedger } from '../store/ledger.ts';
 import { COMPUTE_USD_PER_SECOND, LeaseLost, type Store } from '../store/store.ts';
 
@@ -156,6 +157,22 @@ export async function runTask(deps: WorkerDeps, taskId: string): Promise<RunAnsw
   // A simulated failure runs through the real queue and worker but makes no paid call. A simulated crash runs the
   // task for real and kills the first attempt part-way.
   const simulate = task.options.simulateFailure;
+  // 'no_sources' shows the "Nothing found" result (item 22): completed, no_evidence, written by code, no paid call.
+  if (simulate === 'no_sources') {
+    const result = noEvidenceReport({ question: task.question, searches: [], searchedAt: new Date(clock.now()).toISOString(), notMentioned: [], simulated: true });
+    try {
+      await store.finish(taskId, generation, {
+        outcome: result.outcome,
+        result: { report: result.report, sources: result.sources, sentences: result.sentences, headings: result.headings },
+        computeUsd: computeUsd(),
+        activeMsDelta: takeActiveMs(),
+      });
+      return { status: 200, outcome: result.outcome };
+    } catch (error) {
+      if (error instanceof LeaseLost) return { status: 503, retryAfterSeconds: 30, outcome: 'lease_lost' };
+      throw error;
+    }
+  }
   if (simulate && simulate !== 'worker_crash') return finishFailed(simulate);
   if (simulate === 'worker_crash' && generation === 1) {
     faults = crashOnSecondPaidCall(faults, deps.hardExit ?? (() => process.exit(1)));

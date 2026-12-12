@@ -11,7 +11,7 @@ const SIMULATE_OPTIONS: { value: '' | SimulatedFailure; label: string }[] = [
   { value: '', label: 'No — run normally' },
   { value: 'provider_error', label: 'Search provider keeps failing' },
   { value: 'timeout', label: 'Task runs out of time' },
-  { value: 'no_sources', label: 'No usable sources found' },
+  { value: 'no_sources', label: 'Nothing found (a completed result, not a failure)' },
   { value: 'worker_crash', label: 'Worker crashes mid-task (it should recover)' },
 ];
 

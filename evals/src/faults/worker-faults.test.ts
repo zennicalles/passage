@@ -149,7 +149,19 @@ describe.skipIf(!emulator)('fault rows that need the worker, on research\'s real
     expect(TaskView.safeParse(await store.getTask(taskId)).success).toBe(true);
   });
 
-  it.each(['provider_error', 'timeout', 'no_sources'] as const)('simulateFailure %s: ends visibly failed, marked simulated, with no paid call', async (reason) => {
+  it('simulateFailure no_sources: shows the "Nothing found" result, completed and marked simulated, with no paid call (item 22)', async () => {
+    const { store, deps, fake, model } = await setup();
+    const created = await store.createTask({ clientId: 'evals', idempotencyKey: randomUUID(), question: QUESTION, options: { simulateFailure: 'no_sources' } });
+    if (created.kind !== 'created') throw new Error(created.kind);
+    expect(await runTask(deps, created.task.id)).toEqual({ status: 200, outcome: 'no_evidence' });
+    const view = await store.getTask(created.task.id);
+    expect(TaskView.safeParse(view).success).toBe(true);
+    expect(view).toMatchObject({ status: 'completed', outcome: 'no_evidence', simulated: true, sources: [] });
+    expect(view!.report!.markdown.length).toBeGreaterThan(0);
+    expect([fake.calls.length, model.calls.length]).toEqual([0, 0]);
+  });
+
+  it.each(['provider_error', 'timeout'] as const)('simulateFailure %s: ends visibly failed, marked simulated, with no paid call', async (reason) => {
     const { store, deps, fake, model } = await setup();
     const created = await store.createTask({ clientId: 'evals', idempotencyKey: randomUUID(), question: QUESTION, options: { simulateFailure: reason } });
     if (created.kind !== 'created') throw new Error(created.kind);

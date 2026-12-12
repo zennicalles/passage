@@ -5,7 +5,7 @@
 // Writes the run folder (run-folder.ts): questions/<id>.r<n>.json, run.json, and per arm the full retrieval ledger in
 // .private/ledgers/<id>.<arm>.r<n>.json (git-ignored), so a writer can be replayed on the same evidence at no Valyu cost.
 // Then passes every row through the table gate (gate.ts) and writes retrieval.json and gate.json.
-// Money: stops before a question if the run's live spend has passed $5 Valyu or $15 model (the eval run caps), and
+// Money: stops at the first out-of-credit answer (402), and before a question if the run's live spend has passed $5 Valyu or $15 model (the eval run caps), and
 // appends each arm's live spend to runs/valyu-spend.jsonl and runs/spend.jsonl.
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -86,10 +86,12 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const spent = () => ({ valyu: run.valyu.liveSpentUsd, model: run.model.liveSpentUsd + converseUsd });
 
   const results: QuestionArms[] = [];
+  let outOfCredit = false; // the key's balance cannot be read: the first 402 stops the whole run
   const queue = [...questions];
   const worker = async () => {
     for (let q = queue.shift(); q; q = queue.shift()) {
       const s = spent();
+      if (outOfCredit) return;
       if (s.valyu > CAPS_USD.valyu || s.model > CAPS_USD.model) { console.log(`stopped before ${q.id}: run cap reached`); return; }
       const before = spent();
       const r = await runQuestionArms(q, {
@@ -105,6 +107,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
         appendFileSync(join(RUNS, 'valyu-spend.jsonl'), JSON.stringify({ at, script: 'arms-run', label: `${runId} ${q.id}`, costUsd: after.valyu - before.valyu }) + '\n');
         appendFileSync(join(RUNS, 'spend.jsonl'), JSON.stringify({ at, script: 'arms-run', label: `${runId} ${q.id}`, costUsd: after.model - before.model }) + '\n');
       }
+      if (Object.values(r.errors).some((e) => /out_of_credit|\b402\b/i.test(String(e)))) { outOfCredit = true; console.log(`OUT OF CREDIT at ${q.id}: stopping the run`); }
       run.saveQuestion(r, repeat);
       results.push(r);
       const line = arms.map((a) => r.arms[a] ? `${a} ${r.arms[a]!.found.length}/${r.arms[a]!.total}` : `${a} FAILED`).join('  ');

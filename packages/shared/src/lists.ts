@@ -35,8 +35,9 @@ export type FailedReason = z.infer<typeof FailedReason>;
 
 /** The failures a caller may ask the server to simulate (only when the server allows it). */
 /**
- * Failures a caller can ask for, honoured only when the server allows it. The first three end the task with that
- * reason before any paid call. `worker_crash` (Part 0 item 19) hard-kills the worker process mid-task on its first
+ * Failures a caller can ask for, honoured only when the server allows it, all with no paid call except
+ * worker_crash. `provider_error` and `timeout` end the task failed with that reason. `no_sources` (name kept for
+ * compatibility) shows the "Nothing found" result instead: completed, outcome no_evidence (item 22). `worker_crash` (Part 0 item 19) hard-kills the worker process mid-task on its first
  * attempt, after one paid step is saved and while the next is in flight; the task should then finish on a retry.
  */
 export const SimulatedFailure = z.enum(['provider_error', 'timeout', 'no_sources', 'worker_crash']);

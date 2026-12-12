@@ -39,6 +39,7 @@ trial account). Run 0 below used Gemini (`gemini-3.8-flash`), which is no longer
 | planner naming studies with paper titles | `a6ac7aa2d664` | E15 arm (not kept) |
 | named studies' paper titles, separate call | `6c7e8a0a7470` | E15c (measured as `TITLE_SYSTEM` in `runs/e15b/replay.ts`, same text and schema); product from 12 Dec |
 | named patents by title | `f9d184f2586a` | E16 arm (not kept; code in 12c798b, removed after) |
+| query variants | `3c0d6de70a5b` | E19 arm |
 | loop (E10 arms B and C) | `be58e9c97471` | E10 arms |
 
 ## Planned (rules fixed before running; list and order decided 12 Dec)
@@ -81,6 +82,50 @@ source, which is where the new ones sat. The writing side will keep a trial's ow
 rerun the same 8 runs (the passages are kept in `runs/e17/`, so nothing is read again). Seen on the way: the paper
 linked to a trial that we hold is usually a secondary analysis (a kidney subgroup, a mortality re-adjudication), not
 the trial's main paper; only 5 of the 13 papers read came back as full text.
+
+**E18. Depth: results per search, by family (rule fixed 13 Dec, before any run).** Today a planned search asks
+for papers 5, web 5, trials 3, patents 3 results. Measured from the saved runs, a result costs papers $0.0003,
+web $0.0006, trials $0.005, patents $0.008, and a search takes (median) papers 2.3 s, web 3.4 s, trials 1.2 s,
+patents 8.9 s. The case that prompted it: q41's patent searches return 3 results, and Penn's 2012 patent never
+surfaces.
+- Design: per question, one retrieval run of the pinned product (501d63a defaults) in which the planned searches
+  (not the named-study searches, whose query is a name) ask for papers 15, web 10, trials 6, patents 9. Lower depths
+  come from cutting each search's results to its first N and selecting again on the same plan, so every depth is
+  compared on one plan with no planner noise. Round 1 only: round 2 is left out of every arm. Rank stability is
+  checked, not assumed: in 6 of the runs, one planned papers and one planned trials search is also sent at today's
+  depth, and its results must be the first N of the deep one.
+- Arms (all from the same runs): today; papers 10 / 15; web 10; trials 6; patents 6 / 9; all at most.
+- Questions: the 11 tuning questions plus dev q41, one run each (paired design: the plan is shared across arms).
+- Measures: key records held (evals' scorer and the landmarks; q41's 3 patents), Valyu cost per task, and seconds.
+  Seconds: round-1 searches run in parallel, so a task's search time is its slowest search; reported at today's depth
+  and at most from the live run. The truncated arms cannot be timed.
+- Rule: a family's default rises to the smallest depth after which the next step adds no key record across the 12
+  questions, and only if it adds at least 2 key records over today; the cost and the slowest-search seconds per task
+  are stated with it. Ties go to today's depth.
+- Budget: up to $1.60 Valyu. (Amended before any run, 13 Dec: trials 9 dropped and the budget raised from $1.30, after
+  a closer estimate put the first design near $1.90; a planned trials search at 9 results costs $0.045.)
+
+**E19. Two wordings per planned search, for steadier repeats (rule fixed 13 Dec, before any run).** A setting of
+the base plan, not a new technique (item 21 is untouched). The case: the same question holds a key record on one run
+and loses it on the next, because the plan words its searches differently. Measured first, at $0, on E10 arm A's 3
+repeats of the 10 tuning questions with key records: 10 of the 58 (record, pair of repeats) cases where a record
+was held in either repeat were held in only one (17%). The unstable records came from PubMed (Q4, Q9 twice, Q11)
+and trials (Q5); web and PubChem records were steady. Across days, q41 held Penn's patent on one run and not on
+another.
+- Arm: one small model call after the planner rewrites each planned papers, trials and patents search as a second,
+  differently worded query (other terms an author or registry would use; 3 to 10 words), searched in the same
+  family. Web searches keep one wording. Variant searches are added only while round 1 stays within 21 searches, so
+  a task stays inside its 30 paid steps. The call is optional: if it fails, the plan runs as today.
+- Design: retrieval round 1 (named-study searches included, round 2 left out in both arms) on Q1, Q2, Q4, Q5,
+  Q7, Q9, Q11 and q41, 3 repeats each. In each run the variant arm runs live; today's arm is the same run without
+  the variant searches' results, selected again (an exact subset: each search is its own call).
+- Measures per arm: key records held per repeat (the evals' scorer plus the landmarks; q41's 3 patents), the worst
+  repeat per question, and the pairwise flips (a record held in one repeat and not the other); cost and the
+  slowest search's seconds per task.
+- Rule: keep only if the sum of each question's worst repeat rises by at least 2 key records, the pairwise flips
+  fall, and no question's worst repeat falls. Otherwise retrieval tuning stops here, and the write-up states
+  run-to-run variance as the main remaining weakness with its size.
+- Budget: up to $1.50 Valyu (the script stops starting runs past $1.45).
 
 Ordered cheapest first. Each gates the next where it says so. Every model experiment runs on the saved evidence
 for the 11 ($0 Valyu) unless it says otherwise. The model is Claude Haiku 5.5; thinking effort is set per step in E7; no other
@@ -284,6 +329,33 @@ two paragraphs later; Q1's headline numbers are cited to an editorial and a comm
 
 ## Finished
 
+### E18: depth, results per search by family (13 Dec). Verdict: NOT KEPT, defaults unchanged
+
+Rule as fixed in "Planned" (E18, amended before the run). Code at b232235 (removed after); runs in `runs/e18/`
+(script `run.ts`). One deep round-1 run per question (papers 15, web 10, trials 6, patents 9), 11 tuning questions
+plus q41; shallower arms are each planned search cut to its first N.
+
+| Arm | Blind records (of 17) | Landmarks (of 9: Q1, Q2, Q7, q41) | Valyu, round 1, 12 questions |
+|---|---|---|---|
+| today (5/5/3/3) | 11 | 9 | $0.54 |
+| papers 10 / 15 | 11 / 11 | 9 / 9 | $0.58 / $0.61 |
+| web 10 | 11 | 9 | $0.58 |
+| trials 6 | 11 | 9 | $0.59 |
+| patents 6 / 9 | 11 / 11 | 9 / 9 | $0.63 / $0.73 |
+| all deep | 11 | 9 | $0.90 |
+
+- No family adds a single key record at any depth, so no default rises (the rule needed 2).
+- The rank check failed: a search asked for more results does not return today's results first (papers: 0 to 3 of
+  today's 5 among the deep search's first 5; trials: 0 to 3 of 3 in the same place). So the cut arms are "the first N
+  of a deeper search", not today's search. What still holds: the deep searches themselves, at up to 3 times the
+  results, held no key record beyond what their first N held.
+- Time: a search asked for more results is slower (papers 0.3 s at 5 results against 1.2 to 3.8 s at 15, in the 6
+  paired checks); the slowest round-1 search per task ran 2.2 to 17.5 s at depth.
+- q41: in this run the plan's patent query found Penn's US8278036 at today's depth (and its family: US9750824,
+  US10232055, US11389547, US11801314). E16's miss came from that day's queries, not from depth. Moderna's two
+  asserted patents came back at no depth.
+- Cost: Valyu $0.98, model $0.01.
+
 ### E16: named-study search reaches patents, by title (13 Dec). Verdict: NOT KEPT
 
 Rule as fixed in "Planned" (E16). Code at 12c798b; runs in `runs/e16/` (script `run.ts`): per question and repeat,
@@ -301,6 +373,7 @@ the pinned product's retrieval, then the patent arm on the same plan, title call
   inhibiting antiviral response" are not the title of Penn's US8278036 ("RNA containing modified nucleosides and
   methods of use thereof", which a search for that exact title returns first). The title searches added Penn
   patents on other subjects.
+- (E18 later found US8278036 at today's depth when the plan's query was different: the miss is query variance.)
 - Why q41 misses even without the arm: each patent search returns 3 results, and the plan's patent queries came back
   with later Penn patents (US 11485972 to 12751920), never US8278036 nor Moderna's two. The evals' deployed run held
   Moderna's two; its queries are not in these runs, so why it differs is not known. A lever worth testing is depth

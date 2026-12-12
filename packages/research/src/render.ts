@@ -1,4 +1,4 @@
-import type { AsOf, DateRange, NamedStudy, Report, SearchRecord, Source, SourceFamily, WrittenSentence } from '@research-service/shared';
+import type { AsOf, DateRange, NamedStudy, PipelineResult, Report, SearchRecord, Source, SourceFamily, WrittenSentence } from '@research-service/shared';
 import { checkSentences, citedIds, reliableDate, sourceYears, stripCitations, trialFlags, type CheckResult } from './check.ts';
 import { FAMILY_SEARCH } from './families.ts';
 
@@ -200,6 +200,9 @@ function phaseWords(phase?: string): string | undefined {
  * citing it: "DAPA-VO2 (NCT04197635): phase 4, completed, 74 enrolled; no results posted [P75](url)."
  */
 /** Studies the task searched for by name that no search returned (item 20b status not_found), one line each. */
+/** The section of gaps, not claims: the web app skips it when counting citations (contract items 20b, 22). */
+const NOT_FOUND_HEADING = '## Looked for, not found';
+
 function missingStudyLines(studies: NamedStudy[]): string[] {
   return studies
     .filter((n) => n.status === 'not_found')
@@ -289,7 +292,7 @@ export function renderMarkdown(input: RenderInput): string {
   const noResults = notFoundLines(sources);
   const missing = missingStudyLines(input.namedStudies ?? []);
   if (noResults.length || missing.length) {
-    blocks.push('## Looked for, not found');
+    blocks.push(NOT_FOUND_HEADING);
     if (noResults.length) blocks.push(`Registered trials with no results posted:\n\n${noResults.join('\n')}`);
     if (missing.length) blocks.push(`Named studies searched for and not found:\n\n${missing.join('\n')}`);
   }
@@ -327,4 +330,55 @@ export function buildReport(input: RenderInput): { report: Report; check: CheckR
   const flags = trialFlags(input.sentences, input.sources);
   if (flags.length) report.trialFlags = flags;
   return { report, check };
+}
+
+/** What the code-written "nothing found" report needs (contract item 22). */
+export interface NoEvidenceInput {
+  question: string;
+  /** Every search made; resultCount is what Valyu returned before selection. */
+  searches: Pick<SearchRecord, 'family' | 'status' | 'resultCount'>[];
+  searchedAt: string;
+  /** Names in the question that no returned result mentions. */
+  notMentioned: string[];
+  namedStudies?: NamedStudy[];
+  dateRange?: DateRange;
+  /** The free simulate path: no search was run, and the report says so first. */
+  simulated?: boolean;
+}
+
+const orWords = (items: string[]) => (items.length <= 1 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} or ${items.at(-1)}`);
+
+/**
+ * Item 22: the report of a task whose searches all ran and kept nothing, written by code with no model call. It says
+ * which case it was, with the real counts (every search empty; or results that never name the question's subject),
+ * that finding nothing is not the answer "no", what to try, the as-of line, and the named studies not found.
+ */
+export function noEvidenceReport(input: NoEvidenceInput): PipelineResult {
+  const n = input.searches.length;
+  const families = listWords([...new Set(input.searches.map((s) => FAMILY_WORDS[s.family]))]);
+  const returned = input.searches.reduce((sum, s) => sum + (s.resultCount ?? 0), 0);
+  const searchesWord = `${n} ${n === 1 ? 'search' : 'searches'}`;
+  const opening = input.simulated
+    ? [
+        'This is a simulated result: no search was run.',
+        'A real task whose searches all run and keep nothing ends like this, with the searches counted and the reminder that finding nothing is not the answer "no".',
+      ]
+    : [
+        returned === 0
+          ? `None of the ${searchesWord} of ${families} returned a result.`
+          : input.notMentioned.length
+            ? `The ${searchesWord} returned ${returned.toLocaleString('en-GB')} ${returned === 1 ? 'result' : 'results'}, and none of them mentions ${orWords(input.notMentioned)}.`
+            : `The ${searchesWord} returned ${returned.toLocaleString('en-GB')} ${returned === 1 ? 'result' : 'results'}, and none of them was about this question.`,
+      ];
+  const advice = `Check the spelling of the name${input.dateRange && (input.dateRange.from || input.dateRange.to) ? ', or widen the date range' : ''}.`;
+  const blocks = [(input.simulated ? opening : [...opening, 'This means the search found nothing, not that the answer is no.', advice]).join(' ')];
+  const asOf = input.simulated ? undefined : buildAsOf({ searches: input.searches, searchedAt: input.searchedAt, sources: [], ...(input.dateRange ? { dateRange: input.dateRange } : {}) });
+  const line = asOfLine(asOf, input.searches, []);
+  if (line) blocks.push(line);
+  const missing = input.simulated ? [] : missingStudyLines(input.namedStudies ?? []);
+  if (missing.length) blocks.push(NOT_FOUND_HEADING, `Named studies searched for and not found:\n\n${missing.join('\n')}`);
+  const report: Report = { markdown: `${blocks.join('\n\n')}\n`, citationCheck: { cited: 0, resolved: 0 }, numbersNotFound: [] };
+  if (asOf) report.asOf = asOf;
+  if (!input.simulated && input.namedStudies?.length) report.namedStudies = input.namedStudies;
+  return { outcome: 'no_evidence', report, sources: [], sentences: [], headings: [] };
 }

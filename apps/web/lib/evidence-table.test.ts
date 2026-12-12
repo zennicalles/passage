@@ -74,3 +74,20 @@ describe('the gaps section under its new name (writer, W4)', () => {
     expect(citationsPerSentence(md)).toEqual([['P1']]);
   });
 });
+
+describe('Valyu placeholder values ("N/A")', () => {
+  // From the 20-task run on 32c75a6: 41 trial cards had resultsFirstPosted "N/A", 29 had acronym "N/A".
+  const naTrial = {
+    id: 'S1', url: 'https://clinicaltrials.gov/study/NCT06741553', source: 'valyu/valyu-clinical-trials',
+    title: "N/A: Prospective Cohort Study of Patients With Early Alzheimer's Disease Treated With Lecanemab",
+    passages: [{ id: 'P1', sourceId: 'S1', order: 0, text: 'x' }],
+    card: { kind: 'trial', nctId: 'NCT06741553', acronym: 'N/A', overallStatus: 'RECRUITING', resultsFirstPosted: 'N/A', phase: 'N/A' },
+  };
+  it('never reads "N/A" as a results date, an acronym or a phase', () => {
+    const task = { ...real, sources: [naTrial], report: { ...real.report!, markdown: 'A claim [P1](https://x.org).\n\n## Sources\n' } } as unknown as TaskView;
+    const [row] = evidenceRows(task);
+    expect(row!.name).toBe("Prospective Cohort Study of Patients With Early Alzheimer's Disease Treated With Lecanemab");
+    expect(row!.results?.kind).not.toBe('posted');
+    expect(row!.phase).toBeUndefined();
+  });
+});

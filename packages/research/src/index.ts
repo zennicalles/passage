@@ -20,7 +20,7 @@ export {
   type SentenceIssue,
   type NumberNotFound,
 } from './check.ts';
-export { renderMarkdown, buildReport, markdownUrl, venue, type RenderInput } from './render.ts';
+export { renderMarkdown, buildReport, markdownUrl, venue, noEvidenceReport, type RenderInput, type NoEvidenceInput } from './render.ts';
 export {
   runPipeline,
   research,

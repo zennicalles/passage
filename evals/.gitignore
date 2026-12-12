@@ -7,3 +7,4 @@ runs/labels-*/verdicts.jsonl
 runs/dr-sample*/verdicts.jsonl
 runs/dr-fullpage*/verdicts.jsonl
 runs/w4-shape-*/verdicts.jsonl
+runs/w4-effort-*/verdicts.jsonl

@@ -62,6 +62,23 @@ export function identifierLinks(card: SourceCard): { label: string; url: string 
 }
 
 /** "PHASE3" → "Phase 3", "PHASE2, PHASE3" → "Phase 2, Phase 3", "NA" → "Not applicable". */
+/**
+ * Valyu sometimes sends the literal text "N/A" (or "None", "null") for a missing field. Shown as is, a results date of
+ * "N/A" reads as "results posted". This drops such values from a card's top-level text fields, so every view treats
+ * them as missing. "NA" alone is kept: it is the registry's own phase value, "not applicable".
+ */
+const PLACEHOLDER = /^\s*(N\/A|n\/a|None|null|undefined|-)?\s*$/;
+export function withoutPlaceholders(card: SourceCard): SourceCard {
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(card)) if (!(typeof v === 'string' && PLACEHOLDER.test(v))) out[k] = v;
+  return out as SourceCard;
+}
+
+/** The source with placeholder card values removed (see withoutPlaceholders). */
+export function cleanSource(source: Source): Source {
+  return { ...source, card: withoutPlaceholders(source.card) };
+}
+
 export function formatPhase(phase: string): string {
   if (phase.trim().toUpperCase() === 'NA') return 'Not applicable';
   return phase.replace(/EARLY_PHASE(\d)/g, 'Early phase $1').replace(/PHASE(\d)/g, 'Phase $1');

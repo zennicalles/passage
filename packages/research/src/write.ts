@@ -1,7 +1,7 @@
 import { PipelineStop, ProviderFailure, type ModelClient, type ModelRequest, type PipelineContext, type NamedStudy, type PipelineResult, type SearchRecord, type Source, type WrittenSentence } from '@research-service/shared';
 import { z } from 'zod';
 import { checkSentences, sourceYears, type CheckResult } from './check.ts';
-import { buildReport, venue } from './render.ts';
+import { buildReport, noEvidenceReport, venue } from './render.ts';
 import { PIPELINE_LIMITS, byPriority, generate, key, must, parseJson } from './steps.ts';
 import { WRITER_SYSTEM, writerPrompt, writerSchema, type WriterSource } from './write-prompts.ts';
 
@@ -104,9 +104,22 @@ export interface Evidence {
   searchedAt?: string;
   /** The studies the system set out to find, with research's statuses; writing marks the cited ones. */
   namedStudies?: NamedStudy[];
+  /** Item 22: every search ran and nothing was kept; the report is written by code with no writer call. */
+  noEvidence?: true;
 }
 
 export async function writeReport(ctx: PipelineContext, evidence: Evidence, writer: ModelClient = ctx.model): Promise<PipelineResult> {
+  // Item 22: every search ran and nothing was kept. The report is written by code; no writer call is made.
+  if (evidence.noEvidence) {
+    return noEvidenceReport({
+      question: evidence.question,
+      searches: evidence.searches ?? [],
+      searchedAt: evidence.searchedAt ?? new Date().toISOString(),
+      notMentioned: evidence.notMentioned,
+      ...(evidence.namedStudies ? { namedStudies: evidence.namedStudies } : {}),
+      ...(ctx.options.dateRange ? { dateRange: ctx.options.dateRange } : {}),
+    });
+  }
   const { sources, notMentioned } = evidence;
   const searchedAt = evidence.searchedAt ?? new Date().toISOString();
   const input = writerInput(clip(evidence.question, 2000), notMentioned, sources);

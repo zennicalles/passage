@@ -260,7 +260,19 @@ describe.skipIf(!emulator)('worker runTask', { timeout: 30_000 }, () => {
     expect((await store.readTaskDoc(taskId))?.internalError).toMatchObject({ kind: 'server', httpStatus: 503, attempts: 1 });
   });
 
-  it.each(['provider_error', 'timeout', 'no_sources'] as const)('runs a simulated %s through the worker with no paid call', async (reason) => {
+  it('runs a simulated no_sources as the "Nothing found" result: completed, no_evidence, no paid call (item 22)', async () => {
+    const { store, deps, fake, model } = await setup();
+    const created = await store.createTask({ clientId: 'sim', idempotencyKey: randomUUID(), question: 'A simulated empty search, please.', options: { simulateFailure: 'no_sources' } });
+    const id = created.kind === 'created' ? created.task.id : '';
+    expect(await runTask(deps, id)).toEqual({ status: 200, outcome: 'no_evidence' });
+    const view = await store.getTask(id);
+    expect(TaskView.safeParse(view).success).toBe(true);
+    expect(view).toMatchObject({ status: 'completed', outcome: 'no_evidence', simulated: true, sources: [] });
+    expect(view!.report!.markdown).toContain('This is a simulated result: no search was run.');
+    expect([fake.calls.length, model.calls.length]).toEqual([0, 0]);
+  });
+
+  it.each(['provider_error', 'timeout'] as const)('runs a simulated %s through the worker with no paid call', async (reason) => {
     const { store, deps, fake, model } = await setup();
     const created = await store.createTask({ clientId: 'sim', idempotencyKey: randomUUID(), question: 'A simulated failure, please.', options: { simulateFailure: reason } });
     const id = created.kind === 'created' ? created.task.id : '';

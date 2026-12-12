@@ -85,3 +85,12 @@ describe('trial flags in the table (contract item 20d)', () => {
     expect(text(<EvidenceTable task={demoTask} onOpen={() => {}} />)).not.toContain('⚠ Named in');
   });
 });
+
+describe('placeholder values on the card', () => {
+  it('shows no "N/A" from Valyu as if it were a value', () => {
+    const na = { ...unposted, card: { ...unposted.card, acronym: 'N/A', resultsFirstPosted: 'N/A' } } as Source;
+    const out = text(<SourceCard source={na} asOf={new Date('2026-12-12T00:00:00Z')} />);
+    expect(out).not.toContain('N/A');
+    expect(out).not.toMatch(/Results posted/i);
+  });
+});
