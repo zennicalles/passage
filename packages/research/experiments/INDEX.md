@@ -384,6 +384,37 @@ two paragraphs later; Q1's headline numbers are cited to an editorial and a comm
 
 ## Finished
 
+### E21: title comparison reads through markup; notices are never the paper (13 Dec). KEPT
+
+Rule (set before the replay): the comparison only, stored titles and `parse.ts` unchanged; tests on real titles
+each way, with near-miss pairs that must not match (two papers on one compound, a trial and its extension, a paper
+and a notice about it); on the saved tuning runs, identity decisions change only where markup was present, each
+change listed. Script: `runs/e21/replay.ts` (free).
+- **Why:** Valyu returns arXiv 2307.12037 as "Pb$_{10-x}$Cu$_x$(PO$_4$)$_6$O ..." and 2308.06256 as
+  "Pb10&minus;<i>x</i>Cu<i>x</i>(PO4)6O" (parse.ts leaves spaces where the tags were). The formula lost its words, so
+  the same title with and without LaTeX scored 82% against the 90% needed.
+- **Change:** `plainTitle` drops LaTeX delimiters and inline tags, folds Unicode minus and dashes, and joins a
+  formula split by markup (a run is joined only if it holds a one-letter variable and a token with a digit, so
+  ordinary words are never glued). A title that is a notice (erratum, correction, addendum, retraction, reply) never
+  matches one that is not: "Erratum: <a ten-word title>" shares 10 of 11 words and passed 90% before.
+- **Result:** 20 saved tuning runs, 2,095 (result title, expected title) pairs: 0 decisions change. The tuning
+  runs hold 3 titles with markup among 473, none of them a named study's, so the replay shows only that nothing
+  else moves; the markup cases are shown by the tests on Valyu's own titles.
+
+### The title call varies between runs (LK-99 example, 13 Dec)
+
+The same question gave two different planner names and recalled titles in two runs:
+- Run k4ekn5o6sfxfc27j4hzv (before E20b): name "Lee, Kim, Kwon LK-99 original preprint 2023", title "The first
+  room-temperature ambient-pressure superconductor", which is arXiv 2307.12008's title.
+- Run kailtu6loeaqlckvsxtm (with E20b): name "Lee Kim Kwon LK-99 arXiv preprint 2023", title "Superconductor
+  Pb10-xCux(PO4)6O showing levitation at room temperature and atmospheric pressure and mild warming", a blend:
+  arXiv 2307.12037's title with its last words wrong ("and mechanism"). Searched in preprints, it returns six LK-99
+  replication papers and neither original, so the study is "not found"; the planner's own query would have
+  returned 2307.12008 first (probe). A rule keeping papers named in the planner's query was proposed and not built:
+  designed on one example, it could produce a wrong "found", which is worse than an honest "not found".
+- A study named by an author ("Puphal LK-99 single crystal study 2023") gets no title and cannot be matched to its
+  paper (arXiv 2308.06256), though the report cites it.
+
 ### E20 and E20b: named-study search reaches preprints (13 Dec). E20 NOT KEPT; E20b KEPT (pending the live check)
 
 Rules in "Planned" (E20, E20b). Scripts in `runs/e20/` (`run.ts` paid, `replay-b.ts` free) and `runs/lk99/probe.ts`.

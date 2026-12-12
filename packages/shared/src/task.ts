@@ -114,9 +114,15 @@ export const NamedStudy = z.object({
   status: z.enum(['not_searched', 'not_found', 'found_not_cited', 'found_cited']),
   searchIds: z.array(z.string()),
   sourceIds: z.array(z.string()),
+  /**
+   * Sources the study's own search returned whose title names it but which are not its own report: reviews,
+   * commentary, secondary analyses. Set by code, absent when there are none. They do not change the status: a study
+   * with related sources and no own report is not_found.
+   */
+  relatedSourceIds: z.array(z.string().regex(/^S\d+$/, 'a source id, e.g. S4')).min(1).max(10).optional(),
   /** Why code did not search it. */
   reason: z.enum(['already_held', 'over_cap', 'not_in_passage', 'duplicate', 'bad_name']).optional(),
-});
+}).refine((s) => !s.relatedSourceIds?.some((id) => s.sourceIds.includes(id)), { message: "a related source is not also the study's own source" });
 export type NamedStudy = z.infer<typeof NamedStudy>;
 
 /** What was searched and how recent the evidence is. The Markdown's as-of line is built from this. */
@@ -210,6 +216,10 @@ export const TaskView = TaskViewFields.superRefine((t, ctx) => {
   if (t.status === 'completed') {
     if (!CompletedReason.safeParse(t.outcome).success) problem('a completed task has outcome complete, complete_partial or no_evidence');
     if (!t.report || !t.sources) problem('a completed task has a report and sources');
+    const held = new Set(t.sources?.map((s) => s.id));
+    for (const study of t.report?.namedStudies ?? []) {
+      if (study.relatedSourceIds?.some((id) => !held.has(id))) problem(`${study.name}: a related source is one of the report's sources`);
+    }
   } else if (t.report || t.sources) {
     problem('only a completed task has a report and sources');
   }
