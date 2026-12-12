@@ -1,7 +1,7 @@
 // A fake of the research API, for building and testing the web app with no cloud, no Valyu and no model.
 // It follows CONTRACT.md: the same paths, headers, status codes and bodies as the real API.
 // Run: pnpm fake-backend with BACKEND_API_KEY set (and FAKE_PORT, FAKE_TICK_MS, FAKE_ALLOW_SIMULATED_FAILURES).
-// It also serves the finished examples in examples/ by their ids, e.g. sample-pcsk9.
+// It also serves finished examples by id: sample-pcsk9 (real data, examples/) and sample-partial (stopped early).
 
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -57,7 +57,11 @@ function validate(body: unknown): { ok: true; request: CreateTaskRequest } | { o
 /** Finished tasks served as they are: real sources and passages from saved Valyu responses (see examples/). */
 export function loadExamples(): TaskView[] {
   const file = fileURLToPath(new URL('./examples/pcsk9.json', import.meta.url));
-  return [TaskView.parse(JSON.parse(readFileSync(file, 'utf8')))];
+  const partial = viewAt({
+    id: 'sample-partial', createdAtMs: 0, partial: true,
+    request: { question: 'Does drug X reduce outcome Y in adults with condition Z? (an example that stopped early)' },
+  }, Number.MAX_SAFE_INTEGER, 1);
+  return [TaskView.parse(JSON.parse(readFileSync(file, 'utf8'))), TaskView.parse(partial)];
 }
 
 export function createFakeBackend(opts: FakeOptions): Server {

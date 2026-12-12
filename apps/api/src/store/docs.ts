@@ -5,7 +5,7 @@
 //   budgets/{YYYY-MM-DD}     DayDoc: what the day's tasks have reserved and spent
 import type { Timestamp } from '@google-cloud/firestore';
 import type { BudgetState, LedgerStep, StoredFailure } from '@research-service/providers';
-import type { Progress, Report, Source, StopReason, TaskError, TaskOptions, TaskStatus, TaskSummary, TaskView, WrittenSentence } from '@research-service/shared';
+import type { CostLine, Progress, Report, Source, StopReason, TaskError, TaskOptions, TaskStatus, TaskSummary, TaskView, WrittenSentence } from '@research-service/shared';
 
 export interface TaskDoc {
   id: string;
@@ -30,6 +30,8 @@ export interface TaskDoc {
   progress: Progress;
   budget: BudgetState;
   costByKind: { valyuUsd: number; modelUsd: number; computeUsd: number };
+  /** Written by the final commit, from the ledger. */
+  costLines?: CostLine[];
   lease: { generation: number; expiresAt: Timestamp | null };
   /** Worker time used, summed across attempts; the 8-minute cap counts this. */
   activeMs: number;
@@ -98,6 +100,7 @@ export function toView(task: TaskDoc, result: ResultDoc | undefined, nowMs: numb
         modelUsd: round(task.costByKind.modelUsd),
         computeUsd: round(task.costByKind.computeUsd),
       },
+      ...(task.costLines ? { lines: task.costLines } : {}),
     },
     limits: task.limits,
     ...(task.status === 'completed' && result ? { report: result.report, sources: result.sources } : {}),

@@ -10,6 +10,8 @@ export interface FakeTask {
   clientId?: string;
   request: CreateTaskRequest;
   createdAtMs: number;
+  /** Finish with outcome complete_partial: a report, marked as stopped early. */
+  partial?: true;
 }
 
 // Stage boundaries in ticks: queued [0,1), planning [1,2), searching [2,5), selecting [5,6),
@@ -57,6 +59,8 @@ const STAGE_MESSAGES: Record<Stage, string> = {
   done: 'Done',
 };
 
+export const PARTIAL_NOTE = 'Stopped early: the search budget ran out before the patent and compound searches, so this report covers papers, trials and the web only.';
+
 export function viewAt(task: FakeTask, nowMs: number, tickMs: number): TaskView {
   const ageMs = Math.max(0, nowMs - task.createdAtMs);
   const failure = task.request.options?.simulateFailure;
@@ -74,7 +78,7 @@ export function viewAt(task: FakeTask, nowMs: number, tickMs: number): TaskView 
   const modelUsd = final && !failure ? 0.061 : tick >= 2 ? 0.004 : 0;
   const computeUsd = Number((Math.min(ageMs, 480_000) / 1000 * 0.00002525).toFixed(5));
   const spentUsd = failure ? 0 : Number((valyuUsd + modelUsd + computeUsd).toFixed(4));
-  const outcome: StopReason | undefined = final ? (failure ?? 'complete') : undefined;
+  const outcome: StopReason | undefined = final ? (failure ?? (task.partial ? 'complete_partial' : 'complete')) : undefined;
   const status = final ? (failure ? 'failed' : 'completed') : tick < 1 ? 'queued' : 'running';
   const createdAt = new Date(task.createdAtMs).toISOString();
 
@@ -105,7 +109,7 @@ export function viewAt(task: FakeTask, nowMs: number, tickMs: number): TaskView 
       byKind: { valyuUsd: failure ? 0 : valyuUsd, modelUsd: failure ? 0 : modelUsd, computeUsd: failure ? 0 : computeUsd },
     },
     limits: { capUsd: 0.4, maxSteps: 30, maxRuntimeMs: 480_000 },
-    report: final && !failure ? REPORT : undefined,
+    report: final && !failure ? (task.partial ? { ...REPORT, note: PARTIAL_NOTE } : REPORT) : undefined,
     sources: final && !failure ? SOURCES : undefined,
     error: final && failure
       ? { reason: failure, message: SIMULATED_PREFIX + FAILURE_MESSAGES[failure].message, retryable: FAILURE_MESSAGES[failure].retryable, provider: failure === 'provider_error' ? 'valyu' as const : undefined }

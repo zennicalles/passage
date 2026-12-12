@@ -29,9 +29,34 @@ const QuestionRow = z.object({
   arms: z.partialRecord(Arm, z.object({ found: z.number().int(), total: z.number().int(), costUsd: z.number(), secs: z.number() })),
 });
 
+// A value with its 95% range, for numbers that are not a k/n count (a mean rubric score, a share pooled over runs).
+const Value = z.object({ value: z.number(), range: z.tuple([z.number(), z.number()]) });
+
+// One paired comparison between two named rows on one metric (questions are the pairs).
+const MetricComparison = z.object({
+  metric: z.string(), a: z.string(), b: z.string(),
+  diff: z.number(), range: z.tuple([z.number(), z.number()]), p: z.number(), nQuestions: z.number().int(),
+  verdict: z.enum(['b_higher', 'a_higher', 'cannot_tell']),
+});
+
+// What every arm or system is scored on, by the same code. null = not measured for this row.
+const Scores = z.object({
+  studiesFound: Rate.nullable(),       // expected studies found / reachable expected studies
+  supportedShare: Rate.nullable(),     // report sentences the blind readers (or the chosen judge) label supported
+  rubric: Value.nullable(),            // share of rubric criteria met, 0..1, mean over questions
+  newestEvidence: Rate.nullable(),     // questions whose newest expected study the report cites / questions where measurable
+  meanCostUsd: z.number().nullable(), meanSecs: z.number().nullable(),
+  failed: z.object({ k: z.number().int(), n: z.number().int() }),   // tasks that ended failed / tasks run
+});
+
+const Caveat = { shows: z.string(), doesNotShow: z.string() };
+
 export const EvalsSite = z.object({
   placeholder: z.boolean(),                 // true until a real run wrote this file: the page must show a banner
   runId: z.string(), commit: z.string(), ranAt: z.string(),
+  // The clipped run folder the site serves ("/evals-runs/<runId>/", with an index.json listing its files), and the
+  // exact command that rebuilds this file's numbers from the full run folder at $0. null for a placeholder.
+  runsUrl: z.string().nullable(), rerun: z.string().nullable(),
   questionSet: z.object({ nQuestions: z.number().int(), nDev: z.number().int(), nHeldOut: z.number().int(),
     nStudies: z.number().int(), nReachable: z.number().int() }),
   retrieval: z.object({
@@ -45,10 +70,47 @@ export const EvalsSite = z.object({
     model: z.string(),
     misses: z.array(Rate.extend({ faultType: z.string(), unsure: z.number().int() })),  // per planted fault type: k = caught
     pooled: Rate,
+    falseAlarms: Rate,                      // clean planted pairs flagged (a floor: clean sentences are near-verbatim)
+    // Every model tried on the planted set, with the same prompt and settings; the judge is chosen from these by
+    // catch rate and false alarms, not price.
+    candidates: z.array(z.object({ model: z.string(), caught: Rate, falseAlarms: Rate, invalidQuotes: z.number().int(), costUsd: z.number() })),
     handCheck: z.object({ checkedBy: z.string(), flagsWrong: Rate, passesWrong: Rate }).nullable(),
     invalidQuotes: z.object({ k: z.number().int(), n: z.number().int() }),
   }).nullable(),
   rubric: z.object({ judgeModel: z.string(), meanScore: z.number(), range: Range, meanReportChars: z.number() }).nullable(),
+  // Real report sentences labelled by two readers of a larger model, blind to the system and to each other;
+  // a third reader settles splits. The planted faults stay the only ground truth no model wrote.
+  blindReaders: z.object({
+    model: z.string(), nSentences: z.number().int(),
+    agreement: Rate, kappa: Value,         // the two readers before tie-breaks
+    judgeAgreement: Rate.nullable(),       // the chosen judge against the settled labels
+  }).nullable(),
+  // Fixed pipeline against agent loops and writer models. Dev questions choose; heldOut gives the final number.
+  harness: z.object({
+    split: z.enum(['dev', 'heldOut']), nQuestions: z.number().int(),
+    rows: z.array(z.object({
+      id: z.string(), label: z.string(),
+      pipeline: z.enum(['fixed', 'agent_one_tool', 'agent_many_tools', 'agent_code']), writer: z.string(),
+      scores: Scores,
+    })),
+    comparisons: z.array(MetricComparison),
+    ...Caveat,
+  }).nullable(),
+  // Valyu's own product on the same questions. Not like for like: its own breadth, time and output form.
+  outside: z.object({
+    product: z.string(), nQuestions: z.number().int(), notLikeForLike: z.literal(true),
+    ours: z.object({ label: z.string(), scores: Scores }),
+    theirs: z.object({ label: z.string(), scores: Scores }),
+    // Per metric: whether it is measured the same way for both, and the paired verdict.
+    metrics: z.array(z.object({ name: z.string(), sameMethod: z.boolean(), note: z.string(), comparison: MetricComparison.nullable() })),
+    ...Caveat,
+  }).nullable(),
+  // A small sample of final reports read by the strongest model as a domain reviewer. One model's review, not a score.
+  expertReview: z.object({
+    model: z.string(), nReports: z.number().int(),
+    objections: z.array(z.object({ theme: z.string(), count: z.number().int(), example: z.string() })),
+    sentToResearch: z.boolean(),
+  }).nullable(),
   reliability: z.array(z.object({ fault: z.string(), expected: z.string(), got: z.string().nullable(), fired: z.boolean(), passed: z.boolean() })),
   cost: z.object({ runValyuUsd: z.number(), runModelUsd: z.number(), perTaskMeanUsd: z.number().nullable(), perTaskMaxUsd: z.number().nullable() }),
   limits: z.array(z.string()),

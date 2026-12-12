@@ -39,7 +39,7 @@ describe('trial cards', () => {
   it('a record cut at 3,000 characters keeps its early fields and is marked incomplete', () => {
     const p = first('e1-trials-Q1-clinical-trials.json', (id) => id === 'NCT03574597');
     expect(p.card).toMatchObject({ kind: 'trial', nctId: 'NCT03574597', acronym: 'SELECT', phase: 'PHASE3', incomplete: true });
-    expect(p.card).toMatchObject({ conditions: 'Overweight, Obesity', enrollmentCount: 17604 });
+    expect(p.card).toMatchObject({ conditions: 'Overweight, Obesity', enrollmentCount: 17604, enrollmentType: 'actual' });
     expect(p.card).not.toHaveProperty('interventions');
     expect(p.card).toHaveProperty('registryNote');
     expect(p.title).toBe('SELECT: Semaglutide Effects on Heart Disease and Stroke in Patients With Overweight or Obesity');

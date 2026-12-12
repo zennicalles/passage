@@ -1,0 +1,16 @@
+{
+ "set": "e2",
+ "seed": "planted|e2",
+ "passagesFile": "evals-passages/passages.jsonl",
+ "passagesSha256": "383516792ce24894dc43264535666e7d61a291adaece4409f770d41bfd6da27f",
+ "counts": {
+  "clean": 20,
+  "wrong_population": 4,
+  "unsupported_inference": 4,
+  "changed_number": 4,
+  "direction_flipped": 4,
+  "wrong_study": 4
+ },
+ "shortfall": {},
+ "note": "Clean sentences are taken from their passage nearly verbatim, so false alarms here understate false alarms on real, paraphrased sentences."
+}

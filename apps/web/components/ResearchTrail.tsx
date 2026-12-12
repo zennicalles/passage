@@ -49,6 +49,32 @@ function SearchRow({ search, onPassage }: { search: SearchRecord; onPassage?: (i
   );
 }
 
+/** The search funnel, PRISMA-style, from the task's own records: how much was found, kept, read and cited. */
+export function SearchFunnel({ task, citedSources }: { task: TaskView; citedSources?: number }) {
+  const searches = task.progress.searches.filter((s) => s.status !== 'pending');
+  if (searches.length === 0) return null;
+  const results = searches.reduce((sum, s) => sum + (s.resultCount ?? 0), 0);
+  const sources = task.sources;
+  const passages = sources?.reduce((sum, s) => sum + s.passages.length, 0);
+  const steps: [number, string][] = [
+    [searches.length, searches.length === 1 ? 'search' : 'searches'],
+    [results, results === 1 ? 'result' : 'results'],
+    ...(sources ? [[sources.length, 'sources kept'] as [number, string]] : []),
+    ...(passages !== undefined ? [[passages, 'passages read'] as [number, string]] : []),
+    ...(citedSources !== undefined ? [[citedSources, 'sources cited'] as [number, string]] : []),
+  ];
+  return (
+    <p aria-label="Search funnel" className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm">
+      {steps.map(([n, label], i) => (
+        <span key={label} className="inline-flex items-baseline gap-2">
+          {i > 0 && <span className="text-faint">{' '}→{' '}</span>}
+          <span><span className="font-mono font-medium text-ink">{n.toLocaleString('en-GB')}</span> <span className="text-muted">{label}</span></span>
+        </span>
+      ))}
+    </p>
+  );
+}
+
 export function ResearchTrail({ task, onPassage }: { task: TaskView; onPassage?: (id: string) => void }) {
   const searches = task.progress.searches;
   const plan = task.progress.plan ?? [];
@@ -83,25 +109,41 @@ export function ResearchTrail({ task, onPassage }: { task: TaskView; onPassage?:
 }
 
 /** Built from the search records, not from the model's prose: what was looked for and not found, or not searched. */
+/** Built from the search records, not from the model's prose: what was looked for and not found, or not searched. */
 export function NotFoundList({ task }: { task: TaskView }) {
-  const misses = task.progress.searches.filter((s) => s.status === 'empty' || s.status === 'failed' || s.status === 'skipped_budget');
-  if (misses.length === 0) return null;
+  const none = task.progress.searches.filter((s) => s.status === 'empty');
+  const couldNot = task.progress.searches.filter((s) => s.status === 'failed' || s.status === 'skipped_budget');
+  if (none.length === 0 && couldNot.length === 0) return null;
+  const item = (s: SearchRecord) => {
+    const look = SEARCH_STATUS[s.status];
+    return (
+      <li key={s.id} data-search-status={s.status} className="grid grid-cols-[1.25rem_1fr] gap-x-1">
+        <span aria-hidden className={look.style}>{look.icon}</span>
+        <span>
+          <span className="text-muted">{FAMILY_LABEL[s.family]}:</span> <q className="font-serif">{s.query}</q>
+          {s.status !== 'empty' && <span className={`block text-xs ${look.style}`}>{look.label}{s.error ? `: ${s.error}` : ''}</span>}
+        </span>
+      </li>
+    );
+  };
   return (
-    <section aria-label="What we looked for and didn't find" className="space-y-2">
-      <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">What we looked for and didn’t find</h2>
-      <ul className="space-y-1 text-sm">
-        {misses.map((s) => {
-          const look = SEARCH_STATUS[s.status];
-          return (
-            <li key={s.id} data-search-status={s.status} className="flex gap-2">
-              <span aria-hidden className={look.style}>{look.icon}</span>
-              <span><span className={look.style}>{look.label}</span> · {FAMILY_LABEL[s.family]}: <q className="font-serif">{s.query}</q>
-                {s.error ? <span className="text-muted"> ({s.error})</span> : null}</span>
-            </li>
-          );
-        })}
-      </ul>
-      <p className="text-xs text-muted">“No matches” means the search ran and found nothing. “Search failed” and “Not run” mean we could not look, so they are not evidence of absence.</p>
+    <section aria-label="What we looked for and didn't find" className="space-y-3">
+      <h2 className="label">What we looked for and didn’t find</h2>
+      <div className="grid gap-6 text-sm sm:grid-cols-2">
+        {none.length > 0 && (
+          <div className="space-y-1.5">
+            <h3 className="font-medium">Searched, no matches <span className="font-normal text-muted">({none.length})</span></h3>
+            <ul className="space-y-1">{none.map(item)}</ul>
+          </div>
+        )}
+        {couldNot.length > 0 && (
+          <div className="space-y-1.5">
+            <h3 className="font-medium">Could not search <span className="font-normal text-muted">({couldNot.length})</span></h3>
+            <ul className="space-y-1">{couldNot.map(item)}</ul>
+          </div>
+        )}
+      </div>
+      <p className="text-xs text-muted">No matches means the search ran and found nothing there. A search that failed or was not run is not evidence that nothing exists.</p>
     </section>
   );
 }

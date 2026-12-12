@@ -47,7 +47,7 @@ export function checkTask(input: CheckInput): CheckResult[] {
   const sources = task.sources!;
   const passages = sources.flatMap((s) => s.passages);
 
-  // Citations: every sentence cited, every cited passage exists (research's own check, rerun here on the stored sentences).
+  // Citations: every sentence cited, every cited passage exists (the research package's own check, rerun here on the stored sentences).
   if (!input.sentences) {
     out.push(notMeasured('citations', 'needs the written sentences from result/final'));
   } else {

@@ -5,10 +5,12 @@
 import { Valyu } from 'valyu-js';
 import {
   ProviderFailure,
+  type CostLine,
   type ValyuClient,
   type ValyuSearchOptions,
   type ValyuSearchResponse,
 } from '@research-service/shared';
+import { recordCostLines } from './metering.ts';
 import { createPacer, realClock, type Clock, type Pacer } from './pacer.ts';
 import { VALYU_MAX_PRICE_PER_RESULT_USD, VALYU_PRICE_PER_RESULT_USD } from './prices.ts';
 
@@ -92,6 +94,22 @@ function retryAfterMs(seconds: number | undefined): number {
   return typeof seconds === 'number' && seconds > 0 ? Math.min(seconds * 1000, 30_000) : RATE_LIMIT_WAIT_MS;
 }
 
+/**
+ * One search's cost as lines, one per dataset: results counted from the response, dollars from Valyu's own total
+ * (total_deduction_dollars), shared out by each dataset's list price, so the lines add up to what Valyu charged.
+ */
+export function valyuCostLines(response: Pick<ValyuSearchResponse, 'results' | 'costUsd'>): CostLine[] {
+  if (response.results.length === 0 || response.costUsd === 0) return [];
+  const counts = new Map<string, number>();
+  for (const r of response.results) counts.set(r.source ?? 'unknown', (counts.get(r.source ?? 'unknown') ?? 0) + 1);
+  const listUsd = (source: string, n: number) => n * (VALYU_PRICE_PER_RESULT_USD[source] ?? VALYU_MAX_PRICE_PER_RESULT_USD);
+  const listTotal = [...counts].reduce((sum, [source, n]) => sum + listUsd(source, n), 0);
+  return [...counts].map(([source, n]) => {
+    const usd = (response.costUsd * listUsd(source, n)) / listTotal;
+    return { kind: 'valyu_results', detail: source, units: n, unitPriceUsd: usd / n, usd };
+  });
+}
+
 function dearestPricePerResult(options: ValyuSearchOptions): number {
   const sources = options.includedSources ?? [];
   if (sources.length > 0) return Math.max(...sources.map((s) => VALYU_PRICE_PER_RESULT_USD[s] ?? VALYU_MAX_PRICE_PER_RESULT_USD));
@@ -156,6 +174,7 @@ export function createValyuClient(config: ValyuClientConfig): ValyuClient {
             attempts: attempt,
           };
           if (r.error) response.notice = r.error;
+          recordCostLines(valyuCostLines(response));
           return response;
         }
         const failure = classifyValyuError(r.error, r.rateLimit);

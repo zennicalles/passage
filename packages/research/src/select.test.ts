@@ -1,6 +1,6 @@
 import { Passage, Source } from '@research-service/shared';
 import { describe, expect, it } from 'vitest';
-import { selectSources } from './select.ts';
+import { selectSources, statedTrial } from './select.ts';
 import { searchesFor } from './test-support/fixtures.ts';
 
 const QUESTIONS = {
@@ -149,5 +149,17 @@ describe('dropping', () => {
   it('empty and failed searches give no sources and no errors', () => {
     const out = selectSources(searchesFor('e1-trials-Q6-', 'e1-fdaevents-Q11-', 'e1-medrxiv-Q5-'));
     expect(out).toMatchObject({ sources: [], passages: [], dropped: [] });
+  });
+});
+
+describe('the trial a source states', () => {
+  const rec = (kind: 'paper' | 'trial', text: string) => ({ card: { kind } as Source['card'], text, raw: {} });
+  it('links a paper to the one registration its text states', () => {
+    expect(statedTrial(rec('paper', 'Funded by Novo Nordisk; SELECT ClinicalTrials.gov number, NCT03574597.'))).toBe('NCT03574597');
+    expect(statedTrial(rec('paper', 'Registered as NCT 03574597 and again NCT03574597.'))).toBe('NCT03574597');
+  });
+  it('links none when the text states two different trials, or for a trial record itself', () => {
+    expect(statedTrial(rec('paper', 'Pooled NCT03036124 and NCT03619213.'))).toBeUndefined();
+    expect(statedTrial(rec('trial', 'NCT03574597'))).toBeUndefined();
   });
 });

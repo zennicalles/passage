@@ -7,7 +7,7 @@ export function CodeChecks({ report, onPassage }: { report: NonNullable<TaskView
   const allResolve = cited === resolved;
   return (
     <section aria-label="Code checks" className="space-y-2 rounded border border-rule p-4 text-sm">
-      <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">Checked by code</h2>
+      <h2 className="label">Checked by code</h2>
       <p className={allResolve ? 'text-ok' : 'text-fail'}>
         {allResolve ? '✓' : '⚠'} {resolved} of {cited} citations point to a stored passage.
       </p>
@@ -30,6 +30,10 @@ export function CodeChecks({ report, onPassage }: { report: NonNullable<TaskView
           </ul>
         </div>
       )}
+      <p className="text-xs text-muted">
+        These checks show that each citation points to a stored passage and that its numbers appear there. They are not
+        proof that the passage supports the sentence: open it and judge.
+      </p>
     </section>
   );
 }

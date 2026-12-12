@@ -1,0 +1,211 @@
+// One queue delivery = one call to runTask, which runs the whole task or hands it back to the queue.
+//   200  the task is final (now, or already): the queue drops the message.
+//   503  try again later: another worker holds the lease, the lease was lost, or this instance is shutting down.
+// Every answer that is not "final" is 503, so the queue keeps the message until some worker finishes the task.
+import type { Firestore } from '@google-cloud/firestore';
+import {
+  Crash,
+  createRunStep,
+  noFaults,
+  realClock,
+  startCheck,
+  stopReasonOf,
+  type Clock,
+  type Faults,
+  type StoredFailure,
+} from '@research-service/providers';
+import {
+  ProviderFailure,
+  type FailedReason,
+  type ModelClient,
+  type PipelineLimits,
+  type ProgressSink,
+  type RunPipeline,
+  type SearchRecord,
+  type ValyuClient,
+} from '@research-service/shared';
+import { createFirestoreLedger } from '../store/ledger.ts';
+import { COMPUTE_USD_PER_SECOND, LeaseLost, type Store } from '../store/store.ts';
+
+export { COMPUTE_USD_PER_SECOND };
+
+
+export interface WorkerConfig {
+  heartbeatMs: number;
+  maxRuntimeMs: number;
+  followUpArm: 'off' | 'control' | 'on';
+}
+
+export interface WorkerDeps {
+  db: Firestore;
+  store: Store;
+  valyu: ValyuClient;
+  model: ModelClient;
+  runPipeline: RunPipeline;
+  limits: PipelineLimits;
+  config: WorkerConfig;
+  clock?: Clock;
+  faults?: Faults;
+  /** Aborts when the instance receives SIGTERM. */
+  shutdown?: AbortSignal;
+  /** Extra seconds to bill to this task: the instance's start-up, on its first request. */
+  startupMs?: () => number;
+}
+
+export type RunAnswer = { status: 200; outcome: string } | { status: 503; retryAfterSeconds: number; outcome: string };
+
+/** Why this attempt stopped early. Only `runtime_cap` ends the task; the others hand it back to the queue. */
+class Interrupted extends Error {
+  override readonly name = 'Interrupted';
+  readonly why: 'runtime_cap' | 'lease_lost' | 'shutdown';
+  constructor(why: 'runtime_cap' | 'lease_lost' | 'shutdown') {
+    super(`attempt interrupted: ${why}`);
+    this.why = why;
+  }
+}
+
+/** The planner's worst case, asked of the model client itself so nothing here assumes one provider's prices. */
+export function plannerWorstUsd(model: Pick<ModelClient, 'worstCaseUsd'>, limits: PipelineLimits): number {
+  return model.worstCaseUsd({ system: '', prompt: 'x'.repeat(limits.plannerMaxInputChars), maxOutputTokens: limits.plannerMaxOutputTokens });
+}
+
+/** The money set aside for the writer at task creation: one full writer call. */
+export function writerReserveUsd(model: Pick<ModelClient, 'worstCaseUsd'>, limits: PipelineLimits): number {
+  return model.worstCaseUsd({ system: '', prompt: 'x'.repeat(limits.writerMaxInputChars), maxOutputTokens: limits.writerMaxOutputTokens });
+}
+
+function progressSink(store: Store, taskId: string, generation: number): ProgressSink {
+  return {
+    stage: (stage, message) => store.updateProgress(taskId, generation, (p) => ({ ...p, stage, message })),
+    plan: (items) => store.updateProgress(taskId, generation, (p) => ({ ...p, plan: items })),
+    totalSteps: (total) => store.updateProgress(taskId, generation, (p) => ({ ...p, totalSteps: total })),
+    search: (record: SearchRecord) =>
+      store.updateProgress(taskId, generation, (p) => {
+        const searches = p.searches.some((s) => s.id === record.id) ? p.searches.map((s) => (s.id === record.id ? record : s)) : [...p.searches, record];
+        return { ...p, searches, stepsDone: searches.filter((s) => s.status !== 'pending').length };
+      }),
+  };
+}
+
+function causeOf(error: unknown): StoredFailure | undefined {
+  if (!(error instanceof ProviderFailure)) return undefined;
+  return {
+    provider: error.provider,
+    kind: error.kind,
+    possiblyCharged: error.possiblyCharged,
+    attempts: error.attempts,
+    ...(error.httpStatus !== undefined ? { httpStatus: error.httpStatus } : {}),
+    ...(error.code !== undefined ? { code: error.code } : {}),
+  };
+}
+
+export async function runTask(deps: WorkerDeps, taskId: string): Promise<RunAnswer> {
+  const { store, config } = deps;
+  const clock = deps.clock ?? realClock;
+  const faults = deps.faults ?? noFaults;
+
+  const claim = await store.claim(taskId);
+  if (claim.kind === 'missing') return { status: 200, outcome: 'missing' };
+  if (claim.kind === 'final') return { status: 200, outcome: 'already_final' };
+  if (claim.kind === 'expired') return { status: 200, outcome: 'timeout' };
+  if (claim.kind === 'held') return { status: 503, retryAfterSeconds: claim.retryAfterSeconds, outcome: 'lease_held' };
+
+  const { generation, task } = claim;
+  const started = clock.now();
+  let accounted = started;
+  /** Worker time since the last record of it. */
+  const takeActiveMs = () => {
+    const at = clock.now();
+    const delta = at - accounted;
+    accounted = at;
+    return delta;
+  };
+  const startupMs = deps.startupMs?.() ?? 0;
+  const computeUsd = () => ((clock.now() - started + startupMs) / 1000) * COMPUTE_USD_PER_SECOND;
+
+  /** Ends the task as failed. If the lease was lost meanwhile, the task is someone else's now: hand it back. */
+  const finishFailed = async (reason: FailedReason, extra: { step?: string; cause?: StoredFailure } = {}): Promise<RunAnswer> => {
+    try {
+      await store.fail(taskId, generation, { reason, ...extra, computeUsd: computeUsd(), activeMsDelta: takeActiveMs() });
+      return { status: 200, outcome: reason };
+    } catch (error) {
+      if (error instanceof LeaseLost) return { status: 503, retryAfterSeconds: 30, outcome: 'lease_lost' };
+      throw error;
+    }
+  };
+
+  // A simulated failure runs through the real queue and worker but makes no paid call.
+  if (task.options.simulateFailure) return finishFailed(task.options.simulateFailure);
+
+  if (task.activeMs >= config.maxRuntimeMs) return finishFailed('timeout');
+
+  // Checked on the first attempt only: a retry's reserves can only have shrunk.
+  if (generation === 1 && !startCheck({ capUsd: task.budget.capUsd, plannerWorstUsd: plannerWorstUsd(deps.model, deps.limits), writerReserveUsd: task.budget.writerReserveLeftUsd, computeReserveUsd: task.budget.computeReserveUsd })) {
+    return finishFailed('budget_exceeded');
+  }
+
+  const abort = new AbortController();
+  const stop = (why: Interrupted['why']) => {
+    if (!abort.signal.aborted) abort.abort(new Interrupted(why));
+  };
+  const runtimeTimer = setTimeout(() => stop('runtime_cap'), Math.max(0, config.maxRuntimeMs - task.activeMs));
+  const heartbeat = setInterval(() => {
+    void (async () => {
+      try {
+        await faults.at('onHeartbeat', taskId);
+        await store.heartbeat(taskId, generation, takeActiveMs());
+      } catch (error) {
+        if (error instanceof LeaseLost) stop('lease_lost');
+        // A test's crash at the heartbeat kills the whole attempt.
+        else if (error instanceof Crash && !abort.signal.aborted) abort.abort(error);
+      }
+    })();
+  }, config.heartbeatMs);
+  const onShutdown = () => stop('shutdown');
+  deps.shutdown?.addEventListener('abort', onShutdown, { once: true });
+  if (deps.shutdown?.aborted) onShutdown();
+
+  const ledger = createFirestoreLedger(deps.db, taskId, generation, clock.now);
+  try {
+    const result = await deps.runPipeline({
+      taskId,
+      question: task.question,
+      options: task.options,
+      runStep: createRunStep({ ledger, owner: String(generation), signal: abort.signal, clock, faults }),
+      valyu: deps.valyu,
+      model: deps.model,
+      progress: progressSink(store, taskId, generation),
+      wrapUpReached: () => ledger.wrapUpReached(),
+      followUpArm: config.followUpArm,
+      signal: abort.signal,
+    });
+    abort.signal.throwIfAborted();
+    await faults.at('beforeFinalCommit', taskId);
+    await store.finish(taskId, generation, {
+      outcome: result.outcome,
+      result: { report: result.report, sources: result.sources, sentences: result.sentences, headings: result.headings },
+      computeUsd: computeUsd(),
+      activeMsDelta: takeActiveMs(),
+    });
+    return { status: 200, outcome: result.outcome };
+  } catch (error) {
+    // A test's stand-in for a dead process: nothing more runs, not even the lease release.
+    if (error instanceof Crash) throw error;
+    if (abort.signal.reason instanceof Crash) throw abort.signal.reason;
+    const why = abort.signal.aborted && abort.signal.reason instanceof Interrupted ? abort.signal.reason.why : undefined;
+    if (why === 'runtime_cap') return finishFailed('timeout');
+    if (why === 'shutdown') {
+      await store.release(taskId, generation, takeActiveMs());
+      return { status: 503, retryAfterSeconds: 10, outcome: 'shutting_down' };
+    }
+    if (why === 'lease_lost' || error instanceof LeaseLost) return { status: 503, retryAfterSeconds: 30, outcome: 'lease_lost' };
+    const reason = stopReasonOf(error);
+    const cause = causeOf(error);
+    const step = error instanceof Error && 'step' in error && typeof error.step === 'string' ? error.step : undefined;
+    return finishFailed(reason, { ...(step ? { step } : {}), ...(cause ? { cause } : {}) });
+  } finally {
+    clearTimeout(runtimeTimer);
+    clearInterval(heartbeat);
+    deps.shutdown?.removeEventListener('abort', onShutdown);
+  }
+}

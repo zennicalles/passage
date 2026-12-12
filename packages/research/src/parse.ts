@@ -166,6 +166,12 @@ function readTrialJson(content: unknown): TrialJson | undefined {
 const list = (v: unknown): Record<string, unknown>[] =>
   Array.isArray(v) ? v.filter((x): x is Record<string, unknown> => typeof x === 'object' && x !== null) : [];
 
+/** The registry's ACTUAL or ESTIMATED; anything else is left out. */
+function enrollmentType(v: unknown): 'actual' | 'estimated' | undefined {
+  const t = str(v)?.toLowerCase();
+  return t === 'actual' || t === 'estimated' ? t : undefined;
+}
+
 function trialCard(r: ValyuResult, t: TrialJson | undefined): SourceCard {
   const nctId = str(t?.nct_id) ?? str(r.id) ?? '';
   const interventions = list(t?.interventions)
@@ -191,6 +197,7 @@ function trialCard(r: ValyuResult, t: TrialJson | undefined): SourceCard {
     phase: str(t?.phases),
     overallStatus: str(t?.overall_status),
     enrollmentCount: int(t?.enrollment_count),
+    enrollmentType: enrollmentType(t?.enrollment_type),
     startDate: str(t?.start_date),
     completionDate: str(t?.completion_date),
     resultsFirstPosted: str(t?.results_first_posted),

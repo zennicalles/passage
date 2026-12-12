@@ -34,9 +34,10 @@ export function citedSentenceRange(link: HTMLElement): Range | null {
   return range;
 }
 
-/** Marks the range with the ::highlight(cited) style, where the browser supports it. Returns a clean-up. */
-export function markCited(range: Range | null): () => void {
-  if (!range || typeof CSS === 'undefined' || !('highlights' in CSS) || typeof Highlight === 'undefined') return () => {};
-  CSS.highlights.set('cited', new Highlight(range));
+/** Marks the ranges with the ::highlight(cited) style, where the browser supports it. Returns a clean-up. */
+export function markCited(ranges: (Range | null)[]): () => void {
+  const kept = ranges.filter((r): r is Range => r !== null);
+  if (kept.length === 0 || typeof CSS === 'undefined' || !('highlights' in CSS) || typeof Highlight === 'undefined') return () => {};
+  CSS.highlights.set('cited', new Highlight(...kept));
   return () => { CSS.highlights.delete('cited'); };
 }

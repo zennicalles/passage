@@ -1,7 +1,9 @@
+import type { LoopRecord } from './harness.ts';
 import {
   PipelineStop,
   ProviderFailure,
   SourceFamily,
+  type ModelClient,
   type ModelRequest,
   type ModelResponse,
   type PipelineContext,
@@ -16,12 +18,13 @@ import {
   type WrittenSentence,
 } from '@research-service/shared';
 import { z } from 'zod';
-import { checkSentences, type CheckResult } from './check.ts';
+import { checkSentences, sourceYears, type CheckResult } from './check.ts';
 import { DEFAULT_FAMILIES, FAMILY_SEARCH, FOLLOW_UP_SEARCH, searchOptions } from './families.ts';
 import {
   GAP_SCHEMA,
   GAP_SYSTEM,
   PLANNER_SYSTEM,
+  PLANNER_SYSTEM_STUDIES,
   WRITER_SYSTEM,
   gapPrompt,
   plannerPrompt,
@@ -34,13 +37,16 @@ import { buildReport, venue } from './render.ts';
 import { selectSources, type Entity, type SelectOutput } from './select.ts';
 import { normalise } from './text.ts';
 
+// Output limits include thinking: on Claude Haiku 5.5 thinking counts inside max_tokens, and a call that hits the
+// limit is billed and returns no answer (engine measured 421 thinking tokens on a small summary at effort low).
+// Worst cases at Haiku's price: planner and follow-up check about $0.004 each, writer about $0.013.
 export const PIPELINE_LIMITS: PipelineLimits = {
-  plannerMaxOutputTokens: 2048,
+  plannerMaxOutputTokens: 8_000,
   plannerMaxInputChars: 12_000,
-  writerMaxOutputTokens: 8192,
+  writerMaxOutputTokens: 16_000,
   writerMaxInputChars: 90_000,
 };
-export const GAP_MAX_OUTPUT_TOKENS = 2048;
+export const GAP_MAX_OUTPUT_TOKENS = 8_000;
 export const GAP_MAX_INPUT_CHARS = 70_000;
 export const MAX_ROUND1_SEARCHES = 6;
 export const MAX_FOLLOW_UPS = 3;
@@ -73,6 +79,55 @@ export interface Plan {
   entities: Entity[];
   /** True when the model's plan was unusable and code built a plain one from the question. */
   fallback: boolean;
+  /** E12: the studies the planner expects, each searched by name. */
+  studies?: { name: string; query: string }[];
+}
+
+/** Experiment arms inside the fixed pipeline. Unset, research() runs as the product does. */
+export interface ResearchOptions {
+  /** E3: 'code' makes sure every default family the user allows gets a search; 'model' (default) leaves it to the plan. */
+  families?: 'model' | 'code';
+  /** E12: the planner names up to 5 expected studies; code sends each name to the registry and to PubMed. */
+  namedStudies?: boolean;
+}
+
+export const MAX_NAMED_STUDIES = 5;
+
+/** E12: the planner's expected studies, cleaned: a usable name, a query that holds it, no repeats. */
+export function readStudies(text: string): { name: string; query: string }[] {
+  // Read on their own: names are still useful when the rest of the plan was not.
+  const parsed = z.object({ expectedStudies: z.array(z.object({ name: z.string(), query: z.string() })) }).safeParse(parseJson(text));
+  const out: { name: string; query: string }[] = [];
+  for (const st of parsed.success ? parsed.data.expectedStudies : []) {
+    const name = clip(st.name, 80);
+    if (normalise(name).length < 3 || out.some((o) => normalise(o.name) === normalise(name))) continue;
+    const query = clip(st.query, MAX_QUERY_CHARS);
+    out.push({ name, query: mentionedIn(query, name) ? query : `${name} trial` });
+    if (out.length >= MAX_NAMED_STUDIES) break;
+  }
+  return out;
+}
+
+/**
+ * E3: every default family the user allows gets at least one search. A missing family takes the first query of the
+ * most important sub-question; to stay inside the search limit, second queries of families with more than one go.
+ */
+export function fixFamilies(plan: Plan, allowed: SourceFamily[]): Plan {
+  const fixed = DEFAULT_FAMILIES.filter((f) => allowed.includes(f));
+  const first = plan.searches[0];
+  if (!first) return plan;
+  const searches = [...plan.searches];
+  for (const family of fixed) {
+    if (!searches.some((s) => s.family === family)) searches.push({ subQuestionId: first.subQuestionId, family, query: first.query });
+  }
+  while (searches.length > MAX_ROUND1_SEARCHES) {
+    const count = (f: SourceFamily) => searches.filter((s) => s.family === f).length;
+    let i = searches.length - 1;
+    while (i >= 0 && count(searches[i]!.family) < 2) i--;
+    if (i < 0) break;
+    searches.splice(i, 1);
+  }
+  return { ...plan, searches };
 }
 
 const clip = (s: string, n: number) => s.replace(/\s+/g, ' ').trim().slice(0, n).trim();
@@ -159,9 +214,12 @@ const FAILURE_WORDS: Record<ProviderFailure['kind'], string> = {
   network: 'The connection to the search service failed.',
   rejected: 'The search service refused this search.',
   out_of_credit: 'The search service has no credit left.',
+  // Model-only kinds; a search never fails this way.
+  truncated: 'The answer was cut off.',
+  refused: 'The request was refused.',
 };
 
-interface SearchSpec {
+export interface SearchSpec {
   key: string;
   round: 1 | 2;
   family: SourceFamily;
@@ -172,14 +230,14 @@ interface SearchSpec {
   trigger?: { name: string; namedIn: string[] };
 }
 
-interface SearchRun {
+export interface SearchRun {
   record: SearchRecord;
   response?: ValyuSearchResponse;
   failure?: ProviderFailure;
   skipped?: SkipReason;
 }
 
-async function runSearch(ctx: PipelineContext, spec: SearchSpec): Promise<SearchRun> {
+export async function runSearch(ctx: PipelineContext, spec: SearchSpec): Promise<SearchRun> {
   const record: SearchRecord = {
     id: spec.key,
     round: spec.round,
@@ -238,11 +296,24 @@ function throwIfAllFailed(runs: SearchRun[]): void {
   }
 }
 
-const key = (stage: string, round: number, index: number) => `${stage}-${round}-${String(index).padStart(2, '0')}`;
+export const key = (stage: string, round: number, index: number) => `${stage}-${round}-${String(index).padStart(2, '0')}`;
 
 /** A step skipped for the cap or the step limit, with no way to go on, ends the task with that reason. */
 function stopFor(reason: SkipReason, step: string): PipelineStop {
   return new PipelineStop(reason === 'step_limit' ? 'step_limit' : 'budget_exceeded', step);
+}
+
+/** The select step over some searches' results (no prior sources). */
+export async function mustSelect(
+  ctx: PipelineContext,
+  input: { searchId: string; results: ValyuSearchResponse['results'] }[],
+  entities: Entity[],
+  step: string,
+): Promise<SelectOutput> {
+  return must(
+    ctx.runStep({ key: step, kind: 'code', worstCaseUsd: 0, run: async () => ({ value: selectSources(input, { entities }), costUsd: 0 }) }),
+    step,
+  );
 }
 
 async function must<T>(p: Promise<StepOutcome<T>>, step: string): Promise<T> {
@@ -251,8 +322,8 @@ async function must<T>(p: Promise<StepOutcome<T>>, step: string): Promise<T> {
   return o.value;
 }
 
-async function generate(ctx: PipelineContext, request: ModelRequest, signal: AbortSignal) {
-  const r: ModelResponse = await ctx.model.generate(request, signal);
+async function generate(ctx: PipelineContext, request: ModelRequest, signal: AbortSignal, model: ModelClient = ctx.model) {
+  const r: ModelResponse = await model.generate(request, signal);
   return { value: r, costUsd: r.costUsd };
 }
 
@@ -336,12 +407,27 @@ const WriterOutput = z.object({
     .min(1),
 });
 
+/** A blog or newsletter page: shown to the writer last, and cut first when input must be cut. */
+export function isBlog(s: Source): boolean {
+  if (s.card.kind !== 'web') return false;
+  const host = s.card.domain.toLowerCase();
+  let path = '';
+  try {
+    path = new URL(s.url).pathname.toLowerCase();
+  } catch {
+    /* a bad URL is judged by its domain alone */
+  }
+  return /(^|\.)(substack|medium|wordpress|blogspot|tumblr)\.com$/.test(host) || /blog/.test(host) || /(^|\/)blogs?(\/|$)/.test(path);
+}
+
 /** The writer's sources, cut to the input limit by dropping later passages first. Also returns the ids offered. */
 export function writerInput(
   question: string,
   notMentioned: string[],
-  sources: Source[],
+  allSources: Source[],
 ): { sources: WriterSource[]; passageIds: string[] } {
+  const sources = [...allSources.filter((s) => !isBlog(s)), ...allSources.filter(isBlog)];
+  const years = sourceYears(sources);
   const build = (keep: Set<string>): WriterSource[] =>
     sources
       .map((s) => {
@@ -352,12 +438,12 @@ export function writerInput(
           venue: venue(s),
           passages: s.passages.filter((p) => keep.has(p.id)).map((p) => ({ id: p.id, text: p.text })),
         };
-        const y = s.card.kind === 'web' ? undefined : /^(\d{4})/.exec(s.publicationDate ?? '')?.[1];
+        const y = years.get(s.id);
         if (y) ws.year = y;
         return ws;
       })
       .filter((s) => s.passages.length);
-  const ordered = byPriority(sources).map((p) => p.id);
+  const ordered = [...byPriority(allSources.filter((s) => !isBlog(s))), ...byPriority(allSources.filter(isBlog))].map((p) => p.id);
   let keep = new Set(ordered);
   let ws = build(keep);
   while (writerPrompt({ question, notMentioned, sources: ws }).length > PIPELINE_LIMITS.writerMaxInputChars && keep.size > 1) {
@@ -380,6 +466,8 @@ function problemsOf(parsedOk: boolean, check?: CheckResult): string[] {
 // ---------- the pipeline ----------
 
 export interface RetrievalOutput {
+  /** E10's loop arms: why the loop stopped and what each turn cost. */
+  loop?: LoopRecord;
   plan: Plan;
   searches: SearchRecord[];
   /** Valyu's responses by step key, as returned (for the evals: request, tx id, cost, warnings, raw results). */
@@ -391,17 +479,16 @@ export interface RetrievalOutput {
 }
 
 /** Plan, search, select and the follow-up round: everything before writing. The evals run this alone. */
-export async function research(ctx: PipelineContext): Promise<RetrievalOutput> {
+export async function research(ctx: PipelineContext, opts: ResearchOptions = {}): Promise<RetrievalOutput> {
   const allowed = allowedFamilies(ctx.options.sourceFamilies);
   const responses: Record<string, ValyuSearchResponse> = {};
 
   await ctx.progress.stage('planning', 'Planning the searches');
   const planRequest: ModelRequest = {
-    system: PLANNER_SYSTEM,
+    system: opts.namedStudies ? PLANNER_SYSTEM_STUDIES : PLANNER_SYSTEM,
     prompt: plannerPrompt(clip(ctx.question, 2000), allowed),
     maxOutputTokens: PIPELINE_LIMITS.plannerMaxOutputTokens,
-    responseSchema: plannerSchema(allowed),
-    temperature: 0,
+    responseSchema: plannerSchema(allowed, opts.namedStudies),
   };
   const planned = await ctx.runStep({
     key: 'plan-1-00',
@@ -410,8 +497,21 @@ export async function research(ctx: PipelineContext): Promise<RetrievalOutput> {
     run: (signal) => generate(ctx, planRequest, signal),
   });
   if (planned.status !== 'done') throw stopFor(planned.reason, 'plan-1-00');
-  const plan = readPlan(planned.value.text, ctx.question, allowed);
+  let plan = readPlan(planned.value.text, ctx.question, allowed);
+  if (opts.families === 'code') plan = fixFamilies(plan, allowed);
+  if (opts.namedStudies) {
+    const studies = readStudies(planned.value.text);
+    plan = { ...plan, studies };
+    for (const st of studies) {
+      for (const family of ['trials', 'papers'] as const) {
+        if (allowed.includes(family)) plan.searches.push({ subQuestionId: '', family, query: st.query });
+      }
+    }
+  }
   await ctx.progress.plan(plan.items);
+  // The worker counts searches no longer pending, and the page shows "N of M searches done": so M is round 1's
+  // searches, raised when round 2 adds its own.
+  await ctx.progress.totalSteps?.(plan.searches.length);
 
   // Round 1: the first search of each family is required; the rest may be skipped near the cap.
   await ctx.progress.stage('searching', `Running ${plan.searches.length} searches`);
@@ -425,7 +525,7 @@ export async function research(ctx: PipelineContext): Promise<RetrievalOutput> {
         round: 1,
         family: s.family,
         query: s.query,
-        subQuestionId: s.subQuestionId,
+        ...(s.subQuestionId ? { subQuestionId: s.subQuestionId } : {}),
         options: searchOptions(FAMILY_SEARCH[s.family], ctx.options.dateRange),
         optional,
       });
@@ -460,9 +560,10 @@ export async function research(ctx: PipelineContext): Promise<RetrievalOutput> {
       prompt: gapInput(ctx.question, selection.sources),
       maxOutputTokens: GAP_MAX_OUTPUT_TOKENS,
       responseSchema: GAP_SCHEMA,
-      temperature: 0,
     };
     const sourcesNow = selection.sources;
+    // The check is optional: if it fails (an error, a cut-off or refused answer), round 2 is skipped and the report
+    // is partial, as when the cap skips it. Anything but a provider failure is a fault and still stops the task.
     const gap = await ctx.runStep({
       key: 'gap-1-00',
       kind: 'model',
@@ -472,6 +573,9 @@ export async function research(ctx: PipelineContext): Promise<RetrievalOutput> {
         const r = await ctx.model.generate(gapRequest, signal);
         return { value: { modelVersion: r.modelVersion, usage: r.usage, ...acceptNames(r.text, sourcesNow) }, costUsd: r.costUsd };
       },
+    }).catch((e: unknown) => {
+      if (e instanceof ProviderFailure) return { status: 'failed' as const, kind: e.kind };
+      throw e;
     });
     if (gap.status === 'done') {
       gapCheck = { arm: 'on', proposed: gap.value.proposed, accepted: gap.value.accepted, rejected: gap.value.rejected };
@@ -504,6 +608,7 @@ export async function research(ctx: PipelineContext): Promise<RetrievalOutput> {
 
   const round2: SearchRun[] = [];
   if (round2Specs.length) {
+    await ctx.progress.totalSteps?.(plan.searches.length + round2Specs.length);
     await ctx.progress.stage(
       'searching',
       ctx.followUpArm === 'on'
@@ -542,9 +647,18 @@ export async function research(ctx: PipelineContext): Promise<RetrievalOutput> {
   return out;
 }
 
+/** Experiment arms (E10, E11). Unset, the task runs as the product does: the fixed pipeline and ctx.model writing. */
+export interface PipelineArms {
+  /** Gathers the evidence in place of research() (E10's loop arms). */
+  retrieve?: (ctx: PipelineContext) => Promise<RetrievalOutput>;
+  /** Writes in place of ctx.model (E11). */
+  writer?: ModelClient;
+}
+
 /** The whole task: research, then write, check and render. */
-export async function runPipeline(ctx: PipelineContext): Promise<PipelineResult> {
-  const r = await research(ctx);
+export async function runPipeline(ctx: PipelineContext, arms: PipelineArms = {}): Promise<PipelineResult> {
+  const r = await (arms.retrieve ?? research)(ctx);
+  const writer = arms.writer ?? ctx.model;
   const sources = r.selection.sources;
   const notMentioned = r.selection.entities.filter((e) => !e.mentioned).map((e) => e.name);
   const input = writerInput(clip(ctx.question, 2000), notMentioned, sources);
@@ -558,21 +672,20 @@ export async function runPipeline(ctx: PipelineContext): Promise<PipelineResult>
       prompt: writerPrompt({ question: clip(ctx.question, 2000), notMentioned, sources: input.sources, problems }),
       maxOutputTokens: PIPELINE_LIMITS.writerMaxOutputTokens,
       responseSchema: writerSchema(input.passageIds),
-      temperature: 0.2,
     };
     const step = key('write', 1, attempt);
     const res = await must(
       ctx.runStep({
         key: step,
         kind: 'model',
-        worstCaseUsd: ctx.model.worstCaseUsd(request),
+        worstCaseUsd: writer.worstCaseUsd(request),
         fromWriterReserve: true,
-        run: (signal) => generate(ctx, request, signal),
+        run: (signal) => generate(ctx, request, signal, writer),
       }),
       step,
     );
     const parsed = WriterOutput.safeParse(parseJson(res.text));
-    const check = parsed.success ? checkSentences(parsed.data.sentences, sources.flatMap((s) => s.passages)) : undefined;
+    const check = parsed.success ? checkSentences(parsed.data.sentences, sources.flatMap((s) => s.passages), sourceYears(sources)) : undefined;
     if (parsed.success && check?.ok) {
       written = parsed.data;
       break;

@@ -14,6 +14,7 @@
     "@google-cloud/firestore": "9.4.1",
     "@hono/node-server": "2.1.11",
     "@research-service/providers": "workspace:*",
+    "@research-service/research": "workspace:*",
     "@research-service/shared": "workspace:*",
     "hono": "5.0.1"
   }

@@ -23,6 +23,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "1.20.0",
     "@research-service/providers": "workspace:*",
     "@research-service/shared": "workspace:*",
     "zod": "4.6.7"

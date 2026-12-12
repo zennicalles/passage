@@ -75,6 +75,12 @@ describe('renderMarkdown', () => {
     );
   });
 
+  it('does not double a title\'s own full stop', () => {
+    const dotted = { ...S1, title: 'Sequence variations in PCSK9, low LDL, and protection against coronary heart disease.' };
+    const out = renderMarkdown({ headings: [''], sources: [dotted], sentences: [sentence('One.', ['P1'])] });
+    expect(out).toContain('[Sequence variations in PCSK9, low LDL, and protection against coronary heart disease](https://pubmed.ncbi.nlm.nih.gov/36027570). PubMed');
+  });
+
   it('leaves out an uncited source and a citation to a passage we do not hold', () => {
     const out = renderMarkdown({ headings: [''], sources, sentences: [sentence('Only one.', ['P2', 'P99'])] });
     expect(out).toContain('Only one [P2](https://pubmed.ncbi.nlm.nih.gov/36027570).');
@@ -142,6 +148,37 @@ describe('checkSentences', () => {
       '0.72',
       '0.90',
     ]);
+  });
+
+  // The 8 false alarms of run 1 (12 Dec), and the one real fault, which must still be caught.
+  const p = (id: string, sourceId: string, text: string) => ({ id, sourceId, order: 0, text });
+  const run1 = [
+    p('P1', 'S1', 'RESULTS: Thirty-two trials enrolled 77,178 participants. Twenty-eight trials reported deaths.'),
+    p('P2', 'S2', 'In all, 35 135 patients were followed; among 5575,550 adults aged 45 or more.'),
+    p('P3', 'S3', 'Patients with type 2 diabetes were excluded from the phase 3 programme.'),
+  ];
+  const years = new Map([['S1', '2026'], ['S3', '2021']]);
+
+  it('reads number words, space-grouped thousands, odd commas, labels and the source year', () => {
+    const r = checkSentences(
+      [
+        sentence('A 2026 meta-analysis of 32 trials with 77,178 participants found it; 28 reported deaths [P1].', ['P1']),
+        sentence('35,135 patients were followed, among 5,575,550 adults [P2].', ['P2']),
+        sentence('People with type 2 diabetes were left out of the phase III programme [P3].', ['P3']),
+      ],
+      run1,
+      years,
+    );
+    expect(r.numbersNotFound).toEqual([]);
+  });
+
+  it('still flags a year that is not the cited source\'s own', () => {
+    const r = checkSentences([sentence('The 2024 meta-analysis found this [P3].', ['P3'])], run1, years);
+    expect(r.numbersNotFound.map((n) => n.number)).toEqual(['2024']);
+  });
+
+  it('numbersIn joins space-grouped thousands and leaves labels out', () => {
+    expect(numbersIn('17 604 patients, type 2 diabetes, phase 3, stage 4 and 12 events')).toEqual(['17604', '12']);
   });
 });
 

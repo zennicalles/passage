@@ -1,3 +1,5 @@
+import type { CostLine } from './task.ts';
+
 // The two paid services the pipeline calls, as interfaces. The real clients and the fakes live in
 // packages/providers; packages/research depends only on these types.
 
@@ -97,8 +99,10 @@ export interface ModelResponse {
 export interface ModelClient {
   /** One call, with the same retry rule as ValyuClient.search: the client retries only what is free. */
   generate(request: ModelRequest, signal: AbortSignal): Promise<ModelResponse>;
-  /** The most one attempt can cost: input characters / 3 as tokens × input price + maxOutputTokens × output price. */
+  /** The most one attempt can cost: an upper bound on input tokens × input price + maxOutputTokens × output price. */
   worstCaseUsd(request: ModelRequest): number;
+  /** The cost lines for one call's usage (input, output, thinking), at the prices that call was charged. */
+  costLines?(usage: ModelResponse['usage'], model: string): CostLine[];
 }
 
 export type FailureKind =
@@ -107,7 +111,9 @@ export type FailureKind =
   | 'timeout' // our own timer
   | 'network' // connection failed or dropped
   | 'rejected' // 400, 401, 403 with a code, 404: a fault on our side, never retried
-  | 'out_of_credit'; // 402
+  | 'out_of_credit' // 402
+  | 'truncated' // the model hit its output limit: billed, not retried
+  | 'refused'; // the model declined to answer: billed, not retried
 
 /**
  * Thrown by a client for a failure it will not retry itself. runStep then decides: `rejected` and `out_of_credit`
@@ -122,6 +128,10 @@ export class ProviderFailure extends Error {
   readonly attempts: number;
   readonly httpStatus: number | undefined;
   readonly code: string | undefined;
+  /** The ledger step that failed; set by runStep when it gives up, so the task's error can name it. */
+  step: string | undefined;
+  /** What the call was charged, when that is known although it failed (a cut-off or refused answer). */
+  readonly costUsd: number | undefined;
 
   constructor(
     provider: 'valyu' | 'model',
@@ -130,6 +140,7 @@ export class ProviderFailure extends Error {
     attempts: number,
     httpStatus?: number,
     code?: string,
+    costUsd?: number,
   ) {
     super(`${provider} ${kind}${httpStatus ? ` (HTTP ${httpStatus}${code ? ` ${code}` : ''})` : ''} after ${attempts} attempt(s)`);
     this.provider = provider;
@@ -138,5 +149,6 @@ export class ProviderFailure extends Error {
     this.attempts = attempts;
     this.httpStatus = httpStatus;
     this.code = code;
+    this.costUsd = costUsd;
   }
 }

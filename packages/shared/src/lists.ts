@@ -19,6 +19,7 @@ export const StopReason = z.enum([
   'timeout',
   'invalid_output',
   'internal',
+  'model_refused',
 ]);
 export type StopReason = z.infer<typeof StopReason>;
 

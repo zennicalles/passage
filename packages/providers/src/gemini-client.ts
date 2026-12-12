@@ -2,7 +2,7 @@
 // worker's service account (no key to store). Same rule as the Valyu client: retry only what is free (429), and
 // hand anything that may have cost money to runStep as a ProviderFailure.
 import { ApiError, GoogleGenAI, ThinkingLevel, type GoogleGenAIOptions } from '@google/genai';
-import { ProviderFailure, type ModelClient, type ModelRequest, type ModelResponse } from '@research-service/shared';
+import { ProviderFailure, type CostLine, type ModelClient, type ModelRequest, type ModelResponse } from '@research-service/shared';
 import { realClock, type Clock } from './pacer.ts';
 import { CHARS_PER_TOKEN_ESTIMATE, MODEL_PRICE_USD, modelPriceAt } from './prices.ts';
 
@@ -42,6 +42,15 @@ export function modelCostUsd(usage: ModelResponse['usage'], atMs: number): numbe
   return usage.inputTokens * price.inputPerToken + (usage.outputTokens + usage.thoughtsTokens) * price.outputPerToken;
 }
 
+export function geminiCostLines(usage: ModelResponse['usage'], model: string, atMs = Date.now()): CostLine[] {
+  const price = modelPriceAt(atMs);
+  return [
+    { kind: 'model_input_tokens' as const, detail: model, units: usage.inputTokens, unitPriceUsd: price.inputPerToken, usd: usage.inputTokens * price.inputPerToken },
+    { kind: 'model_output_tokens' as const, detail: model, units: usage.outputTokens, unitPriceUsd: price.outputPerToken, usd: usage.outputTokens * price.outputPerToken },
+    { kind: 'model_thinking_tokens' as const, detail: model, units: usage.thoughtsTokens, unitPriceUsd: price.outputPerToken, usd: usage.thoughtsTokens * price.outputPerToken },
+  ].filter((l) => l.units > 0);
+}
+
 const THINKING_LEVELS = { minimal: ThinkingLevel.MINIMAL, low: ThinkingLevel.LOW, medium: ThinkingLevel.MEDIUM, high: ThinkingLevel.HIGH } as const;
 
 function causeCode(error: unknown): string | undefined {
@@ -76,6 +85,7 @@ export function createGeminiClient(config: GeminiClientConfig): ModelClient {
 
   return {
     worstCaseUsd: modelWorstCaseUsd,
+    costLines: (usage, model) => geminiCostLines(usage, model),
 
     async generate(request, signal) {
       for (let attempt = 1; ; attempt++) {

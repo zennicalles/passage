@@ -52,7 +52,8 @@ test('a link to /t/<id>#P6 opens that passage with its trial card', async ({ pag
 
 test('the research trail shows each kind of search result differently, and the follow-up round with its trigger', async ({ page }) => {
   await completedTask(page);
-  await page.getByText('What was searched').click();
+  await expect(page.getByLabel('Search funnel')).toContainText(/\d+ searches → \d+ results → \d+ sources kept → \d+ passages read → \d+ sources cited/);
+  await page.getByText(/Every search, by sub-question/).click();
   const trail = page.getByRole('region', { name: 'Research trail' });
   for (const status of ['done', 'partial', 'empty', 'failed', 'skipped_budget']) {
     await expect(trail.locator(`[data-search-status="${status}"]`).first()).toBeVisible();
@@ -83,4 +84,34 @@ test('the evals page renders from the site file, saying plainly what is not meas
   await page.getByRole('link', { name: 'How we know it works' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'How we know it works' })).toBeVisible();
   await expect(page.getByText(/not measured yet/).first()).toBeVisible();
+});
+
+test('a report that stopped early says so in the badge and above the report', async ({ page }) => {
+  await page.goto('/t/sample-partial');
+  await expect(page.locator('[data-status]').first()).toHaveText('Completed, stopped early');
+  const note = page.getByRole('note', { name: 'Stopped early' });
+  await expect(note).toContainText('This report stopped early and is incomplete.');
+  const noteTop = (await note.boundingBox())!.y;
+  const firstHeadingTop = (await page.locator('.report h2').first().boundingBox())!.y;
+  expect(noteTop).toBeLessThan(firstHeadingTop);
+});
+
+test('the evidence table lists what the real example cites, and a row opens that source beside the report', async ({ page }) => {
+  await page.goto('/t/sample-pcsk9');
+  const table = page.getByRole('region', { name: 'What this report rests on' });
+  await expect(table.getByRole('row')).toHaveCount(8); // header + 7 cited sources
+  await table.getByRole('button', { name: 'ODYSSEY Outcomes' }).click();
+  const panel = page.getByRole('complementary', { name: 'Evidence' });
+  await expect(panel.getByRole('region', { name: 'Source S21' })).toBeVisible();
+  await expect(table.locator('tr[data-source="S21"]')).toHaveAttribute('aria-current', 'true');
+});
+
+test('a completed trial with no results posted is flagged in the table and on its card', async ({ page }) => {
+  await completedTask(page);
+  const table = page.getByRole('region', { name: 'What this report rests on' });
+  await expect(table.locator('tr[data-source="S9"] [data-results="none"]')).toContainText('None posted');
+  await table.getByRole('button', { name: 'DOSE-X' }).click();
+  const panel = page.getByRole('complementary', { name: 'Evidence' });
+  await expect(panel.locator('[data-results="none"]')).toBeVisible();
+  await expect(panel.getByText(/Valyu’s copy of the registry and may lag/)).toBeVisible();
 });

@@ -1,0 +1,21 @@
+{
+ "set": "judge-v1",
+ "seed": "planted|judge-v1",
+ "passagesFile": "evals-passages/passages.jsonl",
+ "passagesSha256": "383516792ce24894dc43264535666e7d61a291adaece4409f770d41bfd6da27f",
+ "counts": {
+  "wrong_population": 25,
+  "wrong_passage": 25,
+  "clean": 100,
+  "direction_flipped": 25,
+  "negated": 25,
+  "unsupported_inference": 25,
+  "changed_number": 25,
+  "wrong_study": 25,
+  "overstated": 22
+ },
+ "shortfall": {
+  "overstated": 3
+ },
+ "note": "Clean sentences are taken from their passage nearly verbatim, so false alarms here understate false alarms on real, paraphrased sentences."
+}

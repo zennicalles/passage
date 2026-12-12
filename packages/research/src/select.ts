@@ -223,7 +223,20 @@ function newSource(id: string, rec: ParsedRecord): Source {
     relevanceScore: typeof r.relevance_score === 'number' ? r.relevance_score : undefined,
   };
   for (const [k, v] of Object.entries(opt)) if (v !== undefined) (s as unknown as Record<string, unknown>)[k] = v;
+  const nct = statedTrial(rec);
+  if (nct) s.trialNctId = nct;
   return s;
+}
+
+/**
+ * The one trial registration a paper, preprint or web page states in its own text. Two or more different NCT numbers
+ * (a review, a pooled analysis) link to none: the link must not suggest the source is one trial's report.
+ */
+export function statedTrial(rec: Pick<ParsedRecord, 'card' | 'text' | 'raw'>): string | undefined {
+  if (!['paper', 'preprint', 'web'].includes(rec.card.kind)) return undefined;
+  const abstract = typeof rec.raw.abstract === 'string' ? rec.raw.abstract : '';
+  const found = new Set([...`${rec.text}\n${abstract}`.matchAll(/\bNCT\s?(\d{8})\b/g)].map((m) => `NCT${m[1]}`));
+  return found.size === 1 ? [...found][0] : undefined;
 }
 
 function drop(searchId: string, r: ValyuResult, reason: Dropped['reason']): Dropped {

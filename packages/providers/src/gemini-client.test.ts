@@ -145,10 +145,11 @@ describe('model prices and limits', () => {
 describe('scripted model', () => {
   it('answers in order, records the calls, and throws scripted failures', async () => {
     const model = createScriptedModel([{ json: { plan: [] } }, { failure: new ProviderFailure('model', 'server', true, 1, 500) }]);
-    const r = await model.generate(request, never);
+    const closed = { ...request, responseSchema: { type: 'object', additionalProperties: false } };
+    const r = await model.generate(closed, never);
     expect(r.text).toBe('{"plan":[]}');
     expect(r.costUsd).toBeGreaterThan(0);
-    await expect(model.generate(request, never)).rejects.toMatchObject({ kind: 'server' });
+    await expect(model.generate(closed, never)).rejects.toMatchObject({ kind: 'server' });
     expect(model.calls).toHaveLength(2);
   });
 });

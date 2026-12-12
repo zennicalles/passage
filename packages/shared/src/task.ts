@@ -37,10 +37,27 @@ export const Progress = z.object({
   /** One plain line, e.g. "Searching clinical trials (3 of 6)". */
   message: z.string(),
   stepsDone: z.number().int().nonnegative(),
+  /** Steps the task expects to run; present once the plan exists. */
+  totalSteps: z.number().int().nonnegative().optional(),
   plan: z.array(PlanItem).optional(),
   searches: z.array(SearchRecord),
 });
 export type Progress = z.infer<typeof Progress>;
+
+/**
+ * One line of what a task cost. kind says what was bought; detail says which (a Valyu dataset, a model id).
+ * The lines add up to spentUsd + possiblyChargedUsd.
+ */
+export const CostLine = z.object({
+  kind: z.enum(['valyu_results', 'model_input_tokens', 'model_output_tokens', 'model_thinking_tokens', 'compute_seconds', 'possibly_charged']),
+  detail: z.string().optional(),
+  units: z.number().nonnegative(),
+  unitPriceUsd: Usd,
+  usd: Usd,
+  /** Compute is worker time × Cloud Run's published rate; possibly-charged calls are counted at their worst case. */
+  estimated: z.literal(true).optional(),
+});
+export type CostLine = z.infer<typeof CostLine>;
 
 export const Cost = z.object({
   /** Measured: Valyu's total_deduction_dollars plus model token usage times the price table. */
@@ -51,6 +68,8 @@ export const Cost = z.object({
   reservedUsd: Usd,
   /** computeUsd is an estimate: worker seconds times Cloud Run's published per-second rate. */
   byKind: z.object({ valyuUsd: Usd, modelUsd: Usd, computeUsd: Usd }),
+  /** Set once the task is final. */
+  lines: z.array(CostLine).optional(),
 });
 export type Cost = z.infer<typeof Cost>;
 

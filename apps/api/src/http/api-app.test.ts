@@ -1,0 +1,226 @@
+// The whole flow in one process: HTTP request → store → queue → worker → store → HTTP response, on the Firestore
+// emulator with the fake Valyu and the scripted model. `pnpm test:store` runs it.
+import { randomUUID } from 'node:crypto';
+import { Firestore } from '@google-cloud/firestore';
+import { afterEach, describe, expect, it } from 'vitest';
+import { createPacer, createValyuClient } from '@research-service/providers';
+import { createScriptedModel, startFakeValyu, type FakeValyu } from '@research-service/providers/testing';
+import { ErrorBody, TaskSummary, TaskView } from '@research-service/shared';
+import type { Logger } from '../log.ts';
+import { DEFAULT_STORE_CONFIG, createStore, type StoreConfig } from '../store/store.ts';
+import { runTask, writerReserveUsd, type WorkerDeps } from '../worker/run-task.ts';
+import { limits, stubPipeline } from '../worker/stub-pipeline.ts';
+import { createApiApp } from './api-app.ts';
+import { parseApiKeys } from './auth.ts';
+import { createInProcessQueue, EnqueueFailed, type TaskQueue } from './queue.ts';
+import { createWorkerApp } from './worker-app.ts';
+
+const emulator = process.env.FIRESTORE_EMULATOR_HOST;
+if (!emulator) process.stderr.write('\n*** The API tests did NOT run: no Firestore emulator. Run `pnpm test:store` to run them. ***\n\n');
+
+const KEY = 'k'.repeat(40);
+const QUESTION = 'Does semaglutide reduce major cardiovascular events?';
+
+let fakes: FakeValyu[] = [];
+afterEach(async () => {
+  await Promise.all(fakes.map((f) => f.close()));
+  fakes = [];
+});
+
+async function setup(opts: { store?: Partial<StoreConfig>; queue?: 'run' | 'hold' | 'fail-once'; allowSimulated?: boolean } = {}) {
+  const db = new Firestore({ projectId: `test-${randomUUID()}`, ignoreUndefinedProperties: true });
+  const model = createScriptedModel(() => ({ text: 'The report' }));
+  const store = createStore(db, { ...DEFAULT_STORE_CONFIG, writerReserveUsd: writerReserveUsd(model, limits), ...opts.store });
+  const fake = await startFakeValyu();
+  fakes.push(fake);
+  const deps: WorkerDeps = {
+    db,
+    store,
+    valyu: createValyuClient({ apiKey: 'test', baseUrl: fake.baseUrl, pacer: createPacer(0), timeoutMs: 2_000 }),
+    model,
+    runPipeline: stubPipeline,
+    limits,
+    config: { heartbeatMs: 1_000, maxRuntimeMs: 60_000, followUpArm: 'off' },
+  };
+  const logs: string[] = [];
+  const log: Logger = (severity, message, fields) => void logs.push(JSON.stringify({ severity, message, ...fields }));
+  const worker = createWorkerApp((taskId) => runTask(deps, taskId), log);
+  // The local queue delivers through the worker's HTTP app, as Cloud Tasks would.
+  const inProcess = createInProcessQueue(async (taskId) => {
+    const res = await worker.request('/run', { method: 'POST', body: JSON.stringify({ taskId }), headers: { 'Content-Type': 'application/json' } });
+    return res.status === 200 ? { status: 200, outcome: 'done' } : { status: 503, retryAfterSeconds: Number(res.headers.get('Retry-After') ?? 1), outcome: 'retry' };
+  });
+  const enqueued: string[] = [];
+  let failNext = opts.queue === 'fail-once';
+  const queue: TaskQueue = {
+    async enqueue(taskId) {
+      if (failNext) {
+        failNext = false;
+        throw new EnqueueFailed(500);
+      }
+      enqueued.push(taskId);
+      if (opts.queue !== 'hold') await inProcess.enqueue(taskId);
+    },
+  };
+  const app = createApiApp({ store, queue, apiKeys: parseApiKeys(JSON.stringify({ reviewer: KEY })), allowSimulatedFailures: opts.allowSimulated ?? false, log, deepCheck: async () => void (await db.collection('budgets').limit(1).get()) });
+  const call = (path: string, init: { method?: string; body?: unknown; headers?: Record<string, string>; key?: string | null } = {}) =>
+    app.request(path, {
+      method: init.method ?? 'GET',
+      headers: { ...(init.key === null ? {} : { Authorization: `Bearer ${init.key ?? KEY}` }), 'Content-Type': 'application/json', ...init.headers },
+      ...(init.body !== undefined ? { body: typeof init.body === 'string' ? init.body : JSON.stringify(init.body) } : {}),
+    });
+  const post = (body: unknown, headers: Record<string, string> = {}) => call('/tasks', { method: 'POST', body, headers });
+  return { store, fake, logs, enqueued, call, post, idle: () => inProcess.idle() };
+}
+
+describe.skipIf(!emulator)('API', { timeout: 30_000 }, () => {
+  it('runs a task end to end: 202 at once, then GET shows the finished report and its cost', async () => {
+    const { post, call, idle, fake } = await setup();
+    const res = await post({ question: QUESTION }, { 'Idempotency-Key': randomUUID() });
+    expect(res.status).toBe(202);
+    const { task } = (await res.json()) as { task: TaskSummary };
+    expect(TaskSummary.safeParse(task).success).toBe(true);
+    expect(task.status).toBe('queued');
+    expect(res.headers.get('Location')).toBe(`/tasks/${task.id}`);
+
+    await idle();
+    const got = await call(`/tasks/${task.id}`);
+    expect(got.status).toBe(200);
+    const view = (await got.json()) as TaskView;
+    expect(TaskView.safeParse(view).success).toBe(true);
+    expect(view).toMatchObject({ status: 'completed', outcome: 'complete', report: { markdown: 'The report (3 results)' }, pollAfterMs: 0 });
+    expect(view.cost.byKind.valyuUsd).toBeCloseTo(fake.totalChargedUsd(), 5);
+    expect(view.cost.lines!.length).toBeGreaterThan(0);
+
+    // The ETag is the version: a poll with it gets 304 and no body.
+    const etag = got.headers.get('ETag')!;
+    expect(etag).toBe(`"${view.version}"`);
+    const again = await call(`/tasks/${task.id}`, { headers: { 'If-None-Match': `W/${etag}` } });
+    expect(again.status).toBe(304);
+    expect(await again.text()).toBe('');
+  });
+
+  it('answers POST before any research runs: the task is only stored and queued', async () => {
+    const { post, call, enqueued, fake } = await setup({ queue: 'hold' });
+    const res = await post({ question: QUESTION });
+    const { task } = (await res.json()) as { task: TaskSummary };
+    expect(res.status).toBe(202);
+    expect(enqueued).toEqual([task.id]);
+    expect(fake.calls).toHaveLength(0);
+    const view = (await (await call(`/tasks/${task.id}`)).json()) as TaskView;
+    expect(view).toMatchObject({ status: 'queued', progress: { stage: 'queued' } });
+    expect(view.pollAfterMs).toBeGreaterThan(0);
+  });
+
+  it('replays the same Idempotency-Key as the same task, and refuses it with a different question', async () => {
+    const { post } = await setup({ queue: 'hold' });
+    const key = randomUUID();
+    const first = (await (await post({ question: QUESTION }, { 'Idempotency-Key': key })).json()) as { task: TaskSummary };
+    const replay = await post({ question: QUESTION }, { 'Idempotency-Key': key });
+    expect(replay.status).toBe(200);
+    expect(((await replay.json()) as { task: TaskSummary }).task.id).toBe(first.task.id);
+    const conflict = await post({ question: `${QUESTION} In adults?` }, { 'Idempotency-Key': key });
+    expect(conflict.status).toBe(409);
+    expect(ErrorBody.parse(await conflict.json()).error.code).toBe('idempotency_conflict');
+  });
+
+  it('answers 503 enqueue_failed when the queue is down, and the same request again queues the saved task', async () => {
+    const { post, enqueued } = await setup({ queue: 'fail-once' });
+    const key = randomUUID();
+    const failed = await post({ question: QUESTION }, { 'Idempotency-Key': key });
+    expect(failed.status).toBe(503);
+    expect(failed.headers.get('Retry-After')).toBe('5');
+    expect(ErrorBody.parse(await failed.json()).error.code).toBe('enqueue_failed');
+    const retried = await post({ question: QUESTION }, { 'Idempotency-Key': key });
+    expect(retried.status).toBe(200);
+    expect(enqueued).toHaveLength(1);
+  });
+
+  it('limits running tasks per client and spend per day, with Retry-After', async () => {
+    const { post } = await setup({ queue: 'hold', store: { maxRunningPerClient: 1, dailyCapUsd: 1 } });
+    expect((await post({ question: QUESTION }, { 'X-Client-Id': 'browser-a' })).status).toBe(202);
+    const busy = await post({ question: QUESTION }, { 'X-Client-Id': 'browser-a' });
+    expect(busy.status).toBe(429);
+    expect(ErrorBody.parse(await busy.json()).error).toMatchObject({ code: 'too_many_running', retryAfterSeconds: 30 });
+    // Another browser is another client: $0.80 of $1 now reserved, so a third task does not fit today.
+    expect((await post({ question: QUESTION }, { 'X-Client-Id': 'browser-b' })).status).toBe(202);
+    const full = await post({ question: QUESTION }, { 'X-Client-Id': 'browser-c' });
+    expect(full.status).toBe(429);
+    const body = ErrorBody.parse(await full.json());
+    expect(body.error.code).toBe('daily_cap_reached');
+    expect(Number(full.headers.get('Retry-After'))).toBe(body.error.retryAfterSeconds);
+  });
+
+  it('refuses a simulated failure unless the server allows it; allowed, it runs through the queue and worker', async () => {
+    const off = await setup();
+    const refused = await off.post({ question: QUESTION, options: { simulateFailure: 'no_sources' } });
+    expect(refused.status).toBe(400);
+    expect(ErrorBody.parse(await refused.json()).error.code).toBe('simulation_disabled');
+
+    const on = await setup({ allowSimulated: true });
+    const { task } = (await (await on.post({ question: QUESTION, options: { simulateFailure: 'no_sources' } })).json()) as { task: TaskSummary };
+    await on.idle();
+    const view = (await (await on.call(`/tasks/${task.id}`)).json()) as TaskView;
+    expect(view).toMatchObject({ status: 'failed', outcome: 'no_sources', simulated: true, error: { reason: 'no_sources' } });
+    expect(view.error!.message.startsWith('Simulated: ')).toBe(true);
+    expect(on.fake.calls).toHaveLength(0);
+  });
+
+  it('checks the key, the body and the ids, with a code a client can switch on', async () => {
+    const { call, post } = await setup({ queue: 'hold' });
+    for (const key of [null, 'wrong-key-wrong-key-wrong']) {
+      const res = await call('/tasks', { method: 'POST', body: { question: QUESTION }, key });
+      expect(res.status).toBe(401);
+      expect(ErrorBody.parse(await res.json()).error.code).toBe('unauthorized');
+    }
+    expect((await call('/tasks/abc', { key: null })).status).toBe(401);
+    for (const body of ['{not json', { question: 'short' }, { question: QUESTION, options: { dateRange: { from: '2024-01-01', to: '2020-01-01' } } }]) {
+      const res = await post(body);
+      expect(res.status).toBe(400);
+      expect(ErrorBody.parse(await res.json()).error.code).toBe('validation_failed');
+    }
+    expect((await post({ question: QUESTION }, { 'Idempotency-Key': 'has spaces in it' })).status).toBe(400);
+    expect((await call('/tasks/NOSUCHTASK')).status).toBe(404);
+    expect((await call('/nowhere')).status).toBe(404);
+  });
+
+  it('lists tasks by id for anyone with a key, and pages only the asking browser\'s own', async () => {
+    const { call, post } = await setup({ queue: 'hold' });
+    const mine = (await (await post({ question: QUESTION }, { 'X-Client-Id': 'mine' })).json()) as { task: TaskSummary };
+    const theirs = (await (await post({ question: QUESTION }, { 'X-Client-Id': 'theirs' })).json()) as { task: TaskSummary };
+    const page = (await (await call('/tasks', { headers: { 'X-Client-Id': 'mine' } })).json()) as { tasks: TaskSummary[] };
+    expect(page.tasks.map((t) => t.id)).toEqual([mine.task.id]);
+    const byId = (await (await call(`/tasks?ids=${theirs.task.id},${mine.task.id}`, { headers: { 'X-Client-Id': 'mine' } })).json()) as { tasks: TaskSummary[] };
+    expect(byId.tasks.map((t) => t.id).sort()).toEqual([mine.task.id, theirs.task.id].sort());
+    expect((await call('/tasks?cursor=garbage')).status).toBe(400);
+  });
+
+  it('logs the route, status and key name, never the key or the question', async () => {
+    const { post, idle, logs, call } = await setup();
+    const { task } = (await (await post({ question: QUESTION })).json()) as { task: TaskSummary };
+    await idle();
+    await call(`/tasks/${task.id}`);
+    const all = logs.join('\n');
+    expect(all).not.toContain(KEY);
+    expect(all).not.toContain('semaglutide');
+    expect(logs.map((l) => JSON.parse(l))).toContainEqual(expect.objectContaining({ message: 'request', route: '/tasks/:id', status: 200, key: 'reviewer' }));
+    expect(logs.map((l) => JSON.parse(l))).toContainEqual(expect.objectContaining({ message: 'run: done', taskId: task.id, outcome: 'complete', status: 200 }));
+  });
+
+  it('answers /health without a key, and ?deep=1 reads the store', async () => {
+    const { call } = await setup();
+    const res = await call('/health?deep=1', { key: null });
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ status: 'ok', version: '0.1.0' });
+  });
+});
+
+describe('worker /run', () => {
+  it('drops a malformed body with 200, and passes a 503 on with Retry-After', async () => {
+    const app = createWorkerApp(async () => ({ status: 503, retryAfterSeconds: 30, outcome: 'lease_held' }), () => {});
+    expect((await app.request('/run', { method: 'POST', body: 'nope' })).status).toBe(200);
+    const res = await app.request('/run', { method: 'POST', body: JSON.stringify({ taskId: 'T' }) });
+    expect(res.status).toBe(503);
+    expect(res.headers.get('Retry-After')).toBe('30');
+  });
+});

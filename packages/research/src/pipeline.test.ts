@@ -1,8 +1,8 @@
 import { createScriptedModel, type ScriptedReply } from '@research-service/providers/testing';
 import { PipelineStop, ProviderFailure, Report, Source, type ModelRequest, type SourceFamily } from '@research-service/shared';
 import { describe, expect, it } from 'vitest';
-import { GAP_SYSTEM, PLANNER_SYSTEM, WRITER_SYSTEM } from './prompts.ts';
-import { acceptNames, readPlan, searchStatus } from './pipeline.ts';
+import { GAP_SYSTEM, PLANNER_SYSTEM, PLANNER_SYSTEM_STUDIES, WRITER_SYSTEM } from './prompts.ts';
+import { acceptNames, fixFamilies, isBlog, readPlan, readStudies, searchStatus, type Plan } from './pipeline.ts';
 import { runPipelineInMemory, runRetrieval } from './retrieval.ts';
 import { fakeValyu } from './test-support/fake-valyu.ts';
 import { fixtureIndex } from './test-support/fixtures.ts';
@@ -105,6 +105,24 @@ describe('runPipelineInMemory on the saved Q2 searches', () => {
     expect(result.outcome).toBe('complete_partial');
     expect(result.report.note).toMatch(/partial/);
     expect(ledger.steps.has('write-1-00')).toBe(true);
+  });
+
+  it('tells progress how many searches to expect once the plan exists, and raises it when round 2 adds searches', async () => {
+    const totals: number[] = [];
+    const { ledger } = await runPipelineInMemory(QUESTION, {}, { arm: 'on', valyu: fakeValyu(), model: model(), writerReserveUsd: 0.1, clock: noWait, onTotalSteps: (n) => totals.push(n) });
+    const searches = [...ledger.steps.keys()].filter((k) => k.startsWith('search-'));
+    expect(totals).toEqual([searches.filter((k) => k.startsWith('search-1-')).length, searches.length]);
+  });
+
+  it('a failed follow-up check skips round 2 and the report is partial, not the task failed', async () => {
+    const m = createScriptedModel((request) => {
+      if (request.system === PLANNER_SYSTEM) return { json: q2Plan() };
+      if (request.system === GAP_SYSTEM) return { failure: new ProviderFailure('model', 'refused', false, 1, 200, 'refusal') };
+      return writerReply(request);
+    });
+    const { result, ledger } = await runPipelineInMemory(QUESTION, {}, { arm: 'on', valyu: fakeValyu(), model: m, writerReserveUsd: 0.1, clock: noWait });
+    expect(result.outcome).toBe('complete_partial');
+    expect([...ledger.steps.keys()].some((k) => k.startsWith('search-2-'))).toBe(false);
   });
 });
 
@@ -268,6 +286,23 @@ describe('acceptNames', () => {
     ]);
   });
 
+  it('holds a registry trial whose acronym field is empty, by the name in its brief title (EMPEROR-Preserved, ODYSSEY)', () => {
+    const noAcronym = Source.parse({
+      ...sources[0],
+      id: 'S3',
+      url: 'https://clinicaltrials.gov/study/NCT03057951',
+      title: 'EMPagliflozin outcomE tRial in Patients With chrOnic heaRt Failure With Preserved Ejection Fraction (EMPEROR-Preserved)',
+      valyuId: 'NCT03057951',
+      card: { kind: 'trial', nctId: 'NCT03057951' },
+      passages: [{ id: 'P3', sourceId: 'S3', order: 0, text: 'Registry record.' }],
+    });
+    const r = acceptNames(
+      JSON.stringify({ studies: [{ name: 'EMPEROR-Preserved', passageIds: ['P1'], query: 'EMPEROR-Preserved results' }] }),
+      [...sources, noAcronym],
+    );
+    expect(r.rejected).toEqual([{ name: 'EMPEROR-Preserved', reason: 'already_held' }]);
+  });
+
   it('an unreadable answer proposes nothing', () => {
     expect(acceptNames('{', sources)).toEqual({ proposed: [], accepted: [], rejected: [] });
   });
@@ -283,5 +318,77 @@ describe('searchStatus', () => {
     [[{ id: 'a' }], [], 'done'],
   ] as const)('%j results with warnings %j → %s', (results, warnings, status) => {
     expect(searchStatus({ ...base, results: [...results], warnings: [...warnings] })).toBe(status);
+  });
+});
+
+describe('isBlog', () => {
+  const web = (url: string, domain: string) =>
+    Source.parse({
+      id: 'S9', url, title: 't', links: [], source: 'web', family: 'web', valyuId: url, metadata: {},
+      card: { kind: 'web', domain, pageDateUnreliable: true }, passages: [], foundBy: [],
+    });
+
+  it('marks blogs and newsletters, not journals or agencies', () => {
+    expect(isBlog(web('https://mondayclinicalbrief.co.uk/blog/medical-journal-digest', 'mondayclinicalbrief.co.uk'))).toBe(true);
+    expect(isBlog(web('https://someone.substack.com/p/x', 'someone.substack.com'))).toBe(true);
+    expect(isBlog(web('https://www.nejm.org/doi/full/10.1056/NEJMoa2307563', 'nejm.org'))).toBe(false);
+    expect(isBlog(web('https://www.fda.gov/news-events/press-announcements/x', 'fda.gov'))).toBe(false);
+  });
+});
+
+describe('E3: code makes sure every default family gets a search', () => {
+  const plan = (families: SourceFamily[]): Plan => ({
+    items: [{ id: 'q1', question: 'q', family: 'papers' }],
+    searches: families.map((family, i) => ({ subQuestionId: 'q1', family, query: `query ${i}` })),
+    entities: [],
+    fallback: false,
+  });
+
+  it('adds a missing family with the most important query', () => {
+    const fixed = fixFamilies(plan(['papers', 'papers']), ['papers', 'trials', 'web']);
+    expect(fixed.searches.map((s) => `${s.family}:${s.query}`)).toEqual(['papers:query 0', 'papers:query 1', 'trials:query 0', 'web:query 0']);
+  });
+
+  it('stays inside six searches by dropping later queries of families that have more than one', () => {
+    const fixed = fixFamilies(plan(['papers', 'papers', 'papers', 'papers', 'papers', 'papers']), ['papers', 'trials', 'web']);
+    expect(fixed.searches).toHaveLength(6);
+    expect(fixed.searches.filter((s) => s.family !== 'papers').map((s) => s.family)).toEqual(['trials', 'web']);
+  });
+
+  it('adds nothing the user did not allow', () => {
+    expect(fixFamilies(plan(['papers']), ['papers']).searches).toHaveLength(1);
+  });
+});
+
+describe('E12: the planner names the studies it expects', () => {
+  it('keeps usable names with a query that holds the name, five at most, no repeats', () => {
+    const text = JSON.stringify({
+      subQuestions: [],
+      expectedStudies: [
+        { name: 'DELIVER', query: 'DELIVER dapagliflozin preserved ejection fraction' },
+        { name: 'deliver', query: 'DELIVER again' },
+        { name: 'EMPEROR-Preserved', query: 'empagliflozin preserved ejection fraction' },
+        { name: 'x', query: 'x trial' },
+        ...['A1 study', 'B2 study', 'C3 study', 'D4 study'].map((name) => ({ name, query: `${name} heart failure` })),
+      ],
+    });
+    expect(readStudies(text)).toEqual([
+      { name: 'DELIVER', query: 'DELIVER dapagliflozin preserved ejection fraction' },
+      { name: 'EMPEROR-Preserved', query: 'EMPEROR-Preserved trial' },
+      { name: 'A1 study', query: 'A1 study heart failure' },
+      { name: 'B2 study', query: 'B2 study heart failure' },
+      { name: 'C3 study', query: 'C3 study heart failure' },
+    ]);
+  });
+
+  it('sends each name to the trial registry and to PubMed after the planned searches', async () => {
+    const valyu = fakeValyu();
+    const m = createScriptedModel((request) => {
+      if (request.system === PLANNER_SYSTEM_STUDIES) return { json: q2Plan({ expectedStudies: [{ name: 'DELIVER', query: 'DELIVER dapagliflozin heart failure' }] }) };
+      throw new Error('unknown step');
+    });
+    const run = await runRetrieval(QUESTION, {}, { arm: 'off', valyu, model: m, clock: noWait, research: { namedStudies: true } });
+    expect(run.plan.studies).toEqual([{ name: 'DELIVER', query: 'DELIVER dapagliflozin heart failure' }]);
+    expect(run.searches.slice(-2).map((s) => `${s.family}:${s.query}`)).toEqual(['trials:DELIVER dapagliflozin heart failure', 'papers:DELIVER dapagliflozin heart failure']);
   });
 });

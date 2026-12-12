@@ -9,13 +9,15 @@ interface Props {
   passageId: string;
   hit?: PassageHit;
   citedCount: number;
+  /** When the report was made, for "months since it ended". */
+  asOf: Date;
   /** Move keyboard focus to the panel: only when the reader opened it, never on page load. */
   takeFocus: boolean;
   onClose: () => void;
   onJumpToNextCitation: () => void;
 }
 
-export function EvidencePanel({ passageId, hit, citedCount, takeFocus, onClose, onJumpToNextCitation }: Props) {
+export function EvidencePanel({ passageId, hit, citedCount, asOf, takeFocus, onClose, onJumpToNextCitation }: Props) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { if (takeFocus) heading.current?.focus(); }, [passageId, takeFocus]);
 
@@ -40,7 +42,7 @@ export function EvidencePanel({ passageId, hit, citedCount, takeFocus, onClose, 
             {citedCount > 1 && <button type="button" onClick={onJumpToNextCitation} className="text-accent underline">Next place ↓</button>}
           </p>
           <hr className="border-rule" />
-          <SourceCard source={hit.source} />
+          <SourceCard source={hit.source} asOf={asOf} />
         </>
       )}
     </aside>

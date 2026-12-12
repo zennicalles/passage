@@ -27,12 +27,11 @@ BUCKET="$PROJECT-steps"
 REPO="valyu"
 IMAGE_BASE="$REGION-docker.pkg.dev/$PROJECT/$REPO/research"
 VALYU_SECRET="valyu-api-key"
-API_KEYS_SECRET="api-keys"
+ANTHROPIC_SECRET="anthropic-api-key"
 
-# Model settings read by the worker. Location `global` is the cheapest and the only one besides us/eu
-# that serves current Gemini models; it gives no promise on where the text is processed.
-MODEL_ID="${MODEL_ID:-gemini-3.8-flash}"
-MODEL_LOCATION="${MODEL_LOCATION:-global}"
+# The worker's model. Set at deploy so a model change is a config change, not a rebuild.
+MODEL_ID="${MODEL_ID:-claude-haiku-5-5}"
+API_KEYS_SECRET="api-keys"
 
 say() { printf '\n== %s\n' "$*"; }
 

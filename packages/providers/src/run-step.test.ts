@@ -165,6 +165,8 @@ describe('stopReasonOf and startCheck', () => {
     [new ProviderFailure('valyu', 'rate_limited', false, 3, 429), 'provider_error'],
     [new PipelineStop('no_sources'), 'no_sources'],
     [new PipelineStop('invalid_output', 'plan-1-00'), 'invalid_output'],
+    [new ProviderFailure('model', 'refused', false, 1, 200, 'refusal', 0.001), 'model_refused'],
+    [new ProviderFailure('model', 'truncated', false, 1, 200, 'max_tokens', 0.001), 'invalid_output'],
     [new Error('bug'), 'internal'],
   ] as const)('%s → %s', (error, reason) => {
     expect(stopReasonOf(error)).toBe(reason);

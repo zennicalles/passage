@@ -1,0 +1,11 @@
+{
+ "batchId": "msgbatch_01WYdq26SmFUMZnNDR98Mwu2",
+ "model": "claude-opus-5-5",
+ "effort": "low",
+ "maxTokens": 1000,
+ "promptHash": "2fbd9aafd35f27f7",
+ "pairs": "run:.private/pairs.jsonl",
+ "requests": 91,
+ "worstCaseUsd": 1.1463300000000003,
+ "submittedAt": "2026-12-12T01:45:48.591Z"
+}

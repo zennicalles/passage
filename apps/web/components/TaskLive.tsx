@@ -7,16 +7,18 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { TaskView } from '@/lib/contract';
 import { indexPassages } from '@/lib/evidence';
+import { evidenceRows, type EvidenceRow } from '@/lib/evidence-table';
 import { formatUsd } from '@/lib/labels';
 import { citedSentenceRange, markCited } from '@/lib/sentence';
 import { usePolledTask } from '@/lib/use-polled-task';
 import { CodeChecks } from './CodeChecks';
 import { EvidencePanel } from './EvidencePanel';
+import { EvidenceTable } from './EvidenceTable';
 import { FailedPanel } from './FailedPanel';
 import { ProgressSteps } from './ProgressSteps';
 import { Report } from './Report';
 import { ReportSkeleton } from './ReportSkeleton';
-import { NotFoundList, ResearchTrail } from './ResearchTrail';
+import { NotFoundList, ResearchTrail, SearchFunnel } from './ResearchTrail';
 import { StatusBadge } from './StatusBadge';
 
 const PASSAGE_ID = /^P\d+$/;
@@ -46,7 +48,8 @@ function useWide(): boolean {
   return wide;
 }
 
-interface Open { id: string; byReader: boolean }
+/** The open passage; when opened from the evidence table, also the source and all its cited passages. */
+interface Open { id: string; byReader: boolean; sourceId?: string; passages?: string[] }
 
 export function TaskLive({ initial }: { initial: TaskView }) {
   const { task, connection } = usePolledTask(initial);
@@ -67,6 +70,13 @@ export function TaskLive({ initial }: { initial: TaskView }) {
     openedFrom.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setOpen({ id, byReader: true });
     history.replaceState(null, '', `#${id}`);
+  }, []);
+
+  const openSource = useCallback((row: EvidenceRow) => {
+    openedFrom.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const first = row.passageIds[0]!;
+    setOpen({ id: first, byReader: true, sourceId: row.source.id, passages: row.passageIds });
+    history.replaceState(null, '', `#${first}`);
   }, []);
 
   const close = useCallback(() => {
@@ -90,9 +100,10 @@ export function TaskLive({ initial }: { initial: TaskView }) {
   // Mark the sentence the open citation backs: the one the reader clicked, else its first use.
   useEffect(() => {
     if (!open) return;
+    if (open.passages) return markCited(open.passages.flatMap((id) => citationLinks(id)).map(citedSentenceRange));
     const from = openedFrom.current;
     const link = from instanceof HTMLAnchorElement && from.dataset.passage === open.id ? from : citationLinks(open.id)[0];
-    return link ? markCited(citedSentenceRange(link)) : undefined;
+    return link ? markCited([citedSentenceRange(link)]) : undefined;
   }, [open]);
 
   // Keys: j / k move between citations, Enter opens one (a native link click), Esc closes, / starts a new question.
@@ -109,7 +120,6 @@ export function TaskLive({ initial }: { initial: TaskView }) {
         links[next]?.focus();
         event.preventDefault();
       }
-      if (event.key === '/') { event.preventDefault(); location.href = '/#question'; }
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -134,23 +144,30 @@ export function TaskLive({ initial }: { initial: TaskView }) {
       passageId={open.id}
       hit={index.get(open.id)}
       citedCount={citedCount}
+      asOf={new Date(task.finishedAt ?? task.createdAt)}
       takeFocus={open.byReader && wide}
       onClose={close}
       onJumpToNextCitation={jumpToNextCitation}
     />
   );
   const sourceCount = task.sources?.length ?? 0;
+  const rows = useMemo(() => (task.status === 'completed' ? evidenceRows(task) : []), [task]);
+  const minutes = task.startedAt && task.finishedAt
+    ? Math.max(1, Math.round((Date.parse(task.finishedAt) - Date.parse(task.startedAt)) / 60_000))
+    : undefined;
 
   return (
     <article className="space-y-8">
-      {open && PASSAGE_ID.test(open.id) && (
-        // The open citation stands out wherever it appears in the report.
-        <style>{`.report a.citation[data-passage="${open.id}"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}`}</style>
+      {open && (open.passages ?? [open.id]).every((id) => PASSAGE_ID.test(id)) && (
+        // The open citations stand out wherever they appear in the report.
+        <style>{`${(open.passages ?? [open.id]).map((id) => `.report a.citation[data-passage="${id}"]`).join(',')}{background:var(--accent);border-color:var(--accent);color:var(--paper)}`}</style>
       )}
       <header className="space-y-3">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.8125rem] text-muted">
-          <StatusBadge status={task.status} />
-          <span>Cost so far <span className="font-mono text-ink">{formatUsd(task.costUsd)}</span> of a {formatUsd(task.limits.capUsd)} cap</span>
+          <StatusBadge status={task.status} outcome={task.outcome} />
+          {task.status === 'completed' && minutes !== undefined && <span>{minutes} min</span>}
+          {task.status === 'completed' && rows.length > 0 && <span>{rows.length} of {sourceCount} sources cited</span>}
+          <span>{running ? 'Cost so far' : 'Cost'} <span className="font-mono text-ink">{formatUsd(task.costUsd)}</span> of a {formatUsd(task.limits.capUsd)} cap</span>
           {connection === 'retrying' && <span role="status" className="text-warn">Can’t reach the server, retrying…</span>}
           {connection === 'gone' && <span role="status" className="text-fail">This task no longer exists.</span>}
         </div>
@@ -166,14 +183,20 @@ export function TaskLive({ initial }: { initial: TaskView }) {
       {task.status === 'failed' && <FailedPanel task={task} />}
 
       {task.status === 'completed' && task.report && (
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_25rem]">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_24rem]">
           <div className="min-w-0 space-y-8">
             <p className="border-b border-rule pb-4 text-[0.9375rem] text-muted">
-              A report written from {sourceCount} source{sourceCount === 1 ? '' : 's'}. Each small numbered mark opens the passage the sentence rests on.{' '}
+              Read from {sourceCount} source{sourceCount === 1 ? '' : 's'}; the {rows.length} cited are listed first. Each small numbered mark in the report opens the passage its sentence rests on.{' '}
               <span className="hidden lg:inline">The first one is open on the right.</span>
               <span className="lg:hidden">Tap one to read it.</span>
             </p>
-            {task.report.note && <p className="rounded border border-warn/40 bg-warn-soft p-3 text-sm">{task.report.note}</p>}
+            {task.report.note && (
+              <div role="note" aria-label="Stopped early" className="rounded border border-warn/40 bg-warn-soft p-3 text-sm">
+                <p className="font-semibold text-warn">This report stopped early and is incomplete.</p>
+                <p>{task.report.note}</p>
+              </div>
+            )}
+            <EvidenceTable task={task} openSourceId={open?.sourceId} onOpen={openSource} />
             <Report markdown={task.report.markdown} onCitation={openPassage} />
             <CodeChecks report={task.report} onPassage={openPassage} />
             <NotFoundList task={task} />
@@ -200,12 +223,16 @@ export function TaskLive({ initial }: { initial: TaskView }) {
       </Dialog.Root>
 
       {task.progress.searches.length > 0 && (
-        <details open={running} className="group border-t border-rule pt-5">
-          <summary className="label cursor-pointer list-none">
-            <span className="inline-block transition-transform group-open:rotate-90">›</span> What was searched
-          </summary>
-          <div className="mt-4"><ResearchTrail task={task} onPassage={task.status === 'completed' ? openPassage : undefined} /></div>
-        </details>
+        <section aria-labelledby="how-researched" className="space-y-3 border-t border-rule pt-5">
+          <h2 id="how-researched" className="label">How this was researched</h2>
+          <SearchFunnel task={task} citedSources={task.status === 'completed' ? rows.length : undefined} />
+          <details open={running} className="group">
+            <summary className="cursor-pointer list-none text-sm text-accent">
+              <span className="inline-block transition-transform group-open:rotate-90">›</span> Every search, by sub-question ({task.progress.searches.length})
+            </summary>
+            <div className="mt-4"><ResearchTrail task={task} onPassage={task.status === 'completed' ? openPassage : undefined} /></div>
+          </details>
+        </section>
       )}
     </article>
   );

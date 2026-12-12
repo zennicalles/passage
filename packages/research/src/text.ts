@@ -6,9 +6,13 @@ const SHORT_TAIL_CHARS = 200;
 /** Pieces with fewer letters or digits than this ("7", "**") are dropped. */
 const MIN_PASSAGE_SIGNAL = 20;
 
-/** Tidy whitespace without losing paragraph breaks. */
+/**
+ * Tidy whitespace without losing paragraph breaks, and drop Markdown's backslash escapes ("aged \\>= 40" becomes
+ * "aged >= 40"): passages are shown as plain text. A backslash before a letter (LaTeX such as \\alpha) stays.
+ */
 export function cleanText(text: string): string {
   return text
+    .replace(/\\([\\`*_{}[\]()#+\-.!<>|~])/g, '$1')
     .replace(/\r\n?/g, '\n')
     .replace(/[ \t\f\v\u00a0]+/g, ' ')
     .replace(/ *\n */g, '\n')

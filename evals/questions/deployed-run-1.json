@@ -1,0 +1,138 @@
+{
+ "about": "The shared deployed run (about 20 real tasks, paid once). Dev questions only, so nothing held out is spent early: all 11 non-landmark dev questions and 9 landmark ones across fields. options are sent as the task's options.",
+ "questions": [
+  {
+   "id": "q01",
+   "kind": "landmark",
+   "question": "Does lecanemab slow cognitive decline in early Alzheimer's disease, and what are its main risks?",
+   "options": {}
+  },
+  {
+   "id": "q04",
+   "kind": "landmark",
+   "question": "Does finerenone improve kidney and cardiovascular outcomes in patients with chronic kidney disease and type 2 diabetes?",
+   "options": {}
+  },
+  {
+   "id": "q07",
+   "kind": "landmark",
+   "question": "How effective are BCMA-directed CAR T-cell therapies in relapsed or refractory multiple myeloma?",
+   "options": {}
+  },
+  {
+   "id": "q09",
+   "kind": "landmark",
+   "question": "What is the evidence for osimertinib in EGFR-mutated non-small-cell lung cancer, both first-line and after surgery?",
+   "options": {}
+  },
+  {
+   "id": "q11",
+   "kind": "landmark",
+   "question": "Does trastuzumab deruxtecan help patients with HER2-low metastatic breast cancer?",
+   "options": {}
+  },
+  {
+   "id": "q14",
+   "kind": "landmark",
+   "question": "Does dexamethasone reduce mortality in patients hospitalised with COVID-19?",
+   "options": {}
+  },
+  {
+   "id": "q16",
+   "kind": "landmark",
+   "question": "Does nirsevimab protect healthy late-preterm and term infants against medically attended RSV infection?",
+   "options": {}
+  },
+  {
+   "id": "q19",
+   "kind": "landmark",
+   "question": "How does apixaban compare with warfarin for stroke prevention in atrial fibrillation?",
+   "options": {}
+  },
+  {
+   "id": "q21",
+   "kind": "landmark",
+   "question": "Is resmetirom effective for nonalcoholic steatohepatitis with liver fibrosis?",
+   "options": {}
+  },
+  {
+   "id": "q25",
+   "kind": "time_scoped",
+   "question": "What have trials of semaglutide in early Alzheimer's disease reported?",
+   "options": {
+    "dateRange": {
+     "from": "2025-06-01"
+    }
+   }
+  },
+  {
+   "id": "q26",
+   "kind": "time_scoped",
+   "question": "What did randomized trials published in 2024 find about tirzepatide for obstructive sleep apnea in adults with obesity?",
+   "options": {
+    "dateRange": {
+     "from": "2024-01-01",
+     "to": "2024-12-31"
+    }
+   }
+  },
+  {
+   "id": "q27",
+   "kind": "time_scoped",
+   "question": "What results have been published since 2023 for CRISPR-based exagamglogene autotemcel in sickle cell disease?",
+   "options": {
+    "dateRange": {
+     "from": "2023-01-01"
+    }
+   }
+  },
+  {
+   "id": "q31",
+   "kind": "disagreement",
+   "question": "Does hydroxychloroquine help patients with COVID-19? Early reports and later trials disagreed.",
+   "options": {}
+  },
+  {
+   "id": "q32",
+   "kind": "disagreement",
+   "question": "Does ivermectin treat COVID-19? Summarise what the large randomized trials found against earlier positive analyses.",
+   "options": {}
+  },
+  {
+   "id": "q33",
+   "kind": "disagreement",
+   "question": "Was room-temperature superconductivity in the copper-doped lead apatite LK-99 confirmed by other groups?",
+   "options": {}
+  },
+  {
+   "id": "q34",
+   "kind": "no_answer",
+   "question": "What did the phase 3 PRISM-9 trial of velnorastat show in heart failure with preserved ejection fraction?",
+   "options": {}
+  },
+  {
+   "id": "q35",
+   "kind": "no_answer",
+   "question": "What did the AHEAD 3-45 trial of lecanemab in preclinical Alzheimer's disease find?",
+   "options": {}
+  },
+  {
+   "id": "q37",
+   "kind": "outside_medicine",
+   "question": "What was the first evidence of unconventional superconductivity in magic-angle twisted bilayer graphene?",
+   "options": {}
+  },
+  {
+   "id": "q38",
+   "kind": "outside_medicine",
+   "question": "What was observed in the first gravitational-wave detection of a binary neutron star merger?",
+   "options": {}
+  },
+  {
+   "id": "q39",
+   "kind": "outside_medicine",
+   "question": "Can metal-organic frameworks harvest drinking water from desert air using only sunlight?",
+   "options": {}
+  }
+ ]
+}

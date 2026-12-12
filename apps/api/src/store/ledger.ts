@@ -75,14 +75,14 @@ export function createFirestoreLedger(db: Firestore, taskId: string, generation:
       }, TX_OPTIONS));
     },
 
-    async finish(key, _owner, value, costUsd) {
+    async finish(key, _owner, value, costUsd, lines) {
       await move(key, (task, step) => {
         const costByKind = { ...task.costByKind };
         if (step.kind === 'valyu') costByKind.valyuUsd += costUsd;
         if (step.kind === 'model') costByKind.modelUsd += costUsd;
         return {
           budget: settle(task.budget, step.reservedUsd, costUsd),
-          step: { status: 'done', reservedUsd: 0, costUsd, ...(value !== undefined ? { valueJson: JSON.stringify(value) } : {}) },
+          step: { status: 'done', reservedUsd: 0, costUsd, ...(value !== undefined ? { valueJson: JSON.stringify(value) } : {}), ...(lines?.length ? { lines } : {}) },
           costByKind,
         };
       });
@@ -92,11 +92,18 @@ export function createFirestoreLedger(db: Firestore, taskId: string, generation:
       await move(key, (task, step) => ({ budget: release(task.budget, step.reservedUsd, possiblyCharged), step: { reservedUsd: 0 } }));
     },
 
-    async fail(key, _owner, failure) {
-      await move(key, (task, step) => ({
-        budget: release(task.budget, step.reservedUsd, failure.possiblyCharged),
-        step: { status: 'failed', reservedUsd: 0, failure },
-      }));
+    async fail(key, _owner, failure, lines) {
+      await move(key, (task, step) => {
+        // A failed call with a known charge is settled at that cost, like a finished one.
+        if (failure.costUsd === undefined) {
+          return { budget: release(task.budget, step.reservedUsd, failure.possiblyCharged), step: { status: 'failed', reservedUsd: 0, failure } };
+        }
+        const withLines = lines?.length ? { lines } : {};
+        const costByKind = { ...task.costByKind };
+        if (step.kind === 'valyu') costByKind.valyuUsd += failure.costUsd;
+        if (step.kind === 'model') costByKind.modelUsd += failure.costUsd;
+        return { budget: settle(task.budget, step.reservedUsd, failure.costUsd), step: { status: 'failed', reservedUsd: 0, failure, ...withLines }, costByKind };
+      });
     },
 
     async budget() {

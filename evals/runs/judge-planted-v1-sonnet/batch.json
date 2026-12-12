@@ -1,0 +1,11 @@
+{
+ "batchId": "msgbatch_01RgWiyGkAAdPQwBooBMJSsL",
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "maxTokens": 1000,
+ "promptHash": "2fbd9aafd35f27f7",
+ "pairs": "planted/judge-v1-pairs.jsonl",
+ "requests": 297,
+ "worstCaseUsd": 1.7990619999999875,
+ "submittedAt": "2026-12-12T01:24:41.994Z"
+}

@@ -4,3 +4,5 @@ playwright-report/
 next-env.d.ts
 # written by next dev on every start; Next.js tooling, not part of this project
 AGENTS.md
+# clipped evals run outputs, copied from evals/runs at build time
+public/evals-runs/

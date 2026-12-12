@@ -1,0 +1,5 @@
+# Full Valyu responses and model replies of each eval run: needed for an exact $0 replay, never published.
+runs/*/.private/
+runs/fault-tests.json
+# Judge and reader verdicts on the research pipeline's sentences quote publishers' text: kept local
+runs/labels-*/verdicts.jsonl

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { splitPassages, trimText } from './text.ts';
+import { cleanText, splitPassages, trimText } from './text.ts';
 
 const sentence = (i: number) => `Sentence number ${i} reports a hazard ratio of 0.${i} with a confidence interval.`;
 
@@ -35,5 +35,13 @@ describe('trimText', () => {
   it('cuts at a space under the limit', () => {
     expect(trimText('alpha beta gamma delta epsilon', 26)).toBe('alpha beta gamma delta');
     expect(trimText('short', 100)).toBe('short');
+  });
+});
+
+describe('cleanText: Markdown escapes', () => {
+  it('drops backslash escapes and keeps LaTeX', () => {
+    expect(cleanText('participants aged \\>= 40 years, 1\\. item, a\\_b, \\*note\\*, \\alpha')).toBe(
+      'participants aged >= 40 years, 1. item, a_b, *note*, \\alpha',
+    );
   });
 });

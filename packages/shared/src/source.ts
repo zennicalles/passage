@@ -61,6 +61,8 @@ export const TrialCard = z.object({
   registryNote: z.string().optional(),
   /** Set when the text was cut short and later fields were dropped. */
   incomplete: z.literal(true).optional(),
+  /** Whether enrollmentCount is the trial's actual or its planned (estimated) enrollment. */
+  enrollmentType: z.enum(['actual', 'estimated']).optional(),
 });
 
 export const PatentCard = z.object({
@@ -139,5 +141,10 @@ export const Source = z.object({
   passages: z.array(Passage),
   /** Ids of the searches that returned this source. */
   foundBy: z.array(z.string()),
+  /**
+   * On paper, preprint and web sources: the one trial registration (NCT number) the source's own text states.
+   * It links the source to that trial's record; it does not say the source is the trial.
+   */
+  trialNctId: z.string().regex(/^NCT\d{8}$/).optional(),
 });
 export type Source = z.infer<typeof Source>;

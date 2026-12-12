@@ -2,7 +2,8 @@ import type { Clock } from '@research-service/providers';
 import { createInMemoryRunStep, type MemoryLedger } from '@research-service/providers/testing';
 import type { ModelClient, PipelineContext, Stage, TaskOptions, ValyuClient } from '@research-service/shared';
 import { PROMPT_HASHES } from './prompts.ts';
-import { research, runPipeline, type RetrievalOutput } from './pipeline.ts';
+import { research, runPipeline, type PipelineArms, type ResearchOptions, type RetrievalOutput } from './pipeline.ts';
+import { loopResearch, runnerResearch, type ConverseClient, type Harness } from './harness.ts';
 
 export interface RetrievalConfig {
   arm: PipelineContext['followUpArm'];
@@ -22,10 +23,35 @@ export interface RetrievalConfig {
    * what the "off" arm found. Replayed steps cost nothing here.
    */
   replayRound1From?: MemoryLedger;
+  /** Replay every finished step of another run (a loop arm's turns and searches), for tests and re-scoring. */
+  replayAllFrom?: MemoryLedger;
+  /** Receives progress.totalSteps (tests). */
+  onTotalSteps?: (total: number) => void;
+  /** E3, E12: arms inside the fixed pipeline. */
+  research?: ResearchOptions;
+  /** E10: who decides the searches. Default 'fixed', the product. The loop arms need `converse`. */
+  harness?: Harness;
+  converse?: ConverseClient;
+  /** E11: the model that writes, in place of `model`. */
+  writer?: ModelClient;
+}
+
+/** The gathering step of the chosen harness. */
+function retrieveFor(config: RetrievalConfig): (ctx: PipelineContext) => Promise<RetrievalOutput> {
+  const harness = config.harness ?? 'fixed';
+  if (harness === 'fixed') return (ctx) => research(ctx, config.research ?? {});
+  const converse = config.converse;
+  if (!converse) throw new Error(`The ${harness} arm needs a converse client.`);
+  return harness === 'loop-runner' ? (ctx) => runnerResearch(ctx, converse) : (ctx) => loopResearch(ctx, harness, converse);
+}
+
+function armsFor(config: RetrievalConfig): PipelineArms {
+  return { retrieve: retrieveFor(config), ...(config.writer ? { writer: config.writer } : {}) };
 }
 
 export interface RetrievalRun extends RetrievalOutput {
   arm: RetrievalConfig['arm'];
+  harness: Harness;
   promptHashes: typeof PROMPT_HASHES;
   /** Every step as the ledger holds it: request costs, values, failures. */
   ledger: MemoryLedger;
@@ -49,6 +75,9 @@ function context(question: string, options: TaskOptions, config: RetrievalConfig
       if (ROUND1_STEP.test(key) && step.status === 'done') ledger.steps.set(key, structuredClone(step));
     }
   }
+  if (config.replayAllFrom) {
+    for (const [key, step] of config.replayAllFrom.steps) if (step.status === 'done') ledger.steps.set(key, structuredClone(step));
+  }
   const stages: RetrievalRun['stages'] = [];
   const ctx: PipelineContext = {
     taskId,
@@ -61,6 +90,7 @@ function context(question: string, options: TaskOptions, config: RetrievalConfig
       stage: async (stage, message) => void stages.push({ stage, message }),
       plan: async () => {},
       search: async () => {},
+      totalSteps: async (total) => config.onTotalSteps?.(total),
     },
     wrapUpReached,
     followUpArm: config.arm,
@@ -75,10 +105,11 @@ function context(question: string, options: TaskOptions, config: RetrievalConfig
  */
 export async function runRetrieval(question: string, options: TaskOptions, config: RetrievalConfig): Promise<RetrievalRun> {
   const { ctx, ledger, stages } = context(question, options, config, 'eval-retrieval');
-  const out = await research(ctx);
+  const out = await retrieveFor(config)(ctx);
   return {
     ...out,
     arm: config.arm,
+    harness: config.harness ?? 'fixed',
     promptHashes: PROMPT_HASHES,
     ledger,
     costUsd: { valyu: ledger.costByKind.valyuUsd, model: ledger.costByKind.modelUsd },
@@ -89,6 +120,6 @@ export async function runRetrieval(question: string, options: TaskOptions, confi
 /** The whole pipeline in memory (the evals' end-to-end runs and this package's tests). */
 export async function runPipelineInMemory(question: string, options: TaskOptions, config: RetrievalConfig) {
   const { ctx, ledger, stages } = context(question, options, config, 'eval-pipeline');
-  const result = await runPipeline(ctx);
+  const result = await runPipeline(ctx, armsFor(config));
   return { result, ledger, stages, costUsd: { valyu: ledger.costByKind.valyuUsd, model: ledger.costByKind.modelUsd } };
 }

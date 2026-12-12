@@ -1,47 +1,17 @@
-// Fault rows that the pipeline produces on its own, run through engine's real Valyu client against engine's fake
+// Fault rows that the pipeline produces on its own, run through the providers package's real Valyu client against its fake
 // Valyu server and a scripted model. Each test first proves its fault fired, then checks the outcome.
-// A failed run is turned into its StopReason by the engine's own mapping (stopReasonOf), so these tests check the
+// A failed run is turned into its StopReason by the providers package's own mapping (stopReasonOf), so these tests check the
 // reason the task would end with, not a copy of the rule.
-import { createValyuClient, reserve, startCheck, stopReasonOf, wrapUpReached, type Clock } from '@research-service/providers';
-import { createScriptedModel, startFakeValyu, type FakeValyu, type FakeValyuFault, type ScriptedReply } from '@research-service/providers/testing';
+import { createValyuClient, researchShareUsd, reserve, startCheck, stopReasonOf, wrapUpReached, type Clock } from '@research-service/providers';
+import { startFakeValyu, type FakeValyu, type FakeValyuFault } from '@research-service/providers/testing';
 import { runPipelineInMemory, runRetrieval } from '@research-service/research/evals';
-import { PipelineStop, ProviderFailure, type ModelRequest } from '@research-service/shared';
+import { PipelineStop } from '@research-service/shared';
 import { afterEach, describe, expect, it } from 'vitest';
+import { PLAN, pipelineModel, QUESTION, schemaHas } from '../testing/pipeline-model.ts';
 import { assertFired, FAULT_ROWS, FaultNotFired } from './table.ts';
 
 const instant: Clock = { now: () => Date.now(), sleep: async () => {} };
-const QUESTION = 'What did the phase 3 trials of drug X show?';
-const PLAN = {
-  subQuestions: [
-    { question: 'Trial results in papers', family: 'papers', queries: ['drug X phase 3 trial results', 'drug X randomised trial outcomes'] },
-    { question: 'Registered trials', family: 'trials', queries: ['drug X phase 3'] },
-    { question: 'Coverage on the web', family: 'web', queries: ['drug X trial news'] },
-  ],
-  entities: [],
-};
-
-const schemaHas = (r: ModelRequest, word: string) => JSON.stringify(r.responseSchema ?? {}).includes(word);
-
-/** Planner, gap check and a writer that cites the first passage of the first three sources. */
-function model(opts: { badWrites?: number; failAll?: boolean; plan?: unknown } = {}) {
-  let writes = 0;
-  const failures: string[] = [];
-  const m = createScriptedModel((request): ScriptedReply => {
-    if (opts.failAll) {
-      failures.push('server');
-      return { failure: new ProviderFailure('model', 'server', true, 1, 500) };
-    }
-    if (schemaHas(request, 'subQuestions')) return { json: opts.plan ?? PLAN };
-    if (schemaHas(request, 'studies')) return { json: { studies: [] } };
-    const body = JSON.parse(request.prompt) as { sources: { passages: { id: string }[] }[] };
-    const bad = writes++ < (opts.badWrites ?? 0);
-    const sentences = body.sources.slice(0, 3).map((s, i) => ({
-      text: `Finding ${i + 1} from the sources.`, passageIds: bad ? [] : [s.passages[0]!.id], section: 0, paragraph: i,
-    }));
-    return { json: { headings: ['Answer'], sentences } };
-  });
-  return Object.assign(m, { failures });
-}
+const model = pipelineModel;
 
 let fake: FakeValyu | undefined;
 afterEach(async () => { await fake?.close(); fake = undefined; });
@@ -134,9 +104,10 @@ describe('fault rows produced by the pipeline', () => {
   });
 
   // Row 15. Two searches (patents, trials) keep timing out; each attempt counts as possibly charged at its worst
-  // case, which pushes research's share of the cap past 80% before the follow-up round. The cap is chosen so the
-  // hard cap alone would still allow the gap check: wrap-up, not the cap, must be what stops it. (Measured sweep:
-  // at a cap of $0.34 research's share is $0.24, possibly charged $0.195, gap check worst case $0.0166.)
+  // case. The cap is derived from a roomy run, not fixed: the research share is set just under possiblyCharged / 0.8,
+  // so wrap-up must fire before the follow-up round, while the hard cap alone would still allow the gap check.
+  // (A fixed $0.34 broke when commit 792c078 lowered each search's reservation: possibly charged fell from
+  // $0.195 to $0.117, below 80% of the $0.24 share. Deriving the cap keeps the test about the rule, not the prices.)
   it(title(15), async () => {
     const plan = { ...PLAN, subQuestions: [...PLAN.subQuestions, { question: 'Patents', family: 'patents', queries: ['drug X patent'] }] };
     const hangs = new Set(['drug X patent', 'drug X phase 3']);
@@ -151,11 +122,14 @@ describe('fault rows produced by the pipeline', () => {
     };
     const roomy = await retrieval(0.6); // the same run with room to spare: the gap check is asked, so we know its cost
     const gapWorstUsd = roomy.m.worstCaseUsd(roomy.gap!);
-    const tight = await retrieval(0.34);
+    // Only round-1 searches hang, so the roomy run's possibly-charged total is the one wrap-up sees.
+    const reservesUsd = 0.6 - researchShareUsd(roomy.state); // writer reserve + compute reserve
+    const capUsd = (0.99 * roomy.state.possiblyChargedUsd) / 0.8 + reservesUsd;
+    const tight = await retrieval(capUsd);
     const capAllowsGap = reserve(tight.state, { reserveUsd: gapWorstUsd, optional: false, paid: true, fromWriterReserve: false }).ok;
     assertFired(15, wrapUpReached(tight.state) && !tight.gap && capAllowsGap, 'wrap-up did not stop the follow-up round, or the cap would have stopped it anyway');
 
-    const r = await run({ arm: 'on', capUsd: 0.34, model: model({ plan }), faults, timeoutMs: 150 });
+    const r = await run({ arm: 'on', capUsd, model: model({ plan }), faults, timeoutMs: 150 });
     expect(r.out!.result.outcome).toBe(row(15).expected);
     expect(r.out!.result.report.note).toBeTruthy();
   });
@@ -188,6 +162,14 @@ describe('fault rows produced by the pipeline', () => {
     expect(stopReasonOf(r.error)).toBe(row(17).expected);
   });
 
+  it(title(20), async () => {
+    const m = model({ refuseWriter: true });
+    const r = await run({ model: m });
+    assertFired(20, m.failures.filter((f) => f === 'refused').length, 'the model never refused');
+    expect(r.error).toMatchObject({ name: 'ProviderFailure', provider: 'model', kind: 'refused' });
+    expect(stopReasonOf(r.error)).toBe(row(20).expected);
+  });
+
   it(title(19), async () => {
     const queries = PLAN.subQuestions.flatMap((s) => s.queries);
     const r = await run({ fixtures: queries.map((query) => ({ query, body: { results: [] } })) });
@@ -216,8 +198,7 @@ describe('a fault that never fired', () => {
 });
 
 describe('the table', () => {
-  it('has the 19 agreed rows, each with one expected reason', () => {
-    expect(FAULT_ROWS.map((r) => r.row)).toEqual(Array.from({ length: 19 }, (_, i) => i + 1));
+  it('has the 19 agreed rows plus row 20, each with one expected reason', () => {
+    expect(FAULT_ROWS.map((r) => r.row)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1));
   });
-  it.todo('worker rows 2-6, 14 and 18 and simulateFailure, against the worker handler (waiting for it)');
 });

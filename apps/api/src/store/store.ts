@@ -7,9 +7,9 @@
 //   finish   One transaction: result doc + final status + lease released + the day settled.
 //   repair   A task left unfinished past its wall clock is failed when someone next reads it. No cron.
 import { FieldPath, Timestamp, type DocumentReference, type Firestore, type Transaction } from '@google-cloud/firestore';
-import type { BudgetState, StoredFailure } from '@research-service/providers';
-import { FAILURE_MESSAGES, SIMULATED_PREFIX, type CompletedReason, type FailedReason, type Progress, type TaskError, type TaskOptions, type TaskSummary, type TaskView } from '@research-service/shared';
-import { isFinal, toSummary, toView, type DayDoc, type ResultDoc, type TaskDoc } from './docs.ts';
+import { mergeCostLines, type BudgetState, type StoredFailure } from '@research-service/providers';
+import { FAILURE_MESSAGES, SIMULATED_PREFIX, type CompletedReason, type CostLine, type FailedReason, type Progress, type TaskError, type TaskOptions, type TaskSummary, type TaskView } from '@research-service/shared';
+import { isFinal, toSummary, toView, type DayDoc, type ResultDoc, type StepDoc, type TaskDoc } from './docs.ts';
 import { dayOf, requestFingerprint, secondsUntilNextDay, taskIdFor } from './ids.ts';
 import { withTaskLock } from './task-lock.ts';
 
@@ -50,6 +50,24 @@ export const DEFAULT_STORE_CONFIG: Omit<StoreConfig, 'writerReserveUsd'> = {
   writerSteps: 2,
   computeReserveUsd: 500 * 0.00002525,
 };
+
+/** Cloud Run's published price for 1 vCPU and 512 MiB, per second of instance time. Compute cost is this × time: an estimate. */
+export const COMPUTE_USD_PER_SECOND = 0.00002525;
+
+/**
+ * The task's cost line by line: every step's lines from the ledger, compute (estimated), and calls whose outcome is
+ * unknown (counted at their worst case). They add up to spentUsd + possiblyChargedUsd.
+ */
+export function finalCostLines(stepLines: CostLine[], budget: BudgetState, computeUsdTotal: number): CostLine[] {
+  const lines = mergeCostLines(stepLines);
+  if (computeUsdTotal > 0) {
+    lines.push({ kind: 'compute_seconds', units: Math.round((computeUsdTotal / COMPUTE_USD_PER_SECOND) * 10) / 10, unitPriceUsd: COMPUTE_USD_PER_SECOND, usd: computeUsdTotal, estimated: true });
+  }
+  if (budget.possiblyChargedUsd > 0) {
+    lines.push({ kind: 'possibly_charged', units: 1, unitPriceUsd: budget.possiblyChargedUsd, usd: budget.possiblyChargedUsd, estimated: true });
+  }
+  return lines;
+}
 
 /** Six concurrent searches write to the same task document; the default 5 tries is too few for that. */
 export const TX_OPTIONS = { maxAttempts: 30 };
@@ -131,10 +149,17 @@ export function createStore(db: Firestore, config: StoreConfig) {
     };
   }
 
+  /** Every cost line the task's steps recorded. Read inside the final transaction, before any write. */
+  async function readStepLines(tx: Transaction, taskId: string): Promise<CostLine[]> {
+    const steps = await tx.get(taskRef(taskId).collection('steps'));
+    return steps.docs.flatMap((d) => (d.data() as StepDoc).lines ?? []);
+  }
+
   /** Writes the task as failed and settles its day. Call inside a transaction, after every read. */
-  function writeFailed(tx: Transaction, task: TaskDoc, day: DayDoc, fail: Fail) {
+  function writeFailed(tx: Transaction, task: TaskDoc, day: DayDoc, fail: Fail, stepLines: CostLine[]) {
     const nowTs = Timestamp.fromMillis(now());
     const budget = closeBudget(task.budget, fail.computeUsd);
+    const computeUsd = task.costByKind.computeUsd + fail.computeUsd;
     const update: Partial<TaskDoc> = {
       status: 'failed',
       outcome: fail.reason,
@@ -142,7 +167,8 @@ export function createStore(db: Firestore, config: StoreConfig) {
       finishedAt: nowTs,
       version: task.version + 1,
       budget,
-      costByKind: { ...task.costByKind, computeUsd: task.costByKind.computeUsd + fail.computeUsd },
+      costByKind: { ...task.costByKind, computeUsd },
+      costLines: finalCostLines(stepLines, budget, computeUsd),
       lease: { generation: task.lease.generation, expiresAt: null },
       activeMs: task.activeMs + fail.activeMsDelta,
       progress: { ...task.progress, stage: 'done', message: 'Stopped' },
@@ -164,7 +190,8 @@ export function createStore(db: Firestore, config: StoreConfig) {
       const task = (await tx.get(taskRef(taskId))).data();
       if (!task || isFinal(task) || now() < task.hardDeadlineAt.toMillis()) return;
       const day = await readDay(tx, task.day);
-      writeFailed(tx, task, day, { reason: 'timeout', computeUsd: 0, activeMsDelta: 0 });
+      const lines = await readStepLines(tx, taskId);
+      writeFailed(tx, task, day, { reason: 'timeout', computeUsd: 0, activeMsDelta: 0 }, lines);
     }, TX_OPTIONS);
   }
 
@@ -285,7 +312,8 @@ export function createStore(db: Firestore, config: StoreConfig) {
         const nowMs = now();
         if (nowMs >= task.hardDeadlineAt.toMillis()) {
           const day = await readDay(tx, task.day);
-          writeFailed(tx, task, day, { reason: 'timeout', computeUsd: 0, activeMsDelta: 0 });
+          const lines = await readStepLines(tx, taskId);
+          writeFailed(tx, task, day, { reason: 'timeout', computeUsd: 0, activeMsDelta: 0 }, lines);
           return { kind: 'expired' };
         }
         if (task.lease.expiresAt && task.lease.expiresAt.toMillis() > nowMs) return { kind: 'held', retryAfterSeconds: 30 };
@@ -334,7 +362,9 @@ export function createStore(db: Firestore, config: StoreConfig) {
       await withTaskLock(taskId, () => db.runTransaction(async (tx) => {
         const task = await readOwned(tx, taskId, generation);
         const day = await readDay(tx, task.day);
+        const lines = await readStepLines(tx, taskId);
         const budget = closeBudget(task.budget, finish.computeUsd);
+        const computeUsd = task.costByKind.computeUsd + finish.computeUsd;
         tx.set(resultRef(taskId), finish.result);
         tx.update(taskRef(taskId), {
           status: 'completed',
@@ -342,7 +372,8 @@ export function createStore(db: Firestore, config: StoreConfig) {
           finishedAt: Timestamp.fromMillis(now()),
           version: task.version + 1,
           budget,
-          costByKind: { ...task.costByKind, computeUsd: task.costByKind.computeUsd + finish.computeUsd },
+          costByKind: { ...task.costByKind, computeUsd },
+          costLines: finalCostLines(lines, budget, computeUsd),
           lease: { generation, expiresAt: null },
           activeMs: task.activeMs + finish.activeMsDelta,
           progress: { ...task.progress, stage: 'done', message: finish.outcome === 'complete' ? 'Report ready' : 'Report ready (stopped early)' },
@@ -355,7 +386,8 @@ export function createStore(db: Firestore, config: StoreConfig) {
       await withTaskLock(taskId, () => db.runTransaction(async (tx) => {
         const task = await readOwned(tx, taskId, generation);
         const day = await readDay(tx, task.day);
-        writeFailed(tx, task, day, fail);
+        const lines = await readStepLines(tx, taskId);
+        writeFailed(tx, task, day, fail, lines);
       }, TX_OPTIONS));
     },
 

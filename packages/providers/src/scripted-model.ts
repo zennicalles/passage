@@ -1,7 +1,17 @@
 // A model that answers from a script, for tests and the evals' free runs. It costs nothing real, but reports
 // usage and cost the same way the Gemini client does, so budget tests see realistic numbers.
-import type { ModelClient, ModelRequest, ModelResponse, ProviderFailure } from '@research-service/shared';
-import { modelCostUsd, modelWorstCaseUsd } from './gemini-client.ts';
+import type { CostLine, ModelClient, ModelRequest, ModelResponse, ProviderFailure } from '@research-service/shared';
+import { assertAnthropicSchema, haikuCostLines, haikuCostUsd, haikuWorstCaseUsd } from './anthropic-client.ts';
+import { recordCostLines } from './metering.ts';
+
+/** How a scripted model prices its calls: by default, like the model in use. */
+export interface ScriptedPricing {
+  worstCaseUsd(request: ModelRequest): number;
+  costUsd(usage: ModelResponse['usage']): number;
+  costLines(usage: ModelResponse['usage'], model: string): CostLine[];
+}
+
+export const HAIKU_PRICING: ScriptedPricing = { worstCaseUsd: haikuWorstCaseUsd, costUsd: haikuCostUsd, costLines: haikuCostLines };
 
 export interface ScriptedReply {
   /** The answer's text. Give `json` instead to have it serialised. */
@@ -20,13 +30,16 @@ export interface ScriptedModel extends ModelClient {
   calls: ModelRequest[];
 }
 
-export function createScriptedModel(script: Script): ScriptedModel {
+export function createScriptedModel(script: Script, pricing: ScriptedPricing = HAIKU_PRICING): ScriptedModel {
   const calls: ModelRequest[] = [];
   return {
     calls,
-    worstCaseUsd: modelWorstCaseUsd,
+    worstCaseUsd: (request) => pricing.worstCaseUsd(request),
+    costLines: (usage, model) => pricing.costLines(usage, model),
     async generate(request, signal) {
       signal.throwIfAborted();
+      // A schema the real model would refuse fails here too, so tests catch it before a real call does.
+      assertAnthropicSchema(request.responseSchema);
       const index = calls.length;
       calls.push(request);
       const reply = Array.isArray(script) ? script[index] : script(request, index);
@@ -44,7 +57,8 @@ export function createScriptedModel(script: Script): ScriptedModel {
         outputTokens: reply.usage?.outputTokens ?? Math.ceil(text.length / 4),
         thoughtsTokens: reply.usage?.thoughtsTokens ?? 0,
       };
-      return { text, usage, modelVersion: 'scripted', costUsd: modelCostUsd(usage, Date.now()), ms: reply.delayMs ?? 0, attempts: 1 };
+      recordCostLines(pricing.costLines(usage, 'scripted'));
+      return { text, usage, modelVersion: 'scripted', costUsd: pricing.costUsd(usage), ms: reply.delayMs ?? 0, attempts: 1 };
     },
   };
 }

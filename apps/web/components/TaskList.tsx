@@ -11,7 +11,7 @@ export function TaskList({ tasks, empty }: { tasks: TaskSummary[]; empty: string
       {tasks.map((t) => (
         <li key={t.id}>
           <Link href={`/t/${t.id}`} className="flex items-baseline gap-3 py-2 hover:text-accent">
-            <StatusBadge status={t.status} />
+            <StatusBadge status={t.status} outcome={t.outcome} />
             <span className="flex-1 text-sm leading-snug">{t.question}</span>
             <span className="font-mono text-xs text-muted">{formatUsd(t.costUsd)}</span>
           </Link>

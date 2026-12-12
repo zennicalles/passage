@@ -1,6 +1,8 @@
 // The /evals page body: how we measured the system, read from the evals package's site file.
 // A section that has not been measured is null and says so; it never shows a number.
 import type { EvalsSite } from 'evals/site';
+import { pct, pts, usd } from '@/lib/evals-format';
+import { BlindReaders, ExpertReview, HarnessSection, JudgeCandidates, OutsideSection, RawOutputs, type RunFile } from './EvalsCompare';
 
 type Arm = 'baseline' | 'off' | 'control' | 'on';
 type Retrieval = NonNullable<EvalsSite['retrieval']>;
@@ -12,10 +14,6 @@ export const ARM_LABEL: Record<Arm, { name: string; detail: string }> = {
   on: { name: 'Pipeline with follow-up', detail: 'extra searches for studies its sources name' },
 };
 const ARM_ORDER: Arm[] = ['baseline', 'off', 'control', 'on'];
-
-const pct = (x: number) => `${Math.round(x * 100)}%`;
-const pts = (x: number) => `${x > 0 ? '+' : x < 0 ? '−' : '±'}${Math.abs(Math.round(x * 100))} pts`;
-const usd = (x: number) => `$${x < 0.1 ? x.toFixed(3) : x.toFixed(2)}`;
 
 function NotMeasured({ what }: { what: string }) {
   return <p className="rounded border border-dashed border-rule p-4 text-sm text-muted">{what}: not measured yet.</p>;
@@ -172,13 +170,15 @@ function Judge({ judge }: { judge: NonNullable<EvalsSite['judge']> }) {
         {judge.handCheck
           ? <>Checked by hand ({judge.handCheck.checkedBy}): {judge.handCheck.flagsWrong.k} of {judge.handCheck.flagsWrong.n} flags were wrong; {judge.handCheck.passesWrong.k} of {judge.handCheck.passesWrong.n} passes were wrong. </>
           : <>Hand check: not done yet. </>}
+        It flagged {judge.falseAlarms.k} of {judge.falseAlarms.n} clean sentences by mistake ({pct(judge.falseAlarms.rate)}, range {pct(judge.falseAlarms.range[0])}–{pct(judge.falseAlarms.range[1])}).
         Quotes the checker gave that were not in the passage: {judge.invalidQuotes.k} of {judge.invalidQuotes.n}. Checker model: <span className="font-mono">{judge.model}</span>.
       </p>
+      <JudgeCandidates judge={judge} />
     </div>
   );
 }
 
-export function EvalsReport({ site }: { site: EvalsSite }) {
+export function EvalsReport({ site, runFiles = null }: { site: EvalsSite; runFiles?: RunFile[] | null }) {
   const { retrieval, judge, rubric } = site;
   return (
     <article className="space-y-10">
@@ -219,11 +219,37 @@ export function EvalsReport({ site }: { site: EvalsSite }) {
         {judge ? <Judge judge={judge} /> : <NotMeasured what="Checker accuracy" />}
       </section>
 
+      <section aria-labelledby="readers" className="space-y-3">
+        <SectionHead id="readers" title="Do independent readers agree with the checker?">
+          Planted faults are artificial, so real sentences from real reports were also read blind.
+        </SectionHead>
+        {site.blindReaders ? <BlindReaders readers={site.blindReaders} /> : <NotMeasured what="Blind reading" />}
+      </section>
+
       <section aria-labelledby="rubric" className="space-y-3">
         <SectionHead id="rubric" title="Are the reports good answers?">Each report scored against criteria written with its question.</SectionHead>
         {rubric ? (
           <p className="text-sm">Mean score <span className="font-mono">{pct(rubric.meanScore)}</span> (95% range {pct(rubric.range[0])}–{pct(rubric.range[1])}), reports of about {Math.round(rubric.meanReportChars / 100) * 100} characters. Scored by <span className="font-mono">{rubric.judgeModel}</span>.</p>
         ) : <NotMeasured what="Report quality" />}
+      </section>
+
+      <section aria-labelledby="harness" className="space-y-5">
+        <SectionHead id="harness" title="Would an agent loop do better than a fixed pipeline?">
+          The same questions through a fixed pipeline and through agent loops with one tool and with several, with a smaller and a larger model writing.
+        </SectionHead>
+        {site.harness ? <HarnessSection harness={site.harness} /> : <NotMeasured what="Harness comparison" />}
+      </section>
+
+      <section aria-labelledby="outside" className="space-y-5">
+        <SectionHead id="outside" title="Against Valyu’s own research product">
+          An outside reference point, not a contest: a different product built for a broader job.
+        </SectionHead>
+        {site.outside ? <OutsideSection outside={site.outside} /> : <NotMeasured what="Outside comparison" />}
+      </section>
+
+      <section aria-labelledby="review" className="space-y-3">
+        <SectionHead id="review" title="What a domain reviewer objects to" />
+        {site.expertReview ? <ExpertReview review={site.expertReview} /> : <NotMeasured what="Expert review" />}
       </section>
 
       <section aria-labelledby="reliability" className="space-y-3">
@@ -252,6 +278,13 @@ export function EvalsReport({ site }: { site: EvalsSite }) {
           This evaluation run spent <span className="font-mono">{usd(site.cost.runValyuUsd)}</span> on search and <span className="font-mono">{usd(site.cost.runModelUsd)}</span> on the model.
         </p>
       </section>
+
+      {(site.runsUrl || site.rerun) && (
+        <section aria-labelledby="raw" className="space-y-3">
+          <SectionHead id="raw" title="Raw outputs and how to rerun" />
+          <RawOutputs runsUrl={site.runsUrl} rerun={site.rerun} files={runFiles} />
+        </section>
+      )}
 
       <section aria-labelledby="limits" className="space-y-3">
         <SectionHead id="limits" title="What these numbers do not show" />

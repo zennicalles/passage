@@ -1,0 +1,223 @@
+// The model client in use: Claude Haiku 5.5 through Anthropic's API, with the official SDK. Same rule as the other
+// clients: retry only what is free (429, 529, a refused connection) and hand anything that may have cost money to
+// runStep as a ProviderFailure. The SDK's own retries are off and every attempt has its own timeout.
+import Anthropic from '@anthropic-ai/sdk';
+import { ProviderFailure, type CostLine, type ModelClient, type ModelRequest, type ModelResponse } from '@research-service/shared';
+import { recordCostLines } from './metering.ts';
+import { modelTimeoutMs } from './gemini-client.ts';
+import { realClock, type Clock } from './pacer.ts';
+import type { ModelPrice } from './prices.ts';
+
+export const ANTHROPIC_MODEL = 'claude-haiku-5-5';
+
+/**
+ * Claude Haiku 5.5, dollars per token, from platform.claude.com/docs/en/about-claude/pricing (read 12 Dec 2026):
+ * "$0.10 / MTok" in and "$0.50 / MTok" out "for prompts up to 100,000 tokens", "$0.50 / MTok" and "$2.50 / MTok"
+ * over; "a request whose prompt is over 100,000 tokens pays higher prices" on all of it. Thinking is billed as output
+ * and `output_tokens` already includes it.
+ */
+export const HAIKU_PRICE_USD = {
+  upTo100k: { inputPerToken: 0.1 / 1_000_000, outputPerToken: 0.5 / 1_000_000 } satisfies ModelPrice,
+  over100k: { inputPerToken: 0.5 / 1_000_000, outputPerToken: 2.5 / 1_000_000 } satisfies ModelPrice,
+  thresholdTokens: 100_000,
+};
+
+/**
+ * Characters per input token we assume before sending, so that characters / this is an upper bound on tokens.
+ * Measured on 12 Dec 2026 with Anthropic's free token-counting endpoint over research's saved Valyu responses:
+ * 1.91 (ChEMBL/PubChem/web) to 2.98 (EPO patents), PubMed abstracts 2.49, trials 2.54, English prompts 2.74.
+ * 1.8 sits below the lowest. Gemini's figure of 3 would have under-reserved by up to a third here.
+ */
+export const HAIKU_CHARS_PER_TOKEN = 1.8;
+
+const priceFor = (inputTokens: number) => (inputTokens > HAIKU_PRICE_USD.thresholdTokens ? HAIKU_PRICE_USD.over100k : HAIKU_PRICE_USD.upTo100k);
+
+/** Tokens the API adds to every request (8 measured with the token counter), with room to spare. */
+export const HAIKU_REQUEST_OVERHEAD_TOKENS = 50;
+/**
+ * Structured output adds a system prompt built from the schema: a real call with a 170-character schema and 144
+ * characters of text used 270 input tokens (12 Dec 2026). Reserved as a fixed amount plus the schema's own size.
+ */
+export const HAIKU_SCHEMA_OVERHEAD_TOKENS = 300;
+
+/** Input tokens a request can use at most: its text, the schema and the API's own additions. */
+export function haikuInputTokensBound(request: ModelRequest): number {
+  const schemaChars = request.responseSchema ? JSON.stringify(request.responseSchema).length : 0;
+  const textTokens = Math.ceil((request.system.length + request.prompt.length + schemaChars) / HAIKU_CHARS_PER_TOKEN);
+  return textTokens + HAIKU_REQUEST_OVERHEAD_TOKENS + (request.responseSchema ? HAIKU_SCHEMA_OVERHEAD_TOKENS : 0);
+}
+
+/** The most one call can cost. Thinking counts toward max_tokens on this model, so maxOutputTokens bounds it. */
+export function haikuWorstCaseUsd(request: ModelRequest): number {
+  const inputTokens = haikuInputTokensBound(request);
+  const price = priceFor(inputTokens);
+  return inputTokens * price.inputPerToken + request.maxOutputTokens * price.outputPerToken;
+}
+
+/** The recorded cost. `outputTokens` is the visible answer and `thoughtsTokens` the thinking; both are billed as output. */
+export function haikuCostUsd(usage: ModelResponse['usage']): number {
+  const price = priceFor(usage.inputTokens);
+  return usage.inputTokens * price.inputPerToken + (usage.outputTokens + usage.thoughtsTokens) * price.outputPerToken;
+}
+
+/** One call's cost as lines: input, visible output, thinking. They add up to haikuCostUsd(usage). */
+export function haikuCostLines(usage: ModelResponse['usage'], model: string): CostLine[] {
+  const price = priceFor(usage.inputTokens);
+  const line = (kind: CostLine['kind'], units: number, unitPriceUsd: number): CostLine => ({ kind, detail: model, units, unitPriceUsd, usd: units * unitPriceUsd });
+  return [
+    line('model_input_tokens', usage.inputTokens, price.inputPerToken),
+    line('model_output_tokens', usage.outputTokens, price.outputPerToken),
+    line('model_thinking_tokens', usage.thoughtsTokens, price.outputPerToken),
+  ].filter((l) => l.units > 0);
+}
+
+/**
+ * What Anthropic's structured output refuses (free HTTP 400), as research found on real calls on 12 Dec 2026: an
+ * object without `additionalProperties: false`, `maxItems`, and `minimum` on an integer. Checked before sending, and
+ * by the scripted model, so a test finds a bad schema before a real call does. Returns the problems, with paths.
+ */
+export function anthropicSchemaProblems(schema: unknown, path = '$'): string[] {
+  if (Array.isArray(schema)) return schema.flatMap((s, i) => anthropicSchemaProblems(s, `${path}[${i}]`));
+  if (!schema || typeof schema !== 'object') return [];
+  const s = schema as Record<string, unknown>;
+  const problems: string[] = [];
+  if (s.type === 'object' && s.additionalProperties !== false) problems.push(`${path}: an object needs additionalProperties: false`);
+  if ('maxItems' in s) problems.push(`${path}: maxItems is not supported`);
+  if (s.type === 'integer' && 'minimum' in s) problems.push(`${path}: minimum on an integer is not supported`);
+  for (const [key, value] of Object.entries(s)) {
+    if (key === 'properties' && value && typeof value === 'object') {
+      for (const [name, sub] of Object.entries(value)) problems.push(...anthropicSchemaProblems(sub, `${path}.properties.${name}`));
+    } else if (value && typeof value === 'object') {
+      problems.push(...anthropicSchemaProblems(value, `${path}.${key}`));
+    }
+  }
+  return problems;
+}
+
+/** Throws the failure Anthropic would answer with, without the call. */
+export function assertAnthropicSchema(schema: Record<string, unknown> | undefined): void {
+  if (!schema) return;
+  const problems = anthropicSchemaProblems(schema);
+  if (problems.length > 0) throw new ProviderFailure('model', 'rejected', false, 0, 400, `schema_unsupported: ${problems.join('; ')}`);
+}
+
+export interface AnthropicClientConfig {
+  apiKey: string;
+  model?: string;
+  baseURL?: string;
+  clock?: Clock;
+  timeoutMsFor?: (maxOutputTokens: number) => number;
+}
+
+const MAX_FREE_ATTEMPTS = 3;
+const FREE_RETRY_WAIT_MS = [5_000, 10_000];
+
+function connectionRefused(error: unknown): boolean {
+  let e: unknown = error;
+  for (let depth = 0; depth < 5 && e && typeof e === 'object'; depth++) {
+    if ((e as { code?: unknown }).code === 'ECONNREFUSED') return true;
+    e = (e as { cause?: unknown }).cause;
+  }
+  return false;
+}
+
+/** Sorts an SDK error. `free` errors cost nothing and are retried here; the rest go to runStep. Exported for tests. */
+export function classifyAnthropicError(error: unknown): { free: boolean; waitMs?: number; failure: ProviderFailure } {
+  const fail = (kind: ProviderFailure['kind'], possiblyCharged: boolean, status?: number) => new ProviderFailure('model', kind, possiblyCharged, 1, status);
+  if (error instanceof Anthropic.APIConnectionTimeoutError) return { free: false, failure: fail('timeout', true) };
+  if (error instanceof Anthropic.APIConnectionError) {
+    return connectionRefused(error) ? { free: true, waitMs: 1_000, failure: fail('network', false) } : { free: false, failure: fail('network', true) };
+  }
+  if (error instanceof Anthropic.APIError && typeof error.status === 'number') {
+    const s = error.status;
+    if (s === 429) {
+      // A spend-cap 429 has no retry-after and keeps failing; it is still free, and gives up after three tries.
+      const retryAfter = Number(error.headers?.get('retry-after'));
+      return { free: true, ...(retryAfter > 0 ? { waitMs: Math.min(retryAfter * 1000, 30_000) } : {}), failure: fail('rate_limited', false, s) };
+    }
+    if (s === 529) return { free: true, failure: fail('server', false, s) };
+    if (s === 402) return { free: false, failure: fail('out_of_credit', false, s) };
+    if (s === 408 || s === 504) return { free: false, failure: fail('timeout', true, s) };
+    if (s >= 500) return { free: false, failure: fail('server', true, s) };
+    return { free: false, failure: fail('rejected', false, s) };
+  }
+  return { free: false, failure: fail('network', true) };
+}
+
+/** minimal turns thinking off; the others set the effort. Unset leaves the model's default (adaptive, medium). */
+function thinkingParams(level: ModelRequest['thinkingLevel']) {
+  if (!level) return {};
+  if (level === 'minimal') return { thinking: { type: 'disabled' as const }, effort: 'low' as const };
+  return { effort: level };
+}
+
+export function createAnthropicClient(config: AnthropicClientConfig): ModelClient {
+  const model = config.model ?? ANTHROPIC_MODEL;
+  const clock = config.clock ?? realClock;
+  const timeoutMsFor = config.timeoutMsFor ?? modelTimeoutMs;
+  const client = new Anthropic({ apiKey: config.apiKey, maxRetries: 0, ...(config.baseURL ? { baseURL: config.baseURL } : {}) });
+
+  return {
+    worstCaseUsd: haikuWorstCaseUsd,
+    costLines: haikuCostLines,
+
+    async generate(request, signal) {
+      assertAnthropicSchema(request.responseSchema);
+      const { thinking, effort } = thinkingParams(request.thinkingLevel);
+      for (let attempt = 1; ; attempt++) {
+        signal.throwIfAborted();
+        const started = clock.now();
+        let message: Anthropic.Message;
+        try {
+          // temperature is not sent: this model rejects non-default sampling settings.
+          message = await client.messages.create(
+            {
+              model,
+              max_tokens: request.maxOutputTokens,
+              system: request.system,
+              messages: [{ role: 'user', content: request.prompt }],
+              ...(thinking ? { thinking } : {}),
+              ...(effort || request.responseSchema
+                ? {
+                    output_config: {
+                      ...(effort ? { effort } : {}),
+                      ...(request.responseSchema ? { format: { type: 'json_schema' as const, schema: request.responseSchema } } : {}),
+                    },
+                  }
+                : {}),
+            },
+            { signal, timeout: timeoutMsFor(request.maxOutputTokens) },
+          );
+        } catch (error) {
+          if (signal.aborted) throw signal.reason;
+          const { free, waitMs, failure } = classifyAnthropicError(error);
+          if (free && attempt < MAX_FREE_ATTEMPTS) {
+            await clock.sleep(waitMs ?? FREE_RETRY_WAIT_MS[attempt - 1]!, signal);
+            continue;
+          }
+          throw new ProviderFailure('model', failure.kind, failure.possiblyCharged, attempt, failure.httpStatus);
+        }
+
+        const u = message.usage;
+        const thoughtsTokens = u.output_tokens_details?.thinking_tokens ?? 0;
+        const usage = {
+          inputTokens: u.input_tokens + (u.cache_creation_input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0),
+          outputTokens: Math.max(0, u.output_tokens - thoughtsTokens),
+          thoughtsTokens,
+        };
+        const costUsd = haikuCostUsd(usage);
+        recordCostLines(haikuCostLines(usage, message.model));
+
+        // The stop reason comes before the content: a cut-off or refused answer is a failure that was still billed.
+        if (message.stop_reason === 'max_tokens' || message.stop_reason === 'model_context_window_exceeded') {
+          throw new ProviderFailure('model', 'truncated', false, attempt, 200, message.stop_reason, costUsd);
+        }
+        if (message.stop_reason === 'refusal') {
+          throw new ProviderFailure('model', 'refused', false, attempt, 200, 'refusal', costUsd);
+        }
+        const text = message.content.flatMap((block) => (block.type === 'text' ? [block.text] : [])).join('');
+        return { text, usage, modelVersion: message.model, costUsd, ms: clock.now() - started, attempts: attempt };
+      }
+    },
+  };
+}

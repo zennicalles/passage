@@ -3,7 +3,7 @@
 # what is missing. Run from the repo root:
 #   BILLING_ACCOUNT=XXXXXX-XXXXXX-XXXXXX infra/setup.sh
 # BILLING_ACCOUNT is needed only the first time, to link billing; the project must already exist.
-# VALYU_API_KEY is read from ENV_FILE (default ../.env, outside the repo) the first time only.
+# VALYU_API_KEY and ANTHROPIC_API_KEY are read from ENV_FILE (default ../.env, outside the repo) the first time only.
 
 source "$(dirname "$0")/config.sh"
 check_gcloud_config
@@ -28,7 +28,7 @@ say "APIs"
 gcloud services enable \
   cloudresourcemanager.googleapis.com iam.googleapis.com billingbudgets.googleapis.com \
   run.googleapis.com cloudtasks.googleapis.com firestore.googleapis.com storage.googleapis.com \
-  secretmanager.googleapis.com aiplatform.googleapis.com \
+  secretmanager.googleapis.com \
   cloudbuild.googleapis.com artifactregistry.googleapis.com logging.googleapis.com monitoring.googleapis.com
 
 # ---------- 3. Budget alert ----------
@@ -62,7 +62,6 @@ grant_project() {   # member role
 }
 grant_project "$API_SA"     roles/datastore.user
 grant_project "$WORKER_SA"  roles/datastore.user
-grant_project "$WORKER_SA"  roles/aiplatform.user
 grant_project "$EVALS_SA"   roles/datastore.viewer
 grant_project "$BUILDER_SA" roles/logging.logWriter
 grant_project "$BUILDER_SA" roles/artifactregistry.writer
@@ -137,17 +136,19 @@ make_secret() {
 }
 has_version() { [ -n "$(latest_secret_version "$1")" ]; }
 
-make_secret "$VALYU_SECRET"
-if has_version "$VALYU_SECRET"; then
-  echo "$VALYU_SECRET: has a version"
-else
-  if ! grep -q '^VALYU_API_KEY=' "$ENV_FILE" 2>/dev/null; then
-    echo "No VALYU_API_KEY line in $ENV_FILE." >&2; exit 1
+# Copy one KEY=value line from the env file into a secret, the first time only.
+secret_from_env_file() {   # env name, secret name
+  make_secret "$2"
+  if has_version "$2"; then echo "$2: has a version"; return; fi
+  if ! grep -q "^$1=" "$ENV_FILE" 2>/dev/null; then
+    echo "No $1 line in $ENV_FILE." >&2; exit 1
   fi
-  sed -n 's/^VALYU_API_KEY=//p' "$ENV_FILE" | head -n 1 | tr -d '\r\n"' \
-    | gcloud secrets versions add "$VALYU_SECRET" --data-file=- --format=none
-  echo "$VALYU_SECRET: version added"
-fi
+  sed -n "s/^$1=//p" "$ENV_FILE" | head -n 1 | tr -d '\r\n"' \
+    | gcloud secrets versions add "$2" --data-file=- --format=none
+  echo "$2: version added"
+}
+secret_from_env_file VALYU_API_KEY "$VALYU_SECRET"
+secret_from_env_file ANTHROPIC_API_KEY "$ANTHROPIC_SECRET"
 
 make_secret "$API_KEYS_SECRET"
 if has_version "$API_KEYS_SECRET"; then
@@ -158,14 +159,15 @@ else
     | gcloud secrets versions add "$API_KEYS_SECRET" --data-file=- --format=none
   echo "$API_KEYS_SECRET: version added"
 fi
-retry gcloud secrets add-iam-policy-binding "$VALYU_SECRET" \
-  --member="serviceAccount:$WORKER_SA" --role=roles/secretmanager.secretAccessor --format=none
+# The worker reads the two provider keys; the api reads only its own keys.
+for secret in "$VALYU_SECRET" "$ANTHROPIC_SECRET"; do
+  retry gcloud secrets add-iam-policy-binding "$secret" \
+    --member="serviceAccount:$WORKER_SA" --role=roles/secretmanager.secretAccessor --format=none
+done
 retry gcloud secrets add-iam-policy-binding "$API_KEYS_SECRET" \
   --member="serviceAccount:$API_SA" --role=roles/secretmanager.secretAccessor --format=none
 
-say "Done. Not scriptable, do by hand once:"
-echo "- Spend cap for the model: Billing > Budgets & alerts > Create new budget > 'Spend cap enforcement',"
-echo "  project $PROJECT, service 'Agent Platform' (formerly Vertex AI), target amount, Finish."
-echo "- Claude on Vertex (only if a Claude judge is used): a new project's Claude quota is 0 requests a minute;"
-echo "  ask for more under IAM & Admin > Quotas (global_online_prediction_requests_per_base_model)."
+say "Done. By hand:"
+echo "- None for Google Cloud. The model's spend limit is set in the Anthropic console; the per-task and"
+echo "  per-day caps in the code are the control on our side."
 echo "Next: infra/deploy.sh"

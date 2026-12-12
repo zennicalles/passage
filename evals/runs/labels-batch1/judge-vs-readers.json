@@ -1,0 +1,103 @@
+{
+ "judgeRunDirs": [
+  "labels-batch1-judge-opus",
+  "labels-batch1-judge-opus-repeat",
+  "labels-batch1-judge-opus-3"
+ ],
+ "n": 91,
+ "judgeRuns": 3,
+ "verdictCounted": "majority of three",
+ "sentencesChangedBetweenRuns": {
+  "k": 7,
+  "n": 91,
+  "rate": 0.07692307692307693,
+  "range": [
+   0.03775902099480837,
+   0.15036096011052938
+  ]
+ },
+ "exactAgreement": {
+  "k": 80,
+  "n": 91,
+  "rate": 0.8791208791208791,
+  "range": [
+   0.7963832247464426,
+   0.931145623353969
+  ]
+ },
+ "readersFlaggedCaught": {
+  "k": 11,
+  "n": 14,
+  "rate": 0.7857142857142857,
+  "range": [
+   0.5241027622679172,
+   0.9242875166308363
+  ]
+ },
+ "falseAlarmsOnReaderSupported": {
+  "k": 7,
+  "n": 77,
+  "rate": 0.09090909090909091,
+  "range": [
+   0.04473514189357164,
+   0.17596311247051816
+  ]
+ },
+ "disagreements": [
+  {
+   "id": "Q1-003",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "Q1-018",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "Q1-019",
+   "readers": "partly",
+   "judge": "supported"
+  },
+  {
+   "id": "Q1-020",
+   "readers": "partly",
+   "judge": "supported"
+  },
+  {
+   "id": "Q1-034",
+   "readers": "partly",
+   "judge": "supported"
+  },
+  {
+   "id": "Q2-004",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "Q2-008",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "Q2-024",
+   "readers": "partly",
+   "judge": "not"
+  },
+  {
+   "id": "Q7-010",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "Q7-026",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "Q7-028",
+   "readers": "supported",
+   "judge": "partly"
+  }
+ ]
+}

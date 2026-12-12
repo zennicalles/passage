@@ -1,0 +1,31 @@
+{
+ "about": "Key primary records for the research pipeline's tuning questions without landmarks, named independently from domain knowledge, without seeing the pipeline's output (committed before the first E3 run), for experiment E3. Each ID was resolved at its registry on 12 Dec 2026 (Crossref + PubMed for DOIs, ClinicalTrials.gov API v2 for NCTs, PubChem REST for the CID); the title shown is the registry's. The retatrutide NCT numbers were recalled, then confirmed against a ClinicalTrials.gov phase-3 search for retatrutide.",
+ "questions": [
+  { "id": "Q3", "question": "What limits the operational stability of perovskite solar cells, and how far do encapsulation and other strategies extend their lifetime?", "records": [
+   { "kind": "doi", "id": "10.1126/science.aah4046", "title": "Improving efficiency and stability of perovskite solar cells with photocurable fluoropolymers (Science, 2016)", "pmid": "27708051" },
+   { "kind": "doi", "id": "10.1038/ncomms15684", "title": "One-Year stable perovskite solar cells by 2D/3D interface engineering (Nature Communications, 2017)", "pmid": "28569749" },
+   { "kind": "doi", "id": "10.1038/s41560-019-0529-5", "title": "Consensus statement for stability assessment and reporting for perovskite photovoltaics based on ISOS procedures (Nature Energy, 2020)" } ] },
+  { "id": "Q4", "question": "What do recent patents and papers report on sulfide solid-state electrolytes for lithium batteries, including ionic conductivity and stability against lithium metal?", "records": [
+   { "kind": "doi", "id": "10.1038/nmat3066", "title": "A lithium superionic conductor (Nature Materials, 2011)", "pmid": "21804556" },
+   { "kind": "doi", "id": "10.1038/nenergy.2016.30", "title": "High-power all-solid-state batteries using sulfide superionic conductors (Nature Energy, 2016)" },
+   { "kind": "doi", "id": "10.1002/anie.200703900", "title": "Li6PS5X: A Class of Crystalline Li-Rich Solids With an Unusually High Li+ Mobility (Angewandte Chemie, 2008)", "pmid": "18161703" } ],
+   "note": "No patent named: none could be named with confidence from memory. These are foundational papers, not recent ones." },
+  { "id": "Q5", "question": "What did the phase 3 trials of retatrutide show for weight loss and safety?", "records": [
+   { "kind": "nct", "id": "NCT05929066", "title": "TRIUMPH-1 | A Study of Retatrutide (LY3437943) in Participants Who Have Obesity or Overweight (phase 3, completed)" },
+   { "kind": "nct", "id": "NCT05929079", "title": "TRIUMPH-2 | ... Participants With Type 2 Diabetes Mellitus Who Have Obesity or Overweight (phase 3, completed)" },
+   { "kind": "nct", "id": "NCT05931367", "title": "TRIUMPH-4 | A Study of Retatrutide (LY3437943) Once Weekly in Participants Who Have Obesity or Overweight ... (phase 3, completed)" } ] },
+  { "id": "Q8", "question": "What are the physicochemical properties of imatinib, and which molecular targets does it inhibit?", "records": [
+   { "kind": "pubchem_cid", "id": "5291", "title": "Imatinib, C29H31N7O, MW 493.6" },
+   { "kind": "doi", "id": "10.1056/NEJM200104053441401", "title": "Efficacy and Safety of a Specific Inhibitor of the BCR-ABL Tyrosine Kinase in Chronic Myeloid Leukemia (NEJM, 2001)", "pmid": "11287972" } ] },
+  { "id": "Q9", "question": "How accurate is AlphaFold 3 at predicting protein-ligand complexes compared with classical docking?", "records": [
+   { "kind": "doi", "id": "10.1038/s41586-024-07487-w", "title": "Accurate structure prediction of biomolecular interactions with AlphaFold 3 (Nature, 2024)", "pmid": "38718835" },
+   { "kind": "doi", "id": "10.1039/D3SC04185A", "title": "PoseBusters: AI-based docking methods fail to generate physically valid poses or generalise to novel sequences (Chemical Science, 2024)", "pmid": "38425520" } ] },
+  { "id": "Q10", "question": "How has global measles vaccination coverage changed since 2019?", "records": [
+   { "kind": "doi", "id": "10.15585/mmwr.mm7345a4", "title": "Progress Toward Measles Elimination — Worldwide, 2000–2023 (MMWR, 2024)" } ],
+   "note": "The WHO/UNICEF coverage estimates (WUENIC) are the underlying data, but no dataset page URL was checked, so none is listed." },
+  { "id": "Q11", "question": "Do GLP-1 receptor agonists increase the risk of acute pancreatitis?", "records": [
+   { "kind": "doi", "id": "10.1111/dom.12885", "title": "Glucagon-like peptide-1 receptor agonists and risk of acute pancreatitis in patients with type 2 diabetes (Diabetes, Obesity and Metabolism, 2017)", "pmid": "28105738" },
+   { "kind": "nct", "id": "NCT01179048", "title": "LEADER | Liraglutide Effect and Action in Diabetes: Evaluation of Cardiovascular Outcome Results (phase 3); paper 10.1056/NEJMoa1603827, PMID 27295427" },
+   { "kind": "nct", "id": "NCT01720446", "title": "SUSTAIN 6 | Trial to Evaluate Cardiovascular and Other Long-term Outcomes With Semaglutide in Subjects With Type 2 Diabetes (phase 3)" } ] }
+ ]
+}

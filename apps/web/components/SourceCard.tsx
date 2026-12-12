@@ -5,7 +5,9 @@ import {
   formatPhase, formatRegistryValue, hostOf, identifierLinks, KIND_LABEL, patentKind, shortAuthors,
 } from '@/lib/evidence';
 import { safeUrl } from '@/lib/safe-url';
+import { trialResults } from '@/lib/evidence-table';
 import { KindIcon } from './KindIcon';
+import { ResultsNote } from './ResultsNote';
 
 export function KindBadge({ kind }: { kind: Card['kind'] }) {
   return (
@@ -30,7 +32,7 @@ function Fields({ rows }: { rows: Row[] }) {
   );
 }
 
-function rowsFor(card: Card): Row[] {
+function rowsFor(card: Card, asOf: Date): Row[] {
   switch (card.kind) {
     case 'paper':
     case 'preprint':
@@ -46,7 +48,8 @@ function rowsFor(card: Card): Row[] {
         ['Acronym', card.acronym],
         ['Phase', card.phase && formatPhase(card.phase)],
         ['Status', card.overallStatus && formatRegistryValue(card.overallStatus)],
-        ['Enrolment', card.enrollmentCount?.toLocaleString('en-GB')],
+        ['Enrolment', card.enrollmentCount === undefined ? undefined
+          : `${card.enrollmentCount.toLocaleString('en-GB')}${card.enrollmentType ? ` (${card.enrollmentType === 'actual' ? 'actual' : 'planned'})` : ''}`],
         ['Conditions', card.conditions],
         ['Interventions', card.interventions && card.interventions.length > 0
           ? <ul key="iv">{card.interventions.map((i) => <li key={i.name}>{i.name}{i.armGroupLabels ? <span className="text-muted"> — {i.armGroupLabels}</span> : null}</li>)}</ul>
@@ -57,7 +60,7 @@ function rowsFor(card: Card): Row[] {
         ['Sponsor', card.leadSponsor],
         ['Started', card.startDate],
         ['Completed', card.completionDate],
-        ['Results first posted', card.resultsFirstPosted],
+        ['Results', <ResultsNote key="r" results={trialResults(card, asOf)} />],
       ];
     case 'patent':
       return [
@@ -82,7 +85,8 @@ function rowsFor(card: Card): Row[] {
   }
 }
 
-export function SourceCard({ source }: { source: Source }) {
+/** `asOf` is when the report was made: "months since it ended" counts to then, not to today. */
+export function SourceCard({ source, asOf = new Date() }: { source: Source; asOf?: Date }) {
   const card = source.card;
   const url = safeUrl(source.url);
   return (
@@ -96,7 +100,20 @@ export function SourceCard({ source }: { source: Source }) {
       {card.kind === 'trial' && card.incomplete && (
         <p className="text-sm text-warn">The registry text was cut short, so some fields below are missing.</p>
       )}
-      <Fields rows={rowsFor(card)} />
+      <Fields rows={rowsFor(card, asOf)} />
+      {source.trialNctId && card.kind !== 'trial' && (
+        <p className="text-sm">
+          <span className="text-muted">Linked trial: </span>
+          <a href={`https://clinicaltrials.gov/study/${source.trialNctId}`} target="_blank" rel="noopener noreferrer nofollow" className="font-mono text-accent underline">{source.trialNctId}</a>
+          <span className="text-muted"> (this source gives that registration number)</span>
+        </p>
+      )}
+      {card.kind === 'trial' && trialResults(card, asOf).kind === 'none' && (
+        <p className="text-xs text-muted">
+          US law asks most trials to post results within a year of completion. This is Valyu’s copy of the registry and
+          may lag; check ClinicalTrials.gov.
+        </p>
+      )}
       {card.kind === 'trial' && card.registryNote && <p className="text-xs text-muted">{card.registryNote}</p>}
       <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
         {url && <li><a href={url} target="_blank" rel="noopener noreferrer nofollow" className="text-accent underline">Open source ↗</a> <span className="text-faint">{hostOf(url)}</span></li>}

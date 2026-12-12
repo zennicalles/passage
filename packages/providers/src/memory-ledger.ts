@@ -66,22 +66,29 @@ export function createMemoryLedger(config: MemoryLedgerConfig): MemoryLedger {
       steps.set(key, { key, kind, status: 'pending', owner, attempt: (previous?.attempt ?? 0) + 1, reservedUsd: reserveUsd });
       return { started: true };
     },
-    finish: async (key, _owner, value, costUsd) => {
+    finish: async (key, _owner, value, costUsd, lines) => {
       const s = step(key);
       budget = settle(budget, s.reservedUsd, costUsd);
       if (s.kind === 'valyu') costByKind.valyuUsd += costUsd;
       if (s.kind === 'model') costByKind.modelUsd += costUsd;
-      Object.assign(s, { status: 'done', reservedUsd: 0, value, costUsd });
+      Object.assign(s, { status: 'done', reservedUsd: 0, value, costUsd, ...(lines?.length ? { lines } : {}) });
     },
     attemptFailed: async (key, _owner, possiblyCharged) => {
       const s = step(key);
       budget = release(budget, s.reservedUsd, possiblyCharged);
       s.reservedUsd = 0;
     },
-    fail: async (key, _owner, failure) => {
+    fail: async (key, _owner, failure, lines) => {
       const s = step(key);
-      budget = release(budget, s.reservedUsd, failure.possiblyCharged);
-      Object.assign(s, { status: 'failed', reservedUsd: 0, failure });
+      // A failed call with a known charge is settled at that cost, like a finished one.
+      if (failure.costUsd !== undefined) {
+        budget = settle(budget, s.reservedUsd, failure.costUsd);
+        if (s.kind === 'valyu') costByKind.valyuUsd += failure.costUsd;
+        if (s.kind === 'model') costByKind.modelUsd += failure.costUsd;
+      } else {
+        budget = release(budget, s.reservedUsd, failure.possiblyCharged);
+      }
+      Object.assign(s, { status: 'failed', reservedUsd: 0, failure, ...(lines?.length ? { lines } : {}) });
     },
   };
 }

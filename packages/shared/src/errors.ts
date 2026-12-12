@@ -64,6 +64,10 @@ export const FAILURE_MESSAGES: Readonly<Record<FailedReason, { message: string; 
     message: 'Something went wrong on our side. Submitting again may work.',
     retryable: true,
   },
+  model_refused: {
+    message: 'The language model declined to answer this question. Rewording the question may help.',
+    retryable: false,
+  },
 };
 
 /** Put in front of the normal message when the failure was simulated on request. */

@@ -23,6 +23,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "1.20.0",
     "@google/genai": "3.9.0",
     "@research-service/shared": "workspace:*",
     "valyu-js": "2.13.1"

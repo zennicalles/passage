@@ -19,6 +19,7 @@
     "build": "pnpm -r build",
     "test": "vitest run",
     "lint": "eslint .",
-    "test:store": "node apps/api/scripts/test-store.mjs"
+    "test:store": "node apps/api/scripts/test-store.mjs",
+    "dev:backend": "node apps/api/scripts/dev-backend.mjs"
   }
 }

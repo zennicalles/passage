@@ -1,0 +1,42 @@
+// The private worker: POST /run, called only by Cloud Tasks (Cloud Run checks the queue's identity token before
+// the request reaches us). 200 = the task is final, drop the message; 503 + Retry-After = deliver it again later.
+import { Hono } from 'hono';
+import { RunRequest, type ErrorBody } from '@research-service/shared';
+import { addHealth } from '../health.ts';
+import { errorName, type Logger } from '../log.ts';
+import type { RunAnswer } from '../worker/run-task.ts';
+
+export function createWorkerApp(run: (taskId: string) => Promise<RunAnswer>, log: Logger): Hono {
+  const app = new Hono();
+  addHealth(app);
+
+  app.post('/run', async (c) => {
+    const parsed = RunRequest.safeParse(await c.req.json().catch(() => undefined));
+    // A malformed body can never succeed: 200 drops it instead of letting the queue retry it ten times.
+    if (!parsed.success) {
+      log('WARNING', 'run: bad body');
+      return c.json({ outcome: 'bad_request' }, 200);
+    }
+    const { taskId } = parsed.data;
+    const attempt = c.req.header('X-CloudTasks-TaskRetryCount');
+    const started = Date.now();
+    let answer: RunAnswer;
+    try {
+      answer = await run(taskId);
+    } catch (error) {
+      // A crash the handler did not turn into a final state: leave the task to the lease and the queue's retry.
+      log('ERROR', 'run: crashed', { taskId, error: errorName(error), attempt });
+      const body: ErrorBody = { error: { code: 'internal', message: 'The attempt crashed; the queue will retry.' } };
+      return c.json(body, 500);
+    }
+    log('INFO', 'run: done', { taskId, outcome: answer.outcome, status: answer.status, ms: Date.now() - started, attempt });
+    if (answer.status === 503) {
+      c.header('Retry-After', String(answer.retryAfterSeconds));
+      return c.json({ outcome: answer.outcome }, 503);
+    }
+    return c.json({ outcome: answer.outcome }, 200);
+  });
+
+  app.notFound((c) => c.json({ error: { code: 'not_found', message: 'No such route.' } } satisfies ErrorBody, 404));
+  return app;
+}

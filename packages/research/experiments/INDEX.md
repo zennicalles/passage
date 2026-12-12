@@ -6,56 +6,347 @@ keeping a setting is written here **before** it runs. Each entry is finished whe
 verdict ("cannot tell" counts as a verdict) and what it cost.
 
 Ground rules:
-- Questions: the tuning questions Q1 (semaglutide), Q2 (SGLT2 inhibitors) and Q7 (PCSK9) only. Never the
-  evaluation questions.
+- Questions: 11 tuning questions, Q1 to Q11 (in `scripts/real-run.ts`). Never the evals' scored
+  questions. Every experiment that decides something (E1, E2, E3, E5, E6) runs on all of them. Q1, Q2 and Q7
+  serve only for a first look. Q6 is the invented drug "zorbitinib", so it tests refusal, not report quality.
+  Each entry states how many questions it ran on, and says "cannot tell" when the count is too small.
+- Evidence: round-1 Valyu responses for the 11 are gathered once and saved. Every model-only experiment then
+  replays them at $0 Valyu.
+- Labels: the pipeline's owner never labels its own output. Two independent Opus readers label each sentence
+  blind (they see the sentence and its cited passages, not the arm and not each other's labels), and a third
+  settles disagreements. Their agreement is reported. The evals package runs the labelling, so the labels are its
+  own, and the same sample serves its judge check.
 - Valyu: saved Valyu responses wherever the experiment does not depend on new searches, so those runs cost $0 in Valyu.
 - Every call is logged in the run's folder under `runs/`: prompt, answer, tokens (thinking included), cost and time.
 - Outputs are read by eye as well as counted.
-- Budget for this round: $3 of model spend and $1 of Valyu spend.
+- Budget for this round: $22 of model spend (of $85 in total on the Anthropic key, decided 12 Dec) and $7 of
+  Valyu spend (raised from $2.50 for E3, E10 to E13, 12 Dec).
+- Prompts are pinned by hash (table below). `src/prompts.test.ts` fails if a prompt's hash is not in the table, so no
+  prompt changes without an entry here. A prompt edit after a scored run is kept only if it beats the old prompt with
+  no losing repeat.
 
-Model: `gemini-3.8-flash` on Vertex AI (global). Prices used: $1.50 per million input tokens, $7.50 per million
-output tokens; thinking tokens are billed as output.
+Model: Claude Haiku 5.5 through Anthropic's own API (decided 12 Dec, after Gemini on Vertex refused the
+trial account). Run 0 below used Gemini (`gemini-3.8-flash`), which is no longer used.
 
-## Planned (rules fixed before running)
+## Prompt versions
 
-**E0. Run-to-run noise.** The same input sent twice, at each step.
-- Measure: how much two identical runs differ. Planner: the share of queries that are the same. Gap check: whether
-  it names the same set of studies. Writer: the share of sentences failing the code checks, and the citations.
-- No keep-if rule: the result is the noise band. A later difference smaller than this band is "cannot tell".
+| Prompt | Hash | Where it comes from |
+|---|---|---|
+| planner | `36e402d38d3f` | run 1 (the product's planner) |
+| gap check | `3584440018f1` | run 1 |
+| writer | `e7bf480b9140` | fc42e1a: numbers in plain form, blogs shown last. Not yet measured; first used in E10 and E11 |
+| planner naming studies | `85191645b0ff` | E12 arm |
+| loop (E10 arms B and C) | `be58e9c97471` | E10 arms |
 
-**E1. Thinking level, per step (planner, gap check, writer).**
-- Arms: Gemini's default level against `low` against `minimal`. This needs the thinking setting in the model request.
-- Measure: the same quality measures as E0, plus thinking tokens, cost and time per call.
-- Keep-if: keep the cheapest level whose quality is within E0's noise band of the best level.
+## Planned (rules fixed before running; list and order decided 12 Dec)
 
-**E2. Writer: one call, or one call plus a re-ask when the code checks reject it.**
-- Measure: the share of sentences that fail the checks on the first call; how often a re-ask is needed; whether the
-  re-ask fixes it.
-- Keep-if: keep the re-ask if the first call fails the checks in at least one run, and the re-ask fixes most of
-  those failures. If the first call never fails, the re-ask costs nothing (it only runs on failure), so it stays as
-  a safety net. The verdict then says it was never needed.
+Ordered cheapest first. Each gates the next where it says so. Every model experiment runs on the saved evidence
+for the 11 ($0 Valyu) unless it says otherwise. The model is Claude Haiku 5.5; thinking effort is set per step in E7; no other
+rule depends on the model.
 
-**E3. Gap check: does it name the studies the round-1 sources point to?**
-- Input: the saved round-1 selections for Q2 and Q7, so the arms differ only in the model call ($0 Valyu).
-- Measure: of the 4 studies picked by hand in the retrieval research (EMPEROR-Preserved, EMPEROR-Reduced for Q2;
-  FOURIER, ODYSSEY OUTCOMES for Q7), how many it names. Also how many of its accepted names are useless: not a
-  distinct study, or one already held.
-- Keep-if: the gap check stays on by default if, on both repeats, it names at least 3 of the 4 and at most 1 useless
-  name per question. Otherwise the default goes to the plain-search control or off; the evals' recall comparison has
-  the final say.
+**E0. Run-to-run noise.** The same input sent twice at each model step (planner, writer, follow-up names).
+- Measure: the share of planner queries that are the same; whether the follow-up names are the same set; the share
+  of writer sentences failing the code checks; and the supported share as labelled in E1.
+- No keep-if rule. The result is the noise band: a later difference smaller than this band is "cannot tell".
 
-**E4. How much evidence the writer sees.**
-- Arms: up to 8 passages per source (90,000 characters) against up to 4 (45,000 characters).
-- Measure: citation failures, numbers not found in their cited passages, missing landmark studies in the report,
-  and cost.
-- Keep-if: keep the smaller one if its failures are no worse beyond E0's noise and it costs less.
+**E1. How well does the model cite on its own?** (prior art: citation accuracy ran from 25% to 93% by model alone)
+- Arms: one. The writer runs once per question on the saved evidence (10 reports; Q6 should have none). Every
+  sentence is labelled against its cited passages as supported, partly supported or not supported, by evals'
+  blind readers (ground rules).
+- Rule written first, a gate rather than a keep-if: 90% or more supported means E2 must prove itself on planted
+  faults before it is added; 80-90% means test E2; under 80% means E2 is built and then tested.
 
-**E5 (added). Are the cost estimates safe?** Free, from the logged calls.
-- The budget rule assumes input tokens ≤ characters / 3, and that thinking counts inside the output limit.
-- Measure: real input tokens against characters for every call, and output plus thinking against the limit.
+**E2. A support check after writing: fix or drop each sentence its passages do not support.**
+- Test set: 20 sentence-passage pairs with a planted fault (direction flipped, wrong population, wrong study, a
+  number that changed, an inference the passage does not make) and 20 clean pairs, all from saved passages of the
+  11. Evals builds the set, so the check is not tuned to faults its own author planted.
+- Arms: the code checks alone against the code checks plus the support check (one batched call).
+- Keep if: it catches at least 2 in 3 planted faults with at most 10% false alarms on the clean pairs, and on E1's
+  real reports it raises the supported share by 5 points or more (beyond E0's noise), within the task cap.
+- Also counted, not only the net gain: the sentences the fix made worse (a supported sentence rewritten into an
+  unsupported one, or a supported one dropped). A fix that breaks more than one sentence in ten it touches fails,
+  whatever its net gain. Arm to add if the fix-every-time arm breaks sentences: send a sentence back only when a code
+  check has proved a fault (a citation to a passage not given, a number no passage holds). (A reviewer's note, 12 Dec: in a
+  comparable system a correction loop fixed 1 in 8 and broke 2, while a send-back only on a code-proved fault did
+  far better.)
+
+**E3. Who picks the sources to search: the model or the code?** Run 0 found the planner, given a free choice, sent
+8 of 9 searches for Q2 and Q7 to PubMed and none to the trial registry.
+- Arms: the model chooses each search's dataset family (today), against code fixing one search per default family
+  (papers, trials, web, plus any family the user asked for) with the model writing only the queries.
+- Measure: key records held after round 1, on the 10 answerable questions. Q1, Q2 and Q7 have 8 landmarks.
+  Before the run, evals names 1 to 3 key primary records for each of the other 7, without seeing my outputs.
+  Also searches per family and Valyu cost.
+- Runs: 11 questions × 2 arms × 2 repeats, real Valyu. Rough estimate $1.50; the exact worst case comes from a
+  dry run and is stated before the run. The code-fixed arm's first repeat becomes the saved evidence that every
+  later experiment replays (the model arm's, if E3 keeps the model).
+- Keep the code-fixed families if they hold at least as many key records in total on both repeats, and lose no
+  question's records on both.
+
+**E4. Who names the studies to follow up: a model call, code, or nobody?**
+- Arms: the model's follow-up check (today); code that takes trial acronyms and NCT numbers appearing in two or
+  more round-1 passages, minus the ones already held; and off.
+- Input: the saved round-1 evidence ($0). Round-2 searches reuse the saved responses for the hand-picked names.
+- Measure: of the 4 names picked by hand before any run (EMPEROR-Preserved and EMPEROR-Reduced for Q2;
+  FOURIER and ODYSSEY OUTCOMES for Q7), how many each arm names, and how many of its names are useless (not a
+  distinct study, or already held).
+- Count: only Q2 and Q7 have hand-picked names, so this is a first look ("cannot tell" is likely). The
+  decision rests on evals' recall comparison on their dev set (Task 3, on / off / equal-cost control).
+- Keep code if it names at least as many as the model with no more useless names. Otherwise keep the model if it
+  names at least 3 of 4 with at most 1 useless name per question. Otherwise off (or the plain-search control). The
+  evals' recall comparison has the last word.
+
+**E5. Choose the passages before writing.** Today the writer gets 63 to 91 passages (47,000 to 69,000
+characters) on Q1, Q2 and Q7. By a rough pattern, about 1 in 7 of them are author lists or title headers.
+- Arms:
+  - A: all passages (today).
+  - C, code, free: drop author-list and header passages, then keep at most 3 per source, ranked by Valyu's
+    relevance score.
+  - B: the model scores each passage 0 to 10 against its sub-question.
+- Measure: the supported share (E1's labelling, or E2's check if kept), landmark studies cited in the report, and
+  writer input tokens.
+- Keep the cheapest arm that is no worse than A beyond the noise.
+
+**E6. The report's shape: evidence classes kept apart, or free headings.**
+- Arms: free headings chosen by the writer (today), against sections fixed by code from the kinds of source held.
+  The fixed sections: Key findings; Registered trials; Published studies; Preprints (not peer reviewed); Patents
+  and drug labels; Where the sources disagree; Limitations. A section appears only when that evidence is held.
+- Measure: blind pairwise preference from the evals' rubric judge on the dev questions, plus a hand checklist:
+  preprint claims flagged, registry facts dated, any contrary finding stated.
+- Keep the fixed sections if they win at least 60% of pairs and the supported share does not fall.
+- E6b, if the cap has room: add one planner search for safety, null or contrary results. Same checklist. Keep if
+  the "contrary finding stated" hits rise and landmarks do not fall.
+
+**E7. Thinking level per step,** once the model is chosen.
+- Arms: the model's levels, cheapest to dearest.
+- Keep the cheapest level within E0's noise of the best on that step's measures.
+
+**E8. Are the cost estimates safe?** Free, from the logged calls.
+- Measure: real input tokens against characters, and output plus thinking tokens against the output limit.
 - Verdict: the estimate holds, or the corrected figure goes to the engine.
 
+**E9. How often is a "linked trial" tie right?** (CONTRACT item 13: `trialNctId` links a paper, preprint or web source
+to a trial when the source's own text holds exactly one registration statement.)
+- Input: every non-trial source that mentions an NCT number, in the evidence saved for the 11 questions (task 4)
+  plus the earlier saved responses. $0 Valyu.
+- Labels: evals' blind readers (not me) see the source's title, its text around the NCT number and the trial's
+  title. They answer: is this a publication of that trial (main or secondary results), or something else
+  (commentary, news, review, another trial)? Their agreement is reported.
+- Measure: precision (of the tied sources, the share that are the trial's own publication). Also the share of
+  the trial's own publications that the rule missed.
+- Rule written first: keep the link if precision is 90% or more. Below that, tighten the rule and measure it again
+  on evidence it was not tuned on, or drop the link. The README states the measured precision with its count.
+- First look, by my own reading of 88 saved responses (does not count): 34 sources mention an NCT, 20 tied, 19 are
+  the trial's own paper and 1 is a journal-club commentary.
+
+**E10. Which harness gathers the evidence best?** (set 12 Dec: multi-tool, single tool, command
+execution, our own agent loop or someone else's agent: which works best?)
+- What varies is only who decides the searching. Every arm hands its evidence to the same select, writer and code
+  checks, behind the interface evals already calls, so one scorer serves all and a difference is the harness's,
+  not the writer's. E11 varies the writer separately.
+- Arms, all on Claude Haiku 5.5, each inside the same $0.40 task cap:
+  - A: today's fixed pipeline (code decides the steps: plan, round 1, follow-up check, round 2).
+  - B: an agent loop with ONE search tool (query, optional dataset list); the model decides every search and when
+    to stop, inside a cap on steps and money.
+  - C: the same loop with one tool per source family: trials, papers, preprints, patents and labels, web; plus
+    one tool that returns more passages of a source already found.
+  - B and C run on our own loop, which reserves each call's worst case through runStep like every other step.
+    The best of B and C also runs once on the Anthropic SDK's tool runner (C-runner), same tools, prompt and
+    model, to show whether a ready-made loop changes anything. The runner makes its calls itself, so the cap can
+    only be checked between turns, not reserved before each call: it can win the table, but it can only go live
+    if it meets engine's crash-safety list.
+  - Outside arm: Valyu's own DeepResearch, run by evals only, scored the same way. It never writes our reports.
+  - Not built, D (a loop that can run code over the results): our evidence is passages of text, not data tables;
+    any arithmetic a report needs is already checked in code, and computed pooled figures would be new numbers no
+    passage holds.
+  - No multi-agent arm: Anthropic's published multi-agent research system used about 15 times
+    the tokens of a single chat; that cost is not justified for one question's searching.
+- Measures, the same for every arm: key records held (the 8 landmarks plus evals' key records for the other 7);
+  supported share by evals' blind readers; evals' rubric judge; searches, Valyu and model cost, time.
+- Runs: 11 questions × 2 repeats for A, B and C; C-runner 11 × 1. Valyu searches are cached across arms by exact
+  request (same query and settings) on the same day, so repeated queries cost nothing.
+- Rule written first: an agent arm replaces A if it holds more key records than A on both repeats, its supported
+  share is not lower beyond E0's noise, and its cost stays inside the cap on every run. If no agent arm meets all
+  three, A stays: that is a result, and the README shows the table either way. Between B and C, the one with more
+  key records wins; a tie goes to B (fewer tools). C-runner replaces our loop only if it beats it by the same rule.
+- Questions that every arm gets fully right (every key record held) cannot separate arms. The table says how many
+  there are, and a tie that rests on them reads "cannot tell", not "equal".
+- Logged for the loop arms after every turn: input tokens (fresh and cached), output tokens, cost, searches so far
+  and distinct results seen; and why each loop stopped (finish, answered, turn cap, budget) and whether it hit the
+  search cap. Reported: the share of runs that hit a cap and their share of the spend, and where key records stop
+  rising with turns. The caps (10 turns, 12 searches) are moved to where that curve goes flat, in a new entry.
+- Every message a loop tool can send the model (no results, search failed, no room under the cap, search cap,
+  empty query, unknown id, unknown tool, finished) is true when sent, names a move the model can make, and has a
+  test that makes it fire (`src/harness.test.ts`). A false tool message would sink an arm and the table would
+  blame the harness.
+
+**E11. The writer on Haiku 5.5 or Sonnet 5.5?** Same saved evidence, same prompt, $0 Valyu.
+- Measures: supported share by evals' blind readers; evals' rubric judge (blind pairwise); numbers not found;
+  cost and time.
+- Rule written first: Sonnet replaces Haiku if its supported share is higher by more than E0's noise, or the judge
+  prefers it in at least 60% of pairs with the supported share not lower, and its worst case fits the cap.
+
+**E12. The planner names the studies it expects; code searches each name.** (a reviewer's reading of run 1, 12 Dec: the Q2
+planner knew DAPA-HF, EMPEROR and DELIVER but spent them on one crowded web query, and none reached the report.)
+- Arm: the planner also lists up to 5 pivotal studies it expects by name. Code sends one query per name to the
+  trial registry and one to PubMed. Memory only steers the search: nothing reaches the report unless a passage
+  holds it.
+- Against: A as today, and E3's winner if E3 has finished.
+- Measures: key records held; useless names (names that find nothing, or a study unrelated to the question);
+  Valyu cost.
+- Rule written first: keep if key records held rise on both repeats with at most 1 useless name per question on
+  average and the cost inside the cap. It is also offered as a tool to the E10 loops if kept.
+
+**E13. Is newer evidence preferred, and primary over commentary?** Also a retrieval check from a reviewer's reading
+of Q7 (12 Dec): no outcome trial after 2018 reached Q7's sources. A reviewer recalls, unchecked, a newer evolocumab
+outcome trial in people without a prior heart attack or stroke. It is never put in a prompt; the check is whether a
+search for the newest outcome trials of the drug class, to the registry and to PubMed, finds it or anything like it.
+If Valyu holds it and no plan asks, that is the Q2 weakness in a second form.
+
+**E13 (rules).** (a reviewer's reading of run 1, 12 Dec: Q2's direct answer
+rests on a 2020 review written before EMPEROR-Preserved and DELIVER reported, while citing DELIVER's design
+two paragraphs later; Q1's headline numbers are cited to an editorial and a commentary.)
+- The writer already sees each source's year and kind. Arm: an instruction to prefer the newest primary result,
+  to say when an older review has been overtaken, to take trial numbers from the primary report or the registry's
+  posted results, and to say when only commentary was found. Code also lists sources primary first and blogs
+  last.
+- Measures: "newest pivotal evidence used", checked by evals in code: each question's key records carry a date,
+  and the report must cite the newest of them (a judge that sees only the sentence and its passage would rightly
+  call an out-of-date sentence supported, so this cannot be a planted support fault; evals, 12 Dec). "Trial
+  numbers from a primary source": a rubric line, plus a code hint when the cited source is a registry record or
+  the trial's own paper. Supported share.
+- Rule written first: keep if both rubric lines improve on at least 7 of the 10 answerable questions and the
+  supported share is not lower.
+
+**Dropped, with the reason:**
+- Critique-and-revise of the draft: dearest, and drafts were made worse by "over-editing" in the published
+  ablation. E2's fix-or-drop does the useful part.
+- Tuning passage size: no significant effect in the published ablation.
+- A separate outline call: E6 fixes the sections in code.
+- A separate test of study details beside each passage: mostly built already. The writer sees each source's kind,
+  venue ("preprint, not peer reviewed", "ClinicalTrials.gov NCT...") and year. Trial phase and status are a small
+  addition, not an experiment.
+
 ## Finished
+
+### E12, with E3: the planner names the studies it expects (12 Dec, 01:52). Verdict: KEEP (with E3's code families)
+
+Retrieval only, 11 questions × 2 repeats, on top of E3's code-fixed families (code at 4982201). Scored with evals'
+one scorer (`evals/src/retrieval/score-tuning.ts`) against their 17 key records, named blind and committed (b8998d2)
+before any of these runs, plus my 8 landmarks.
+
+| Key records held (25 per repeat: 17 key records + 8 landmarks) | repeat 1 | repeat 2 | total of 50 |
+|---|---|---|---|
+| model picks the families (the product until now) | 5 | 7 | 12 |
+| code makes sure each family gets a search (E3) | 10 | 6 | 16 |
+| E3 + planner names studies, code searches each (E12) | 16 | 16 | 32 |
+
+- Q2: all 4 landmark trials in both repeats (no other arm ever held more than 2). Q7: 2 of 3 (ODYSSEY OUTCOMES
+  missing; see the misses below). Q11: 3 of 3 in both repeats, the only arm to find them all.
+  Q5: 2 and 3 of 3.
+- Rule: key records rise on both repeats against both other arms (16 > 10 and 7; 16 > 6 and 7). Useless names: an upper
+  bound from a title match is 6 to 7 names per repeat over 11 questions (about 0.6 a question), under the limit of 1.
+  Author-year names (Kamaya 2011, Druker 2001, PoseBusters) fail the title match; Cohen 2006 fails it too, yet its
+  paper was held. Cost per run at most $0.11 Valyu, inside the cap. Kept.
+- Weakness seen: author-year names of papers are also sent to the trial registry, where they cannot match. Next
+  entry if it matters: send a name with no trial acronym to PubMed only.
+- E3 alone: by its rule as written ("at least as many on both repeats") code fails repeat 2 by one record (6 against
+  7). Cannot tell on its own. It is kept here as part of the arm that was tested, E3 + E12; the
+  two were not run apart (E12 on the model's families is untested).
+- Cost: Valyu $0.81 (both repeats), model under $0.02.
+- **The 18 misses (of 50), and why.** Checked against every raw Valyu response of the E12 runs: is the record itself
+  (its DOI, PubMed id or NCT number, not a paper that cites it) among the results?
+  - 4 were found and then dropped by our own entity filter, which keeps only results that name the question's
+    drug or tool. ODYSSEY OUTCOMES (Q7, both repeats): its registry record came back first for its named search,
+    but the record says alirocumab, not "PCSK9". PoseBusters (Q9, both repeats): came back first for its named
+    search, but the paper predates AlphaFold 3 and never names it. Fix (E14 below): a result that is the named
+    study itself is kept when the entity filter would drop it, if some other kept result names the entity.
+  - 14 never came back from any of our searches: Q3 3 records (5 misses), Q4 2 records (4 misses), Q8 Druker
+    2001 NEJM (2, though its name was searched), Q5 TRIUMPH-2 (1), Q9 AlphaFold 3's Nature paper (1), Q10 MMWR
+    2024 (1). Whether Valyu holds them at all is checked by one exact-title search each (below).
+
+### E3: who picks the families to search (12 Dec, 01:47), first part: landmarks only
+
+Retrieval only, 11 questions × 2 arms × 2 repeats, real Valyu. Code at 4982201. Runs in `runs/e3/`.
+
+| Landmarks held (of 8: Q1 1, Q2 4, Q7 3) | repeat 1 | repeat 2 | total |
+|---|---|---|---|
+| model picks the families (today) | 1 (SELECT) | 2 (SELECT, FOURIER) | 3 |
+| code makes sure papers, trials and web each get a search | 4 (SELECT, DAPA-HF, DELIVER, FOURIER) | 2 (SELECT, Cohen 2006) | 6 |
+
+- No question lost its landmarks on both repeats under code.
+- Read by eye: the model alone left out web on Q1, Q7 and some Q5 runs, and trials on Q3, Q9 and Q10. Code adds them.
+- Sources per question: similar, more often higher under code. Q4 rose from 6 and 13 to 24 and 21. Q8 rose from 7
+  and 7 to 14 and 13.
+- Q6 (the invented drug) stopped with no sources in all four runs, as it should.
+- Verdict: not yet. The rule counts evals' key records for the other 7 questions too; evals names them blind and
+  scores these runs. On the landmarks alone, code passes the rule. The counts are small and noisy: Q2's DAPA-HF and
+  DELIVER appear in one run of 4.
+- Cost: Valyu $0.77 (cache misses; the cache saved repeated queries), model under $0.03.
+
+### Run 1: the whole pipeline on Claude Haiku 5.5, Q1, Q2 and Q7 (12 Dec, 01:21)
+
+- **What ran:** the whole pipeline with the follow-up check on, real Valyu and real Haiku, default thinking
+  (adaptive, effort medium). Code at e8b0680. Engine's uncommitted cost-metering edits were in the providers
+  working tree; they record costs only and do not change any call. Folders: `runs/2026-12-12T01-21-07-Q{1,2,7}-on/`
+  (kept locally, not committed: the call logs hold publishers' full passage text).
+- **A first attempt failed at once, at $0:** Anthropic's structured output refuses an object schema without
+  `additionalProperties: false`, and refuses `maxItems` and integer `minimum`. Fixed in prompts.ts (e8b0680). The
+  caps that matter stay in code.
+- **Numbers:**
+
+  | | Q1 semaglutide | Q2 SGLT2 in heart failure | Q7 PCSK9 |
+  |---|---|---|---|
+  | Outcome | complete | complete | complete |
+  | Searches (round 1 + follow-up) | 5 + 0 | 4 + 3 | 6 + 2 |
+  | Sources, cited links | 18, 13 | 9, 9 | 31, 19 |
+  | Landmarks held | 1 of 1 | 1 of 4 (DELIVER only) | 3 of 3 |
+  | Sentences cited / resolved | 52/52 | 36/36 | 51/51 |
+  | Numbers not found in cited passage | 0 | 4 | 5 |
+  | Model cost (thinking tokens: planner, check, writer) | $0.012 (0, 897, 8,965) | $0.009 (0, 1,103, 6,501) | $0.014 (883, 1,126, 8,854) |
+  | Valyu cost | $0.036 | $0.027 | $0.027 |
+  | Time | 61 s | 65 s | 79 s |
+
+- **Read by eye (my reading as the pipeline's owner; it counts for nothing until evals' readers label):**
+  - Q1, good. It gives the right answer with the right limit: SELECT enrolled only people with established
+    cardiovascular disease, and the report says the sources show nothing for people without it. It says when a
+    passage cuts off a confidence interval instead of guessing. It separates commentary, the drug label, an
+    observational registry and modelled estimates from the trial. It also points out that a review gives the wrong
+    enrolment ("over 1700" against 17,604) and that sources disagree on follow-up.
+  - Q7, good. It holds all three landmarks, keeps the genetic and the trial evidence apart, and states effect sizes
+    as each source gives them. One judgement fault: the opening says the pooled analyses showed no clear drop in
+    mortality, while the report's own 2026 meta-analysis of 32 trials found one.
+  - Q2, poor. DAPA-HF, EMPEROR-Reduced and EMPEROR-Preserved are missing, so the main heart-failure trials are absent.
+    It is honest about DELIVER ("the sources found say nothing about its results"). But its "Pivotal trials"
+    section leads with SOLOIST-WHF and fills up with type 2 diabetes trials (DECLARE-TIMI 58, EMPA-REG, CANVAS), and
+    one sentence calls a 2021 meta-analysis "the 2024 meta-analysis".
+- **Why Q2 missed its trials (checked in the logs):** the planner knew them: its third search was one web query,
+  "DELIVER EMPEROR DAPA-HF trial results heart failure hospitalisation" (5 results; spotted in review). Yet no
+  round-1 passage names DAPA-HF or either EMPEROR trial. The
+  passages we kept from the meta-analyses are their results paragraphs, which give pooled figures without trial
+  names. The follow-up check can only name studies that the passages name, so it proposed the three trials it did
+  see (SOLOIST-WHF, SCORED, DECLARE-TIMI 58), two of which are not heart-failure trials. The trials search returned
+  3 records and none reached the report. The run logs only result counts, so which records they were and why select
+  dropped them cannot be told from this run. **Fix to the tooling, before E3:** save the raw Valyu responses of every
+  run, which E3's evidence gathering needs anyway.
+- **The number check, 9 flags:** 1 real fault, the 2021 paper called "2024" (a wrong-study fault of the kind E2
+  plants). The other 8 are false alarms:
+  - 4 are years taken from the source's date, not its text;
+  - 2 are numbers written as words in the passage ("Twenty-eight", "Thirty-two");
+  - 1 is "35 135" written with a space;
+  - 1 is a "2" from "type 2 diabetes".
+  The check needs to read number words and space-grouped thousands, and to accept the source's own year. That fix
+  waits for the pause to lift.
+- **What it teaches:**
+  1. Haiku writes careful, well-hedged reports at about 1 cent of model cost per task.
+  2. The weak link is retrieval for Q2, not writing. That makes E3 (code-fixed families) and E5 (which passages
+     are kept) the important experiments.
+  3. Follow-ups by name only work when round 1 sees the names, so the follow-up check is limited by round-1
+     passage choice.
+  4. Haiku's planner did search the registry this time (Q1 2 trial searches, Q2 1, Q7 1), unlike Gemini's in
+     run 0. One run proves nothing, and E3 still decides.
+- **Cost:** model $0.035, Valyu $0.090. Round so far: model about $0.07 of $3, Valyu about $0.11 of $2.50.
+
 
 ### Run 0. The first real run (12 Dec, 00:58): two faults the stand-ins could not show
 

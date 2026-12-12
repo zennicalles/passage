@@ -1,0 +1,142 @@
+[
+ {
+  "fault": "1. response lost after Valyu charged for it",
+  "expected": "complete",
+  "got": "complete",
+  "fired": true,
+  "passed": true
+ },
+ {
+  "fault": "2. the queue delivers the task again after it completed",
+  "expected": "complete",
+  "got": "complete",
+  "fired": true,
+  "passed": true
+ },
+ {
+  "fault": "3. two deliveries at once (the second gets 503)",
+  "expected": "complete",
+  "got": "complete",
+  "fired": true,
+  "passed": true
+ },
+ {
+  "fault": "4. SIGTERM mid-task",
+  "expected": "complete",
+  "got": "complete",
+  "fired": true,
+  "passed": true
+ },
+ {
+  "fault": "5. hard kill; the lease expires and another worker resumes",
+  "expected": "complete",
+  "got": "complete",
+  "fired": true,
+  "passed": true
+ },
+ {
+  "fault": "6. kill during the writer call",
+  "expected": "complete",
+  "got": "complete",
+  "fired": true,
+  "passed": true
+ },
+ {
+  "fault": "7. Valyu answers 429",
+  "expected": "complete",
+  "got": "complete",
+  "fired": true,
+  "passed": true
+ },
+ {
+  "fault": "8. one search fails",
+  "expected": "complete",
+  "got": "complete",
+  "fired": true,
+  "passed": true
+ },
+ {
+  "fault": "9. every search answers 5xx",
+  "expected": "provider_error",
+  "got": "provider_error",
+  "fired": true,
+  "passed": true
+ },
+ {
+  "fault": "10. the model fails until its retries are used up",
+  "expected": "provider_error",
+  "got": "provider_error",
+  "fired": true,
+  "passed": true
+ },
+ {
+  "fault": "11. Valyu answers 400",
+  "expected": "provider_rejected",
+  "got": "provider_rejected",
+  "fired": true,
+  "passed": true
+ },
+ {
+  "fault": "12. Valyu answers 402 (no credit)",
+  "expected": "out_of_credit",
+  "got": "out_of_credit",
+  "fired": true,
+  "passed": true
+ },
+ {
+  "fault": "13. the writer gives invalid output twice",
+  "expected": "invalid_output",
+  "got": "invalid_output",
+  "fired": true,
+  "passed": true
+ },
+ {
+  "fault": "14. the cap is below planner + writer + compute at start",
+  "expected": "budget_exceeded",
+  "got": "budget_exceeded",
+  "fired": true,
+  "passed": true
+ },
+ {
+  "fault": "15. 80% of the cap is spent",
+  "expected": "complete_partial",
+  "got": "complete_partial",
+  "fired": true,
+  "passed": true
+ },
+ {
+  "fault": "16. maxSteps reached with passages held",
+  "expected": "complete_partial",
+  "got": "complete_partial",
+  "fired": true,
+  "passed": true
+ },
+ {
+  "fault": "17. maxSteps reached with no passages",
+  "expected": "step_limit",
+  "got": "step_limit",
+  "fired": true,
+  "passed": true
+ },
+ {
+  "fault": "18. the runtime cap passes",
+  "expected": "timeout",
+  "got": "timeout",
+  "fired": true,
+  "passed": true
+ },
+ {
+  "fault": "19. every search comes back empty",
+  "expected": "no_sources",
+  "got": "no_sources",
+  "fired": true,
+  "passed": true
+ },
+ {
+  "fault": "20. the model declines to answer (refusal)",
+  "expected": "model_refused",
+  "got": "model_refused",
+  "fired": true,
+  "passed": true
+ }
+]

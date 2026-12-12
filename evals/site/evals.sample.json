@@ -1,0 +1,375 @@
+{
+ "placeholder": true,
+ "runId": "SAMPLE-not-measured",
+ "commit": "placeholder",
+ "ranAt": "2026-12-12T00:00:00Z",
+ "runsUrl": "/evals-runs/SAMPLE-not-measured/",
+ "rerun": "node src/run/rescore.ts runs/SAMPLE-not-measured --check",
+ "questionSet": {
+  "nQuestions": 40,
+  "nDev": 27,
+  "nHeldOut": 13,
+  "nStudies": 54,
+  "nReachable": 52
+ },
+ "retrieval": null,
+ "judge": {
+  "model": "claude-sonnet-5-5",
+  "misses": [
+   {
+    "faultType": "changed_number",
+    "k": 20,
+    "n": 25,
+    "rate": 0.8,
+    "range": [
+     0.61,
+     0.91
+    ],
+    "unsure": 2
+   }
+  ],
+  "pooled": {
+   "k": 170,
+   "n": 197,
+   "rate": 0.8629,
+   "range": [
+    0.81,
+    0.9
+   ]
+  },
+  "falseAlarms": {
+   "k": 6,
+   "n": 100,
+   "rate": 0.06,
+   "range": [
+    0.028,
+    0.125
+   ]
+  },
+  "candidates": [
+   {
+    "model": "claude-haiku-5-5",
+    "caught": {
+     "k": 140,
+     "n": 197,
+     "rate": 0.7107,
+     "range": [
+      0.64,
+      0.77
+     ]
+    },
+    "falseAlarms": {
+     "k": 9,
+     "n": 100,
+     "rate": 0.09,
+     "range": [
+      0.048,
+      0.162
+     ]
+    },
+    "invalidQuotes": 4,
+    "costUsd": 0.03
+   },
+   {
+    "model": "claude-sonnet-5-5",
+    "caught": {
+     "k": 170,
+     "n": 197,
+     "rate": 0.8629,
+     "range": [
+      0.81,
+      0.9
+     ]
+    },
+    "falseAlarms": {
+     "k": 6,
+     "n": 100,
+     "rate": 0.06,
+     "range": [
+      0.028,
+      0.125
+     ]
+    },
+    "invalidQuotes": 1,
+    "costUsd": 0.6
+   }
+  ],
+  "handCheck": null,
+  "invalidQuotes": {
+   "k": 1,
+   "n": 297
+  }
+ },
+ "rubric": null,
+ "blindReaders": {
+  "model": "claude-opus-5-5",
+  "nSentences": 150,
+  "agreement": {
+   "k": 129,
+   "n": 150,
+   "rate": 0.86,
+   "range": [
+    0.79,
+    0.91
+   ]
+  },
+  "kappa": {
+   "value": 0.71,
+   "range": [
+    0.6,
+    0.8
+   ]
+  },
+  "judgeAgreement": {
+   "k": 126,
+   "n": 150,
+   "rate": 0.84,
+   "range": [
+    0.77,
+    0.89
+   ]
+  }
+ },
+ "harness": {
+  "split": "dev",
+  "nQuestions": 27,
+  "rows": [
+   {
+    "id": "fixed-haiku",
+    "label": "Fixed pipeline, Haiku writer",
+    "pipeline": "fixed",
+    "writer": "claude-haiku-5-5",
+    "scores": {
+     "studiesFound": {
+      "k": 30,
+      "n": 45,
+      "rate": 0.6667,
+      "range": [
+       0.52,
+       0.78
+      ]
+     },
+     "supportedShare": {
+      "k": 240,
+      "n": 300,
+      "rate": 0.8,
+      "range": [
+       0.75,
+       0.84
+      ]
+     },
+     "rubric": {
+      "value": 0.71,
+      "range": [
+       0.65,
+       0.77
+      ]
+     },
+     "newestEvidence": {
+      "k": 6,
+      "n": 10,
+      "rate": 0.6,
+      "range": [
+       0.3,
+       0.8
+      ]
+     },
+     "meanCostUsd": 0.12,
+     "meanSecs": 95,
+     "failed": {
+      "k": 1,
+      "n": 27
+     }
+    }
+   },
+   {
+    "id": "agent-one-haiku",
+    "label": "Agent loop, one search tool, Haiku writer",
+    "pipeline": "agent_one_tool",
+    "writer": "claude-haiku-5-5",
+    "scores": {
+     "studiesFound": {
+      "k": 28,
+      "n": 45,
+      "rate": 0.6222,
+      "range": [
+       0.48,
+       0.75
+      ]
+     },
+     "supportedShare": null,
+     "rubric": null,
+     "newestEvidence": {
+      "k": 6,
+      "n": 10,
+      "rate": 0.6,
+      "range": [
+       0.3,
+       0.8
+      ]
+     },
+     "meanCostUsd": 0.21,
+     "meanSecs": 180,
+     "failed": {
+      "k": 3,
+      "n": 27
+     }
+    }
+   }
+  ],
+  "comparisons": [
+   {
+    "metric": "studiesFound",
+    "a": "fixed-haiku",
+    "b": "agent-one-haiku",
+    "diff": -0.04,
+    "range": [
+     -0.15,
+     0.07
+    ],
+    "p": 0.5,
+    "nQuestions": 27,
+    "verdict": "cannot_tell"
+   }
+  ],
+  "shows": "SAMPLE TEXT: which harness found more of the expected studies on the dev questions, at what cost.",
+  "doesNotShow": "SAMPLE TEXT: whether the difference holds on other questions."
+ },
+ "outside": {
+  "product": "Valyu DeepResearch, fast mode",
+  "nQuestions": 13,
+  "notLikeForLike": true,
+  "ours": {
+   "label": "This system",
+   "scores": {
+    "studiesFound": {
+     "k": 15,
+     "n": 20,
+     "rate": 0.75,
+     "range": [
+      0.53,
+      0.89
+     ]
+    },
+    "supportedShare": {
+     "k": 110,
+     "n": 130,
+     "rate": 0.8462,
+     "range": [
+      0.78,
+      0.9
+     ]
+    },
+    "rubric": {
+     "value": 0.7,
+     "range": [
+      0.62,
+      0.78
+     ]
+    },
+    "newestEvidence": {
+     "k": 4,
+     "n": 6,
+     "rate": 0.6667,
+     "range": [
+      0.3,
+      0.8
+     ]
+    },
+    "meanCostUsd": 0.12,
+    "meanSecs": 95,
+    "failed": {
+     "k": 0,
+     "n": 13
+    }
+   }
+  },
+  "theirs": {
+   "label": "Valyu DeepResearch (fast)",
+   "scores": {
+    "studiesFound": {
+     "k": 12,
+     "n": 20,
+     "rate": 0.6,
+     "range": [
+      0.39,
+      0.78
+     ]
+    },
+    "supportedShare": null,
+    "rubric": {
+     "value": 0.74,
+     "range": [
+      0.66,
+      0.82
+     ]
+    },
+    "newestEvidence": {
+     "k": 3,
+     "n": 6,
+     "rate": 0.5,
+     "range": [
+      0.3,
+      0.8
+     ]
+    },
+    "meanCostUsd": 0.16,
+    "meanSecs": 240,
+    "failed": {
+     "k": 0,
+     "n": 13
+    }
+   }
+  },
+  "metrics": [
+   {
+    "name": "studiesFound",
+    "sameMethod": true,
+    "note": "SAMPLE: same identity match on cited sources.",
+    "comparison": {
+     "metric": "studiesFound",
+     "a": "theirs",
+     "b": "ours",
+     "diff": 0.15,
+     "range": [
+      -0.05,
+      0.35
+     ],
+     "p": 0.2,
+     "nQuestions": 13,
+     "verdict": "cannot_tell"
+    }
+   },
+   {
+    "name": "supportedShare",
+    "sameMethod": false,
+    "note": "SAMPLE: not measured for theirs (no sentence-level citations).",
+    "comparison": null
+   }
+  ],
+  "shows": "SAMPLE TEXT.",
+  "doesNotShow": "SAMPLE TEXT."
+ },
+ "expertReview": {
+  "model": "claude-fable-5-2",
+  "nReports": 5,
+  "objections": [
+   {
+    "theme": "SAMPLE: surrogate endpoints reported as outcomes",
+    "count": 3,
+    "example": "SAMPLE sentence."
+   }
+  ],
+  "sentToResearch": true
+ },
+ "reliability": [],
+ "cost": {
+  "runValyuUsd": 0,
+  "runModelUsd": 0,
+  "perTaskMeanUsd": null,
+  "perTaskMaxUsd": null
+ },
+ "limits": [
+  "SAMPLE FILE: every number here is invented to test the page. Never show it as a result."
+ ]
+}

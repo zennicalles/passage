@@ -49,6 +49,8 @@ export interface ProgressSink {
   plan(items: z.infer<typeof PlanItem>[]): Promise<void>;
   /** Adds the record, or replaces the one with the same id. */
   search(record: SearchRecord): Promise<void>;
+  /** How many steps the task now expects to run (set once the plan exists, raised if a follow-up round is added). */
+  totalSteps?(total: number): Promise<void>;
 }
 
 export interface PipelineContext {

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Smoke test of a deployed revision; costs nothing (no Valyu or model call).
-#   infra/smoke.sh <api url> <worker url> [expected commit]
+#   [API_ACCESS=private] infra/smoke.sh <api url> <worker url> [expected commit]
 # Checks: the api is up on the expected commit; the worker refuses a call from the internet; the api refuses a
 # request without a key; a simulated failure goes api -> queue -> worker -> Firestore and ends as asked.
 
@@ -13,10 +13,30 @@ json() {
     const v=process.argv[1].split(".").reduce((o,k)=>o?.[k],JSON.parse(s));console.log(v??"")})' "$1"
 }
 
+# Secrets go to curl through stdin (--config -), never on a command line or the screen.
+# A private api (API_ACCESS=private) also needs your identity token, sent in X-Serverless-Authorization so
+# that Authorization stays free for the api's own key.
+ID_TOKEN=""
+[ "${API_ACCESS:-public}" = private ] && ID_TOKEN="$(gcloud auth print-identity-token)"
+REVIEWER_KEY=""
+api_curl() {   # with-key|no-key, curl args...
+  local mode="$1"; shift
+  { [ -z "$ID_TOKEN" ] || printf 'header = "X-Serverless-Authorization: Bearer %s"\n' "$ID_TOKEN"
+    [ "$mode" = no-key ] || printf 'header = "Authorization: Bearer %s"\n' "$REVIEWER_KEY"
+  } | curl -sS --max-time 30 --config - "$@"
+}
+
 say "1. api /health"
-HEALTH="$(curl -sS --max-time 30 "$API_URL/health")" || fail "api /health unreachable"
+HEALTH="$(api_curl no-key "$API_URL/health")" || fail "api /health unreachable"
 [ -z "$COMMIT" ] || [ "$(printf '%s' "$HEALTH" | json commit)" = "$COMMIT" ] || fail "api runs another commit: $HEALTH"
 echo "ok"
+
+if [ -n "$ID_TOKEN" ]; then
+  say "1b. private api refuses a call without an identity token"
+  CODE="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$API_URL/health")"
+  [ "$CODE" = "403" ] || fail "private api answered $CODE without a token"
+  echo "ok"
+fi
 
 say "2. worker refuses a call from the internet"
 CODE="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 -X POST "$WORKER_URL/run" \
@@ -24,16 +44,13 @@ CODE="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 -X POST "$WORKER_UR
 case "$CODE" in 403|404) echo "ok ($CODE)" ;; *) fail "worker answered $CODE from outside" ;; esac
 
 say "3. api refuses a request without a key"
-CODE="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 -X POST "$API_URL/tasks" \
+CODE="$(api_curl no-key -o /dev/null -w '%{http_code}' -X POST "$API_URL/tasks" \
   -H 'Content-Type: application/json' -d '{"question":"smoke test without a key"}')"
 [ "$CODE" = "401" ] || fail "api answered $CODE without a key"
 echo "ok"
 
-# The reviewer key goes to curl through stdin (--config -), never on a command line or the screen.
 REVIEWER_KEY="$(gcloud secrets versions access latest --secret="$API_KEYS_SECRET" | json reviewer)"
-authed_curl() {   # curl args...
-  printf 'header = "Authorization: Bearer %s"\n' "$REVIEWER_KEY" | curl -sS --max-time 30 --config - "$@"
-}
+authed_curl() { api_curl with-key "$@"; }
 
 say "4. simulated failure runs end to end"
 BODY='{"question":"Smoke test: does the queue reach the worker?","options":{"simulateFailure":"no_sources"}}'

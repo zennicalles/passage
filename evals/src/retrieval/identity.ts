@@ -19,6 +19,10 @@ const PMC = /(?:pubmed\.ncbi\.nlm\.nih\.gov|ncbi\.nlm\.nih\.gov\/pmc\/articles)\
 const DOI_IN_URL = /(?:doi\.org\/|\/doi\/(?:full\/|abs\/|pdf\/)?|\/fulltext\/|\/content\/)(10\.\d{4,9}\/[^?#\s]+?)(?:v\d+)?(?:\/full|\.full|\.pdf)?(?:$|[?#])/i;
 // The Lancet family puts the DOI suffix in the URL as a PII: .../PIIS0140-6736(23)02511-4/fulltext
 const LANCET_PII = /PII(S\d{4}-\d{3}[\dX]\(\d{2}\)\d{5}-[\dX])/i;
+// Publishers that put the DOI suffix in the URL without its prefix (found as false misses in E3, 12 Dec):
+// Nature: nature.com/articles/<suffix> = 10.1038/<suffix>; CDC MMWR: .../mmwr/volumes/73/wr/mm7345a4.htm = 10.15585/mmwr.mm7345a4
+const NATURE = /nature\.com\/articles\/((?:s\d{5}-\d{3}-\d{4,5}-[\dx]|[a-z]+\d+))(?:$|[?#/.])/i;
+const MMWR = /cdc\.gov\/mmwr\/volumes\/\d+\/wr\/(mm\d{4}a\d+)\.htm/i;
 const GOOGLE_PATENT = /patents\.google\.com\/patent\/([A-Z]{2}\d+)/i;
 
 export function identityOf(r: ResultLike): Identity {
@@ -29,7 +33,9 @@ export function identityOf(r: ResultLike): Identity {
   const nct = ownId.match(NCT)?.[1] ?? url.match(/clinicaltrials\.gov\/(?:study|ct2\/show)\/(NCT\d{8})/i)?.[1];
   if (nct) id.nct = nct.toUpperCase();
 
-  const doi = r.doi || url.match(DOI_IN_URL)?.[1] || (url.match(LANCET_PII) ? `10.1016/${url.match(LANCET_PII)![1]}` : undefined);
+  const doi = r.doi || url.match(DOI_IN_URL)?.[1] || (url.match(LANCET_PII) ? `10.1016/${url.match(LANCET_PII)![1]}` : undefined)
+    || (url.match(NATURE) ? `10.1038/${url.match(NATURE)![1]}` : undefined)
+    || (url.match(MMWR) ? `10.15585/mmwr.${url.match(MMWR)![1]}` : undefined);
   if (doi) id.doi = normDoi(doi);
 
   const pmid = r.pmid != null && r.pmid !== '' ? String(r.pmid) : url.match(PUBMED)?.[1];

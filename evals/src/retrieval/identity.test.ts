@@ -17,6 +17,12 @@ describe('identityOf', () => {
     expect(identityOf({ url: 'https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(23)02511-4/fulltext' }).doi)
       .toBe('10.1016/s0140-6736(23)02511-4');
   });
+  it('reads the DOI from Nature and CDC MMWR urls, which drop its prefix', () => {
+    expect(identityOf({ url: 'https://www.nature.com/articles/s41560-019-0529-5' }).doi).toBe('10.1038/s41560-019-0529-5');
+    expect(identityOf({ url: 'https://www.nature.com/articles/ncomms15684' }).doi).toBe('10.1038/ncomms15684');
+    expect(identityOf({ url: 'https://www.cdc.gov/mmwr/volumes/73/wr/mm7345a4.htm' }).doi).toBe('10.15585/mmwr.mm7345a4');
+    expect(identityOf({ url: 'https://www.nature.com/subjects/solar-cells' }).doi).toBeUndefined();
+  });
   it('reads arXiv ids and patents', () => {
     expect(identityOf({ url: 'https://arxiv.org/abs/2307.12008v1' }).arxiv).toBe('2307.12008');
     expect(identityOf({ url: 'x', metadata: { patent_number: '8697359', country: 'US' } }).patent).toBe('US8697359');

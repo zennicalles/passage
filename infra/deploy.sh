@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Deploy the current commit: build one image, deploy the worker, then the api, then run the smoke test.
 # Run from the repo root after infra/setup.sh:   infra/deploy.sh
+# API_ACCESS=private (default) keeps the api behind Cloud Run IAM: only you can call it, with an identity token.
+# API_ACCESS=public opens it to the internet; it still checks its own bearer key.
 # Optional: API_MIN_INSTANCES=1 (no cold start for the api, about $10 a month), FOLLOW_UP_ARM=off|control|on.
 #
 # Rollback: send traffic back to the previous revision, e.g.
@@ -32,6 +34,7 @@ fi
 
 # Pin secrets to exact versions: they are read once when an instance starts.
 VALYU_VERSION="$(latest_secret_version "$VALYU_SECRET")"
+ANTHROPIC_VERSION="$(latest_secret_version "$ANTHROPIC_SECRET")"
 API_KEYS_VERSION="$(latest_secret_version "$API_KEYS_SECRET")"
 
 # ---------- 2. Worker first: it must understand whatever the new api puts on the queue ----------
@@ -42,20 +45,31 @@ gcloud run deploy worker --image="$IMAGE" --region="$REGION" \
   --service-account="$WORKER_SA" --no-allow-unauthenticated --ingress=internal \
   --cpu=1 --memory=512Mi --concurrency=1 --timeout=900 --min-instances=0 --max-instances=4 --cpu-boost \
   --command=node --args=dist/worker.js \
-  --set-secrets="VALYU_API_KEY=$VALYU_SECRET:$VALYU_VERSION" \
-  --set-env-vars="GOOGLE_CLOUD_PROJECT=$PROJECT,GCS_BUCKET=$BUCKET,MODEL_ID=$MODEL_ID,MODEL_LOCATION=$MODEL_LOCATION,LEASE_MS=120000,FOLLOW_UP_ARM=${FOLLOW_UP_ARM:-on},GIT_COMMIT=$COMMIT"
+  --set-secrets="VALYU_API_KEY=$VALYU_SECRET:$VALYU_VERSION,ANTHROPIC_API_KEY=$ANTHROPIC_SECRET:$ANTHROPIC_VERSION" \
+  --set-env-vars="GOOGLE_CLOUD_PROJECT=$PROJECT,GCS_BUCKET=$BUCKET,MODEL_ID=$MODEL_ID,LEASE_MS=120000,FOLLOW_UP_ARM=${FOLLOW_UP_ARM:-on},GIT_COMMIT=$COMMIT"
 retry gcloud run services add-iam-policy-binding worker --region="$REGION" \
   --member="serviceAccount:$INVOKER_SA" --role=roles/run.invoker --format=none
 
-# ---------- 3. Api: public, checks the bearer key itself ----------
-say "Deploy api"
+# ---------- 3. Api: checks the bearer key itself; public only when asked ----------
+export API_ACCESS="${API_ACCESS:-private}"
+case "$API_ACCESS" in
+  public)  ACCESS_FLAG=--allow-unauthenticated ;;
+  private) ACCESS_FLAG=--no-allow-unauthenticated ;;
+  *) echo "API_ACCESS must be private or public" >&2; exit 1 ;;
+esac
+say "Deploy api ($API_ACCESS)"
 gcloud run deploy api --image="$IMAGE" --region="$REGION" \
-  --service-account="$API_SA" --allow-unauthenticated --ingress=all \
+  --service-account="$API_SA" "$ACCESS_FLAG" --ingress=all \
   --cpu=1 --memory=512Mi --concurrency=80 --timeout=30 \
   --min-instances="${API_MIN_INSTANCES:-0}" --max-instances=3 --cpu-boost \
   --command=node --args=dist/api.js \
   --set-secrets="API_KEYS=$API_KEYS_SECRET:$API_KEYS_VERSION" \
   --set-env-vars="GOOGLE_CLOUD_PROJECT=$PROJECT,TASKS_QUEUE=projects/$PROJECT/locations/$REGION/queues/$QUEUE,WORKER_URL=$WORKER_URL/run,TASKS_INVOKER_SA=$INVOKER_SA,TASK_CAP_USD=0.40,DAILY_CAP_USD=5,ALLOW_SIMULATED_FAILURES=true,GIT_COMMIT=$COMMIT"
+
+if [ "$API_ACCESS" = private ]; then
+  retry gcloud run services add-iam-policy-binding api --region="$REGION" \
+    --member="user:$(gcloud config get-value account 2>/dev/null)" --role=roles/run.invoker --format=none
+fi
 
 # ---------- 4. Smoke test ----------
 API_URL="$(gcloud run services describe api --region="$REGION" --format='value(status.url)')"

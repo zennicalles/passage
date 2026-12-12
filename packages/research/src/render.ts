@@ -1,5 +1,5 @@
 import type { Report, Source, WrittenSentence } from '@research-service/shared';
-import { checkSentences, citedIds, stripCitations, type CheckResult } from './check.ts';
+import { checkSentences, citedIds, sourceYears, stripCitations, type CheckResult } from './check.ts';
 
 export interface RenderInput {
   sentences: WrittenSentence[];
@@ -110,7 +110,7 @@ export function renderMarkdown({ sentences, headings, sources }: RenderInput): s
       citedSources
         .map((s) => {
           const details = [venue(s), year(s)].filter(Boolean).join(', ');
-          return `- ${s.id}. [${linkText(s.title)}](${markdownUrl(s.url)}). ${details}.`;
+          return `- ${s.id}. [${linkText(s.title.replace(/[.\s]+$/, ''))}](${markdownUrl(s.url)}). ${details}.`;
         })
         .join('\n'),
     );
@@ -121,7 +121,7 @@ export function renderMarkdown({ sentences, headings, sources }: RenderInput): s
 /** The checks and the rendered Markdown together, in the shape stored on the task. */
 export function buildReport(input: RenderInput): { report: Report; check: CheckResult } {
   const passages = input.sources.flatMap((s) => s.passages);
-  const check = checkSentences(input.sentences, passages);
+  const check = checkSentences(input.sentences, passages, sourceYears(input.sources));
   const report: Report = {
     markdown: renderMarkdown(input),
     citationCheck: check.citationCheck,

@@ -18,7 +18,7 @@ export const STAGES: { stage: Stage; label: string }[] = [
 
 export const STOP_REASON_LABEL: Record<StopReason, string> = {
   complete: 'Complete',
-  complete_partial: 'Completed early',
+  complete_partial: 'Completed, stopped early',
   no_sources: 'No usable sources',
   provider_error: 'A provider kept failing',
   provider_rejected: 'A provider refused the request',
@@ -27,6 +27,7 @@ export const STOP_REASON_LABEL: Record<StopReason, string> = {
   step_limit: 'Step limit reached',
   timeout: 'Time limit reached',
   invalid_output: 'The model returned unusable output',
+  model_refused: 'The model declined the question',
   internal: 'Internal error',
 };
 

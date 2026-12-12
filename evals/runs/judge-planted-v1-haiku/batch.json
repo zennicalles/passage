@@ -1,0 +1,11 @@
+{
+ "batchId": "msgbatch_01D596AT2JTter1QnGvuDZWo",
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "maxTokens": 1000,
+ "promptHash": "2fbd9aafd35f27f7",
+ "pairs": "planted/judge-v1-pairs.jsonl",
+ "requests": 297,
+ "worstCaseUsd": 0.08995309999999995,
+ "submittedAt": "2026-12-12T01:24:29.985Z"
+}

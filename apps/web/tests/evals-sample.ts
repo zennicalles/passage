@@ -1,10 +1,14 @@
-// A filled-in site file for tests only: invented numbers, so every section of the page renders.
-import type { EvalsSite } from 'evals/site';
+// A filled-in site file for tests only: evals' own sample (invented numbers) plus a retrieval section, so every
+// section of the page renders. Never shown as a result.
+import { EvalsSite } from 'evals/site';
+import sample from '../../../evals/site/evals.sample.json';
+
+const base = EvalsSite.parse(sample);
 
 export const SAMPLE_SITE: EvalsSite = {
+  ...base,
   placeholder: false,
   runId: 'sample-run', commit: 'abcdef1234567', ranAt: '2026-12-16T10:00:00Z',
-  questionSet: { nQuestions: 40, nDev: 27, nHeldOut: 13, nStudies: 54, nReachable: 52 },
   retrieval: {
     arms: {
       baseline: { found: 20, total: 52, recall: 0.4, range: [0.3, 0.5], meanCostUsd: 0.012, meanSecs: 4 },
@@ -24,15 +28,5 @@ export const SAMPLE_SITE: EvalsSite = {
       { question: 'Sample question one?', study: 'SAMPLE-TRIAL', searchedFor: 'SAMPLE-TRIAL trial', namedIn: 'The SAMPLE-TRIAL study reported the primary outcome.' },
     ],
   },
-  judge: {
-    model: 'sample-model',
-    misses: [{ faultType: 'flipped_finding', k: 18, n: 20, rate: 0.9, range: [0.7, 0.97], unsure: 1 }],
-    pooled: { k: 50, n: 60, rate: 0.83, range: [0.72, 0.91] },
-    handCheck: null,
-    invalidQuotes: { k: 2, n: 300 },
-  },
-  rubric: null,
   reliability: [{ fault: 'duplicate_delivery', expected: 'one report', got: 'one report', fired: true, passed: true }],
-  cost: { runValyuUsd: 1.7, runModelUsd: 6.2, perTaskMeanUsd: 0.09, perTaskMaxUsd: 0.14 },
-  limits: ['Sample limit.'],
 };

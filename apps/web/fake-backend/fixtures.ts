@@ -123,6 +123,16 @@ export const SOURCES: Source[] = [
     foundBy: ['search-1-04'],
   },
   {
+    id: 'S9', url: 'https://example.org/trials/NCT09990003', title: 'DOSE-X: Two doses of drug X in condition Z',
+    links: [{ url: 'https://example.org/trials/NCT09990003', source: 'valyu/valyu-clinical-trials' }],
+    source: 'valyu/valyu-clinical-trials', family: 'trials', valyuId: 'NCT09990003', metadata: {},
+    // Completed with no results date, and the record runs past that field (phase is present): "none posted".
+    card: { kind: 'trial', nctId: 'NCT09990003', acronym: 'DOSE-X', phase: 'PHASE2', overallStatus: 'COMPLETED',
+            enrollmentCount: 240, enrollmentType: 'actual', completionDate: '2024-04-30' },
+    passages: passages('S9', ['P13'], ['A phase 2 trial compared two doses of drug X in 240 adults with condition Z and completed in April 2024.']),
+    foundBy: ['search-1-01'],
+  },
+  {
     id: 'S8', url: 'https://example.org/chembl/CHEMBL0000', title: 'Drug X compound record',
     links: [{ url: 'https://example.org/chembl/CHEMBL0000', source: 'valyu/valyu-chembl' }],
     source: 'valyu/valyu-chembl', family: 'compounds', valyuId: 'CHEMBL0000', metadata: {},
@@ -144,7 +154,7 @@ More patients stopped drug X because of adverse events (6.2% vs 3.8%) [P3](${url
 
 ## Uncertainty
 
-A preprint with 36 months of follow-up found the difference had narrowed and was no longer significant; it has not been peer reviewed [P4](${url('P4')}), [P5](${url('P5')}). Older adults were under-represented [P11](${url('P11')}), and a trial in adults over 75 is still recruiting [P8](${url('P8')}).
+A preprint with 36 months of follow-up found the difference had narrowed and was no longer significant; it has not been peer reviewed [P4](${url('P4')}), [P5](${url('P5')}). Older adults were under-represented [P11](${url('P11')}), and a trial in adults over 75 is still recruiting [P8](${url('P8')}). A dose-finding trial completed in April 2024 [P13](${url('P13')}).
 
 | Source | Population | Outcome Y, drug X vs placebo |
 |---|---|---|
@@ -157,7 +167,7 @@ ${SOURCES.filter((s) => s.id !== 'S8').map((s) => `${s.id}. [${s.title}](${s.url
 
 export const REPORT: NonNullable<TaskView['report']> = {
   markdown: REPORT_MARKDOWN,
-  citationCheck: { cited: 9, resolved: 9 },
+  citationCheck: { cited: 10, resolved: 10 },
   numbersNotFound: [
     { sentence: 'More patients stopped drug X because of adverse events (6.2% vs 3.8%).', sentenceIndex: 2,
       number: '3.8%', passageIds: ['P3'] },

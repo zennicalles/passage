@@ -1,0 +1,188 @@
+// The worker against the Firestore emulator, the fake Valyu and the scripted model. `pnpm test:store` runs it.
+import { randomUUID } from 'node:crypto';
+import { Firestore } from '@google-cloud/firestore';
+import { afterEach, describe, expect, it } from 'vitest';
+import { createPacer, createValyuClient, faultOnce, type Clock, type Faults } from '@research-service/providers';
+import { createScriptedModel, startFakeValyu, type FakeValyu, type ScriptedModel } from '@research-service/providers/testing';
+import { ProviderFailure, TaskView, type RunPipeline } from '@research-service/shared';
+import { dayOf } from '../store/ids.ts';
+import { DEFAULT_STORE_CONFIG, createStore } from '../store/store.ts';
+import { runTask, writerReserveUsd, type WorkerDeps } from './run-task.ts';
+import { limits, stubPipeline } from './stub-pipeline.ts';
+
+const emulator = process.env.FIRESTORE_EMULATOR_HOST;
+if (!emulator) {
+  process.stderr.write('\n*** The worker tests did NOT run: no Firestore emulator. Run `pnpm test:store` to run them. ***\n\n');
+}
+
+const T0 = Date.UTC(2026, 11, 12, 9, 0, 0);
+const LEASE_MS = 5_000;
+let fakes: FakeValyu[] = [];
+afterEach(async () => {
+  await Promise.all(fakes.map((f) => f.close()));
+  fakes = [];
+});
+
+async function setup(opts: { maxRuntimeMs?: number; taskCapUsd?: number; model?: ScriptedModel; faults?: Faults; pipeline?: RunPipeline } = {}) {
+  const time = { t: T0 };
+  const clock: Clock = { now: () => time.t, sleep: async () => {} };
+  const db = new Firestore({ projectId: `test-${randomUUID()}`, ignoreUndefinedProperties: true });
+  const model = opts.model ?? createScriptedModel(() => ({ text: 'The report' }));
+  const store = createStore(db, {
+    ...DEFAULT_STORE_CONFIG,
+    ...(opts.taskCapUsd ? { taskCapUsd: opts.taskCapUsd } : {}),
+    writerReserveUsd: writerReserveUsd(model, limits),
+    leaseMs: LEASE_MS,
+    now: clock.now,
+  });
+  const fake = await startFakeValyu();
+  fakes.push(fake);
+  const valyu = createValyuClient({ apiKey: 'test', baseUrl: fake.baseUrl, clock, pacer: createPacer(0, clock), timeoutMs: 2_000 });
+  const shutdown = new AbortController();
+  const deps: WorkerDeps = {
+    db,
+    store,
+    valyu,
+    model,
+    runPipeline: opts.pipeline ?? stubPipeline,
+    limits,
+    config: { heartbeatMs: 1_000, maxRuntimeMs: opts.maxRuntimeMs ?? 480_000, followUpArm: 'off' },
+    clock,
+    ...(opts.faults ? { faults: opts.faults } : {}),
+    shutdown: shutdown.signal,
+  };
+  const created = await store.createTask({ clientId: 'web', idempotencyKey: randomUUID(), question: 'Does semaglutide reduce cardiovascular events?' });
+  if (created.kind !== 'created') throw new Error(created.kind);
+  return { store, deps, fake, model, time, shutdown, taskId: created.task.id };
+}
+
+describe.skipIf(!emulator)('worker runTask', { timeout: 30_000 }, () => {
+  it('runs a task to completion, records its cost, and settles the day', async () => {
+    const { store, deps, fake, taskId } = await setup();
+    expect(await runTask(deps, taskId)).toEqual({ status: 200, outcome: 'complete' });
+    const view = await store.getTask(taskId);
+    expect(TaskView.safeParse(view).success).toBe(true);
+    expect(view).toMatchObject({ status: 'completed', outcome: 'complete', report: { markdown: 'The report (3 results)' }, progress: { totalSteps: 2 } });
+    expect(view!.cost.byKind.valyuUsd).toBeCloseTo(fake.totalChargedUsd(), 5);
+    expect(view!.cost.byKind.modelUsd).toBeGreaterThan(0);
+    expect((await store.readDay(dayOf(T0)))?.reservedUsd).toBe(0);
+    // Cost line by line: Valyu results by dataset, model tokens, compute (estimated); they add up to the total.
+    const lines = view!.cost.lines!;
+    // (No compute line here: the test clock stands still, so the task used 0 s of worker time.)
+    expect(lines.map((l) => l.kind)).toEqual(['valyu_results', 'model_input_tokens', 'model_output_tokens']);
+    expect(lines[0]).toMatchObject({ detail: 'valyu/valyu-pubmed', units: 3 });
+    expect(lines.reduce((sum, l) => sum + l.usd, 0)).toBeCloseTo(view!.cost.spentUsd + view!.cost.possiblyChargedUsd, 5);
+  });
+
+  it('records a refused answer as model_refused, with the refused call\'s cost in the lines', async () => {
+    const model = createScriptedModel(() => ({ failure: new ProviderFailure('model', 'refused', false, 1, 200, 'refusal', 0.0004) }));
+    const { store, deps, taskId } = await setup({ model });
+    expect(await runTask(deps, taskId)).toEqual({ status: 200, outcome: 'model_refused' });
+    const view = await store.getTask(taskId);
+    expect(TaskView.safeParse(view).success).toBe(true);
+    expect(view).toMatchObject({ outcome: 'model_refused', error: { retryable: false } });
+    expect(view!.error!.message).toContain('declined');
+    expect(view!.cost.byKind.modelUsd).toBeCloseTo(0.0004, 9);
+  });
+
+  it('answers a duplicate delivery after completion with 200 and pays for nothing', async () => {
+    const { deps, fake, model, taskId } = await setup();
+    await runTask(deps, taskId);
+    expect(await runTask(deps, taskId)).toEqual({ status: 200, outcome: 'already_final' });
+    expect(fake.calls).toHaveLength(1);
+    expect(model.calls).toHaveLength(1);
+  });
+
+  it('runs two concurrent deliveries once: one finishes, the other is told to come back', async () => {
+    const { deps, fake, taskId } = await setup();
+    const answers = await Promise.all([runTask(deps, taskId), runTask(deps, taskId)]);
+    // One delivery runs the task. The other either finds the lease held (503) or, if its claim waited on the
+    // first one's transaction until the task was done, finds it final (200). Either way the task runs once.
+    expect(answers.filter((a) => a.outcome === 'complete')).toHaveLength(1);
+    expect(answers.map((a) => a.outcome).sort()).toSatisfy((o: string[]) => o.includes('lease_held') || o.includes('already_final'));
+    expect(fake.charges).toHaveLength(1);
+  });
+
+  it('on shutdown, releases the lease at once so the next delivery can finish the task', async () => {
+    const { store, deps, fake, taskId, shutdown } = await setup();
+    fake.setFaults(({ index }) => (index === 0 ? { hang: true } : undefined));
+    setTimeout(() => shutdown.abort(), 200);
+    expect(await runTask(deps, taskId)).toMatchObject({ status: 503, outcome: 'shutting_down' });
+    expect((await store.readTaskDoc(taskId))?.lease.expiresAt).toBeNull();
+
+    const next = await runTask({ ...deps, shutdown: new AbortController().signal }, taskId);
+    expect(next).toEqual({ status: 200, outcome: 'complete' });
+    // The search left pending by the stopped attempt is counted as possibly charged, then run again.
+    const task = await store.readTaskDoc(taskId);
+    expect(task?.budget.possiblyChargedUsd).toBeGreaterThan(0);
+    expect(fake.calls).toHaveLength(2);
+  });
+
+  it('after a hard kill mid-task, waits out the lease, then finishes without paying twice for finished steps', async () => {
+    const faults = faultOnce('afterLedgerCommit', (step) => step === 'search-1-00');
+    const { store, deps, fake, model, time, taskId } = await setup({ faults });
+    await expect(runTask(deps, taskId)).rejects.toThrow('simulated crash');
+    expect(faults.fired).toEqual(['afterLedgerCommit:search-1-00']);
+
+    expect(await runTask(deps, taskId)).toMatchObject({ status: 503, outcome: 'lease_held' });
+    time.t += LEASE_MS + 1;
+    expect(await runTask(deps, taskId)).toEqual({ status: 200, outcome: 'complete' });
+    expect(fake.charges).toHaveLength(1);
+    expect(model.calls).toHaveLength(1);
+    expect((await store.readTaskDoc(taskId))?.budget.possiblyChargedUsd).toBe(0);
+  });
+
+  it('after a kill during the writer call, the restart re-runs only the writer and counts the lost call', async () => {
+    const faults = faultOnce('afterPaidCall', (step) => step === 'write-1-00');
+    const { store, deps, fake, model, time, taskId } = await setup({ faults });
+    await expect(runTask(deps, taskId)).rejects.toThrow('simulated crash');
+    time.t += LEASE_MS + 1;
+    expect(await runTask(deps, taskId)).toEqual({ status: 200, outcome: 'complete' });
+    expect(fake.charges).toHaveLength(1);
+    expect(model.calls).toHaveLength(2);
+    const task = await store.readTaskDoc(taskId);
+    expect(task?.budget.possiblyChargedUsd).toBeGreaterThan(0);
+    expect(task?.budget.paidSteps).toBe(3);
+  });
+
+  it('ends a task that runs past its runtime cap as timed out', async () => {
+    const { store, deps, fake, taskId } = await setup({ maxRuntimeMs: 300 });
+    fake.setFaults(() => ({ hang: true }));
+    expect(await runTask(deps, taskId)).toEqual({ status: 200, outcome: 'timeout' });
+    expect(await store.getTask(taskId)).toMatchObject({ status: 'failed', outcome: 'timeout', error: { reason: 'timeout' } });
+  });
+
+  it('ends a task whose provider keeps failing as provider_error, keeping the cause out of the view', async () => {
+    const model = createScriptedModel(() => ({ failure: new ProviderFailure('model', 'server', true, 1, 503) }));
+    const { store, deps, taskId } = await setup({ model });
+    expect(await runTask(deps, taskId)).toEqual({ status: 200, outcome: 'provider_error' });
+    expect(model.calls).toHaveLength(3);
+    const view = await store.getTask(taskId);
+    expect(view).toMatchObject({ outcome: 'provider_error', error: { step: 'write-1-00', provider: 'model', retryable: true } });
+    expect((await store.readTaskDoc(taskId))?.internalError).toMatchObject({ kind: 'server', httpStatus: 503, attempts: 1 });
+  });
+
+  it.each(['provider_error', 'timeout', 'no_sources'] as const)('runs a simulated %s through the worker with no paid call', async (reason) => {
+    const { store, deps, fake, model } = await setup();
+    const created = await store.createTask({ clientId: 'sim', idempotencyKey: randomUUID(), question: 'A simulated failure, please.', options: { simulateFailure: reason } });
+    const id = created.kind === 'created' ? created.task.id : '';
+    expect(await runTask(deps, id)).toEqual({ status: 200, outcome: reason });
+    const view = await store.getTask(id);
+    expect(TaskView.safeParse(view).success).toBe(true);
+    expect(view).toMatchObject({ status: 'failed', outcome: reason, simulated: true, costUsd: expect.any(Number) });
+    expect(view!.error!.message.startsWith('Simulated: ')).toBe(true);
+    expect([fake.calls.length, model.calls.length]).toEqual([0, 0]);
+  });
+
+  it('refuses to start a task whose cap cannot cover planner, writer and compute', async () => {
+    const { store, deps, fake, taskId } = await setup({ taskCapUsd: 0.01 }); // below the compute reserve alone
+    expect(await runTask(deps, taskId)).toEqual({ status: 200, outcome: 'budget_exceeded' });
+    expect(fake.calls).toHaveLength(0);
+    expect((await store.readTaskDoc(taskId))?.budget.paidSteps).toBe(0);
+  });
+
+  it('answers an unknown task with 200 so the queue drops it', async () => {
+    const { deps } = await setup();
+    expect(await runTask(deps, 'no-such-task')).toEqual({ status: 200, outcome: 'missing' });
+  });
+});

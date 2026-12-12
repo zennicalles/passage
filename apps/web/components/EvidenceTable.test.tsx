@@ -1,0 +1,68 @@
+import { renderToStaticMarkup } from 'react-dom/server';
+import { TaskView } from '@research-service/shared';
+import { describe, expect, it } from 'vitest';
+import pcsk9 from '../fake-backend/examples/pcsk9.json';
+import type { Source } from '@/lib/contract';
+import { EvidenceTable } from './EvidenceTable';
+import { SourceCard } from './SourceCard';
+
+const real = TaskView.parse(pcsk9);
+const text = (el: React.ReactElement) => renderToStaticMarkup(el).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+
+// A completed trial with no results date, and a results paper that registers it: invented, for the rules only.
+const unposted: Source = {
+  id: 'S90', title: 'DEMO-1: A made-up phase 3 trial', url: 'https://example.org/demo', source: 'valyu/valyu-clinical-trials',
+  passages: [{ id: 'P900', sourceId: 'S90', order: 0, text: 'Demo passage.' }],
+  card: { kind: 'trial', nctId: 'NCT09999999', phase: 'PHASE3', overallStatus: 'COMPLETED', completionDate: '2024-04-30', enrollmentCount: 1200, enrollmentType: 'actual' },
+} as Source;
+const paper: Source = {
+  id: 'S91', title: 'Results of DEMO-1', url: 'https://example.org/paper', source: 'web', trialNctId: 'NCT09999999',
+  passages: [{ id: 'P910', sourceId: 'S91', order: 0, text: 'Demo results.' }],
+  card: { kind: 'web' },
+} as Source;
+const demoTask = {
+  ...real,
+  finishedAt: '2026-12-12T00:00:00Z',
+  sources: [unposted, paper],
+  report: { ...real.report!, markdown: 'The trial ended [P900](https://example.org/demo). Its paper reports it [P910](https://example.org/paper).\n\n## Sources\n' },
+} as TaskView;
+
+describe('EvidenceTable', () => {
+  it('lists every source the real report cites, with registry facts for the trial', () => {
+    const out = text(<EvidenceTable task={real} onOpen={() => {}} />);
+    expect(out).toContain('What this report rests on');
+    expect(out).toContain('7 sources cited');
+    expect(out).toContain('ODYSSEY Outcomes');
+    expect(out).toContain('18,924');
+    expect(out).toContain('Posted Mar 2019');
+    expect(out).not.toMatch(/undefined|NaN/);
+  });
+
+  it('flags a completed trial with no results posted, counting months to the report, with the caveat', () => {
+    const out = text(<EvidenceTable task={demoTask} onOpen={() => {}} />);
+    expect(out).toContain('None posted, 32 months after it ended');
+    expect(out).toContain('Valyu’s copy of the registry has no results date');
+  });
+
+  it("gives a results paper its linked trial's facts and names the trial", () => {
+    const out = text(<EvidenceTable task={demoTask} onOpen={() => {}} />);
+    expect(out).toContain('linked trial DEMO-1 NCT09999999');
+    expect(out.match(/1,200/g)).toHaveLength(2); // the trial's row and the paper's row
+  });
+});
+
+describe('SourceCard, new fields', () => {
+  const asOf = new Date('2026-12-12T00:00:00Z');
+  it('says whether enrolment is actual or planned, and footnotes an unposted result', () => {
+    const out = text(<SourceCard source={unposted} asOf={asOf} />);
+    expect(out).toContain('1,200 (actual)');
+    expect(out).toContain('None posted, 32 months after it ended');
+    expect(out).toContain('may lag; check ClinicalTrials.gov');
+    expect(out).not.toMatch(/breach|late/i);
+  });
+  it('links a source to the trial it registers', () => {
+    const out = renderToStaticMarkup(<SourceCard source={paper} asOf={asOf} />);
+    expect(out).toContain('https://clinicaltrials.gov/study/NCT09999999');
+    expect(out).toContain('Linked trial');
+  });
+});

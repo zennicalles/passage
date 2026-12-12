@@ -9,6 +9,7 @@
 // Anything that is not a ProviderFailure (a crash, an abort, a lost lease) leaves the step pending and rethrows.
 import { ProviderFailure, type RunStep, type StepOutcome, type StepSpec } from '@research-service/shared';
 import { noFaults, type Faults } from './faults.ts';
+import { meterScope } from './metering.ts';
 import type { StepLedger, StoredFailure } from './ledger.ts';
 import { realClock, type Clock } from './pacer.ts';
 
@@ -35,11 +36,12 @@ function toStored(f: ProviderFailure): StoredFailure {
     attempts: f.attempts,
     ...(f.httpStatus !== undefined ? { httpStatus: f.httpStatus } : {}),
     ...(f.code !== undefined ? { code: f.code } : {}),
+    ...(f.costUsd !== undefined ? { costUsd: f.costUsd } : {}),
   };
 }
 
 function fromStored(s: StoredFailure): ProviderFailure {
-  return new ProviderFailure(s.provider, s.kind, s.possiblyCharged, s.attempts, s.httpStatus, s.code);
+  return new ProviderFailure(s.provider, s.kind, s.possiblyCharged, s.attempts, s.httpStatus, s.code, s.costUsd);
 }
 
 /** Values are saved as JSON; the first run returns the same JSON copy a replay would, so both behave alike. */
@@ -57,7 +59,11 @@ export function createRunStep(config: RunStepConfig): RunStep {
     const paid = spec.kind !== 'code';
     const existing = await ledger.read(spec.key);
     if (existing?.status === 'done') return { status: 'done', value: existing.value as T, replayed: true };
-    if (existing?.status === 'failed') throw fromStored(existing.failure!);
+    if (existing?.status === 'failed') {
+      const replayed = fromStored(existing.failure!);
+      replayed.step = spec.key;
+      throw replayed;
+    }
     if (existing?.status === 'pending') await ledger.abandon(spec.key, owner);
 
     let lastFailure: ProviderFailure | undefined;
@@ -75,14 +81,16 @@ export function createRunStep(config: RunStepConfig): RunStep {
         if (!lastFailure) return { status: 'skipped', reason: begun.reason };
         // The budget cannot cover another try: the step fails with what went wrong last.
         await ledger.fail(spec.key, owner, toStored(lastFailure));
+        lastFailure.step = spec.key;
         throw lastFailure;
       }
 
+      const meter = meterScope();
       try {
-        const { value, costUsd } = await spec.run(signal);
+        const { value, costUsd } = await meter.run(() => spec.run(signal));
         if (paid) await faults.at('afterPaidCall', spec.key);
         const saved = asJson(value);
-        await ledger.finish(spec.key, owner, saved, costUsd);
+        await ledger.finish(spec.key, owner, saved, costUsd, meter.lines);
         await faults.at('afterLedgerCommit', spec.key);
         return { status: 'done', value: saved, replayed: false };
       } catch (error) {
@@ -93,7 +101,9 @@ export function createRunStep(config: RunStepConfig): RunStep {
           await clock.sleep(waits[retry]!, signal);
           continue;
         }
-        await ledger.fail(spec.key, owner, toStored(error));
+        // A failure that was billed anyway (a cut-off or refused answer) keeps its cost lines.
+        await ledger.fail(spec.key, owner, toStored(error), error.costUsd !== undefined ? meter.lines : undefined);
+        error.step = spec.key;
         throw error;
       }
     }

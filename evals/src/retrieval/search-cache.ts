@@ -6,6 +6,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { valyuWorstCaseUsd } from '@research-service/providers';
 import type { ValyuClient, ValyuSearchOptions, ValyuSearchResponse } from '@research-service/shared';
 
 export interface SearchCache extends ValyuClient {
@@ -20,14 +21,18 @@ export function requestKey(query: string, options: ValyuSearchOptions): string {
   return createHash('sha256').update(JSON.stringify({ query, options: sorted })).digest('hex').slice(0, 24);
 }
 
-/** live = null means replay only: a request that was never saved throws, so a replay run can never spend. */
-export function createSearchCache(dir: string, live: ValyuClient | null): SearchCache {
+/**
+ * live = null means replay only: a request that was never saved throws, so a replay run can never spend.
+ * The budget sees the same worst cases in a replay as in the original run (the providers package's estimator by default),
+ * so a replay takes the same path.
+ */
+export function createSearchCache(dir: string, live: ValyuClient | null, worstCaseUsd: ValyuClient['worstCaseUsd'] = valyuWorstCaseUsd): SearchCache {
   mkdirSync(dir, { recursive: true });
   const cache: SearchCache = {
     hits: 0,
     misses: 0,
     liveSpentUsd: 0,
-    worstCaseUsd: (options) => (live ? live.worstCaseUsd(options) : 0),
+    worstCaseUsd: (options) => (live ? live.worstCaseUsd(options) : worstCaseUsd(options)),
     async search(query, options, signal) {
       const file = join(dir, `${requestKey(query, options)}.json`);
       if (existsSync(file)) {

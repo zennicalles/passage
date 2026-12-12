@@ -1,4 +1,4 @@
-// The 19 fault rows agreed with the engine (CONTRACT.md Part 0, C8): one fault each, one expected StopReason each.
+// The 19 fault rows of CONTRACT.md Part 0 (C8), plus row 20 (CONTRACT.md Part 0, C8): one fault each, one expected StopReason each.
 // `layer` says where a row can be produced: 'pipeline' rows run through the in-memory pipeline with the real Valyu
 // client against the fake Valyu server; 'worker' rows need the worker handler (queue delivery, lease, kill, clock).
 import type { StopReason } from '@research-service/shared';
@@ -25,6 +25,8 @@ export const FAULT_ROWS: readonly FaultRow[] = [
   { row: 17, fault: 'maxSteps reached with no passages', expected: 'step_limit', layer: 'pipeline' },
   { row: 18, fault: 'the runtime cap passes', expected: 'timeout', layer: 'worker' },
   { row: 19, fault: 'every search comes back empty', expected: 'no_sources', layer: 'pipeline' },
+  // Added 12 Dec with the model_refused stop reason (CONTRACT Part 0 item 17).
+  { row: 20, fault: 'the model declines to answer (refusal)', expected: 'model_refused', layer: 'pipeline' },
 ];
 
 /** Thrown when a fault test's fault never happened: such a test proves nothing, so it must fail. */

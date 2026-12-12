@@ -8,6 +8,9 @@
     "questions:split": "node src/questions/split.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "1.20.0",
+    "@google-cloud/firestore": "9.4.1",
+    "@research-service/api": "workspace:*",
     "@research-service/providers": "workspace:*",
     "@research-service/research": "workspace:*",
     "@research-service/shared": "workspace:*",

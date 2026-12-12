@@ -1,15 +1,389 @@
 {
-  "placeholder": true,
-  "runId": "placeholder", "commit": "placeholder", "ranAt": "2026-12-12T00:00:00Z",
-  "questionSet": { "nQuestions": 40, "nDev": 27, "nHeldOut": 13, "nStudies": 54, "nReachable": 52 },
-  "retrieval": null,
-  "judge": null,
-  "rubric": null,
-  "reliability": [],
-  "cost": { "runValyuUsd": 0, "runModelUsd": 0, "perTaskMeanUsd": null, "perTaskMaxUsd": null },
-  "limits": [
-    "40 questions written by us, mostly biomedical. Not a benchmark; not comparable to DRACO or any published score.",
-    "Recall counts only the studies we listed in advance; a report can cite other good evidence the score does not credit.",
-    "Live search results change over time; every run records its date and index versions."
-  ]
+ "placeholder": true,
+ "runId": "placeholder",
+ "commit": "placeholder",
+ "ranAt": "2026-12-12T00:00:00Z",
+ "runsUrl": null,
+ "rerun": null,
+ "questionSet": {
+  "nQuestions": 40,
+  "nDev": 27,
+  "nHeldOut": 13,
+  "nStudies": 54,
+  "nReachable": 52
+ },
+ "retrieval": null,
+ "judge": {
+  "model": "claude-opus-5-5",
+  "misses": [
+   {
+    "k": 25,
+    "n": 25,
+    "rate": 1,
+    "range": [
+     0.8668035060468213,
+     1
+    ],
+    "faultType": "changed_number",
+    "unsure": 24
+   },
+   {
+    "k": 25,
+    "n": 25,
+    "rate": 1,
+    "range": [
+     0.8668035060468213,
+     1
+    ],
+    "faultType": "direction_flipped",
+    "unsure": 1
+   },
+   {
+    "k": 24,
+    "n": 25,
+    "rate": 0.96,
+    "range": [
+     0.8045552759497747,
+     0.9929039496133008
+    ],
+    "faultType": "negated",
+    "unsure": 2
+   },
+   {
+    "k": 22,
+    "n": 22,
+    "rate": 1,
+    "range": [
+     0.8513404742740388,
+     1
+    ],
+    "faultType": "overstated",
+    "unsure": 22
+   },
+   {
+    "k": 25,
+    "n": 25,
+    "rate": 1,
+    "range": [
+     0.8668035060468213,
+     1
+    ],
+    "faultType": "unsupported_inference",
+    "unsure": 22
+   },
+   {
+    "k": 25,
+    "n": 25,
+    "rate": 1,
+    "range": [
+     0.8668035060468213,
+     1
+    ],
+    "faultType": "wrong_passage",
+    "unsure": 0
+   },
+   {
+    "k": 25,
+    "n": 25,
+    "rate": 1,
+    "range": [
+     0.8668035060468213,
+     1
+    ],
+    "faultType": "wrong_population",
+    "unsure": 12
+   },
+   {
+    "k": 25,
+    "n": 25,
+    "rate": 1,
+    "range": [
+     0.8668035060468213,
+     1
+    ],
+    "faultType": "wrong_study",
+    "unsure": 15
+   }
+  ],
+  "pooled": {
+   "k": 196,
+   "n": 197,
+   "rate": 0.9949238578680203,
+   "range": [
+    0.971810995601377,
+    0.999103396636088
+   ]
+  },
+  "falseAlarms": {
+   "k": 0,
+   "n": 100,
+   "rate": 0,
+   "range": [
+    0,
+    0.03699480747600191
+   ]
+  },
+  "candidates": [
+   {
+    "model": "claude-haiku-5-5",
+    "caught": {
+     "k": 192,
+     "n": 197,
+     "rate": 0.9746192893401016,
+     "range": [
+      0.9419706080748756,
+      0.9891113988400265
+     ]
+    },
+    "falseAlarms": {
+     "k": 7,
+     "n": 100,
+     "rate": 0.07,
+     "range": [
+      0.034318824364064096,
+      0.13749671006529757
+     ]
+    },
+    "invalidQuotes": 2,
+    "costUsd": 0.023
+   },
+   {
+    "model": "claude-sonnet-5-5",
+    "caught": {
+     "k": 192,
+     "n": 197,
+     "rate": 0.9746192893401016,
+     "range": [
+      0.9419706080748756,
+      0.9891113988400265
+     ]
+    },
+    "falseAlarms": {
+     "k": 1,
+     "n": 100,
+     "rate": 0.01,
+     "range": [
+      0.0017673865655472645,
+      0.0544875247609346
+     ]
+    },
+    "invalidQuotes": 0,
+    "costUsd": 0.426
+   },
+   {
+    "model": "claude-opus-5-5",
+    "caught": {
+     "k": 196,
+     "n": 197,
+     "rate": 0.9949238578680203,
+     "range": [
+      0.971810995601377,
+      0.999103396636088
+     ]
+    },
+    "falseAlarms": {
+     "k": 0,
+     "n": 100,
+     "rate": 0,
+     "range": [
+      0,
+      0.03699480747600191
+     ]
+    },
+    "invalidQuotes": 0,
+    "costUsd": 0.835
+   }
+  ],
+  "handCheck": null,
+  "invalidQuotes": {
+   "k": 0,
+   "n": 297
+  }
+ },
+ "rubric": null,
+ "blindReaders": {
+  "model": "claude-fable-5-2",
+  "nSentences": 91,
+  "agreement": {
+   "k": 88,
+   "n": 91,
+   "rate": 0.967032967032967,
+   "range": [
+    0.9075053921522588,
+    0.9887257975366542
+   ]
+  },
+  "kappa": {
+   "value": 0.8698140200286123,
+   "range": [
+    0.6929133858267716,
+    1
+   ]
+  },
+  "judgeAgreement": {
+   "k": 80,
+   "n": 91,
+   "rate": 0.8791208791208791,
+   "range": [
+    0.7963832247464426,
+    0.931145623353969
+   ]
+  }
+ },
+ "harness": null,
+ "outside": null,
+ "expertReview": null,
+ "reliability": [
+  {
+   "fault": "1. response lost after Valyu charged for it",
+   "expected": "complete",
+   "got": "complete",
+   "fired": true,
+   "passed": true
+  },
+  {
+   "fault": "2. the queue delivers the task again after it completed",
+   "expected": "complete",
+   "got": "complete",
+   "fired": true,
+   "passed": true
+  },
+  {
+   "fault": "3. two deliveries at once (the second gets 503)",
+   "expected": "complete",
+   "got": "complete",
+   "fired": true,
+   "passed": true
+  },
+  {
+   "fault": "4. SIGTERM mid-task",
+   "expected": "complete",
+   "got": "complete",
+   "fired": true,
+   "passed": true
+  },
+  {
+   "fault": "5. hard kill; the lease expires and another worker resumes",
+   "expected": "complete",
+   "got": "complete",
+   "fired": true,
+   "passed": true
+  },
+  {
+   "fault": "6. kill during the writer call",
+   "expected": "complete",
+   "got": "complete",
+   "fired": true,
+   "passed": true
+  },
+  {
+   "fault": "7. Valyu answers 429",
+   "expected": "complete",
+   "got": "complete",
+   "fired": true,
+   "passed": true
+  },
+  {
+   "fault": "8. one search fails",
+   "expected": "complete",
+   "got": "complete",
+   "fired": true,
+   "passed": true
+  },
+  {
+   "fault": "9. every search answers 5xx",
+   "expected": "provider_error",
+   "got": "provider_error",
+   "fired": true,
+   "passed": true
+  },
+  {
+   "fault": "10. the model fails until its retries are used up",
+   "expected": "provider_error",
+   "got": "provider_error",
+   "fired": true,
+   "passed": true
+  },
+  {
+   "fault": "11. Valyu answers 400",
+   "expected": "provider_rejected",
+   "got": "provider_rejected",
+   "fired": true,
+   "passed": true
+  },
+  {
+   "fault": "12. Valyu answers 402 (no credit)",
+   "expected": "out_of_credit",
+   "got": "out_of_credit",
+   "fired": true,
+   "passed": true
+  },
+  {
+   "fault": "13. the writer gives invalid output twice",
+   "expected": "invalid_output",
+   "got": "invalid_output",
+   "fired": true,
+   "passed": true
+  },
+  {
+   "fault": "14. the cap is below planner + writer + compute at start",
+   "expected": "budget_exceeded",
+   "got": "budget_exceeded",
+   "fired": true,
+   "passed": true
+  },
+  {
+   "fault": "15. 80% of the cap is spent",
+   "expected": "complete_partial",
+   "got": "complete_partial",
+   "fired": true,
+   "passed": true
+  },
+  {
+   "fault": "16. maxSteps reached with passages held",
+   "expected": "complete_partial",
+   "got": "complete_partial",
+   "fired": true,
+   "passed": true
+  },
+  {
+   "fault": "17. maxSteps reached with no passages",
+   "expected": "step_limit",
+   "got": "step_limit",
+   "fired": true,
+   "passed": true
+  },
+  {
+   "fault": "18. the runtime cap passes",
+   "expected": "timeout",
+   "got": "timeout",
+   "fired": true,
+   "passed": true
+  },
+  {
+   "fault": "19. every search comes back empty",
+   "expected": "no_sources",
+   "got": "no_sources",
+   "fired": true,
+   "passed": true
+  },
+  {
+   "fault": "20. the model declines to answer (refusal)",
+   "expected": "model_refused",
+   "got": "model_refused",
+   "fired": true,
+   "passed": true
+  }
+ ],
+ "cost": {
+  "runValyuUsd": 0,
+  "runModelUsd": 0,
+  "perTaskMeanUsd": null,
+  "perTaskMaxUsd": null
+ },
+ "limits": [
+  "40 questions written by us, mostly biomedical. Not a benchmark; not comparable to DRACO or any published score.",
+  "Recall counts only the studies we listed in advance; a report can cite other good evidence the score does not credit.",
+  "Live search results change over time; every run records its date and index versions."
+ ]
 }
