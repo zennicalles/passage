@@ -1,6 +1,8 @@
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { hasHistory } from './history/commit-map.ts';
 import { EvalsSite } from './site.ts';
 import { buildClaims, CHECKED_DOCUMENTS, checkDocument, checkProse, section, type Claim, type Setting } from './claims.ts';
 
@@ -9,6 +11,22 @@ const stored = JSON.parse(readFileSync(root('claims/numbers.json'), 'utf8')) as 
 const settings = (JSON.parse(readFileSync(root('claims/settings.json'), 'utf8')) as { settings: Setting[] }).settings;
 
 describe('numbers we stand behind', () => {
+  // A reviewer must be able to open every path a claim names: tracked in git, or present in a copy without a history.
+  it('every path a claim cites is in the repository', () => {
+    const app = root('../');
+    const tracked = hasHistory() ? execFileSync('git', ['ls-files'], { cwd: app, encoding: 'utf8', maxBuffer: 1e8 }).split('\n') : null;
+    const isThere = (p: string) => (tracked ? tracked.some((t) => t === p || t.startsWith(`${p.replace(/\/$/, '')}/`)) : existsSync(`${app}${p}`));
+    const missing: string[] = [];
+    for (const c of stored.claims) {
+      for (const k of ['run', 'countedOn', 'limit'] as const) {
+        for (const [, p] of c[k].matchAll(/(?:^|[\s(,;'])((?:evals|packages|apps|infra|docs|scripts|agents|questions|src|runs|claims)\/[\w./-]*\w)/g)) {
+          if (!isThere(p!) && !isThere(`evals/${p}`)) missing.push(`${c.id}.${k}: ${p}`);
+        }
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+
   it('claims/numbers.json is exactly what the committed runs give (it cannot drift from them)', () => {
     expect(stored.claims).toEqual(buildClaims());
   });

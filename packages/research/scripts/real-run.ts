@@ -134,7 +134,7 @@ interface ValyuCall {
 const systemName = (system: string) =>
   system === PLANNER_SYSTEM ? 'planner' : system === PLANNER_SYSTEM_STUDIES ? 'planner-studies' : system === GAP_SYSTEM ? 'gap' : system === TITLE_SYSTEM ? 'titles' : 'writer';
 
-/** Engine's client prices every call as Haiku; for Sonnet the reservation and the recorded cost are scaled up. */
+/** The model client prices every call as Haiku; for Sonnet the reservation and the recorded cost are scaled up. */
 function asSonnet(client: ModelClient): ModelClient {
   return {
     worstCaseUsd: (r) => client.worstCaseUsd(r) * SONNET_TIMES_HAIKU,

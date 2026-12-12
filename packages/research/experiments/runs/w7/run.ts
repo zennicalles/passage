@@ -1,6 +1,6 @@
 /* eslint-disable no-console -- a command-line script: its printed lines are counts and costs */
 // W7 evidence: the shipped retrieval (named-study search and title search on) once on two new tuning questions outside
-// drug trials, saved in the layout the writer's replay reads (the same as evals' tuning-evidence.ts):
+// drug trials, saved in the layout the writer's replay reads (the same as evals/src/run/tuning-evidence.ts):
 //   <out>/w7-<id>-A-r1/run.json, result.json, valyu-calls.json, ledger.json
 // Run from packages/research:  node --conditions=source experiments/runs/w7/run.ts experiments/runs/w7
 // The output holds publishers' text: experiments/runs/** is git-ignored except scripts.

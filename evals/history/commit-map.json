@@ -1,0 +1,566 @@
+{
+ "about": "The development history was condensed before submission; the run records, measurements and notes keep the commit ids they were written with. Each such id is listed here with its tree (the state of every file at that commit) and the submitted commit that has the same tree. Built by src/history/commit-map.ts; checked against git by commit-map.test.ts.",
+ "entries": [
+  {
+   "named": [
+    "b06fe8f"
+   ],
+   "commit": "b06fe8f3acaf681482264c006b920260be091694",
+   "tree": "6f976bea4d38157164180bea42d3404e1efb9c15",
+   "date": "2026-12-12T01:01:00Z",
+   "what": "Code state named in packages/research/experiments/INDEX.md",
+   "namedIn": [
+    "packages/research/experiments/INDEX.md"
+   ],
+   "submitted": null,
+   "tag": "record/b06fe8f"
+  },
+  {
+   "named": [
+    "792c078"
+   ],
+   "commit": "792c0789d453a0efc66c789c2a89612a6795df71",
+   "tree": "04790c8df9d65b93f20262ea4238654e26d46579",
+   "date": "2026-12-12T01:06:39Z",
+   "what": "Code state named in evals/src/faults/pipeline-faults.test.ts",
+   "namedIn": [
+    "evals/src/faults/pipeline-faults.test.ts"
+   ],
+   "submitted": null,
+   "tag": "record/792c078"
+  },
+  {
+   "named": [
+    "b8998d2",
+    "b8998d235679ec944ea1f1611b0d5067e9f2f335"
+   ],
+   "commit": "b8998d235679ec944ea1f1611b0d5067e9f2f335",
+   "tree": "ae767738d0c44c7e1cd1b969feb5a0f9f34aaa47",
+   "date": "2026-12-12T01:18:46Z",
+   "what": "Code state named in evals/src/history/commit-map.ts, evals/src/retrieval/score-tuning.ts, packages/research/experiments/INDEX.md",
+   "namedIn": [
+    "evals/src/history/commit-map.ts",
+    "evals/src/retrieval/score-tuning.ts",
+    "packages/research/experiments/INDEX.md"
+   ],
+   "submitted": null,
+   "tag": "record/b8998d2",
+   "excluded": "an early state that held working notes and is not in this repository"
+  },
+  {
+   "named": [
+    "e8b0680",
+    "e8b0680d6576"
+   ],
+   "commit": "e8b0680d65760a569b35bc1b931c2776027f861e",
+   "tree": "4569219a831622f6599063fd4e139fbdb008ccbb",
+   "date": "2026-12-12T01:21:05Z",
+   "what": "Code state named in evals/src/history/commit-map.ts, packages/research/experiments/INDEX.md",
+   "namedIn": [
+    "evals/src/history/commit-map.ts",
+    "packages/research/experiments/INDEX.md"
+   ],
+   "submitted": null,
+   "tag": "record/e8b0680",
+   "excluded": "an early state that held working notes and is not in this repository"
+  },
+  {
+   "named": [
+    "fc42e1a",
+    "fc42e1abf7b9"
+   ],
+   "commit": "fc42e1abf7b9b58ad6cbe2a01f190fc7bb0c4120",
+   "tree": "546c7ff2603b86ecd09b32c9a27d39e1550cf69b",
+   "date": "2026-12-12T01:31:43Z",
+   "what": "Code state named in evals/src/history/commit-map.ts, packages/research/experiments/INDEX.md",
+   "namedIn": [
+    "evals/src/history/commit-map.ts",
+    "packages/research/experiments/INDEX.md"
+   ],
+   "submitted": null,
+   "tag": "record/fc42e1a",
+   "excluded": "an early state that held working notes and is not in this repository"
+  },
+  {
+   "named": [
+    "4982201",
+    "4982201fd5be"
+   ],
+   "commit": "4982201fd5be4e911f3dabc48e3f3050d87e59b2",
+   "tree": "63d01dc55d0b6caf1e6e685974717b61b964283d",
+   "date": "2026-12-12T01:39:11Z",
+   "what": "Code state named in evals/src/history/commit-map.ts, packages/research/experiments/INDEX.md",
+   "namedIn": [
+    "evals/src/history/commit-map.ts",
+    "packages/research/experiments/INDEX.md"
+   ],
+   "submitted": null,
+   "tag": "record/4982201",
+   "excluded": "an early state that held working notes and is not in this repository"
+  },
+  {
+   "named": [
+    "43d800f",
+    "43d800f9f23b"
+   ],
+   "commit": "43d800f9f23bc1b7b3270582d8c989513c4b1fb7",
+   "tree": "ade9b0b736e1c2eb0339f1e4c6fbd61540c8f95e",
+   "date": "2026-12-12T01:50:47Z",
+   "what": "Code state named in evals/src/history/commit-map.ts, packages/research/experiments/INDEX.md",
+   "namedIn": [
+    "evals/src/history/commit-map.ts",
+    "packages/research/experiments/INDEX.md"
+   ],
+   "submitted": null,
+   "tag": "record/43d800f",
+   "excluded": "an early state that held working notes and is not in this repository"
+  },
+  {
+   "named": [
+    "964337d"
+   ],
+   "commit": "964337dd2df18d8febcd63634e850692e893ce2a",
+   "tree": "b934c2ac9f8fb43a5370167ca90ba7bdffa6b57e",
+   "date": "2026-12-12T02:04:13Z",
+   "what": "Code state named in infra/deploy.sh",
+   "namedIn": [
+    "infra/deploy.sh"
+   ],
+   "submitted": null,
+   "tag": "record/964337d"
+  },
+  {
+   "named": [
+    "86b64c1"
+   ],
+   "commit": "86b64c1b6d6dd43dacae448e5e35933b514666bb",
+   "tree": "c1c0176998ff888ad7a3def8a9012771c552f968",
+   "date": "2026-12-12T02:20:19Z",
+   "what": "Code state named in packages/research/experiments/INDEX.md",
+   "namedIn": [
+    "packages/research/experiments/INDEX.md"
+   ],
+   "submitted": null,
+   "tag": "record/86b64c1"
+  },
+  {
+   "named": [
+    "146afe9"
+   ],
+   "commit": "146afe931e9f9d812dc4a01ea04ca03b5f1d07bd",
+   "tree": "949750effbdcec8b84a3940ad96cb8a23c0e7753",
+   "date": "2026-12-12T02:24:56Z",
+   "what": "Code state named in packages/research/experiments/INDEX.md",
+   "namedIn": [
+    "packages/research/experiments/INDEX.md"
+   ],
+   "submitted": null,
+   "tag": "record/146afe9"
+  },
+  {
+   "named": [
+    "e8248a0"
+   ],
+   "commit": "e8248a04f9d2455903ec80cb387eab372bdba5a2",
+   "tree": "5fff5f7c77c35d6b88dae27b5a70feb9ac6df5a8",
+   "date": "2026-12-12T02:43:05Z",
+   "what": "Code state named in packages/research/experiments/INDEX.md",
+   "namedIn": [
+    "packages/research/experiments/INDEX.md"
+   ],
+   "submitted": null,
+   "tag": "record/e8248a0"
+  },
+  {
+   "named": [
+    "32c75a6",
+    "32c75a691162"
+   ],
+   "commit": "32c75a691162792392b1751ace89d7d40e25fc1c",
+   "tree": "80826c592438577b2d998554037a291928cc6e28",
+   "date": "2026-12-12T02:47:57Z",
+   "what": "Code state measured by claim deployed-run-receipts, run deployed-run-1",
+   "namedIn": [
+    "evals/claims/numbers.json",
+    "evals/runs/deployed-run-1/run-info.json",
+    "evals/runs/deployed-run-1/scaling-inputs.json",
+    "packages/research/experiments/INDEX.md"
+   ],
+   "submitted": null,
+   "tag": "record/32c75a6"
+  },
+  {
+   "named": [
+    "12c798b"
+   ],
+   "commit": "12c798b8beb8669a2b4ad62e3dbc82969606d464",
+   "tree": "4b5fe424b749b77bdf148dbff9a8526087949875",
+   "date": "2026-12-12T13:09:29Z",
+   "what": "Code state named in packages/research/experiments/INDEX.md",
+   "namedIn": [
+    "packages/research/experiments/INDEX.md"
+   ],
+   "submitted": null,
+   "tag": "record/12c798b"
+  },
+  {
+   "named": [
+    "e391c56"
+   ],
+   "commit": "e391c563c7bd4fbbb59249db244e4bd1e91cc4b7",
+   "tree": "657ab5b915db8f2a889a582b9d4dd795a18b9bda",
+   "date": "2026-12-12T13:25:42Z",
+   "what": "Code state named in packages/research/experiments/writer/INDEX.md",
+   "namedIn": [
+    "packages/research/experiments/writer/INDEX.md"
+   ],
+   "submitted": null,
+   "tag": "record/e391c56"
+  },
+  {
+   "named": [
+    "501d63a"
+   ],
+   "commit": "501d63a802504061dff119400352955caeef4749",
+   "tree": "e93427b48bc7ab3d0561aeccc6c9dafa078f7b9f",
+   "date": "2026-12-12T13:29:56Z",
+   "what": "Code state measured by claim heldout-retrieval",
+   "namedIn": [
+    "evals/claims/numbers.json",
+    "evals/src/claims.ts",
+    "packages/research/experiments/INDEX.md"
+   ],
+   "submitted": null,
+   "tag": "record/501d63a"
+  },
+  {
+   "named": [
+    "09da69991bed"
+   ],
+   "commit": "09da69991bed790e6237b581de96ae9cdf042a0b",
+   "tree": "46ae18a4dc4b22041ded4c07a0236bf4c8f6cd53",
+   "date": "2026-12-12T13:31:23Z",
+   "what": "Code state measured by run heldout-1-on-r2, run heldout-1-on-r3, run heldout-1",
+   "namedIn": [
+    "evals/runs/heldout-1-on-r2/run.json",
+    "evals/runs/heldout-1-on-r3/run.json",
+    "evals/runs/heldout-1/run.json",
+    "evals/site/evals.json"
+   ],
+   "submitted": null,
+   "tag": "record/09da699"
+  },
+  {
+   "named": [
+    "b232235"
+   ],
+   "commit": "b2322359e82cce6c1f8bdb34789694d22061f459",
+   "tree": "cb31ea7813c78b65f11fe4f6a5b5834235a2c33d",
+   "date": "2026-12-12T13:32:01Z",
+   "what": "Code state named in packages/research/experiments/INDEX.md",
+   "namedIn": [
+    "packages/research/experiments/INDEX.md"
+   ],
+   "submitted": null,
+   "tag": "record/b232235"
+  },
+  {
+   "named": [
+    "2e22d74"
+   ],
+   "commit": "2e22d7475c768ab86e0eec87a97ecb6e25e67f3b",
+   "tree": "2ffd266377967a2138680a606e8caf2d524fad9a",
+   "date": "2026-12-12T13:36:53Z",
+   "what": "Code state named in packages/research/experiments/writer/INDEX.md, packages/research/src/write.ts",
+   "namedIn": [
+    "packages/research/experiments/writer/INDEX.md",
+    "packages/research/src/write.ts"
+   ],
+   "submitted": null,
+   "tag": "record/2e22d74"
+  },
+  {
+   "named": [
+    "a379a92"
+   ],
+   "commit": "a379a923c5cb509be5d80016bf8ef2f7f4bb6db6",
+   "tree": "28e64cebc816b5471619ece1272c5081eb00a19e",
+   "date": "2026-12-12T13:44:06Z",
+   "what": "Code state named in packages/research/experiments/INDEX.md",
+   "namedIn": [
+    "packages/research/experiments/INDEX.md"
+   ],
+   "submitted": null,
+   "tag": "record/a379a92"
+  },
+  {
+   "named": [
+    "bf4e85b"
+   ],
+   "commit": "bf4e85bae168e5593f124d87e1469ae3c38f874d",
+   "tree": "9b992a7eec932fe628f566f3c54250120cc94902",
+   "date": "2026-12-12T13:47:21Z",
+   "what": "Code state named in packages/research/experiments/writer/INDEX.md",
+   "namedIn": [
+    "packages/research/experiments/writer/INDEX.md"
+   ],
+   "submitted": null,
+   "tag": "record/bf4e85b"
+  },
+  {
+   "named": [
+    "6f21e22"
+   ],
+   "commit": "6f21e22af12a2668bfffd5830ff46e2629612d18",
+   "tree": "2d8269f62330066f3f38293aefd24425b14638f6",
+   "date": "2026-12-12T14:02:05Z",
+   "what": "Code state named in packages/research/experiments/writer/INDEX.md",
+   "namedIn": [
+    "packages/research/experiments/writer/INDEX.md"
+   ],
+   "submitted": null,
+   "tag": "record/6f21e22"
+  },
+  {
+   "named": [
+    "4a92f02"
+   ],
+   "commit": "4a92f0222c6504f616eeee4bc5323fce72537cf6",
+   "tree": "cfdc4342590c0d6422cfc903b23d930074655149",
+   "date": "2026-12-12T14:10:37Z",
+   "what": "Code state named in packages/research/experiments/writer/INDEX.md",
+   "namedIn": [
+    "packages/research/experiments/writer/INDEX.md"
+   ],
+   "submitted": null,
+   "tag": "record/4a92f02"
+  },
+  {
+   "named": [
+    "efcb4cb"
+   ],
+   "commit": "efcb4cbac1f3e7a5b108fac03cef7507db11edfa",
+   "tree": "062bc285fba6de38a03a9dd7caa44ae995ea7996",
+   "date": "2026-12-12T14:16:54Z",
+   "what": "Code state named in packages/research/experiments/writer/INDEX.md",
+   "namedIn": [
+    "packages/research/experiments/writer/INDEX.md"
+   ],
+   "submitted": null,
+   "tag": "record/efcb4cb"
+  },
+  {
+   "named": [
+    "1fd9b59"
+   ],
+   "commit": "1fd9b599fa9a983604df242ad2e2476d9411af2c",
+   "tree": "568d3074acd5df7a11bbef15e068eb81a15b60f3",
+   "date": "2026-12-12T14:17:33Z",
+   "what": "Code state named in apps/web/components/EvalsReport.test.tsx",
+   "namedIn": [
+    "apps/web/components/EvalsReport.test.tsx"
+   ],
+   "submitted": null,
+   "tag": "record/1fd9b59"
+  },
+  {
+   "named": [
+    "1b80677"
+   ],
+   "commit": "1b806775128362eafbf1ec4cf4ff4f41c193a3ca",
+   "tree": "707f370db47dc62325ca491437a87d2e95985c84",
+   "date": "2026-12-12T14:25:45Z",
+   "what": "Code state named in packages/research/experiments/writer/INDEX.md",
+   "namedIn": [
+    "packages/research/experiments/writer/INDEX.md"
+   ],
+   "submitted": null,
+   "tag": "record/1b80677"
+  },
+  {
+   "named": [
+    "c751b27"
+   ],
+   "commit": "c751b274b2160d82e521c16f3f88b49280809792",
+   "tree": "0c09253a646f2798b6312c48bcadbdb3e1941d2e",
+   "date": "2026-12-12T14:56:20Z",
+   "what": "Code state named in packages/research/experiments/writer/INDEX.md",
+   "namedIn": [
+    "packages/research/experiments/writer/INDEX.md"
+   ],
+   "submitted": null,
+   "tag": "record/c751b27"
+  },
+  {
+   "named": [
+    "d1ae8f8"
+   ],
+   "commit": "d1ae8f818c5e6a951432cb81cac521b528c73979",
+   "tree": "b362eac5e4985f7072c8c2474718e2f0690a1ebf",
+   "date": "2026-12-12T16:48:00Z",
+   "what": "Code state measured by claim heldout-shipped",
+   "namedIn": [
+    "evals/claims/numbers.json",
+    "evals/src/claims.ts"
+   ],
+   "submitted": null,
+   "tag": "record/d1ae8f8"
+  },
+  {
+   "named": [
+    "c86f44d"
+   ],
+   "commit": "c86f44d4a837d5206635fbb4db0cf5335d09af04",
+   "tree": "6f760ab8b08443a6080ca210eed2cd95c865d581",
+   "date": "2026-12-12T17:11:21Z",
+   "what": "Code state measured by claim retrieval-e21, run e21",
+   "namedIn": [
+    "evals/claims/numbers.json",
+    "evals/runs/e21/code.json",
+    "evals/src/claims.ts"
+   ],
+   "submitted": null,
+   "tag": "record/c86f44d"
+  },
+  {
+   "named": [
+    "6aa8219"
+   ],
+   "commit": "6aa8219e48d0e7ee6f148dc5f76b4a05d121a843",
+   "tree": "20c938ca41e9dae213e4d2c80e954da7bb9bc789",
+   "date": "2026-12-12T17:20:43Z",
+   "what": "Code state named in packages/research/experiments/INDEX.md",
+   "namedIn": [
+    "packages/research/experiments/INDEX.md"
+   ],
+   "submitted": null,
+   "tag": "record/6aa8219"
+  },
+  {
+   "named": [
+    "bcafc5153b1f"
+   ],
+   "commit": "bcafc5153b1fd0aebeff3eb6d95eee6c93711712",
+   "tree": "59805c186f7ad77e8d360a3d52a49c9bf4fc0ad0",
+   "date": "2026-12-12T17:23:07Z",
+   "what": "Code state measured by haiku-chars-per-token.json",
+   "namedIn": [
+    "packages/providers/measurements/haiku-chars-per-token.json"
+   ],
+   "submitted": null,
+   "tag": "record/bcafc51"
+  },
+  {
+   "named": [
+    "bda2740"
+   ],
+   "commit": "bda274064f5398964ddb557745616f3a344f435c",
+   "tree": "b755b913a163caab1d2d9dee605d3d0c00031dc4",
+   "date": "2026-12-12T17:26:45Z",
+   "what": "Code state named in packages/research/experiments/INDEX.md, packages/research/experiments/writer/INDEX.md",
+   "namedIn": [
+    "packages/research/experiments/INDEX.md",
+    "packages/research/experiments/writer/INDEX.md"
+   ],
+   "submitted": null,
+   "tag": "record/bda2740"
+  },
+  {
+   "named": [
+    "1ddd035"
+   ],
+   "commit": "1ddd035ffd71bbe774cc7fc1f0541acd1e556405",
+   "tree": "a801db68915b495d8e9f77f20ca8c7b375d98616",
+   "date": "2026-12-12T17:28:46Z",
+   "what": "Code state named in packages/research/experiments/INDEX.md",
+   "namedIn": [
+    "packages/research/experiments/INDEX.md"
+   ],
+   "submitted": null,
+   "tag": "record/1ddd035"
+  },
+  {
+   "named": [
+    "a36a662",
+    "a36a6627d7ad"
+   ],
+   "commit": "a36a6627d7ad9053f141949212285b899ca722aa",
+   "tree": "49877209e8a1323aef130237048a474fbb44bf50",
+   "date": "2026-12-12T17:29:04Z",
+   "what": "Code state measured by claim writer-w10, run w10",
+   "namedIn": [
+    "evals/claims/numbers.json",
+    "evals/runs/w10/code.json",
+    "evals/src/claims.ts",
+    "packages/research/experiments/writer/INDEX.md"
+   ],
+   "submitted": null,
+   "tag": "record/a36a662"
+  },
+  {
+   "named": [
+    "31c7746"
+   ],
+   "commit": "31c7746873351609c1d2023f524f8babd51ca238",
+   "tree": "aad2e6b6d56924cdc2458c1fefed2888f8e64ff4",
+   "date": "2026-12-12T17:29:04Z",
+   "what": "Code state named in packages/research/experiments/writer/INDEX.md",
+   "namedIn": [
+    "packages/research/experiments/writer/INDEX.md"
+   ],
+   "submitted": null,
+   "tag": "record/31c7746"
+  },
+  {
+   "named": [
+    "e13539a",
+    "e13539a32219"
+   ],
+   "commit": "e13539a3221944ed5320cd33f69e36b12356b6d3",
+   "tree": "5ca74a88368086ea322555cbe802fa36063f2433",
+   "date": "2026-12-12T17:34:09Z",
+   "what": "Code state measured by claim heldout-w10, claim retrieval-e22, run e22, run heldout-w10, the README example output",
+   "namedIn": [
+    "docs/evaluation.md",
+    "evals/claims/numbers.json",
+    "evals/examples/fprjqda6xiuwwwhcocob/README.md",
+    "evals/examples/fprjqda6xiuwwwhcocob/queries.json",
+    "evals/runs/e22/code.json",
+    "evals/runs/heldout-w10/key-rows-check.json",
+    "evals/src/claims.ts",
+    "packages/research/experiments/INDEX.md"
+   ],
+   "submitted": null,
+   "tag": "record/e13539a"
+  },
+  {
+   "named": [
+    "7488d9b2d6a0"
+   ],
+   "commit": "7488d9b2d6a00222027c411e7eed5f5bde0dd39c",
+   "tree": "ce31d69a0ffd83b7281e6ccd6ab55b90d5283be8",
+   "date": "2026-12-12T18:08:14Z",
+   "what": "Code state measured by the README example output",
+   "namedIn": [
+    "evals/examples/fprjqda6xiuwwwhcocob/README.md",
+    "evals/examples/fprjqda6xiuwwwhcocob/queries.json"
+   ],
+   "submitted": null,
+   "tag": "record/7488d9b"
+  },
+  {
+   "named": [
+    "1784ff50c5f8"
+   ],
+   "commit": "1784ff50c5f87fb369e3cac0c0662248560b7feb",
+   "tree": "6008f15df43b2c54eeed3aa24021e3743b6cdb0e",
+   "date": "2026-12-12T18:21:57Z",
+   "what": "Code state measured by anthropic-rate-limits.json",
+   "namedIn": [
+    "packages/providers/measurements/anthropic-rate-limits.json"
+   ],
+   "submitted": null,
+   "tag": "record/1784ff5"
+  }
+ ]
+}

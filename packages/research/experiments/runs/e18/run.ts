@@ -1,7 +1,7 @@
 // E18: one round-1 retrieval per question with deep planned searches (papers 15, web 10, trials 6, patents 9);
 // shallower arms come from cutting each planned search's results to its first N and selecting again on the same
 // plan. Round 2 is left out (arm 'off' with named-study search on). Writes <out>/<stamp>-<Q>-<arm>-r1/retrieval.json
-// for the evals' scorer, and prints landmarks, q41's patents, cost and seconds per arm.
+// for the evaluation's scorer, and prints landmarks, q41's patents, cost and seconds per arm.
 //   node --conditions=source experiments/runs/e18/run.ts experiments/runs/e18
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

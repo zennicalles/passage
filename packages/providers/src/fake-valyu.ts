@@ -1,7 +1,7 @@
 // A stand-in for Valyu's search endpoint, run as a real HTTP server so the tests drive the real valyu-js SDK.
 // It keeps its own list of charges, so a test can prove "each search charged once" from Valyu's side, not ours.
 import { createServer, type IncomingMessage, type Server } from 'node:http';
-import type { AddressInfo } from 'node:net';
+import { listenForFetch } from './listen.ts';
 import { VALYU_MAX_PRICE_PER_RESULT_USD, VALYU_PRICE_PER_RESULT_USD } from './prices.ts';
 
 /** What to do to one request. Several can combine: a delay, then a status. */
@@ -155,8 +155,8 @@ export async function startFakeValyu(options: FakeValyuOptions = {}): Promise<Fa
     });
   });
 
-  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
-  const { port } = server.address() as AddressInfo;
+  // valyu-js calls through axios's http adapter today, which has no port list; a caller using fetch() would.
+  const port = await listenForFetch(server);
   return {
     baseUrl: `http://127.0.0.1:${port}/v1`,
     calls,

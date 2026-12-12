@@ -32,6 +32,36 @@ const rateFigures = (r: Rate) => [String(r.k), String(r.n), ...(r.n ? pct(r.k / 
 const usd = (x: number) => [`$${x.toFixed(2)}`, `$${x.toFixed(3)}`];
 const ratio = (r: Rate) => `${r.k} of ${r.n}`;
 
+/**
+ * Claims whose figures are read from a committed count (or hand read) whose raw runs are not in the repository: each
+ * one's limit says so, and what the figures were read from. Raw runs stay out when they hold sources' passages or
+ * held-out content.
+ */
+const RAW_NOT_HERE: { ids: string[]; note: string }[] = [
+  { ids: ['deployed-run', 'deployed-run-per-task', 'scaling-arithmetic'],
+    note: 'Raw run not in the repository: the task views and ledger steps exported from the deployed service (the views carry sources\' passages). The figures are read from the committed files named in run, which src/run/score-deployed.ts and src/run/scaling-inputs.ts made from them.' },
+  { ids: ['deployed-run-receipts'],
+    note: 'Raw run not in the repository: the ledger steps and provider receipts the reconciliation compared. The figures are read from its committed output, reconcile.txt, and run-info.json.' },
+  { ids: ['deployed-crash'],
+    note: 'Raw run not in the repository: the three tasks\' views and ledger steps. The figures are read from the committed summary.json, which src/run/crash-checks.ts made from them.' },
+  { ids: ['heldout-writer', 'heldout-studies-cited', 'heldout-report-checks', 'heldout-after-table-fix', 'heldout-shipped', 'heldout-w10'],
+    note: 'Raw runs not in the repository: the held-out reports and their saved evidence (held-out content and sources\' passages). The figures are read from the committed counts, readers\' labels and hand reads named in run, made from them by src/writer/heldout-score.ts and src/writer/number-flags.ts.' },
+  { ids: ['writer-number-flags'],
+    note: 'Raw runs not in the repository: the W4c reports and their saved evidence (sources\' passages). The figures are read from the committed number-flags.json, which src/writer/number-flags.ts made from them.' },
+  { ids: ['writer-model-choice'],
+    note: 'Raw runs not in the repository: the E11 reports and their saved evidence (sources\' passages). The code counts are read from the committed code.json, which src/writer/e11.ts made from them.' },
+  { ids: ['writer-w7', 'writer-left-out', 'writer-w8', 'writer-flag-variance', 'writer-w10'],
+    note: 'Raw runs not in the repository: the writer runs and their saved evidence (sources\' passages). The code counts are read from the committed code.json, which src/writer/w7-counts.ts made from them.' },
+  { ids: ['writer-reask-numbers'],
+    note: 'Raw runs not in the repository: the W4 and W4b writer runs (sources\' passages). The figures are read from the committed code.json counted from them.' },
+  { ids: ['retrieval-preprints'],
+    note: 'Raw runs not in the repository: the research package\'s E20 summaries (they hold source titles). The figures are read from the committed code.json, which src/retrieval/e20-counts.ts made from them.' },
+  { ids: ['retrieval-e21', 'retrieval-e22'],
+    note: 'Raw runs not in the repository: the saved runs the replay reads (sources\' passages). The replay script is committed with the research package\'s experiments; the figures are read from the committed code.json, its output at the commit named.' },
+  { ids: ['tuning-e3-e12', 'tuning-e14', 'tuning-e15bc', 'tuning-e10', 'tuning-e16', 'tuning-e18', 'tuning-e19', 'tuning-variance'],
+    note: 'Raw runs not in the repository: the research package\'s run folders (sources\' passages). The figures are read from the committed evals/runs/tuning-recount/rows.json, which src/retrieval/tuning-recount.ts made from them.' },
+];
+
 export function buildClaims(): Claim[] {
   const claims: Claim[] = [];
   const add = (c: Omit<Claim, 'figures'>, figures: string[]) => claims.push({ ...c, figures: [...new Set(figures)] });
@@ -124,7 +154,7 @@ export function buildClaims(): Claim[] {
   if (notDone.length && JSON.stringify(notDoneQs) !== '["q34"]') throw new Error(`deployed-run: the limit names q34 as the one unfinished task, but it was ${notDoneQs.join(', ')}`);
   add({ id: 'deployed-run',
     statement: `One run of ${dep.tasks} tasks on the deployed service: ${dep.outcomes.complete ?? 0} completed and kept ${dep.found} of ${dep.expected} expected studies; ${dep.tasksWithAFailedCheck} failed a code check; $${dep.costUsd.total.toFixed(2)} in all, at most $${dep.costUsd.max.toFixed(2)} a task, median ${Math.round(dep.wallSecs.median)} s`,
-    value: `${dep.found}/${dep.expected}; $${dep.costUsd.total.toFixed(2)}`, run: `evals/runs/deployed-run-1 (task views from GET /tasks/<id>; task list ${dep.taskList})`,
+    value: `${dep.found}/${dep.expected}; $${dep.costUsd.total.toFixed(2)}`, run: 'evals/runs/deployed-run-1 (scores.json, from the task views read by GET /tasks/<id>)',
     countedOn: `${dep.tasks} development questions (tuning set), one task each`, countedBy: 'code',
     limit: `Development questions the pipeline was tuned on, so not a held-out figure; one run each.${notDone.length ? ` The task that did not complete (${notDone.map(([o, n]) => `${n} ${o}`).join(', ')}) is the invented-drug question, which now ends as a completed "nothing found" result.` : ''}` },
   [dep.tasks, dep.outcomes.complete ?? 0, dep.found, dep.expected, dep.tasksWithAFailedCheck, Math.round(dep.wallSecs.median)].map(String)
@@ -138,7 +168,7 @@ export function buildClaims(): Claim[] {
   add({ id: 'deployed-run-per-task',
     statement: `Per task on the same run: $${c.mean.toFixed(3)} mean for a completed task ($${c.min.toFixed(3)} to $${c.max.toFixed(3)}); worker compute $${work.computeUsd.mean.toFixed(4)} mean; `
       + `${st.searchesMean.toFixed(0)} searches and ${st.modelCallsMean.toFixed(1)} model calls mean; ${st.paidCallsRetried} of ${st.paidCalls} paid calls needed a retry`,
-    value: `$${c.mean.toFixed(3)} mean; ${st.paidCallsRetried}/${st.paidCalls} retried`, run: `evals/runs/deployed-run-1 (views, and ledger steps from agents/handoff/evals-deployed/steps.json)`,
+    value: `$${c.mean.toFixed(3)} mean; ${st.paidCallsRetried}/${st.paidCalls} retried`, run: `evals/runs/deployed-run-1 (scores.json, from the task views and the ledger steps exported from the deployed service)`,
     countedOn: `${st.tasks} tasks, one run`, countedBy: 'code',
     limit: 'Development questions, one run, 4 tasks at a time; compute is our estimate from active seconds at the Cloud Run price, not a bill.' },
   [st.tasks, st.paidCalls, st.paidCallsRetried, Math.round(st.searchesMean), Math.round(st.modelCallsMean), st.modelCallsMean.toFixed(1), st.modelCallsMean.toFixed(2)].map(String)
@@ -207,7 +237,7 @@ export function buildClaims(): Claim[] {
   const ratios = ct.samples.map((x) => x.charsPerToken);
   add({ id: 'chars-per-token',
     statement: `The input bound counts ${assumed} characters a token; on ${ratios.length} saved evidence samples Haiku used ${Math.min(...ratios)} to ${Math.max(...ratios)} characters a token`,
-    value: `${assumed} < ${Math.min(...ratios)}`, run: 'packages/providers/measurements/haiku-chars-per-token.json (scripts/count-tokens.mjs, the free token-count endpoint)',
+    value: `${assumed} < ${Math.min(...ratios)}`, run: 'packages/providers/measurements/haiku-chars-per-token.json (packages/providers/scripts/count-tokens.mjs, the free token-count endpoint)',
     countedOn: `${ratios.length} samples of saved Valyu evidence`, countedBy: 'code',
     limit: 'Measured on our saved evidence; text unlike it (dense tables, other scripts) can tokenise differently.' },
   [assumed, ratios.length, Math.min(...ratios), Math.max(...ratios), 3].map(String));
@@ -454,7 +484,7 @@ export function buildClaims(): Claim[] {
     limit: 'Six reports per run. It shows that a single run\'s flag count decides nothing: compare flag counts over repeated runs only.' },
   [w8.B2r1.flags, w8.B2r2.flags, w8.B2r1.flagsNeither, w8.B2r2.flagsNeither, w8.B2r1.reAsked, w8.B2r2.reAsked, w8.B2r1.reports, w8.B2r1.namedCited, w8.B2r2.namedCited, w8.B2r1.namedFound].map(String));
 
-  // E20 and E20b: named-study search also asks preprints (research's experiment; counts from its summaries).
+  // E20 and E20b: named-study search also asks preprints (the research package's experiment; counts from its summaries).
   type E20 = { e20: { questions: string[]; keptFromPreprintSearches: number; netSourcesAdded: number; namedFoundGained: number; expectedKeptChanged: number };
     e20b: { searchesAdded: number; keptFromThem: number; netSourcesAdded: number; lost: number; expectedKeptChanged: number } };
   const e20 = json<E20>('runs/e20/code.json');
@@ -465,7 +495,7 @@ export function buildClaims(): Claim[] {
     limit: 'Tuning questions show no gain: plans that search preprints already reach their famous papers with their own queries. The case for it rests on one live example (LK-99) and a probe. No held-out plan searches preprints.' },
   [e20.e20.keptFromPreprintSearches, e20.e20.netSourcesAdded, e20.e20b.netSourcesAdded, e20.e20.questions.length, e20.e20.namedFoundGained, e20.e20b.searchesAdded, e20.e20b.keptFromThem, e20.e20b.lost].map(String));
 
-  // E21 and E22: the named-study source rules (research's free replays, rerun by evals at the commits named).
+  // E21 and E22: the named-study source rules (the research package's free replays, rerun here at the commits named).
   const e21 = json<{ commit: string; savedRuns: number; pairs: number; decisionsChanged: number }>('runs/e21/code.json');
   add({ id: 'retrieval-e21',
     statement: `Reading titles through markup and never taking a notice for the paper changed ${e21.decisionsChanged} of ${e21.pairs.toLocaleString('en-GB')} title decisions on the ${e21.savedRuns} saved tuning runs`,
@@ -479,7 +509,7 @@ export function buildClaims(): Claim[] {
     limit: 'The totals depend on which saved runs and examples exist when the replay runs: earlier runs of it counted 104 own matches. A registry record of another study whose title names this one is still accepted as its own, and a study given by a bare name cannot be matched to a web copy of its paper.' },
   [e22.labelsChanged, e22.namedStudies, e22.foundToNotFound, e22.notFoundToFound, e22.ownBefore, e22.related, e22.gained, e22.ownAfter, 104].map(String));
 
-  // W10: the writer's side of the own-report rule (the writer's experiment; flags and re-asks recounted by evals).
+  // W10: the report writer's side of the own-report rule (its experiment; flags and re-asks recounted here).
   type W10Arm = { flags: number; flagsNeither: number; flagsName: number; reAsked: number; reports: number };
   const w10 = json<{ firstRun: { old: W10Arm; new: W10Arm }; q5: { old: W10Arm[]; new: W10Arm[] }; ownReportCited: { old: number; new: number; of: number } }>('runs/w10/code.json');
   const mean = (a: W10Arm[]) => a.reduce((n, x) => n + x.flagsNeither, 0) / a.length;
@@ -487,7 +517,7 @@ export function buildClaims(): Claim[] {
   add({ id: 'writer-w10',
     statement: `Giving the writer only a named study's own report as its source (others held as related) kept the studies whose own report a report cites at ${w10.ownReportCited.new} of ${w10.ownReportCited.of} (${w10.ownReportCited.old} before); in the first run, numbers found in no cited passage and not a trial's name went from ${w10.firstRun.old.flagsNeither} to ${w10.firstRun.new.flagsNeither}, re-asked reports from ${w10.firstRun.old.reAsked} to ${w10.firstRun.new.reAsked} of ${w10.firstRun.old.reports}; over four runs an arm on the question where they rose, those flags averaged ${fmt(mean(w10.q5.old))} before and ${fmt(mean(w10.q5.new))} after`,
     value: `own cited ${w10.ownReportCited.old}→${w10.ownReportCited.new} of ${w10.ownReportCited.of}; neither-kind flags ${w10.firstRun.old.flagsNeither}→${w10.firstRun.new.flagsNeither}, then means ${fmt(mean(w10.q5.old))} and ${fmt(mean(w10.q5.new))}`,
-    run: 'evals/runs/w10 (code.json; the writer\'s runs w10 and w10q5 at a36a6627d7ad, flags and re-asks recounted by src/writer/w7-counts.ts)', countedOn: 'the five tuning questions whose writer input the rule changes (Q1, Q2, Q5, Q7, Q11), one run, then Q5 four times an arm; own reports cited is the writer\'s count under the new definition of own report, the flags and re-asks evals\' recount',
+    run: 'evals/runs/w10 (code.json; the W10 experiment runs w10 and w10q5 at a36a6627d7ad, flags and re-asks recounted by src/writer/w7-counts.ts)', countedOn: 'the five tuning questions whose writer input the rule changes (Q1, Q2, Q5, Q7, Q11), one run, then Q5 four times an arm; own reports cited is the report writer\'s own count under the new definition of own report, the flags and re-asks recounted by src/writer/w7-counts.ts',
     countedBy: 'code',
     limit: `Tuning questions. The first run failed its number-flag clause (${w10.firstRun.old.flagsNeither} to ${w10.firstRun.new.flagsNeither}, one more allowed); a repeat on the one question where they rose, under a rule fixed before it, settled it. Four of the five flags were figures the writer worked out, not copied.` },
   [w10.ownReportCited.old, w10.ownReportCited.new, w10.ownReportCited.of, w10.firstRun.old.flagsNeither, w10.firstRun.new.flagsNeither, w10.firstRun.old.reAsked, w10.firstRun.new.reAsked, w10.firstRun.old.reports, fmt(mean(w10.q5.old)), fmt(mean(w10.q5.new))].map(String));
@@ -553,7 +583,7 @@ export function buildClaims(): Claim[] {
   const rel = json<{ passed: boolean; fired: boolean }[]>('runs/reliability.json');
   const passed = rel.filter((r) => r.passed).length;
   add({ id: 'fault-rows', statement: `${passed} of ${rel.length} injected faults ended in their expected outcome`, value: `${passed}/${rel.length}`,
-    run: 'evals/runs/reliability.json (from evals/runs/fault-tests.json)', countedOn: 'one test per fault row, each proving its fault fired', countedBy: 'code',
+    run: 'evals/runs/reliability.json (built from the fault tests\' own output, which the test run writes)', countedOn: 'one test per fault row, each proving its fault fired', countedBy: 'code',
     limit: 'Faults are injected against fakes and the Firestore emulator, not the deployed service.' },
   [String(passed), String(rel.length)]);
 
@@ -565,13 +595,15 @@ export function buildClaims(): Claim[] {
   const perRepeat = (e: string, arm: string) => [...new Set(pick(e, arm).map((r) => r.repeat))].sort().map((k) => sum(pick(e, arm, k), 'found'));
   const both = (e: string, arm: string) => ({ found: sum(pick(e, arm), 'found'), total: sum(pick(e, arm), 'total') });
   const span = (xs: number[]) => (Math.min(...xs) === Math.max(...xs) ? `${xs[0]}` : `${Math.min(...xs)} to ${Math.max(...xs)}`);
+  // E3, E12 and E10 ran at commits that are not in the submitted history (evals/history/commit-map.json lists them).
+  const EARLY_CODE = ' The code these runs used is an early state that is not in the submitted repository.';
   const TUNING_LIMIT = 'Tuning set: the questions these choices were tuned on, so the figures favour the chosen settings; key records and landmark studies named by us before the runs; our scorer.';
   const tuning = (id: string, e: string, statement: string, value: string, countedOn: string, figures: (string | number)[], extra = '') =>
-    add({ id, statement, value, run: `packages/research/experiments/runs/${e} (recounted in evals/runs/tuning-recount)`, countedOn, countedBy: 'code', limit: `${TUNING_LIMIT}${extra}` }, figures.map(String));
+    add({ id, statement, value, run: `evals/runs/tuning-recount (rows.json, recounted from the research package's ${e.toUpperCase()} run folders)`, countedOn, countedBy: 'code', limit: `${TUNING_LIMIT}${extra}` }, figures.map(String));
 
   const e3 = { model: both('e3', 'model'), code: both('e3', 'code'), named: both('e3', 'named'), titles: both('e3', 'titles') };
   tuning('tuning-e3-e12', 'e3', `Key studies kept over two repeats: families chosen by the model ${e3.model.found}, fixed by code ${e3.code.found}, plus named-study search ${e3.named.found}, plus title search ${e3.titles.found}, each of ${e3.named.total}`,
-    `${e3.model.found} / ${e3.code.found} / ${e3.named.found} / ${e3.titles.found} of ${e3.named.total}`, '10 tuning questions × 2 repeats', [e3.model.found, e3.code.found, e3.named.found, e3.titles.found, e3.named.total]);
+    `${e3.model.found} / ${e3.code.found} / ${e3.named.found} / ${e3.titles.found} of ${e3.named.total}`, '10 tuning questions × 2 repeats', [e3.model.found, e3.code.found, e3.named.found, e3.titles.found, e3.named.total], EARLY_CODE);
   const e14 = { a: both('e14', 'named12'), b: both('e14', 'named14') };
   tuning('tuning-e14', 'e14', `The revised named-study search kept ${e14.b.found} of ${e14.b.total} key studies over two repeats, against ${e14.a.found} before`, `${e14.b.found} vs ${e14.a.found} of ${e14.b.total}`,
     '10 tuning questions × 2 repeats, replayed offline from saved searches', [e14.a.found, e14.b.found, e14.b.total], ' Replayed offline from saved searches.');
@@ -582,7 +614,7 @@ export function buildClaims(): Claim[] {
   const e10 = { A: perRepeat('e10', 'A'), B: perRepeat('e10', 'B'), C: perRepeat('e10', 'C') };
   const e10n = sum(pick('e10', 'A', 1), 'total');
   tuning('tuning-e10', 'e10', `Key studies kept per run, of ${e10n}: the fixed pipeline ${span(e10.A)} over ${e10.A.length} repeats, an agent loop with one search tool ${span(e10.B)} over ${e10.B.length}, the model with no search plan ${span(e10.C)} over ${e10.C.length}`,
-    `A ${span(e10.A)}, B ${span(e10.B)}, C ${span(e10.C)} of ${e10n}`, '10 tuning questions, full runs', [...e10.A, ...e10.B, ...e10.C, e10n]);
+    `A ${span(e10.A)}, B ${span(e10.B)}, C ${span(e10.C)} of ${e10n}`, '10 tuning questions, full runs', [...e10.A, ...e10.B, ...e10.C, e10n], EARLY_CODE);
   const q41 = (arm: string) => perRepeat('e16', arm).map((_, i) => sum(pick('e16', arm, i + 1, 'q41'), 'found'));
   const q41n = sum(pick('e16', 'base', 1, 'q41'), 'total');
   tuning('tuning-e16', 'e16', `Patent search by title kept ${span(q41('patents'))} of q41's ${q41n} patents in each repeat, against ${span(q41('base'))} without it`, `${span(q41('patents'))} vs ${span(q41('base'))} of ${q41n}`,
@@ -621,7 +653,11 @@ export function buildClaims(): Claim[] {
     for (const i of u) if (A[x]!.has(i) !== A[y]!.has(i)) vFlips++;
   }
   tuning('tuning-variance', 'e10', `Run to run, the fixed pipeline kept a key study in one repeat but not another ${vFlips} times in ${vPairs} pairwise chances`, `${vFlips} of ${vPairs}`,
-    '10 tuning questions × 3 repeats (arm A), each pair of repeats', [vFlips, vPairs]);
+    '10 tuning questions × 3 repeats (arm A), each pair of repeats', [vFlips, vPairs], EARLY_CODE);
+  for (const c of claims) {
+    const raw = RAW_NOT_HERE.find((r) => r.ids.includes(c.id));
+    if (raw) c.limit = `${c.limit} ${raw.note}`;
+  }
   return claims;
 }
 

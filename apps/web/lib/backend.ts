@@ -18,7 +18,7 @@ function config() {
 }
 
 /**
- * The local layout preview (the /evals page filled with evals' sample numbers) is for checking a design on a
+ * The local layout preview (the /evals page filled with the invented numbers of evals/site/evals.sample.json) is for checking a design on a
  * local run against the fake backend. It is on only when asked for, never on a Vercel production deploy, and
  * only while the backend is on this machine.
  */

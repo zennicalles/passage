@@ -88,7 +88,7 @@ describe('EvalsReport', () => {
 });
 
 describe('named-study search origins', () => {
-  it('says where the improvement\'s finds came from, when evals reports it', () => {
+  it('says where the improvement\'s finds came from, when the site file reports it', () => {
     const site = { ...SAMPLE_SITE, retrieval: { ...SAMPLE_SITE.retrieval!, onOrigins: { found: 20, plan: 9, followUp: 4, onlyOrdinary: 7 } } };
     const out = text(site).replace(/\s+/g, ' ');
     expect(out).toContain('Of the 20 key studies the pipeline with named-study search found, 9 came back from a search by a name the plan gave, 4 from a search by a name the first sources gave, and 7 only from ordinary searches. A study can come back from more than one kind of search, so these need not add up.');

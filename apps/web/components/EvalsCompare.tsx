@@ -10,7 +10,7 @@ type Scores = Harness['rows'][number]['scores'];
 type MetricComparison = Harness['comparisons'][number];
 type Rate = { k: number; n: number; rate: number; range: [number, number] };
 
-/** The words for an empty cell. A row whose figures wait on the final report shape says so (evals' provisional note). */
+/** The words for an empty cell. A row whose figures wait on the final report shape says so (the site file's `provisional` field). */
 export const PENDING_CELL = 'Measured after the report shape is final.';
 const NotRun = ({ pending }: { pending?: boolean }) => <span className="text-faint">{pending ? PENDING_CELL : 'not measured'}</span>;
 
@@ -136,7 +136,7 @@ const PIPELINE: Record<Harness['rows'][number]['pipeline'], string> = {
   fixed: 'fixed pipeline', agent_one_tool: 'agent loop, one tool', agent_many_tools: 'agent loop, several tools', agent_code: 'agent loop, writes code',
 };
 
-/** pending: evals' provisional note for the section is set, so empty cells wait on the final report shape. */
+/** pending: the site file's `provisional` field is set for this section, so empty cells wait on the final report shape. */
 export function HarnessSection({ harness, pending = false }: { harness: Harness; pending?: boolean }) {
   const name = (id: string) => harness.rows.find((r) => r.id === id)?.label ?? id;
   return (

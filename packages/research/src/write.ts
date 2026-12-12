@@ -125,7 +125,7 @@ export function writerInput(
       .filter((s) => s.passages.length);
   // Trim order: a trial's linked papers first, all their passages, so a trial's own results survive the input
   // cap before reviews that quote them; then every other source by byPriority (each source's first passages first),
-  // blogs last. byPriority itself is research's and is left as it is.
+  // blogs last. byPriority itself belongs to the retrieval side and is left as it is.
   const linked = allSources.filter((s) => !isBlog(s) && tierOf(s) === 'trial_linked_paper');
   // Then the sources of the studies the task searched for by name, all their passages, so a study's result is not cut
   // while first passages of unrelated sources stay. A found study's own reports come first (records and papers before
@@ -396,7 +396,7 @@ export interface Evidence {
   searches?: SearchRecord[];
   /** When retrieval ended (ISO time). Without it, the time writing starts. */
   searchedAt?: string;
-  /** The studies the system set out to find, with research's statuses; writing marks the cited ones. */
+  /** The studies the system set out to find, with the retrieval side's statuses; writing marks the cited ones. */
   namedStudies?: NamedStudy[];
   /** Every search ran and nothing was kept; the report is written by code with no writer call. */
   noEvidence?: true;

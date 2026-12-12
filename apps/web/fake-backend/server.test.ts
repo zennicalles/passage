@@ -1,6 +1,6 @@
-import type { AddressInfo } from 'node:net';
 import type { Server } from 'node:http';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { isBlockedPort, listenForFetch } from '../tests/listen.ts';
 import { createFakeBackend, loadExamples } from './server.ts';
 
 const KEY = 'test-key';
@@ -9,12 +9,9 @@ let clock = 0;
 let server: Server;
 let base: string;
 
-function start(extra: Partial<Parameters<typeof createFakeBackend>[0]> = {}) {
+async function start(extra: Partial<Parameters<typeof createFakeBackend>[0]> = {}) {
   server = createFakeBackend({ apiKey: KEY, tickMs: TICK, allowSimulatedFailures: true, now: () => clock, ...extra });
-  return new Promise<void>((resolve) => server.listen(0, () => {
-    base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
-    resolve();
-  }));
+  base = `http://127.0.0.1:${await listenForFetch(server)}`;
 }
 
 const auth = { authorization: `Bearer ${KEY}`, 'content-type': 'application/json' };
@@ -131,8 +128,7 @@ describe('finished examples', () => {
   it('serves the real PCSK9 example unchanged, with an ETag, and lists it by id', async () => {
     const examples = loadExamples();
     const server = createFakeBackend({ apiKey: 'k', tickMs: 1000, allowSimulatedFailures: true, examples });
-    await new Promise<void>((resolve) => server.listen(0, resolve));
-    const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+    const base = `http://127.0.0.1:${await listenForFetch(server)}`;
     const auth = { authorization: 'Bearer k' };
     try {
       const one = await fetch(`${base}/tasks/sample-pcsk9`, { headers: auth });
@@ -144,6 +140,26 @@ describe('finished examples', () => {
       expect(list.tasks).toEqual([expect.objectContaining({ id: 'sample-pcsk9', status: 'completed' })]);
     } finally {
       server.close();
+    }
+  });
+});
+
+describe('test server port', () => {
+  it('knows the ports fetch refuses', () => {
+    for (const port of [1719, 1720, 1723, 2049, 3659, 4045, 5060, 5061, 6000, 6566, 6665, 6669, 6697, 10080]) expect(isBlockedPort(port)).toBe(true);
+    for (const port of [3000, 8787, 49152, 65535]) expect(isBlockedPort(port)).toBe(false);
+  });
+
+  it('closes a port fetch would refuse and listens again on another', async () => {
+    const own = createFakeBackend({ apiKey: KEY, tickMs: TICK, allowSimulatedFailures: true });
+    const seen: number[] = [];
+    try {
+      const port = await listenForFetch(own, 20, (p) => { seen.push(p); return seen.length === 1; });
+      expect(seen).toHaveLength(2);
+      expect(port).toBe(seen[1]);
+      expect((await fetch(`http://127.0.0.1:${port}/health`)).status).toBe(200);
+    } finally {
+      await new Promise<void>((resolve) => own.close(() => resolve()));
     }
   });
 });

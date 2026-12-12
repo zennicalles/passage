@@ -142,8 +142,8 @@ export function createValyuClient(config: ValyuClientConfig): ValyuClient {
 
   async function oneAttempt(query: string, options: ValyuSearchOptions, signal: AbortSignal) {
     const call = valyu.search(query, { ...options, maxPrice: options.maxPrice ?? maxPriceFor(options) });
-    // A second timer in case a slow body outlives axios's own timeout. An abort leaves the request running; the
-    // engine then counts it as possibly charged.
+    // A second timer in case a slow body outlives axios's own timeout. An abort leaves the request running; runStep
+    // then counts it as possibly charged.
     let timer: NodeJS.Timeout | undefined;
     // The listener goes when the attempt ends, so the task's signal does not collect one per search.
     const done = new AbortController();

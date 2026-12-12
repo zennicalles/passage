@@ -1,6 +1,6 @@
 // For every replay or measurement: name the commit the result came from, and refuse to run on uncommitted code.
-// Several people (and sessions) share one working folder, so a run can pick up someone else's unsaved change and
-// report it as the committed code's result. Call commitGuard() first and write its `label` into the result.
+// A working folder can hold changes that are not committed yet, so a run can pick up an unsaved change and report
+// it as the committed code's result. Call commitGuard() first and write its `label` into the result.
 //
 //   const { label } = commitGuard({ ignore: ['packages/research/experiments/runs/e22'] });   // your own outputs
 //   const { label } = commitGuard({ paths: ['packages/research/fixtures', 'packages/research/src/prompts.ts'] });

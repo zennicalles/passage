@@ -1,5 +1,5 @@
 {
- "about": "Round-1 searches built from saved-plans.json by test-support/default-path.ts, recorded before the not-kept studyTitles option was removed (13 Dec 2026). Q3, Q4 and Q9 re-recorded for E20 (named studies also searched in preprints when the plan searches preprints); every other plan unchanged.",
+ "about": "Round-1 searches built from saved-plans.json by test-support/default-path.ts, recorded before the not-kept studyTitles option was removed (12 Dec 2026). Q3, Q4 and Q9 re-recorded when named studies were also searched in preprints when the plan searches preprints; every other plan unchanged.",
  "searches": {
   "Q1": {
    "off": [

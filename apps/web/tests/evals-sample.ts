@@ -1,4 +1,4 @@
-// A filled-in site file for tests only: evals' own sample (invented numbers) plus a retrieval section, so every
+// A filled-in site file for tests only: evals/site/evals.sample.json (invented numbers) plus a retrieval section, so every
 // section of the page renders. Never shown as a result.
 import { EvalsSite } from 'evals/site';
 import sample from '../../../evals/site/evals.sample.json';

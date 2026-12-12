@@ -204,7 +204,7 @@ export function createStore(db: Firestore, config: StoreConfig) {
       const day = await readDay(tx, task.day);
       const lines = await readStepLines(tx, taskId);
       writeFailed(tx, task, day, { reason: 'timeout', computeUsd: 0, activeMsDelta: 0 }, lines);
-    });
+    }, { name: 'repair stale task' });
   }
 
   /** Tasks past their wall clock that nobody has read since: failed now, so their caps go back to the day. */
@@ -268,7 +268,7 @@ export function createStore(db: Firestore, config: StoreConfig) {
       tx.create(taskRef(id), task);
       tx.set(dayRef(day), { reservedUsd: dayDoc.reservedUsd + config.taskCapUsd, spentUsd: dayDoc.spentUsd, tasks: dayDoc.tasks + 1 });
       return { kind: 'created', task: toSummary(task) };
-    });
+    }, { name: 'create task' });
   }
 
   return {
@@ -340,7 +340,7 @@ export function createStore(db: Firestore, config: StoreConfig) {
         };
         tx.update(taskRef(taskId), update);
         return { kind: 'claimed', generation, task: { ...task, ...update } };
-      });
+      }, { name: 'claim' });
     },
 
     /** Every 30 s while working: extend the lease and record the time used. Throws LeaseLost if taken over. */
@@ -352,7 +352,7 @@ export function createStore(db: Firestore, config: StoreConfig) {
         const activeMs = task.activeMs + activeMsDelta;
         tx.update(taskRef(taskId), { 'lease.expiresAt': Timestamp.fromMillis(now() + config.leaseMs), activeMs });
         return { activeMs };
-      }));
+      }, { name: 'heartbeat' }));
     },
 
     /** On SIGTERM: give the lease up at once so the queue's retry can claim it without waiting it out. */
@@ -361,14 +361,14 @@ export function createStore(db: Firestore, config: StoreConfig) {
         const task = (await tx.get(taskRef(taskId))).data();
         if (!task || isFinal(task) || task.lease.generation !== generation) return;
         tx.update(taskRef(taskId), { 'lease.expiresAt': null, activeMs: task.activeMs + activeMsDelta });
-      }));
+      }, { name: 'release lease' }));
     },
 
     async updateProgress(taskId: string, generation: number, change: (p: Progress) => Progress): Promise<void> {
       await withTaskLock(taskId, () => transaction(db, taskId, async (tx) => {
         const task = await readOwned(tx, taskId, generation);
         tx.update(taskRef(taskId), { progress: change(task.progress), version: task.version + 1 });
-      }));
+      }, { name: 'update progress' }));
     },
 
     /** The final commit: result + completed + lease released + day settled, all or nothing. */
@@ -395,7 +395,7 @@ export function createStore(db: Firestore, config: StoreConfig) {
           progress: { ...task.progress, stage: 'done', message: DONE_MESSAGE[finish.outcome] },
         });
         settleDay(tx, task, day, budget);
-      }));
+      }, { name: 'finish' }));
     },
 
     async fail(taskId: string, generation: number, fail: Fail): Promise<void> {
@@ -404,7 +404,7 @@ export function createStore(db: Firestore, config: StoreConfig) {
         const day = await readDay(tx, task.day);
         const lines = await readStepLines(tx, taskId);
         writeFailed(tx, task, day, fail, lines);
-      }));
+      }, { name: 'fail' }));
     },
 
     async readTaskDoc(taskId: string): Promise<TaskDoc | undefined> {

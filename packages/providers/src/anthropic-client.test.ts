@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import { join } from 'node:path';
-import type { AddressInfo } from 'node:net';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { ProviderFailure, type ModelRequest } from '@research-service/shared';
+import { listenForFetch } from './listen.ts';
 import { meterScope } from './metering.ts';
 import { ANTHROPIC_MODEL, anthropicSchemaProblems, createAnthropicClient, haikuCostUsd, haikuInputTokensBound, haikuWorstCaseUsd, HAIKU_CHARS_PER_TOKEN, MODEL_PRICING, modelPricing, modelWorstCaseUsd } from './anthropic-client.ts';
 import type { Clock } from './pacer.ts';
@@ -29,8 +29,8 @@ beforeEach(async () => {
       res.writeHead(reply.status, { 'content-type': 'application/json', ...reply.headers }).end(JSON.stringify(reply.body));
     });
   });
-  await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
-  baseURL = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+  // The SDK calls with fetch(), which refuses some ports a free-port request can return.
+  baseURL = `http://127.0.0.1:${await listenForFetch(server)}`;
 });
 afterEach(async () => {
   server.closeAllConnections();

@@ -63,7 +63,7 @@ export interface RenderInput {
   subheadings?: Record<string, string>;
   /** Render the first paragraph in bold: it is the report's headline. */
   boldFirst?: boolean;
-  /** The studies the system set out to find (research's statuses); a found one the report cites becomes found_cited. */
+  /** The studies the system set out to find (the retrieval side's statuses); a found one the report cites becomes found_cited. */
   namedStudies?: NamedStudy[];
 }
 

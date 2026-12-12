@@ -1,6 +1,6 @@
 /* eslint-disable no-console -- a command-line script: its printed lines are the point */
 // E14 offline: re-run select on the E12 runs' saved Valyu responses, without and with the named-study exemption.
-// Writes <out>/<time>-<Qn>-named12-r<k>/retrieval.json and ...-named14-r<k>/retrieval.json for the evals' scorer. $0.
+// Writes <out>/<time>-<Qn>-named12-r<k>/retrieval.json and ...-named14-r<k>/retrieval.json for the evaluation's scorer. $0.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { selectSources } from '../../../src/select.ts';

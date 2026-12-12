@@ -1,4 +1,4 @@
-// Local design preview only: the /evals layout filled with evals' sample file, whose numbers are invented.
+// Local design preview only: the /evals layout filled with evals/site/evals.sample.json, whose numbers are invented.
 // Not found unless DESIGN_PREVIEW=1 against a local backend, so it can never be served from Vercel.
 import { notFound } from 'next/navigation';
 import { EvalsSite } from 'evals/site';

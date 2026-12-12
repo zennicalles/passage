@@ -76,7 +76,8 @@ describe('the gaps section, with its subsections', () => {
 });
 
 describe('Valyu placeholder values ("N/A")', () => {
-  // From the 20-task run on 32c75a6: 41 trial cards had resultsFirstPosted "N/A", 29 had acronym "N/A".
+  // Registry records often hold "N/A" in these fields: in one run of 20 questions, 41 trial cards had
+  // resultsFirstPosted "N/A" and 29 had acronym "N/A".
   const naTrial = {
     id: 'S1', url: 'https://clinicaltrials.gov/study/NCT06741553', source: 'valyu/valyu-clinical-trials',
     title: "N/A: Prospective Cohort Study of Patients With Early Alzheimer's Disease Treated With Lecanemab",
@@ -92,7 +93,7 @@ describe('Valyu placeholder values ("N/A")', () => {
   });
 });
 
-describe('real-run details (20-task run, 13 Dec)', () => {
+describe('details seen in real runs', () => {
   const src = (id: string, card: Record<string, unknown>, title = 't') => ({
     id, url: 'https://x.org', source: 's', title, passages: [{ id: `P${id.slice(1)}`, sourceId: id, order: 0, text: 'x' }], card,
   });

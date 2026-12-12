@@ -42,7 +42,7 @@ describe('noEvidenceReport: nothing found', () => {
     expect(r.report.asOf).toBeUndefined();
   });
 
-  it('writeReport returns it with no writer call when research found no evidence', async () => {
+  it('writeReport returns it with no writer call when retrieval found no evidence', async () => {
     const never = { generate: () => Promise.reject(new Error('the writer must not be called')), worstCaseUsd: () => 0 };
     const ctx = { options: {}, model: never } as unknown as PipelineContext;
     const records = searches.map((x, i) => ({ ...x, id: `search-1-0${i}`, round: 1 as const, query: 'q', includedSources: [] }));

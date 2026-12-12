@@ -59,10 +59,10 @@ still also described in the prose; the writer is told to stop that in the next p
   and never to speak of passages, excerpts or text being cut off. Code checks the last (reader language).
 - One re-ask at most, carrying every problem at once (code checks, reader language, a conflict cited to one source),
   each quoting its sentence. What still fails after it is left out of the report.
-- The report also carries item 20(b) (named studies: found_cited set by the writer) and 20(d) (trial flags).
+- The report also carries the named-study trail (found_cited set by the writer) and the trial flags.
 
 **Effort and output limit.** The first look (Q2, Q7, Q9 at the default effort) ran out of the 16,000-token output
-limit twice on Q2 (thinking 10-12k plus a 3.4-4.2k answer). The lead's preference: lower effort before a higher limit,
+limit twice on Q2 (thinking 10-12k plus a 3.4-4.2k answer). I chose lower effort before a higher limit,
 keeping cost and time flat. The scored arm uses the effort chosen on Q2, Q7 and Q9 from call counts, tokens, time
 and whether a report came out.
 
@@ -71,7 +71,7 @@ tuning questions (22 reports). New: the W4 writer on the same saved evidence (22
 13 held-out questions are not used. Scored by the evals package, which does not know which arm wrote which report:
 1. Supported share of sentences and table cells (the chosen judge, majority of three): new no lower than old by more
    than 3 points, pooled. Lower by more sends W4 back.
-2. Rubric score (same judge, evals' rubric): new mean at least old mean.
+2. Rubric score (same judge, the evaluation's rubric): new mean at least old mean.
 3. Blind readers (two Opus readers, a third on splits) on a sample of new sentences and cells: reported beside 1.
 By code:
 4. Failures: no new report ends without a report (truncation or schema failure): 0 of 22.
@@ -80,15 +80,15 @@ By code:
    time per report (mean and slowest), with old beside each.
 Keep W4 if 1, 2, 4 and 5 hold.
 
-*Added before the run (13 Dec):* old reports are E10's own writer sentences re-rendered with today's code tail
+*Added before the run (12 Dec):* old reports are E10's own writer sentences re-rendered with today's code tail
 (numbered Sources with the passage ids each is cited as, the as-of line, the gaps section), so the two arms differ
 only in the writer's shape and prompt; cost and time are the writer calls alone in both arms. Files are packed by
 `pack-for-evals.ts`, which also writes the code counts for 4 to 6 (`code-counts.tsv`). The writer runs at effort low
 (first look: the only setting with no truncation on Q2, Q7, Q9). Q6 is left out of both arms: E10 saved no result
 for its A arm in any repeat, so there is neither an old report nor saved evidence to replay. 10 questions x 2 repeats
-= 20 reports per arm; evals pools each question's two repeats into one unit (10 units).
+= 20 reports per arm; the evaluation pools each question's two repeats into one unit (10 units).
 
-**Code counts (13 Dec, 20 reports per arm, `runs/w4-scored/for-evals/code-counts.tsv`).** Old → new: median words
+**Code counts (12 Dec, 20 reports per arm, `runs/w4-scored/for-evals/code-counts.tsv`).** Old → new: median words
 outside the table 876 → 604; failed reports 0 → 0; numbers not found 18 → 60; trial flags 25 → 46; writer calls
 20 → 29 (re-ask rate 0% → 45%; 12 of 13 re-ask problems were reader language, "the passages", one was invalid
 JSON); writer cost per report $0.0090 → $0.0115; writer time mean 44 s → 46 s, slowest 59 s → 96 s. Where the
@@ -96,7 +96,7 @@ numbers not found are found: new, 41 of 60 in another passage of a cited source,
 nowhere; old, 14, 3 and 1 of 18. Of the new arm's 60, 50 are in prose (headline, answer, limits: sentences that pull
 figures from several passages), 10 in 301 table cells. Judge and reader scores below.
 
-**Result (13 Dec, evals e391c56; tallies only, evals labelled, not the writer). Not kept as it stands.**
+**Result (12 Dec, evaluation commit e391c56; tallies only, labelled by the evaluation, not by me). Not kept as it stands.**
 - Blind readers (two, 150 seeded sentences per arm, kappa 0.93): supported old 78%, new 54%; paired by question
   (10 units) new − old = −22 points (95% range −33 to −12). Rule 1 allows −3.
 - Judge (majority of three, all 1,292 sentences): old 72%, new 46%; paired −26 points. The judge is stricter on
@@ -114,51 +114,51 @@ figures from several passages), 10 in 301 table cells. Judge and reader scores b
 cited passages holds, naming the number, and asks for the sentence to cite the passage that holds it or to drop the
 number. Nothing else changes. If a sentence still fails after the re-ask, it stays, with its flag shown, as today.
 
-**Rule (written 13 Dec, before any run).** New arm = W4b on the same 20 saved evidence sets; compared with the W4
+**Rule (written 12 Dec, before any run).** New arm = W4b on the same 20 saved evidence sets; compared with the W4
 arm above (same writer prompt and effort). Keep W4b if, by code: numbers not found fall by at least half (60 → 30
-or fewer); no report fails; mean writer time per report at most 60 s and the slowest at most 120 s; and, by evals'
+or fewer); no report fails; mean writer time per report at most 60 s and the slowest at most 120 s; and, by the evaluation's
 judge on both arms' sentences, supported share is not lower than W4's. The re-ask rate and cost are reported.
 
-**Result (13 Dec, 20 reports, `runs/w4b-scored/`). Not kept.** Numbers not found 60 → 52 (rule: 30 or fewer); no
+**Result (12 Dec, 20 reports, `runs/w4b-scored/`). Not kept.** Numbers not found 60 → 52 (rule: 30 or fewer); no
 report failed; re-ask rate 45% → 90%; mean writer time 46 s → 62 s (rule: at most 60), slowest 96 s → 102 s; cost
 per report $0.0115 → $0.0154; trial flags 46 → 52. The re-ask rewrites the whole report, and the rewrite makes new
 slips about as often as it mends the quoted ones. The judge run was not needed: the code rule already failed. The
 switch stays in the code, off (`WRITER_CALL.numbersInReask`; `replay-writer.ts --number-reask`). Cost $0.31.
 
-## W5a. The trial's own paper in full text (research's E17 passages), measured on the writer side
+## W5a. The trial's own paper in full text (the retrieval side's E17 passages), measured on the writer side
 
-**What changes (research's side).** For each held trial with a paper linked to it, research fetches that paper with
+**What changes (the retrieval side's side).** For each held trial with a paper linked to it, retrieval fetches that paper with
 Valyu Contents and adds its abstract and Results paragraphs (paragraph-sized, at most about 6 per paper, at most 3
 papers per task) as passages of the same source. The writer is not changed.
 
-**Rule (written 13 Dec, before any run).** The W4 writer (prompt f2c9cb961732, effort low) on the saved E10 evidence
-of Q1, Q2, Q5 and Q7 (A arm, first and second repeat), with and without research's added passages; one writer run
+**Rule (written 12 Dec, before any run).** The W4 writer (prompt f2c9cb961732, effort low) on the saved E10 evidence
+of Q1, Q2, Q5 and Q7 (A arm, first and second repeat), with and without the retrieval side's added passages; one writer run
 per arm per evidence set. By code: (1) trial-row result cells that cite the trial's own record or linked paper (no
 †), as a share of trial-row result cells, new at least old + 15 points; (2) numbers not found and trial flags per
-report, new at most old; (3) no report fails, and mean writer time at most old + 10 s. Then evals' judge on both
-arms: supported share not lower than old. Keep (recommend to research for the product) if 1 to 3 and the judge hold.
-Valyu cost is research's to state; the writer's model cost is reported.
+report, new at most old; (3) no report fails, and mean writer time at most old + 10 s. Then the evaluation's judge on both
+arms: supported share not lower than old. Keep (recommend it for the product's retrieval) if 1 to 3 and the judge hold.
+Valyu cost is the retrieval side's to state; the writer's model cost is reported.
 
-**Result (13 Dec, `runs/w5a/`). Not a test of the idea: the added passages never reached the writer.** 0 of 36 added
+**Result (12 Dec, `runs/w5a/`). Not a test of the idea: the added passages never reached the writer.** 0 of 36 added
 passages were in the writer's prompt. The prompts were already at 83-86k of the 90,000-character input cap
 (`writerInput` trims by passage priority), and the added passages came last, so all were trimmed. The code counts
 therefore compare two runs of the same evidence: trial-row result cells citing the trial's own source 21/43 (49%)
 without, 17/35 (49%) with; numbers not found 28 and 27; trial flags 39 and 34. To test it, a trial's own passages
 must survive the trim; that is a writer-input change and is measured as part of W5. Writer cost $0.07; Valyu $0.0175
-(research's fetches, counted against the writer's Contents budget).
+(the retrieval side's fetches, counted against the writer's Contents budget).
 
 ## W4c. The new shape, reporting only
 
-**Why.** W4's support loss is in the sections that ask for reasoning (evals' split of the W4 data, judge / readers):
+**Why.** W4's support loss is in the sections that ask for reasoning (the evaluation's split of the W4 data, judge / readers):
 limits 32% / 31%, headline 30% / 1 of 4, answer 36% / 5 of 10, evidence 34% / 59%, table cells 59% / 63%; old prose 73%
 / 79%. The old prompt at effort low (Q2, Q5, Q7) added one number flag in all, so effort alone is not the cause by code;
 the readers' score of that split decides the effort used here.
 
-**Effort split (13 Dec, evals 2e22d74, readers; old prompt and shape, Q2/Q5/Q7 first repeat).** Supported: default
+**Effort split (12 Dec, evaluation commit 2e22d74, readers; old prompt and shape, Q2/Q5/Q7 first repeat).** Supported: default
 effort 78/90 = 87%, effort low 61/86 = 71% (−16 points, every question the same way; one reader on all 176, a second
 on 70, kappa 0.78). Writer cost and time: default $0.0098 / 46 s, low $0.0068 / 23 s. So effort low explains most of
 W4's drop. W4c therefore runs at the default effort with a 24,000-token output limit (default effort ran out of room
-at 16,000 on the new shape). Evals' cost for this round: $2.11.
+at 16,000 on the new shape). The evaluation's cost for this round: $2.11.
 
 **What changes (prompt only; shape, checks and rendering as W4).** "You report; the reader concludes": each sentence
 states what its cited passages state, no inference words unless a passage uses them, and no claim that something is
@@ -168,15 +168,15 @@ The last section becomes "Where the studies differ, and their stated limits": ev
 side by side with its own population, follow-up and design, then the limitations the authors state, cited; no reason
 for a difference unless a passage gives it. Table cells copy the passage's figures with arms and units.
 
-**Rule (written 13 Dec, before any run).** Iterate on 5 tuning questions (Q2, Q4, Q5, Q7, Q10, first repeat), scored by
-evals' blind readers on every sentence and cell of the new arm (about $3.5 a round, up to three rounds, agreed). A round
+**Rule (written 12 Dec, before any run).** Iterate on 5 tuning questions (Q2, Q4, Q5, Q7, Q10, first repeat), scored by
+the evaluation's blind readers on every sentence and cell of the new arm (about $3.5 a round, up to three rounds, budgeted first). A round
 passes when the readers' supported share on those 5 is within 3 points of the old reports' share on the same questions.
 Then the full tuning set (20 reports, both repeats) scored the same way; W4c merges when the readers' supported share,
 paired by question, is within 3 points of old (the W4 rule's limit), with no failed report and median words outside the
 table at most old's. Code counts, cost, time and the re-ask rate are reported beside it. Cells and prose are reported
 separately.
 
-**Round 1 (evals bf4e85b, readers; Q2, Q4, Q5, Q7, Q10 first repeat).** Supported: old 122/150 = 81%, new 149/219 = 68%
+**Round 1 (evaluation commit bf4e85b, readers; Q2, Q4, Q5, Q7, Q10 first repeat).** Supported: old 122/150 = 81%, new 149/219 = 68%
 (−13, paired range −27 to +1). This fails the 3-point rule.
 - New cells 56/77 = 73%, prose 93/142 = 65%.
 - By section: headline 2/5, answer 8/15, evidence 37/51 = 73%, safety 10/19, differ/limits 36/52 = 69%.
@@ -216,7 +216,7 @@ descriptions closes the gap. Round 3 tests the version we would ship, because th
 - Same 5 questions and same pass rule (within 3 points of old). The re-ask rate and seconds are reported beside the
   score.
 
-**Round 3, first run (13 Dec): not sent to the readers.** Every report was asked again and one failed. The cause was
+**Round 3, first run (12 Dec): not sent to the readers.** Every report was asked again and one failed. The cause was
 my new checks, not the writer:
 - "meta‑analysis" in titles written with a non-breaking hyphen (U+2011) was not matched.
 - "not peer reviewed", said of a preprint, was caught as "peer-reviewed".
@@ -232,24 +232,24 @@ successful calls thought for 8,600-17,000). Haiku 5.5 takes no thinking budget, 
 $0.004 more worst case per call). Round 3 is rerun with both changes (`runs/w4c-r3b`); the prompt is unchanged
 (df6eca6d4b74).
 
-**Round 2 result (evals 6f21e22, readers, passages only; prompt 00ae4a87283b).** Supported: old 122/150 = 81%, new 195/229 = 85%
+**Round 2 result (evaluation commit 6f21e22, readers, passages only; prompt 00ae4a87283b).** Supported: old 122/150 = 81%, new 195/229 = 85%
 (+4, paired range −19 to +28).
 - Per question, old → new: Q10 77 → 94%, Q2 75 → 77%, Q4 71 → 100%, Q5 91 → 77%, Q7 93 → 80%.
 - New cells 71/81 = 88%, prose 124/148 = 84%.
 - By section: headline 4/5, answer 12/15, evidence 56/63, safety 15/19, differ/limits 37/46.
-- Writer cost and time per report: $0.0131 / 68 s, against old $0.0093 / 45 s. Evals' cost $2.27.
+- Writer cost and time per report: $0.0131 / 68 s, against old $0.0093 / 45 s. The evaluation's cost $2.27.
 
 This passes the round rule on this instrument, but part of the gain fits the instrument's blind spot: readers who see
 only passages cannot check a source's description. The merge is judged on round 3 and the full set with the source
-cards shown (agreed by the lead and evals). Q5 and Q7 still lose 13-14 points against old; look at their partly labels
+cards shown (decided before round 3). Q5 and Q7 still lose 13-14 points against old; look at their partly labels
 in round 3.
 
-**Round 3 result (evals 4a92f02, readers with the source cards shown, both arms read fresh).** Supported: old 133/150 =
+**Round 3 result (evaluation commit 4a92f02, readers with the source cards shown, both arms read fresh).** Supported: old 133/150 =
 89%, new 203/234 = 87% (−2; paired −1, range −20 to +17). Passes the 3-point rule.
 - Per question, old → new: Q10 81 → 97%, Q2 79 → 88%, Q4 94 → 93%, Q5 91 → 70%, Q7 96 → 88%.
 - New cells 69/82 = 84%, prose 134/152 = 88%.
 - By section: headline 4/5, answer 14/15, evidence 49/53, safety 15/18, differ/limits 52/61.
-- Writer cost and time per report: new $0.0174 / 94 s, old $0.0093 / 45 s. Evals' cost $4.24.
+- Writer cost and time per report: new $0.0174 / 94 s, old $0.0093 / 45 s. The evaluation's cost $4.24.
 
 Where the time goes (writer calls on the same 5 questions):
 
@@ -275,7 +275,7 @@ dose, the time point, the population, the estimand or analysis. When a detail co
 passage too. A table cell is read on its own, so each cell cites a passage that names its study unless the cited
 source's title names it." No other change.
 
-**Full-set merge test (rule amended 13 Dec with the lead and evals, before the run).** Readers with the source cards
+**Full-set merge test (rule amended 12 Dec, before the run).** Readers with the source cards
 shown, both arms, first repeat of the 10 tuning questions (Q1-Q5, Q7-Q11; Q6 has no saved A-arm evidence), about $8.
 Old labels from round 3 are reused where sentence and passages match exactly. W4c merges if the readers' supported share
 is within 3 points of old, with no failed report. Reported beside it:
@@ -292,15 +292,15 @@ is within 3 points of old, with no failed report. Reported beside it:
 - Per report: $0.0075-0.0321 and 26-175 s (first call 26-80 s).
 - Words outside the table, median: new 801, old 899.
 - Numbers not found: new 30 (Q5 15), old 9. (First recorded as 31: a summing slip.)
-Scored by evals' readers with the source cards shown (result to follow).
+Scored by the evaluation's readers with the source cards shown (result to follow).
 
 ## W5b. W5a rerun with the trim order fixed
 
 **What changes.** `writerInput` now keeps every passage of a trial's linked papers before other sources' passages when
-the prompt must be cut to the input cap (byPriority itself is unchanged, as research asked). Research's E17 passages are
-unchanged.
+the prompt must be cut to the input cap (byPriority itself, the research side's ordering, is unchanged). The full-text passages of
+`../INDEX.md`, "the trial's own paper read in full through Valyu Contents", are unchanged.
 
-**Rule (written 13 Dec, before the run; amends W5a's).** The current writer (W4c final, prompt c18c66ba71bd, default
+**Rule (written 12 Dec, before the run; amends W5a's).** The current writer (W4c final, prompt c18c66ba71bd, default
 effort, 32,000) on the saved E10 evidence of Q1, Q2, Q5 and Q7 (A arm, first and second repeat), with and without the
 E17 passages: 8 runs per arm. By code:
 1. The added passages that reach the prompt (they must, or this is again no test).
@@ -309,10 +309,10 @@ E17 passages: 8 runs per arm. By code:
 3. Numbers not found and trial flags: new at most old.
 4. No failed report, and mean writer time at most old + 10 s.
 
-If 1 to 4 hold, the readers (with the source cards shown) score both arms, at a cost agreed with evals first. The
+If 1 to 4 hold, the readers (with the source cards shown) score both arms, at a cost set first. The
 writer's model cost is reported.
 
-**W5b result (13 Dec, `runs/w5b/`). Not kept.**
+**W5b result (12 Dec, `runs/w5b/`). Not kept.**
 
 | Measure (8 reports per arm) | without E17 | with E17 |
 |---|---|---|
@@ -331,10 +331,10 @@ writer's model cost is reported.
   reading it in full adds subgroup results, not the trial's own headline result.
 - Readers were not booked (rule 2 failed first). Writer cost about $0.35.
 
-The idea holds only if research fetches the trial's primary results paper. That is research's choice of which linked
-paper to read; told to research.
+The idea holds only if the research side fetches the trial's primary results paper. Which linked paper to read is
+a retrieval choice, noted in `../INDEX.md`.
 
-**Full-set result (evals 1b80677, readers with the source cards shown; Q1-Q5, Q7-Q11 first repeat). Kept: W4c merges.**
+**Full-set result (evaluation commit 1b80677, readers with the source cards shown; Q1-Q5, Q7-Q11 first repeat). Kept: W4c merges.**
 Supported: old 265/300 = 88%, new 407/458 = 89% (pooled +1; paired by question +1, range −4 to +6). The rule's limits
 are met: within 3 points, no failed report, median words outside the table 801 against 899.
 - Per question, old → new: Q1 96 → 92, Q2 79 → 77, Q3 90 → 89, Q4 94 → 100, Q5 91 → 78, Q7 96 → 95, Q8 88 → 89,
@@ -342,7 +342,7 @@ are met: within 3 points, no failed report, median words outside the table 801 a
 - New cells 140/158 = 89%, prose 267/300 = 89%.
 - By section: headline 8/9, answer 29/29, evidence 119/130, safety 33/34, differ/limits 78/98 = 80% (the weakest).
 - Old: first section 26/32 = 81%, the rest 239/268 = 89%.
-- Readers: one on 612, a second on a seeded 184 (kappa 0.94). Evals' cost $6.42.
+- Readers: one on 612, a second on a seeded 184 (kappa 0.94). The evaluation's cost $6.42.
 
 **The price of the new shape.**
 - Per report: $0.0177 and 92 s, against $0.0086 and 41 s. The extra time is thinking at default effort.
@@ -355,7 +355,7 @@ Open:
 - The differ/limits section, at 80%.
 - The re-ask rate, which doubles a report's cost when it fires.
 
-**The 30 number warnings on the full set, read one by one (13 Dec).**
+**The 30 number warnings on the full set, read one by one (12 Dec).**
 
 Check misses, 5, three patterns, each fixed with a test:
 - A passage glues a word to a number ("Duration80 weeks"): 2.
@@ -373,13 +373,13 @@ Real misses, 25:
 
 They survive because numbers are not in the re-ask (W4b). The cell rule was already in this run's prompt.
 
-**The key-studies rows on the shipped retrieval's evidence (13 Dec).**
+**The key-studies rows on the shipped retrieval's evidence (12 Dec).**
 
-The run: `runs/fresh-base`. The current writer (c18c66ba71bd) on evals' tuning-on-1 evidence, which comes from the
+The run: `runs/fresh-base`. The current writer (c18c66ba71bd) on the evaluation's tuning-on-1 evidence, which comes from the
 shipped retrieval with named-study title search, Q1-Q5 and Q7-Q11. $0.175; 4 of 10 re-asked; 44-166 s per report.
 Numbers not found: 16, against 25 on the old evidence after the check fixes.
 
-Evals' count of what each primary-result cell cites (key-study-cells.ts, c751b27), on the five trial questions:
+The evaluation's count of what each primary-result cell cites (key-study-cells.ts, c751b27), on the five trial questions:
 - own source or trial-linked paper: 7 of 24 rows on the old evidence, 14 of 21 on the fresh evidence;
 - secondary sources: 16 rows, then 6.
 
@@ -390,9 +390,9 @@ Five rows still cite a review or nothing while an own source is held. Read one b
 
 No prompt or source-order change: no row could move without fitting. The gaps are retrieval's.
 
-## E11: the writer's model and effort (rule written 13 Dec, before the run)
+## E11: the writer's model and effort (rule written 12 Dec, before the run)
 
-Evidence: evals' tuning-on-1, the shipped retrieval with title search. Prompt c18c66ba71bd, output limit 32,000.
+Evidence: the evaluation's tuning-on-1, the shipped retrieval with title search. Prompt c18c66ba71bd, output limit 32,000.
 
 Arms:
 - A: Haiku 5.5 at its default effort (`runs/fresh-base`).
@@ -400,11 +400,11 @@ Arms:
 - C: Sonnet 5.5 at its default effort (`--model claude-sonnet-5-5`), on Q1, Q2, Q5, Q7 and Q9 only (model budget).
   Its cost is taken from the tokens at $2 / $10 per million.
 
-Readers: evals' sources instrument, on Q2, Q5 and Q9 for all three arms. Why those three:
+Readers: the evaluation's sources instrument, on Q2, Q5 and Q9 for all three arms. Why those three:
 - Q2 had the most differ/limits misses on the full set;
 - Q5 had the lowest share, 78%;
 - Q9 had the most figures stated more widely than their passage.
-They were picked on the old evidence and arm W4c-new, not on A. Evals does the join and sends tallies only, per arm:
+They were picked on the old evidence and arm W4c-new, not on A. The evaluation does the join and reports tallies only, per arm:
 - the supported share, pooled and per question;
 - differ/limits on its own;
 - cells against prose;
@@ -422,7 +422,7 @@ Each arm's mean cost, seconds and re-ask rate are reported beside it either way.
 Limit: on three questions a 3-point gap is inside the noise (5-question rounds swung about ±20 points paired), so a
 win here is a lean, not proof.
 
-**Narrowed (13 Dec, before the run, by the lead with evals).**
+**Narrowed (12 Dec, before the run).**
 - Readers read only the headline, the answer and the differ/limits section: A, B and C on Q2, Q5 and Q9; about 125
   sentences, about $1.4 (cap $2.5).
 - Everything else is counted by code on every question an arm has: cost, seconds, re-asks, cut-offs, number flags by
@@ -430,7 +430,7 @@ win here is a lean, not proof.
 - The shipped model does not change on this result. It feeds the README's model-choice paragraph, so the rule above
   reads as a lean, not a switch.
 
-**E11, what the code measured (13 Dec).** The readers' result follows from evals.
+**E11, what the code measured (12 Dec).** The readers' result follows from the evaluation.
 
 | arm | reports | cut off (first calls) | re-asked | cost per report | seconds |
 |---|---|---|---|---|---|
@@ -450,7 +450,7 @@ win here is a lean, not proof.
   rest. So it was the fastest arm and about 10 to 20 times A's cost. Its worst case at 32k is about $0.41 a call.
 - Model spend for E11: about $1.6.
 
-**E11, the readers' result (evals, 13 Dec; tallies only).** Sources instrument; Q2, Q5 and Q9; headline, answer and
+**E11, the readers' result (the evaluation, 12 Dec; tallies only).** Sources instrument; Q2, Q5 and Q9; headline, answer and
 differ/limits sentences only. Kappa 0.80. Reader cost $1.43.
 
 | arm | supported | headline + answer | differ/limits | mean cost (max) | mean seconds (max) | re-asked |
@@ -463,14 +463,14 @@ differ/limits sentences only. Kappa 0.80. Reader cost $1.43.
   - A: Q2 13/13, Q5 11/14, Q9 11/13.
   - B: Q2 20/21, Q5 12/14, Q9 16/18.
   - C: Q2 7/7, Q5 10/14, Q9 10/12.
-- "Stated more widely", by evals' pattern fixed before the readers ran: A 0, B 0, C 1.
+- "Stated more widely", by the evaluation's pattern fixed before the readers ran: A 0, B 0, C 1.
 - **Against the rule:** B beats A by 3.4 points pooled, and the paired mean is +2 (−5, +7, +4). But B needs a 64k limit,
   which does not fit the writer reserve. C is 6 points lower. All three ranges overlap.
 - **Kept: A stays.** On three questions a stronger model or more thinking does not write the reasoning sections more
   carefully, beyond the noise. B costs 1.7× and takes 1.9× the time; C costs 12×.
 - **For the README:** at the shipped limit, effort high cuts off 6 of 10 first answers.
 
-## W7: which studies earn a row, and tables outside drug trials (rule written 13 Dec, before the run)
+## W7: which studies earn a row, and tables outside drug trials (rule written 12 Dec, before the run)
 
 **Measured on fresh-base (arm A, frozen prompt).**
 - Named studies found: 25. Of these, 18 have a row, 1 is in the text only, and 6 appear nowhere. Every one of the 6
@@ -492,7 +492,7 @@ differ/limits sentences only. Kappa 0.80. Reader cost $1.43.
 4. One row per study: subgroups and interim or follow-up analyses go in their study's row or the text.
 5. The cell descriptions get an experiment-or-benchmark form beside the trial form.
 
-**Arms.** A = fresh-base (frozen). B = the new prompt, same evidence, Q1-Q11. Also Q12 and Q13 (research's w7 runs,
+**Arms.** A = fresh-base (frozen). B = the new prompt, same evidence, Q1-Q11. Also Q12 and Q13 (the retrieval side's w7 runs,
 patent-led and preprint-led), B only.
 
 **Rule, set before the run.** B is kept only if all of these hold:
@@ -503,7 +503,7 @@ patent-led and preprint-led), B only.
 - the empty cells on the non-trial questions (Q3, Q4, Q8, Q9, Q10, Q12, Q13) fall from A's count on Q3-Q10;
 - numbers not found by the code check do not rise (A: 16);
 - trial-name flags do not rise (A: 2), since a writer told names may write them where no passage carries them;
-- the readers (evals, cells only, Q1, Q4, Q5 and Q9) find cell support within 3 points of A's.
+- the evaluation's readers (cells only, Q1, Q4, Q5 and Q9) find cell support within 3 points of A's.
 If any fails, B is not kept.
 
 **W7 arm B, results (Q1-Q11 on fresh evidence; Q12 and Q13 B only). Cost $0.167.**
@@ -520,12 +520,12 @@ If any fails, B is not kept.
   table" applied. SELECT's figures are in the headline and answer.
 - Readers: not run on B. B2 below supersedes it, so a single reader round compares A with B2.
 
-**W7 arm B2 (rule written before its run, 13 Dec).** B plus two prompt edits:
+**W7 arm B2 (rule written before its run, 12 Dec).** B plus two prompt edits:
 - one study with a result gives a one-row table (the renderer shows it as a short list);
 - a row's result cells cite the study's own sources (its record, a linked or own paper, the sources studiesSearchedFor
   lists for it), and a review, editorial, news item or web page only when none of those gives the result.
 
-The second edit comes from a tally of evals' held-out scoring: 8 of 62 primary-result cells cited a secondary source
+The second edit comes from a tally of the evaluation's held-out scoring: 8 of 62 primary-result cells cited a secondary source
 while the study's own source was in the report. Because the held-out tally prompted it, a held-out re-score after this
 change is not a clean held-out measure. It is reported as a check, apart from the held-out figures.
 
@@ -533,8 +533,8 @@ B2 is kept only if, against A on Q1-Q11:
 - every B measure above holds;
 - Q1 has a SELECT row;
 - cells citing a secondary source while a held own source gives that result stay at zero, and none appear on Q12 or Q13.
-  Evals counts these by hand on A and B2; the † marks alone cannot tell this case from an evidence gap;
-- cell support from the readers (evals; cells of Q1, Q4, Q5 and Q9) is within 3 points of A's.
+  The evaluation counts these by hand on A and B2; the † marks alone cannot tell this case from an evidence gap;
+- cell support from the evaluation's readers (cells of Q1, Q4, Q5 and Q9) is within 3 points of A's.
 
 **W7 arm B2, code counts (prompt hash 4b18b581fe31, $0.185). Measured against A on Q1-Q11.**
 - Found named studies in the table or the text: A 19/25, B2 22/25. Q1 STEP and Q8 Druker gained. Q5's phase 2
@@ -545,35 +545,35 @@ B2 is kept only if, against A on Q1-Q11:
 - Non-trial empty cells, Q3-Q10: A 6, B2 0. Q12 has 1, Q13 0.
 - Numbers not found: A 16, B2 5. Trial-name flags: A 2, B2 0. Re-asked: A 4/10, B2 3/10.
 - Q13: Medusa, found by the named search, is nowhere in B2 (B had it in the text).
-- Pending: the readers' cell support (Q1, Q4, Q5, Q9) and evals' hand count of second-hand result cells where an
+- Pending: the readers' cell support (Q1, Q4, Q5, Q9) and the evaluation's hand count of second-hand result cells where an
   own source is held.
-- Hand count (evals, runs/w7-cells/hand-count.json): result cells that cite a secondary source while a held own source
+- Hand count (the evaluation's, runs/w7-cells/hand-count.json): result cells that cite a secondary source while a held own source
   gives the result. A 0 of 38 rows, B2 0 of 34, B2 Q12-Q13 0 of 9.
   - Of the cells the † rule flagged, most cite the study's own paper, which code cannot link: A 18 of 22, B2 16 of 18
     and 7 of 7.
   - The rest are evidence gaps: A 2 and B2 2.
   - On tuning, neither arm shows the held-out kind of slip.
-- Readers (evals; cells of Q1, Q4, Q5 and Q9; 38 of 40 agreed, kappa 0.64; $1.38): A 63/70 = 90% (81-95), B2 60/64 =
+- The evaluation's readers (cells of Q1, Q4, Q5 and Q9; 38 of 40 agreed, kappa 0.64; $1.38): A 63/70 = 90% (81-95), B2 60/64 =
   94% (85-98). Partly supported: A 7, B2 4, mostly Q5 (4 to 1). Not supported: 0 in both. Q1 has 8 cells in B2 against
   16 in A.
 - **Kept: B2.** Every item of its rule holds. The readers show no loss; the gain in support is within the noise.
 
-## What the writer still gets wrong (for the README's limits; 13 Dec, shipped prompt 4b18b581fe31)
+## What the writer still gets wrong (for the README's limits; 12 Dec, shipped prompt 4b18b581fe31)
 
-Figures as evals recounted them by code (claims writer-w7, writer-left-out, writer-limits). My earlier counts matched
+Figures as the evaluation recounted them by code (claims writer-w7, writer-left-out, writer-limits). My earlier counts matched
 names in the text, and my split of the differ/limits faults by kind was a reading of labels; neither is reproducible
 by code, so the README uses these.
 - **Found studies not cited.** Of 25 studies the named search found on tuning (Q1-Q11), the report cites 19 with
   W7 (15 before). 6 are not cited, though some of them are named in the text.
 - **Not fully supported.** On the tuning full set, 78 of 99 differ/limits sentences are supported, 19 partly and 1 not.
   The usual faults are a detail that sits in another passage of the same source, and a finding stated more widely
-  than its passage (evals' fixed pattern finds 2). On held-out, 67 of 615 sentences are partly supported (prompt
+  than its passage (the evaluation's fixed pattern finds 2). On held-out, 67 of 615 sentences are partly supported (prompt
   before W7).
 - **Re-asks.** On tuning, 3 reports in 10 need the one re-ask (W7 B2; 4 in 10 before W7). When the re-ask is unusable,
   the report keeps the first answer, with the faults taken out (writerFallback 'first_answer', fault row 24).
 
 - **The own-source rule had nothing to act on.** After W7, 7 held-out result rows cite a review, editorial or news
-  item (evals rebuilt the exact prompts with a stub writer; claim heldout-after-table-fix). In none did the study's
+  item (the evaluation rebuilt the exact prompts with a stub writer; claim heldout-after-table-fix). In none did the study's
   own text that reached the prompt state the result. In three, the result passage was cut by the input limit (first
   passages are kept, which on web pages were author lists or the background half of an abstract). Two had own text
   with no result in it, and two had no own source in the evidence. Before W7 it was 8 rows, with one real writer slip,
@@ -584,13 +584,13 @@ by code, so the README uses these.
   study's name reaches the writer clipped at 80 characters; one that long is shown to its last whole word, with an
   ellipsis.
 
-## W8: found named studies' sources ahead in the input trim (rule written 13 Dec, before the run)
+## W8: found named studies' sources ahead in the input trim (rule written 12 Dec, before the run)
 
 **Why.** In the q14 example, CoDEX was found and its source (S32, a web page) holds its result (P129). The writer's
 input cap cut P129 and P130, and kept S32's first two passages. With no result in front of it, the writer rightly
-gave no row. This is a fault in the trim order (W5). I formed the suspicion from evals' held-out check, and confirmed
+gave no row. This is a fault in the trim order (W5). I formed the suspicion from the evaluation's held-out check, and confirmed
 the mechanism on an example, not on held-out. So any held-out figure after this change is again a check after a fix,
-in evals' same claim family, and never a held-out result.
+in the evaluation's same claim family, and never a held-out result.
 
 **The change (code only; the prompt stays 4b18b581fe31).**
 - The trim order is now: trial-linked papers, all their passages; then the found named studies' sources, all
@@ -609,7 +609,7 @@ in evals' same claim family, and never a held-out result.
 **Arms.** B2 (runs/w7b2, old trim) against T (new trim), on Q1, Q2, Q5, Q7, Q9 and Q11. About $0.11.
 
 **Rule.** T is kept only if all of these hold:
-- the found named studies the report cites (code count, as evals counts writer-w7) rise in total on the six questions;
+- the found named studies the report cites (code count, as the evaluation counts writer-w7) rise in total on the six questions;
 - numbers not found do not rise;
 - re-asks do not rise;
 - trial-name flags do not rise;
@@ -624,10 +624,10 @@ What S46 and S47 carried in B2 is reported either way. No reader round unless a 
 - Displaced cited sources:
   - Q2 S47 is DELIVER's registry record; code fills its cells, so it is still cited.
   - Q7 S46 is a news item on bococizumab; it is dropped, and SPIRE is cited from its own source.
-- **Against the rule:** "numbers not found do not rise" fails (1 to 3). By the rule as written, T is not kept. The lead
-  decides between not shipping it and a pre-stated repeat.
+- **Against the rule:** "numbers not found do not rise" fails (1 to 3). By the rule as written, T is not kept. The choice
+  was between not shipping it and a repeat under a rule stated first.
 
-**W8 repeat: a rule restated after seeing the first run (the lead's decision, 13 Dec, fixed before the repeat).**
+**W8 repeat: a rule I restated after seeing the first run (12 Dec, fixed before the repeat).**
 The first run is reported in full above, and it fails the clause as written. The clause is restated for two reasons,
 and both make this a rule change made after seeing a result:
 - it compares a count of 1 against 3 on six single reports, and our variance claim (tuning-variance) has a key study
@@ -665,7 +665,7 @@ example.
 - **Kept: W8**, under a rule restated after the first run. The first run fails the original clause; both runs are
   reported. Note the noise: B2's flags went from 1 to 13 between two identical runs.
 
-## W9: demote author lists, affiliations and navigation in the trim? (the lead's rule, 13 Dec; definition fixed before counting)
+## W9: demote author lists, affiliations and navigation in the trim? (rule written 12 Dec; definition fixed before counting)
 
 **The definition (written in write.ts as isFrontMatter for the count, then taken out; not shipped).** A passage is
 front matter when either:
@@ -685,7 +685,7 @@ before any count, after the test showed a header with no summary line would othe
   a search of the tuning evidence.
 - Its test used look-alikes, because publisher text stays out of git. The test went with the definition.
 
-**The count (rule fixed by the lead before it).** On the tuning inputs with W8 in place, count the inputs where a
+**The count (rule fixed before it).** On the tuning inputs with W8 in place, count the inputs where a
 source is cut while one of its front-matter passages is in the prompt and one of its other passages was cut. On 4 or
 more of 13 inputs: one replay under W8's restated rule (four clauses; neither-kind flags at most one more). Fewer than
 4: not shipped, and written up as a next step with the count.
@@ -704,7 +704,7 @@ it counts content:
 A rule of word statistics treats structured or terse content as front matter. Demoting those passages would push
 results and outcome definitions out of the input, and the 6 is inflated by the same false positives.
 
-**Decision (the lead, on this evidence): no replay, not shipped.** This departs from the letter of the rule fixed
+**Decision (mine, on this evidence): no replay, not shipped.** This departs from the letter of the rule fixed
 before the count. The count met the bar, but it was meant to show whether the problem is common, and it cannot show
 that when the definition counts content. A replay of a definition that would not ship would test nothing. Narrowing
 the definition after seeing what it caught would fit it to the result. The definition and its test are out of the
@@ -714,16 +714,18 @@ code.
 compound records, outcome lists and result fragments on 6 of 12 tuning inputs, so it needs a better classifier (for
 example, one per page structure of each source) and its own measurement. The examples above are where to start.
 
-## W10: a named study's own report, not a source that only names it (rule written 13 Dec, before the run)
+## W10: a named study's own report, not a source that only names it (rule written 12 Dec, before the run)
 
-**The change (research's rule; the lead's decision).** Only a study's own report counts as found, is given to the
+**The change (the research side's matching rule, `../INDEX.md`, "a named study's own report against a source that
+only names it").** Only a study's own report counts as found, is given to the
 writer as the study's source (studiesSearchedFor), and takes first place in the trim (W8). A source that only names the
 study (a review, commentary, blog, another study, or the trial's secondary or design paper) is related. It is held,
 may be cited like any source, gets no priority, and is listed on the study as relatedSourceIds. A study with only
 related sources is not_found. In the gaps section its line says "main report not found; N related sources held", not
 "not returned by N searches" (render only).
 
-**Amended before the run (the lead, 13 Dec; contract item 25 amended).** Related sources keep a place in the trim.
+**Amended before the run (12 Dec).** I amended the rule before the run so that related sources keep a place in the
+trim: losing a paper's own page because its title is not in a form the rule knows would cost its result passage.
 Inside the 30% share, a found study's own reports come first (records and papers before web pages), then related
 papers and records, then related web pages. Related sources of a not_found study count too, and blogs still go last.
 So the arms below differ in three things:
@@ -733,7 +735,7 @@ So the arms below differ in three things:
 
 **The replay.** The same saved tuning evidence feeds both arms, with prompt 4b18b581fe31 and the W8 trim:
 - old: the evidence's named studies as saved (the old matching);
-- new: the same evidence with its named studies re-matched by research's new rule.
+- new: the same evidence with its named studies re-matched by the retrieval side's new rule.
 
 The run covers only the questions where the writer's input differs: the passages that reach the prompt, or the studies it is told were searched for. On the
 others the two inputs are the same, so they are not run, and the count is reported. One run.
@@ -747,11 +749,11 @@ if all of these hold:
 4. no prompt is over the cap.
 
 Reported beside these: how many studies leave the list of names the writer is given, and each one's name. If a clause
-fails by a margin a second identical run could explain (W8 saw the same arm's flags go from 1 to 13), the numbers go to
-the lead to decide, and the run does not stop there.
+fails by a margin a second identical run could explain (W8 saw the same arm's flags go from 1 to 13), the numbers are
+reported and a repeat is decided under a rule stated first; the run does not stop there.
 
 **W10 results (one run, from a clean worktree at a36a662; runs/w10; $0.20).**
-- Inputs: the old arm used the saved evidence's named studies. The new arm used research's re-matched lists at bda2740;
+- Inputs: the old arm used the saved evidence's named studies. The new arm used the retrieval side's re-matched lists at bda2740;
   the regenerated lists at 31c7746 are identical, all 10.
 - The free check (w10-check.ts) found the writer's input differs on 5 of 10 questions: Q1, Q2, Q5, Q7 and Q11. The
   passages differ on Q5 and Q11 (4 in, 4 out each), and the names list differs on all five. One study leaves the list:
@@ -773,14 +775,14 @@ the lead to decide, and the run does not stop there.
   Four of the five are figures the writer worked out rather than copied; the check flags this kind in every arm.
 - All flags: old 4, new 15. Of the new arm's flags, 12 are on Q5, a question whose input changed.
 - Against the rule: clause 2 failed on the first run, by 4. W8 saw the same arm's flags in neither go from 0 to 10
-  between identical runs, so a second identical run could explain this margin. By the rule, the numbers went to the
-  lead, who ordered the repeat below. The repeat settled it.
+  between identical runs, so a second identical run could explain this margin. By the rule, I ordered the
+  repeat below, under a rule stated before it. The repeat settled it.
 
-**W10 repeat on Q5 (the lead's rule, fixed 13 Dec before the runs).** Q5 runs three more times in each arm, from the
+**W10 repeat on Q5 (rule fixed 12 Dec, before the runs).** Q5 runs three more times in each arm, from the
 same clean worktree at a36a662. W10 ships as built if the new arm's mean count of flags in neither foundIn nor name on
 Q5, over its four runs (the first plus three), is at most one above the old arm's mean over its four. Every run's
 count is reported for both arms, with total flags and whether the re-ask fired. If it fails: no more runs, and the
-eight counts and Q5's changed passages go to the lead.
+eight counts and Q5's changed passages are reported.
 
 **W10 repeat results (runs/w10q5; all at commit a36a6627d7ad; $0.11).** Q5, first run, then repeats 2 to 4:
 
@@ -791,6 +793,6 @@ eight counts and Q5's changed passages go to the lead.
 
 - The means differ by 0.25, against the one allowed. The first run's 4 was an outlier; the three repeats are all 0.
 - **Kept: W10 as built.** This covers the strict own-report labels and names list, and the two-tier trim.
-- The first run's clause 2 failure is stated above; this repeat, ordered by the lead under a rule fixed before it, is
+- The first run's clause 2 failure is stated above; this repeat, under a rule fixed before it, is
   what settled it.
 

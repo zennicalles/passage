@@ -1,6 +1,6 @@
 /* eslint-disable no-console */
 // W10's free check: for each tuning question, does the writer's input differ between the saved named studies (old
-// matching) and research's re-matched ones (new)? Compares the passages that reach the prompt and the list of studies
+// matching) and the retrieval side's re-matched ones (new)? Compares the passages that reach the prompt and the list of studies
 // the writer is told were searched for and found. No model call.
 //   node --conditions=source experiments/writer/w10-check.ts <evidence dir> <re-matched dir>
 import { readFileSync, readdirSync } from 'node:fs';

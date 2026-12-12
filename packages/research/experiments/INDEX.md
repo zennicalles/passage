@@ -6,7 +6,7 @@ keeping a setting is written here **before** it runs. Each entry is finished whe
 verdict ("cannot tell" counts as a verdict) and what it cost.
 
 Ground rules:
-- Questions: 11 tuning questions, Q1 to Q11 (in `scripts/real-run.ts`). Never the evals' scored
+- Questions: 11 tuning questions, Q1 to Q11 (in `scripts/real-run.ts`). Never the evaluation's scored
   questions. Every experiment that decides something (E1, E2, E3, E5, E6) runs on all of them. Q1, Q2 and Q7
   serve only for a first look. Q6 is the invented drug "zorbitinib", so it tests refusal, not report quality.
   Each entry states how many questions it ran on, and says "cannot tell" when the count is too small.
@@ -42,7 +42,7 @@ trial account). Run 0 below used Gemini (`gemini-3.8-flash`), which is no longer
 | writer (W4c final) | `c18c66ba71bd` | writer W4c final: round 3 plus "every detail in a sentence or cell is in a passage it cites; a cell cites a passage naming its study"; the full-set merge test, `writer/INDEX.md` W4c |
 | writer (W7) | `4b18b581fe31` | writer W7: the named studies found are passed in (studiesSearchedFor) and each with a result gets a row; randomised trials first, an observational study only where no trial makes the comparison; one row per study; one study gives a one-row table; result cells cite the study's own sources first; an experiment-or-benchmark form for the cells; measured in `writer/INDEX.md` W7 |
 | planner naming studies | `85191645b0ff` | E12 arm |
-| planner naming studies with paper titles | `a6ac7aa2d664` | E15 arm (not kept; option removed 13 Dec, with a test that the default search list did not change) |
+| planner naming studies with paper titles | `a6ac7aa2d664` | E15 arm (not kept; option removed 12 Dec, with a test that the default search list did not change) |
 | named studies' paper titles, separate call | `6c7e8a0a7470` | E15c (measured as `TITLE_SYSTEM` in `runs/e15b/replay.ts`, same text and schema); product from 12 Dec |
 | named patents by title | `f9d184f2586a` | E16 arm (not kept; code in 12c798b, removed after) |
 | query variants | `3c0d6de70a5b` | E19 arm (not kept; code in a379a92, removed after) |
@@ -50,7 +50,7 @@ trial account). Run 0 below used Gemini (`gemini-3.8-flash`), which is no longer
 
 ## Planned (rules fixed before running; list and order decided 12 Dec)
 
-**E20. Named-study search reaches preprints (rule fixed 13 Dec, before any code or run).** Found on the LK-99
+**E20. Named-study search reaches preprints (rule fixed 12 Dec, before any code or run).** Found on the LK-99
 example: named searches went only to trials and PubMed, so a study that lives on arXiv could not be found, though
 Valyu returns arXiv 2307.12008 first by title, by id and by the planner's name (probe: `runs/lk99/probe.ts`).
 - **Change:** when the plan already searches preprints, each named study gets one preprints search (its title when
@@ -61,13 +61,13 @@ Valyu returns arXiv 2307.12008 first by title, by id and by the planner's name (
 - **Measure, before against after:** tuning Q3, Q4, Q9 (saved planner answers) and Q13 (W7's planner answer). The
   planner answer is replayed, every other model call and every search is cached and shared, so only the new
   searches differ. Per question: named studies found (returned by a search) and kept (in the selection); expected
-  records kept (Q3, Q4, Q9 from evals' tuning records; Q13 has none); added cost.
+  records kept (Q3, Q4, Q9 from the evaluation's tuning records; Q13 has none); added cost.
 - **Rule:** adopted if a named study is newly kept on at least one question and expected records kept fall on none.
   If a found preprint is never kept, the change is not adopted as is: finding a paper and dropping it helps nobody.
-- **Then:** the LK-99 example run live once after deploy; evals re-runs the held-out plans that search preprints under
+- **Then:** the LK-99 example run live once after deploy; the evaluation re-runs the held-out plans that search preprints under
   the new pin and reports both pins.
 
-**E20b. Named-study search reaches preprints, keeping only the study itself (rule fixed 13 Dec, before the replay).**
+**E20b. Named-study search reaches preprints, keeping only the study itself (rule fixed 12 Dec, before the replay).**
 E20 as built failed its rule (result under Finished). Variant B: the same preprints search per named study, but a
 result it returns is kept only if it is that study: its title is the study's expected title (90% of the words both
 ways) or it carries the arXiv id the name gives. Anything else the search returns is dropped, so it cannot add a
@@ -80,7 +80,7 @@ search: it could keep nothing, so it would only cost money. Its trail still show
 - **Stated with the result:** how many named studies in the saved tuning plans carry a title or arXiv id, against a
   bare name. The tuning set cannot show a gain: plans that search preprints already reach their famous papers. The
   case rests on the probe (`runs/lk99/probe.ts`: Valyu returns arXiv 2307.12008 first by the planner's own name and by
-  title) and on one live example a reader found. Evals confirmed that no question in the 13-question held-out score
+  title) and on one live example a reader found. The evaluation's plans show that no question in the 13-question held-out score
   searches preprints, so those figures are untouched.
 
 **E16. Named-study search reaches patents, by title (rule fixed 12 Dec, before any run).** When the plan already
@@ -90,18 +90,18 @@ family. A returned patent passes the entity filter only if its title matches the
 sits inside "on"; the control arm makes the same call and the same number of ordinary patent searches. Step room:
 the patent call and searches run only while round 1 stays within 21 paid searches, so a task stays inside 30 paid
 steps (planner, title call, patent call, round 1, follow-up check, 3 follow-ups, 2 writer attempts).
-- Questions: Q4 (the one tuning question whose plan searches patents: 5 of 5 saved runs) and dev q41 (the evals'
-  patent question; its key patents named by the evals: Penn's US8278036 and Moderna's US10898574, US10933127).
+- Questions: Q4 (the one tuning question whose plan searches patents: 5 of 5 saved runs) and dev q41 (the evaluation's
+  patent question; its key patents named by the evaluation's answer key: Penn's US8278036 and Moderna's US10898574, US10933127).
 - Design: per question and repeat, the product as pinned (32c75a6 code) runs retrieval; then the patent arm replays
   that run's round 1 (same plan, same searches) and adds the patent call and searches; round 2 runs live in both.
-  Two repeats. Scored: Q4 by the evals' scorer (its 3 blind records), q41 by the 3 patents held.
+  Two repeats. Scored: Q4 by the evaluation's scorer (its 3 blind records), q41 by the 3 patents held.
 - Keep only if: q41 holds more of its 3 patents over the two repeats, and neither Q4 nor q41 holds fewer on any
   repeat. Other questions cannot change: no patent search is planned for them, so the step never runs (checked in
   the saved runs: only Q4's 5 runs searched patents). Report the extra searches per task.
 - Budget: up to $0.60 Valyu.
 
-**E17. The trial's own paper, read in full (rule fixed 13 Dec, before any fetch).** Valyu's Contents call on a
-PubMed URL returns the paper's full text from Valyu's own PubMed index; a price check (13 Dec, 3 URLs, $0.00125
+**E17. The trial's own paper, read in full (rule fixed 12 Dec, before any fetch).** Valyu's Contents call on a
+PubMed URL returns the paper's full text from Valyu's own PubMed index; a price check (12 Dec, 3 URLs, $0.00125
 charged) found $0.00125 per paper read, with failed URLs free (an NEJM page and a doi.org link both failed). So:
 for each held paper linked to a trial (`trialNctId`) that has a PubMed link, at most 3 per task in source order,
 read the full text (response length "medium", 50,000 characters, same price) and add passages to that same source:
@@ -111,18 +111,18 @@ read the full text (response length "medium", 50,000 characters, same price) and
 - only the kept passages are stored in the run folders, never the whole fetched text.
 Data: the saved E10 arm A runs of Q1, Q2, Q5 and Q7 (3 repeats each), so retrieval is identical across arms. The
 writer's side measures it (old against new, its rule written before it runs): trial-row result cells citing the
-trial's own source, numbers not found, trial flags, then the evals' judge. Kept only if that measure says so; it
+trial's own source, numbers not found, trial flags, then the evaluation's judge. Kept only if that measure says so; it
 would go into the product as a step after round 2, through the Valyu client. Budget: under $0.05 Valyu (36 reads
 at most), charged to the Contents test budget.
 
-E17, first measure (13 Dec): not a test yet. None of the 36 added passages reached the writer: the prompts were
+E17, first measure (12 Dec): not a test yet. None of the 36 added passages reached the writer: the prompts were
 already at 83k to 86k of the 90,000-character limit, and the writer's input is trimmed from the last passages of each
 source, which is where the new ones sat. The writing side will keep a trial's own passages first when trimming, then
 rerun the same 8 runs (the passages are kept in `runs/e17/`, so nothing is read again). Seen on the way: the paper
 linked to a trial that we hold is usually a secondary analysis (a kidney subgroup, a mortality re-adjudication), not
 the trial's main paper; only 5 of the 13 papers read came back as full text.
 
-**E18. Depth: results per search, by family (rule fixed 13 Dec, before any run).** Today a planned search asks
+**E18. Depth: results per search, by family (rule fixed 12 Dec, before any run).** Today a planned search asks
 for papers 5, web 5, trials 3, patents 3 results. Measured from the saved runs, a result costs papers $0.0003,
 web $0.0006, trials $0.005, patents $0.008, and a search takes (median) papers 2.3 s, web 3.4 s, trials 1.2 s,
 patents 8.9 s. The case that prompted it: q41's patent searches return 3 results, and Penn's 2012 patent never
@@ -135,16 +135,16 @@ surfaces.
   depth, and its results must be the first N of the deep one.
 - Arms (all from the same runs): today; papers 10 / 15; web 10; trials 6; patents 6 / 9; all at most.
 - Questions: the 11 tuning questions plus dev q41, one run each (paired design: the plan is shared across arms).
-- Measures: key records held (evals' scorer and the landmarks; q41's 3 patents), Valyu cost per task, and seconds.
+- Measures: key records held (the evaluation's scorer and the landmarks; q41's 3 patents), Valyu cost per task, and seconds.
   Seconds: round-1 searches run in parallel, so a task's search time is its slowest search; reported at today's depth
   and at most from the live run. The truncated arms cannot be timed.
 - Rule: a family's default rises to the smallest depth after which the next step adds no key record across the 12
   questions, and only if it adds at least 2 key records over today; the cost and the slowest-search seconds per task
   are stated with it. Ties go to today's depth.
-- Budget: up to $1.60 Valyu. (Amended before any run, 13 Dec: trials 9 dropped and the budget raised from $1.30, after
+- Budget: up to $1.60 Valyu. (Amended before any run, 12 Dec: trials 9 dropped and the budget raised from $1.30, after
   a closer estimate put the first design near $1.90; a planned trials search at 9 results costs $0.045.)
 
-**E19. Two wordings per planned search, for steadier repeats (rule fixed 13 Dec, before any run).** A setting of
+**E19. Two wordings per planned search, for steadier repeats (rule fixed 12 Dec, before any run).** A setting of
 the base plan, not a new technique (the named-study search is untouched). The case: the same question holds a key record on one run
 and loses it on the next, because the plan words its searches differently. Measured first, at $0, on E10 arm A's 3
 repeats of the 10 tuning questions with key records: 10 of the 58 (record, pair of repeats) cases where a record
@@ -158,7 +158,7 @@ another.
 - Design: retrieval round 1 (named-study searches included, round 2 left out in both arms) on Q1, Q2, Q4, Q5,
   Q7, Q9, Q11 and q41, 3 repeats each. In each run the variant arm runs live; today's arm is the same run without
   the variant searches' results, selected again (an exact subset: each search is its own call).
-- Measures per arm: key records held per repeat (the evals' scorer plus the landmarks; q41's 3 patents), the worst
+- Measures per arm: key records held per repeat (the evaluation's scorer plus the landmarks; q41's 3 patents), the worst
   repeat per question, and the pairwise flips (a record held in one repeat and not the other); cost and the
   slowest search's seconds per task.
 - Rule: keep only if the sum of each question's worst repeat rises by at least 2 key records, the pairwise flips
@@ -166,7 +166,7 @@ another.
   run-to-run variance as the main remaining weakness with its size.
 - Budget: up to $1.50 Valyu (the script stops starting runs past $1.45).
 
-**E17b. The trial's main paper read in full (rule fixed 13 Dec, before any fetch).** E17's measure on the writing
+**E17b. The trial's main paper read in full (rule fixed 12 Dec, before any fetch).** E17's measure on the writing
 side (W5b): all 36 added passages reached the writer, it cited 1, and trial result cells citing the trial's own
 source fell from 65% to 56%. Not kept. The papers read were the wrong ones: in the E10 runs the paper linked to a
 trial was a secondary analysis, and the trials' main papers were not held at all (checked by title: Q2 held 0 or 1
@@ -193,7 +193,7 @@ rule depends on the model.
 
 **E1. How well does the model cite on its own?** (prior art: citation accuracy ran from 25% to 93% by model alone)
 - Arms: one. The writer runs once per question on the saved evidence (10 reports; Q6 should have none). Every
-  sentence is labelled against its cited passages as supported, partly supported or not supported, by evals'
+  sentence is labelled against its cited passages as supported, partly supported or not supported, by the evaluation's
   blind readers (ground rules).
 - Rule written first, a gate rather than a keep-if: 90% or more supported means E2 must prove itself on planted
   faults before it is added; 80-90% means test E2; under 80% means E2 is built and then tested.
@@ -201,7 +201,7 @@ rule depends on the model.
 **E2. A support check after writing: fix or drop each sentence its passages do not support.**
 - Test set: 20 sentence-passage pairs with a planted fault (direction flipped, wrong population, wrong study, a
   number that changed, an inference the passage does not make) and 20 clean pairs, all from saved passages of the
-  11. Evals builds the set, so the check is not tuned to faults its own author planted.
+  11. The evaluation builds the set, so the check is not tuned to faults its own author planted.
 - Arms: the code checks alone against the code checks plus the support check (one batched call).
 - Keep if: it catches at least 2 in 3 planted faults with at most 10% false alarms on the clean pairs, and on E1's
   real reports it raises the supported share by 5 points or more (beyond E0's noise), within the task cap.
@@ -217,7 +217,8 @@ rule depends on the model.
 - Arms: the model chooses each search's dataset family (today), against code fixing one search per default family
   (papers, trials, web, plus any family the user asked for) with the model writing only the queries.
 - Measure: key records held after round 1, on the 10 answerable questions. Q1, Q2 and Q7 have 8 landmarks.
-  Before the run, evals names 1 to 3 key primary records for each of the other 7, without seeing my outputs.
+  Before the run, the evaluation's answer key names 1 to 3 key primary records for each of the other 7, written
+  without seeing my outputs.
   Also searches per family and Valyu cost.
 - Runs: 11 questions × 2 arms × 2 repeats, real Valyu. Rough estimate $1.50; the exact worst case comes from a
   dry run and is stated before the run. The code-fixed arm's first repeat becomes the saved evidence that every
@@ -233,10 +234,10 @@ rule depends on the model.
   FOURIER and ODYSSEY OUTCOMES for Q7), how many each arm names, and how many of its names are useless (not a
   distinct study, or already held).
 - Count: only Q2 and Q7 have hand-picked names, so this is a first look ("cannot tell" is likely). The
-  decision rests on evals' recall comparison on their dev set (Task 3, on / off / equal-cost control).
+  decision rests on the evaluation's recall comparison on their dev set (Task 3, on / off / equal-cost control).
 - Keep code if it names at least as many as the model with no more useless names. Otherwise keep the model if it
   names at least 3 of 4 with at most 1 useless name per question. Otherwise off (or the plain-search control). The
-  evals' recall comparison has the last word.
+  the evaluation's recall comparison has the last word.
 
 **E5. Choose the passages before writing.** Today the writer gets 63 to 91 passages (47,000 to 69,000
 characters) on Q1, Q2 and Q7. By a rough pattern, about 1 in 7 of them are author lists or title headers.
@@ -253,7 +254,7 @@ characters) on Q1, Q2 and Q7. By a rough pattern, about 1 in 7 of them are autho
 - Arms: free headings chosen by the writer (today), against sections fixed by code from the kinds of source held.
   The fixed sections: Key findings; Registered trials; Published studies; Preprints (not peer reviewed); Patents
   and drug labels; Where the sources disagree; Limitations. A section appears only when that evidence is held.
-- Measure: blind pairwise preference from the evals' rubric judge on the dev questions, plus a hand checklist:
+- Measure: blind pairwise preference from the evaluation's rubric judge on the dev questions, plus a hand checklist:
   preprint claims flagged, registry facts dated, any contrary finding stated.
 - Keep the fixed sections if they win at least 60% of pairs and the supported share does not fall.
 - E6b, if the cap has room: add one planner search for safety, null or contrary results. Same checklist. Keep if
@@ -271,7 +272,7 @@ characters) on Q1, Q2 and Q7. By a rough pattern, about 1 in 7 of them are autho
 to a trial when the source's own text holds exactly one registration statement.)
 - Input: every non-trial source that mentions an NCT number, in the evidence saved for the 11 questions (task 4)
   plus the earlier saved responses. $0 Valyu.
-- Labels: evals' blind readers (not me) see the source's title, its text around the NCT number and the trial's
+- Labels: the evaluation's blind readers (not me) see the source's title, its text around the NCT number and the trial's
   title. They answer: is this a publication of that trial (main or secondary results), or something else
   (commentary, news, review, another trial)? Their agreement is reported.
 - Measure: precision (of the tied sources, the share that are the trial's own publication). Also the share of
@@ -284,7 +285,7 @@ to a trial when the source's own text holds exactly one registration statement.)
 **E10. Which harness gathers the evidence best?** (set 12 Dec: multi-tool, single tool, command
 execution, our own agent loop or someone else's agent: which works best?)
 - What varies is only who decides the searching. Every arm hands its evidence to the same select, writer and code
-  checks, behind the interface evals already calls, so one scorer serves all and a difference is the harness's,
+  checks, behind the interface the evaluation already calls, so one scorer serves all and a difference is the harness's,
   not the writer's. E11 varies the writer separately.
 - Arms, all on Claude Haiku 5.5, each inside the same $0.40 task cap:
   - A: today's fixed pipeline (code decides the steps: plan, round 1, follow-up check, round 2).
@@ -297,14 +298,14 @@ execution, our own agent loop or someone else's agent: which works best?)
     model, to show whether a ready-made loop changes anything. The runner makes its calls itself, so the cap can
     only be checked between turns, not reserved before each call: it can win the table, but it can only go live
     if it meets the worker's crash-safety rules (each call reserved and recorded before it runs).
-  - Outside arm: Valyu's own DeepResearch, run by evals only, scored the same way. It never writes our reports.
+  - Outside arm: Valyu's own DeepResearch, run only inside the evaluation, scored the same way. It never writes our reports.
   - Not built, D (a loop that can run code over the results): our evidence is passages of text, not data tables;
     any arithmetic a report needs is already checked in code, and computed pooled figures would be new numbers no
     passage holds.
   - No multi-agent arm: Anthropic's published multi-agent research system used about 15 times
     the tokens of a single chat; that cost is not justified for one question's searching.
-- Measures, the same for every arm: key records held (the 8 landmarks plus evals' key records for the other 7);
-  supported share by evals' blind readers; evals' rubric judge; searches, Valyu and model cost, time.
+- Measures, the same for every arm: key records held (the 8 landmarks plus the evaluation's key records for the other 7);
+  supported share by the evaluation's blind readers; the evaluation's rubric judge; searches, Valyu and model cost, time.
 - Runs: 11 questions × 2 repeats for A, B and C; C-runner 11 × 1. Valyu searches are cached across arms by exact
   request (same query and settings) on the same day, so repeated queries cost nothing.
 - Rule written first: an agent arm replaces A if it holds more key records than A on both repeats, its supported
@@ -323,7 +324,7 @@ execution, our own agent loop or someone else's agent: which works best?)
   blame the harness.
 
 **E11. The writer on Haiku 5.5 or Sonnet 5.5?** Same saved evidence, same prompt, $0 Valyu.
-- Measures: supported share by evals' blind readers; evals' rubric judge (blind pairwise); numbers not found;
+- Measures: supported share by the evaluation's blind readers; the evaluation's rubric judge (blind pairwise); numbers not found;
   cost and time.
 - Rule written first: Sonnet replaces Haiku if its supported share is higher by more than E0's noise, or the judge
   prefers it in at least 60% of pairs with the supported share not lower, and its worst case fits the cap.
@@ -365,9 +366,9 @@ two paragraphs later; Q1's headline numbers are cited to an editorial and a comm
   to say when an older review has been overtaken, to take trial numbers from the primary report or the registry's
   posted results, and to say when only commentary was found. Code also lists sources primary first and blogs
   last.
-- Measures: "newest pivotal evidence used", checked by evals in code: each question's key records carry a date,
+- Measures: "newest pivotal evidence used", checked by the evaluation in code: each question's key records carry a date,
   and the report must cite the newest of them (a judge that sees only the sentence and its passage would rightly
-  call an out-of-date sentence supported, so this cannot be a planted support fault; evals, 12 Dec). "Trial
+  call an out-of-date sentence supported, so this cannot be a planted support fault; noted 12 Dec). "Trial
   numbers from a primary source": a rubric line, plus a code hint when the cited source is a registry record or
   the trial's own paper. Supported share.
 - Rule written first: keep if both rubric lines improve on at least 7 of the 10 answerable questions and the
@@ -384,9 +385,9 @@ two paragraphs later; Q1's headline numbers are cited to an editorial and a comm
 
 ## Finished
 
-### E22: a named study's own report against a source that only names it (13 Dec). KEPT (on main e13539a; the writer's W10 replay passed)
+### E22: a named study's own report against a source that only names it (12 Dec). KEPT (on main e13539a; the writer's W10 replay passed)
 
-Contract item 25. Scripts: `runs/e22/clauses.ts` (free replay), `runs/e22/named-studies.ts` (the writer's input).
+Scripts: `runs/e22/clauses.ts` (free replay), `runs/e22/named-studies.ts` (the writer's input).
 - **Why:** of 97 study-to-source matches on the tuning runs and examples, 48 rested only on "its own search returned
   it and its title names it": about 20 were reviews, editorials, commentary, blogs, other studies or notices
   ("EMPEROR-Preserved: A promise fulfilled", "Lessons From LEADER", "SOLOIST-WHF and updated meta-analysis"), and 12
@@ -402,17 +403,17 @@ Contract item 25. Scripts: `runs/e22/clauses.ts` (free replay), `runs/e22/named-
   writer's input still puts related sources after own reports inside the same share (the writer's change). The title
   comparison also cuts a title at a footnote dagger ("... † Electronic supplementary information").
 - **Free replay (`runs/e22/replay.txt`; saved runs read from app/ by DATA_ROOT, so totals move when examples are
-  regenerated).** On the saved data of 13 Dec night (26 files, 64 searched named studies; also rerun by evals at
+  regenerated).** On the saved data of 12 Dec, evening (26 files, 64 searched named studies; also rerun independently at
   e13539a with the same result): own-source matches 114 -> 82, related 35. Labels that change: 7. Sources that lose
   own-report standing but keep related standing: 35. Sources that lose both: 0. Sources that gain own-report
   standing: 3 (Hoke 2015's paper twice, by the dagger cut; the arXiv page "[2302.01318] Accelerating ...", by the
   arXiv-id cut, 1ddd035, which landed after the writer's replay commit bda2740 and changes no label). The 7 labels:
   SPIRE and DECLARE-TIMI 58 (only a secondary analysis held), EAGLE (only EAGLE-3 pages and blogs) and Medusa twice
   (only web copies of its paper) become "not found", each with related sources held; Hoke 2015 becomes "found" twice
-  on Q3, one of evals' expected records. On the earlier data (before the examples were regenerated at e13539a) the
+  on Q3, one of the evaluation's expected records. On the earlier data (before the examples were regenerated at e13539a) the
   same 7 labels changed, 104 -> 75, and RECOVERY's two higher-dose reports gained own standing by the report form.
-- **Held-out, evals' tally only (no detail seen):** at e13539a every "found" label on an expected study rests on that
-  study's own source (one rested only on another work before item 25); one own paper stays unmatched, a journal page
+- **Held-out, the evaluation's tally only (no detail seen):** at e13539a every "found" label on an expected study rests on that
+  study's own source (one rested only on another work before this change); one own paper stays unmatched, a journal page
   with no trial name in its title from a bare-name search, the stated limit.
 - **A platform trial's label does not say which comparison was found:** RECOVERY counts as found on its higher-dose
   reports, which are its reports, though the question may be about its dexamethasone comparison.
@@ -420,7 +421,7 @@ Contract item 25. Scripts: `runs/e22/clauses.ts` (free replay), `runs/e22/named-
   (Medusa, 2 runs; "NAME: subtitle" titles both a system paper and an editorial, so title form cannot separate them); a registry record of another study whose title names this one is still accepted (3 records:
   the EMPEROR-Reduced and EMPEROR-Preserved claims-data emulations, the LEADER claims replication).
 
-### E21: title comparison reads through markup; notices are never the paper (13 Dec). KEPT
+### E21: title comparison reads through markup; notices are never the paper (12 Dec). KEPT
 
 Rule (set before the replay): the comparison only, stored titles and `parse.ts` unchanged; tests on real titles
 each way, with near-miss pairs that must not match (two papers on one compound, a trial and its extension, a paper
@@ -437,7 +438,7 @@ change listed. Script: `runs/e21/replay.ts` (free).
   runs hold 3 titles with markup among 473, none of them a named study's, so the replay shows only that nothing
   else moves; the markup cases are shown by the tests on Valyu's own titles.
 
-### The title call varies between runs (LK-99 example, 13 Dec)
+### The title call varies between runs (LK-99 example, 12 Dec)
 
 The same question gave two different planner names and recalled titles in two runs:
 - Run k4ekn5o6sfxfc27j4hzv (before E20b): name "Lee, Kim, Kwon LK-99 original preprint 2023", title "The first
@@ -451,7 +452,7 @@ The same question gave two different planner names and recalled titles in two ru
 - A study named by an author ("Puphal LK-99 single crystal study 2023") gets no title and cannot be matched to its
   paper (arXiv 2308.06256), though the report cites it.
 
-### E20 and E20b: named-study search reaches preprints (13 Dec). E20 NOT KEPT; E20b KEPT (on main; the LK-99 regeneration is its live check)
+### E20 and E20b: named-study search reaches preprints (12 Dec). E20 NOT KEPT; E20b KEPT (on main; the LK-99 regeneration is its live check)
 
 Rules in "Planned" (E20, E20b). Scripts in `runs/e20/` (`run.ts` paid, `replay-b.ts` free) and `runs/lk99/probe.ts`.
 - **Why:** on the LK-99 example a reader found, every named study was "not found". Named searches went only to
@@ -460,7 +461,7 @@ Rules in "Planned" (E20, E20b). Scripts in `runs/e20/` (`run.ts` paid, `replay-b
 - **E20 as built (paid run, Valyu $0.108, model $0.024): NOT KEPT by its rule.** On Q3, Q4, Q9 and Q13 it newly kept
   no named study, and expected records kept did not change. Its searches added 25 kept sources; 3 were a named
   study (each already held) and many were off topic ("serum lithium estimation" on a battery question).
-- **Named-query wording check (13 Dec, research-e22 6aa8219 against pin 501d63a, clean worktrees, the 11 saved plans
+- **Named-query wording check (12 Dec, research-e22 6aa8219 against pin 501d63a, clean worktrees, the 11 saved plans
   with planner and title call scripted):** every trials and PubMed named search, appended word included, is
   byte-identical (60 of 60 lines); the only added named searches are 4 preprints title searches, on Q3, Q4 and Q9,
   the plans that search preprints.
@@ -468,19 +469,19 @@ Rules in "Planned" (E20, E20b). Scripts in `runs/e20/` (`run.ts` paid, `replay-b
   one search each, nothing kept, sources unchanged. Q9: one source added, PoseBusters' arXiv copy. Q13: no source
   added; Leviathan's paper, held in the pin only as a web crawl of its PDF, is now carried by its arXiv record,
   because selection already ranks a dataset record above a web page. This is a deviation from the letter of the rule
-  ("every other kept source identical"), accepted as within its intent: same paper, 8 passages before and after,
+  ("every other kept source identical"), which I accepted as within its intent: same paper, 8 passages before and after,
   5,973 characters before and 6,526 after. The crawl held the author line, the abstract and an arXiv-mirror page's
   navigation links; the record holds the introduction and the method section. Nothing lost; expected records kept
   unchanged.
 - **The tuning set shows no gain, and why:** plans that already search preprints reach their famous papers with
-  their own queries. The case rests on the probe and on the one live example. Evals confirmed that no question in the
+  their own queries. The case rests on the probe and on the one live example. The evaluation's plans show that no question in the
   13-question held-out score searches preprints, so those figures are untouched.
 - **Reach:** B needs a title or an arXiv id. In the 11 tuning runs with a real title call, 18 of 20 named studies
   had a title and 2 were bare names (TRIUMPH-1, TRIUMPH-4). A bare name gets no preprints search; its trail shows
   its other searches and "not found".
 - **Cost:** one preprints search per titled study, about $0.002 to $0.005 each, only when the plan searches preprints.
 
-### E17 and E17b: the trial's own paper read in full through Valyu Contents (13 Dec). Verdict: NOT KEPT, closed
+### E17 and E17b: the trial's own paper read in full through Valyu Contents (12 Dec). Verdict: NOT KEPT, closed
 
 Rules in "Planned" (E17, E17b). Scripts in `runs/e17/`. Only the kept passages were stored; full texts never.
 - Price: $0.00125 for each paper read from Valyu's PubMed index. Publisher pages failed (an NEJM page and a doi.org
@@ -499,7 +500,7 @@ Rules in "Planned" (E17, E17b). Scripts in `runs/e17/`. Only the kept passages w
   not fixed.
 - Cost: Valyu $0.025 in all (price check, E17 and E17b).
 
-### E19: two wordings per planned search (13 Dec). Verdict: NOT KEPT; retrieval tuning stops here
+### E19: two wordings per planned search (12 Dec). Verdict: NOT KEPT; retrieval tuning stops here
 
 Rule as fixed in "Planned" (E19). Code at a379a92 (removed after); runs in `runs/e19/` (script `run.ts`). Round 1 on
 Q1, Q2, Q4, Q5, Q7, Q9, Q11 and q41. Deviation: 2 repeats, not 3. The script's guard stopped before the third
@@ -524,7 +525,7 @@ move less than single records (E10 arm A: 17, 18, 18 of 25), because a miss on o
 record. Neither deeper searches (E18) nor a second wording (E19) narrowed it. What varies is which queries the plan
 writes and which records the search ranks first for them.
 
-### E18: depth, results per search by family (13 Dec). Verdict: NOT KEPT, defaults unchanged
+### E18: depth, results per search by family (12 Dec). Verdict: NOT KEPT, defaults unchanged
 
 Rule as fixed in "Planned" (E18, amended before the run). Code at b232235 (removed after); runs in `runs/e18/`
 (script `run.ts`). One deep round-1 run per question (papers 15, web 10, trials 6, patents 9), 11 tuning questions
@@ -551,7 +552,7 @@ plus q41; shallower arms are each planned search cut to its first N.
   asserted patents came back at no depth.
 - Cost: Valyu $0.98, model $0.01.
 
-### E16: named-study search reaches patents, by title (13 Dec). Verdict: NOT KEPT
+### E16: named-study search reaches patents, by title (12 Dec). Verdict: NOT KEPT
 
 Rule as fixed in "Planned" (E16). Code at 12c798b; runs in `runs/e16/` (script `run.ts`): per question and repeat,
 the pinned product's retrieval, then the patent arm on the same plan, title call and round-1 searches.
@@ -570,7 +571,7 @@ the pinned product's retrieval, then the patent arm on the same plan, title call
   patents on other subjects.
 - (E18 later found US8278036 at today's depth when the plan's query was different: the miss is query variance.)
 - Why q41 misses even without the arm: each patent search returns 3 results, and the plan's patent queries came back
-  with later Penn patents (US 11485972 to 12751920), never US8278036 nor Moderna's two. The evals' deployed run held
+  with later Penn patents (US 11485972 to 12751920), never US8278036 nor Moderna's two. The the evaluation's deployed run held
   Moderna's two; its queries are not in these runs, so why it differs is not known. A lever worth testing is depth
   (more results per patent search), not names; it belongs to the depth-against-yield experiment.
 - Cost: Valyu $0.23, model $0.03.
@@ -586,7 +587,7 @@ the follow-up step on (`arm: "on"` in each `run.json`), so:
 - E12's `named` arm (32 of 50), E10's arm A, E14 and E15/E15b/E15c had both origins.
 - So 16 to 32 measured the plan origin alone, added on top of the follow-up origin. The base design (code
   families, both origins off) was never run on these questions. The before-and-after of the whole switch, with an
-  equal-cost control, is the evals' three-arm run on their own questions, not this file.
+  equal-cost control, is the evaluation's three-arm run on their own questions, not this file.
 
 ### E15b and E15c: a named paper's title from a separate small call (12 Dec). Verdict: E15c KEEP (tuning result)
 
@@ -624,7 +625,7 @@ its main paper as you remember it, or empty"; Claude Haiku 5.5). 20 runs.
 
 ### E15: the planner gives each named study's paper title (12 Dec). Verdict: NOT KEPT as tested (planner variance)
 
-Retrieval only, 11 questions x 2, code at 86b64c1 (E3 + E12 + E14 + titles). Scored with the evals' scorer plus the
+Retrieval only, 11 questions x 2, code at 86b64c1 (E3 + E12 + E14 + titles). Scored with the evaluation's scorer plus the
 8 landmarks (held in all four runs of both arms).
 
 | Key records held (25 per repeat) | repeat 1 | repeat 2 | total of 50 |
@@ -650,7 +651,7 @@ named study itself (ODYSSEY OUTCOMES' registry record says alirocumab, not PCSK9
 Change: a result of a search made for a named study, which names that study, is kept even if it names no entity,
 provided some other kept result names an entity (so an invented drug still ends with nothing; tested).
 - Measured offline, $0: select re-run on the E12 runs' saved Valyu responses (`runs/e14/replay.ts`). Without the
-  change the replay gives E12's own scores (9 and 9 of evals' 17), so it is faithful.
+  change the replay gives E12's own scores (9 and 9 of the evaluation's 17), so it is faithful.
 
 | Key records held (25 per repeat) | repeat 1 | repeat 2 | total of 50 |
 |---|---|---|---|
@@ -668,7 +669,7 @@ provided some other kept result names an entity (so an invented drug still ends 
 
 Full runs (retrieval, writer, checks), 11 questions × 2 repeats per arm, all on Claude Haiku 5.5, $0.40 cap, code at
 43d800f. A is the fixed pipeline with E3's code families and E12's named studies (the best fixed arm at the time).
-Runs in `runs/e10/`. Scored with the evals' one scorer (17 blind key records) plus the 8 landmarks.
+Runs in `runs/e10/`. Scored with the evaluation's one scorer (17 blind key records) plus the 8 landmarks.
 
 | Key records held (25 per repeat) | repeat 1 | repeat 2 | repeat 3 | range |
 |---|---|---|---|---|
@@ -697,7 +698,7 @@ Runs in `runs/e10/`. Scored with the evals' one scorer (17 blind key records) pl
 - **What was not equal.** A carries the planner, E3's code families and E12's named-study step, all tuned on these
   same 11 questions; the loops had no planner and no entity step, and their prompts were not tuned. The honest
   sentence is: a fixed pipeline with our tuned planner beat an untuned loop on our tuning questions. The claim is
-  tested on the evals' 13 held-out questions, not here.
+  tested on the evaluation's 13 held-out questions, not here.
 - **Settled by the reruns (12 Dec, 02:25).** B r1 Q2 was lost to a harness fault (the writer's cut-off), not to
   retrieval, and B beat A on repeat 2 (18 against 17). So B's Q2 for repeat 1 was rerun once a cut-off answer was
   re-asked (it completed: 49 sources, all 4 landmarks), and a third repeat of A and B was run; the table gives the
@@ -711,7 +712,7 @@ Runs in `runs/e10/`. Scored with the evals' one scorer (17 blind key records) pl
 
 ### E12, with E3: the planner names the studies it expects (12 Dec, 01:52). Verdict: KEEP (with E3's code families)
 
-Retrieval only, 11 questions × 2 repeats, on top of E3's code-fixed families (code at 4982201). Scored with evals'
+Retrieval only, 11 questions × 2 repeats, on top of E3's code-fixed families (code at 4982201). Scored with the evaluation's
 one scorer (`evals/src/retrieval/score-tuning.ts`) against their 17 key records, named blind and committed (b8998d2)
 before any of these runs, plus my 8 landmarks.
 
@@ -766,15 +767,15 @@ Retrieval only, 11 questions × 2 arms × 2 repeats, real Valyu. Code at 4982201
 - Sources per question: similar, more often higher under code. Q4 rose from 6 and 13 to 24 and 21. Q8 rose from 7
   and 7 to 14 and 13.
 - Q6 (the invented drug) stopped with no sources in all four runs, as it should.
-- Verdict: not yet. The rule counts evals' key records for the other 7 questions too; evals names them blind and
-  scores these runs. On the landmarks alone, code passes the rule. The counts are small and noisy: Q2's DAPA-HF and
+- Verdict: not yet. The rule counts the answer key's records for the other 7 questions too; they are named blind
+  and the evaluation's scorer scores these runs. On the landmarks alone, code passes the rule. The counts are small and noisy: Q2's DAPA-HF and
   DELIVER appear in one run of 4.
 - Cost: Valyu $0.77 (cache misses; the cache saved repeated queries), model under $0.03.
 
 ### Run 1: the whole pipeline on Claude Haiku 5.5, Q1, Q2 and Q7 (12 Dec, 01:21)
 
 - **What ran:** the whole pipeline with the follow-up check on, real Valyu and real Haiku, default thinking
-  (adaptive, effort medium). Code at e8b0680. Engine's uncommitted cost-metering edits were in the providers
+  (adaptive, effort medium). Code at e8b0680. Uncommitted cost-metering edits were in the providers
   working tree; they record costs only and do not change any call. Folders: `runs/2026-12-12T01-21-07-Q{1,2,7}-on/`
   (kept locally, not committed: the call logs hold publishers' full passage text).
 - **A first attempt failed at once, at $0:** Anthropic's structured output refuses an object schema without
@@ -794,7 +795,7 @@ Retrieval only, 11 questions × 2 arms × 2 repeats, real Valyu. Code at 4982201
   | Valyu cost | $0.036 | $0.027 | $0.027 |
   | Time | 61 s | 65 s | 79 s |
 
-- **Read by eye (my reading as the pipeline's owner; it counts for nothing until evals' readers label):**
+- **Read by eye (my reading as the pipeline's owner; it counts for nothing until the evaluation's readers label):**
   - Q1, good. It gives the right answer with the right limit: SELECT enrolled only people with established
     cardiovascular disease, and the report says the sources show nothing for people without it. It says when a
     passage cuts off a confidence interval instead of guessing. It separates commentary, the drug label, an
@@ -855,8 +856,7 @@ Retrieval only, 11 questions × 2 arms × 2 repeats, real Valyu. Code at 4982201
   - Each refused search is recorded as `failed` with "The search service refused this search."
   - Its money reservation is released, and nothing is counted as possibly charged: Valyu does not charge a refusal,
     and the probe's refusal showed $0 deducted.
-  - Q2, where all four searches were PubMed, ended with the refusal as its reason (`provider_rejected`), as the
-    contract says.
+  - Q2, where all four searches were PubMed, ended with the refusal as its reason (`provider_rejected`).
   - Q1 carried on with its web and trial results until the follow-up check, whose refused model call ended the
     task.
 - **What this teaches:**

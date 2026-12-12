@@ -386,8 +386,8 @@ report used the study, not that it described it correctly; the readers cover tha
 
 The question set is 41 questions I wrote, mostly biomedical: 28 for development and 13 held out until the
 pipeline was pinned <!-- claim: question-set -->. The readers are a model, shown each cited passage and the source's
-title, venue and year. Every run's files are committed, and every
-number in this README is rebuilt from them by one command ([raw data](docs/evaluation.md#raw-data)). The full
+title, venue and year. Every number in this README is rebuilt by one command from files committed
+with it ([raw data](docs/evaluation.md#raw-data) says which files are kept and which stay local). The full
 account, with each limit beside its number, is in [docs/evaluation.md](docs/evaluation.md); the same figures are on
 the site's [/evals page](https://passage-tau-nine.vercel.app/evals).
 

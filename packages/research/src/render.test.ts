@@ -362,7 +362,7 @@ describe('checkSentences', () => {
     ]);
   });
 
-  // False alarms found on the full tuning set (13 Dec): 5 of 30 flags, three patterns.
+  // False alarms found on the full tuning set (12 Dec): 5 of 30 flags, three patterns.
   const flagged = (text: string, passage: string) => checkSentences([sentence(text, ['P1'])], [p('P1', 'S1', passage)]).numbersNotFound.map((n) => n.number);
   it('reads a unit\'s exponent and a formula\'s count as no figure', () => {
     expect(flagged('Conductivity was about 10 mS cm-1 in FA0.8Cs0.2Pb(I0.8Br0.2)3 films [P1].', 'Conductivity of about 10 mS cm⁻¹ was measured.')).toEqual([]);
@@ -374,7 +374,7 @@ describe('checkSentences', () => {
     expect(flagged('The dose was 2006.8 mg [P1].', 'levels not seen since 2006.8 These disruptions')).toEqual([]);
   });
 
-  // Where a flagged number stands instead (13 Dec): another passage of a cited source, with the same neighbour.
+  // Where a flagged number stands instead (12 Dec): another passage of a cited source, with the same neighbour.
   const twoPassages = () => [
     p('P1', 'S1', 'Semaglutide lowered the risk of the primary end point.'),
     p('P2', 'S1', 'A total of 10 studies with 23 852 patients were included (hazard ratio, 0.80; 95% CI, 0.72 to 0.90).'),

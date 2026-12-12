@@ -1,7 +1,7 @@
 import { commitGuard } from '../../../scripts/commit-guard.mjs';
 
 /**
- * What a replay or measurement reads: the pipeline's code, evals' own code and questions, and the lockfile. Only these
+ * What a replay or measurement reads: the pipeline's code, this package's own code and questions, and the lockfile. Only these
  * count, so someone's unrelated unsaved work elsewhere in the shared folder does not stop a run.
  */
 export const RUN_READS = [

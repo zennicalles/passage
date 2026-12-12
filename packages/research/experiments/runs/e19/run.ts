@@ -1,6 +1,6 @@
 // E19: per question and repeat, one round-1 retrieval with a second wording for each planned papers, trials and
 // patents search ("two"); today's arm ("one") is the same run without the variant searches' results, selected again.
-// Writes <out>/<stamp>-<Q>-<arm>-r<k>/retrieval.json for the evals' scorer; prints landmarks, cost and seconds.
+// Writes <out>/<stamp>-<Q>-<arm>-r<k>/retrieval.json for the evaluation's scorer; prints landmarks, cost and seconds.
 //   node --conditions=source experiments/runs/e19/run.ts experiments/runs/e19
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

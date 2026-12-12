@@ -54,7 +54,7 @@ export function createFirestoreLedger(
       tx.update(stepRef(key), { ...next.step, updatedAt: Timestamp.fromMillis(now()) });
       tx.update(taskRef, { budget: next.budget, version: task.version + 1, ...(next.costByKind ? { costByKind: next.costByKind } : {}) });
       cached = next.budget;
-    }));
+    }, { name: 'ledger move' }));
   }
 
   return {
@@ -98,7 +98,7 @@ export function createFirestoreLedger(
         tx.update(taskRef, { budget: result.state, version: task.version + 1 });
         cached = result.state;
         return { started: true as const };
-      }));
+      }, { name: 'ledger begin' }));
     },
 
     async finish(key, _owner, value, costUsd, meter) {

@@ -1,5 +1,6 @@
 // How the research pipeline (packages/research) runs inside the worker (apps/api).
-// The engine owns saving, retrying, timing and paying for each step; the pipeline owns what the steps do.
+// runStep (packages/providers) owns saving, retrying, timing and paying for each step; the pipeline owns what the
+// steps do.
 import type { FailedReason, Stage } from './lists.ts';
 import type { ModelClient, ValyuClient } from './providers.ts';
 import type { TaskOptions } from './request.ts';

@@ -3,7 +3,9 @@
 # Run from the repo root after infra/setup.sh:   infra/deploy.sh
 # API_ACCESS=public (default) lets anyone reach the api; every /tasks route still needs one of its bearer keys.
 # API_ACCESS=private keeps it behind Cloud Run IAM: only you can call it, with an identity token.
-# Optional: API_MIN_INSTANCES=1 (no cold start for the api, about $10 a month), FOLLOW_UP_ARM=off|control|on.
+# Optional: FOLLOW_UP_ARM=off|control|on.
+# Min instances: a deploy keeps the api's current value. API_MIN_INSTANCES=1 keeps one api instance warm (no cold
+# start, about $0.32 a day); API_MIN_INSTANCES=0 lets it scale to zero again. The worker always scales to zero.
 #
 # Rollback: send traffic back to the previous revision, e.g.
 #   gcloud run revisions list --service=api --region=europe-west1
@@ -11,6 +13,9 @@
 
 source "$(dirname "$0")/config.sh"
 check_gcloud_config
+# Read before anything is built or deployed: if it cannot be read, nothing changes.
+API_MIN="$(api_min_instances)" || exit 1
+if [ -n "${API_MIN_INSTANCES:-}" ]; then echo "setting min instances = $API_MIN (API_MIN_INSTANCES)"; else echo "keeping min instances = $API_MIN"; fi
 
 # The image is built from a commit (git archive), never from uncommitted files, and tagged with it.
 # DEPLOY_REF picks the commit (default HEAD), e.g. DEPLOY_REF=964337d infra/deploy.sh
@@ -65,11 +70,11 @@ case "$API_ACCESS" in
   private) ACCESS_FLAG=--no-allow-unauthenticated ;;
   *) echo "API_ACCESS must be private or public" >&2; exit 1 ;;
 esac
-say "Deploy api ($API_ACCESS)"
+say "Deploy api ($API_ACCESS, min instances $API_MIN)"
 gcloud run deploy api --image="$IMAGE" --region="$REGION" \
   --service-account="$API_SA" "$ACCESS_FLAG" --ingress=all \
   --cpu=1 --memory=512Mi --concurrency=80 --timeout=30 \
-  --min-instances="${API_MIN_INSTANCES:-0}" --max-instances=3 --cpu-boost \
+  --min-instances="$API_MIN" --max-instances=3 --cpu-boost \
   --command=node --args=dist/api.js \
   --set-secrets="API_KEYS=$API_KEYS_SECRET:$API_KEYS_VERSION" \
   --set-env-vars="GOOGLE_CLOUD_PROJECT=$PROJECT,TASKS_QUEUE=projects/$PROJECT/locations/$REGION/queues/$QUEUE,WORKER_URL=$WORKER_URL/run,TASKS_INVOKER_SA=$INVOKER_SA,TASK_CAP_USD=0.40,DAILY_CAP_USD=5,MODEL_ID=$MODEL_ID,ALLOW_SIMULATED_FAILURES=true,GIT_COMMIT=$COMMIT"

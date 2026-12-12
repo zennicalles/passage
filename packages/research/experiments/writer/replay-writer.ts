@@ -21,7 +21,7 @@ const OPTIONS = ['--effort', '--max-tokens', '--sources-from', '--model', '--nam
 const flag = (name: string) => (argv.includes(name) ? argv[argv.indexOf(name) + 1] : undefined);
 const effort = flag('--effort') as 'low' | 'medium' | 'high' | undefined;
 const maxTokens = flag('--max-tokens');
-// --sources-from <dir>: take each run's sources from <dir>/<same run folder>/result.json (e.g. research's E17
+// --sources-from <dir>: take each run's sources from <dir>/<same run folder>/result.json (e.g. the retrieval side's E17
 // passages added to E10's evidence); the question and searches still come from the saved run.
 const sourcesFrom = flag('--sources-from');
 // --named-from <dir>: take each run's named studies from <dir>/<run folder>.json (an array), e.g. the same evidence

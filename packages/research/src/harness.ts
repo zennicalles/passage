@@ -82,7 +82,7 @@ export function createConverseClient(config: { apiKey: string; model?: string })
         m = await sdk.messages.create({ model, max_tokens: r.maxOutputTokens, system: r.system, messages: r.messages, tools: r.tools }, { signal });
       } catch (error) {
         if (signal.aborted) throw signal.reason;
-        // Engine's classification: a ProviderFailure that runStep retries or books, as for every other model call.
+        // The pipeline's classification: a ProviderFailure that runStep retries or books, as for every other model call.
         throw classifyAnthropicError(error).failure;
       }
       const usage = usageOf(m.usage);

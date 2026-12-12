@@ -100,3 +100,21 @@ require_verified() {
     || { echo "$commit did not pass the check: not deploying. To check it again (e.g. after a test that failed only" >&2
          echo "because the machine was busy): pnpm verify:clean $ref, or delete $record and rerun this script." >&2; exit 1; }
 }
+
+# The api's min instances for this deploy: API_MIN_INSTANCES if given, else the value the live api has now (Cloud Run
+# omits it when it is 0), else 0 when there is no api yet. Any other failure to read it stops the deploy, so a
+# deploy never turns a warm instance off by accident.   api_min_instances
+api_min_instances() {
+  if [ -n "${API_MIN_INSTANCES:-}" ]; then
+    [[ "$API_MIN_INSTANCES" =~ ^[0-9]+$ ]] || { echo "API_MIN_INSTANCES must be a whole number" >&2; return 1; }
+    echo "$API_MIN_INSTANCES"; return
+  fi
+  local out err
+  err="$(mktemp)"
+  if out="$(gcloud run services describe api --region="$REGION" \
+      --format='value(spec.template.metadata.annotations."autoscaling.knative.dev/minScale")' 2>"$err")"; then
+    rm -f "$err"; echo "${out:-0}"; return
+  fi
+  if grep -q "Cannot find service" "$err"; then rm -f "$err"; echo 0; return; fi
+  echo "Could not read the api's current min instances:" >&2; cat "$err" >&2; rm -f "$err"; return 1
+}

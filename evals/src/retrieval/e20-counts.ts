@@ -1,5 +1,5 @@
 /* eslint-disable no-console -- a command-line script: it prints counts only */
-// Counts only, from research's E20 (named-study search also asks preprints) and E20b (keeping only the study itself)
+// Counts only, from the research package's E20 (named-study search also asks preprints) and E20b (keeping only the study itself)
 // summaries, which stay out of git because they hold source titles.
 //   node --conditions=source src/retrieval/e20-counts.ts --dir <research experiments/runs/e20> --out runs/e20/code.json
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';

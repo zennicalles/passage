@@ -15,6 +15,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FAMILY_SEARCH, FOLLOW_UP_SEARCH, searchOptions } from '@research-service/research';
 import type { DateRange, SourceFamily } from '@research-service/shared';
+import { resolveRecorded } from '../history/commit-map.ts';
 import { clipValue } from './clip.ts';
 import { runCommit } from './guard.ts';
 
@@ -95,9 +96,11 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const viewFile = flag('--view'), ledgerFile = flag('--ledger'), taskCommit = flag('--task-commit'), out = flag('--out');
   if (!viewFile || !ledgerFile || !taskCommit || !out) throw new Error('usage: --view <task JSON> --ledger <ledger export> --task-commit <commit> --out <dir>');
   const commit = runCommit();
-  // The settings come from the code; they are the task's only if that code is the same as when the task ran.
+  // The settings come from the code; they are the task's only if that code is the same as when the task ran. The task's
+  // commit is found through its record/ tag or the commit map once the history has been condensed.
+  const taskState = resolveRecorded(taskCommit);
   try {
-    execFileSync('git', ['diff', '--quiet', taskCommit, 'HEAD', '--', 'packages/research/src/families.ts'], { cwd: fileURLToPath(new URL('../../../', import.meta.url)) });
+    execFileSync('git', ['diff', '--quiet', taskState, 'HEAD', '--', 'packages/research/src/families.ts'], { cwd: fileURLToPath(new URL('../../../', import.meta.url)) });
   } catch {
     throw new Error(`packages/research/src/families.ts differs between ${taskCommit} and HEAD: the settings would not be the task's`);
   }

@@ -162,5 +162,15 @@ pnpm --filter evals rescore runs/heldout-1 --check   # rebuilds the held-out ret
 pnpm --filter evals claims build                     # rebuilds claims/numbers.json, every number in the README, from the run files
 ```
 
+The development history was condensed before submission. The run records keep the commit ids they were written with, and
+each such state is kept in the repository under the tag `record/` plus the id's first seven characters: a record naming
+`e13539a32219` is checked with `git checkout record/e13539a`, which gives the files that run used.
+`evals/history/commit-map.json` lists every one with its tree and the submitted commit, and a test checks it against git.
+Five early states from the first night are left out, because their working notes named people; the map lists them as not
+in this repository. Three of them are the code behind tuning experiments E3, E12 and E10, and those claims say so. One is
+the commit of the key records for the tuning questions: the records in `evals/questions/tuning-records.json` are
+unchanged since then (only the file's description line was reworded), so the evidence that they were named before the
+runs they score is the commit time in the map and the start times in the run folders' names.
+
 The first exits 1 if a fresh rescore differs from the saved scores. The second rebuilds the file every number here is
 checked against. The site's [/evals page](https://passage-tau-nine.vercel.app/evals) shows the same figures.
