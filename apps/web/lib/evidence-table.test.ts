@@ -67,3 +67,10 @@ describe('sections that are not claims', () => {
     expect(citationsPerSentence(md)).toEqual([['P1']]);
   });
 });
+
+describe('the gaps section under its new name (writer, W4)', () => {
+  it('skips "## Gaps in the evidence" and its level-3 subsections when counting', () => {
+    const md = '## Finding\n\nDrug X helped [P1](https://x.org).\n\n## Gaps in the evidence\n\n### Completed trials with no results posted\n\n- Trial Z [P9](https://x.org)\n\n### Named studies searched for and not found\n\n- STUDY-Q\n\n## Sources\n\n1. [t](https://x.org). Cited as P1.';
+    expect(citationsPerSentence(md)).toEqual([['P1']]);
+  });
+});

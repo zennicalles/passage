@@ -6,14 +6,14 @@
 //   Noise floor: the same arm's first two repeats compared the same way. A difference between two arms smaller
 //   than this is what running the same arm twice already gives.
 import type { EvalsSite } from '../site.ts';
-type Arm = 'baseline' | 'off' | 'control' | 'on'; // the page's arms (site.ts Arm)
+type Arm = 'baseline' | 'off' | 'control' | 'on' | 'loop'; // the page's arms (site.ts Arm)
 import type { Question } from '../questions/schema.ts';
 import { mean, pairedCompare, wilson } from '../stats.ts';
 import type { ArmName, QuestionArms } from './arms.ts';
 
 type Retrieval = NonNullable<EvalsSite['retrieval']>;
-const ARMS: Arm[] = ['baseline', 'off', 'control', 'on']; // the page's arms; the loop arm is compared in the run folder only
-export const COMPARED: [Arm, Arm][] = [['baseline', 'off'], ['off', 'control'], ['off', 'on'], ['control', 'on']];
+const ARMS: Arm[] = ['baseline', 'off', 'control', 'on', 'loop'];
+export const COMPARED: [Arm, Arm][] = [['baseline', 'off'], ['off', 'control'], ['off', 'on'], ['control', 'on'], ['loop', 'on']];
 
 /** repeats[r] holds one QuestionArms per question for repeat r. */
 export function summariseRetrieval(

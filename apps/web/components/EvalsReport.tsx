@@ -4,16 +4,22 @@ import type { EvalsSite } from 'evals/site';
 import { pct, pts, usd } from '@/lib/evals-format';
 import { BlindReaders, ExpertReview, HarnessSection, JudgeCandidates, OutsideSection, RawOutputs, type RunFile } from './EvalsCompare';
 
-type Arm = 'baseline' | 'off' | 'control' | 'on';
 type Retrieval = NonNullable<EvalsSite['retrieval']>;
+/** The arms the evals site file can hold; the labels below cover more, so evals can add an arm without a web change. */
+type Arm = keyof Retrieval['arms'] & string;
+interface ArmLabel { name: string; detail: string }
 
-export const ARM_LABEL: Record<Arm, { name: string; detail: string }> = {
+// Contract item 21: the one improvement is named-study search, from the plan and from the first round's sources,
+// behind one switch. "off" and "on" are the same pipeline with the switch off and on.
+const LABELS = {
   baseline: { name: 'One plain search', detail: 'the question sent to Valyu search as asked' },
-  off: { name: 'Pipeline, no follow-up', detail: 'planned searches across sources, one round' },
-  control: { name: 'Extra searches, unaimed', detail: 'the same number of extra searches, worded from the plan instead of named studies' },
-  on: { name: 'Pipeline with follow-up', detail: 'extra searches for studies its sources name' },
-};
-const ARM_ORDER: Arm[] = ['baseline', 'off', 'control', 'on'];
+  off: { name: 'Pipeline, named-study search off', detail: 'planned searches across sources, no searches by study name' },
+  control: { name: 'Extra searches, not by name', detail: 'the same number of extra searches, worded as ordinary queries' },
+  on: { name: 'Pipeline with named-study search', detail: 'also searches by name for the studies the plan and the first sources name' },
+  loop: { name: 'Model loop, one search tool', detail: 'an alternative design measured for comparison: a model chooses every search; not in the product' },
+} satisfies Record<string, ArmLabel>;
+export const ARM_LABEL: Record<Arm, ArmLabel> = LABELS;
+const ARM_ORDER = Object.keys(LABELS) as Arm[];
 
 function NotMeasured({ what }: { what: string }) {
   return <p className="rounded border border-dashed border-rule p-4 text-sm text-muted">{what}: not measured yet.</p>;
@@ -111,11 +117,24 @@ function Comparisons({ retrieval }: { retrieval: Retrieval }) {
   );
 }
 
+/** Item 21: where the improvement's finds came from, shown as detail inside the one improvement. */
+function Origins({ retrieval }: { retrieval: Retrieval }) {
+  const o = retrieval.onOrigins;
+  if (!o || o.found === 0) return null;
+  return (
+    <p data-origins className="text-sm text-muted">
+      Of the {o.found} key studies the pipeline with named-study search found, {o.plan} came back from a search by a
+      name the plan gave, {o.followUp} from a search by a name the first sources gave, and {o.onlyOrdinary} only from
+      ordinary searches. A study can come back from more than one kind of search, so these need not add up.
+    </p>
+  );
+}
+
 function FollowUpFinds({ retrieval }: { retrieval: Retrieval }) {
   const finds = retrieval.foundOnlyByFollowUp;
   return (
     <div className="space-y-2">
-      <h3 className="text-sm font-semibold">Studies only the follow-up round found</h3>
+      <h3 className="text-sm font-semibold">Studies found only by searching for a name the sources gave</h3>
       {finds.length === 0 ? <p className="text-sm text-muted">None in this run.</p> : (
         <ul className="space-y-3">
           {finds.map((f) => (
@@ -221,6 +240,7 @@ export function EvalsReport({ site, runFiles = null }: { site: EvalsSite; runFil
           <>
             <ArmsTable retrieval={retrieval} />
             <Comparisons retrieval={retrieval} />
+            <Origins retrieval={retrieval} />
             <FollowUpFinds retrieval={retrieval} />
             <PerQuestion retrieval={retrieval} />
           </>

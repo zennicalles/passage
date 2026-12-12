@@ -172,8 +172,12 @@ export async function runTask(deps: WorkerDeps, taskId: string): Promise<RunAnsw
     if (!abort.signal.aborted) abort.abort(new Interrupted(why));
   };
   const runtimeTimer = setTimeout(() => stop('runtime_cap'), Math.max(0, config.maxRuntimeMs - task.activeMs));
+  // The heartbeat in flight, if any. An attempt never returns, releases or crashes while one is still writing:
+  // a heartbeat that landed after the release (or after a crash, in tests) would take the lease back.
+  let beat: Promise<void> | undefined;
   const heartbeat = setInterval(() => {
-    void (async () => {
+    if (beat) return; // one at a time: a slow write is not stacked behind by more
+    beat = (async () => {
       try {
         await faults.at('onHeartbeat', taskId);
         await store.heartbeat(taskId, generation, takeActiveMs());
@@ -182,8 +186,14 @@ export async function runTask(deps: WorkerDeps, taskId: string): Promise<RunAnsw
         // A test's crash at the heartbeat kills the whole attempt.
         else if (error instanceof Crash && !abort.signal.aborted) abort.abort(error);
       }
-    })();
+    })().finally(() => {
+      beat = undefined;
+    });
   }, config.heartbeatMs);
+  const stopHeartbeat = async () => {
+    clearInterval(heartbeat);
+    await beat;
+  };
   const onShutdown = () => stop('shutdown');
   deps.shutdown?.addEventListener('abort', onShutdown, { once: true });
   if (deps.shutdown?.aborted) onShutdown();
@@ -218,6 +228,7 @@ export async function runTask(deps: WorkerDeps, taskId: string): Promise<RunAnsw
     const why = abort.signal.aborted && abort.signal.reason instanceof Interrupted ? abort.signal.reason.why : undefined;
     if (why === 'runtime_cap') return finishFailed('timeout');
     if (why === 'shutdown') {
+      await stopHeartbeat();
       await store.release(taskId, generation, takeActiveMs());
       return { status: 503, retryAfterSeconds: 10, outcome: 'shutting_down' };
     }
@@ -228,7 +239,7 @@ export async function runTask(deps: WorkerDeps, taskId: string): Promise<RunAnsw
     return finishFailed(reason, { ...(step ? { step } : {}), ...(cause ? { cause } : {}) });
   } finally {
     clearTimeout(runtimeTimer);
-    clearInterval(heartbeat);
+    await stopHeartbeat();
     deps.shutdown?.removeEventListener('abort', onShutdown);
   }
 }

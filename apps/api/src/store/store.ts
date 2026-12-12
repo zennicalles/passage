@@ -334,6 +334,8 @@ export function createStore(db: Firestore, config: StoreConfig) {
     async heartbeat(taskId: string, generation: number, activeMsDelta: number): Promise<{ activeMs: number }> {
       return withTaskLock(taskId, () => transaction(db, taskId, async (tx) => {
         const task = await readOwned(tx, taskId, generation);
+        // A released lease stays released: a late heartbeat must not take it back from the next delivery.
+        if (task.lease.expiresAt === null) throw new LeaseLost(taskId);
         const activeMs = task.activeMs + activeMsDelta;
         tx.update(taskRef(taskId), { 'lease.expiresAt': Timestamp.fromMillis(now() + config.leaseMs), activeMs });
         return { activeMs };

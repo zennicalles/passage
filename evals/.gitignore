@@ -6,3 +6,4 @@ runs/fault-tests.json
 runs/labels-*/verdicts.jsonl
 runs/dr-sample*/verdicts.jsonl
 runs/dr-fullpage*/verdicts.jsonl
+runs/w4-shape-*/verdicts.jsonl

@@ -1,0 +1,64 @@
+{
+ "judge": {
+  "old": {
+   "supported": 435,
+   "n": 607,
+   "share": 0.7166392092257001
+  },
+  "new": {
+   "supported": 312,
+   "n": 683,
+   "share": 0.4568081991215227
+  },
+  "pairedByQuestion": {
+   "n": 10,
+   "diffNewMinusOld": -0.2566573673710094,
+   "range": [
+    -0.3334555832723606,
+    -0.17985915146965822
+   ],
+   "verdict": "a_higher"
+  }
+ },
+ "readers": {
+  "old": {
+   "supported": 117,
+   "n": 150,
+   "share": 0.78
+  },
+  "new": {
+   "supported": 80,
+   "n": 148,
+   "share": 0.5405405405405406
+  },
+  "pairedByQuestion": {
+   "n": 10,
+   "diffNewMinusOld": -0.22345029798203173,
+   "range": [
+    -0.3281997345362416,
+    -0.1187008614278218
+   ],
+   "verdict": "a_higher"
+  }
+ },
+ "shape": {
+  "new": 18,
+  "old": 0,
+  "tie": 0,
+  "unanswered": 2
+ },
+ "perArm": {
+  "old": {
+   "meanCostUsd": 0.008941999999999999,
+   "meanSecs": 44.1954,
+   "meanChars": 12022.25,
+   "sentences": 607
+  },
+  "new": {
+   "meanCostUsd": 0.01153785,
+   "meanSecs": 46.31824999999999,
+   "meanChars": 11294.1,
+   "sentences": 685
+  }
+ }
+}

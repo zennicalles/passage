@@ -23,13 +23,10 @@ import {
   PLANNER_SYSTEM,
   PLANNER_SYSTEM_STUDIES,
   PLANNER_SYSTEM_STUDY_TITLES,
-  PATENT_SCHEMA,
-  PATENT_SYSTEM,
   TITLE_SCHEMA,
   TITLE_SYSTEM,
   gapPrompt,
   plannerPrompt,
-  patentPrompt,
   plannerSchema,
   titlePrompt,
 } from './prompts.ts';
@@ -103,50 +100,10 @@ export interface ResearchOptions {
    * searched by it (the name searches stay). Unset, on with namedStudies; off when studyTitles is set.
    */
   titleSearch?: boolean;
-  /**
-   * E16: with namedStudies, and only when the plan already searches patents, one small call names up to 3 patents
-   * by title and each title is searched in the patent family. Off unless set.
-   */
-  patentTitles?: boolean;
 }
 
 export const MAX_NAMED_STUDIES = 5;
 export const TITLE_MAX_OUTPUT_TOKENS = 4_000;
-export const MAX_PATENT_TITLES = 3;
-/**
- * Round 1's searches may reach 21 before the patent step stops adding: with the planner, the title and patent calls,
- * the follow-up check, 3 follow-ups and 2 writer attempts, a task stays inside its 30 paid steps.
- */
-export const MAX_ROUND1_WITH_NAMES = 21;
-
-/** E16: the patent call's answer, titles of at least 4 words, no repeats, at most n. */
-export function readPatentTitles(text: string, n: number): string[] {
-  const parsed = z.object({ patents: z.array(z.object({ title: z.string() })) }).safeParse(parseJson(text));
-  const out: string[] = [];
-  for (const p of parsed.success ? parsed.data.patents : []) {
-    const title = clip(p.title, MAX_QUERY_CHARS);
-    if (title.split(/\s+/).length >= 4 && !out.some((o) => normalise(o) === normalise(title))) out.push(title);
-    if (out.length >= n) break;
-  }
-  return out;
-}
-
-/** Optional like the title call: if it fails or is skipped, no patent is searched by title. */
-async function askPatents(ctx: PipelineContext, n: number): Promise<string[]> {
-  const request: ModelRequest = {
-    system: PATENT_SYSTEM,
-    prompt: patentPrompt(clip(ctx.question, 2000)),
-    maxOutputTokens: TITLE_MAX_OUTPUT_TOKENS,
-    responseSchema: PATENT_SCHEMA,
-  };
-  const out = await ctx
-    .runStep({ key: 'patents-1-00', kind: 'model', worstCaseUsd: ctx.model.worstCaseUsd(request), optional: true, run: (signal) => generate(ctx, request, signal) })
-    .catch((e: unknown) => {
-      if (e instanceof ProviderFailure) return undefined;
-      throw e;
-    });
-  return out?.status === 'done' ? readPatentTitles(out.value.text, n) : [];
-}
 
 /** E15c: the title call's answer, kept for names that were asked about and titles of at least 4 words. */
 export function readTitles(text: string, names: string[]): Map<string, string> {
@@ -537,7 +494,6 @@ export async function research(ctx: PipelineContext, opts: ResearchOptions = {})
   if (opts.families === 'code') plan = fixFamilies(plan, allowed);
   if (opts.namedStudies) {
     let studies = readStudies(planned.value.text);
-    const plansPatents = plan.searches.some((s) => s.family === 'patents');
     const ordinary = ctx.followUpArm === 'control' ? ordinaryQueries(ctx.question, plan) : undefined;
     // E15c: the control arm asks for titles too, so both arms make the same calls and the same number of searches.
     const titleSearch = opts.titleSearch && studies.length > 0 && allowed.includes('papers');
@@ -561,17 +517,6 @@ export async function research(ctx: PipelineContext, opts: ResearchOptions = {})
           ordinary
             ? { subQuestionId: '', family: 'papers', query: ordinary('papers') }
             : { subQuestionId: '', family: 'papers', query: st.title, study: { name: st.name, title: st.title } },
-        );
-      }
-    }
-    // E16: patents by title, only when the plan already searches patents and round 1 leaves room for them.
-    const patentRoom = Math.min(MAX_PATENT_TITLES, MAX_ROUND1_WITH_NAMES - plan.searches.length);
-    if (opts.patentTitles && plansPatents && allowed.includes('patents') && patentRoom > 0) {
-      for (const title of await askPatents(ctx, patentRoom)) {
-        plan.searches.push(
-          ordinary
-            ? { subQuestionId: '', family: 'patents', query: ordinary('patents') }
-            : { subQuestionId: '', family: 'patents', query: title, study: { name: title, title } },
         );
       }
     }

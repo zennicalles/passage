@@ -23,7 +23,7 @@ afterEach(async () => {
   fakes = [];
 });
 
-async function setup(opts: { maxRuntimeMs?: number; taskCapUsd?: number; model?: ScriptedModel; faults?: Faults; pipeline?: RunPipeline; options?: TaskOptions } = {}) {
+async function setup(opts: { heartbeatMs?: number; maxRuntimeMs?: number; taskCapUsd?: number; model?: ScriptedModel; faults?: Faults; pipeline?: RunPipeline; options?: TaskOptions } = {}) {
   const time = { t: T0 };
   const clock: Clock = { now: () => time.t, sleep: async () => {} };
   const db = new Firestore({ projectId: `test-${randomUUID()}`, ignoreUndefinedProperties: true });
@@ -46,7 +46,7 @@ async function setup(opts: { maxRuntimeMs?: number; taskCapUsd?: number; model?:
     model,
     runPipeline: opts.pipeline ?? stubPipeline,
     limits,
-    config: { heartbeatMs: 1_000, maxRuntimeMs: opts.maxRuntimeMs ?? 480_000, followUpArm: 'off' },
+    config: { heartbeatMs: opts.heartbeatMs ?? 1_000, maxRuntimeMs: opts.maxRuntimeMs ?? 480_000, followUpArm: 'off' },
     clock,
     ...(opts.faults ? { faults: opts.faults } : {}),
     shutdown: shutdown.signal,
@@ -149,6 +149,44 @@ describe.skipIf(!emulator)('worker runTask', { timeout: 30_000 }, () => {
     const task = await store.readTaskDoc(taskId);
     expect(task?.budget.possiblyChargedUsd).toBeGreaterThan(0);
     expect(fake.calls).toHaveLength(2);
+  });
+
+  it('an attempt does not end while its heartbeat is still writing, so a late heartbeat cannot take the lease back', async () => {
+    // Hold one heartbeat open inside its write, and crash the attempt meanwhile.
+    let entered!: () => void;
+    const inHeartbeat = new Promise<void>((r) => (entered = r));
+    let letGo!: () => void;
+    const held = new Promise<void>((r) => (letGo = r));
+    const faults: Faults = {
+      at: async (seam) => {
+        if (seam === 'onHeartbeat') {
+          entered();
+          await held;
+        }
+      },
+    };
+    let runs = 0;
+    const pipeline: RunPipeline = async (ctx) => {
+      if (runs++ > 0) return stubPipeline(ctx);
+      await inHeartbeat;
+      throw new Crash('afterPaidCall', 'write-1-00');
+    };
+    const { deps, time, taskId } = await setup({ faults, pipeline, heartbeatMs: 20 });
+    let ended = false;
+    const attempt = runTask(deps, taskId).then(
+      () => (ended = true),
+      (e: unknown) => {
+        ended = true;
+        return e;
+      },
+    );
+    await inHeartbeat;
+    await new Promise((r) => setTimeout(r, 100));
+    expect(ended).toBe(false);
+    letGo();
+    expect(await attempt).toBeInstanceOf(Crash);
+    time.t += LEASE_MS + 1;
+    expect(await runTask(deps, taskId)).toEqual({ status: 200, outcome: 'complete' });
   });
 
   it('after a hard kill mid-task, waits out the lease, then finishes without paying twice for finished steps', async () => {

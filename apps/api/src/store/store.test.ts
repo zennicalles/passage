@@ -132,6 +132,16 @@ describe.skipIf(!emulator)('store on the Firestore emulator', { timeout: 30_000 
       expect(await store.heartbeat(id, g2, 1_000)).toEqual({ activeMs: 9_000 });
     });
 
+    it('a heartbeat that arrives after the release does not take the lease back', async () => {
+      const { store } = setup();
+      const id = await createdId(store);
+      const g1 = await claimed(store, id);
+      await store.release(id, g1, 0);
+      await expect(store.heartbeat(id, g1, 1_000)).rejects.toBeInstanceOf(LeaseLost);
+      expect((await store.readTaskDoc(id))?.lease.expiresAt).toBeNull();
+      expect(await claimed(store, id)).toBe(g1 + 1);
+    });
+
     it('a claim past the 30-minute wall clock fails the task as timed out and settles the day', async () => {
       const { store, clock } = setup();
       const id = await createdId(store);

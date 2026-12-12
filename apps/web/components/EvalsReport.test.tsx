@@ -31,9 +31,9 @@ describe('EvalsReport', () => {
     expect(EvalsSite.safeParse(SAMPLE_SITE).success).toBe(true);
     const out = text(SAMPLE_SITE);
     expect(out).not.toContain('No evaluation has run yet');
-    for (const name of ['One plain search', 'Pipeline, no follow-up', 'Extra searches, unaimed', 'Pipeline with follow-up']) expect(out).toContain(name);
+    for (const name of ['One plain search', 'Pipeline, named-study search off', 'Extra searches, not by name', 'Pipeline with named-study search']) expect(out).toContain(name);
     expect(out).toContain('Cannot tell apart on 40 questions');
-    expect(out).toContain('Pipeline, no follow-up found more');
+    expect(out).toContain('Pipeline, named-study search off found more');
     expect(out).toContain('SAMPLE-TRIAL');
     expect(out).toContain('Hand check: not done yet');
     expect(out).toContain('Report quality: not measured yet');
@@ -84,5 +84,13 @@ describe('EvalsReport', () => {
     expect(out).toContain('majority of three');
     expect(out).toMatch(/flagged 11 of 14/);
     expect(out).toMatch(/wrongly flagged 7 of 77/);
+  });
+});
+
+describe('named-study search origins (contract item 21)', () => {
+  it('says where the improvement\'s finds came from, when evals reports it', () => {
+    const site = { ...SAMPLE_SITE, retrieval: { ...SAMPLE_SITE.retrieval!, onOrigins: { found: 20, plan: 9, followUp: 4, onlyOrdinary: 7 } } };
+    const out = text(site).replace(/\s+/g, ' ');
+    expect(out).toContain('Of the 20 key studies the pipeline with named-study search found, 9 came back from a search by a name the plan gave, 4 from a search by a name the first sources gave, and 7 only from ordinary searches. A study can come back from more than one kind of search, so these need not add up.');
   });
 });

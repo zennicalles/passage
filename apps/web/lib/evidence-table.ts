@@ -7,7 +7,7 @@ const CITATION = /\[(P\d+)\]\(/g;
 const SENTENCE_END = /(?<=[.!?]["”’')\]]*)\s+(?=[A-Z0-9“"‘([])/;
 
 /** Level-2 sections that list things rather than claim them: their links are not citations of evidence. */
-const NOT_CLAIMS = /^##\s+Looked for, not found\s*$/im;
+const NOT_CLAIMS = /^##\s+(Looked for, not found|Gaps in the evidence)\s*$/im;
 
 /**
  * The report's sentences (table rows count as one each), without the closing Sources list and without a
