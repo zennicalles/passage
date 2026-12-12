@@ -110,6 +110,29 @@ describe('writerInput trim order (W5)', () => {
     expect(page(after)).toBeLessThan(15);
     expect(writerInput('q', [], all, [study('not_found')]).passageIds).toEqual(before);
   });
+
+  it('puts a study\'s own reports first in the share, then sources that only name a study, papers before web pages', () => {
+    const long = (from: number, n: number) => Array.from({ length: n }, (_, i): [string, string] => [`P${from + i}`, 'x'.repeat(1_400)]);
+    const num = (id: string) => Number(id.slice(1));
+    const count = (ids: string[], lo: number) => ids.filter((id) => num(id) >= lo && num(id) < lo + 100).length;
+    const others = Array.from({ length: 10 }, (_, k) => source(`S${20 + k}`, long(1000 + 100 * k, 10)));
+    const study = (over: Partial<NamedStudy>): NamedStudy => ({ name: 'ALPHA-HF', origin: 'plan', namedIn: [], status: 'not_found', searchIds: ['search-1-00'], sourceIds: [], ...over });
+    // An own report that is a web page still comes before a related paper: 15 of the share's 19 passages.
+    const ownPage = { ...source('S9', long(300, 15)), family: 'web' as const };
+    const relatedPaper = source('S10', long(400, 10));
+    const ids = writerInput('q', [], [...others, ownPage, relatedPaper], [study({ status: 'found_not_cited', sourceIds: ['S9'], relatedSourceIds: ['S10'] })]).passageIds;
+    expect(count(ids, 300)).toBe(15);
+    // A related paper before a related web page, and a not-found study's related sources count too.
+    const ownPaper = source('S8', long(200, 10));
+    const relatedPage = { ...source('S11', long(500, 30)), family: 'web' as const };
+    const ids2 = writerInput('q', [], [...others, ownPaper, relatedPage, relatedPaper], [
+      study({ status: 'found_cited', sourceIds: ['S8'] }),
+      study({ name: 'BETA-HF', relatedSourceIds: ['S11', 'S10'] }),
+    ]).passageIds;
+    expect(count(ids2, 200)).toBe(10);
+    expect(count(ids2, 400)).toBeGreaterThanOrEqual(9);
+    expect(count(ids2, 500)).toBeLessThan(count(ids2, 400));
+  });
 });
 
 describe('layOut', () => {

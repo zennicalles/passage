@@ -3,7 +3,7 @@
 // and every model call (prompt, answer, tokens incl. thinking, cost, time) for reading and for the evals.
 //
 //   node --conditions=source experiments/writer/replay-writer.ts <runs dir> <out dir> <label> Q2-A-r1 Q7-A-r1 ...
-//     [--dry] [--effort low|medium|high] [--max-tokens 24000] [--number-reask] [--old-trim] [--sources-from <runs dir>]
+//     [--dry] [--effort low|medium|high] [--max-tokens 24000] [--number-reask] [--old-trim] [--allow-dirty] [--named-from <dir>] [--sources-from <runs dir>]
 //     [--model claude-sonnet-5-5]
 //
 // Key: ANTHROPIC_API_KEY from the environment, or else from the .env beside app/. Never printed, written or logged.
@@ -12,23 +12,27 @@ import { join } from 'node:path';
 import { createAnthropicClient } from '@research-service/providers';
 import { createInMemoryRunStep } from '@research-service/providers/testing';
 import type { ModelClient, ModelRequest, ModelResponse, NamedStudy, PipelineContext, SearchRecord, Source } from '@research-service/shared';
+import { commitGuard } from '../../../../scripts/commit-guard.mjs';
 import { PROMPT_HASHES } from '../../src/prompts.ts';
 import { WRITER_CALL, writeReport } from '../../src/write.ts';
 
 const argv = process.argv.slice(2);
-const OPTIONS = ['--effort', '--max-tokens', '--sources-from', '--model'];
+const OPTIONS = ['--effort', '--max-tokens', '--sources-from', '--model', '--named-from'];
 const flag = (name: string) => (argv.includes(name) ? argv[argv.indexOf(name) + 1] : undefined);
 const effort = flag('--effort') as 'low' | 'medium' | 'high' | undefined;
 const maxTokens = flag('--max-tokens');
 // --sources-from <dir>: take each run's sources from <dir>/<same run folder>/result.json (e.g. research's E17
 // passages added to E10's evidence); the question and searches still come from the saved run.
 const sourcesFrom = flag('--sources-from');
+// --named-from <dir>: take each run's named studies from <dir>/<run folder>.json (an array), e.g. the same evidence
+// re-matched under another rule (W10); everything else comes from the saved run.
+const namedFrom = flag('--named-from');
 // --model <id>: another writer model (E11). The client prices every call at Haiku's rates, so the cost here is taken
 // from the call's tokens at that model's list price instead.
 const modelId = flag('--model');
 const PRICE_PER_MTOK: Record<string, { input: number; output: number }> = { 'claude-sonnet-5-5': { input: 2, output: 10 } };
 if (modelId && !PRICE_PER_MTOK[modelId]) throw new Error(`no price for ${modelId}`);
-const args = argv.filter((a, i) => a !== '--dry' && a !== '--number-reask' && a !== '--old-trim' && !OPTIONS.includes(a) && !OPTIONS.includes(argv[i - 1] ?? ''));
+const args = argv.filter((a, i) => a !== '--dry' && a !== '--number-reask' && a !== '--old-trim' && a !== '--allow-dirty' && !OPTIONS.includes(a) && !OPTIONS.includes(argv[i - 1] ?? ''));
 const dry = argv.includes('--dry');
 if (effort) WRITER_CALL.thinkingLevel = effort;
 if (maxTokens) WRITER_CALL.maxOutputTokens = Number(maxTokens);
@@ -38,6 +42,9 @@ if (argv.includes('--number-reask')) WRITER_CALL.numbersInReask = true;
 if (argv.includes('--old-trim')) WRITER_CALL.oldTrim = true;
 const [runsDir, outDir, label, ...ids] = args;
 if (!runsDir || !outDir || !label || !ids.length) throw new Error('usage: replay-writer.ts <runs dir> <out dir> <label> Q2-A-r1 ...');
+
+// The commit the replay ran at; refuses uncommitted code unless --allow-dirty (then labelled "<commit>-dirty").
+const { label: commit } = commitGuard({ ignore: ['packages/research/experiments/writer/runs'] });
 
 const WRITER_RESERVE_USD = 0.1;
 
@@ -93,13 +100,14 @@ const FAMILY_OF: Record<string, SearchRecord['family']> = { 'valyu/valyu-pubmed'
 
 const model = dry ? undefined : createAnthropicClient({ apiKey: envKey('ANTHROPIC_API_KEY'), ...(modelId ? { model: modelId } : {}) });
 mkdirSync(outDir, { recursive: true });
-process.stdout.write(`${label}: writer ${PROMPT_HASHES.writer}${modelId ? `, model ${modelId}` : ''}${effort ? `, effort ${effort}` : ''}${maxTokens ? `, max ${maxTokens} tokens` : ''}${WRITER_CALL.numbersInReask ? ', numbers in the re-ask' : ''}${WRITER_CALL.oldTrim ? ', old trim' : ''}, ${ids.length} reports, worst case about $${(ids.length * 2 * 0.06).toFixed(2)}\n`);
+process.stdout.write(`${label}: writer ${PROMPT_HASHES.writer}${modelId ? `, model ${modelId}` : ''}${effort ? `, effort ${effort}` : ''}${maxTokens ? `, max ${maxTokens} tokens` : ''}${WRITER_CALL.numbersInReask ? ', numbers in the re-ask' : ''}${WRITER_CALL.oldTrim ? ', old trim' : ''}${namedFrom ? `, named studies from ${namedFrom}` : ''}, ${ids.length} reports, worst case about $${(ids.length * 2 * 0.06).toFixed(2)}\n`);
 // Every input is checked before any model call goes out: a missing file must not kill calls already in flight.
 const missing = ids.filter((id) => {
   try {
     const run = runFor(id);
     const extra = sourcesFrom ? join(sourcesFrom, run.split(/[\\/]/).pop()!, 'result.json') : join(run, 'result.json');
-    return !existsSync(join(run, 'result.json')) || !existsSync(join(run, 'run.json')) || !existsSync(extra);
+    const named = namedFrom ? join(namedFrom, `${run.split(/[\\/]/).pop()!}.json`) : join(run, 'result.json');
+    return !existsSync(join(run, 'result.json')) || !existsSync(join(run, 'run.json')) || !existsSync(extra) || !existsSync(named);
   } catch {
     return true;
   }
@@ -113,6 +121,7 @@ await Promise.all(
     const from = runFor(id);
     const sourcesFile = sourcesFrom ? join(sourcesFrom, from.split(/[\\/]/).pop()!, 'result.json') : join(from, 'result.json');
     const result = JSON.parse(readFileSync(sourcesFile, 'utf8')) as { sources: Source[]; namedStudies?: NamedStudy[] };
+    if (namedFrom) result.namedStudies = JSON.parse(readFileSync(join(namedFrom, `${from.split(/[\\/]/).pop()!}.json`), 'utf8')) as NamedStudy[];
     const run = JSON.parse(readFileSync(join(from, 'run.json'), 'utf8')) as { question: string };
     const saved = existsSync(join(from, 'valyu-calls.json'))
       ? (JSON.parse(readFileSync(join(from, 'valyu-calls.json'), 'utf8')) as { options: { includedSources?: string[]; searchType?: string }; results: number }[])
@@ -146,7 +155,7 @@ await Promise.all(
     try {
       const out = await writeReport(ctx, { question: run.question, sources: result.sources, notMentioned: [], partial: false, searches, searchedAt: '2026-12-12T00:00:00.000Z', ...(result.namedStudies ? { namedStudies: result.namedStudies } : {}) });
       writeFileSync(join(dir, 'report.md'), out.report.markdown);
-      writeFileSync(join(dir, 'result.json'), JSON.stringify({ ...out, from, promptHashes: PROMPT_HASHES }, null, 1));
+      writeFileSync(join(dir, 'result.json'), JSON.stringify({ ...out, from, commit, promptHashes: PROMPT_HASHES }, null, 1));
       const usd = calls.reduce((n, c) => n + (c.costUsd ?? 0), 0);
       line = `${id}: ${calls.length} writer call(s), ${out.sentences.length} sentences, numbers not found ${out.report.numbersNotFound.length}, ${out.report.markdown.length} chars | $${usd.toFixed(4)} | ${Math.round((Date.now() - started) / 1000)} s`;
     } catch (e) {
@@ -158,4 +167,4 @@ await Promise.all(
     process.stdout.write(`${line}\n`);
   }),
 );
-writeFileSync(join(outDir, `${label}-summary.txt`), `${lines.sort().join('\n')}\n`);
+writeFileSync(join(outDir, `${label}-summary.txt`), `commit ${commit}\n${lines.sort().join('\n')}\n`);

@@ -713,3 +713,39 @@ code.
 **Next step (for the README).** A passage classifier for author lists and navigation. The word-statistics rule caught
 compound records, outcome lists and result fragments on 6 of 12 tuning inputs, so it needs a better classifier (for
 example, one per page structure of each source) and its own measurement. The examples above are where to start.
+
+## W10: a named study's own report, not a source that only names it (rule written 13 Dec, before the run)
+
+**The change (research's rule; the lead's decision).** Only a study's own report counts as found, is given to the
+writer as the study's source (studiesSearchedFor), and takes first place in the trim (W8). A source that only names the
+study (a review, commentary, blog, another study, or the trial's secondary or design paper) is related. It is held,
+may be cited like any source, gets no priority, and is listed on the study as relatedSourceIds. A study with only
+related sources is not_found. In the gaps section its line says "main report not found; N related sources held", not
+"not returned by N searches" (render only).
+
+**Amended before the run (the lead, 13 Dec; contract item 25 amended).** Related sources keep a place in the trim.
+Inside the 30% share, a found study's own reports come first (records and papers before web pages), then related
+papers and records, then related web pages. Related sources of a not_found study count too, and blogs still go last.
+So the arms below differ in three things:
+- the labels (found or not_found, and which sources count as own);
+- the list of names the writer is told were searched for and found;
+- the trim's order inside the share: one tier in the old arm, two in the new.
+
+**The replay.** The same saved tuning evidence feeds both arms, with prompt 4b18b581fe31 and the W8 trim:
+- old: the evidence's named studies as saved (the old matching);
+- new: the same evidence with its named studies re-matched by research's new rule.
+
+The run covers only the questions where the writer's input differs: the passages that reach the prompt, or the studies it is told were searched for. On the
+others the two inputs are the same, so they are not run, and the count is reported. One run.
+
+Both arms are scored by the new definition of own report, so "found" means the same in each. The new rule ships only
+if all of these hold:
+1. studies whose own report is cited do not fall (for each found study under the new matching: does any sentence or
+   cell cite one of its own reports);
+2. number flags with neither foundIn nor name are at most one more in new than in old;
+3. re-asks and trial-name flags do not rise;
+4. no prompt is over the cap.
+
+Reported beside these: how many studies leave the list of names the writer is given, and each one's name. If a clause
+fails by a margin a second identical run could explain (W8 saw the same arm's flags go from 1 to 13), the numbers go to
+the lead to decide, and the run does not stop there.

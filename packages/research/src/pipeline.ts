@@ -30,7 +30,7 @@ import {
   titlePrompt,
 } from './prompts.ts';
 import { storedResponse } from './parse.ts';
-import { arxivIdIn, closeTitle, isRecordOf, isTheStudy, selectSources, titleNames, type Entity, type SelectOutput } from './select.ts';
+import { arxivIdIn, closeTitle, isRecordOf, isTheStudy, selectSources, titledAsItsReport, titleNames, type Entity, type SelectOutput } from './select.ts';
 import { PIPELINE_LIMITS, byPriority, generate, key, must, parseJson, stopFor } from './steps.ts';
 import { normalise } from './text.ts';
 import { writeReport } from './write.ts';
@@ -429,6 +429,8 @@ export interface RetrievalOutput {
 }
 
 export const MAX_NAMED_STUDY_TRAIL = 8;
+/** The related sources listed on one named study (the schema's limit). */
+export const MAX_RELATED_SOURCES = 10;
 
 /**
  * The named-study trail: the planner's names (origin 'plan') then the follow-up step's (origin 'follow_up'), each with its
@@ -447,7 +449,13 @@ export function namedStudyTrail(input: {
     const base = { name, origin, ...(title ? { title } : {}), namedIn, searchIds };
     if (!ran.length) return { ...base, status: 'not_searched', sourceIds: [], reason: 'over_cap' };
     const sourceIds = ownSources(input.sources, name, title, ran).map((s) => s.id);
-    return { ...base, status: sourceIds.length ? 'found_not_cited' : 'not_found', sourceIds };
+    // Item 25: a source its own search returned whose title names it, but which is not its report (a review, an
+    // editorial, the trial's secondary paper) is related: held like any source, listed, never the study's own.
+    const relatedSourceIds = input.sources
+      .filter((s) => !sourceIds.includes(s.id) && titleNames(s.title, name) && s.foundBy.some((id) => ran.includes(id)))
+      .map((s) => s.id)
+      .slice(0, MAX_RELATED_SOURCES);
+    return { ...base, status: sourceIds.length ? 'found_not_cited' : 'not_found', sourceIds, ...(relatedSourceIds.length ? { relatedSourceIds } : {}) };
   };
   const out = input.studies.map((st) => entry(st.name, 'plan', st.searchIds, [], st.title));
   const gap = input.gapCheck;
@@ -492,18 +500,22 @@ function mergeSamePaper(entries: NamedStudy[], sources: Source[]): NamedStudy[] 
     }
     const o = out[i]!;
     const union = (a: string[], b: string[]) => [...new Set([...a, ...b])];
-    out[i] = { ...o, namedIn: union(o.namedIn, n.namedIn), searchIds: union(o.searchIds, n.searchIds), sourceIds: union(o.sourceIds, n.sourceIds) };
+    const sourceIds = union(o.sourceIds, n.sourceIds);
+    const related = union(o.relatedSourceIds ?? [], n.relatedSourceIds ?? []).filter((id) => !sourceIds.includes(id)).slice(0, MAX_RELATED_SOURCES);
+    const { relatedSourceIds: _drop, ...rest } = o;
+    out[i] = { ...rest, namedIn: union(o.namedIn, n.namedIn), searchIds: union(o.searchIds, n.searchIds), sourceIds, ...(related.length ? { relatedSourceIds: related } : {}) };
   }
   return out;
 }
 
 /**
- * The held sources that are a named study's own: its registry record (NCT id or acronym), a paper whose title is the
- * study's expected title (or the name itself, when the name is a paper's title) (90% of the words both ways, so a sibling trial's paper does not count), a source linked by
- * its registration number to one of the study's NCT ids, or a source a search for the study returned whose title
- * names it. The NCT ids come from the name itself, from its registry records, and from the one registration stated by
- * a source whose title names the study. A review that only mentions the name in its title, found by other searches,
- * is not the study's own.
+ * The held sources that are a named study's own: its registry record (NCT id or acronym, or a registry record a
+ * search for the study returned whose title names it), a paper whose title is the study's expected title, or the name
+ * itself when the name is a paper's title (90% of the words both ways, so a sibling trial's paper does not count), a
+ * source linked by its registration number to one of the study's NCT ids, or one carrying the arXiv id its name
+ * gives, or one titled as its report ("... (NAME): a randomised trial"). A paper or page whose title only names the
+ * study is not its own: it may be a review, an editorial or another study's report. The NCT ids come from the name
+ * itself, from its registry records, and from the one registration stated by a source whose title names the study.
  */
 export function ownSources(sources: Source[], name: string, title: string | undefined, searchIds: string[]): Source[] {
   const ncts = new Set<string>();
@@ -518,7 +530,10 @@ export function ownSources(sources: Source[], name: string, title: string | unde
       closeTitle(s.title, title ?? name) || // a follow-up name is often the paper's own title
       Boolean(arxivIdIn(name) && isTheStudy(s.title, s.url, { name })) ||
       Boolean(s.trialNctId && ncts.has(s.trialNctId)) ||
-      (titleNames(s.title, name) && s.foundBy.some((id) => searchIds.includes(id))),
+      // A title that only names the study counts for a registry record alone: a paper or page whose title names it may
+      // be a review, an editorial or another study's report ("Lessons from LEADER", "Emulation of the EMPEROR trial").
+      titledAsItsReport(s.title, name) ||
+      (s.card.kind === 'trial' && titleNames(s.title, name) && s.foundBy.some((id) => searchIds.includes(id))),
   );
 }
 

@@ -12,6 +12,7 @@
 // Keys: VALYU_API_KEY and ANTHROPIC_API_KEY from the environment, or else from the .env beside app/. Neither is ever
 // printed, written or logged.
 // --dry prints the worst case and calls nothing.
+import { commitGuard } from '../../../scripts/commit-guard.mjs';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ANTHROPIC_MODEL, createAnthropicClient, createValyuClient, haikuWorstCaseUsd } from '@research-service/providers';
@@ -20,6 +21,9 @@ import { GAP_SYSTEM, PLANNER_SYSTEM, PLANNER_SYSTEM_STUDIES, PROMPT_HASHES, TITL
 import { GAP_MAX_INPUT_CHARS, GAP_MAX_OUTPUT_TOKENS, PIPELINE_LIMITS } from '../src/pipeline.ts';
 import { createConverseClient, LOOP_LIMITS, LOOP_PROMPT_HASH, type ConverseClient, type Harness } from '../src/harness.ts';
 import { runPipelineInMemory, runRetrieval, type RetrievalConfig } from '../src/retrieval.ts';
+
+// Every result names the commit it ran at; uncommitted code in what the run reads stops it.
+const { label: commit } = commitGuard({ paths: ['packages/research/src', 'packages/research/scripts', 'packages/research/fixtures', 'packages/shared/src', 'packages/providers/src', 'package.json', 'pnpm-lock.yaml', 'packages/research/package.json'] });
 
 export const TUNING_QUESTIONS: Record<string, string> = {
   Q1: 'Does semaglutide reduce major adverse cardiovascular events in people with obesity who do not have diabetes?',
@@ -280,8 +284,8 @@ await Promise.all(
     line += ` | model $${modelUsd.toFixed(4)} (${modelCalls.length} calls; thinking tokens ${thinking}) | Valyu $${valyuUsd.toFixed(4)} (${valyuCalls.length} searches) | ${Math.round((Date.now() - started) / 1000)} s`;
     writeFileSync(join(dir, 'model-calls.json'), JSON.stringify(modelCalls, null, 2));
     writeFileSync(join(dir, 'valyu-calls.json'), JSON.stringify(valyuCalls, null, 2));
-    writeFileSync(join(dir, 'run.json'), JSON.stringify({ id, question: TUNING_QUESTIONS[id], arm, label, harness, families: familiesArm, namedStudies: named, titleSearch, writer: writerArm, model: MODEL, promptHashes: PROMPT_HASHES, loopPromptHash: LOOP_PROMPT_HASH, capUsd: CAP_USD, summary: line }, null, 2));
+    writeFileSync(join(dir, 'run.json'), JSON.stringify({ id, question: TUNING_QUESTIONS[id], arm, label, harness, families: familiesArm, commit, namedStudies: named, titleSearch, writer: writerArm, model: MODEL, promptHashes: PROMPT_HASHES, loopPromptHash: LOOP_PROMPT_HASH, capUsd: CAP_USD, summary: line }, null, 2));
     summary.push(`${line}\n  ${dir}`);
   }),
 );
-process.stdout.write(summary.sort().join('\n') + `\nValyu paid this invocation (cache misses): $${valyu.paid().toFixed(4)}\n`);
+process.stdout.write(`At commit ${commit}\n` + summary.sort().join('\n') + `\nValyu paid this invocation (cache misses): $${valyu.paid().toFixed(4)}\n`);
