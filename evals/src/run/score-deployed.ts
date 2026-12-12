@@ -34,7 +34,9 @@ export function scoreView(q: Question, view: TaskView, unreachable: Set<string>)
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const flag = (n: string) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : undefined; };
-  const views = flag('--views'), out = flag('--out');
+  const views = flag('--views'), out = flag('--out'), tasksFile = flag('--tasks');
+  // One claim is one run: with --tasks (the run's own task list), views of any other task in the folder are left out.
+  const inRun = tasksFile ? new Set((JSON.parse(readFileSync(tasksFile, 'utf8')) as { taskId: string }[]).map((t) => t.taskId)) : undefined;
   if (!views || !out) throw new Error('usage: --views <dir> --out <file.json>');
   const questions = new Map(loadQuestions().questions.map((q) => [q.id, q]));
   const reach = JSON.parse(readFileSync(new URL('../../questions/reachability.json', import.meta.url), 'utf8')) as { studies: { study: string; reachable: boolean }[] };
@@ -43,12 +45,15 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   for (const f of readdirSync(views).filter((x) => x.endsWith('.json')).sort()) {
     const q = questions.get(f.slice(0, -5));
     if (!q) continue;
-    const row = scoreView(q, JSON.parse(readFileSync(join(views, f), 'utf8')) as TaskView, unreachable);
+    const view = JSON.parse(readFileSync(join(views, f), 'utf8')) as TaskView;
+    if (inRun && !inRun.has(view.id)) continue;
+    const row = scoreView(q, view, unreachable);
     rows.push(row);
     console.log(`${row.question} ${String(row.outcome).padEnd(16)} found ${row.found.length}/${row.total}  checks fail [${row.checks.fail.join(',')}]  $${row.costUsd.toFixed(4)}  ${row.wallSecs ?? '?'} s`);
   }
   const done = rows.filter((r) => r.outcome === 'complete' || r.outcome === 'complete_partial');
   const summary = {
+    ...(tasksFile ? { taskList: tasksFile.replace(/\\/g, '/').replace(/^.*?agents\//, 'agents/') } : {}),
     tasks: rows.length,
     outcomes: rows.reduce<Record<string, number>>((m, r) => ({ ...m, [String(r.outcome)]: (m[String(r.outcome)] ?? 0) + 1 }), {}),
     found: done.reduce((n, r) => n + r.found.length, 0), expected: done.reduce((n, r) => n + r.total, 0),

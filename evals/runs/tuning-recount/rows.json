@@ -1,0 +1,4063 @@
+{
+ "e3": [
+  {
+   "question": "Q1",
+   "arm": "model",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "model",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "10.15585/mmwr.mm7345a4"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "model",
+   "repeat": 1,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q2",
+   "arm": "model",
+   "repeat": 1,
+   "found": 0,
+   "total": 4,
+   "foundIds": []
+  },
+  {
+   "question": "Q3",
+   "arm": "model",
+   "repeat": 1,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q4",
+   "arm": "model",
+   "repeat": 1,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q5",
+   "arm": "model",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "model",
+   "repeat": 1,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q8",
+   "arm": "model",
+   "repeat": 1,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "5291"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "model",
+   "repeat": 1,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "code",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "code",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "10.15585/mmwr.mm7345a4"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "code",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "code",
+   "repeat": 1,
+   "found": 2,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "DELIVER"
+   ]
+  },
+  {
+   "question": "Q3",
+   "arm": "code",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/s41560-019-0529-5"
+   ]
+  },
+  {
+   "question": "Q4",
+   "arm": "code",
+   "repeat": 1,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q5",
+   "arm": "code",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "code",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "FOURIER"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "code",
+   "repeat": 1,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "5291"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "code",
+   "repeat": 1,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "model",
+   "repeat": 2,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "model",
+   "repeat": 2,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "10.15585/mmwr.mm7345a4"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "model",
+   "repeat": 2,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "model",
+   "repeat": 2,
+   "found": 0,
+   "total": 4,
+   "foundIds": []
+  },
+  {
+   "question": "Q3",
+   "arm": "model",
+   "repeat": 2,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q4",
+   "arm": "model",
+   "repeat": 2,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q5",
+   "arm": "model",
+   "repeat": 2,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "NCT05929079"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "model",
+   "repeat": 2,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "FOURIER"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "model",
+   "repeat": 2,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "5291"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "model",
+   "repeat": 2,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "code",
+   "repeat": 2,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "code",
+   "repeat": 2,
+   "found": 0,
+   "total": 1,
+   "foundIds": []
+  },
+  {
+   "question": "Q11",
+   "arm": "code",
+   "repeat": 2,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q2",
+   "arm": "code",
+   "repeat": 2,
+   "found": 0,
+   "total": 4,
+   "foundIds": []
+  },
+  {
+   "question": "Q3",
+   "arm": "code",
+   "repeat": 2,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q4",
+   "arm": "code",
+   "repeat": 2,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q5",
+   "arm": "code",
+   "repeat": 2,
+   "found": 2,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "code",
+   "repeat": 2,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "code",
+   "repeat": 2,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "5291"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "code",
+   "repeat": 2,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "named",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "named",
+   "repeat": 1,
+   "found": 0,
+   "total": 1,
+   "foundIds": []
+  },
+  {
+   "question": "Q11",
+   "arm": "named",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885",
+    "NCT01179048",
+    "NCT01720446"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "named",
+   "repeat": 1,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q3",
+   "arm": "named",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/s41560-019-0529-5"
+   ]
+  },
+  {
+   "question": "Q4",
+   "arm": "named",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/nmat3066"
+   ]
+  },
+  {
+   "question": "Q5",
+   "arm": "named",
+   "repeat": 1,
+   "found": 2,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "named",
+   "repeat": 1,
+   "found": 2,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "named",
+   "repeat": 1,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "5291"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "named",
+   "repeat": 1,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "named",
+   "repeat": 2,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "named",
+   "repeat": 2,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "10.15585/mmwr.mm7345a4"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "named",
+   "repeat": 2,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885",
+    "NCT01179048",
+    "NCT01720446"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "named",
+   "repeat": 2,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q3",
+   "arm": "named",
+   "repeat": 2,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q4",
+   "arm": "named",
+   "repeat": 2,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/nmat3066"
+   ]
+  },
+  {
+   "question": "Q5",
+   "arm": "named",
+   "repeat": 2,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05929079",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "named",
+   "repeat": 2,
+   "found": 2,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "named",
+   "repeat": 2,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "5291"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "named",
+   "repeat": 2,
+   "found": 0,
+   "total": 2,
+   "foundIds": []
+  },
+  {
+   "question": "Q1",
+   "arm": "titles",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "titles",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "10.15585/mmwr.mm7345a4"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "titles",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885",
+    "NCT01179048",
+    "NCT01720446"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "titles",
+   "repeat": 1,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q3",
+   "arm": "titles",
+   "repeat": 1,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q4",
+   "arm": "titles",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/nmat3066"
+   ]
+  },
+  {
+   "question": "Q5",
+   "arm": "titles",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05929079",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "titles",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "titles",
+   "repeat": 1,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "5291",
+    "10.1056/NEJM200104053441401"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "titles",
+   "repeat": 1,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w",
+    "10.1039/D3SC04185A"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "titles",
+   "repeat": 2,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "titles",
+   "repeat": 2,
+   "found": 0,
+   "total": 1,
+   "foundIds": []
+  },
+  {
+   "question": "Q11",
+   "arm": "titles",
+   "repeat": 2,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q2",
+   "arm": "titles",
+   "repeat": 2,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q3",
+   "arm": "titles",
+   "repeat": 2,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q4",
+   "arm": "titles",
+   "repeat": 2,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q5",
+   "arm": "titles",
+   "repeat": 2,
+   "found": 2,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "titles",
+   "repeat": 2,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "titles",
+   "repeat": 2,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "5291",
+    "10.1056/NEJM200104053441401"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "titles",
+   "repeat": 2,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w",
+    "10.1039/D3SC04185A"
+   ]
+  }
+ ],
+ "e10": [
+  {
+   "question": "Q1",
+   "arm": "A",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "A",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "10.15585/mmwr.mm7345a4"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "A",
+   "repeat": 1,
+   "found": 2,
+   "total": 3,
+   "foundIds": [
+    "NCT01179048",
+    "NCT01720446"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "A",
+   "repeat": 1,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q3",
+   "arm": "A",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/s41560-019-0529-5"
+   ]
+  },
+  {
+   "question": "Q4",
+   "arm": "A",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/nmat3066"
+   ]
+  },
+  {
+   "question": "Q5",
+   "arm": "A",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05929079",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "A",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "A",
+   "repeat": 1,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "5291"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "A",
+   "repeat": 1,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "B",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "B",
+   "repeat": 1,
+   "found": 0,
+   "total": 1,
+   "foundIds": []
+  },
+  {
+   "question": "Q11",
+   "arm": "B",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885"
+   ]
+  },
+  {
+   "question": "Q3",
+   "arm": "B",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/s41560-019-0529-5"
+   ]
+  },
+  {
+   "question": "Q4",
+   "arm": "B",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/nmat3066"
+   ]
+  },
+  {
+   "question": "Q5",
+   "arm": "B",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "B",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "B",
+   "repeat": 1,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "5291"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "B",
+   "repeat": 1,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "C",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "C",
+   "repeat": 1,
+   "found": 0,
+   "total": 1,
+   "foundIds": []
+  },
+  {
+   "question": "Q11",
+   "arm": "C",
+   "repeat": 1,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q2",
+   "arm": "C",
+   "repeat": 1,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q3",
+   "arm": "C",
+   "repeat": 1,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q4",
+   "arm": "C",
+   "repeat": 1,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q5",
+   "arm": "C",
+   "repeat": 1,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q7",
+   "arm": "C",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "C",
+   "repeat": 1,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "5291"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "C",
+   "repeat": 1,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w",
+    "10.1039/D3SC04185A"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "A",
+   "repeat": 2,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "A",
+   "repeat": 2,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "10.15585/mmwr.mm7345a4"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "A",
+   "repeat": 2,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885",
+    "NCT01179048",
+    "NCT01720446"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "A",
+   "repeat": 2,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q3",
+   "arm": "A",
+   "repeat": 2,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/s41560-019-0529-5"
+   ]
+  },
+  {
+   "question": "Q4",
+   "arm": "A",
+   "repeat": 2,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q5",
+   "arm": "A",
+   "repeat": 2,
+   "found": 2,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "A",
+   "repeat": 2,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "A",
+   "repeat": 2,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "5291"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "A",
+   "repeat": 2,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "B",
+   "repeat": 2,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "B",
+   "repeat": 2,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "10.15585/mmwr.mm7345a4"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "B",
+   "repeat": 2,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "B",
+   "repeat": 2,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q3",
+   "arm": "B",
+   "repeat": 2,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/s41560-019-0529-5"
+   ]
+  },
+  {
+   "question": "Q4",
+   "arm": "B",
+   "repeat": 2,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/nmat3066"
+   ]
+  },
+  {
+   "question": "Q5",
+   "arm": "B",
+   "repeat": 2,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05929079",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "B",
+   "repeat": 2,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "B",
+   "repeat": 2,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "5291",
+    "10.1056/NEJM200104053441401"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "B",
+   "repeat": 2,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "C",
+   "repeat": 2,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "C",
+   "repeat": 2,
+   "found": 0,
+   "total": 1,
+   "foundIds": []
+  },
+  {
+   "question": "Q11",
+   "arm": "C",
+   "repeat": 2,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "C",
+   "repeat": 2,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q3",
+   "arm": "C",
+   "repeat": 2,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q4",
+   "arm": "C",
+   "repeat": 2,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/nmat3066"
+   ]
+  },
+  {
+   "question": "Q5",
+   "arm": "C",
+   "repeat": 2,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q7",
+   "arm": "C",
+   "repeat": 2,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "C",
+   "repeat": 2,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "5291"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "C",
+   "repeat": 2,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w",
+    "10.1039/D3SC04185A"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "B",
+   "repeat": 1,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "A",
+   "repeat": 3,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "A",
+   "repeat": 3,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "10.15585/mmwr.mm7345a4"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "A",
+   "repeat": 3,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885",
+    "NCT01179048",
+    "NCT01720446"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "A",
+   "repeat": 3,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q3",
+   "arm": "A",
+   "repeat": 3,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/s41560-019-0529-5"
+   ]
+  },
+  {
+   "question": "Q4",
+   "arm": "A",
+   "repeat": 3,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q5",
+   "arm": "A",
+   "repeat": 3,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05929079",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "A",
+   "repeat": 3,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "A",
+   "repeat": 3,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "5291"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "A",
+   "repeat": 3,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "10.1039/D3SC04185A"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "B",
+   "repeat": 3,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "B",
+   "repeat": 3,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "10.15585/mmwr.mm7345a4"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "B",
+   "repeat": 3,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "B",
+   "repeat": 3,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q3",
+   "arm": "B",
+   "repeat": 3,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q4",
+   "arm": "B",
+   "repeat": 3,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/nmat3066"
+   ]
+  },
+  {
+   "question": "Q5",
+   "arm": "B",
+   "repeat": 3,
+   "found": 2,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "B",
+   "repeat": 3,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "B",
+   "repeat": 3,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "5291"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "B",
+   "repeat": 3,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w"
+   ]
+  }
+ ],
+ "e14": [
+  {
+   "question": "Q1",
+   "arm": "named12",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "named14",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "named12",
+   "repeat": 1,
+   "found": 0,
+   "total": 1,
+   "foundIds": []
+  },
+  {
+   "question": "Q10",
+   "arm": "named14",
+   "repeat": 1,
+   "found": 0,
+   "total": 1,
+   "foundIds": []
+  },
+  {
+   "question": "Q11",
+   "arm": "named12",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885",
+    "NCT01179048",
+    "NCT01720446"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "named14",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885",
+    "NCT01179048",
+    "NCT01720446"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "named12",
+   "repeat": 1,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "named14",
+   "repeat": 1,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q3",
+   "arm": "named12",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/s41560-019-0529-5"
+   ]
+  },
+  {
+   "question": "Q3",
+   "arm": "named14",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/s41560-019-0529-5"
+   ]
+  },
+  {
+   "question": "Q4",
+   "arm": "named12",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/nmat3066"
+   ]
+  },
+  {
+   "question": "Q4",
+   "arm": "named14",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/nmat3066"
+   ]
+  },
+  {
+   "question": "Q5",
+   "arm": "named12",
+   "repeat": 1,
+   "found": 2,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q5",
+   "arm": "named14",
+   "repeat": 1,
+   "found": 2,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "named12",
+   "repeat": 1,
+   "found": 2,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "named14",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "named12",
+   "repeat": 1,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "5291"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "named14",
+   "repeat": 1,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "5291"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "named12",
+   "repeat": 1,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "named14",
+   "repeat": 1,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w",
+    "10.1039/D3SC04185A"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "named12",
+   "repeat": 2,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "named14",
+   "repeat": 2,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "named12",
+   "repeat": 2,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "10.15585/mmwr.mm7345a4"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "named14",
+   "repeat": 2,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "10.15585/mmwr.mm7345a4"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "named12",
+   "repeat": 2,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885",
+    "NCT01179048",
+    "NCT01720446"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "named14",
+   "repeat": 2,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885",
+    "NCT01179048",
+    "NCT01720446"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "named12",
+   "repeat": 2,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "named14",
+   "repeat": 2,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q3",
+   "arm": "named12",
+   "repeat": 2,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q3",
+   "arm": "named14",
+   "repeat": 2,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q4",
+   "arm": "named12",
+   "repeat": 2,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/nmat3066"
+   ]
+  },
+  {
+   "question": "Q4",
+   "arm": "named14",
+   "repeat": 2,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/nmat3066"
+   ]
+  },
+  {
+   "question": "Q5",
+   "arm": "named12",
+   "repeat": 2,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05929079",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q5",
+   "arm": "named14",
+   "repeat": 2,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05929079",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "named12",
+   "repeat": 2,
+   "found": 2,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "named14",
+   "repeat": 2,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "named12",
+   "repeat": 2,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "5291"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "named14",
+   "repeat": 2,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "5291"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "named12",
+   "repeat": 2,
+   "found": 0,
+   "total": 2,
+   "foundIds": []
+  },
+  {
+   "question": "Q9",
+   "arm": "named14",
+   "repeat": 2,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "10.1039/D3SC04185A"
+   ]
+  }
+ ],
+ "e15b": [
+  {
+   "question": "Q1",
+   "arm": "both15c",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "named14",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "titles15b",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "both15c",
+   "repeat": 1,
+   "found": 0,
+   "total": 1,
+   "foundIds": []
+  },
+  {
+   "question": "Q10",
+   "arm": "named14",
+   "repeat": 1,
+   "found": 0,
+   "total": 1,
+   "foundIds": []
+  },
+  {
+   "question": "Q10",
+   "arm": "titles15b",
+   "repeat": 1,
+   "found": 0,
+   "total": 1,
+   "foundIds": []
+  },
+  {
+   "question": "Q11",
+   "arm": "both15c",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885",
+    "NCT01179048",
+    "NCT01720446"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "named14",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885",
+    "NCT01179048",
+    "NCT01720446"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "titles15b",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885",
+    "NCT01179048",
+    "NCT01720446"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "both15c",
+   "repeat": 1,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "named14",
+   "repeat": 1,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "titles15b",
+   "repeat": 1,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q3",
+   "arm": "both15c",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/s41560-019-0529-5"
+   ]
+  },
+  {
+   "question": "Q3",
+   "arm": "named14",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/s41560-019-0529-5"
+   ]
+  },
+  {
+   "question": "Q3",
+   "arm": "titles15b",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/s41560-019-0529-5"
+   ]
+  },
+  {
+   "question": "Q4",
+   "arm": "both15c",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/nmat3066"
+   ]
+  },
+  {
+   "question": "Q4",
+   "arm": "named14",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/nmat3066"
+   ]
+  },
+  {
+   "question": "Q4",
+   "arm": "titles15b",
+   "repeat": 1,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q5",
+   "arm": "both15c",
+   "repeat": 1,
+   "found": 2,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q5",
+   "arm": "named14",
+   "repeat": 1,
+   "found": 2,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q5",
+   "arm": "titles15b",
+   "repeat": 1,
+   "found": 2,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "both15c",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "named14",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "titles15b",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "both15c",
+   "repeat": 1,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "5291",
+    "10.1056/NEJM200104053441401"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "named14",
+   "repeat": 1,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "5291"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "titles15b",
+   "repeat": 1,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "5291",
+    "10.1056/NEJM200104053441401"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "both15c",
+   "repeat": 1,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w",
+    "10.1039/D3SC04185A"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "named14",
+   "repeat": 1,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w",
+    "10.1039/D3SC04185A"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "titles15b",
+   "repeat": 1,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w",
+    "10.1039/D3SC04185A"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "both15c",
+   "repeat": 2,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "named14",
+   "repeat": 2,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "titles15b",
+   "repeat": 2,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "both15c",
+   "repeat": 2,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "10.15585/mmwr.mm7345a4"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "named14",
+   "repeat": 2,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "10.15585/mmwr.mm7345a4"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "titles15b",
+   "repeat": 2,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "10.15585/mmwr.mm7345a4"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "both15c",
+   "repeat": 2,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885",
+    "NCT01179048",
+    "NCT01720446"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "named14",
+   "repeat": 2,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885",
+    "NCT01179048",
+    "NCT01720446"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "titles15b",
+   "repeat": 2,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885",
+    "NCT01179048",
+    "NCT01720446"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "both15c",
+   "repeat": 2,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "named14",
+   "repeat": 2,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "titles15b",
+   "repeat": 2,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q3",
+   "arm": "both15c",
+   "repeat": 2,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q3",
+   "arm": "named14",
+   "repeat": 2,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q3",
+   "arm": "titles15b",
+   "repeat": 2,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q4",
+   "arm": "both15c",
+   "repeat": 2,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/nmat3066"
+   ]
+  },
+  {
+   "question": "Q4",
+   "arm": "named14",
+   "repeat": 2,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/nmat3066"
+   ]
+  },
+  {
+   "question": "Q4",
+   "arm": "titles15b",
+   "repeat": 2,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q5",
+   "arm": "both15c",
+   "repeat": 2,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05929079",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q5",
+   "arm": "named14",
+   "repeat": 2,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05929079",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q5",
+   "arm": "titles15b",
+   "repeat": 2,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05929079",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "both15c",
+   "repeat": 2,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "named14",
+   "repeat": 2,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "titles15b",
+   "repeat": 2,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "both15c",
+   "repeat": 2,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "5291",
+    "10.1056/NEJM200104053441401"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "named14",
+   "repeat": 2,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "5291"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "titles15b",
+   "repeat": 2,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "5291",
+    "10.1056/NEJM200104053441401"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "both15c",
+   "repeat": 2,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w",
+    "10.1039/D3SC04185A"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "named14",
+   "repeat": 2,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "10.1039/D3SC04185A"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "titles15b",
+   "repeat": 2,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w",
+    "10.1039/D3SC04185A"
+   ]
+  }
+ ],
+ "e16": [
+  {
+   "question": "Q4",
+   "arm": "base",
+   "repeat": 1,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q4",
+   "arm": "base",
+   "repeat": 2,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/nmat3066"
+   ]
+  },
+  {
+   "question": "Q4",
+   "arm": "patents",
+   "repeat": 1,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q4",
+   "arm": "patents",
+   "repeat": 2,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/nmat3066"
+   ]
+  },
+  {
+   "question": "q41",
+   "arm": "base",
+   "repeat": 1,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "q41",
+   "arm": "base",
+   "repeat": 2,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "q41",
+   "arm": "patents",
+   "repeat": 1,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "q41",
+   "arm": "patents",
+   "repeat": 2,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  }
+ ],
+ "e18": [
+  {
+   "question": "Q1",
+   "arm": "deep",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "papers10",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "papers15",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "patents6",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "patents9",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "today",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "trials6",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "web10",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "deep",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "10.15585/mmwr.mm7345a4"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "papers10",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "10.15585/mmwr.mm7345a4"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "papers15",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "10.15585/mmwr.mm7345a4"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "patents6",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "10.15585/mmwr.mm7345a4"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "patents9",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "10.15585/mmwr.mm7345a4"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "today",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "10.15585/mmwr.mm7345a4"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "trials6",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "10.15585/mmwr.mm7345a4"
+   ]
+  },
+  {
+   "question": "Q10",
+   "arm": "web10",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "10.15585/mmwr.mm7345a4"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "deep",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885",
+    "NCT01179048",
+    "NCT01720446"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "papers10",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885",
+    "NCT01179048",
+    "NCT01720446"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "papers15",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885",
+    "NCT01179048",
+    "NCT01720446"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "patents6",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885",
+    "NCT01179048",
+    "NCT01720446"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "patents9",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885",
+    "NCT01179048",
+    "NCT01720446"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "today",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885",
+    "NCT01179048",
+    "NCT01720446"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "trials6",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885",
+    "NCT01179048",
+    "NCT01720446"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "web10",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885",
+    "NCT01179048",
+    "NCT01720446"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "deep",
+   "repeat": 1,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "papers10",
+   "repeat": 1,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "papers15",
+   "repeat": 1,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "patents6",
+   "repeat": 1,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "patents9",
+   "repeat": 1,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "today",
+   "repeat": 1,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "trials6",
+   "repeat": 1,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "web10",
+   "repeat": 1,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q3",
+   "arm": "deep",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/s41560-019-0529-5"
+   ]
+  },
+  {
+   "question": "Q3",
+   "arm": "papers10",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/s41560-019-0529-5"
+   ]
+  },
+  {
+   "question": "Q3",
+   "arm": "papers15",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/s41560-019-0529-5"
+   ]
+  },
+  {
+   "question": "Q3",
+   "arm": "patents6",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/s41560-019-0529-5"
+   ]
+  },
+  {
+   "question": "Q3",
+   "arm": "patents9",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/s41560-019-0529-5"
+   ]
+  },
+  {
+   "question": "Q3",
+   "arm": "today",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/s41560-019-0529-5"
+   ]
+  },
+  {
+   "question": "Q3",
+   "arm": "trials6",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/s41560-019-0529-5"
+   ]
+  },
+  {
+   "question": "Q3",
+   "arm": "web10",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/s41560-019-0529-5"
+   ]
+  },
+  {
+   "question": "Q4",
+   "arm": "deep",
+   "repeat": 1,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q4",
+   "arm": "papers10",
+   "repeat": 1,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q4",
+   "arm": "papers15",
+   "repeat": 1,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q4",
+   "arm": "patents6",
+   "repeat": 1,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q4",
+   "arm": "patents9",
+   "repeat": 1,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q4",
+   "arm": "today",
+   "repeat": 1,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q4",
+   "arm": "trials6",
+   "repeat": 1,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q4",
+   "arm": "web10",
+   "repeat": 1,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q5",
+   "arm": "deep",
+   "repeat": 1,
+   "found": 2,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q5",
+   "arm": "papers10",
+   "repeat": 1,
+   "found": 2,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q5",
+   "arm": "papers15",
+   "repeat": 1,
+   "found": 2,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q5",
+   "arm": "patents6",
+   "repeat": 1,
+   "found": 2,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q5",
+   "arm": "patents9",
+   "repeat": 1,
+   "found": 2,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q5",
+   "arm": "today",
+   "repeat": 1,
+   "found": 2,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q5",
+   "arm": "trials6",
+   "repeat": 1,
+   "found": 2,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q5",
+   "arm": "web10",
+   "repeat": 1,
+   "found": 2,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "deep",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "papers10",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "papers15",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "patents6",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "patents9",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "today",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "trials6",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "web10",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "deep",
+   "repeat": 1,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "5291",
+    "10.1056/NEJM200104053441401"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "papers10",
+   "repeat": 1,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "5291",
+    "10.1056/NEJM200104053441401"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "papers15",
+   "repeat": 1,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "5291",
+    "10.1056/NEJM200104053441401"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "patents6",
+   "repeat": 1,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "5291",
+    "10.1056/NEJM200104053441401"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "patents9",
+   "repeat": 1,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "5291",
+    "10.1056/NEJM200104053441401"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "today",
+   "repeat": 1,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "5291",
+    "10.1056/NEJM200104053441401"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "trials6",
+   "repeat": 1,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "5291",
+    "10.1056/NEJM200104053441401"
+   ]
+  },
+  {
+   "question": "Q8",
+   "arm": "web10",
+   "repeat": 1,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "5291",
+    "10.1056/NEJM200104053441401"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "deep",
+   "repeat": 1,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w",
+    "10.1039/D3SC04185A"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "papers10",
+   "repeat": 1,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w",
+    "10.1039/D3SC04185A"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "papers15",
+   "repeat": 1,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w",
+    "10.1039/D3SC04185A"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "patents6",
+   "repeat": 1,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w",
+    "10.1039/D3SC04185A"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "patents9",
+   "repeat": 1,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w",
+    "10.1039/D3SC04185A"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "today",
+   "repeat": 1,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w",
+    "10.1039/D3SC04185A"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "trials6",
+   "repeat": 1,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w",
+    "10.1039/D3SC04185A"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "web10",
+   "repeat": 1,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w",
+    "10.1039/D3SC04185A"
+   ]
+  },
+  {
+   "question": "q41",
+   "arm": "deep",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "US8278036"
+   ]
+  },
+  {
+   "question": "q41",
+   "arm": "papers10",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "US8278036"
+   ]
+  },
+  {
+   "question": "q41",
+   "arm": "papers15",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "US8278036"
+   ]
+  },
+  {
+   "question": "q41",
+   "arm": "patents6",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "US8278036"
+   ]
+  },
+  {
+   "question": "q41",
+   "arm": "patents9",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "US8278036"
+   ]
+  },
+  {
+   "question": "q41",
+   "arm": "today",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "US8278036"
+   ]
+  },
+  {
+   "question": "q41",
+   "arm": "trials6",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "US8278036"
+   ]
+  },
+  {
+   "question": "q41",
+   "arm": "web10",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "US8278036"
+   ]
+  }
+ ],
+ "e19": [
+  {
+   "question": "Q1",
+   "arm": "one",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "one",
+   "repeat": 2,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "two",
+   "repeat": 1,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q1",
+   "arm": "two",
+   "repeat": 2,
+   "found": 1,
+   "total": 1,
+   "foundIds": [
+    "SELECT"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "one",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885",
+    "NCT01179048",
+    "NCT01720446"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "one",
+   "repeat": 2,
+   "found": 2,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885",
+    "NCT01720446"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "two",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885",
+    "NCT01179048",
+    "NCT01720446"
+   ]
+  },
+  {
+   "question": "Q11",
+   "arm": "two",
+   "repeat": 2,
+   "found": 2,
+   "total": 3,
+   "foundIds": [
+    "10.1111/dom.12885",
+    "NCT01720446"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "one",
+   "repeat": 1,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "one",
+   "repeat": 2,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "two",
+   "repeat": 1,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q2",
+   "arm": "two",
+   "repeat": 2,
+   "found": 4,
+   "total": 4,
+   "foundIds": [
+    "DAPA-HF",
+    "EMPEROR-Reduced",
+    "DELIVER",
+    "EMPEROR-Preserved"
+   ]
+  },
+  {
+   "question": "Q4",
+   "arm": "one",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/nmat3066"
+   ]
+  },
+  {
+   "question": "Q4",
+   "arm": "one",
+   "repeat": 2,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q4",
+   "arm": "two",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "10.1038/nmat3066"
+   ]
+  },
+  {
+   "question": "Q4",
+   "arm": "two",
+   "repeat": 2,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "Q5",
+   "arm": "one",
+   "repeat": 1,
+   "found": 2,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q5",
+   "arm": "one",
+   "repeat": 2,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05929079",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q5",
+   "arm": "two",
+   "repeat": 1,
+   "found": 2,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q5",
+   "arm": "two",
+   "repeat": 2,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "NCT05929066",
+    "NCT05929079",
+    "NCT05931367"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "one",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "one",
+   "repeat": 2,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "two",
+   "repeat": 1,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q7",
+   "arm": "two",
+   "repeat": 2,
+   "found": 3,
+   "total": 3,
+   "foundIds": [
+    "Cohen 2006",
+    "FOURIER",
+    "ODYSSEY OUTCOMES"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "one",
+   "repeat": 1,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w",
+    "10.1039/D3SC04185A"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "one",
+   "repeat": 2,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "two",
+   "repeat": 1,
+   "found": 2,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w",
+    "10.1039/D3SC04185A"
+   ]
+  },
+  {
+   "question": "Q9",
+   "arm": "two",
+   "repeat": 2,
+   "found": 1,
+   "total": 2,
+   "foundIds": [
+    "10.1038/s41586-024-07487-w"
+   ]
+  },
+  {
+   "question": "q41",
+   "arm": "one",
+   "repeat": 1,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "q41",
+   "arm": "one",
+   "repeat": 2,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  },
+  {
+   "question": "q41",
+   "arm": "two",
+   "repeat": 1,
+   "found": 1,
+   "total": 3,
+   "foundIds": [
+    "US8278036"
+   ]
+  },
+  {
+   "question": "q41",
+   "arm": "two",
+   "repeat": 2,
+   "found": 0,
+   "total": 3,
+   "foundIds": []
+  }
+ ]
+}

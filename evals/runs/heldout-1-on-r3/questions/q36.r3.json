@@ -1,0 +1,126 @@
+{
+ "question": "q36",
+ "arms": {
+  "on": {
+   "found": [
+    "LOVIT"
+   ],
+   "missed": [],
+   "total": 1,
+   "recall": 1,
+   "costUsd": 0.08110599999999998,
+   "secs": 69.559,
+   "requests": [
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 2,
+     "named": true,
+     "extra": true
+    }
+   ]
+  }
+ },
+ "foundOnlyByFollowUp": [],
+ "errors": {},
+ "promptHashes": {
+  "planner": "36e402d38d3f",
+  "plannerStudies": "85191645b0ff",
+  "plannerStudyTitles": "a6ac7aa2d664",
+  "gap": "3584440018f1",
+  "studyTitles": "6c7e8a0a7470",
+  "writer": "e7bf480b9140"
+ },
+ "onOrigins": [
+  {
+   "study": "LOVIT",
+   "origins": [
+    "plan",
+    "ordinary"
+   ]
+  }
+ ]
+}

@@ -23,7 +23,8 @@ import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, write
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { PipelineResult } from '@research-service/shared';
-import type { JudgeInput } from '../judge/judge.ts';
+import { markdownUrl } from '@research-service/research';
+import type { Instrument, JudgeInput } from '../judge/judge.ts';
 import { BATCH_PRICE, costUsd } from '../judge/batch.ts';
 import { seededRng } from '../planted/mutate.ts';
 import { mean, pairedCompare } from '../stats.ts';
@@ -38,14 +39,32 @@ export const questionOf = (file: string) => file.replace(/-[A-Z]-r\d+$/, '');
 const opaque = (s: string) => `w-${createHash('sha256').update(`${SEED}|${s}`).digest('hex').slice(0, 10)}`;
 
 /** One judge pair per sentence that cites at least one passage; the cited passages' text, as the writer had it. */
-export function pairsOf(result: PipelineResult, arm: Arm, question: string): { pair: JudgeInput; key: KeyRow }[] {
+export function pairsOf(result: PipelineResult, arm: Arm, question: string, instrument: Instrument = 'passages'): { pair: JudgeInput; key: KeyRow }[] {
   const passages = new Map(result.sources.flatMap((s) => s.passages).map((p) => [p.id, p.text]));
+  const lines = instrument === 'sources' ? sourceLines(result) : undefined;
   return result.sentences.flatMap((s, i) => {
     const cited = s.passageIds.filter((id) => passages.has(id));
     if (!cited.length) return [];
-    const id = opaque(`${arm}|${question}|${i}`);
-    return [{ pair: { id, sentence: s.text, passages: cited.map((p) => ({ id: p, text: passages.get(p)! })) }, key: { id, arm, question } }];
+    // Ids differ by instrument, so labels from one can never be joined to pairs of the other.
+    const id = opaque(`${instrument === 'sources' ? 'sources|' : ''}${arm}|${question}|${i}`);
+    return [{ pair: { id, sentence: s.text, passages: cited.map((p) => ({ id: p, ...(lines ? { source: lines.get(p) ?? '' } : {}), text: passages.get(p)! })) }, key: { id, arm, question } }];
   });
+}
+
+/** Passage id -> its source's line on the report's own "## Sources" list ("Title. Venue, year."), as the page shows it. */
+export function sourceLines(result: PipelineResult): Map<string, string> {
+  const md = result.report.markdown;
+  const list = md.slice(md.lastIndexOf('## Sources'));
+  const byUrl = new Map<string, string>();
+  for (const m of list.matchAll(/^\d+\. \[((?:\\.|[^\]\\])*)\]\((\S+)\)\.\s*(.*)$/gm)) {
+    byUrl.set(m[2]!, `${m[1]!.replace(/\\(.)/g, '$1')}. ${m[3]!}`.trim());
+  }
+  const out = new Map<string, string>();
+  for (const s of result.sources) {
+    const line = byUrl.get(markdownUrl(s.url));
+    if (line) for (const p of s.passages) out.set(p.id, line);
+  }
+  return out;
 }
 
 export function shuffled<T>(xs: T[], seed: string): T[] {
@@ -92,10 +111,12 @@ export function build(args: Record<string, string>) {
   const out = args.out!;
   const ids = (d: string) => readdirSync(d).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)).sort();
   const questions = ids(args.old!);
+  const instrument: Instrument = args.instrument === 'sources' ? 'sources' : 'passages';
+  if (args.instrument && args.instrument !== instrument) throw new Error('--instrument is passages or sources');
   if (JSON.stringify(questions) !== JSON.stringify(ids(args.new!))) throw new Error('old and new must hold the same questions');
   const rows = questions.flatMap((q) => [
-    ...pairsOf(readEntry(join(args.old!, `${q}.json`)).result, 'old', q),
-    ...pairsOf(readEntry(join(args.new!, `${q}.json`)).result, 'new', q),
+    ...pairsOf(readEntry(join(args.old!, `${q}.json`)).result, 'old', q, instrument),
+    ...pairsOf(readEntry(join(args.new!, `${q}.json`)).result, 'new', q, instrument),
   ]);
   mkdirSync(join(out, '.private'), { recursive: true });
   const order = shuffled(rows, `${SEED}|pairs`);
@@ -115,7 +136,7 @@ export function build(args: Record<string, string>) {
     const e = readEntry(join(args[arm]!, `${q}.json`));
     return { question: q, costUsd: e.costUsd ?? null, secs: e.secs ?? null, sentences: e.result.sentences.length, chars: e.result.report.markdown.length };
   })]));
-  writeFileSync(join(out, 'plan.json'), JSON.stringify({ seed: SEED, preferPromptHash: PREFER_HASH, questions, pairs: rows.length, perArm: { old: rows.filter((r) => r.key.arm === 'old').length, new: rows.filter((r) => r.key.arm === 'new').length }, meta }, null, 1) + '\n');
+  writeFileSync(join(out, 'plan.json'), JSON.stringify({ seed: SEED, instrument, preferPromptHash: PREFER_HASH, questions, pairs: rows.length, perArm: { old: rows.filter((r) => r.key.arm === 'old').length, new: rows.filter((r) => r.key.arm === 'new').length }, meta }, null, 1) + '\n');
   console.log(`${questions.length} questions, ${rows.length} judge pairs (old ${rows.filter((r) => r.key.arm === 'old').length}, new ${rows.filter((r) => r.key.arm === 'new').length}), ${prefer.length} shape comparisons`);
 }
 

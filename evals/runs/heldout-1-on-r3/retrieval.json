@@ -1,0 +1,208 @@
+{
+ "arms": {
+  "on": {
+   "found": 17,
+   "total": 18,
+   "recall": 0.9444444444444444,
+   "range": [
+    0.7424220019799247,
+    0.9901250641690756
+   ],
+   "meanCostUsd": 0.05902537692307693,
+   "meanSecs": 52.032230769230765
+  }
+ },
+ "noiseFloor": null,
+ "comparisons": [],
+ "perQuestion": [
+  {
+   "id": "q02",
+   "kind": "landmark",
+   "split": "heldOut",
+   "question": "What did the phase 3 trial of donanemab in early symptomatic Alzheimer's disease find?",
+   "arms": {
+    "on": {
+     "found": 1,
+     "total": 1,
+     "costUsd": 0.043961700000000006,
+     "secs": 39.694
+    }
+   }
+  },
+  {
+   "id": "q03",
+   "kind": "landmark",
+   "split": "heldOut",
+   "question": "How much weight loss does tirzepatide produce in adults with obesity who do not have diabetes?",
+   "arms": {
+    "on": {
+     "found": 1,
+     "total": 1,
+     "costUsd": 0.08194099999999999,
+     "secs": 69.992
+    }
+   }
+  },
+  {
+   "id": "q05",
+   "kind": "landmark",
+   "split": "heldOut",
+   "question": "Does bempedoic acid reduce cardiovascular events in patients who cannot tolerate statins?",
+   "arms": {
+    "on": {
+     "found": 1,
+     "total": 1,
+     "costUsd": 0.03992150000000001,
+     "secs": 29.215
+    }
+   }
+  },
+  {
+   "id": "q06",
+   "kind": "landmark",
+   "split": "heldOut",
+   "question": "Does tafamidis reduce mortality in transthyretin amyloid cardiomyopathy?",
+   "arms": {
+    "on": {
+     "found": 1,
+     "total": 1,
+     "costUsd": 0.04717040000000001,
+     "secs": 47.55
+    }
+   }
+  },
+  {
+   "id": "q08",
+   "kind": "landmark",
+   "split": "heldOut",
+   "question": "Is first-line pembrolizumab better than chemotherapy for advanced non-small-cell lung cancer with high PD-L1 expression?",
+   "arms": {
+    "on": {
+     "found": 1,
+     "total": 1,
+     "costUsd": 0.07429329999999999,
+     "secs": 57.082
+    }
+   }
+  },
+  {
+   "id": "q13",
+   "kind": "landmark",
+   "split": "heldOut",
+   "question": "Does nirmatrelvir with ritonavir prevent hospitalisation or death in high-risk unvaccinated adults with COVID-19?",
+   "arms": {
+    "on": {
+     "found": 1,
+     "total": 1,
+     "costUsd": 0.05105050000000001,
+     "secs": 49.287
+    }
+   }
+  },
+  {
+   "id": "q22",
+   "kind": "landmark",
+   "split": "heldOut",
+   "question": "Does quadrivalent HPV vaccination reduce the risk of invasive cervical cancer at the population level?",
+   "arms": {
+    "on": {
+     "found": 1,
+     "total": 1,
+     "costUsd": 0.027134400000000006,
+     "secs": 41.368
+    }
+   }
+  },
+  {
+   "id": "q24",
+   "kind": "landmark",
+   "split": "heldOut",
+   "question": "Does MDMA-assisted therapy reduce symptoms of severe PTSD?",
+   "arms": {
+    "on": {
+     "found": 1,
+     "total": 1,
+     "costUsd": 0.0639635,
+     "secs": 35.598
+    }
+   }
+  },
+  {
+   "id": "q28",
+   "kind": "time_scoped",
+   "split": "heldOut",
+   "question": "Since 2024, what have large randomized trials found about colchicine after an acute myocardial infarction?",
+   "arms": {
+    "on": {
+     "found": 1,
+     "total": 1,
+     "costUsd": 0.06297830000000001,
+     "secs": 70.487
+    }
+   }
+  },
+  {
+   "id": "q29",
+   "kind": "disagreement",
+   "split": "heldOut",
+   "question": "Does low-dose colchicine prevent cardiovascular events in coronary disease? The trials do not all agree.",
+   "arms": {
+    "on": {
+     "found": 3,
+     "total": 3,
+     "costUsd": 0.052930800000000014,
+     "secs": 54.6
+    }
+   }
+  },
+  {
+   "id": "q30",
+   "kind": "disagreement",
+   "split": "heldOut",
+   "question": "Should healthy older adults take daily aspirin for primary prevention of cardiovascular disease?",
+   "arms": {
+    "on": {
+     "found": 3,
+     "total": 3,
+     "costUsd": 0.08294170000000001,
+     "secs": 73.754
+    }
+   }
+  },
+  {
+   "id": "q36",
+   "kind": "no_answer",
+   "split": "heldOut",
+   "question": "Which randomized trial showed that intravenous vitamin C cures sepsis?",
+   "arms": {
+    "on": {
+     "found": 1,
+     "total": 1,
+     "costUsd": 0.08110599999999998,
+     "secs": 69.559
+    }
+   }
+  },
+  {
+   "id": "q40",
+   "kind": "outside_medicine",
+   "split": "heldOut",
+   "question": "What are the foundational papers and patents on CRISPR-Cas9 genome editing?",
+   "arms": {
+    "on": {
+     "found": 1,
+     "total": 2,
+     "costUsd": 0.057936800000000004,
+     "secs": 38.233
+    }
+   }
+  }
+ ],
+ "foundOnlyByFollowUp": [],
+ "onOrigins": {
+  "found": 17,
+  "plan": 15,
+  "followUp": 4,
+  "onlyOrdinary": 0
+ }
+}

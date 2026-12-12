@@ -139,6 +139,8 @@ export const Report = z.object({
   /** Why a complete_partial report stopped early, in words for the user. */
   note: z.string().optional(),
   numbersNotFound: z.array(NumberNotFound),
+  /** Set only when the writer's first answer was cut off at its output limit and the one re-ask ran at effort low. */
+  writerFallback: z.literal('effort_low').optional(),
   namedStudies: z.array(NamedStudy).max(8).optional(),
   asOf: AsOf.optional(),
   trialFlags: z.array(TrialFlag).optional(),

@@ -1,16 +1,17 @@
 {
  "summary": {
-  "tasks": 21,
+  "taskList": "agents/handoff/evals-deployed/tasks.json",
+  "tasks": 20,
   "outcomes": {
-   "complete": 20,
+   "complete": 19,
    "no_sources": 1
   },
   "found": 22,
-  "expected": 30,
+  "expected": 27,
   "tasksWithAFailedCheck": 0,
   "failedChecks": {},
   "costUsd": {
-   "total": 1.3395180000000004,
+   "total": 1.2571780000000004,
    "max": 0.098986
   },
   "wallSecs": {
@@ -385,26 +386,6 @@
    },
    "costUsd": 0.051838,
    "wallSecs": 78.971
-  },
-  {
-   "question": "q41",
-   "kind": "landmark",
-   "taskId": "yh4rkkyduuiwui2c4vya",
-   "outcome": "complete",
-   "found": [],
-   "missed": [
-    "Penn patent US8278036 (RNA containing modified nucleosides)",
-    "Moderna patent US10898574 (delivery and formulation of engineered nucleic acids)",
-    "Moderna patent US10933127 (betacoronavirus mRNA vaccine)"
-   ],
-   "total": 3,
-   "checks": {
-    "pass": 7,
-    "fail": [],
-    "notMeasured": 3
-   },
-   "costUsd": 0.08234,
-   "wallSecs": 70.77
   }
  ]
 }

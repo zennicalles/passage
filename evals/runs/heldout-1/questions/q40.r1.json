@@ -1,0 +1,389 @@
+{
+ "question": "q40",
+ "arms": {
+  "baseline": {
+   "found": [],
+   "missed": [
+    "Jinek 2012",
+    "Broad patent on eukaryotic CRISPR-Cas9"
+   ],
+   "total": 2,
+   "recall": 0,
+   "costUsd": 0.0280625,
+   "secs": 11.205
+  },
+  "off": {
+   "found": [
+    "Jinek 2012",
+    "Broad patent on eukaryotic CRISPR-Cas9"
+   ],
+   "missed": [],
+   "total": 2,
+   "recall": 1,
+   "costUsd": 0.0550567,
+   "secs": 20.495,
+   "requests": [
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    }
+   ]
+  },
+  "on": {
+   "found": [
+    "Jinek 2012"
+   ],
+   "missed": [
+    "Broad patent on eukaryotic CRISPR-Cas9"
+   ],
+   "total": 2,
+   "recall": 0.5,
+   "costUsd": 0.053093500000000016,
+   "secs": 30.401,
+   "requests": [
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    }
+   ]
+  },
+  "control": {
+   "found": [
+    "Jinek 2012"
+   ],
+   "missed": [
+    "Broad patent on eukaryotic CRISPR-Cas9"
+   ],
+   "total": 2,
+   "recall": 0.5,
+   "costUsd": 0.05808140000000002,
+   "secs": 16.573,
+   "requests": [
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 2,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 2,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 2,
+     "named": false,
+     "extra": true
+    }
+   ]
+  },
+  "loop": {
+   "found": [
+    "Jinek 2012",
+    "Broad patent on eukaryotic CRISPR-Cas9"
+   ],
+   "missed": [],
+   "total": 2,
+   "recall": 1,
+   "costUsd": 0.05540689999999999,
+   "secs": 71.079,
+   "requests": [
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    }
+   ]
+  }
+ },
+ "foundOnlyByFollowUp": [],
+ "errors": {},
+ "promptHashes": {
+  "planner": "36e402d38d3f",
+  "plannerStudies": "85191645b0ff",
+  "plannerStudyTitles": "a6ac7aa2d664",
+  "gap": "3584440018f1",
+  "studyTitles": "6c7e8a0a7470",
+  "writer": "e7bf480b9140"
+ },
+ "onOrigins": [
+  {
+   "study": "Jinek 2012",
+   "origins": [
+    "plan",
+    "ordinary"
+   ]
+  }
+ ]
+}

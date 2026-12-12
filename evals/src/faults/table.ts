@@ -24,11 +24,14 @@ export const FAULT_ROWS: readonly FaultRow[] = [
   { row: 16, fault: 'maxSteps reached with passages held', expected: 'complete_partial', layer: 'pipeline' },
   { row: 17, fault: 'maxSteps reached with no passages', expected: 'step_limit', layer: 'pipeline' },
   { row: 18, fault: 'the runtime cap passes', expected: 'timeout', layer: 'worker' },
-  { row: 19, fault: 'every search comes back empty', expected: 'no_sources', layer: 'pipeline' },
+  // Item 22 (13 Dec): an honest empty answer is a completed task with the code-written "nothing found" report.
+  { row: 19, fault: 'every search comes back empty', expected: 'no_evidence', layer: 'pipeline' },
   // Added 12 Dec with the model_refused stop reason (CONTRACT Part 0 item 17).
   { row: 20, fault: 'the model declines to answer (refusal)', expected: 'model_refused', layer: 'pipeline' },
   // Added 12 Dec with simulateFailure 'worker_crash' (CONTRACT Part 0 item 19): the process dies mid-task.
   { row: 21, fault: 'the worker process dies with a paid call in flight', expected: 'complete', layer: 'worker' },
+  // Item 22: nothing kept and a search failed is not "nothing found": the failure may have hidden the evidence.
+  { row: 22, fault: 'one search fails and every other comes back empty', expected: 'provider_error', layer: 'pipeline' },
 ];
 
 /** Thrown when a fault test's fault never happened: such a test proves nothing, so it must fail. */

@@ -56,6 +56,11 @@ describe('evidence data beside the report (contract item 20)', () => {
     expect(TaskView.safeParse({ ...completedTask, sources: completedTask.sources!.map((s) => ({ ...s, tier: 'journal_paper' })) }).success).toBe(true);
   });
 
+  it('marks a report written on the low-effort fallback, and nothing else', () => {
+    expect(TaskView.safeParse(withReport({ writerFallback: 'effort_low' })).success).toBe(true);
+    expect(TaskView.safeParse(withReport({ writerFallback: 'effort_high' })).success).toBe(false);
+  });
+
   it('keeps a date as precise as its source gave it, and no more', () => {
     for (const newestEvidence of ['2024', '2024-05', '2024-05-21']) {
       expect(TaskView.safeParse(withReport({ asOf: { searchedAt: '2026-12-12T03:00:00.000Z', searches: 1, failedSearches: 0, datasets: [], newestEvidence } })).success).toBe(true);
