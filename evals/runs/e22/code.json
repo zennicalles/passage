@@ -1,0 +1,15 @@
+{
+ "commit": "e13539a32219",
+ "script": "packages/research/experiments/runs/e22/clauses.ts (free replay; saved tuning runs, E20 and W7 runs, published examples)",
+ "files": 26,
+ "namedStudies": 64,
+ "ownBefore": 114,
+ "ownAfter": 82,
+ "related": 35,
+ "gained": 3,
+ "lostBoth": 0,
+ "labelsChanged": 7,
+ "foundToNotFound": 5,
+ "notFoundToFound": 2,
+ "notFoundWithRelated": 5
+}

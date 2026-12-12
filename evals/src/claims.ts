@@ -310,7 +310,7 @@ export function buildClaims(): Claim[] {
     String(cAfter.supported), String(answered(cAfter)), String(cBefore.supported), String(answered(cBefore)), `${Math.round((cAfter.supported / answered(cAfter)) * 100)}%`, `${Math.round((cBefore.supported / answered(cBefore)) * 100)}%`,
     `${aLo}-${aHi}%`, `${bLo}-${bHi}%`, String(cAfter.unanswered), String(cBefore.unanswered), String(af.numberFlags.flags)]);
 
-  // The same check on the shipped writer (W8: a found named study's sources come first when the input is cut).
+  // The same check on the W8 writer (a found named study's sources come first when the input is cut), before the own-report rule.
   const sf = json<AfterCode>('runs/heldout-shipped/code.json');
   const sr = json<{ rows: [string, string, string, string][] }>('runs/heldout-shipped/key-rows-check.json').rows;
   const srN = (v: string) => sr.filter((r) => r[2] === v).length;
@@ -318,13 +318,36 @@ export function buildClaims(): Claim[] {
   const sOffered = srN('secondary_result_offered'), sCut = srN('secondary_result_cut'), sNoResult = srN('secondary_result_not_held'), sGap = srN('secondary_gap');
   const sSec = sOffered + sCut + sNoResult + sGap;
   add({ id: 'heldout-shipped',
-    statement: `With the shipped writer (the W8 trim order), the ${sf.reports} held-out reports rewritten on the same evidence: ${sf.completed} completed, ${sf.fallbackEffortLow + sf.fallbackFirstAnswer} of them by a writer fallback; ${sf.studies.citedOfFound} of ${sf.studies.found} expected studies cited; ${sRows} key-studies rows; `
+    statement: `With the W8 writer at d1ae8f8, before the own-report rule (not the version that ships), the ${sf.reports} held-out reports rewritten on the same evidence: ${sf.completed} completed, ${sf.fallbackEffortLow + sf.fallbackFirstAnswer} of them by a writer fallback; ${sf.studies.citedOfFound} of ${sf.studies.found} expected studies cited; ${sRows} key-studies rows; `
       + `a review, editorial or news item gives the result in ${sSec} rows (${aSec} before W8): in ${sOffered} a passage of the study's own paper that reached the writer stated the finding, in ${sCut} (${aCut} before W8) the own paper's result passage was cut by the writer's input limit, in ${sNoResult} (${aNoResult} before W8) the own sources that reached the writer held no result, in ${sGap} (${aGap} before W8) the evidence held no report of the study's own; the number check flagged ${sf.numberFlags.flags} numbers (${af.numberFlags.flags} before W8)`,
     value: `secondary rows ${sSec} of ${sRows}; cut ${sCut} (before W8 ${aCut}); expected cited ${sf.studies.citedOfFound}/${sf.studies.found}`,
     run: 'evals/runs/heldout-shipped (code.json, key-rows-check.json) against evals/runs/heldout-after-fix', countedOn: `the ${sf.reports} held-out questions' saved evidence, the writer of main d1ae8f8 with no new search; rows by the code rule, then every rule-secondary row by hand against the writer's rebuilt prompt; no reader round`,
     countedBy: 'code, hand-checked',
     limit: 'The held-out set suggested these changes, so this is a check after fixes, not a held-out result; W8\'s mechanism was found on a live example after a suspicion from the earlier check. Of the 3 rows whose result passage was cut, 2 now cite their own paper\'s result; the third is still cut because the named-study search matched a review naming the trial, not the trial\'s own page. Of the rows whose own text held no result, one is a journal page whose passages that reached the writer were an author list, a supplement list and figure captions. The number-flag counts are given as counts, not a comparison: the same writer flagged 1 and 13 in two identical runs (writer-flag-variance). Hand read by one reader.' },
   [sf.reports, sf.completed, sf.fallbackEffortLow + sf.fallbackFirstAnswer, sf.numberFlags.flags, af.numberFlags.flags, sf.studies.citedOfFound, sf.studies.found, sRows, sSec, sOffered, sCut, sNoResult, sGap, aSec, aCut, aNoResult, aGap].map(String));
+
+  // The same check on the writer that ships: the own-report rule (a study is found only by its own report) and W10's input order.
+  type NamedCode = { namedLabels: { found_cited: number; found_not_cited: number; not_found_related: number; not_found: number; not_searched: number };
+    namedFoundCheck: { expected: number; ownById: number; otherWorkById: number; noIdOnly: number; notExpected: number } };
+  const wf = json<AfterCode & NamedCode>('runs/heldout-w10/code.json');
+  const sfn = json<NamedCode>('runs/heldout-shipped/code.json');
+  const wr = json<{ rows: [string, string, string, string][] }>('runs/heldout-w10/key-rows-check.json').rows;
+  const wrN = (v: string) => wr.filter((r) => r[2] === v).length;
+  const wRows = wf.keyStudyCells.total.own + wf.keyStudyCells.total.trial_linked + wf.keyStudyCells.total.secondary + wf.keyStudyCells.total.nothing;
+  const wOffered = wrN('secondary_result_offered'), wCut = wrN('secondary_result_cut'), wNoResult = wrN('secondary_result_not_held'), wGap = wrN('secondary_gap');
+  const wSec = wOffered + wCut + wNoResult + wGap;
+  const wl = wf.namedLabels, wc = wf.namedFoundCheck, sc = sfn.namedFoundCheck;
+  const wFound = wl.found_cited + wl.found_not_cited;
+  add({ id: 'heldout-w10',
+    statement: `With the writer that ships (main e13539a: a named study counts as found only by its own report, and W10's input order), the ${wf.reports} held-out reports rewritten on the same evidence: ${wf.completed} completed, ${wf.fallbackEffortLow + wf.fallbackFirstAnswer} of them by a writer fallback; ${wf.studies.citedOfFound} of ${wf.studies.found} expected studies cited; ${wRows} key-studies rows; `
+      + `a review, editorial or news item gives the result in ${wSec} rows (${sSec} with the W8 writer): in ${wOffered} a passage of the study's own that reached the writer stated the finding, in ${wCut} the own paper's result passage was cut by the writer's input limit, in ${wNoResult} the own sources that reached the writer held no result, in ${wGap} the evidence held no report of the study's own; `
+      + `named studies: ${wl.found_cited} found and cited, ${wl.found_not_cited} found and not cited, ${wl.not_found_related} with the main report not found but related sources held, ${wl.not_found} not found; `
+      + `of the ${wc.expected} "found" labels on expected studies, ${wc.ownById} rest on a source carrying that study's ID and ${wc.otherWorkById} only on another work (${sc.otherWorkById} of ${sc.expected} with the W8 writer); the number check flagged ${wf.numberFlags.flags} numbers (${sf.numberFlags.flags} with the W8 writer)`,
+    value: `secondary rows ${wSec} of ${wRows}; found labels resting only on another work ${wc.otherWorkById} of ${wc.expected} (W8 writer ${sc.otherWorkById} of ${sc.expected}); expected cited ${wf.studies.citedOfFound}/${wf.studies.found}`,
+    run: 'evals/runs/heldout-w10 (code.json, key-rows-check.json) against evals/runs/heldout-shipped', countedOn: `the ${wf.reports} held-out questions' saved evidence, rewritten from a clean worktree at e13539a32219 with no new search; rows by the code rule, then every rule-secondary row by hand against the writer's prompt rebuilt at the same commit; found labels checked by IDs only (src/retrieval/identity.ts); no reader round`,
+    countedBy: 'code, hand-checked',
+    limit: `The held-out set suggested these changes, so this is a check after fixes, not a held-out result. One own paper that is held is labelled not found: CLEAR SYNERGY's journal page, whose title does not carry the trial's name; its result passage is cut, as with the W8 writer. The ID check covers the expected studies only (${wc.expected} of ${wFound} found labels). A found label's own sources can also include papers its registry record links to and sibling registrations (LOVIT's ARDS and COVID-19 records). The number-flag counts are counts, not a comparison (writer-flag-variance). Hand read by one reader.` },
+  [wf.reports, wf.completed, wf.fallbackEffortLow + wf.fallbackFirstAnswer, wf.studies.citedOfFound, wf.studies.found, wRows, wSec, sSec, wOffered, wCut, wNoResult, wGap, wl.found_cited, wl.found_not_cited, wl.not_found_related, wl.not_found, wc.expected, wc.ownById, wc.otherWorkById, sc.otherWorkById, sc.expected, wf.numberFlags.flags, sf.numberFlags.flags, wFound].map(String));
 
   // Model choice: the writer at default effort, at effort high (64k output limit), and on Sonnet 5.5, same evidence.
   type E11Cell = { n: number; supported: number; partly: number; not: number; statedMoreWidely: number };
@@ -395,6 +418,33 @@ export function buildClaims(): Claim[] {
     run: 'evals/runs/e20 (code.json, counted from the research package\'s E20 summaries)', countedOn: `tuning questions ${e20.e20.questions.join(', ')}, the plans that search preprints; the shipped version a free replay of the same answers`, countedBy: 'code',
     limit: 'Tuning questions show no gain: plans that search preprints already reach their famous papers with their own queries. The case for it rests on one live example (LK-99) and a probe. No held-out plan searches preprints.' },
   [e20.e20.keptFromPreprintSearches, e20.e20.netSourcesAdded, e20.e20b.netSourcesAdded, e20.e20.questions.length, e20.e20.namedFoundGained, e20.e20b.searchesAdded, e20.e20b.keptFromThem, e20.e20b.lost].map(String));
+
+  // E21 and E22: the named-study source rules (research's free replays, rerun by evals at the commits named).
+  const e21 = json<{ commit: string; savedRuns: number; pairs: number; decisionsChanged: number }>('runs/e21/code.json');
+  add({ id: 'retrieval-e21',
+    statement: `Reading titles through markup and never taking a notice for the paper changed ${e21.decisionsChanged} of ${e21.pairs.toLocaleString('en-GB')} title decisions on the ${e21.savedRuns} saved tuning runs`,
+    value: `${e21.decisionsChanged} of ${e21.pairs} decisions changed`, run: 'evals/runs/e21 (code.json; the research package\'s E21 replay, rerun at c86f44d)', countedOn: `every (result title, named-study title) pair in the ${e21.savedRuns} saved tuning runs`, countedBy: 'code',
+    limit: 'The tuning runs hold 3 titles with markup, none of them a named study\'s, so this shows only that nothing else moves; the markup cases are shown by tests on Valyu\'s own titles. Later title cuts (a footnote dagger, an arXiv id) change 4 decisions on the same runs, all to a match.' },
+  [e21.decisionsChanged, e21.pairs.toLocaleString('en-GB'), e21.savedRuns].map(String));
+  const e22 = json<{ commit: string; files: number; namedStudies: number; ownBefore: number; ownAfter: number; related: number; gained: number; lostBoth: number; labelsChanged: number; foundToNotFound: number; notFoundToFound: number; notFoundWithRelated: number }>('runs/e22/code.json');
+  add({ id: 'retrieval-e22',
+    statement: `Counting a source as a named study's own only when it is that study's report changed ${e22.labelsChanged} of ${e22.namedStudies} named-study labels on the saved tuning runs and examples (${e22.foundToNotFound} found to not found, each with related sources held; ${e22.notFoundToFound} not found to found); of ${e22.ownBefore} own-source matches, ${e22.related} became related, ${e22.gained} were gained and none was lost outright`,
+    value: `${e22.labelsChanged} of ${e22.namedStudies} labels changed; own matches ${e22.ownBefore}→${e22.ownAfter}`, run: 'evals/runs/e22 (code.json; the research package\'s E22 replay, rerun at e13539a)', countedOn: `${e22.files} saved runs: tuning runs, the preprint and table experiments' runs, and the published examples`, countedBy: 'code',
+    limit: 'The totals depend on which saved runs and examples exist when the replay runs: earlier runs of it counted 104 own matches. A registry record of another study whose title names this one is still accepted as its own, and a study given by a bare name cannot be matched to a web copy of its paper.' },
+  [e22.labelsChanged, e22.namedStudies, e22.foundToNotFound, e22.notFoundToFound, e22.ownBefore, e22.related, e22.gained, e22.ownAfter, 104].map(String));
+
+  // W10: the writer's side of the own-report rule (the writer's experiment; flags and re-asks recounted by evals).
+  type W10Arm = { flags: number; flagsNeither: number; flagsName: number; reAsked: number; reports: number };
+  const w10 = json<{ firstRun: { old: W10Arm; new: W10Arm }; q5: { old: W10Arm[]; new: W10Arm[] }; ownReportCited: { old: number; new: number; of: number } }>('runs/w10/code.json');
+  const mean = (a: W10Arm[]) => a.reduce((n, x) => n + x.flagsNeither, 0) / a.length;
+  const fmt = (x: number) => x.toFixed(2).replace(/0$/, '');
+  add({ id: 'writer-w10',
+    statement: `Giving the writer only a named study's own report as its source (others held as related) kept the studies whose own report a report cites at ${w10.ownReportCited.new} of ${w10.ownReportCited.of} (${w10.ownReportCited.old} before); in the first run, numbers found in no cited passage and not a trial's name went from ${w10.firstRun.old.flagsNeither} to ${w10.firstRun.new.flagsNeither}, re-asked reports from ${w10.firstRun.old.reAsked} to ${w10.firstRun.new.reAsked} of ${w10.firstRun.old.reports}; over four runs an arm on the question where they rose, those flags averaged ${fmt(mean(w10.q5.old))} before and ${fmt(mean(w10.q5.new))} after`,
+    value: `own cited ${w10.ownReportCited.old}→${w10.ownReportCited.new} of ${w10.ownReportCited.of}; neither-kind flags ${w10.firstRun.old.flagsNeither}→${w10.firstRun.new.flagsNeither}, then means ${fmt(mean(w10.q5.old))} and ${fmt(mean(w10.q5.new))}`,
+    run: 'evals/runs/w10 (code.json; the writer\'s runs w10 and w10q5 at a36a6627d7ad, flags and re-asks recounted by src/writer/w7-counts.ts)', countedOn: 'the five tuning questions whose writer input the rule changes (Q1, Q2, Q5, Q7, Q11), one run, then Q5 four times an arm; own reports cited is the writer\'s count under the new definition of own report, the flags and re-asks evals\' recount',
+    countedBy: 'code',
+    limit: `Tuning questions. The first run failed its number-flag clause (${w10.firstRun.old.flagsNeither} to ${w10.firstRun.new.flagsNeither}, one more allowed); a repeat on the one question where they rose, under a rule fixed before it, settled it. Four of the five flags were figures the writer worked out, not copied.` },
+  [w10.ownReportCited.old, w10.ownReportCited.new, w10.ownReportCited.of, w10.firstRun.old.flagsNeither, w10.firstRun.new.flagsNeither, w10.firstRun.old.reAsked, w10.firstRun.new.reAsked, w10.firstRun.old.reports, fmt(mean(w10.q5.old)), fmt(mean(w10.q5.new))].map(String));
 
   // W4b: numbers not found added to the one re-ask. Not kept.
   const w4b = json<Record<'W4' | 'W4b', E11Code & { numberFlags: { flags: number } }>>('runs/w4b/code.json');
