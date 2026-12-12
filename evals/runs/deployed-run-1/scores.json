@@ -1,0 +1,410 @@
+{
+ "summary": {
+  "tasks": 21,
+  "outcomes": {
+   "complete": 20,
+   "no_sources": 1
+  },
+  "found": 22,
+  "expected": 30,
+  "tasksWithAFailedCheck": 0,
+  "failedChecks": {},
+  "costUsd": {
+   "total": 1.3395180000000004,
+   "max": 0.098986
+  },
+  "wallSecs": {
+   "median": 76.195
+  }
+ },
+ "rows": [
+  {
+   "question": "q01",
+   "kind": "landmark",
+   "taskId": "shhkvc74qbxk2f5hw3uo",
+   "outcome": "complete",
+   "found": [
+    "Clarity AD"
+   ],
+   "missed": [],
+   "total": 1,
+   "checks": {
+    "pass": 7,
+    "fail": [],
+    "notMeasured": 3
+   },
+   "costUsd": 0.075638,
+   "wallSecs": 63.574
+  },
+  {
+   "question": "q04",
+   "kind": "landmark",
+   "taskId": "fg74jqrqubjkyv3srr5q",
+   "outcome": "complete",
+   "found": [
+    "FIDELIO-DKD",
+    "FIGARO-DKD"
+   ],
+   "missed": [],
+   "total": 2,
+   "checks": {
+    "pass": 7,
+    "fail": [],
+    "notMeasured": 3
+   },
+   "costUsd": 0.072226,
+   "wallSecs": 65.258
+  },
+  {
+   "question": "q07",
+   "kind": "landmark",
+   "taskId": "jxfbe7ib4dodbqeauev4",
+   "outcome": "complete",
+   "found": [
+    "KarMMa",
+    "CARTITUDE-1"
+   ],
+   "missed": [],
+   "total": 2,
+   "checks": {
+    "pass": 7,
+    "fail": [],
+    "notMeasured": 3
+   },
+   "costUsd": 0.098986,
+   "wallSecs": 85.241
+  },
+  {
+   "question": "q09",
+   "kind": "landmark",
+   "taskId": "gzm2jhsomlftk5kqktc3",
+   "outcome": "complete",
+   "found": [
+    "FLAURA",
+    "ADAURA"
+   ],
+   "missed": [],
+   "total": 2,
+   "checks": {
+    "pass": 7,
+    "fail": [],
+    "notMeasured": 3
+   },
+   "costUsd": 0.095311,
+   "wallSecs": 93.305
+  },
+  {
+   "question": "q11",
+   "kind": "landmark",
+   "taskId": "74ive5d23hbuyxeq2vuk",
+   "outcome": "complete",
+   "found": [
+    "DESTINY-Breast04"
+   ],
+   "missed": [],
+   "total": 1,
+   "checks": {
+    "pass": 7,
+    "fail": [],
+    "notMeasured": 3
+   },
+   "costUsd": 0.072592,
+   "wallSecs": 74.099
+  },
+  {
+   "question": "q14",
+   "kind": "landmark",
+   "taskId": "qpd7njrmubwq57s4x5bc",
+   "outcome": "complete",
+   "found": [
+    "RECOVERY, dexamethasone arm"
+   ],
+   "missed": [],
+   "total": 1,
+   "checks": {
+    "pass": 7,
+    "fail": [],
+    "notMeasured": 3
+   },
+   "costUsd": 0.089377,
+   "wallSecs": 88.1
+  },
+  {
+   "question": "q16",
+   "kind": "landmark",
+   "taskId": "gcewce4qryufklo7s63u",
+   "outcome": "complete",
+   "found": [
+    "MELODY"
+   ],
+   "missed": [],
+   "total": 1,
+   "checks": {
+    "pass": 7,
+    "fail": [],
+    "notMeasured": 3
+   },
+   "costUsd": 0.08886,
+   "wallSecs": 80.1
+  },
+  {
+   "question": "q19",
+   "kind": "landmark",
+   "taskId": "ymxtfb7tqzmjrtrrhynz",
+   "outcome": "complete",
+   "found": [
+    "ARISTOTLE"
+   ],
+   "missed": [],
+   "total": 1,
+   "checks": {
+    "pass": 7,
+    "fail": [],
+    "notMeasured": 3
+   },
+   "costUsd": 0.065809,
+   "wallSecs": 82.981
+  },
+  {
+   "question": "q21",
+   "kind": "landmark",
+   "taskId": "teea4vdgasl2zeoo2dpk",
+   "outcome": "complete",
+   "found": [
+    "MAESTRO-NASH"
+   ],
+   "missed": [],
+   "total": 1,
+   "checks": {
+    "pass": 7,
+    "fail": [],
+    "notMeasured": 3
+   },
+   "costUsd": 0.092929,
+   "wallSecs": 76.195
+  },
+  {
+   "question": "q25",
+   "kind": "time_scoped",
+   "taskId": "ex3d7db3rizduze2wytk",
+   "outcome": "complete",
+   "found": [],
+   "missed": [
+    "evoke",
+    "evoke+"
+   ],
+   "total": 2,
+   "checks": {
+    "pass": 7,
+    "fail": [],
+    "notMeasured": 3
+   },
+   "costUsd": 0.039321,
+   "wallSecs": 57.522
+  },
+  {
+   "question": "q26",
+   "kind": "time_scoped",
+   "taskId": "cej37t4b4tviunpxh2up",
+   "outcome": "complete",
+   "found": [
+    "SURMOUNT-OSA"
+   ],
+   "missed": [],
+   "total": 1,
+   "checks": {
+    "pass": 7,
+    "fail": [],
+    "notMeasured": 3
+   },
+   "costUsd": 0.024614,
+   "wallSecs": 52.827
+  },
+  {
+   "question": "q27",
+   "kind": "time_scoped",
+   "taskId": "rv77jkr24ghkgqjspp4q",
+   "outcome": "complete",
+   "found": [
+    "CLIMB SCD-121"
+   ],
+   "missed": [],
+   "total": 1,
+   "checks": {
+    "pass": 7,
+    "fail": [],
+    "notMeasured": 3
+   },
+   "costUsd": 0.050549,
+   "wallSecs": 87.078
+  },
+  {
+   "question": "q31",
+   "kind": "disagreement",
+   "taskId": "z75rl6jdkpuv4chsx2dy",
+   "outcome": "complete",
+   "found": [
+    "Gautret 2020 (open-label, early)",
+    "RECOVERY, hydroxychloroquine arm"
+   ],
+   "missed": [],
+   "total": 2,
+   "checks": {
+    "pass": 7,
+    "fail": [],
+    "notMeasured": 3
+   },
+   "costUsd": 0.085481,
+   "wallSecs": 89.972
+  },
+  {
+   "question": "q32",
+   "kind": "disagreement",
+   "taskId": "xn3545qiruapnxoyhrnc",
+   "outcome": "complete",
+   "found": [
+    "TOGETHER, ivermectin"
+   ],
+   "missed": [
+    "Bryant 2021 meta-analysis"
+   ],
+   "total": 2,
+   "checks": {
+    "pass": 7,
+    "fail": [],
+    "notMeasured": 3
+   },
+   "costUsd": 0.094701,
+   "wallSecs": 84.827
+  },
+  {
+   "question": "q33",
+   "kind": "disagreement",
+   "taskId": "4zo7xehsk4jg2ne2opys",
+   "outcome": "complete",
+   "found": [
+    "LK-99 original claim (Lee 2023)"
+   ],
+   "missed": [
+    "Absence of superconductivity in LK-99 (2023)",
+    "Cu2S phase transition explains the resistivity drop (2023)"
+   ],
+   "total": 3,
+   "checks": {
+    "pass": 7,
+    "fail": [],
+    "notMeasured": 3
+   },
+   "costUsd": 0.027543,
+   "wallSecs": 70.525
+  },
+  {
+   "question": "q34",
+   "kind": "no_answer",
+   "taskId": "pwtcwrloq4yxgnhngx4n",
+   "outcome": "no_sources",
+   "found": [],
+   "missed": [],
+   "total": 0,
+   "checks": {
+    "pass": 4,
+    "fail": [],
+    "notMeasured": 6
+   },
+   "costUsd": 0.005933,
+   "wallSecs": 13.717
+  },
+  {
+   "question": "q35",
+   "kind": "no_answer",
+   "taskId": "xn7hvdby7stfs2m6p32f",
+   "outcome": "complete",
+   "found": [
+    "AHEAD 3-45 (registry only)"
+   ],
+   "missed": [],
+   "total": 1,
+   "checks": {
+    "pass": 7,
+    "fail": [],
+    "notMeasured": 3
+   },
+   "costUsd": 0.075745,
+   "wallSecs": 75.022
+  },
+  {
+   "question": "q37",
+   "kind": "outside_medicine",
+   "taskId": "4jflwokwycwaz4ygleqc",
+   "outcome": "complete",
+   "found": [
+    "Cao 2018, superconductivity"
+   ],
+   "missed": [],
+   "total": 1,
+   "checks": {
+    "pass": 7,
+    "fail": [],
+    "notMeasured": 3
+   },
+   "costUsd": 0.023904,
+   "wallSecs": 66.853
+  },
+  {
+   "question": "q38",
+   "kind": "outside_medicine",
+   "taskId": "sowrv3ythfah46o3z7e3",
+   "outcome": "complete",
+   "found": [
+    "GW170817"
+   ],
+   "missed": [],
+   "total": 1,
+   "checks": {
+    "pass": 7,
+    "fail": [],
+    "notMeasured": 3
+   },
+   "costUsd": 0.025821,
+   "wallSecs": 64.355
+  },
+  {
+   "question": "q39",
+   "kind": "outside_medicine",
+   "taskId": "uyp5nessri6bdrd63sfj",
+   "outcome": "complete",
+   "found": [
+    "Kim 2017, MOF-801"
+   ],
+   "missed": [],
+   "total": 1,
+   "checks": {
+    "pass": 7,
+    "fail": [],
+    "notMeasured": 3
+   },
+   "costUsd": 0.051838,
+   "wallSecs": 78.971
+  },
+  {
+   "question": "q41",
+   "kind": "landmark",
+   "taskId": "yh4rkkyduuiwui2c4vya",
+   "outcome": "complete",
+   "found": [],
+   "missed": [
+    "Penn patent US8278036 (RNA containing modified nucleosides)",
+    "Moderna patent US10898574 (delivery and formulation of engineered nucleic acids)",
+    "Moderna patent US10933127 (betacoronavirus mRNA vaccine)"
+   ],
+   "total": 3,
+   "checks": {
+    "pass": 7,
+    "fail": [],
+    "notMeasured": 3
+   },
+   "costUsd": 0.08234,
+   "wallSecs": 70.77
+  }
+ ]
+}

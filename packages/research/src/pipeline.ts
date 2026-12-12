@@ -23,13 +23,10 @@ import {
   PLANNER_SYSTEM,
   PLANNER_SYSTEM_STUDIES,
   PLANNER_SYSTEM_STUDY_TITLES,
-  PATENT_SCHEMA,
-  PATENT_SYSTEM,
   TITLE_SCHEMA,
   TITLE_SYSTEM,
   gapPrompt,
   plannerPrompt,
-  patentPrompt,
   plannerSchema,
   titlePrompt,
 } from './prompts.ts';
@@ -103,50 +100,10 @@ export interface ResearchOptions {
    * searched by it (the name searches stay). Unset, on with namedStudies; off when studyTitles is set.
    */
   titleSearch?: boolean;
-  /**
-   * E16: with namedStudies, and only when the plan already searches patents, one small call names up to 3 patents
-   * by title and each title is searched in the patent family. Off unless set.
-   */
-  patentTitles?: boolean;
 }
 
 export const MAX_NAMED_STUDIES = 5;
 export const TITLE_MAX_OUTPUT_TOKENS = 4_000;
-export const MAX_PATENT_TITLES = 3;
-/**
- * Round 1's searches may reach 21 before the patent step stops adding: with the planner, the title and patent calls,
- * the follow-up check, 3 follow-ups and 2 writer attempts, a task stays inside its 30 paid steps.
- */
-export const MAX_ROUND1_WITH_NAMES = 21;
-
-/** E16: the patent call's answer, titles of at least 4 words, no repeats, at most n. */
-export function readPatentTitles(text: string, n: number): string[] {
-  const parsed = z.object({ patents: z.array(z.object({ title: z.string() })) }).safeParse(parseJson(text));
-  const out: string[] = [];
-  for (const p of parsed.success ? parsed.data.patents : []) {
-    const title = clip(p.title, MAX_QUERY_CHARS);
-    if (title.split(/\s+/).length >= 4 && !out.some((o) => normalise(o) === normalise(title))) out.push(title);
-    if (out.length >= n) break;
-  }
-  return out;
-}
-
-/** Optional like the title call: if it fails or is skipped, no patent is searched by title. */
-async function askPatents(ctx: PipelineContext, n: number): Promise<string[]> {
-  const request: ModelRequest = {
-    system: PATENT_SYSTEM,
-    prompt: patentPrompt(clip(ctx.question, 2000)),
-    maxOutputTokens: TITLE_MAX_OUTPUT_TOKENS,
-    responseSchema: PATENT_SCHEMA,
-  };
-  const out = await ctx
-    .runStep({ key: 'patents-1-00', kind: 'model', worstCaseUsd: ctx.model.worstCaseUsd(request), optional: true, run: (signal) => generate(ctx, request, signal) })
-    .catch((e: unknown) => {
-      if (e instanceof ProviderFailure) return undefined;
-      throw e;
-    });
-  return out?.status === 'done' ? readPatentTitles(out.value.text, n) : [];
-}
 
 /** E15c: the title call's answer, kept for names that were asked about and titles of at least 4 words. */
 export function readTitles(text: string, names: string[]): Map<string, string> {
@@ -461,6 +418,11 @@ export interface RetrievalOutput {
   namedStudies: NamedStudy[];
   /** Item 20(c): when retrieval ended. */
   searchedAt: string;
+  /**
+   * Item 22: every round-1 search ran (none failed or skipped) and selection kept nothing usable. The task ends
+   * no_evidence with a report written by code; no writer call, no round 2.
+   */
+  noEvidence?: true;
 }
 
 export const MAX_NAMED_STUDY_TRAIL = 8;
@@ -537,7 +499,6 @@ export async function research(ctx: PipelineContext, opts: ResearchOptions = {})
   if (opts.families === 'code') plan = fixFamilies(plan, allowed);
   if (opts.namedStudies) {
     let studies = readStudies(planned.value.text);
-    const plansPatents = plan.searches.some((s) => s.family === 'patents');
     const ordinary = ctx.followUpArm === 'control' ? ordinaryQueries(ctx.question, plan) : undefined;
     // E15c: the control arm asks for titles too, so both arms make the same calls and the same number of searches.
     const titleSearch = opts.titleSearch && studies.length > 0 && allowed.includes('papers');
@@ -561,17 +522,6 @@ export async function research(ctx: PipelineContext, opts: ResearchOptions = {})
           ordinary
             ? { subQuestionId: '', family: 'papers', query: ordinary('papers') }
             : { subQuestionId: '', family: 'papers', query: st.title, study: { name: st.name, title: st.title } },
-        );
-      }
-    }
-    // E16: patents by title, only when the plan already searches patents and round 1 leaves room for them.
-    const patentRoom = Math.min(MAX_PATENT_TITLES, MAX_ROUND1_WITH_NAMES - plan.searches.length);
-    if (opts.patentTitles && plansPatents && allowed.includes('patents') && patentRoom > 0) {
-      for (const title of await askPatents(ctx, patentRoom)) {
-        plan.searches.push(
-          ordinary
-            ? { subQuestionId: '', family: 'patents', query: ordinary('patents') }
-            : { subQuestionId: '', family: 'patents', query: title, study: { name: title, title } },
         );
       }
     }
@@ -614,10 +564,26 @@ export async function research(ctx: PipelineContext, opts: ResearchOptions = {})
     }),
     'select-1-00',
   );
+  const trail = (searches: SearchRecord[], gapCheck?: GapCheck) =>
+    namedStudyTrail({
+      studies: (plan.studies ?? []).map((st) => ({
+        name: st.name,
+        ...(st.title ? { title: st.title } : {}),
+        searchIds: plan.searches.flatMap((s, i) => (s.study?.name === st.name ? [round1[i]!.record.id] : [])),
+      })),
+      ...(gapCheck ? { gapCheck } : {}),
+      searches,
+      sources: selection.sources,
+    });
   if (!selection.sources.length) {
-    // Nothing held: a search skipped for the step limit or the cap is the reason, else every search was empty.
+    // Item 22. Nothing held. A skipped search (cap, step limit) or a failed one may have held the evidence, so the
+    // task fails; only when every search ran and came back with nothing usable is "nothing found" the result.
     const skip = round1.find((r) => r.skipped)?.skipped;
-    throw skip ? stopFor(skip, 'select-1-00') : new PipelineStop('no_sources', 'select-1-00');
+    if (skip) throw stopFor(skip, 'select-1-00');
+    const failed = round1.filter((r) => r.record.status === 'failed').length;
+    if (failed) throw new PipelineStop('provider_error', 'select-1-00', `${failed} of ${round1.length} searches failed.`);
+    const searches = round1.map((r) => r.record);
+    return { plan, searches, responses, selection, skipped: false, noEvidence: true, namedStudies: trail(searches), searchedAt: new Date().toISOString() };
   }
 
   // Round 2: follow the named study (arm 'on'), or the same number of plain searches (arm 'control').
@@ -711,13 +677,7 @@ export async function research(ctx: PipelineContext, opts: ResearchOptions = {})
   const searches = [...round1, ...round2].map((r) => r.record);
   // Passages are held here, so any skip (wrap-up at 80%, the cap, the step limit) means a partial report.
   const skipped = searches.some((s) => s.status === 'skipped_budget') || (ctx.followUpArm !== 'off' && !gapCheck);
-  const studySearches = (plan.studies ?? []).map((st) => ({
-    name: st.name,
-    ...(st.title ? { title: st.title } : {}),
-    searchIds: plan.searches.flatMap((s, i) => (s.study?.name === st.name ? [round1[i]!.record.id] : [])),
-  }));
-  const namedStudies = namedStudyTrail({ studies: studySearches, ...(gapCheck ? { gapCheck } : {}), searches, sources: selection.sources });
-  const out: RetrievalOutput = { plan, searches, responses, selection, skipped, namedStudies, searchedAt: new Date().toISOString() };
+  const out: RetrievalOutput = { plan, searches, responses, selection, skipped, namedStudies: trail(searches, gapCheck), searchedAt: new Date().toISOString() };
   if (gapCheck) out.gapCheck = gapCheck;
   return out;
 }
@@ -733,6 +693,8 @@ export interface PipelineArms {
 /** The whole task: research, then write, check and render. */
 export async function runPipeline(ctx: PipelineContext, arms: PipelineArms = {}): Promise<PipelineResult> {
   const r = await (arms.retrieve ?? research)(ctx);
+  // Item 22: until the code-written "nothing found" report is in writeReport, the task keeps today's end state.
+  if (r.noEvidence) throw new PipelineStop('no_sources', 'select-1-00');
   const notMentioned = r.selection.entities.filter((e) => !e.mentioned).map((e) => e.name);
   return writeReport(ctx, { question: ctx.question, sources: r.selection.sources, notMentioned, partial: r.skipped, searches: r.searches, searchedAt: r.searchedAt, namedStudies: r.namedStudies }, arms.writer ?? ctx.model);
 }

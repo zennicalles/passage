@@ -40,6 +40,22 @@ describe('each check fails when its rule is broken', () => {
     t.report!.markdown = t.report!.markdown.replace('[P1](https://clinicaltrials.gov/study/NCT03574597)', '[P1](https://example.com/x)');
     expect(statusOf(checkTask({ task: t }), 'links_in_markdown')).toBe('fail');
   });
+  it('passes a link the renderer percent-encoded, and parts by kind that each round up (seen on the deployed run)', () => {
+    const t = clone(completedTask);
+    const src = t.sources!.find((x) => x.passages.some((p) => p.id === 'P1'))!;
+    src.url = 'https://www.thelancet.com/journals/lanhae/article/PIIS2352-3026(23)00372-1/fulltext';
+    t.report!.markdown = t.report!.markdown.replace('[P1](https://clinicaltrials.gov/study/NCT03574597)', '[P1](https://www.thelancet.com/journals/lanhae/article/PIIS2352-3026%2823%2900372-1/fulltext)');
+    expect(statusOf(checkTask({ task: t }), 'links_in_markdown')).toBe('pass');
+    const c = clone(completedTask);
+    const total = c.cost.spentUsd + c.cost.possiblyChargedUsd;
+    const k = c.cost.byKind as Record<string, number>;
+    const keys = Object.keys(k);
+    for (const key of keys) k[key] = 0;
+    k[keys[0]!] = total + 1e-6; // one millionth over: what 6-decimal rounding of three parts can give
+    expect(statusOf(checkTask({ task: c }), 'cost_adds_up')).toBe('pass');
+    k[keys[0]!] = total + 1e-4;
+    expect(statusOf(checkTask({ task: c }), 'cost_adds_up')).toBe('fail');
+  });
   it('a family that does not match its dataset', () => {
     const t = clone(completedTask);
     t.sources![0]!.family = 'web';

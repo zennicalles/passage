@@ -38,7 +38,7 @@ trial account). Run 0 below used Gemini (`gemini-3.8-flash`), which is no longer
 | planner naming studies | `85191645b0ff` | E12 arm |
 | planner naming studies with paper titles | `a6ac7aa2d664` | E15 arm (not kept) |
 | named studies' paper titles, separate call | `6c7e8a0a7470` | E15c (measured as `TITLE_SYSTEM` in `runs/e15b/replay.ts`, same text and schema); product from 12 Dec |
-| named patents by title | `f9d184f2586a` | E16 arm |
+| named patents by title | `f9d184f2586a` | E16 arm (not kept; code in 12c798b, removed after) |
 | loop (E10 arms B and C) | `be58e9c97471` | E10 arms |
 
 ## Planned (rules fixed before running; list and order decided 12 Dec)
@@ -59,6 +59,28 @@ steps (planner, title call, patent call, round 1, follow-up check, 3 follow-ups,
   repeat. Other questions cannot change: no patent search is planned for them, so the step never runs (checked in
   the saved runs: only Q4's 5 runs searched patents). Report the extra searches per task.
 - Budget: up to $0.60 Valyu.
+
+**E17. The trial's own paper, read in full (rule fixed 13 Dec, before any fetch).** Valyu's Contents call on a
+PubMed URL returns the paper's full text from Valyu's own PubMed index; a price check (13 Dec, 3 URLs, $0.00125
+charged) found $0.00125 per paper read, with failed URLs free (an NEJM page and a doi.org link both failed). So:
+for each held paper linked to a trial (`trialNctId`) that has a PubMed link, at most 3 per task in source order,
+read the full text (response length "medium", 50,000 characters, same price) and add passages to that same source:
+- cut into paragraphs of about 600 to 1,000 characters; keep only the abstract and Results paragraphs;
+- at most 6 per paper, chosen first for numbers (percentages, hazard ratios, confidence intervals, "n of N"), then
+  kept in their order in the paper, with new passage ids after the existing ones;
+- only the kept passages are stored in the run folders, never the whole fetched text.
+Data: the saved E10 arm A runs of Q1, Q2, Q5 and Q7 (3 repeats each), so retrieval is identical across arms. The
+writer's side measures it (old against new, its rule written before it runs): trial-row result cells citing the
+trial's own source, numbers not found, trial flags, then the evals' judge. Kept only if that measure says so; it
+would go into the product as a step after round 2, through the Valyu client. Budget: under $0.05 Valyu (36 reads
+at most), charged to the Contents test budget.
+
+E17, first measure (13 Dec): not a test yet. None of the 36 added passages reached the writer: the prompts were
+already at 83k to 86k of the 90,000-character limit, and the writer's input is trimmed from the last passages of each
+source, which is where the new ones sat. The writing side will keep a trial's own passages first when trimming, then
+rerun the same 8 runs (the passages are kept in `runs/e17/`, so nothing is read again). Seen on the way: the paper
+linked to a trial that we hold is usually a secondary analysis (a kidney subgroup, a mortality re-adjudication), not
+the trial's main paper; only 5 of the 13 papers read came back as full text.
 
 Ordered cheapest first. Each gates the next where it says so. Every model experiment runs on the saved evidence
 for the 11 ($0 Valyu) unless it says otherwise. The model is Claude Haiku 5.5; thinking effort is set per step in E7; no other
@@ -261,6 +283,29 @@ two paragraphs later; Q1's headline numbers are cited to an editorial and a comm
   addition, not an experiment.
 
 ## Finished
+
+### E16: named-study search reaches patents, by title (13 Dec). Verdict: NOT KEPT
+
+Rule as fixed in "Planned" (E16). Code at 12c798b; runs in `runs/e16/` (script `run.ts`): per question and repeat,
+the pinned product's retrieval, then the patent arm on the same plan, title call and round-1 searches.
+
+| | Q4 key records (of 3) r1 | r2 | q41 patents held (of 3) r1 | r2 |
+|---|---|---|---|---|
+| Pinned product | 0 | 1 | 0 | 0 |
+| With patents by title | 0 | 1 | 0 | 0 |
+
+- No gain, so not kept: the code is removed again; nothing in the product changes.
+- Q4: the patent call named no patent in either repeat (the model was not sure of any title), so the arm did
+  nothing there.
+- q41: one title per repeat, both wrong. "Immunogenic compositions and methods" and "Nucleoside-modified RNA for
+  inhibiting antiviral response" are not the title of Penn's US8278036 ("RNA containing modified nucleosides and
+  methods of use thereof", which a search for that exact title returns first). The title searches added Penn
+  patents on other subjects.
+- Why q41 misses even without the arm: each patent search returns 3 results, and the plan's patent queries came back
+  with later Penn patents (US 11485972 to 12751920), never US8278036 nor Moderna's two. The evals' deployed run held
+  Moderna's two; its queries are not in these runs, so why it differs is not known. A lever worth testing is depth
+  (more results per patent search), not names; it belongs to the depth-against-yield experiment.
+- Cost: Valyu $0.23, model $0.03.
 
 ### Which numbers measured which half of named-study search (noted 12 Dec)
 

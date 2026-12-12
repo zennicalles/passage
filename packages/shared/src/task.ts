@@ -194,7 +194,7 @@ export const TaskView = TaskViewFields.superRefine((t, ctx) => {
   if (final && t.pollAfterMs !== 0) problem('a final task has pollAfterMs 0');
   if (!final && t.pollAfterMs === 0) problem('a task still running has pollAfterMs above 0');
   if (t.status === 'completed') {
-    if (!CompletedReason.safeParse(t.outcome).success) problem('a completed task has outcome complete or complete_partial');
+    if (!CompletedReason.safeParse(t.outcome).success) problem('a completed task has outcome complete, complete_partial or no_evidence');
     if (!t.report || !t.sources) problem('a completed task has a report and sources');
   } else if (t.report || t.sources) {
     problem('only a completed task has a report and sources');

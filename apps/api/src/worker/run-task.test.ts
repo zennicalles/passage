@@ -4,7 +4,7 @@ import { Firestore } from '@google-cloud/firestore';
 import { afterEach, describe, expect, it } from 'vitest';
 import { Crash, createPacer, createValyuClient, faultOnce, type Clock, type Faults } from '@research-service/providers';
 import { createScriptedModel, startFakeValyu, type FakeValyu, type ScriptedModel } from '@research-service/providers/testing';
-import { ProviderFailure, TaskView, type RunPipeline, type TaskOptions } from '@research-service/shared';
+import { PipelineStop, ProviderFailure, TaskView, type RunPipeline, type TaskOptions } from '@research-service/shared';
 import { dayOf } from '../store/ids.ts';
 import { DEFAULT_STORE_CONFIG, createStore } from '../store/store.ts';
 import { runTask, writerReserveUsd, type WorkerDeps } from './run-task.ts';
@@ -23,7 +23,7 @@ afterEach(async () => {
   fakes = [];
 });
 
-async function setup(opts: { maxRuntimeMs?: number; taskCapUsd?: number; model?: ScriptedModel; faults?: Faults; pipeline?: RunPipeline; options?: TaskOptions } = {}) {
+async function setup(opts: { heartbeatMs?: number; maxRuntimeMs?: number; taskCapUsd?: number; model?: ScriptedModel; faults?: Faults; pipeline?: RunPipeline; options?: TaskOptions } = {}) {
   const time = { t: T0 };
   const clock: Clock = { now: () => time.t, sleep: async () => {} };
   const db = new Firestore({ projectId: `test-${randomUUID()}`, ignoreUndefinedProperties: true });
@@ -46,7 +46,7 @@ async function setup(opts: { maxRuntimeMs?: number; taskCapUsd?: number; model?:
     model,
     runPipeline: opts.pipeline ?? stubPipeline,
     limits,
-    config: { heartbeatMs: 1_000, maxRuntimeMs: opts.maxRuntimeMs ?? 480_000, followUpArm: 'off' },
+    config: { heartbeatMs: opts.heartbeatMs ?? 1_000, maxRuntimeMs: opts.maxRuntimeMs ?? 480_000, followUpArm: 'off' },
     clock,
     ...(opts.faults ? { faults: opts.faults } : {}),
     shutdown: shutdown.signal,
@@ -118,6 +118,33 @@ describe.skipIf(!emulator)('worker runTask', { timeout: 30_000 }, () => {
     expect(view!.cost.byKind.modelUsd).toBeCloseTo(0.0004, 9);
   });
 
+  it('ends a search that found nothing as a completed no_evidence result, not a failure (item 22)', async () => {
+    const pipeline: RunPipeline = async () => ({
+      outcome: 'no_evidence',
+      report: { markdown: 'None of the 2 searches of PubMed returned a result. This means the search found nothing, not that the answer is no.', citationCheck: { cited: 0, resolved: 0 }, numbersNotFound: [] },
+      sources: [],
+      sentences: [],
+      headings: [],
+    });
+    const { store, deps, taskId } = await setup({ pipeline });
+    expect(await runTask(deps, taskId)).toEqual({ status: 200, outcome: 'no_evidence' });
+    const view = await store.getTask(taskId);
+    expect(TaskView.safeParse(view).success).toBe(true);
+    expect(view).toMatchObject({ status: 'completed', outcome: 'no_evidence', sources: [] });
+    expect(view!.error).toBeUndefined();
+  });
+
+  it('adds the pipeline\'s code-written detail to the failure message', async () => {
+    const pipeline: RunPipeline = async () => {
+      throw new PipelineStop('provider_error', 'select-1-00', '3 of 9 searches failed.');
+    };
+    const { store, deps, taskId } = await setup({ pipeline });
+    expect(await runTask(deps, taskId)).toEqual({ status: 200, outcome: 'provider_error' });
+    const view = await store.getTask(taskId);
+    expect(view!.error).toMatchObject({ reason: 'provider_error', retryable: true, step: 'select-1-00' });
+    expect(view!.error!.message).toMatch(/kept failing after several tries\. .*3 of 9 searches failed\.$/);
+  });
+
   it('answers a duplicate delivery after completion with 200 and pays for nothing', async () => {
     const { deps, fake, model, taskId } = await setup();
     await runTask(deps, taskId);
@@ -149,6 +176,44 @@ describe.skipIf(!emulator)('worker runTask', { timeout: 30_000 }, () => {
     const task = await store.readTaskDoc(taskId);
     expect(task?.budget.possiblyChargedUsd).toBeGreaterThan(0);
     expect(fake.calls).toHaveLength(2);
+  });
+
+  it('an attempt does not end while its heartbeat is still writing, so a late heartbeat cannot take the lease back', async () => {
+    // Hold one heartbeat open inside its write, and crash the attempt meanwhile.
+    let entered!: () => void;
+    const inHeartbeat = new Promise<void>((r) => (entered = r));
+    let letGo!: () => void;
+    const held = new Promise<void>((r) => (letGo = r));
+    const faults: Faults = {
+      at: async (seam) => {
+        if (seam === 'onHeartbeat') {
+          entered();
+          await held;
+        }
+      },
+    };
+    let runs = 0;
+    const pipeline: RunPipeline = async (ctx) => {
+      if (runs++ > 0) return stubPipeline(ctx);
+      await inHeartbeat;
+      throw new Crash('afterPaidCall', 'write-1-00');
+    };
+    const { deps, time, taskId } = await setup({ faults, pipeline, heartbeatMs: 20 });
+    let ended = false;
+    const attempt = runTask(deps, taskId).then(
+      () => (ended = true),
+      (e: unknown) => {
+        ended = true;
+        return e;
+      },
+    );
+    await inHeartbeat;
+    await new Promise((r) => setTimeout(r, 100));
+    expect(ended).toBe(false);
+    letGo();
+    expect(await attempt).toBeInstanceOf(Crash);
+    time.t += LEASE_MS + 1;
+    expect(await runTask(deps, taskId)).toEqual({ status: 200, outcome: 'complete' });
   });
 
   it('after a hard kill mid-task, waits out the lease, then finishes without paying twice for finished steps', async () => {

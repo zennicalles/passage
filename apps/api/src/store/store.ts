@@ -101,12 +101,16 @@ export interface Fail {
   reason: FailedReason;
   step?: string;
   cause?: StoredFailure;
+  /** A code-written sentence from the pipeline, added after the reason's fixed message. */
+  detail?: string;
   computeUsd: number;
   activeMsDelta: number;
 }
 
-export function taskError(reason: FailedReason, simulated: boolean, step?: string, provider?: 'valyu' | 'model'): TaskError {
-  const { message, retryable } = FAILURE_MESSAGES[reason];
+export function taskError(reason: FailedReason, simulated: boolean, step?: string, provider?: 'valyu' | 'model', detail?: string): TaskError {
+  const fixed = FAILURE_MESSAGES[reason];
+  const message = detail ? `${fixed.message} ${detail}` : fixed.message;
+  const retryable = fixed.retryable;
   return {
     reason,
     message: simulated ? `${SIMULATED_PREFIX}${message}` : message,
@@ -164,7 +168,7 @@ export function createStore(db: Firestore, config: StoreConfig) {
     const update: Partial<TaskDoc> = {
       status: 'failed',
       outcome: fail.reason,
-      error: taskError(fail.reason, task.simulated === true, fail.step, fail.cause?.provider),
+      error: taskError(fail.reason, task.simulated === true, fail.step, fail.cause?.provider, fail.detail),
       finishedAt: nowTs,
       version: task.version + 1,
       budget,
@@ -334,6 +338,8 @@ export function createStore(db: Firestore, config: StoreConfig) {
     async heartbeat(taskId: string, generation: number, activeMsDelta: number): Promise<{ activeMs: number }> {
       return withTaskLock(taskId, () => transaction(db, taskId, async (tx) => {
         const task = await readOwned(tx, taskId, generation);
+        // A released lease stays released: a late heartbeat must not take it back from the next delivery.
+        if (task.lease.expiresAt === null) throw new LeaseLost(taskId);
         const activeMs = task.activeMs + activeMsDelta;
         tx.update(taskRef(taskId), { 'lease.expiresAt': Timestamp.fromMillis(now() + config.leaseMs), activeMs });
         return { activeMs };

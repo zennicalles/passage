@@ -30,6 +30,9 @@ export function EvidenceTable({ task, openSourceId, onOpen }: {
   const shown = all ? rows : rows.slice(0, COLLAPSED);
   const trials = rows.filter((r) => r.source.card.kind === 'trial').length;
   const anyNone = rows.some((r) => r.results?.kind === 'none');
+  // Contract item 20d: sentences that name a trial but cite neither its record nor a paper linked to it.
+  const flagsByNct = new Map<string, number>();
+  for (const f of task.report?.trialFlags ?? []) flagsByNct.set(f.nctId, (flagsByNct.get(f.nctId) ?? 0) + 1);
 
   return (
     <section aria-labelledby="evidence-table" className="space-y-2">
@@ -72,6 +75,12 @@ export function EvidenceTable({ task, openSourceId, onOpen }: {
                       {row.name}
                     </button>
                     {row.detail && <span className="mt-0.5 block truncate font-mono text-[0.6875rem] text-muted">{row.detail}</span>}
+                    {row.source.card.kind === 'trial' && flagsByNct.get(row.source.card.nctId) ? (
+                      <span data-trial-flag className="mt-1 block text-xs text-warn">
+                        ⚠ Named in {flagsByNct.get(row.source.card.nctId)} sentence{flagsByNct.get(row.source.card.nctId) === 1 ? '' : 's'} that
+                        cite neither its record nor a paper linked to it (see Checked by code)
+                      </span>
+                    ) : null}
                     {row.reportedIn.length > 0 && (
                       <ul aria-label={`Reported in, for ${row.name}`} className="mt-1.5 space-y-1 border-l border-rule pl-2">
                         {row.reportedIn.map((r) => (

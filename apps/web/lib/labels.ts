@@ -19,6 +19,7 @@ export const STAGES: { stage: Stage; label: string }[] = [
 export const STOP_REASON_LABEL: Record<StopReason, string> = {
   complete: 'Complete',
   complete_partial: 'Completed, stopped early',
+  no_evidence: 'Nothing found',
   no_sources: 'No usable sources',
   provider_error: 'A provider kept failing',
   provider_rejected: 'A provider refused the request',

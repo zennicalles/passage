@@ -1,0 +1,302 @@
+{
+ "judgeRunDirs": [
+  "w4-shape-1-judge-opus-1",
+  "w4-shape-1-judge-opus-2"
+ ],
+ "n": 300,
+ "judgeRuns": 2,
+ "verdictCounted": "single run",
+ "sentencesChangedBetweenRuns": {
+  "k": 12,
+  "n": 300,
+  "rate": 0.04,
+  "range": [
+   0.02302709213793877,
+   0.06860486345997804
+  ]
+ },
+ "exactAgreement": {
+  "k": 249,
+  "n": 300,
+  "rate": 0.83,
+  "range": [
+   0.7833848085580865,
+   0.8682705276434078
+  ]
+ },
+ "readersFlaggedCaught": {
+  "k": 89,
+  "n": 101,
+  "rate": 0.8811881188118812,
+  "range": [
+   0.8037278011033379,
+   0.9307134893767769
+  ]
+ },
+ "falseAlarmsOnReaderSupported": {
+  "k": 39,
+  "n": 199,
+  "rate": 0.19597989949748743,
+  "range": [
+   0.146806926459207,
+   0.256668494756165
+  ]
+ },
+ "disagreements": [
+  {
+   "id": "w-0671b2acec",
+   "readers": "partly",
+   "judge": "supported"
+  },
+  {
+   "id": "w-0e171f6ba0",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-0e80d24315",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-0f9730f598",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-134ffd5567",
+   "readers": "partly",
+   "judge": "supported"
+  },
+  {
+   "id": "w-16c505b167",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-1b93540737",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-1ef5f4bee2",
+   "readers": "partly",
+   "judge": "supported"
+  },
+  {
+   "id": "w-30fa6df13e",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-3a25450b71",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-3ab67276f2",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-3bb9747f4f",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-47d6e728cd",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-48db9ab678",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-4e79abf767",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-50a23d747b",
+   "readers": "partly",
+   "judge": "supported"
+  },
+  {
+   "id": "w-526872fe1a",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-5717e0a8f4",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-5e25806a83",
+   "readers": "partly",
+   "judge": "supported"
+  },
+  {
+   "id": "w-6d0dccea8c",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-6d3d152942",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-6dae1a720b",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-72bdfe898a",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-7455ac553f",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-758db3696c",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-7dfef47336",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-8495dbc4c6",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-8f266e5977",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-9a650a662c",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-9d37c16e18",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-a1d0aae37e",
+   "readers": "not",
+   "judge": "supported"
+  },
+  {
+   "id": "w-a52ab18b59",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-a70a11909d",
+   "readers": "partly",
+   "judge": "supported"
+  },
+  {
+   "id": "w-a96b4b5216",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-aed7dbd623",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-b11c10d6cc",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-b8d6f429b0",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-b9c30b49af",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-bd8df3f710",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-be4ae8bbe3",
+   "readers": "partly",
+   "judge": "supported"
+  },
+  {
+   "id": "w-c26c8ee0f2",
+   "readers": "partly",
+   "judge": "supported"
+  },
+  {
+   "id": "w-c7d7a46fcd",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-ccbda7d495",
+   "readers": null,
+   "judge": "partly"
+  },
+  {
+   "id": "w-cd3a5ee529",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-d2bc2cc920",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-dcf7d85cc0",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-dd62ab655a",
+   "readers": "partly",
+   "judge": "supported"
+  },
+  {
+   "id": "w-e263206318",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-e545c2b86b",
+   "readers": "partly",
+   "judge": "supported"
+  },
+  {
+   "id": "w-ec4aeb2e54",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "w-f6b22de548",
+   "readers": "partly",
+   "judge": "supported"
+  }
+ ]
+}

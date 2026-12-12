@@ -6,10 +6,15 @@ export type TaskStatus = z.infer<typeof TaskStatus>;
 export const Stage = z.enum(['queued', 'planning', 'searching', 'selecting', 'writing', 'checking', 'done']);
 export type Stage = z.infer<typeof Stage>;
 
-/** Why a task ended. The first two end `completed`; every other one ends `failed`. */
+/**
+ * Why a task ended. The first three end `completed`; every other one ends `failed`. `no_evidence` (item 22): every
+ * search ran and nothing found names the question's subject, a result in its own right. `no_sources` is no longer
+ * produced; it is kept so tasks stored before item 22 still read.
+ */
 export const StopReason = z.enum([
   'complete',
   'complete_partial',
+  'no_evidence',
   'no_sources',
   'provider_error',
   'provider_rejected',
@@ -23,9 +28,9 @@ export const StopReason = z.enum([
 ]);
 export type StopReason = z.infer<typeof StopReason>;
 
-export const CompletedReason = StopReason.extract(['complete', 'complete_partial']);
+export const CompletedReason = StopReason.extract(['complete', 'complete_partial', 'no_evidence']);
 export type CompletedReason = z.infer<typeof CompletedReason>;
-export const FailedReason = StopReason.exclude(['complete', 'complete_partial']);
+export const FailedReason = StopReason.exclude(['complete', 'complete_partial', 'no_evidence']);
 export type FailedReason = z.infer<typeof FailedReason>;
 
 /** The failures a caller may ask the server to simulate (only when the server allows it). */

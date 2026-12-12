@@ -15,6 +15,7 @@ import {
   type StoredFailure,
 } from '@research-service/providers';
 import {
+  PipelineStop,
   ProviderFailure,
   type FailedReason,
   type ModelClient,
@@ -142,7 +143,7 @@ export async function runTask(deps: WorkerDeps, taskId: string): Promise<RunAnsw
   const computeUsd = () => ((clock.now() - started + startupMs) / 1000) * COMPUTE_USD_PER_SECOND;
 
   /** Ends the task as failed. If the lease was lost meanwhile, the task is someone else's now: hand it back. */
-  const finishFailed = async (reason: FailedReason, extra: { step?: string; cause?: StoredFailure } = {}): Promise<RunAnswer> => {
+  const finishFailed = async (reason: FailedReason, extra: { step?: string; cause?: StoredFailure; detail?: string } = {}): Promise<RunAnswer> => {
     try {
       await store.fail(taskId, generation, { reason, ...extra, computeUsd: computeUsd(), activeMsDelta: takeActiveMs() });
       return { status: 200, outcome: reason };
@@ -172,8 +173,12 @@ export async function runTask(deps: WorkerDeps, taskId: string): Promise<RunAnsw
     if (!abort.signal.aborted) abort.abort(new Interrupted(why));
   };
   const runtimeTimer = setTimeout(() => stop('runtime_cap'), Math.max(0, config.maxRuntimeMs - task.activeMs));
+  // The heartbeat in flight, if any. An attempt never returns, releases or crashes while one is still writing:
+  // a heartbeat that landed after the release (or after a crash, in tests) would take the lease back.
+  let beat: Promise<void> | undefined;
   const heartbeat = setInterval(() => {
-    void (async () => {
+    if (beat) return; // one at a time: a slow write is not stacked behind by more
+    beat = (async () => {
       try {
         await faults.at('onHeartbeat', taskId);
         await store.heartbeat(taskId, generation, takeActiveMs());
@@ -182,8 +187,14 @@ export async function runTask(deps: WorkerDeps, taskId: string): Promise<RunAnsw
         // A test's crash at the heartbeat kills the whole attempt.
         else if (error instanceof Crash && !abort.signal.aborted) abort.abort(error);
       }
-    })();
+    })().finally(() => {
+      beat = undefined;
+    });
   }, config.heartbeatMs);
+  const stopHeartbeat = async () => {
+    clearInterval(heartbeat);
+    await beat;
+  };
   const onShutdown = () => stop('shutdown');
   deps.shutdown?.addEventListener('abort', onShutdown, { once: true });
   if (deps.shutdown?.aborted) onShutdown();
@@ -218,6 +229,7 @@ export async function runTask(deps: WorkerDeps, taskId: string): Promise<RunAnsw
     const why = abort.signal.aborted && abort.signal.reason instanceof Interrupted ? abort.signal.reason.why : undefined;
     if (why === 'runtime_cap') return finishFailed('timeout');
     if (why === 'shutdown') {
+      await stopHeartbeat();
       await store.release(taskId, generation, takeActiveMs());
       return { status: 503, retryAfterSeconds: 10, outcome: 'shutting_down' };
     }
@@ -225,10 +237,11 @@ export async function runTask(deps: WorkerDeps, taskId: string): Promise<RunAnsw
     const reason = stopReasonOf(error);
     const cause = causeOf(error);
     const step = error instanceof Error && 'step' in error && typeof error.step === 'string' ? error.step : undefined;
-    return finishFailed(reason, { ...(step ? { step } : {}), ...(cause ? { cause } : {}) });
+    const detail = error instanceof PipelineStop ? error.detail : undefined;
+    return finishFailed(reason, { ...(step ? { step } : {}), ...(cause ? { cause } : {}), ...(detail ? { detail } : {}) });
   } finally {
     clearTimeout(runtimeTimer);
-    clearInterval(heartbeat);
+    await stopHeartbeat();
     deps.shutdown?.removeEventListener('abort', onShutdown);
   }
 }

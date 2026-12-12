@@ -78,7 +78,7 @@ export interface WrittenSentence {
 }
 
 export interface PipelineResult {
-  outcome: 'complete' | 'complete_partial';
+  outcome: 'complete' | 'complete_partial' | 'no_evidence';
   /** The rendered report: links, Sources list, checks. `note` is set on complete_partial. */
   report: Report;
   sources: Source[];
@@ -91,11 +91,14 @@ export class PipelineStop extends Error {
   override readonly name = 'PipelineStop';
   readonly reason: FailedReason;
   readonly step: string | undefined;
+  /** One sentence for the user, written by code, added after the reason's fixed message ("3 of 9 searches failed."). */
+  readonly detail: string | undefined;
 
-  constructor(reason: FailedReason, step?: string) {
+  constructor(reason: FailedReason, step?: string, detail?: string) {
     super(`pipeline stopped: ${reason}${step ? ` at ${step}` : ''}`);
     this.reason = reason;
     this.step = step;
+    this.detail = detail;
   }
 }
 
