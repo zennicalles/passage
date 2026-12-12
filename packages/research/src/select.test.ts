@@ -1,6 +1,6 @@
 import { Passage, Source } from '@research-service/shared';
 import { describe, expect, it } from 'vitest';
-import { arxivIdIn, isNamedStudy, isTheStudy, selectSources, statedTrial, tierOf } from './select.ts';
+import { arxivIdIn, closeTitle, isNamedStudy, isTheStudy, plainTitle, selectSources, statedTrial, tierOf, titledAsItsReport } from './select.ts';
 import { searchesFor } from './test-support/fixtures.ts';
 
 const QUESTIONS = {
@@ -271,5 +271,48 @@ describe('E20b: a search that may keep only the named study itself', () => {
     expect(isTheStudy('Anything', 'https://arxiv.org/abs/2307.12008', { name: 'Medusa' })).toBe(false);
     expect(arxivIdIn('arXiv:2307.12008v3')).toBe('2307.12008');
     expect(arxivIdIn('NCT04509973')).toBeUndefined();
+  });
+});
+
+describe('title comparison reads through the provider\'s markup, and near misses still differ', () => {
+  const plain = 'Superconductor Pb10-xCux(PO4)6O showing levitation at room temperature and atmospheric pressure and mechanism';
+  it('the same title matches with LaTeX, inline tags, the spaces left where tags were, and a Unicode minus', () => {
+    // As Valyu returns arXiv 2307.12037 and 2308.06256.
+    expect(closeTitle('Superconductor Pb$_{10-x}$Cu$_x$(PO$_4$)$_6$O showing levitation at room temperature and atmospheric pressure and mechanism', plain)).toBe(true);
+    const puphal = 'Single crystal synthesis, structure, and magnetism of Pb10-xCux(PO4)6O';
+    expect(closeTitle('Single crystal synthesis, structure, and magnetism of Pb10\u2212<i>x</i>Cu<i>x</i>(PO4)6O', puphal)).toBe(true);
+    expect(closeTitle('Single crystal synthesis, structure, and magnetism of Pb10\u2212 x Cu x (PO4)6O', puphal)).toBe(true);
+    expect(plainTitle('Pb$_{10-x}$Cu$_x$(PO$_4$)$_6$O')).toBe('Pb10-xCux(PO4)6O');
+  });
+
+  it('ordinary words are never glued', () => {
+    expect(plainTitle('Semaglutide in Type 2 diabetes: a 3D model with x 10 cells')).toBe('Semaglutide in Type 2 diabetes: a 3D model with x 10 cells');
+    expect(plainTitle('Effect of 12 mg vs 6 mg of Dexamethasone in Adults With COVID-19')).toBe('Effect of 12 mg vs 6 mg of Dexamethasone in Adults With COVID-19');
+  });
+
+  it('two different papers on the same compound do not match', () => {
+    expect(closeTitle('Ferromagnetism and insulating behavior with a logarithmic temperature dependence of resistivity in Pb$_{10-x}$Cu$_x$(PO$_4$)$_6$O', plain)).toBe(false);
+    expect(closeTitle('Single crystal synthesis, structure, and magnetism of Pb10\u2212<i>x</i>Cu<i>x</i>(PO4)6O', 'First order transition in Pb$_{10-x}$Cu$_x$(PO$_4$)$_6$O containing Cu$_2$S')).toBe(false);
+  });
+
+  it('a trial and its extension study do not match', () => {
+    expect(closeTitle('Lecanemab in Early Alzheimer\'s Disease: Long-Term Results of the Open-Label Extension', 'Lecanemab in Early Alzheimer\'s Disease')).toBe(false);
+  });
+
+  it('a paper and a notice about it do not match, even when the title is long enough to pass on words alone', () => {
+    const hoke = 'Reversible photo-induced trap formation in mixed-halide hybrid perovskites for photovoltaics';
+    expect(closeTitle(`Erratum: ${hoke}`, hoke)).toBe(false);
+    expect(closeTitle(`Correction to: ${hoke}`, hoke)).toBe(false);
+    expect(closeTitle(`Addendum: Accurate structure prediction of biomolecular interactions with AlphaFold 3`, 'Accurate structure prediction of biomolecular interactions with AlphaFold 3')).toBe(false);
+    expect(closeTitle(hoke, hoke)).toBe(true);
+  });
+});
+
+describe("a title in the journals' form for a trial's own report", () => {
+  it('names the study in brackets, then a colon and its design', () => {
+    expect(titledAsItsReport('Efficacy and safety of retatrutide in type 2 diabetes (TRANSCEND-T2D-1): a double-blind, randomised, phase 3 trial - The Lancet', 'TRANSCEND-T2D-1')).toBe(true);
+    expect(titledAsItsReport('Semaglutide Effects on Cardiovascular Outcomes in People With Overweight or Obesity (SELECT) rationale and design.', 'SELECT')).toBe(false);
+    expect(titledAsItsReport('EMPEROR-Preserved: A promise fulfilled.', 'EMPEROR-Preserved')).toBe(false);
+    expect(titledAsItsReport('A review of trials (DELIVER): what they show', 'DELIVER')).toBe(false);
   });
 });

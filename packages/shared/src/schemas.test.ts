@@ -56,6 +56,19 @@ describe('evidence data beside the report: tier, named studies, as-of, trial fla
     expect(TaskView.safeParse({ ...completedTask, sources: completedTask.sources!.map((s) => ({ ...s, tier: 'journal_paper' })) }).success).toBe(true);
   });
 
+  it('lets a named study list related sources (reviews, commentary) apart from its own, never empty and never the same', () => {
+    const study = { name: 'SELECT', origin: 'plan', namedIn: [], status: 'not_found', searchIds: ['search-2-00'], sourceIds: [] };
+    expect(TaskView.safeParse(withReport({ namedStudies: [{ ...study, relatedSourceIds: ['S1', 'S2'] }] })).success).toBe(true);
+    // Always one of the report's sources, so the page can link it.
+    expect(TaskView.safeParse(withReport({ namedStudies: [{ ...study, relatedSourceIds: ['S9'] }] })).success).toBe(false);
+    expect(TaskView.safeParse(withReport({ namedStudies: [{ ...study, relatedSourceIds: [] }] })).success).toBe(false);
+    expect(TaskView.safeParse(withReport({ namedStudies: [{ ...study, relatedSourceIds: ['P4'] }] })).success).toBe(false);
+    const own = { ...study, status: 'found_cited', sourceIds: ['S1'] };
+    expect(TaskView.safeParse(withReport({ namedStudies: [{ ...own, relatedSourceIds: ['S2'] }] })).success).toBe(true);
+    expect(TaskView.safeParse(withReport({ namedStudies: [{ ...own, relatedSourceIds: ['S1'] }] })).success).toBe(false);
+    expect(TaskView.safeParse(withReport({ namedStudies: [{ ...study, relatedSourceIds: Array.from({ length: 11 }, () => 'S1') }] })).success).toBe(false);
+  });
+
   it('marks a report written on a fallback (low effort, or the first answer kept), and nothing else', () => {
     expect(TaskView.safeParse(withReport({ writerFallback: 'effort_low' })).success).toBe(true);
     expect(TaskView.safeParse(withReport({ writerFallback: 'first_answer' })).success).toBe(true);
