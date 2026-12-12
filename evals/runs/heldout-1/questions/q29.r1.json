@@ -1,0 +1,386 @@
+{
+ "question": "q29",
+ "arms": {
+  "baseline": {
+   "found": [
+    "COLCOT"
+   ],
+   "missed": [
+    "LoDoCo2",
+    "CLEAR SYNERGY (OASIS 9)"
+   ],
+   "total": 3,
+   "recall": 0.3333333333333333,
+   "costUsd": 0.014375,
+   "secs": 3.81
+  },
+  "off": {
+   "found": [
+    "CLEAR SYNERGY (OASIS 9)"
+   ],
+   "missed": [
+    "COLCOT",
+    "LoDoCo2"
+   ],
+   "total": 3,
+   "recall": 0.3333333333333333,
+   "costUsd": 0.03814800000000001,
+   "secs": 11.503,
+   "requests": [
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    }
+   ]
+  },
+  "on": {
+   "found": [
+    "COLCOT",
+    "LoDoCo2",
+    "CLEAR SYNERGY (OASIS 9)"
+   ],
+   "missed": [],
+   "total": 3,
+   "recall": 1,
+   "costUsd": 0.0682151,
+   "secs": 60.82,
+   "requests": [
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 2,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 2,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 2,
+     "named": true,
+     "extra": true
+    }
+   ]
+  },
+  "control": {
+   "found": [
+    "COLCOT",
+    "LoDoCo2"
+   ],
+   "missed": [
+    "CLEAR SYNERGY (OASIS 9)"
+   ],
+   "total": 3,
+   "recall": 0.6666666666666666,
+   "costUsd": 0.08092690000000001,
+   "secs": 45.071,
+   "requests": [
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 2,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 2,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 2,
+     "named": false,
+     "extra": true
+    }
+   ]
+  },
+  "loop": {
+   "found": [
+    "COLCOT",
+    "LoDoCo2",
+    "CLEAR SYNERGY (OASIS 9)"
+   ],
+   "missed": [],
+   "total": 3,
+   "recall": 1,
+   "costUsd": 0.0627095,
+   "secs": 55.899,
+   "requests": [
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    }
+   ]
+  }
+ },
+ "foundOnlyByFollowUp": [
+  {
+   "question": "q29",
+   "study": "LoDoCo2",
+   "searchedFor": "LoDoCo2",
+   "namedIn": "…spontaneous myocardial infarctions and ischemia-driven revascularizations, without a statistically significant reduction in mortality [[3]]. LoDoCo2 provided evidence supporting colchicine as an adjunct to secondary prevention in chronic coronary disease. However, its open-label run-in period…"
+  }
+ ],
+ "errors": {},
+ "promptHashes": {
+  "planner": "36e402d38d3f",
+  "plannerStudies": "85191645b0ff",
+  "plannerStudyTitles": "a6ac7aa2d664",
+  "gap": "3584440018f1",
+  "studyTitles": "6c7e8a0a7470",
+  "writer": "e7bf480b9140"
+ },
+ "onOrigins": [
+  {
+   "study": "COLCOT",
+   "origins": [
+    "plan",
+    "ordinary"
+   ]
+  },
+  {
+   "study": "LoDoCo2",
+   "origins": [
+    "plan",
+    "follow_up",
+    "ordinary"
+   ]
+  },
+  {
+   "study": "CLEAR SYNERGY (OASIS 9)",
+   "origins": [
+    "plan"
+   ]
+  }
+ ]
+}

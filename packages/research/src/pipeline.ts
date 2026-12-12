@@ -747,8 +747,6 @@ export interface PipelineArms {
 /** The whole task: research, then write, check and render. */
 export async function runPipeline(ctx: PipelineContext, arms: PipelineArms = {}): Promise<PipelineResult> {
   const r = await (arms.retrieve ?? research)(ctx);
-  // Item 22: until the code-written "nothing found" report is in writeReport, the task keeps today's end state.
-  if (r.noEvidence) throw new PipelineStop('no_sources', 'select-1-00');
   const notMentioned = r.selection.entities.filter((e) => !e.mentioned).map((e) => e.name);
-  return writeReport(ctx, { question: ctx.question, sources: r.selection.sources, notMentioned, partial: r.skipped, searches: r.searches, searchedAt: r.searchedAt, namedStudies: r.namedStudies }, arms.writer ?? ctx.model);
+  return writeReport(ctx, { question: ctx.question, sources: r.selection.sources, notMentioned, partial: r.skipped, searches: r.searches, searchedAt: r.searchedAt, namedStudies: r.namedStudies, ...(r.noEvidence ? { noEvidence: true as const } : {}) }, arms.writer ?? ctx.model);
 }

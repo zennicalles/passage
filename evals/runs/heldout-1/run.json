@@ -1,0 +1,42 @@
+{
+ "runId": "heldout-1",
+ "commit": "09da69991bed",
+ "startedAt": "2026-12-12T13:32:10.224Z",
+ "promptHashes": {
+  "planner": "36e402d38d3f",
+  "plannerStudies": "85191645b0ff",
+  "plannerStudyTitles": "a6ac7aa2d664",
+  "gap": "3584440018f1",
+  "studyTitles": "6c7e8a0a7470",
+  "writer": "e7bf480b9140"
+ },
+ "models": {
+  "pipeline": "default"
+ },
+ "capsUsd": {
+  "valyu": 5,
+  "model": 15
+ },
+ "questionIds": [
+  "q02",
+  "q03",
+  "q05",
+  "q06",
+  "q08",
+  "q13",
+  "q22",
+  "q24",
+  "q28",
+  "q29",
+  "q30",
+  "q36",
+  "q40"
+ ],
+ "repeats": 1,
+ "spend": {
+  "liveValyuUsd": 2.366499999999994,
+  "liveModelUsd": 0.0671101,
+  "replayedSearches": 73,
+  "replayedModelCalls": 26
+ }
+}

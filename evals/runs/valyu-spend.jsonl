@@ -109,3 +109,16 @@
 {"at":"2026-12-12T02:37:24.716Z","script":"check-reachable","label":"q41 Penn patent US8278036 (RNA containing modified nucleosides) (all sources)","http":200,"txId":"tx_05c21469-ec7c-4ac1-9c9d-fc7d9e9145e0","costUsd":0.001875,"ms":5338}
 {"at":"2026-12-12T02:37:33.424Z","script":"check-reachable","label":"q41 Moderna patent US10898574 (delivery and formulation of engineered nucleic acids) (all sources)","http":200,"txId":"tx_687d2e20-866f-4bb5-9de0-d1d2cd6e54ef","costUsd":0.00925,"ms":8704}
 {"at":"2026-12-12T02:37:39.989Z","script":"check-reachable","label":"q41 Moderna patent US10933127 (betacoronavirus mRNA vaccine) (all sources)","http":200,"txId":"tx_6d2e2f25-4b3a-4dba-8aed-40c3e5bd9678","costUsd":0.00925,"ms":6563}
+{"at":"2026-12-12T13:34:06.540Z","script":"arms-run","label":"heldout-1 q02","costUsd":0.5592500000000004}
+{"at":"2026-12-12T13:34:17.394Z","script":"arms-run","label":"heldout-1 q06","costUsd":0.5861250000000003}
+{"at":"2026-12-12T13:34:22.777Z","script":"arms-run","label":"heldout-1 q05","costUsd":0.6011875000000004}
+{"at":"2026-12-12T13:34:30.608Z","script":"arms-run","label":"heldout-1 q03","costUsd":0.6550000000000006}
+{"at":"2026-12-12T13:36:46.178Z","script":"arms-run","label":"heldout-1 q22","costUsd":0.689000000000001}
+{"at":"2026-12-12T13:36:48.286Z","script":"arms-run","label":"heldout-1 q13","costUsd":0.704062500000001}
+{"at":"2026-12-12T13:36:49.336Z","script":"arms-run","label":"heldout-1 q24","costUsd":0.6351875000000008}
+{"at":"2026-12-12T13:37:10.944Z","script":"arms-run","label":"heldout-1 q08","costUsd":0.8609375000000002}
+{"at":"2026-12-12T13:39:33.618Z","script":"arms-run","label":"heldout-1 q28","costUsd":0.8409374999999946}
+{"at":"2026-12-12T13:39:37.691Z","script":"arms-run","label":"heldout-1 q36","costUsd":0.7237499999999952}
+{"at":"2026-12-12T13:39:45.395Z","script":"arms-run","label":"heldout-1 q29","costUsd":0.8952499999999946}
+{"at":"2026-12-12T13:39:53.675Z","script":"arms-run","label":"heldout-1 q30","costUsd":0.9086874999999948}
+{"at":"2026-12-12T13:42:03.375Z","script":"arms-run","label":"heldout-1 q40","costUsd":0.2353749999999981}
