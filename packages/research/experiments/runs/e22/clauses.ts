@@ -1,0 +1,78 @@
+/* eslint-disable no-console -- a command-line script: its printed lines are study names, source kinds and titles */
+// E22's free replay (contract item 25): for every named study in the saved tuning runs and the published examples,
+// its own sources under the rule before E21 and E22 against the rule now (`ownSources`), and its related sources.
+// Lists every changed match, each way, and every study whose found / not found changes.
+// Run from packages/research:  node --conditions=source experiments/runs/e22/clauses.ts
+import { globSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import type { NamedStudy, Source } from '@research-service/shared';
+import { ownSources } from '../../../src/pipeline.ts';
+import { arxivIdIn, isRecordOf, isTheStudy, titleNames } from '../../../src/select.ts';
+
+// The saved runs are data, gitignored: read from the checkout named by DATA_ROOT (an app/ folder), else this one.
+const root = process.env.DATA_ROOT ? process.env.DATA_ROOT.replace(/[\\/]*$/, '/') : fileURLToPath(new URL('../../../../../', import.meta.url));
+const files = [
+  ...globSync('evals/runs/tuning-on-1/.private/evidence/*/ledger.json', { cwd: root }),
+  ...globSync('packages/research/experiments/runs/e20/Q*-*.json', { cwd: root }),
+  ...globSync('packages/research/experiments/runs/w7/*/ledger.json', { cwd: root }),
+  ...globSync('apps/web/fake-backend/examples/live/*.json', { cwd: root }),
+  ...globSync('../agents/handoff/examples/q*.json', { cwd: root }).filter((f) => !f.includes('steps')),
+];
+
+// The rule before E21 and E22 (title words without markup clean-up; any source its own search returned whose title
+// names the study), kept here to compare against.
+const oldWords = (t: string) => new Set(t.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 3));
+const oldClose = (a: string, e: string) => {
+  const x = oldWords(a), y = oldWords(e);
+  if (x.size < 3 || y.size < 3) return false;
+  const shared = [...y].filter((w) => x.has(w)).length;
+  return shared >= 0.9 * y.size && shared >= 0.9 * x.size;
+};
+function oldOwn(sources: Source[], name: string, title: string | undefined, searchIds: string[]): Source[] {
+  const ncts = new Set<string>();
+  if (/^NCT\d{8}$/i.test(name.trim())) ncts.add(name.trim().toUpperCase());
+  for (const s of sources) {
+    if (s.card.kind === 'trial' && isRecordOf(s.card, name)) ncts.add(s.card.nctId.toUpperCase());
+    else if (s.trialNctId && titleNames(s.title, name)) ncts.add(s.trialNctId);
+  }
+  return sources.filter(
+    (s) =>
+      isRecordOf(s.card, name) ||
+      oldClose(s.title, title ?? name) ||
+      Boolean(arxivIdIn(name) && isTheStudy(s.title, s.url, { name })) ||
+      Boolean(s.trialNctId && ncts.has(s.trialNctId)) ||
+      (titleNames(s.title, name) && s.foundBy.some((id) => searchIds.includes(id))),
+  );
+}
+
+interface Saved { selection?: { sources: Source[] }; sources?: Source[]; namedStudies?: NamedStudy[]; report?: { namedStudies?: NamedStudy[] } }
+const where = (f: string) => f.replace(/\\/g, '/').split('/').slice(-2).join('/');
+const line = (s: Source) => `${s.card.kind} | ${s.title.slice(0, 110)}`;
+let studies = 0, before = 0, after = 0, related = 0;
+const removed: string[] = [], added: string[] = [], flips: string[] = [];
+for (const f of files) {
+  const run = JSON.parse(readFileSync(root + f, 'utf8')) as Saved;
+  const sources = run.selection?.sources ?? run.sources ?? [];
+  for (const n of run.namedStudies ?? run.report?.namedStudies ?? []) {
+    if (n.status === 'not_searched') continue;
+    studies++;
+    const o = oldOwn(sources, n.name, n.title, n.searchIds);
+    const nw = ownSources(sources, n.name, n.title, n.searchIds);
+    const rel = sources.filter((s) => !nw.includes(s) && titleNames(s.title, n.name) && s.foundBy.some((id) => n.searchIds.includes(id)));
+    before += o.length;
+    after += nw.length;
+    related += rel.length;
+    for (const s of o) if (!nw.includes(s)) removed.push(`${n.name} | ${line(s)}${rel.includes(s) ? '  -> related' : ''}  [${where(f)}]`);
+    for (const s of nw) if (!o.includes(s)) added.push(`${n.name} | ${line(s)}  [${where(f)}]`);
+    if (Boolean(o.length) !== Boolean(nw.length)) flips.push(`${n.name}: ${o.length ? 'found' : 'not found'} -> ${nw.length ? 'found' : 'not found'}${rel.length ? `, ${rel.length} related held` : ''}  [${where(f)}]`);
+  }
+}
+console.log(`${files.length} files, ${studies} searched named studies; own-source matches ${before} -> ${after}; related ${related}`);
+const keepRelated = removed.filter((r) => r.includes('  -> related')).length;
+console.log(`Labels that change: ${flips.length}. Sources that lose own-report standing but keep related standing: ${keepRelated}. Sources that lose both: ${removed.length - keepRelated}. Sources that gain own-report standing: ${added.length}.`);
+console.log(`\nMatches removed (${removed.length}):`);
+for (const r of removed) console.log(`- ${r}`);
+console.log(`\nMatches added (${added.length}):`);
+for (const a of added) console.log(`- ${a}`);
+console.log(`\nStudies whose found / not found changes (${flips.length}):`);
+for (const x of flips) console.log(`- ${x}`);

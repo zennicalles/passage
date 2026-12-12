@@ -1,6 +1,6 @@
 import { Passage, Source } from '@research-service/shared';
 import { describe, expect, it } from 'vitest';
-import { arxivIdIn, isNamedStudy, isTheStudy, selectSources, statedTrial, tierOf } from './select.ts';
+import { arxivIdIn, closeTitle, isNamedStudy, isTheStudy, plainTitle, selectSources, statedTrial, tierOf, titledAsItsReport } from './select.ts';
 import { searchesFor } from './test-support/fixtures.ts';
 
 const QUESTIONS = {
@@ -271,5 +271,71 @@ describe('E20b: a search that may keep only the named study itself', () => {
     expect(isTheStudy('Anything', 'https://arxiv.org/abs/2307.12008', { name: 'Medusa' })).toBe(false);
     expect(arxivIdIn('arXiv:2307.12008v3')).toBe('2307.12008');
     expect(arxivIdIn('NCT04509973')).toBeUndefined();
+  });
+});
+
+describe('title comparison reads through the provider\'s markup, and near misses still differ', () => {
+  const plain = 'Superconductor Pb10-xCux(PO4)6O showing levitation at room temperature and atmospheric pressure and mechanism';
+  it('the same title matches with LaTeX, inline tags, the spaces left where tags were, and a Unicode minus', () => {
+    // As Valyu returns arXiv 2307.12037 and 2308.06256.
+    expect(closeTitle('Superconductor Pb$_{10-x}$Cu$_x$(PO$_4$)$_6$O showing levitation at room temperature and atmospheric pressure and mechanism', plain)).toBe(true);
+    const puphal = 'Single crystal synthesis, structure, and magnetism of Pb10-xCux(PO4)6O';
+    expect(closeTitle('Single crystal synthesis, structure, and magnetism of Pb10\u2212<i>x</i>Cu<i>x</i>(PO4)6O', puphal)).toBe(true);
+    expect(closeTitle('Single crystal synthesis, structure, and magnetism of Pb10\u2212 x Cu x (PO4)6O', puphal)).toBe(true);
+    expect(plainTitle('Pb$_{10-x}$Cu$_x$(PO$_4$)$_6$O')).toBe('Pb10-xCux(PO4)6O');
+  });
+
+  it('ordinary words are never glued', () => {
+    expect(plainTitle('Semaglutide in Type 2 diabetes: a 3D model with x 10 cells')).toBe('Semaglutide in Type 2 diabetes: a 3D model with x 10 cells');
+    expect(plainTitle('Effect of 12 mg vs 6 mg of Dexamethasone in Adults With COVID-19')).toBe('Effect of 12 mg vs 6 mg of Dexamethasone in Adults With COVID-19');
+  });
+
+  it('two different papers on the same compound do not match', () => {
+    expect(closeTitle('Ferromagnetism and insulating behavior with a logarithmic temperature dependence of resistivity in Pb$_{10-x}$Cu$_x$(PO$_4$)$_6$O', plain)).toBe(false);
+    expect(closeTitle('Single crystal synthesis, structure, and magnetism of Pb10\u2212<i>x</i>Cu<i>x</i>(PO4)6O', 'First order transition in Pb$_{10-x}$Cu$_x$(PO$_4$)$_6$O containing Cu$_2$S')).toBe(false);
+  });
+
+  it('a trial and its extension study do not match', () => {
+    expect(closeTitle('Lecanemab in Early Alzheimer\'s Disease: Long-Term Results of the Open-Label Extension', 'Lecanemab in Early Alzheimer\'s Disease')).toBe(false);
+  });
+
+  it('a paper and a notice about it do not match, even when the title is long enough to pass on words alone', () => {
+    const hoke = 'Reversible photo-induced trap formation in mixed-halide hybrid perovskites for photovoltaics';
+    expect(closeTitle(`Erratum: ${hoke}`, hoke)).toBe(false);
+    expect(closeTitle(`Correction to: ${hoke}`, hoke)).toBe(false);
+    expect(closeTitle(`Addendum: Accurate structure prediction of biomolecular interactions with AlphaFold 3`, 'Accurate structure prediction of biomolecular interactions with AlphaFold 3')).toBe(false);
+    expect(closeTitle(hoke, hoke)).toBe(true);
+  });
+});
+
+describe("a title in the journals' forms for a trial's own report", () => {
+  it('accepts the report forms (titles from the tuning runs, and published reports for the forms they lack)', () => {
+    const yes: [string, string][] = [
+      ['Dulaglutide and cardiovascular outcomes in type 2 diabetes (REWIND): a double-blind, randomised placebo-controlled trial.', 'REWIND'],
+      ['Retatrutide in adults with obesity and type 2 diabetes (TRIUMPH-2): a double-blind, parallel-group, randomised, placebo-controlled, phase 3 trial.', 'TRIUMPH-2'],
+      ['Efficacy and safety of retatrutide in type 2 diabetes (TRANSCEND-T2D-1): a double-blind, randomised, phase 3 trial - The Lancet', 'TRANSCEND-T2D-1'],
+      ['Effect of 12 mg vs 6 mg of Dexamethasone on the Number of Days Alive Without Life Support in Adults With COVID-19 and Severe Hypoxemia: The COVID STEROID 2 Randomized Trial', 'COVID STEROID 2 trial'],
+      ['Effect of Continued Weekly Subcutaneous Semaglutide vs Placebo on Weight Loss Maintenance in Adults With Overweight or Obesity: The STEP 4 Randomized Clinical Trial', 'STEP 4'],
+      ['DELIVER: a randomised, double-blind trial of dapagliflozin in heart failure with mildly reduced or preserved ejection fraction', 'DELIVER'],
+      ['Final results of the ODYSSEY OUTCOMES trial', 'ODYSSEY OUTCOMES'],
+    ];
+    for (const [title, name] of yes) expect(titledAsItsReport(title, name), title).toBe(true);
+  });
+
+  it('rejects the forms of a paper about the trial (titles from the tuning runs)', () => {
+    const no: [string, string][] = [
+      ['Amylase, Lipase, and Acute Pancreatitis in People With Type 2 Diabetes Treated With Liraglutide: Results From the LEADER Randomized Trial.', 'LEADER'],
+      ['Cardiovascular event reduction with PCSK9 inhibition among 1578 patients with familial hypercholesterolemia: Results from the SPIRE randomized trials', 'SPIRE'],
+      ['Dapagliflozin in heart failure with preserved and mildly reduced ejection fraction: rationale and design of the DELIVER trial.', 'DELIVER'],
+      ['Baseline Characteristics of Patients With HF With Mildly Reduced and Preserved Ejection Fraction: DELIVER Trial.', 'DELIVER'],
+      ['Effect of Dapagliflozin on Health Status: A Prespecified Analysis of the DELIVER Randomized Clinical Trial', 'DELIVER'],
+      ['Cardiac and Kidney Benefits of Empagliflozin in Heart Failure Across the Spectrum of Kidney Function: Insights From EMPEROR-Reduced.', 'EMPEROR-Reduced'],
+      ['Lessons From LEADER – All-round Leadership', 'LEADER'],
+      ['EMPEROR-Preserved: A promise fulfilled.', 'EMPEROR-Preserved'],
+      ['Semaglutide Effects on Cardiovascular Outcomes in People With Overweight or Obesity (SELECT) rationale and design.', 'SELECT'],
+      ['Dexamethasone 12 mg versus 6 mg for patients with COVID-19 and severe hypoxaemia: a pre-planned, secondary Bayesian analysis of the COVID STEROID 2 trial', 'COVID STEROID 2 trial'],
+      ['A review of trials (DELIVER): what they show', 'DELIVER'],
+    ];
+    for (const [title, name] of no) expect(titledAsItsReport(title, name), title).toBe(false);
   });
 });
