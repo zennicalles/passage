@@ -12,7 +12,7 @@
    "namedIn": [
     "packages/research/experiments/INDEX.md"
    ],
-   "submitted": null,
+   "submitted": "a27dd5dc624d23014d433d78158812a4ee8ef17a",
    "tag": "record/b06fe8f"
   },
   {
@@ -26,7 +26,7 @@
    "namedIn": [
     "evals/src/faults/pipeline-faults.test.ts"
    ],
-   "submitted": null,
+   "submitted": "d1c80d14766f7bea6bb0a8dc0700b047be85fd06",
    "tag": "record/792c078"
   },
   {
@@ -126,7 +126,7 @@
    "namedIn": [
     "infra/deploy.sh"
    ],
-   "submitted": null,
+   "submitted": "4a5576a6efd4c13cd2d3ff12c45be30b95ed84a8",
    "tag": "record/964337d"
   },
   {
@@ -140,7 +140,7 @@
    "namedIn": [
     "packages/research/experiments/INDEX.md"
    ],
-   "submitted": null,
+   "submitted": "ef39507474f5ddff2e3d8848c3d89c916be27bcb",
    "tag": "record/86b64c1"
   },
   {
@@ -154,7 +154,7 @@
    "namedIn": [
     "packages/research/experiments/INDEX.md"
    ],
-   "submitted": null,
+   "submitted": "b67f81687b124ff33f5abceebd8730a976dbc538",
    "tag": "record/146afe9"
   },
   {
@@ -168,7 +168,7 @@
    "namedIn": [
     "packages/research/experiments/INDEX.md"
    ],
-   "submitted": null,
+   "submitted": "92ccf16f036306ed37b9d967cb8b507ea4ee2f68",
    "tag": "record/e8248a0"
   },
   {
@@ -186,7 +186,7 @@
     "evals/runs/deployed-run-1/scaling-inputs.json",
     "packages/research/experiments/INDEX.md"
    ],
-   "submitted": null,
+   "submitted": "bcbdb9337c36e6507ca230b48946cca4b0e48f78",
    "tag": "record/32c75a6"
   },
   {
@@ -200,7 +200,7 @@
    "namedIn": [
     "packages/research/experiments/INDEX.md"
    ],
-   "submitted": null,
+   "submitted": "5eae43cc7c77a90331bf03667a021f47c07481d5",
    "tag": "record/12c798b"
   },
   {
@@ -214,7 +214,7 @@
    "namedIn": [
     "packages/research/experiments/writer/INDEX.md"
    ],
-   "submitted": null,
+   "submitted": "00a6ee80ff3aa803405992f8dda9974a5bb10b74",
    "tag": "record/e391c56"
   },
   {
@@ -230,7 +230,7 @@
     "evals/src/claims.ts",
     "packages/research/experiments/INDEX.md"
    ],
-   "submitted": null,
+   "submitted": "47f8c5eb071adf5bb2ca10612e09a5c8fa7c6dd1",
    "tag": "record/501d63a"
   },
   {
@@ -247,7 +247,7 @@
     "evals/runs/heldout-1/run.json",
     "evals/site/evals.json"
    ],
-   "submitted": null,
+   "submitted": "59e0211d34270a3f5ff903dad153fa7d7f499631",
    "tag": "record/09da699"
   },
   {
@@ -261,7 +261,7 @@
    "namedIn": [
     "packages/research/experiments/INDEX.md"
    ],
-   "submitted": null,
+   "submitted": "e598eca3cc89d07a204b4bb38af95aada88d63ea",
    "tag": "record/b232235"
   },
   {
@@ -276,7 +276,7 @@
     "packages/research/experiments/writer/INDEX.md",
     "packages/research/src/write.ts"
    ],
-   "submitted": null,
+   "submitted": "ef04c043c46171a36e511eaeb36f81a846c251de",
    "tag": "record/2e22d74"
   },
   {
@@ -290,7 +290,7 @@
    "namedIn": [
     "packages/research/experiments/INDEX.md"
    ],
-   "submitted": null,
+   "submitted": "474467c63c40edb063418f8f7d03ea2a26d92f3b",
    "tag": "record/a379a92"
   },
   {
@@ -304,7 +304,7 @@
    "namedIn": [
     "packages/research/experiments/writer/INDEX.md"
    ],
-   "submitted": null,
+   "submitted": "176bd38bb02fcc47769d31e74a4b918d58abff40",
    "tag": "record/bf4e85b"
   },
   {
@@ -318,7 +318,7 @@
    "namedIn": [
     "packages/research/experiments/writer/INDEX.md"
    ],
-   "submitted": null,
+   "submitted": "af834825337e727713f4e8ff49f3ae2db51a3321",
    "tag": "record/6f21e22"
   },
   {
@@ -332,7 +332,7 @@
    "namedIn": [
     "packages/research/experiments/writer/INDEX.md"
    ],
-   "submitted": null,
+   "submitted": "45ade99f21d144338f9789a5bb6831ebd401595c",
    "tag": "record/4a92f02"
   },
   {
@@ -346,7 +346,7 @@
    "namedIn": [
     "packages/research/experiments/writer/INDEX.md"
    ],
-   "submitted": null,
+   "submitted": "f42906cb5325e6e683fd60e5c9950a9efde96997",
    "tag": "record/efcb4cb"
   },
   {
@@ -360,7 +360,7 @@
    "namedIn": [
     "apps/web/components/EvalsReport.test.tsx"
    ],
-   "submitted": null,
+   "submitted": "3c10b357139d6e61a1518dde9d34350782cbf549",
    "tag": "record/1fd9b59"
   },
   {
@@ -374,7 +374,7 @@
    "namedIn": [
     "packages/research/experiments/writer/INDEX.md"
    ],
-   "submitted": null,
+   "submitted": "121494bd88d2f1407dea1a2bca8752c28a4d1f71",
    "tag": "record/1b80677"
   },
   {
@@ -388,7 +388,7 @@
    "namedIn": [
     "packages/research/experiments/writer/INDEX.md"
    ],
-   "submitted": null,
+   "submitted": "1a5d7e4f06e9dc6afb582f6232db0b8f7a14412d",
    "tag": "record/c751b27"
   },
   {
@@ -403,7 +403,7 @@
     "evals/claims/numbers.json",
     "evals/src/claims.ts"
    ],
-   "submitted": null,
+   "submitted": "40a7f76a3a9429d771ae509966f93e8f8673c6c8",
    "tag": "record/d1ae8f8"
   },
   {
@@ -419,7 +419,7 @@
     "evals/runs/e21/code.json",
     "evals/src/claims.ts"
    ],
-   "submitted": null,
+   "submitted": "dd896ac25fcaec7d0f579033b48f65f8885a8e73",
    "tag": "record/c86f44d"
   },
   {
@@ -433,7 +433,7 @@
    "namedIn": [
     "packages/research/experiments/INDEX.md"
    ],
-   "submitted": null,
+   "submitted": "b7d7e4132421492f258b607b47366a3cfdb1c8c4",
    "tag": "record/6aa8219"
   },
   {
@@ -447,7 +447,7 @@
    "namedIn": [
     "packages/providers/measurements/haiku-chars-per-token.json"
    ],
-   "submitted": null,
+   "submitted": "5bb040837125502fa09b5b84e5663204f5c6e73e",
    "tag": "record/bcafc51"
   },
   {
@@ -462,7 +462,7 @@
     "packages/research/experiments/INDEX.md",
     "packages/research/experiments/writer/INDEX.md"
    ],
-   "submitted": null,
+   "submitted": "12f76edc9ece4291b6066be03d74d706037841ce",
    "tag": "record/bda2740"
   },
   {
@@ -476,7 +476,7 @@
    "namedIn": [
     "packages/research/experiments/INDEX.md"
    ],
-   "submitted": null,
+   "submitted": "5c7938c976d302507dc47800a4835de674182579",
    "tag": "record/1ddd035"
   },
   {
@@ -494,7 +494,7 @@
     "evals/src/claims.ts",
     "packages/research/experiments/writer/INDEX.md"
    ],
-   "submitted": null,
+   "submitted": "c155750d6c82c72ec435e64daf2d31418d6a66af",
    "tag": "record/a36a662"
   },
   {
@@ -508,7 +508,7 @@
    "namedIn": [
     "packages/research/experiments/writer/INDEX.md"
    ],
-   "submitted": null,
+   "submitted": "3ea7c6c3a8a4107500245565d26d0ed90c3e762b",
    "tag": "record/31c7746"
   },
   {
@@ -530,7 +530,7 @@
     "evals/src/claims.ts",
     "packages/research/experiments/INDEX.md"
    ],
-   "submitted": null,
+   "submitted": "bdcbeefcb79a312e9bc71d1c83d2121d06d1329f",
    "tag": "record/e13539a"
   },
   {
@@ -545,7 +545,7 @@
     "evals/examples/fprjqda6xiuwwwhcocob/README.md",
     "evals/examples/fprjqda6xiuwwwhcocob/queries.json"
    ],
-   "submitted": null,
+   "submitted": "384e8c3efbd25ac5c2af6dc3c3ff17a758670118",
    "tag": "record/7488d9b"
   },
   {
@@ -559,7 +559,7 @@
    "namedIn": [
     "packages/providers/measurements/anthropic-rate-limits.json"
    ],
-   "submitted": null,
+   "submitted": "065b6bebf5bc45350e1d4b594af9ee591c6ac330",
    "tag": "record/1784ff5"
   }
  ]
