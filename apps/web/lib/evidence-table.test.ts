@@ -1,7 +1,7 @@
 import { TaskView } from '@research-service/shared';
 import { describe, expect, it } from 'vitest';
 import pcsk9 from '../fake-backend/examples/pcsk9.json';
-import { citationsPerSentence, evidenceRows, reportSentences, shortDate, trialName, trialResults } from './evidence-table';
+import { citationsPerSentence, citedSourceCount, cleanTitle, evidenceRows, reportSentences, shortDate, trialName, trialResults } from './evidence-table';
 
 const real = TaskView.parse(pcsk9);
 const trial = (over: Record<string, unknown>) => ({ kind: 'trial' as const, nctId: 'NCT00000001', phase: 'PHASE3', ...over });
@@ -13,11 +13,19 @@ describe('evidence table facts', () => {
     expect(citationsPerSentence(md)).toEqual([['P1'], ['P2', 'P3']]);
   });
 
-  it('on the real PCSK9 report: one row per cited source, trials before papers, sentence counts that add up', () => {
+  it('on the real PCSK9 report: each trial once, with the NEJM pages that report it under it, then papers', () => {
     const rows = evidenceRows(real);
-    expect(rows.map((r) => r.source.id).sort()).toEqual(['S1', 'S2', 'S21', 'S22', 'S24', 'S8', 'S9'].sort());
-    expect(rows[0]!.source.card.kind).toBe('trial');
-    expect(rows[0]).toMatchObject({ name: 'ODYSSEY Outcomes', detail: 'NCT01663402', phase: 'Phase 3', size: '18,924', status: 'Completed', results: { kind: 'posted', date: '2019-03-18' } });
+    // FOURIER (S20) gets a row although only its NEJM page (S22) is cited; ODYSSEY's page (S24) sits under ODYSSEY.
+    expect(rows.map((r) => r.source.id).sort()).toEqual(['S1', 'S2', 'S20', 'S21', 'S8', 'S9'].sort());
+    expect(citedSourceCount(rows)).toBe(7);
+    const odyssey = rows.find((r) => r.source.id === 'S21')!;
+    expect(odyssey).toMatchObject({ name: 'ODYSSEY Outcomes', detail: 'NCT01663402', phase: 'Phase 3', size: '18,924', status: 'Completed', results: { kind: 'posted', date: '2019-03-18' } });
+    expect(odyssey.reportedIn.map((r) => r.source.id)).toEqual(['S24']);
+    expect(odyssey.reportedIn[0]!.name).toBe('Alirocumab and Cardiovascular Outcomes after Acute Coronary Syndrome'); // no "| New England Journal of Medicine"
+    const fourier = rows.find((r) => r.source.id === 'S20')!;
+    expect(fourier).toMatchObject({ name: 'FOURIER', ownCited: false, phase: 'Phase 3' });
+    expect(fourier.reportedIn.map((r) => r.source.id)).toEqual(['S22']);
+    expect(rows.slice(0, 2).every((r) => r.source.card.kind === 'trial')).toBe(true);
     const papers = rows.filter((r) => r.source.card.kind === 'paper').map((r) => r.source.id);
     expect(papers).toEqual(['S9', 'S2', 'S1']); // newest first
     expect(rows.every((r) => r.citedIn >= 1 && r.passageIds.length >= 1)).toBe(true);
@@ -39,5 +47,16 @@ describe('evidence table facts', () => {
     expect(shortDate(undefined)).toBeUndefined();
     const s20 = real.sources!.find((s) => s.id === 'S20')!;
     expect(trialName(s20)).toBe('FOURIER');
+  });
+});
+
+describe('cleanTitle', () => {
+  it('drops site names, a leading N/A and a title that repeats itself, and leaves real titles alone', () => {
+    expect(cleanTitle('Alirocumab and Cardiovascular Outcomes after Acute Coronary Syndrome | New England Journal of Medicine'))
+      .toBe('Alirocumab and Cardiovascular Outcomes after Acute Coronary Syndrome');
+    expect(cleanTitle('PCSK9 inhibitors and outcomes - PMC')).toBe('PCSK9 inhibitors and outcomes');
+    expect(cleanTitle('N/A: Evolocumab in practice')).toBe('Evolocumab in practice');
+    expect(cleanTitle('Loss of PCSK9 function lowers LDL. Loss of PCSK9 function lowers LDL.')).toBe('Loss of PCSK9 function lowers LDL');
+    expect(cleanTitle('ODYSSEY Outcomes: Evaluation of Cardiovascular Outcomes - a Phase 3 trial')).toBe('ODYSSEY Outcomes: Evaluation of Cardiovascular Outcomes - a Phase 3 trial');
   });
 });

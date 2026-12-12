@@ -3,7 +3,7 @@
 import type { RunStep } from '@research-service/shared';
 import { release, reserve, settle, wrapUpReached, type BudgetState } from './budget.ts';
 import type { Faults } from './faults.ts';
-import type { LedgerStep, StepLedger } from './ledger.ts';
+import { metered, type LedgerStep, type StepLedger } from './ledger.ts';
 import type { Clock } from './pacer.ts';
 import { createRunStep } from './run-step.ts';
 
@@ -63,22 +63,23 @@ export function createMemoryLedger(config: MemoryLedgerConfig): MemoryLedger {
       if (!result.ok) return { started: false, reason: result.reason };
       budget = result.state;
       const previous = steps.get(key);
-      steps.set(key, { key, kind, status: 'pending', owner, attempt: (previous?.attempt ?? 0) + 1, reservedUsd: reserveUsd });
+      steps.set(key, { key, kind, status: 'pending', owner, attempt: (previous?.attempt ?? 0) + 1, reservedUsd: reserveUsd, reservationUsd: reserveUsd, ...(previous?.receipts ? { receipts: previous.receipts } : {}) });
       return { started: true };
     },
-    finish: async (key, _owner, value, costUsd, lines) => {
+    finish: async (key, _owner, value, costUsd, meter) => {
       const s = step(key);
       budget = settle(budget, s.reservedUsd, costUsd);
       if (s.kind === 'valyu') costByKind.valyuUsd += costUsd;
       if (s.kind === 'model') costByKind.modelUsd += costUsd;
-      Object.assign(s, { status: 'done', reservedUsd: 0, value, costUsd, ...(lines?.length ? { lines } : {}) });
+      Object.assign(s, { status: 'done', reservedUsd: 0, value, costUsd, ...metered(s, meter) });
     },
-    attemptFailed: async (key, _owner, possiblyCharged) => {
+    attemptFailed: async (key, _owner, possiblyCharged, meter) => {
       const s = step(key);
+      Object.assign(s, metered(s, meter && { lines: [], receipts: meter.receipts }));
       budget = release(budget, s.reservedUsd, possiblyCharged);
       s.reservedUsd = 0;
     },
-    fail: async (key, _owner, failure, lines) => {
+    fail: async (key, _owner, failure, meter) => {
       const s = step(key);
       // A failed call with a known charge is settled at that cost, like a finished one.
       if (failure.costUsd !== undefined) {
@@ -88,7 +89,7 @@ export function createMemoryLedger(config: MemoryLedgerConfig): MemoryLedger {
       } else {
         budget = release(budget, s.reservedUsd, failure.possiblyCharged);
       }
-      Object.assign(s, { status: 'failed', reservedUsd: 0, failure, ...(lines?.length ? { lines } : {}) });
+      Object.assign(s, { status: 'failed', reservedUsd: 0, failure, ...metered(s, meter) });
     },
   };
 }

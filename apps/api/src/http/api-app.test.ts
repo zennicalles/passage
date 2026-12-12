@@ -7,6 +7,7 @@ import { createPacer, createValyuClient } from '@research-service/providers';
 import { createScriptedModel, startFakeValyu, type FakeValyu } from '@research-service/providers/testing';
 import { ErrorBody, TaskSummary, TaskView } from '@research-service/shared';
 import type { Logger } from '../log.ts';
+import { dayOf } from '../store/ids.ts';
 import { DEFAULT_STORE_CONFIG, createStore, type StoreConfig } from '../store/store.ts';
 import { runTask, writerReserveUsd, type WorkerDeps } from '../worker/run-task.ts';
 import { limits, stubPipeline } from '../worker/stub-pipeline.ts';
@@ -205,6 +206,19 @@ describe.skipIf(!emulator)('API', { timeout: 30_000 }, () => {
     expect(all).not.toContain('semaglutide');
     expect(logs.map((l) => JSON.parse(l))).toContainEqual(expect.objectContaining({ message: 'request', route: '/tasks/:id', status: 200, key: 'reviewer' }));
     expect(logs.map((l) => JSON.parse(l))).toContainEqual(expect.objectContaining({ message: 'run: done', taskId: task.id, outcome: 'complete', status: 200 }));
+  });
+
+  it('shows a task abandoned past its 30-minute wall clock as failed/timeout on the next GET, and frees the day', async () => {
+    const clock = { t: Date.now() };
+    const day = dayOf(clock.t);
+    const { post, call, store } = await setup({ queue: 'hold', store: { now: () => clock.t } });
+    const { task } = (await (await post({ question: QUESTION })).json()) as { task: TaskSummary };
+    clock.t += 30 * 60_000;
+    const view = (await (await call(`/tasks/${task.id}`)).json()) as TaskView;
+    expect(TaskView.safeParse(view).success).toBe(true);
+    expect(view).toMatchObject({ status: 'failed', outcome: 'timeout', error: { reason: 'timeout', retryable: true }, pollAfterMs: 0 });
+    expect((await store.readTaskDoc(task.id))!.version).toBe(view.version);
+    expect((await store.readDay(day))!.reservedUsd).toBe(0);
   });
 
   it('answers /health without a key, and ?deep=1 reads the store', async () => {

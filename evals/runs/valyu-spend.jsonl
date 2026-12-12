@@ -58,3 +58,16 @@
 {"at":"2026-12-12T00:43:30.173Z","script":"check-reachable","label":"q40 Jinek 2012 (all sources)","http":200,"txId":"tx_9a2161a8-ffd7-4fd3-888e-25d7f1706f96","costUsd":0.001875,"ms":3344}
 {"at":"2026-12-12T00:43:34.061Z","script":"check-reachable","label":"q40 Cong 2013 (all sources)","http":200,"txId":"tx_24575bd9-0bcf-4555-a526-32073542402e","costUsd":0.0015625,"ms":3887}
 {"at":"2026-12-12T00:43:40.392Z","script":"check-reachable","label":"q40 Broad patent on eukaryotic CRISPR-Cas9 (all sources)","http":200,"txId":"tx_0ab9bf56-8df5-4b9a-9b9f-a584d9d1828d","costUsd":0.001875,"ms":6330}
+{"at":"2026-12-12T01:45:40.287Z","script":"deepresearch","label":"q03 fast","http":200,"txId":"7f7b2b6b-55b3-443f-9ac8-e627edbdcd0d","costUsd":0.15625,"ms":153000}
+{"at":"2026-12-12T01:47:03.497Z","script":"deepresearch","label":"q02 fast","http":200,"txId":"8cc799be-abd6-4aa1-99b6-e5dcb3a95750","costUsd":0.15625,"ms":237000}
+{"at":"2026-12-12T01:49:25.525Z","script":"deepresearch","label":"q06 fast","http":200,"txId":"2ff73352-6cbc-47fe-9a4c-63afda725a7c","costUsd":0.15625,"ms":142000}
+{"at":"2026-12-12T01:49:30.907Z","script":"deepresearch","label":"q05 fast","http":200,"txId":"cb2a6bb5-6d0d-44cb-8ccd-c1b162b91eef","costUsd":0.15625,"ms":231000}
+{"at":"2026-12-12T01:51:33.063Z","script":"deepresearch","label":"q08 fast","http":200,"txId":"e5ddd6b2-7966-4e5b-a213-0960e302d825","costUsd":0.15625,"ms":128000}
+{"at":"2026-12-12T01:54:32.668Z","script":"deepresearch","label":"q13 fast","http":200,"txId":"23a674aa-de1b-455a-9a75-376d1afc11dd","costUsd":0.15625,"ms":302000}
+{"at":"2026-12-12T01:57:05.757Z","script":"deepresearch","label":"q22 fast","http":200,"txId":"da780aeb-d0bf-45a6-a115-51f2d529ba4c","costUsd":0.15625,"ms":333000}
+{"at":"2026-12-12T01:57:11.642Z","script":"deepresearch","label":"q24 fast","http":200,"txId":"57240fae-85a0-4ae3-a85a-0b06225d4497","costUsd":0.15625,"ms":159000}
+{"at":"2026-12-12T02:02:12.636Z","script":"deepresearch","label":"q28 fast","http":200,"txId":"5de73ea9-3047-46b5-a326-c580324bfec7","costUsd":0.15625,"ms":6000}
+{"at":"2026-12-12T02:02:15.018Z","script":"deepresearch","label":"q29 fast","http":200,"txId":"bafe7623-b8d2-4165-bda4-f34b18c22589","costUsd":0.15625,"ms":8000}
+{"at":"2026-12-12T02:05:06.944Z","script":"deepresearch","label":"q36 fast","http":200,"txId":"9d1e2bd6-b0ca-405e-80a1-2bbb092d769b","costUsd":0.15625,"ms":172000}
+{"at":"2026-12-12T02:05:49.298Z","script":"deepresearch","label":"q30 fast","http":200,"txId":"0fb0dca8-c083-4550-9df8-c3779ba2290c","costUsd":0.15625,"ms":217000}
+{"at":"2026-12-12T02:08:23.014Z","script":"deepresearch","label":"q40 fast","http":200,"txId":"bd3c8496-36c0-45a5-bd15-b6fdded0889b","costUsd":0.15625,"ms":196000}

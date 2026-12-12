@@ -99,19 +99,7 @@ say "Firestore indexes"
 make_index --field-config=field-path=clientId,order=ascending --field-config=field-path=createdAt,order=descending
 make_index --field-config=field-path=status,order=ascending --field-config=field-path=hardDeadlineAt,order=ascending
 
-# ---------- 7. Bucket for raw search responses ----------
-say "Bucket gs://$BUCKET"
-if ! gcloud storage buckets describe "gs://$BUCKET" >/dev/null 2>&1; then
-  gcloud storage buckets create "gs://$BUCKET" --location="$REGION" \
-    --uniform-bucket-level-access --public-access-prevention
-fi
-gcloud storage buckets update "gs://$BUCKET" --lifecycle-file="$(dirname "$0")/bucket-lifecycle.json"
-retry gcloud storage buckets add-iam-policy-binding "gs://$BUCKET" \
-  --member="serviceAccount:$WORKER_SA" --role=roles/storage.objectUser --format=none
-retry gcloud storage buckets add-iam-policy-binding "gs://$BUCKET" \
-  --member="serviceAccount:$EVALS_SA" --role=roles/storage.objectViewer --format=none
-
-# ---------- 8. Queue ----------
+# ---------- 7. Queue ----------
 # 4 at once keeps us under Valyu's lower published rate (5 searches a second): 1 search start a second per task.
 # 10 attempts, 10 s doubling to 300 s: retries outlast the worker's 2-minute lease and stop after about
 # 25 minutes, inside the task's 30-minute deadline. Max retry duration stays unset: if both limits are set,
@@ -127,7 +115,7 @@ fi
 retry gcloud tasks queues add-iam-policy-binding "$QUEUE" --location="$REGION" \
   --member="serviceAccount:$API_SA" --role=roles/cloudtasks.enqueuer --format=none
 
-# ---------- 9. Secrets ----------
+# ---------- 8. Secrets ----------
 # Values go in through a pipe, never on a command line or to the screen.
 say "Secrets"
 make_secret() {

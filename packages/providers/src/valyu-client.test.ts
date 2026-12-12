@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { ProviderFailure, type ValyuSearchOptions } from '@research-service/shared';
 import { startFakeValyu, type FakeValyu, type FakeValyuFault } from './fake-valyu.ts';
+import { meterScope } from './metering.ts';
 import { createPacer, type Clock } from './pacer.ts';
 import { classifyValyuError, createValyuClient, maxPriceFor, valyuWorstCaseUsd } from './valyu-client.ts';
 
@@ -50,6 +51,14 @@ describe('valyu client against the fake, through the real valyu-js', () => {
     expect(r.attempts).toBe(1);
     expect(fake.calls[0]!.body.max_price).toBe(maxPriceFor(pubmed));
     expect(fake.calls[0]!.body.response_length).toBe(4000);
+  });
+
+  it('records Valyu\'s transaction id and charge as the call\'s receipt, free retries counted', async () => {
+    faultOnCalls({ status: 429, retryAfter: 1 });
+    const meter = meterScope();
+    const r = await meter.run(() => client().valyu.search('semaglutide cardiovascular outcomes', pubmed, never));
+    expect(meter.receipts).toEqual([{ provider: 'valyu', id: r.txId, costUsd: r.costUsd, ms: expect.any(Number), attempts: 2, outcome: 'ok' }]);
+    expect(r.txId).toBe(fake.charges[0]!.txId);
   });
 
   it('retries a 429 after Retry-After, and is not charged for it', async () => {

@@ -12,13 +12,15 @@
 source "$(dirname "$0")/config.sh"
 check_gcloud_config
 
-# The image is built from the committed tree (git archive), never from uncommitted files, and tagged with the commit.
-COMMIT="$(git rev-parse --short=12 HEAD)"
+# The image is built from a commit (git archive), never from uncommitted files, and tagged with it.
+# DEPLOY_REF picks the commit (default HEAD), e.g. DEPLOY_REF=964337d infra/deploy.sh
+REF="$(git rev-parse --verify "${DEPLOY_REF:-HEAD}^{commit}")"
+COMMIT="$(git rev-parse --short=12 "$REF")"
 
 # ---------- 0. Only a commit that passed the full check on a fresh copy is deployed ----------
 # `pnpm verify:clean` installs, typechecks, lints and runs every test on a clean clone of the commit, and leaves a
 # record per commit. A missing record runs the check now (about 3 minutes); a failed one stops the deploy.
-FULL_SHA="$(git rev-parse HEAD)"
+FULL_SHA="$REF"
 export VERIFY_RECORD_DIR="${VERIFY_RECORD_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/research-service/verify}"
 RECORD="$VERIFY_RECORD_DIR/$FULL_SHA.json"
 say "Check $COMMIT"
@@ -40,7 +42,7 @@ if gcloud artifacts docker images describe "$IMAGE" >/dev/null 2>&1; then
   echo "already built"
 else
   SOURCE="$(mktemp -d)"
-  git archive HEAD | tar -x -C "$SOURCE"
+  git archive "$REF" | tar -x -C "$SOURCE"
   gcloud builds submit "$SOURCE" --config="$SOURCE/infra/cloudbuild.yaml" --region="${BUILD_REGION:-$REGION}" \
     --service-account="projects/$PROJECT/serviceAccounts/$BUILDER_SA" \
     --substitutions="_IMAGE=$IMAGE"
@@ -61,7 +63,7 @@ gcloud run deploy worker --image="$IMAGE" --region="$REGION" \
   --cpu=1 --memory=512Mi --concurrency=1 --timeout=900 --min-instances=0 --max-instances=4 --cpu-boost \
   --command=node --args=dist/worker.js \
   --set-secrets="VALYU_API_KEY=$VALYU_SECRET:$VALYU_VERSION,ANTHROPIC_API_KEY=$ANTHROPIC_SECRET:$ANTHROPIC_VERSION" \
-  --set-env-vars="GOOGLE_CLOUD_PROJECT=$PROJECT,GCS_BUCKET=$BUCKET,MODEL_ID=$MODEL_ID,LEASE_MS=120000,FOLLOW_UP_ARM=${FOLLOW_UP_ARM:-on},GIT_COMMIT=$COMMIT"
+  --set-env-vars="GOOGLE_CLOUD_PROJECT=$PROJECT,MODEL_ID=$MODEL_ID,LEASE_MS=120000,FOLLOW_UP_ARM=${FOLLOW_UP_ARM:-on},GIT_COMMIT=$COMMIT"
 retry gcloud run services add-iam-policy-binding worker --region="$REGION" \
   --member="serviceAccount:$INVOKER_SA" --role=roles/run.invoker --format=none
 

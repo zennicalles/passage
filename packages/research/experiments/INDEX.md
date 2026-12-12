@@ -229,6 +229,56 @@ two paragraphs later; Q1's headline numbers are cited to an editorial and a comm
 
 ## Finished
 
+### E14: a named study's own record passes the entity filter (12 Dec). Verdict: KEEP
+
+The entity filter keeps only results that name the question's drug or tool. E12's misses showed it dropping the
+named study itself (ODYSSEY OUTCOMES' registry record says alirocumab, not PCSK9; PoseBusters predates AlphaFold 3).
+Change: a result of a search made for a named study, which names that study, is kept even if it names no entity,
+provided some other kept result names an entity (so an invented drug still ends with nothing; tested).
+- Measured offline, $0: select re-run on the E12 runs' saved Valyu responses (`runs/e14/replay.ts`). Without the
+  change the replay gives E12's own scores (9 and 9 of evals' 17), so it is faithful.
+
+| Key records held (25 per repeat) | repeat 1 | repeat 2 | total of 50 |
+|---|---|---|---|
+| E12 (named studies) | 16 | 16 | 32 |
+| E12 + E14 | 18 | 18 | 36 |
+
+- Gains: PoseBusters (Q9, both repeats) and ODYSSEY OUTCOMES (Q7, both repeats). Nothing lost. 13 sources added over
+  20 runs. Some are the study itself: the ODYSSEY OUTCOMES and FOURIER-OLE registry records and the PoseBusters
+  paper. The others are papers that name the study, such as secondary ODYSSEY analyses and a docking paper that
+  cites PoseBusters. The rule keeps a result that names the study, not only the study's own record.
+- Rule set before measuring: keep if key records rise on both repeats with nothing lost, and the invented-drug
+  test still ends with no sources. Both hold.
+
+### E10: which harness gathers the evidence best (12 Dec). Verdict: A STAYS
+
+Full runs (retrieval, writer, checks), 11 questions × 2 repeats per arm, all on Claude Haiku 5.5, $0.40 cap, code at
+43d800f. A is the fixed pipeline with E3's code families and E12's named studies (the best fixed arm at the time).
+Runs in `runs/e10/`. Scored with the evals' one scorer (17 blind key records) plus the 8 landmarks.
+
+| Key records held (25 per repeat) | repeat 1 | repeat 2 | total of 50 |
+|---|---|---|---|
+| A: fixed pipeline | 18 | 17 | 35 |
+| B: loop, one search tool | 10 (Q2 failed) | 18 | 28 |
+| C: loop, one tool per family + read | 11 | 13 | 24 |
+
+- Rule: an agent arm replaces A only if it holds more key records on both repeats. Neither does (B: 10 < 18, then
+  18 > 17; C: lower on both). A stays; the supported-share and cost parts are not needed to decide. C-runner was not
+  run: it only competes with the better loop, and neither loop beat A.
+- Questions every arm gets fully right on both repeats: Q1 and Q7 (the landmarks). They cannot separate arms; the
+  gaps above come from the other 9.
+- Q6 (an invented drug): A stops with no sources in both repeats. B and C wrote full reports in all four runs: the
+  direct answer says the sources do not mention the drug, then the body describes zotiraciclib, another drug, as if
+  it answered. Cause: the loops have no planner, so no entity list, so nothing filters results that name another
+  drug. A loop going live would need its own entity step first.
+- B r1 Q2 failed: the writer hit its 16,000-token ceiling (max_tokens), and a cut-off answer ends the task. The same
+  can happen under A (0 of 22 here). Fix queued: a cut-off writer answer uses the existing second writer attempt.
+- Loop behaviour (from the call logs; full runs did not save the loop record, a gap in the script): B ran 3 to 6
+  turns and 2 to 10 searches, C 3 to 7 turns and 4 to 12 searches. No run hit the turn cap (10); C hit the search cap
+  (12) in 4 of 22 runs, B in none. So the turn cap is not binding; the search cap binds C sometimes.
+- Cost: Valyu $2.45 for the six invocations (cache misses), model $0.91 (A $0.26, B $0.33, C $0.32). Per task, A
+  averages $0.012 model and about $0.045 Valyu: about 14% of the cap.
+
 ### E12, with E3: the planner names the studies it expects (12 Dec, 01:52). Verdict: KEEP (with E3's code families)
 
 Retrieval only, 11 questions × 2 repeats, on top of E3's code-fixed families (code at 4982201). Scored with evals'

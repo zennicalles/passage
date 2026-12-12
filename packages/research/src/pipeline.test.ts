@@ -390,5 +390,6 @@ describe('E12: the planner names the studies it expects', () => {
     const run = await runRetrieval(QUESTION, {}, { arm: 'off', valyu, model: m, clock: noWait, research: { namedStudies: true } });
     expect(run.plan.studies).toEqual([{ name: 'DELIVER', query: 'DELIVER dapagliflozin heart failure' }]);
     expect(run.searches.slice(-2).map((s) => `${s.family}:${s.query}`)).toEqual(['trials:DELIVER dapagliflozin heart failure', 'papers:DELIVER dapagliflozin heart failure']);
+    expect(run.plan.searches.slice(-2).map((s) => s.study)).toEqual(['DELIVER', 'DELIVER']);
   });
 });

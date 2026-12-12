@@ -3,3 +3,4 @@ runs/*/.private/
 runs/fault-tests.json
 # Judge and reader verdicts on the research pipeline's sentences quote publishers' text: kept local
 runs/labels-*/verdicts.jsonl
+runs/dr-sample*/verdicts.jsonl

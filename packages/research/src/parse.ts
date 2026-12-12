@@ -294,7 +294,7 @@ function webCard(url: string, r: ValyuResult): SourceCard {
 }
 
 /** Structured content (ChEMBL, PubChem) as "key: value" lines. */
-function structuredText(content: unknown): string {
+export function structuredText(content: unknown): string {
   if (typeof content === 'string') return content;
   if (Array.isArray(content)) return content.map(structuredText).join('\n\n');
   if (typeof content !== 'object' || content === null) return '';
@@ -302,6 +302,31 @@ function structuredText(content: unknown): string {
     .filter(([, v]) => v !== null && v !== '' && !(Array.isArray(v) && v.length === 0))
     .map(([k, v]) => `${k.replace(/_/g, ' ')}: ${Array.isArray(v) ? v.join(', ') : typeof v === 'object' ? JSON.stringify(v) : String(v)}`)
     .join('\n');
+}
+
+/** UTF-8 bytes of one result's content a search step stores. Valyu ignores responseLength for structured content:
+ *  one PubChem result for imatinib carried 1.2 MB of assays, over what a ledger entry may hold (1 MiB). Far above
+ *  KEEP_CHARS, so the text parse keeps is the same. Worst step: 10 results x (40 KB + ~31 KB of other fields). */
+export const STORED_CONTENT_BYTES = 40_000;
+
+const utf8Bytes = (t: string) => Buffer.byteLength(t, 'utf8');
+
+/** The first characters of text that fit in `bytes` UTF-8 bytes. encodeInto never splits a character. */
+function fitBytes(text: string, bytes: number): string {
+  const { read } = new TextEncoder().encodeInto(text.slice(0, bytes), new Uint8Array(bytes));
+  return text.slice(0, read);
+}
+
+/** The response as a search step stores it: every field of every result kept, except content over
+ *  STORED_CONTENT_BYTES, which becomes its text cut to fit. */
+export function storedResponse<T extends { results: ValyuResult[] }>(response: T): T {
+  const size = (c: unknown) => utf8Bytes(typeof c === 'string' ? c : (JSON.stringify(c) ?? ''));
+  const big = (c: unknown) => c !== null && c !== undefined && size(c) > STORED_CONTENT_BYTES;
+  if (!response.results.some((r) => big(r.content))) return response;
+  return {
+    ...response,
+    results: response.results.map((r) => (big(r.content) ? { ...r, content: fitBytes(structuredText(r.content), STORED_CONTENT_BYTES) } : r)),
+  };
 }
 
 /** Read one Valyu result. Returns undefined for a dataset not in FAMILY_BY_DATASET (select drops and logs it). */

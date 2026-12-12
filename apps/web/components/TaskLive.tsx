@@ -7,13 +7,13 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { TaskView } from '@/lib/contract';
 import { indexPassages } from '@/lib/evidence';
-import { evidenceRows, type EvidenceRow } from '@/lib/evidence-table';
+import { citedSourceCount, evidenceRows } from '@/lib/evidence-table';
 import { formatUsd } from '@/lib/labels';
 import { citedSentenceRange, markCited } from '@/lib/sentence';
 import { usePolledTask } from '@/lib/use-polled-task';
 import { CodeChecks } from './CodeChecks';
 import { EvidencePanel } from './EvidencePanel';
-import { EvidenceTable } from './EvidenceTable';
+import { EvidenceTable, type OpenTarget } from './EvidenceTable';
 import { FailedPanel } from './FailedPanel';
 import { ProgressSteps } from './ProgressSteps';
 import { Report } from './Report';
@@ -73,7 +73,7 @@ export function TaskLive({ initial }: { initial: TaskView }) {
     history.replaceState(null, '', `#${id}`);
   }, []);
 
-  const openSource = useCallback((row: EvidenceRow) => {
+  const openSource = useCallback((row: OpenTarget) => {
     openedFrom.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const first = row.passageIds[0]!;
     setOpen({ id: first, byReader: true, sourceId: row.source.id, passages: row.passageIds });
@@ -153,6 +153,7 @@ export function TaskLive({ initial }: { initial: TaskView }) {
   );
   const sourceCount = task.sources?.length ?? 0;
   const rows = useMemo(() => (task.status === 'completed' ? evidenceRows(task) : []), [task]);
+  const cited = citedSourceCount(rows);
   const minutes = task.startedAt && task.finishedAt
     ? Math.max(1, Math.round((Date.parse(task.finishedAt) - Date.parse(task.startedAt)) / 60_000))
     : undefined;
@@ -167,7 +168,7 @@ export function TaskLive({ initial }: { initial: TaskView }) {
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.8125rem] text-muted">
           <StatusBadge status={task.status} outcome={task.outcome} />
           {task.status === 'completed' && minutes !== undefined && <span>{minutes} min</span>}
-          {task.status === 'completed' && rows.length > 0 && <span>{rows.length} of {sourceCount} sources cited</span>}
+          {task.status === 'completed' && rows.length > 0 && <span>{cited} of {sourceCount} sources cited</span>}
           <span>{running ? 'Cost so far' : 'Cost'} <span className="font-mono text-ink">{formatUsd(task.costUsd)}</span> of a {formatUsd(task.limits.capUsd)} cap</span>
           {connection === 'retrying' && <span role="status" className="text-warn">Can’t reach the server, retrying…</span>}
           {connection === 'gone' && <span role="status" className="text-fail">This task no longer exists.</span>}
@@ -187,7 +188,7 @@ export function TaskLive({ initial }: { initial: TaskView }) {
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_24rem]">
           <div className="min-w-0 space-y-8">
             <p className="border-b border-rule pb-4 text-[0.9375rem] text-muted">
-              Read from {sourceCount} source{sourceCount === 1 ? '' : 's'}; the {rows.length} cited are listed first. Each small numbered mark in the report opens the passage its sentence rests on.{' '}
+              Read from {sourceCount} source{sourceCount === 1 ? '' : 's'}; the {cited} cited are listed first. Each small numbered mark in the report opens the passage its sentence rests on.{' '}
               <span className="hidden lg:inline">The first one is open on the right.</span>
               <span className="lg:hidden">Tap one to read it.</span>
             </p>
@@ -236,7 +237,7 @@ export function TaskLive({ initial }: { initial: TaskView }) {
       {task.progress.searches.length > 0 && (
         <section aria-labelledby="how-researched" className="space-y-3 border-t border-rule pt-5">
           <h2 id="how-researched" className="label">How this was researched</h2>
-          <SearchFunnel task={task} citedSources={task.status === 'completed' ? rows.length : undefined} />
+          <SearchFunnel task={task} citedSources={task.status === 'completed' ? cited : undefined} />
           <details open={running} className="group">
             <summary className="cursor-pointer list-none text-sm text-accent">
               <span className="inline-block transition-transform group-open:rotate-90">›</span> Every search, by sub-question ({task.progress.searches.length})

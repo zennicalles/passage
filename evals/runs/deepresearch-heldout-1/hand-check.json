@@ -1,0 +1,13 @@
+{
+ "about": "Each expected study DeepResearch missed, checked by hand on 12 Dec 2026 against its cited sources' titles and urls, for a false miss (the same study under another url or ID).",
+ "misses": [
+  { "question": "q08", "study": "KEYNOTE-024", "verdict": "true miss", "note": "Named in the report text; no cited source is the trial's paper or registry record." },
+  { "question": "q24", "study": "MAPP1", "verdict": "true miss", "note": "Named in the report text; no cited source is the study." },
+  { "question": "q29", "study": "CLEAR SYNERGY (OASIS 9)", "verdict": "true miss under the rule", "note": "Cites two ACC news summaries of the trial, not its paper or registry record. The same rule applies to our system." },
+  { "question": "q30", "study": "ASPREE", "verdict": "true miss under the rule", "note": "Cites three secondary ASPREE papers (healthspan, stroke, a letter), not the primary NEJM report." },
+  { "question": "q30", "study": "ASCEND", "verdict": "true miss", "note": "Named in the report text; no cited source is the trial." },
+  { "question": "q30", "study": "ARRIVE", "verdict": "true miss", "note": "Named in the report text; no cited source is the trial." },
+  { "question": "q40", "study": "Cong 2013", "verdict": "false miss", "note": "Cites the paper itself through a Semantic Scholar page and a PDF copy, neither carrying its DOI. The study is outside the shared denominator anyway: no Valyu search reached it (questions/reachability.json), so DeepResearch reached it through the open web." }
+ ],
+ "falseMisses": { "k": 1, "n": 7 }
+}

@@ -1,0 +1,124 @@
+{
+ "product": "Valyu DeepResearch",
+ "mode": "fast",
+ "startedAt": "2026-12-12T02:08:23.039Z",
+ "tasks": [
+  {
+   "questionId": "q02",
+   "id": "8cc799be-abd6-4aa1-99b6-e5dcb3a95750",
+   "status": "completed",
+   "http": 200,
+   "secs": 0,
+   "credits": 25,
+   "costUsd": 0.15625
+  },
+  {
+   "questionId": "q03",
+   "id": "7f7b2b6b-55b3-443f-9ac8-e627edbdcd0d",
+   "status": "completed",
+   "http": 200,
+   "secs": 0,
+   "credits": 25,
+   "costUsd": 0.15625
+  },
+  {
+   "questionId": "q05",
+   "id": "cb2a6bb5-6d0d-44cb-8ccd-c1b162b91eef",
+   "status": "completed",
+   "http": 200,
+   "secs": 0,
+   "credits": 25,
+   "costUsd": 0.15625
+  },
+  {
+   "questionId": "q06",
+   "id": "2ff73352-6cbc-47fe-9a4c-63afda725a7c",
+   "status": "completed",
+   "http": 200,
+   "secs": 0,
+   "credits": 25,
+   "costUsd": 0.15625
+  },
+  {
+   "questionId": "q08",
+   "id": "e5ddd6b2-7966-4e5b-a213-0960e302d825",
+   "status": "completed",
+   "http": 200,
+   "secs": 0,
+   "credits": 25,
+   "costUsd": 0.15625
+  },
+  {
+   "questionId": "q13",
+   "id": "23a674aa-de1b-455a-9a75-376d1afc11dd",
+   "status": "completed",
+   "http": 200,
+   "secs": 0,
+   "credits": 25,
+   "costUsd": 0.15625
+  },
+  {
+   "questionId": "q22",
+   "id": "da780aeb-d0bf-45a6-a115-51f2d529ba4c",
+   "status": "completed",
+   "http": 200,
+   "secs": 0,
+   "credits": 25,
+   "costUsd": 0.15625
+  },
+  {
+   "questionId": "q24",
+   "id": "57240fae-85a0-4ae3-a85a-0b06225d4497",
+   "status": "completed",
+   "http": 200,
+   "secs": 0,
+   "credits": 25,
+   "costUsd": 0.15625
+  },
+  {
+   "questionId": "q28",
+   "id": "5de73ea9-3047-46b5-a326-c580324bfec7",
+   "status": "completed",
+   "http": 200,
+   "secs": 6,
+   "credits": 25,
+   "costUsd": 0.15625
+  },
+  {
+   "questionId": "q29",
+   "id": "bafe7623-b8d2-4165-bda4-f34b18c22589",
+   "status": "completed",
+   "http": 200,
+   "secs": 8,
+   "credits": 25,
+   "costUsd": 0.15625
+  },
+  {
+   "questionId": "q30",
+   "id": "0fb0dca8-c083-4550-9df8-c3779ba2290c",
+   "status": "completed",
+   "http": 200,
+   "secs": 217,
+   "credits": 25,
+   "costUsd": 0.15625
+  },
+  {
+   "questionId": "q36",
+   "id": "9d1e2bd6-b0ca-405e-80a1-2bbb092d769b",
+   "status": "completed",
+   "http": 200,
+   "secs": 172,
+   "credits": 25,
+   "costUsd": 0.15625
+  },
+  {
+   "questionId": "q40",
+   "id": "bd3c8496-36c0-45a5-bd15-b6fdded0889b",
+   "status": "completed",
+   "http": 200,
+   "secs": 196,
+   "credits": 25,
+   "costUsd": 0.15625
+  }
+ ]
+}

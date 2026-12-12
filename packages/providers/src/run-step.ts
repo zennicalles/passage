@@ -90,19 +90,21 @@ export function createRunStep(config: RunStepConfig): RunStep {
         const { value, costUsd } = await meter.run(() => spec.run(signal));
         if (paid) await faults.at('afterPaidCall', spec.key);
         const saved = asJson(value);
-        await ledger.finish(spec.key, owner, saved, costUsd, meter.lines);
+        await ledger.finish(spec.key, owner, saved, costUsd, meter);
         await faults.at('afterLedgerCommit', spec.key);
         return { status: 'done', value: saved, replayed: false };
       } catch (error) {
         if (!(error instanceof ProviderFailure)) throw error;
         lastFailure = error;
         if (RETRIED_KINDS.has(error.kind) && retry < waits.length) {
-          await ledger.attemptFailed(spec.key, owner, error.possiblyCharged);
+          await ledger.attemptFailed(spec.key, owner, error.possiblyCharged, meter);
           await clock.sleep(waits[retry]!, signal);
           continue;
         }
         // A failure that was billed anyway (a cut-off or refused answer) keeps its cost lines.
-        await ledger.fail(spec.key, owner, toStored(error), error.costUsd !== undefined ? meter.lines : undefined);
+        // Receipts are kept for every failure (a possibly-charged call's request id is how to ask the provider);
+        // cost lines only when the provider reported a charge.
+        await ledger.fail(spec.key, owner, toStored(error), { lines: error.costUsd !== undefined ? meter.lines : [], receipts: meter.receipts });
         error.step = spec.key;
         throw error;
       }

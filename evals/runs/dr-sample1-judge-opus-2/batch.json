@@ -1,0 +1,11 @@
+{
+ "batchId": "msgbatch_01L4kenRvWGgBCHefQrhyueZ",
+ "model": "claude-opus-5-5",
+ "effort": "low",
+ "maxTokens": 1000,
+ "promptHash": "2fbd9aafd35f27f7",
+ "pairs": "runs/deepresearch-heldout-1/.private/sample-pairs.jsonl",
+ "requests": 104,
+ "worstCaseUsd": 1.3491980000000006,
+ "submittedAt": "2026-12-12T02:11:07.419Z"
+}

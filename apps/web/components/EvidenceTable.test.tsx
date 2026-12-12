@@ -44,10 +44,18 @@ describe('EvidenceTable', () => {
     expect(out).toContain('Valyu’s copy of the registry has no results date');
   });
 
-  it("gives a results paper its linked trial's facts and names the trial", () => {
+  it('lists a results paper under the trial it reports, so the trial and its facts appear once', () => {
     const out = text(<EvidenceTable task={demoTask} onOpen={() => {}} />);
-    expect(out).toContain('linked trial DEMO-1 NCT09999999');
-    expect(out.match(/1,200/g)).toHaveLength(2); // the trial's row and the paper's row
+    expect(out).toContain('Reported in: Results of DEMO-1');
+    expect(out.match(/1,200/g)).toHaveLength(1);
+    expect(out).toContain('2 sources cited · 1 trial');
+    expect(out).toContain('2 sentences'); // the trial row counts the paper's sentence too
+  });
+
+  it('a paper that states a trial not among the sources keeps its own row and names the trial', () => {
+    const lone = { ...demoTask, sources: [paper] } as TaskView;
+    const out = text(<EvidenceTable task={lone} onOpen={() => {}} />);
+    expect(out).toContain('linked trial NCT09999999');
   });
 });
 

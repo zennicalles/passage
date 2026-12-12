@@ -5,7 +5,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { modelWorstCaseUsd } from '@research-service/providers';
+import { haikuWorstCaseUsd } from '@research-service/providers';
 import type { ModelClient, ModelRequest, ModelResponse } from '@research-service/shared';
 
 export interface ModelCache extends ModelClient {
@@ -23,7 +23,7 @@ export function modelRequestKey(request: ModelRequest): string {
 }
 
 /** live = null means replay only: a request that was never saved throws, so a replay can never spend. */
-export function createModelCache(dir: string, live: ModelClient | null, worstCaseUsd: ModelClient['worstCaseUsd'] = modelWorstCaseUsd): ModelCache {
+export function createModelCache(dir: string, live: ModelClient | null, worstCaseUsd: ModelClient['worstCaseUsd'] = haikuWorstCaseUsd): ModelCache {
   mkdirSync(dir, { recursive: true });
   const estimate = live ? live.worstCaseUsd.bind(live) : worstCaseUsd;
   const cache: ModelCache = {

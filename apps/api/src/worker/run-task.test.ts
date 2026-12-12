@@ -97,6 +97,14 @@ describe.skipIf(!emulator)('worker runTask', { timeout: 30_000 }, () => {
     expect(lines.map((l) => l.kind)).toEqual(['valyu_results', 'model_input_tokens', 'model_output_tokens']);
     expect(lines[0]).toMatchObject({ detail: 'valyu/valyu-pubmed', units: 3 });
     expect(lines.reduce((sum, l) => sum + l.usd, 0)).toBeCloseTo(view!.cost.spentUsd + view!.cost.possiblyChargedUsd, 5);
+
+    // Every paid step carries the provider's own record of its call, and its reservation beside its charge.
+    const steps = (await deps.db.collection('tasks').doc(taskId).collection('steps').get()).docs.map((d) => d.data());
+    const search = steps.find((s) => s.key === 'search-1-00')!;
+    expect(search.receipts).toEqual([expect.objectContaining({ provider: 'valyu', id: fake.charges[0]!.txId, outcome: 'ok' })]);
+    expect(search.reservationUsd).toBeGreaterThanOrEqual(search.costUsd);
+    const write = steps.find((s) => s.key === 'write-1-00')!;
+    expect(write.receipts).toEqual([expect.objectContaining({ provider: 'scripted', outcome: 'ok' })]);
   });
 
   it('records a refused answer as model_refused, with the refused call\'s cost in the lines', async () => {

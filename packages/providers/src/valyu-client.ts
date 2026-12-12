@@ -10,7 +10,7 @@ import {
   type ValyuSearchOptions,
   type ValyuSearchResponse,
 } from '@research-service/shared';
-import { recordCostLines } from './metering.ts';
+import { recordCostLines, recordReceipt } from './metering.ts';
 import { createPacer, realClock, type Clock, type Pacer } from './pacer.ts';
 import { VALYU_MAX_PRICE_PER_RESULT_USD, VALYU_PRICE_PER_RESULT_USD } from './prices.ts';
 
@@ -175,6 +175,7 @@ export function createValyuClient(config: ValyuClientConfig): ValyuClient {
           };
           if (r.error) response.notice = r.error;
           recordCostLines(valyuCostLines(response));
+          recordReceipt({ provider: 'valyu', ...(r.tx_id ? { id: r.tx_id } : {}), costUsd: response.costUsd, ms: response.ms, attempts: attempt, outcome: 'ok' });
           return response;
         }
         const failure = classifyValyuError(r.error, r.rateLimit);

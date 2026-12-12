@@ -3,6 +3,7 @@ import { ProviderFailure, type StepSpec } from '@research-service/shared';
 import { Crash, faultOnce } from './faults.ts';
 import { createMemoryLedger, createInMemoryRunStep } from './memory-ledger.ts';
 import type { Clock } from './pacer.ts';
+import { recordReceipt } from './metering.ts';
 import { createRunStep } from './run-step.ts';
 import { startCheck } from './budget.ts';
 import { stopReasonOf } from './stop-reason.ts';
@@ -78,6 +79,25 @@ describe('runStep', () => {
     expect(run).toHaveBeenCalledTimes(2);
     expect(clock.waits).toEqual([1000]);
     expect(ledger.state()).toMatchObject({ spentUsd: 0.02, possiblyChargedUsd: 0.05, reservedUsd: 0, paidSteps: 2 });
+  });
+
+  it('keeps every attempt\'s receipt on the step, and the reservation beside the charge', async () => {
+    const ledger = createMemoryLedger({ capUsd: 1 });
+    const runStep = createRunStep({ ledger, owner: 'g1', signal: never, clock: instantClock() });
+    let call = 0;
+    const run = async () => {
+      call++;
+      if (call === 1) {
+        recordReceipt({ provider: 'anthropic', requestId: 'req_1', ms: 5, attempts: 1, outcome: 'failed' });
+        throw timeout();
+      }
+      recordReceipt({ provider: 'valyu', id: 'tx_2', costUsd: 0.02, ms: 5, attempts: 1, outcome: 'ok' });
+      return { value: 'ok', costUsd: 0.02 };
+    };
+    await runStep(search('search-1-00', 0.05, run));
+    const step = await ledger.read('search-1-00');
+    expect(step).toMatchObject({ status: 'done', attempt: 2, reservationUsd: 0.05, costUsd: 0.02 });
+    expect(step!.receipts!.map((r) => r.id ?? r.requestId)).toEqual(['req_1', 'tx_2']);
   });
 
   it('fails after three attempts, saves the failure, and a replay rethrows it without calling again', async () => {

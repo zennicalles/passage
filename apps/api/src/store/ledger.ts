@@ -2,7 +2,7 @@
 // for them again. Each move is one transaction over the task document (budget, lease) and the step document, and
 // each one checks the lease generation first, so a worker that lost the task cannot write to it.
 import { Timestamp, type DocumentReference, type Firestore, type Transaction } from '@google-cloud/firestore';
-import { release, reserve, settle, wrapUpReached, type BudgetState, type LedgerStep, type StepLedger } from '@research-service/providers';
+import { metered, release, reserve, settle, wrapUpReached, type BudgetState, type LedgerStep, type StepLedger } from '@research-service/providers';
 import { isFinal, type StepDoc, type TaskDoc } from './docs.ts';
 import { LeaseLost } from './store.ts';
 import { transaction } from './tx.ts';
@@ -68,7 +68,18 @@ export function createFirestoreLedger(db: Firestore, taskId: string, generation:
         const result = reserve(task.budget, { reserveUsd, optional, fromWriterReserve, paid: kind !== 'code' });
         cached = task.budget;
         if (!result.ok) return { started: false as const, reason: result.reason };
-        const step: StepDoc = { key, kind, status: 'pending', owner, attempt: (previous?.attempt ?? 0) + 1, reservedUsd: reserveUsd, updatedAt: Timestamp.fromMillis(now()) };
+        // A new attempt starts a fresh record but keeps the earlier attempts' receipts: every charge stays traceable.
+        const step: StepDoc = {
+          key,
+          kind,
+          status: 'pending',
+          owner,
+          attempt: (previous?.attempt ?? 0) + 1,
+          reservedUsd: reserveUsd,
+          reservationUsd: reserveUsd,
+          ...(previous?.receipts ? { receipts: previous.receipts } : {}),
+          updatedAt: Timestamp.fromMillis(now()),
+        };
         tx.set(stepRef(key), step);
         tx.update(taskRef, { budget: result.state, version: task.version + 1 });
         cached = result.state;
@@ -76,34 +87,36 @@ export function createFirestoreLedger(db: Firestore, taskId: string, generation:
       }));
     },
 
-    async finish(key, _owner, value, costUsd, lines) {
+    async finish(key, _owner, value, costUsd, meter) {
       await move(key, (task, step) => {
         const costByKind = { ...task.costByKind };
         if (step.kind === 'valyu') costByKind.valyuUsd += costUsd;
         if (step.kind === 'model') costByKind.modelUsd += costUsd;
         return {
           budget: settle(task.budget, step.reservedUsd, costUsd),
-          step: { status: 'done', reservedUsd: 0, costUsd, ...(value !== undefined ? { valueJson: JSON.stringify(value) } : {}), ...(lines?.length ? { lines } : {}) },
+          step: { status: 'done', reservedUsd: 0, costUsd, ...(value !== undefined ? { valueJson: JSON.stringify(value) } : {}), ...metered(step, meter) },
           costByKind,
         };
       });
     },
 
-    async attemptFailed(key, _owner, possiblyCharged) {
-      await move(key, (task, step) => ({ budget: release(task.budget, step.reservedUsd, possiblyCharged), step: { reservedUsd: 0 } }));
+    async attemptFailed(key, _owner, possiblyCharged, meter) {
+      await move(key, (task, step) => ({
+        budget: release(task.budget, step.reservedUsd, possiblyCharged),
+        step: { reservedUsd: 0, ...metered(step, meter && { lines: [], receipts: meter.receipts }) },
+      }));
     },
 
-    async fail(key, _owner, failure, lines) {
+    async fail(key, _owner, failure, meter) {
       await move(key, (task, step) => {
         // A failed call with a known charge is settled at that cost, like a finished one.
         if (failure.costUsd === undefined) {
-          return { budget: release(task.budget, step.reservedUsd, failure.possiblyCharged), step: { status: 'failed', reservedUsd: 0, failure } };
+          return { budget: release(task.budget, step.reservedUsd, failure.possiblyCharged), step: { status: 'failed', reservedUsd: 0, failure, ...metered(step, meter) } };
         }
-        const withLines = lines?.length ? { lines } : {};
         const costByKind = { ...task.costByKind };
         if (step.kind === 'valyu') costByKind.valyuUsd += failure.costUsd;
         if (step.kind === 'model') costByKind.modelUsd += failure.costUsd;
-        return { budget: settle(task.budget, step.reservedUsd, failure.costUsd), step: { status: 'failed', reservedUsd: 0, failure, ...withLines }, costByKind };
+        return { budget: settle(task.budget, step.reservedUsd, failure.costUsd), step: { status: 'failed', reservedUsd: 0, failure, ...metered(step, meter) }, costByKind };
       });
     },
 

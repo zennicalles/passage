@@ -65,12 +65,25 @@ export function trialName(source: Source): string | undefined {
   return prefix && prefix.length <= 40 && prefix !== source.title ? prefix : undefined;
 }
 
+/** A cited paper or page that reports a trial in the table, shown under that trial's row. */
+export interface ReportedIn {
+  source: Source;
+  name: string;
+  detail?: string;
+  citedIn: number;
+  passageIds: string[];
+}
+
 export interface EvidenceRow {
   source: Source;
-  /** Sentences in the report that cite this source. */
+  /** Sentences in the report that cite this source, or any paper or page listed under it. */
   citedIn: number;
-  /** Its passages the report cites, in report order. */
+  /** The cited passages of this source and of everything under it, in report order. */
   passageIds: string[];
+  /** Whether the report cites this source's own passages (a trial row may be there only for its papers). */
+  ownCited: boolean;
+  /** Papers and pages that report this trial (they state its registration number), cited by the report. */
+  reportedIn: ReportedIn[];
   name: string;
   detail?: string;
   phase?: string;
@@ -78,6 +91,30 @@ export interface EvidenceRow {
   status?: string;
   results?: TrialResults;
   date?: string;
+}
+
+const SITE_SUFFIX = /\s+[-–]\s+(PMC|PubMed|ScienceDirect|Europe PMC|NCBI|Wiley Online Library|SpringerLink|Semantic Scholar|ResearchGate)\s*$/i;
+
+/**
+ * A page title without the site's name around it: "Alirocumab and Outcomes … | New England Journal of Medicine"
+ * → "Alirocumab and Outcomes …". Also drops a leading "N/A:" and a title that repeats itself. Pipes are cut only
+ * from the end and only when what is left is still a title, since a scientific title almost never uses one.
+ */
+export function cleanTitle(title: string): string {
+  let t = title.trim().replace(/^N\/A\s*[:\-–]\s*/i, '');
+  for (;;) {
+    const cut = t.lastIndexOf(' | ');
+    if (cut < 15 || t.length - cut > 80) break;
+    t = t.slice(0, cut).trim();
+  }
+  t = t.replace(SITE_SUFFIX, '').trim();
+  const half = t.match(/^(.{20,}?)[.\s]+\1\.?$/);
+  return half ? half[1]! : t;
+}
+
+/** How many sources the report cites: each row's own source when cited, plus the papers listed under it. */
+export function citedSourceCount(rows: EvidenceRow[]): number {
+  return rows.reduce((n, r) => n + (r.ownCited ? 1 : 0) + r.reportedIn.length, 0);
 }
 
 function phaseRank(phase?: string): number {
@@ -91,7 +128,11 @@ function lastNames(authors?: string[]): string | undefined {
   return authors!.length > 1 ? `${first} et al.` : first;
 }
 
-/** One row per source the report cites: trials first (highest phase first), then papers and preprints (newest first), then the rest. */
+/**
+ * One row per cited source, except that a cited paper or page stating a trial's registration number is listed
+ * under that trial's row when the trial is among the sources, so a trial appears once with its registry facts.
+ * Order: trials first (highest phase first), then papers and preprints (newest first), then the rest.
+ */
 export function evidenceRows(task: TaskView): EvidenceRow[] {
   const sources = task.sources ?? [];
   const sourceOf = new Map(sources.flatMap((s) => s.passages.map((p) => [p.id, s] as const)));
@@ -100,18 +141,32 @@ export function evidenceRows(task: TaskView): EvidenceRow[] {
   const rows = new Map<string, EvidenceRow & { firstAt: number }>();
 
   const trialByNct = new Map(sources.flatMap((s) => (s.card.kind === 'trial' ? [[s.card.nctId, s] as const] : [])));
+  const rowFor = (source: Source, at: number) => {
+    let row = rows.get(source.id);
+    if (!row) {
+      row = { ...describe(source, asOf), ...linkedTrialFacts(source, trialByNct, asOf), source, citedIn: 0, passageIds: [], ownCited: false, reportedIn: [], firstAt: at };
+      rows.set(source.id, row);
+    }
+    return row;
+  };
   sentences.forEach((ids, at) => {
-    const seen = new Set<string>();
+    const countedRows = new Set<string>();
+    const countedReports = new Set<string>();
     for (const id of ids) {
       const source = sourceOf.get(id);
       if (!source) continue;
-      let row = rows.get(source.id);
-      if (!row) {
-        row = { ...describe(source, asOf), ...linkedTrialFacts(source, trialByNct, asOf), source, citedIn: 0, passageIds: [], firstAt: at };
-        rows.set(source.id, row);
-      }
+      const trial = source.card.kind !== 'trial' && source.trialNctId ? trialByNct.get(source.trialNctId) : undefined;
+      const row = rowFor(trial ?? source, at);
       if (!row.passageIds.includes(id)) row.passageIds.push(id);
-      if (!seen.has(source.id)) { row.citedIn += 1; seen.add(source.id); }
+      if (!countedRows.has(row.source.id)) { row.citedIn += 1; countedRows.add(row.source.id); }
+      if (!trial) { row.ownCited = true; continue; }
+      let entry = row.reportedIn.find((r) => r.source.id === source.id);
+      if (!entry) {
+        entry = { source, name: cleanTitle(source.title), detail: describe(source, asOf).detail, citedIn: 0, passageIds: [] };
+        row.reportedIn.push(entry);
+      }
+      if (!entry.passageIds.includes(id)) entry.passageIds.push(id);
+      if (!countedReports.has(source.id)) { entry.citedIn += 1; countedReports.add(source.id); }
     }
   });
 
@@ -125,7 +180,7 @@ export function evidenceRows(task: TaskView): EvidenceRow[] {
     .map(({ firstAt: _firstAt, ...row }) => row);
 }
 
-function describe(source: Source, asOf: Date): Omit<EvidenceRow, 'source' | 'citedIn' | 'passageIds'> {
+function describe(source: Source, asOf: Date): Omit<EvidenceRow, 'source' | 'citedIn' | 'passageIds' | 'ownCited' | 'reportedIn'> {
   const card = source.card;
   switch (card.kind) {
     case 'trial': {
@@ -144,12 +199,12 @@ function describe(source: Source, asOf: Date): Omit<EvidenceRow, 'source' | 'cit
     case 'paper':
     case 'preprint':
       return {
-        name: source.title,
+        name: cleanTitle(source.title),
         detail: lastNames(card.authors),
         date: card.publicationDate ? shortDate(card.publicationDate) : undefined,
       };
     default:
-      return { name: source.title, detail: hostname(source.url) };
+      return { name: cleanTitle(source.title), detail: hostname(source.url) };
   }
 }
 

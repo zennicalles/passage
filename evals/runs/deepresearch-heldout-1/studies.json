@@ -1,0 +1,181 @@
+[
+ {
+  "questionId": "q02",
+  "status": "completed",
+  "nSources": 6,
+  "found": [
+   "TRAILBLAZER-ALZ 2"
+  ],
+  "missed": [],
+  "unreachable": [],
+  "secs": 233,
+  "credits": 25,
+  "reportChars": 19377
+ },
+ {
+  "questionId": "q03",
+  "status": "completed",
+  "nSources": 9,
+  "found": [
+   "SURMOUNT-1"
+  ],
+  "missed": [],
+  "unreachable": [],
+  "secs": 152,
+  "credits": 25,
+  "reportChars": 20974
+ },
+ {
+  "questionId": "q05",
+  "status": "completed",
+  "nSources": 6,
+  "found": [
+   "CLEAR Outcomes"
+  ],
+  "missed": [],
+  "unreachable": [],
+  "secs": 225,
+  "credits": 25,
+  "reportChars": 15679
+ },
+ {
+  "questionId": "q06",
+  "status": "completed",
+  "nSources": 9,
+  "found": [
+   "ATTR-ACT"
+  ],
+  "missed": [],
+  "unreachable": [],
+  "secs": 140,
+  "credits": 25,
+  "reportChars": 15962
+ },
+ {
+  "questionId": "q08",
+  "status": "completed",
+  "nSources": 10,
+  "found": [],
+  "missed": [
+   "KEYNOTE-024"
+  ],
+  "unreachable": [],
+  "secs": 123,
+  "credits": 25,
+  "reportChars": 18378
+ },
+ {
+  "questionId": "q13",
+  "status": "completed",
+  "nSources": 14,
+  "found": [
+   "EPIC-HR"
+  ],
+  "missed": [],
+  "unreachable": [],
+  "secs": 298,
+  "credits": 25,
+  "reportChars": 24665
+ },
+ {
+  "questionId": "q22",
+  "status": "completed",
+  "nSources": 11,
+  "found": [
+   "Swedish national cohort (Lei 2020)"
+  ],
+  "missed": [],
+  "unreachable": [],
+  "secs": 327,
+  "credits": 25,
+  "reportChars": 16769
+ },
+ {
+  "questionId": "q24",
+  "status": "completed",
+  "nSources": 18,
+  "found": [],
+  "missed": [
+   "MAPP1"
+  ],
+  "unreachable": [],
+  "secs": 157,
+  "credits": 25,
+  "reportChars": 23088
+ },
+ {
+  "questionId": "q28",
+  "status": "completed",
+  "nSources": 19,
+  "found": [
+   "CLEAR SYNERGY (OASIS 9)"
+  ],
+  "missed": [],
+  "unreachable": [],
+  "secs": 267,
+  "credits": 25,
+  "reportChars": 24592
+ },
+ {
+  "questionId": "q29",
+  "status": "completed",
+  "nSources": 16,
+  "found": [
+   "COLCOT",
+   "LoDoCo2"
+  ],
+  "missed": [
+   "CLEAR SYNERGY (OASIS 9)"
+  ],
+  "unreachable": [],
+  "secs": 197,
+  "credits": 25,
+  "reportChars": 23486
+ },
+ {
+  "questionId": "q30",
+  "status": "completed",
+  "nSources": 24,
+  "found": [],
+  "missed": [
+   "ASPREE",
+   "ASCEND",
+   "ARRIVE"
+  ],
+  "unreachable": [],
+  "secs": 207,
+  "credits": 25,
+  "reportChars": 22399
+ },
+ {
+  "questionId": "q36",
+  "status": "completed",
+  "nSources": 15,
+  "found": [
+   "LOVIT"
+  ],
+  "missed": [],
+  "unreachable": [],
+  "secs": 169,
+  "credits": 25,
+  "reportChars": 20588
+ },
+ {
+  "questionId": "q40",
+  "status": "completed",
+  "nSources": 25,
+  "found": [
+   "Jinek 2012",
+   "Broad patent on eukaryotic CRISPR-Cas9"
+  ],
+  "missed": [
+   "Cong 2013"
+  ],
+  "unreachable": [
+   "Cong 2013"
+  ],
+  "secs": 194,
+  "credits": 25,
+  "reportChars": 31950
+ }
+]

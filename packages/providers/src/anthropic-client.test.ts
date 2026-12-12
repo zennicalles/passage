@@ -2,6 +2,7 @@ import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { ProviderFailure, type ModelRequest } from '@research-service/shared';
+import { meterScope } from './metering.ts';
 import { anthropicSchemaProblems, createAnthropicClient, haikuCostUsd, haikuInputTokensBound, haikuWorstCaseUsd, HAIKU_CHARS_PER_TOKEN } from './anthropic-client.ts';
 import type { Clock } from './pacer.ts';
 
@@ -137,6 +138,18 @@ describe('anthropic client against a fake endpoint, through the real SDK', () =>
     replies.push('hang');
     const f = await failureOf(client(300).model.generate(request, never));
     expect([f.kind, f.possiblyCharged]).toEqual(['timeout', true]);
+  });
+
+  it('records a receipt per call: the message id and request id on an answer, the request id on a final failure', async () => {
+    replies.push({ ...message('{"plan":[]}'), headers: { 'request-id': 'req_ok' } });
+    const ok = meterScope();
+    await ok.run(() => client().model.generate(request, never));
+    expect(ok.receipts).toEqual([{ provider: 'anthropic', id: 'msg_1', requestId: 'req_ok', costUsd: expect.any(Number), ms: expect.any(Number), attempts: 1, outcome: 'ok' }]);
+
+    replies.push(apiError(500, 'api_error', { 'request-id': 'req_bad' }));
+    const bad = meterScope();
+    await failureOf(bad.run(() => client().model.generate(request, never)));
+    expect(bad.receipts).toEqual([{ provider: 'anthropic', requestId: 'req_bad', ms: expect.any(Number), attempts: 1, outcome: 'failed' }]);
   });
 
   it('stops when the task aborts, with the task\'s reason', async () => {

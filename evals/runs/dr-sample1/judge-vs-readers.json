@@ -1,0 +1,93 @@
+{
+ "judgeRunDirs": [
+  "dr-sample1-judge-opus-1",
+  "dr-sample1-judge-opus-2",
+  "dr-sample1-judge-opus-3"
+ ],
+ "n": 104,
+ "judgeRuns": 3,
+ "verdictCounted": "majority of three",
+ "sentencesChangedBetweenRuns": {
+  "k": 7,
+  "n": 104,
+  "rate": 0.0673076923076923,
+  "range": [
+   0.032983269269930095,
+   0.1324593799489242
+  ]
+ },
+ "exactAgreement": {
+  "k": 95,
+  "n": 104,
+  "rate": 0.9134615384615384,
+  "range": [
+   0.8436613378211323,
+   0.953804575147518
+  ]
+ },
+ "readersFlaggedCaught": {
+  "k": 80,
+  "n": 81,
+  "rate": 0.9876543209876543,
+  "range": [
+   0.9333295783588225,
+   0.9978174061393479
+  ]
+ },
+ "falseAlarmsOnReaderSupported": {
+  "k": 3,
+  "n": 23,
+  "rate": 0.13043478260869565,
+  "range": [
+   0.04537576514344702,
+   0.32127897973018194
+  ]
+ },
+ "disagreements": [
+  {
+   "id": "dr-q02-003",
+   "readers": "not",
+   "judge": "partly"
+  },
+  {
+   "id": "dr-q13-002",
+   "readers": "not",
+   "judge": "partly"
+  },
+  {
+   "id": "dr-q24-051",
+   "readers": "partly",
+   "judge": "not"
+  },
+  {
+   "id": "dr-q28-018",
+   "readers": "partly",
+   "judge": "supported"
+  },
+  {
+   "id": "dr-q29-030",
+   "readers": "not",
+   "judge": "partly"
+  },
+  {
+   "id": "dr-q29-032",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "dr-q29-056",
+   "readers": "supported",
+   "judge": "partly"
+  },
+  {
+   "id": "dr-q30-006",
+   "readers": "partly",
+   "judge": "not"
+  },
+  {
+   "id": "dr-q30-021",
+   "readers": "supported",
+   "judge": "partly"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 import { FAMILY_BY_DATASET, SourceCard } from '@research-service/shared';
 import { describe, expect, it } from 'vitest';
-import { keysFromUrl, parseResult, titleKey } from './parse.ts';
+import { keysFromUrl, parseResult, STORED_CONTENT_BYTES, storedResponse, titleKey } from './parse.ts';
 import { allResults, loadFixture } from './test-support/fixtures.ts';
 
 const first = (file: string, pred: (id: string) => boolean = () => true) => {
@@ -149,5 +149,34 @@ describe('merge keys from URLs', () => {
   it('drops markup from titles', () => {
     const r = allResults().find(({ result }) => String(result.title).includes('<i> PCSK9'))!.result;
     expect(parseResult(r)!.title).toBe('PCSK9 Variants in Familial Hypercholesterolemia: A Comprehensive Synopsis');
+  });
+});
+
+describe('storedResponse', () => {
+  it('shrinks structured content too large for a ledger entry, keeps every other field, and parses to the same text', () => {
+    const assays = Array.from({ length: 6000 }, (_, i) => ({ aid: i, target: `kinase ${i}`, activity: 'active', value_nm: i * 1.5 }));
+    const big = { source: 'valyu/valyu-pubchem', url: 'https://pubchem.ncbi.nlm.nih.gov/compound/5291', id: 'v1', title: 'Imatinib (CID 5291)', content: { cid: 5291, molecular_formula: 'C29H31N7O', bioactivity: assays } };
+    const small = { source: 'valyu/valyu-pubmed', url: 'https://pubmed.ncbi.nlm.nih.gov/1', id: 'v2', title: 'A paper', doi: '10.1/x', pmid: '1', content: 'Short text.' };
+    const response = { txId: 't', results: [big, small], costUsd: 0.01, warnings: [] };
+    expect(JSON.stringify(response).length).toBeGreaterThan(400_000);
+    const stored = storedResponse(response as never) as typeof response;
+    expect(Buffer.byteLength(JSON.stringify(stored))).toBeLessThan(STORED_CONTENT_BYTES + 5_000);
+    expect(stored.results[1]).toBe(small);
+    const { content: _c, ...rest } = stored.results[0]!;
+    const { content: _o, ...orig } = big;
+    expect(rest).toEqual(orig);
+    expect(parseResult(stored.results[0] as never)?.text).toBe(parseResult(big as never)?.text);
+  });
+
+  it('returns a response with nothing too large unchanged', () => {
+    const response = { txId: null, results: [{ source: 'web', url: 'https://a.org', content: 'x'.repeat(30_000) }], costUsd: 0, warnings: [] };
+    expect(storedResponse(response as never)).toBe(response);
+  });
+
+  it('counts bytes, not characters: long text of three-byte characters is cut to fit', () => {
+    const response = { txId: null, results: [{ source: 'web', url: 'https://a.org', content: '\u03b1\u2192'.repeat(20_000) }], costUsd: 0, warnings: [] };
+    const content = (storedResponse(response as never) as typeof response).results[0]!.content;
+    expect(Buffer.byteLength(content)).toBeLessThanOrEqual(STORED_CONTENT_BYTES);
+    expect(Buffer.byteLength(content)).toBeGreaterThan(STORED_CONTENT_BYTES - 10);
   });
 });

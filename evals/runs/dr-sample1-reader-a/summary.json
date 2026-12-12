@@ -1,0 +1,6 @@
+{
+ "model": "claude-fable-5-2",
+ "requests": 104,
+ "answered": 103,
+ "costUsd": 0.7777559999999996
+}

@@ -56,15 +56,24 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const run = process.argv[2];
   if (!run) throw new Error('usage: node src/outside/score-deepresearch.ts <run folder>');
   const questions = new Map(loadQuestions().questions.map((q) => [q.id, q]));
+  const reach = JSON.parse(readFileSync(new URL('../../questions/reachability.json', import.meta.url), 'utf8')) as { studies: { question: string; study: string; reachable: boolean }[] };
+  const unreachable = new Set(reach.studies.filter((x) => !x.reachable).map((x) => `${x.question}|${x.study}`));
   const pairs: JudgeInput[] = [];
   const studies: Record<string, unknown>[] = [];
   for (const file of readdirSync(join(run, '.private')).filter((f) => /^q\d+\.json$/i.test(f)).sort()) {
     const qid = file.replace(/\.json$/, '');
-    const d = JSON.parse(readFileSync(join(run, '.private', file), 'utf8')) as { status?: string; output?: string; sources?: DrSource[] };
+    const d = JSON.parse(readFileSync(join(run, '.private', file), 'utf8')) as { status?: string; output?: string; sources?: DrSource[]; created_at?: string; completed_at?: string; cost_credits?: number };
     const sources = new Map((d.sources ?? []).map((s) => [String(s.source_id), s]));
     const q = questions.get(qid)!;
     const r = studiesFound(q.expected ?? [], [...sources.values()].map(resultOf));
-    studies.push({ questionId: qid, status: d.status, nSources: sources.size, found: r.found, missed: r.missed });
+    // Valyu's own timestamps: the task's time on their side, from creation to completion.
+    const secs = d.created_at && d.completed_at ? Math.round((Date.parse(d.completed_at) - Date.parse(d.created_at)) / 1000) : null;
+    studies.push({
+      questionId: qid, status: d.status, nSources: sources.size, found: r.found, missed: r.missed,
+      // Studies no Valyu search could reach (questions/reachability.json) leave the denominator, as they do for ours.
+      unreachable: (q.expected ?? []).filter((e) => unreachable.has(`${qid}|${e.study}`)).map((e) => e.study),
+      secs, credits: d.cost_credits ?? null, reportChars: (d.output ?? '').length,
+    });
     if (d.status !== 'completed' || typeof d.output !== 'string') continue;
     sentencesOf(d.output).forEach((s, i) => {
       const passages = s.cited.map((id) => ({ id: `S${id}`, text: excerptsOf(sources.get(id) ?? {}) })).filter((p) => p.text);
@@ -73,6 +82,15 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   }
   writeFileSync(join(run, '.private', 'pairs.jsonl'), pairs.map((p) => JSON.stringify(p)).join('\n') + '\n');
   writeFileSync(join(run, 'studies.json'), JSON.stringify(studies, null, 1) + '\n');
-  const found = studies.reduce((n, s) => n + (s.found as string[]).length, 0), total = studies.reduce((n, s) => n + (s.found as string[]).length + (s.missed as string[]).length, 0);
-  console.log(`${studies.length} reports, ${pairs.length} cited sentences, expected studies found ${found}/${total}`);
+  const n = (k: string) => studies.reduce((t, s) => t + (s[k] as string[]).length, 0);
+  const foundReachable = studies.reduce((t, s) => t + (s.found as string[]).filter((x) => !(s.unreachable as string[]).includes(x)).length, 0);
+  const secs = studies.map((s) => s.secs as number | null).filter((x): x is number => x !== null).sort((a, b) => a - b);
+  const summary = {
+    nReports: studies.length, completed: studies.filter((s) => s.status === 'completed').length, citedSentences: pairs.length,
+    found: n('found'), expected: n('found') + n('missed'), foundReachable, expectedReachable: n('found') + n('missed') - n('unreachable'),
+    credits: studies.reduce((t, s) => t + ((s.credits as number | null) ?? 0), 0), medianSecs: secs[Math.floor(secs.length / 2)] ?? null,
+    minSecs: secs[0] ?? null, maxSecs: secs.at(-1) ?? null,
+  };
+  writeFileSync(join(run, 'summary.json'), JSON.stringify(summary, null, 1) + '\n');
+  console.log(JSON.stringify(summary));
 }

@@ -99,7 +99,7 @@ test('a report that stopped early says so in the badge and above the report', as
 test('the evidence table lists what the real example cites, and a row opens that source beside the report', async ({ page }) => {
   await page.goto('/t/sample-pcsk9');
   const table = page.getByRole('region', { name: 'What this report rests on' });
-  await expect(table.getByRole('row')).toHaveCount(8); // header + 7 cited sources
+  await expect(table.getByRole('row')).toHaveCount(7); // header + 6: each trial once, its NEJM page listed under it
   await table.getByRole('button', { name: 'ODYSSEY Outcomes' }).click();
   const panel = page.getByRole('complementary', { name: 'Evidence' });
   await expect(panel.getByRole('region', { name: 'Source S21' })).toBeVisible();
@@ -114,4 +114,15 @@ test('a completed trial with no results posted is flagged in the table and on it
   const panel = page.getByRole('complementary', { name: 'Evidence' });
   await expect(panel.locator('[data-results="none"]')).toBeVisible();
   await expect(panel.getByText(/Valyu’s copy of the registry and may lag/)).toBeVisible();
+});
+
+test('a trial cited only through its journal page still gets its row, and the page opens from under it', async ({ page }) => {
+  await page.goto('/t/sample-pcsk9');
+  const table = page.getByRole('region', { name: 'What this report rests on' });
+  const fourier = table.locator('tr[data-source="S20"]');
+  await expect(fourier).toContainText('FOURIER');
+  await expect(fourier).toContainText('Phase 3');
+  await expect(table).not.toContainText('New England Journal of Medicine');
+  await fourier.getByRole('button', { name: /Evolocumab and Clinical Outcomes/ }).click();
+  await expect(page.getByRole('complementary', { name: 'Evidence' }).getByRole('region', { name: 'Source S22' })).toBeVisible();
 });

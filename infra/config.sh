@@ -23,7 +23,6 @@ BUILDER_SA="image-builder@$SA_DOMAIN"
 EVALS_SA="evals-reader@$SA_DOMAIN"
 
 QUEUE="research"
-BUCKET="$PROJECT-steps"
 REPO="valyu"
 IMAGE_BASE="$REGION-docker.pkg.dev/$PROJECT/$REPO/research"
 VALYU_SECRET="valyu-api-key"
@@ -75,3 +74,6 @@ new_access_code() {
   node -e 'const b=require("crypto").randomBytes(20),a="abcdefghijklmnopqrstuvwxyz234567";let bits=0,v=0,o="";
     for(const x of b){v=(v<<8)|x;bits+=8;while(bits>=5){o+=a[(v>>>(bits-5))&31];bits-=5}}process.stdout.write(o)'
 }
+
+# The Vercel CLI, at a version Vercel's API still accepts (it refuses old ones), without a global install.
+vercel() { npx -y vercel@latest "$@"; }

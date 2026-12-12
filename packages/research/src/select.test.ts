@@ -138,6 +138,33 @@ describe('dropping', () => {
     expect(out.entities).toEqual([{ name: 'zorbitinib', mentioned: false }]);
   });
 
+  describe('E14: a named study\'s own record is kept when it names none of the entities', () => {
+    const paper = (id: string, title: string, content: string) => ({
+      id, source: 'valyu/valyu-pubmed', url: `https://pubmed.ncbi.nlm.nih.gov/${id}/`, title, content, doi: `10.1000/${id}`,
+    });
+    const odyssey = paper('101', 'ODYSSEY OUTCOMES: alirocumab and cardiovascular outcomes after acute coronary syndrome', 'Alirocumab reduced major adverse cardiovascular events.');
+    const other = paper('102', 'Alirocumab in familial hypercholesterolaemia', 'Alirocumab lowered LDL cholesterol.');
+    const pcsk9 = paper('103', 'PCSK9 inhibition and LDL cholesterol', 'PCSK9 inhibitors lower LDL cholesterol.');
+    const entities = [{ name: 'PCSK9' }];
+
+    it('keeps the record that names the study, from that study\'s search', () => {
+      const out = selectSources([{ searchId: 's1', results: [pcsk9] }, { searchId: 's2', results: [odyssey, other] }] as never, { entities, studyOf: { s2: 'ODYSSEY OUTCOMES' } });
+      expect(out.sources.map((x) => x.title)).toEqual([pcsk9.title, odyssey.title]);
+      expect(out.dropped.map((d) => d.valyuId)).toEqual(['102']);
+    });
+
+    it('does not keep it from a search that was not for the study', () => {
+      const out = selectSources([{ searchId: 's1', results: [pcsk9, odyssey] }] as never, { entities, studyOf: { s2: 'ODYSSEY OUTCOMES' } });
+      expect(out.sources.map((x) => x.title)).toEqual([pcsk9.title]);
+    });
+
+    it('keeps nothing when no result names any entity, so an invented drug still ends with no sources', () => {
+      const out = selectSources([{ searchId: 's2', results: [odyssey] }] as never, { entities: [{ name: 'zorbitinib' }], studyOf: { s2: 'ODYSSEY OUTCOMES' } });
+      expect(out.sources).toHaveLength(0);
+      expect(out.dropped.map((d) => [d.valyuId, d.reason])).toEqual([['101', 'no_named_entity']]);
+    });
+  });
+
   it('a named drug keeps the results that mention it, by name or synonym', () => {
     const all = selectSources(searchesFor('plan-Q1-'));
     const out = selectSources(searchesFor('plan-Q1-'), { entities: [{ name: 'semaglutide', synonyms: ['Wegovy'] }] });

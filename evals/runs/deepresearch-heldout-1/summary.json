@@ -1,0 +1,13 @@
+{
+ "nReports": 13,
+ "completed": 13,
+ "citedSentences": 667,
+ "found": 12,
+ "expected": 19,
+ "foundReachable": 12,
+ "expectedReachable": 18,
+ "credits": 325,
+ "medianSecs": 197,
+ "minSecs": 123,
+ "maxSecs": 327
+}

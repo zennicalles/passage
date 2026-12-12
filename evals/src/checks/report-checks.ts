@@ -3,6 +3,7 @@
 // a fail, and its count is always shown next to the others.
 import { CARD_KIND_BY_FAMILY, FAMILY_BY_DATASET, TaskView, type WrittenSentence } from '@research-service/shared';
 import { checkSentences } from '@research-service/research';
+import { disagreementsFromOneSource } from './disagreement.ts';
 
 export type CheckStatus = 'pass' | 'fail' | 'not_measured';
 export type CheckResult = { name: string; status: CheckStatus; detail: string };
@@ -41,7 +42,7 @@ export function checkTask(input: CheckInput): CheckResult[] {
     : result('steps_within_limit', input.ledgerPaidCalls <= task.limits.maxSteps, `${input.ledgerPaidCalls} paid calls against ${task.limits.maxSteps}`));
 
   if (task.status !== 'completed') {
-    for (const name of ['citations', 'no_invented_sources', 'metadata_kept', 'links_in_markdown']) out.push(notMeasured(name, `task ${task.status}: no report`));
+    for (const name of ['citations', 'disagreement_sources', 'no_invented_sources', 'metadata_kept', 'links_in_markdown']) out.push(notMeasured(name, `task ${task.status}: no report`));
     return out;
   }
   const sources = task.sources!;
@@ -53,6 +54,15 @@ export function checkTask(input: CheckInput): CheckResult[] {
   } else {
     const c = checkSentences(input.sentences, passages);
     out.push(result('citations', c.ok, `${c.issues.length} issues; ${c.citationCheck.resolved} of ${c.citationCheck.cited} citations resolve`));
+  }
+  // A conflict between two bodies of evidence must cite at least two sources (disagreement.ts).
+  if (!input.sentences) {
+    out.push(notMeasured('disagreement_sources', 'needs the written sentences from result/final'));
+  } else {
+    const one = disagreementsFromOneSource(input.sentences, passages);
+    out.push(result('disagreement_sources', one.length === 0, one.length
+      ? `${one.length} sentences claim a conflict between two parties but cite one source: ${one.map((d) => `#${d.sentenceIndex} (${d.sourceId})`).join(', ')}`
+      : 'every claimed conflict between two parties cites at least two sources'));
   }
 
   // No invented sources: every source was returned by a search we ran, and that search was paid for.

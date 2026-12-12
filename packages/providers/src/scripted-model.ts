@@ -2,7 +2,7 @@
 // usage and cost the same way the Gemini client does, so budget tests see realistic numbers.
 import type { CostLine, ModelClient, ModelRequest, ModelResponse, ProviderFailure } from '@research-service/shared';
 import { assertAnthropicSchema, haikuCostLines, haikuCostUsd, haikuWorstCaseUsd } from './anthropic-client.ts';
-import { recordCostLines } from './metering.ts';
+import { recordCostLines, recordReceipt } from './metering.ts';
 
 /** How a scripted model prices its calls: by default, like the model in use. */
 export interface ScriptedPricing {
@@ -50,7 +50,12 @@ export function createScriptedModel(script: Script, pricing: ScriptedPricing = H
           signal.addEventListener('abort', () => (clearTimeout(timer), reject(signal.reason)), { once: true });
         });
       }
-      if (reply.failure) throw reply.failure;
+      if (reply.failure) {
+        const f = reply.failure;
+        const outcome = f.kind === 'truncated' ? 'truncated' : f.kind === 'refused' ? 'refused' : 'failed';
+        recordReceipt({ provider: 'scripted', id: `scripted-${index}`, ...(f.costUsd !== undefined ? { costUsd: f.costUsd } : {}), ms: 0, attempts: 1, outcome });
+        throw f;
+      }
       const text = reply.text ?? JSON.stringify(reply.json ?? '');
       const usage = {
         inputTokens: reply.usage?.inputTokens ?? Math.ceil((request.system.length + request.prompt.length) / 4),
@@ -58,6 +63,7 @@ export function createScriptedModel(script: Script, pricing: ScriptedPricing = H
         thoughtsTokens: reply.usage?.thoughtsTokens ?? 0,
       };
       recordCostLines(pricing.costLines(usage, 'scripted'));
+      recordReceipt({ provider: 'scripted', id: `scripted-${index}`, costUsd: pricing.costUsd(usage), ms: 0, attempts: 1, outcome: 'ok' });
       return { text, usage, modelVersion: 'scripted', costUsd: pricing.costUsd(usage), ms: reply.delayMs ?? 0, attempts: 1 };
     },
   };

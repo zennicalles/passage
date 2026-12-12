@@ -5,7 +5,7 @@ import {
   formatPhase, formatRegistryValue, hostOf, identifierLinks, KIND_LABEL, patentKind, shortAuthors,
 } from '@/lib/evidence';
 import { safeUrl } from '@/lib/safe-url';
-import { trialResults } from '@/lib/evidence-table';
+import { cleanTitle, trialResults } from '@/lib/evidence-table';
 import { KindIcon } from './KindIcon';
 import { ResultsNote } from './ResultsNote';
 
@@ -95,7 +95,7 @@ export function SourceCard({ source, asOf = new Date() }: { source: Source; asOf
         <KindBadge kind={card.kind} />
         <span className="font-mono text-xs text-muted">{source.id}</span>
       </div>
-      <h3 className="font-serif text-lg leading-snug">{source.title}</h3>
+      <h3 className="font-serif text-lg leading-snug">{cleanTitle(source.title)}</h3>
       {card.kind === 'preprint' && <p className="text-sm text-warn">Preprint: not peer reviewed.</p>}
       {card.kind === 'trial' && card.incomplete && (
         <p className="text-sm text-warn">The registry text was cut short, so some fields below are missing.</p>

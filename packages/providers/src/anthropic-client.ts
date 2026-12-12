@@ -3,7 +3,7 @@
 // runStep as a ProviderFailure. The SDK's own retries are off and every attempt has its own timeout.
 import Anthropic from '@anthropic-ai/sdk';
 import { ProviderFailure, type CostLine, type ModelClient, type ModelRequest, type ModelResponse } from '@research-service/shared';
-import { recordCostLines } from './metering.ts';
+import { recordCostLines, recordReceipt } from './metering.ts';
 import { modelTimeoutMs } from './gemini-client.ts';
 import { realClock, type Clock } from './pacer.ts';
 import type { ModelPrice } from './prices.ts';
@@ -195,6 +195,9 @@ export function createAnthropicClient(config: AnthropicClientConfig): ModelClien
             await clock.sleep(waitMs ?? FREE_RETRY_WAIT_MS[attempt - 1]!, signal);
             continue;
           }
+          // A call that may have been charged is traced by Anthropic's request id, if the response got that far.
+          const requestId = error instanceof Anthropic.APIError ? error.requestID : undefined;
+          recordReceipt({ provider: 'anthropic', ...(requestId ? { requestId } : {}), ms: clock.now() - started, attempts: attempt, outcome: 'failed' });
           throw new ProviderFailure('model', failure.kind, failure.possiblyCharged, attempt, failure.httpStatus);
         }
 
@@ -207,6 +210,9 @@ export function createAnthropicClient(config: AnthropicClientConfig): ModelClien
         };
         const costUsd = haikuCostUsd(usage);
         recordCostLines(haikuCostLines(usage, message.model));
+        const outcome = message.stop_reason === 'refusal' ? 'refused' : message.stop_reason === 'max_tokens' || message.stop_reason === 'model_context_window_exceeded' ? 'truncated' : 'ok';
+        const requestId = (message as { _request_id?: string | null })._request_id;
+        recordReceipt({ provider: 'anthropic', id: message.id, ...(requestId ? { requestId } : {}), costUsd, ms: clock.now() - started, attempts: attempt, outcome });
 
         // The stop reason comes before the content: a cut-off or refused answer is a failure that was still billed.
         if (message.stop_reason === 'max_tokens' || message.stop_reason === 'model_context_window_exceeded') {

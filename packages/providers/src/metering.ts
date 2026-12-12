@@ -1,20 +1,48 @@
-// Cost lines, counted exactly once. runStep opens a scope around each step's run; the clients record the lines of
-// every call they complete into the current scope; runStep saves them with the step in the ledger, so a replayed
-// step brings its lines back and a lost one is never counted. Outside a scope (research's in-memory runs) nothing
-// is recorded.
+// Cost lines and provider receipts, counted exactly once. runStep opens a scope around each step's run; the clients
+// record into the current scope the lines of every call they complete and a receipt for every call a provider
+// answered; runStep saves both with the step in the ledger, so a replayed step brings them back and a lost one is
+// never counted. Outside a scope (research's in-memory runs) nothing is recorded.
 import { AsyncLocalStorage } from 'node:async_hooks';
 import type { CostLine } from '@research-service/shared';
 
-const scopes = new AsyncLocalStorage<{ lines: CostLine[] }>();
+/**
+ * One provider call as the provider recorded it, so every charge can be traced to the provider's own record
+ * (Valyu's transaction, Anthropic's message and request id) and argued with.
+ */
+export interface ProviderReceipt {
+  provider: 'valyu' | 'anthropic' | 'gemini' | 'scripted';
+  /** The provider's id for the call: Valyu's tx_id, Anthropic's message id. */
+  id?: string;
+  /** Anthropic's request-id header, which its support asks for. Also kept on a failed call. */
+  requestId?: string;
+  /** What the provider reported charging: Valyu's total_deduction_dollars, Anthropic's usage at its prices. */
+  costUsd?: number;
+  ms: number;
+  /** Tries inside the client, free retries (429, 529) included. */
+  attempts: number;
+  outcome: 'ok' | 'truncated' | 'refused' | 'failed';
+}
+
+/** What a step's calls left behind: cost lines and receipts. */
+export interface StepMeter {
+  lines: CostLine[];
+  receipts: ProviderReceipt[];
+}
+
+const scopes = new AsyncLocalStorage<StepMeter>();
 
 export function recordCostLines(lines: CostLine[]): void {
   scopes.getStore()?.lines.push(...lines);
 }
 
-/** Runs `work` in a fresh scope. The scope's lines are readable whether `work` succeeds or throws. */
-export function meterScope(): { lines: CostLine[]; run<T>(work: () => Promise<T>): Promise<T> } {
-  const scope = { lines: [] as CostLine[] };
-  return { lines: scope.lines, run: (work) => scopes.run(scope, work) };
+export function recordReceipt(receipt: ProviderReceipt): void {
+  scopes.getStore()?.receipts.push(receipt);
+}
+
+/** Runs `work` in a fresh scope. What it recorded is readable whether `work` succeeds or throws. */
+export function meterScope(): StepMeter & { run<T>(work: () => Promise<T>): Promise<T> } {
+  const scope: StepMeter = { lines: [], receipts: [] };
+  return { lines: scope.lines, receipts: scope.receipts, run: (work) => scopes.run(scope, work) };
 }
 
 /** Adds lines of the same kind and detail together, keeping a per-unit price that matches their total. */

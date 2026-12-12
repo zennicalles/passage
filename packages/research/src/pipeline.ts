@@ -33,6 +33,7 @@ import {
   writerSchema,
   type WriterSource,
 } from './prompts.ts';
+import { storedResponse } from './parse.ts';
 import { buildReport, venue } from './render.ts';
 import { selectSources, type Entity, type SelectOutput } from './select.ts';
 import { normalise } from './text.ts';
@@ -71,6 +72,8 @@ export interface PlannedSearch {
   subQuestionId: string;
   family: SourceFamily;
   query: string;
+  /** E12: the study this search is for, when the planner named it. */
+  study?: string;
 }
 
 export interface Plan {
@@ -259,7 +262,7 @@ export async function runSearch(ctx: PipelineContext, spec: SearchSpec): Promise
       worstCaseUsd: ctx.valyu.worstCaseUsd(spec.options),
       optional: spec.optional,
       run: async (signal) => {
-        const r = await ctx.valyu.search(spec.query, spec.options, signal);
+        const r = storedResponse(await ctx.valyu.search(spec.query, spec.options, signal));
         return { value: r, costUsd: r.costUsd };
       },
     });
@@ -504,7 +507,7 @@ export async function research(ctx: PipelineContext, opts: ResearchOptions = {})
     plan = { ...plan, studies };
     for (const st of studies) {
       for (const family of ['trials', 'papers'] as const) {
-        if (allowed.includes(family)) plan.searches.push({ subQuestionId: '', family, query: st.query });
+        if (allowed.includes(family)) plan.searches.push({ subQuestionId: '', family, query: st.query, study: st.name });
       }
     }
   }
@@ -536,12 +539,13 @@ export async function research(ctx: PipelineContext, opts: ResearchOptions = {})
 
   await ctx.progress.stage('selecting', 'Merging duplicate results and cutting passages');
   const selectInput = round1.filter((r) => r.response).map((r) => ({ searchId: r.record.id, results: r.response!.results }));
+  const studyOf = Object.fromEntries(plan.searches.flatMap((s, i) => (s.study ? [[round1[i]!.record.id, s.study]] : [])));
   let selection = await must(
     ctx.runStep({
       key: 'select-1-00',
       kind: 'code',
       worstCaseUsd: 0,
-      run: async () => ({ value: selectSources(selectInput, { entities: plan.entities }), costUsd: 0 }),
+      run: async () => ({ value: selectSources(selectInput, { entities: plan.entities, studyOf }), costUsd: 0 }),
     }),
     'select-1-00',
   );

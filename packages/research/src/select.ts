@@ -29,6 +29,10 @@ export interface SelectOptions {
   /** Sources from an earlier round. Their ids, passages and cards never change; new passages are appended. */
   prior?: Source[];
   entities?: Entity[];
+  /** E14: searches made for a named study, by search id. A result of such a search that names the study is kept
+   *  even if it names none of the entities (a registry record says "alirocumab", not "PCSK9"), provided some other
+   *  kept result names an entity, so an invented drug still ends with nothing. */
+  studyOf?: Record<string, string>;
   maxPassagesPerSource?: number;
 }
 
@@ -111,6 +115,7 @@ export function selectSources(searches: SearchResults[], options: SelectOptions 
   const mentioned = new Set<string>();
 
   const items: Item[] = [];
+  const named: Item[] = [];
   for (const s of searches) {
     for (const r of s.results) {
       const rec = parseResult(r);
@@ -122,12 +127,26 @@ export function selectSources(searches: SearchResults[], options: SelectOptions 
         const haystack = `${rec.title}\n${rec.text}`;
         const hits = entities.filter((e) => [e.name, ...(e.synonyms ?? [])].some((t) => t.trim() && mentions(haystack, t)));
         if (!hits.length) {
-          dropped.push(drop(s.searchId, r, 'no_named_entity'));
+          const study = options.studyOf?.[s.searchId];
+          if (study && mentions(haystack, study)) {
+            const it = { searchId: s.searchId, rec, seq: items.length };
+            items.push(it);
+            named.push(it);
+          } else {
+            dropped.push(drop(s.searchId, r, 'no_named_entity'));
+          }
           continue;
         }
         hits.forEach((e) => mentioned.add(e.name));
       }
       items.push({ searchId: s.searchId, rec, seq: items.length });
+    }
+  }
+  if (named.length && !mentioned.size) {
+    // No result names any entity: the named-study results do not rescue the question (an invented drug).
+    for (const it of named) {
+      items.splice(items.indexOf(it), 1);
+      dropped.push(drop(it.searchId, it.rec.raw, 'no_named_entity'));
     }
   }
 

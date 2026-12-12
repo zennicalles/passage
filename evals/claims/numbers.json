@@ -1,0 +1,224 @@
+{
+ "about": "Built by evals/src/claims.ts from the committed runs. Every public number appears here with its run, what it was counted on, who counted it, and the limit that must sit beside it.",
+ "neverSay": [
+  "accurate",
+  "accuracy",
+  "verified",
+  "fact-checked",
+  "fact checked",
+  "hallucination-free",
+  "proven",
+  "guaranteed"
+ ],
+ "needsLikeForLikeNote": [
+  "beats",
+  "outperforms",
+  "better than",
+  "worse than"
+ ],
+ "claims": [
+  {
+   "id": "question-set",
+   "statement": "40 questions (27 development, 13 held out) with 54 expected studies, 52 reachable by a Valyu search",
+   "value": "40 / 27 / 13 / 54 / 52",
+   "run": "questions/questions.json, questions/split.json, questions/reachability.json",
+   "countedOn": "the question set",
+   "countedBy": "code",
+   "limit": "Written by us, mostly biomedical; not a benchmark and not comparable to any published score.",
+   "figures": [
+    "40",
+    "27",
+    "13",
+    "54",
+    "52"
+   ]
+  },
+  {
+   "id": "judge-planted-opus",
+   "statement": "claude-opus-5-5 as judge caught 196 of 197 planted faults, with 0 of 100 false alarms on clean sentences",
+   "value": "196/197; 0/100",
+   "run": "evals/runs/judge-planted-v1-opus",
+   "countedOn": "297 sentence–passage pairs (197 with one planted fault, 100 clean)",
+   "countedBy": "code",
+   "limit": "Planted faults are single edits to near-verbatim sentences: a floor on difficulty, not a measure of real faults.",
+   "figures": [
+    "196",
+    "197",
+    "99%",
+    "99.5%",
+    "0",
+    "100",
+    "0%",
+    "0.0%",
+    "$0.83",
+    "$0.835"
+   ]
+  },
+  {
+   "id": "judge-planted-sonnet",
+   "statement": "claude-sonnet-5-5 as judge caught 192 of 197 planted faults, with 1 of 100 false alarms on clean sentences",
+   "value": "192/197; 1/100",
+   "run": "evals/runs/judge-planted-v1-sonnet",
+   "countedOn": "297 sentence–passage pairs (197 with one planted fault, 100 clean)",
+   "countedBy": "code",
+   "limit": "Planted faults are single edits to near-verbatim sentences: a floor on difficulty, not a measure of real faults.",
+   "figures": [
+    "192",
+    "197",
+    "97%",
+    "97.5%",
+    "1",
+    "100",
+    "1%",
+    "1.0%",
+    "$0.43",
+    "$0.426"
+   ]
+  },
+  {
+   "id": "judge-planted-haiku",
+   "statement": "claude-haiku-5-5 as judge caught 192 of 197 planted faults, with 7 of 100 false alarms on clean sentences",
+   "value": "192/197; 7/100",
+   "run": "evals/runs/judge-planted-v1-haiku",
+   "countedOn": "297 sentence–passage pairs (197 with one planted fault, 100 clean)",
+   "countedBy": "code",
+   "limit": "Planted faults are single edits to near-verbatim sentences: a floor on difficulty, not a measure of real faults.",
+   "figures": [
+    "192",
+    "197",
+    "97%",
+    "97.5%",
+    "7",
+    "100",
+    "7%",
+    "7.0%",
+    "$0.02",
+    "$0.023"
+   ]
+  },
+  {
+   "id": "labels-batch1-readers",
+   "statement": "Two blind readers agreed on 88 of 91 our report sentences (3 tuning questions) (kappa 0.87); settled labels: 77 supported, 14 partly, 0 not",
+   "value": "88/91; 77/91 supported",
+   "run": "evals/runs/labels-batch1",
+   "countedOn": "our report sentences (3 tuning questions)",
+   "countedBy": "blind readers",
+   "limit": "Readers are a larger model, not people; the sentences come from tuning questions, not the scored set.",
+   "figures": [
+    "88",
+    "91",
+    "0.87",
+    "77",
+    "14",
+    "0",
+    "85%",
+    "84.6%"
+   ]
+  },
+  {
+   "id": "labels-batch1-judge",
+   "statement": "The judge, run 3 times, changed verdict on 7 of 91 sentences; by majority it flagged 11 of 14 that the readers flagged and 7 of 77 that they called supported",
+   "value": "7/91; 11/14; 7/77",
+   "run": "evals/runs/labels-batch1",
+   "countedOn": "our report sentences (3 tuning questions)",
+   "countedBy": "judge",
+   "limit": "Readers are a larger model, not people; the sentences come from tuning questions, not the scored set.",
+   "figures": [
+    "3",
+    "7",
+    "91",
+    "8%",
+    "7.7%",
+    "11",
+    "14",
+    "79%",
+    "78.6%",
+    "77",
+    "9%",
+    "9.1%"
+   ]
+  },
+  {
+   "id": "dr-sample1-readers",
+   "statement": "Two blind readers agreed on 99 of 103 Valyu DeepResearch sentences (8 per held-out question), each with the excerpt Valyu returns for its cited sources (kappa 0.94); settled labels: 22 supported, 51 partly, 30 not",
+   "value": "99/103; 22/103 supported",
+   "run": "evals/runs/dr-sample1",
+   "countedOn": "Valyu DeepResearch sentences (8 per held-out question), each with the excerpt Valyu returns for its cited sources",
+   "countedBy": "blind readers",
+   "limit": "Not like for like: Valyu returns one short excerpt per source, while DeepResearch wrote from full pages, so this counts what a reader can check from the excerpt shown.",
+   "figures": [
+    "99",
+    "103",
+    "0.94",
+    "22",
+    "51",
+    "30",
+    "21%",
+    "21.4%"
+   ]
+  },
+  {
+   "id": "dr-sample1-judge",
+   "statement": "The judge, run 3 times, changed verdict on 7 of 104 sentences; by majority it flagged 80 of 81 that the readers flagged and 3 of 23 that they called supported",
+   "value": "7/104; 80/81; 3/23",
+   "run": "evals/runs/dr-sample1",
+   "countedOn": "Valyu DeepResearch sentences (8 per held-out question), each with the excerpt Valyu returns for its cited sources",
+   "countedBy": "judge",
+   "limit": "Not like for like: Valyu returns one short excerpt per source, while DeepResearch wrote from full pages, so this counts what a reader can check from the excerpt shown.",
+   "figures": [
+    "3",
+    "7",
+    "104",
+    "7%",
+    "6.7%",
+    "80",
+    "81",
+    "99%",
+    "98.8%",
+    "23",
+    "13%",
+    "13.0%"
+   ]
+  },
+  {
+   "id": "deepresearch-heldout",
+   "statement": "Valyu DeepResearch (fast) completed 13 of 13 held-out questions and cited 12 of the 18 expected studies a Valyu search can reach; median 197 s a report; 325 credits ($2.03)",
+   "value": "12/18",
+   "run": "evals/runs/deepresearch-heldout-1",
+   "countedOn": "the 13 held-out questions",
+   "countedBy": "code, hand-checked",
+   "limit": "Run as an outside benchmark only; it wrote no part of any report. Cost is Valyu's price (0.156 USD a report), not a raw API cost; 1 of 7 misses were false on hand check.",
+   "figures": [
+    "13",
+    "12",
+    "18",
+    "19",
+    "325",
+    "197",
+    "123",
+    "327",
+    "25",
+    "1",
+    "7",
+    "$2.03",
+    "$2.031",
+    "$0.16",
+    "$0.156",
+    "67%",
+    "66.7%"
+   ]
+  },
+  {
+   "id": "fault-rows",
+   "statement": "21 of 21 injected faults ended in their expected outcome",
+   "value": "21/21",
+   "run": "evals/runs/reliability.json (from evals/runs/fault-tests.json)",
+   "countedOn": "one test per fault row, each proving its fault fired",
+   "countedBy": "code",
+   "limit": "Faults are injected against fakes and the Firestore emulator, not the deployed service.",
+   "figures": [
+    "21"
+   ]
+  }
+ ]
+}
