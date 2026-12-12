@@ -384,7 +384,7 @@ two paragraphs later; Q1's headline numbers are cited to an editorial and a comm
 
 ## Finished
 
-### E22: a named study's own report against a source that only names it (13 Dec). KEPT (pending the writer's replay)
+### E22: a named study's own report against a source that only names it (13 Dec). KEPT (on main e13539a; the writer's W10 replay passed)
 
 Contract item 25. Scripts: `runs/e22/clauses.ts` (free replay), `runs/e22/named-studies.ts` (the writer's input).
 - **Why:** of 97 study-to-source matches on the tuning runs and examples, 48 rested only on "its own search returned
@@ -401,15 +401,19 @@ Contract item 25. Scripts: `runs/e22/clauses.ts` (free replay), `runs/e22/named-
   paper), is listed as `relatedSourceIds`: held, citable, and a study with only related sources is "not found". The
   writer's input still puts related sources after own reports inside the same share (the writer's change). The title
   comparison also cuts a title at a footnote dagger ("... † Electronic supplementary information").
-- **Free replay (`runs/e22/replay.txt`, at 1ddd035; 26 files, 67 searched named studies, saved runs read from app/ by
-  DATA_ROOT):** own-source matches 104 -> 75, related 36. Labels that change: 7. Sources that lose own-report standing
-  but keep related standing: 36. Sources that lose both: 0. Sources that gain own-report standing: 7 (Hoke 2015's paper
-  twice, by the dagger cut; the arXiv page "[2302.01318] Accelerating ...", by the arXiv-id cut, 1ddd035, which landed
-  after the writer's replay commit bda2740 and changes no label; RECOVERY's two higher-dose reports in the
-  dexamethasone example and its live run, by the report form). The 7 labels: SPIRE and DECLARE-TIMI 58 (only a
-  secondary analysis held), EAGLE (only EAGLE-3 pages and blogs) and Medusa twice (only web copies of its paper)
-  become "not found", each with related sources held; Hoke 2015 becomes "found" twice on Q3, one of evals' expected
-  records.
+- **Free replay (`runs/e22/replay.txt`; saved runs read from app/ by DATA_ROOT, so totals move when examples are
+  regenerated).** On the saved data of 13 Dec night (26 files, 64 searched named studies; also rerun by evals at
+  e13539a with the same result): own-source matches 114 -> 82, related 35. Labels that change: 7. Sources that lose
+  own-report standing but keep related standing: 35. Sources that lose both: 0. Sources that gain own-report
+  standing: 3 (Hoke 2015's paper twice, by the dagger cut; the arXiv page "[2302.01318] Accelerating ...", by the
+  arXiv-id cut, 1ddd035, which landed after the writer's replay commit bda2740 and changes no label). The 7 labels:
+  SPIRE and DECLARE-TIMI 58 (only a secondary analysis held), EAGLE (only EAGLE-3 pages and blogs) and Medusa twice
+  (only web copies of its paper) become "not found", each with related sources held; Hoke 2015 becomes "found" twice
+  on Q3, one of evals' expected records. On the earlier data (before the examples were regenerated at e13539a) the
+  same 7 labels changed, 104 -> 75, and RECOVERY's two higher-dose reports gained own standing by the report form.
+- **Held-out, evals' tally only (no detail seen):** at e13539a every "found" label on an expected study rests on that
+  study's own source (one rested only on another work before item 25); one own paper stays unmatched, a journal page
+  with no trial name in its title from a bare-name search, the stated limit.
 - **A platform trial's label does not say which comparison was found:** RECOVERY counts as found on its higher-dose
   reports, which are its reports, though the question may be about its dexamethasone comparison.
 - **Known wrongs, stated:** a study given as a bare name with no title cannot be matched to a web copy of its paper
@@ -447,7 +451,7 @@ The same question gave two different planner names and recalled titles in two ru
 - A study named by an author ("Puphal LK-99 single crystal study 2023") gets no title and cannot be matched to its
   paper (arXiv 2308.06256), though the report cites it.
 
-### E20 and E20b: named-study search reaches preprints (13 Dec). E20 NOT KEPT; E20b KEPT (pending the live check)
+### E20 and E20b: named-study search reaches preprints (13 Dec). E20 NOT KEPT; E20b KEPT (on main; the LK-99 regeneration is its live check)
 
 Rules in "Planned" (E20, E20b). Scripts in `runs/e20/` (`run.ts` paid, `replay-b.ts` free) and `runs/lk99/probe.ts`.
 - **Why:** on the LK-99 example a reader found, every named study was "not found". Named searches went only to

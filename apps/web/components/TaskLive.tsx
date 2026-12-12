@@ -265,7 +265,7 @@ export function TaskLive({ initial }: { initial: TaskView }) {
                 </Fold>
               )}
               <Fold id="checks" title="Checked by code" result={checks.ok ? `✓ ${checks.text}` : checks.text} alert={!checks.ok} defaultOpen={!checks.ok}>
-                <CodeChecks bare report={task.report} onPassage={openPassage} />
+                <CodeChecks bare report={task.report} onPassage={openPassage} trialNames={trialNames} />
               </Fold>
               {misses && (
                 <Fold id="no-match" title="Searches that found nothing" result={misses}>

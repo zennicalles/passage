@@ -2,10 +2,11 @@ import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { EvalsSite } from './site.ts';
-import { buildClaims, checkProse, section, type Claim } from './claims.ts';
+import { buildClaims, CHECKED_DOCUMENTS, checkDocument, checkProse, section, type Claim, type Setting } from './claims.ts';
 
 const root = (p: string) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 const stored = JSON.parse(readFileSync(root('claims/numbers.json'), 'utf8')) as { claims: Claim[] };
+const settings = (JSON.parse(readFileSync(root('claims/settings.json'), 'utf8')) as { settings: Setting[] }).settings;
 
 describe('numbers we stand behind', () => {
   it('claims/numbers.json is exactly what the committed runs give (it cannot drift from them)', () => {
@@ -35,11 +36,32 @@ describe('numbers we stand behind', () => {
     expect(section('# A\nx\n## Results\n196\n### sub\n197\n## Next\n198', 'Results')).toBe('196\n### sub\n197');
   });
 
-  it('the README results section, when it exists, states only numbers from this file', () => {
-    const readme = root('../README.md');
-    const text = existsSync(readme) ? section(readFileSync(readme, 'utf8'), 'Results') : null;
-    if (text === null) return; // no README results section yet: nothing to check
-    expect(checkProse(text, stored.claims)).toEqual([]);
+  it('a setting passes its number only on a line holding its phrase, and a setting that matches no line is reported', () => {
+    const cap: Setting = { file: 'README.md', figure: '$0.40', phrase: 'spend cap', why: 'a setting' };
+    const stale: Setting = { file: 'README.md', figure: '503', phrase: 'enqueue_failed', why: 'a code' };
+    const text = 'The spend cap is $0.40 a task.\nThe judge caught 196 of 197.';
+    expect(checkDocument('README.md', text, stored.claims, [cap, stale])).toEqual({ problems: [], unused: [stale] });
+    expect(checkDocument('README.md', 'A task cost $0.40 on average.', stored.claims, [cap]).problems).toEqual(['number not in claims/numbers.json: $0.40']);
+    expect(checkDocument('docs/other.md', text, stored.claims, [cap]).problems).toEqual(['number not in claims/numbers.json: $0.40']);
+    // the phrase may sit in code on that line; a list's comma is not part of the number
+    expect(checkDocument('README.md', '| 503 `enqueue_failed` |\nfree retries (429, 529)', stored.claims, [stale, { file: 'README.md', figure: '429', phrase: 'free retries', why: '' }, { file: 'README.md', figure: '529', phrase: 'free retries', why: '' }]).problems).toEqual([]);
+  });
+
+  it('every number in the README and the docs is a claim or a setting named for its line, and every setting is used', () => {
+    for (const file of CHECKED_DOCUMENTS) {
+      const path = root(`../${file}`);
+      if (!existsSync(path)) continue;
+      const { problems, unused } = checkDocument(file, readFileSync(path, 'utf8'), stored.claims, settings);
+      expect(problems, file).toEqual([]);
+      expect(unused.map((u) => `${u.figure} ("${u.phrase}")`), `${file}: settings that match no line`).toEqual([]);
+    }
+  });
+
+  it('every setting names a checked document and gives its reason', () => {
+    for (const s of settings) {
+      expect(CHECKED_DOCUMENTS, s.figure).toContain(s.file);
+      expect(s.phrase.length > 0 && s.why.length > 0, `${s.file} ${s.figure}`).toBe(true);
+    }
   });
 
   it('every filled number on the evals page traces to a claim', () => {

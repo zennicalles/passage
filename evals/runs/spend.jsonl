@@ -8976,3 +8976,16 @@
 {"at":"2026-12-12T17:07:08.257Z","script":"replay-writer","label":"heldout-1 q30 on","costUsd":0.0098261}
 {"at":"2026-12-12T17:07:58.048Z","script":"replay-writer","label":"heldout-1 q36 on","costUsd":0.0105862}
 {"at":"2026-12-12T17:09:02.357Z","script":"replay-writer","label":"heldout-1 q40 on","costUsd":0.0165959}
+{"at":"2026-12-12T17:38:29.214Z","script":"replay-writer","label":"heldout-1 q02 on","costUsd":0.0103319}
+{"at":"2026-12-12T17:39:26.867Z","script":"replay-writer","label":"heldout-1 q03 on","costUsd":0.0123273}
+{"at":"2026-12-12T17:40:46.452Z","script":"replay-writer","label":"heldout-1 q05 on","costUsd":0.0190723}
+{"at":"2026-12-12T17:41:47.783Z","script":"replay-writer","label":"heldout-1 q06 on","costUsd":0.012384599999999999}
+{"at":"2026-12-12T17:42:35.140Z","script":"replay-writer","label":"heldout-1 q08 on","costUsd":0.010912000000000002}
+{"at":"2026-12-12T17:43:24.838Z","script":"replay-writer","label":"heldout-1 q13 on","costUsd":0.010566200000000001}
+{"at":"2026-12-12T17:44:15.626Z","script":"replay-writer","label":"heldout-1 q22 on","costUsd":0.0100984}
+{"at":"2026-12-12T17:46:29.476Z","script":"replay-writer","label":"heldout-1 q24 on","costUsd":0.025655200000000003}
+{"at":"2026-12-12T17:47:35.164Z","script":"replay-writer","label":"heldout-1 q28 on","costUsd":0.0129276}
+{"at":"2026-12-12T17:48:49.626Z","script":"replay-writer","label":"heldout-1 q29 on","costUsd":0.0139899}
+{"at":"2026-12-12T17:49:33.974Z","script":"replay-writer","label":"heldout-1 q30 on","costUsd":0.0099868}
+{"at":"2026-12-12T17:50:26.517Z","script":"replay-writer","label":"heldout-1 q36 on","costUsd":0.0108454}
+{"at":"2026-12-12T17:50:57.452Z","script":"replay-writer","label":"heldout-1 q40 on","costUsd":0.0083442}

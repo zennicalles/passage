@@ -1,0 +1,115 @@
+{
+ "what": "Hand read of every key-studies row in the held-out reports rewritten at e13539a32219 (the W10 writer with the own-report rule, item 25) whose Primary result cell the code rule counted as secondary (17 of 35), as in runs/heldout-shipped/key-rows-check.json, with the passages that reached the writer read from its rebuilt prompt at the same commit.",
+ "how": "Which passages reached the writer: each saved ledger replayed with a stub writer that keeps the prompt (src/run/writer-prompt.ts, no model call). Every citation the model wrote in these reports lies within that prompt; the only ones outside are Arms cells, which code fills from the registry record.",
+ "verdicts": {
+  "own_misread": "the cell cites the row's own paper or record, which the rule missed (a descriptive row name, or a title without the acronym)",
+  "secondary_result_offered": "(a) the cell cites a review, editorial or news item although a passage of the row's own paper or record that reached the writer states the result (its figures or its plain finding)",
+  "secondary_result_cut": "(b) the row's own paper or record was held and holds the result, but the passage holding it was cut by the writer's input limit; the passages that reached the writer do not state it",
+  "secondary_result_not_held": "(b) the row's own paper or record was held, but none of its held passages states the result (introduction and methods only, or a registry record without results)",
+  "secondary_gap": "(c) the cell cites a secondary source and the evidence holds no primary report or registry record of the row's own (a review naming the trial in its title is not the trial's own source)"
+ },
+ "rows": [
+  [
+   "q02",
+   "TRAILBLAZER-ALZ 4",
+   "secondary_result_not_held",
+   "cites a review; its own registry record reached the writer and holds no results; no paper of its own is held"
+  ],
+  [
+   "q03",
+   "SURMOUNT-5",
+   "own_misread",
+   "cites the NEJM primary paper (the trial's registration on the page), plus a meta-analysis"
+  ],
+  [
+   "q13",
+   "PANORAMIC and CanTreatCOVID",
+   "own_misread",
+   "cites PANORAMIC's own paper"
+  ],
+  [
+   "q22",
+   "Finnish community-randomised HPV vaccination trial, population-based follow-up (2021)",
+   "own_misread",
+   "cites the follow-up's own paper"
+  ],
+  [
+   "q24",
+   "MAPP2",
+   "secondary_result_not_held",
+   "cites a news brief; its own Nature Medicine paper reached the writer in full as held (8 passages), introduction and methods only, and its registry record has no results"
+  ],
+  [
+   "q24",
+   "Mithoefer 2011",
+   "own_misread",
+   "cites the pilot's own paper"
+  ],
+  [
+   "q24",
+   "2013 randomised pilot",
+   "own_misread",
+   "cites the pilot's own paper"
+  ],
+  [
+   "q28",
+   "CLEAR SYNERGY (OASIS 9)",
+   "secondary_result_cut",
+   "cites a news item; its NEJM page is held, and the passage with the primary result was cut by the input limit (2 of its 7 passages reached the writer). The own-report rule labels the study not found, because the page's title does not carry the trial's name"
+  ],
+  [
+   "q28",
+   "COLCOT",
+   "secondary_gap",
+   "cites a review; no report or record of COLCOT's own is held"
+  ],
+  [
+   "q29",
+   "LoDoCo2",
+   "own_misread",
+   "cites the NEJM primary paper"
+  ],
+  [
+   "q29",
+   "CLEAR SYNERGY",
+   "secondary_result_not_held",
+   "cites an editorial; its registry records reached the writer and hold no results"
+  ],
+  [
+   "q29",
+   "LoDoCo",
+   "own_misread",
+   "cites the trial's own 2013 paper"
+  ],
+  [
+   "q36",
+   "HYVCTTSSS",
+   "own_misread",
+   "cites the trial's own paper"
+  ],
+  [
+   "q36",
+   "LOVIT",
+   "secondary_result_not_held",
+   "cites a commentary and says so in the cell; its registry record reached the writer and holds no results; its NEJM paper is not held"
+  ],
+  [
+   "q40",
+   "Jinek 2012",
+   "own_misread",
+   "cites the paper itself"
+  ],
+  [
+   "q40",
+   "Cong 2013",
+   "own_misread",
+   "cites the paper itself"
+  ],
+  [
+   "q40",
+   "Mali 2013",
+   "own_misread",
+   "cites the paper itself"
+  ]
+ ]
+}

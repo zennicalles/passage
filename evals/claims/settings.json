@@ -1,0 +1,371 @@
+{
+ "about": "Design and setting values the checked documents print (caps, prices, chunk sizes, HTTP codes, versions). They are not measurements, so no claim holds them. Each is allowed only on a line of its file that also holds its phrase; claims.test.ts fails on a number that is neither a claim nor a setting named for its line, and on a setting that matches no line.",
+ "settings": [
+  {
+   "file": "README.md",
+   "figure": "$0.40",
+   "phrase": "cap",
+   "why": "the per-task spend cap, a setting"
+  },
+  {
+   "file": "README.md",
+   "figure": "$0.40",
+   "phrase": "full $0.40",
+   "why": "the per-task spend cap, reserved in full at admission"
+  },
+  {
+   "file": "README.md",
+   "figure": "202",
+   "phrase": "Idempotency-Key",
+   "why": "an HTTP status code of the API"
+  },
+  {
+   "file": "README.md",
+   "figure": "202",
+   "phrase": "returns 202",
+   "why": "an HTTP status code of the API"
+  },
+  {
+   "file": "README.md",
+   "figure": "400",
+   "phrase": "validation_failed",
+   "why": "an HTTP status code of the API"
+  },
+  {
+   "file": "README.md",
+   "figure": "401",
+   "phrase": "unauthorized",
+   "why": "an HTTP status code of the API"
+  },
+  {
+   "file": "README.md",
+   "figure": "409",
+   "phrase": "idempotency_conflict",
+   "why": "an HTTP status code of the API"
+  },
+  {
+   "file": "README.md",
+   "figure": "429",
+   "phrase": "daily_cap_reached",
+   "why": "an HTTP status code of the API"
+  },
+  {
+   "file": "README.md",
+   "figure": "429",
+   "phrase": "retries 429",
+   "why": "HTTP status a supplier returns"
+  },
+  {
+   "file": "README.md",
+   "figure": "429",
+   "phrase": "free retries",
+   "why": "HTTP status a supplier returns"
+  },
+  {
+   "file": "README.md",
+   "figure": "429",
+   "phrase": "answers 429",
+   "why": "an HTTP status code of the API"
+  },
+  {
+   "file": "README.md",
+   "figure": "429",
+   "phrase": "429 rate",
+   "why": "HTTP status a supplier returns, as a metric to watch"
+  },
+  {
+   "file": "README.md",
+   "figure": "503",
+   "phrase": "enqueue_failed",
+   "why": "an HTTP status code of the API"
+  },
+  {
+   "file": "README.md",
+   "figure": "503",
+   "phrase": "Retry-After",
+   "why": "an HTTP status code of the API"
+  },
+  {
+   "file": "README.md",
+   "figure": "503",
+   "phrase": "lease conflicts",
+   "why": "an HTTP status code of the API"
+  },
+  {
+   "file": "README.md",
+   "figure": "503",
+   "phrase": "503 otherwise",
+   "why": "an HTTP status code of the API"
+  },
+  {
+   "file": "README.md",
+   "figure": "304",
+   "phrase": "If-None-Match",
+   "why": "an HTTP status code of the API"
+  },
+  {
+   "file": "README.md",
+   "figure": "304",
+   "phrase": "answers 304",
+   "why": "an HTTP status code of the API"
+  },
+  {
+   "file": "README.md",
+   "figure": "304",
+   "phrase": "A 304 still",
+   "why": "an HTTP status code of the API"
+  },
+  {
+   "file": "README.md",
+   "figure": "402",
+   "phrase": "a 402 and a 500",
+   "why": "HTTP status codes a supplier returns"
+  },
+  {
+   "file": "README.md",
+   "figure": "500",
+   "phrase": "a 402 and a 500",
+   "why": "HTTP status codes a supplier returns"
+  },
+  {
+   "file": "README.md",
+   "figure": "529",
+   "phrase": "free retries",
+   "why": "HTTP status a supplier returns"
+  },
+  {
+   "file": "README.md",
+   "figure": "190",
+   "phrase": "free retries",
+   "why": "a timeout setting, in seconds"
+  },
+  {
+   "file": "README.md",
+   "figure": "512",
+   "phrase": "512 MiB",
+   "why": "the service's memory setting"
+  },
+  {
+   "file": "README.md",
+   "figure": "5.5",
+   "phrase": "Haiku 5.5",
+   "why": "the model's version"
+  },
+  {
+   "file": "README.md",
+   "figure": "2.13",
+   "phrase": "valyu-js",
+   "why": "the SDK's version (2.13.1)"
+  },
+  {
+   "file": "README.md",
+   "figure": "4,000",
+   "phrase": "| 4,000 |",
+   "why": "a search setting: response length in characters (families.ts)"
+  },
+  {
+   "file": "README.md",
+   "figure": "12,000",
+   "phrase": "clinical-trials registry",
+   "why": "a search setting: response length in characters (families.ts)"
+  },
+  {
+   "file": "README.md",
+   "figure": "$0.50",
+   "phrase": "per million input / output tokens",
+   "why": "the model's list price, read on the provider's pricing page"
+  },
+  {
+   "file": "README.md",
+   "figure": "$5",
+   "phrase": "day budget",
+   "why": "the daily spend cap, a setting"
+  },
+  {
+   "file": "README.md",
+   "figure": "$5",
+   "phrase": "$5 in one transaction",
+   "why": "the daily spend cap, a setting"
+  },
+  {
+   "file": "README.md",
+   "figure": "$5",
+   "phrase": "$5 day cap",
+   "why": "the daily spend cap, a setting"
+  },
+  {
+   "file": "README.md",
+   "figure": "$5",
+   "phrase": "$5 a day",
+   "why": "the daily spend cap, a setting"
+  },
+  {
+   "file": "README.md",
+   "figure": "$5",
+   "phrase": "per $5",
+   "why": "the daily spend cap, a setting"
+  },
+  {
+   "file": "README.md",
+   "figure": "80%",
+   "phrase": "80% of research",
+   "why": "a budget threshold, a setting"
+  },
+  {
+   "file": "README.md",
+   "figure": "0.8",
+   "phrase": "credits",
+   "why": "Valyu's price per result, in credits, from its pricing"
+  },
+  {
+   "file": "README.md",
+   "figure": "1.28",
+   "phrase": "credits",
+   "why": "Valyu's price per result, in credits, from its pricing"
+  },
+  {
+   "file": "README.md",
+   "figure": "0.05",
+   "phrase": "credits",
+   "why": "Valyu's price per result, in credits, from its pricing"
+  },
+  {
+   "file": "README.md",
+   "figure": "0.4",
+   "phrase": "Tasks running at once",
+   "why": "scaling arithmetic: the 1x load and its 10x and 100x multiples"
+  },
+  {
+   "file": "README.md",
+   "figure": "4.3",
+   "phrase": "Tasks running at once",
+   "why": "scaling arithmetic"
+  },
+  {
+   "file": "README.md",
+   "figure": "43",
+   "phrase": "Tasks running at once",
+   "why": "scaling arithmetic"
+  },
+  {
+   "file": "README.md",
+   "figure": "0.4",
+   "phrase": "Tasks admitted at once",
+   "why": "scaling arithmetic"
+  },
+  {
+   "file": "README.md",
+   "figure": "4.3",
+   "phrase": "Tasks admitted at once",
+   "why": "scaling arithmetic"
+  },
+  {
+   "file": "README.md",
+   "figure": "43",
+   "phrase": "Tasks admitted at once",
+   "why": "scaling arithmetic"
+  },
+  {
+   "file": "README.md",
+   "figure": "0.08",
+   "phrase": "Vercel function calls",
+   "why": "scaling arithmetic"
+  },
+  {
+   "file": "README.md",
+   "figure": "0.8",
+   "phrase": "Vercel function calls",
+   "why": "scaling arithmetic"
+  },
+  {
+   "file": "README.md",
+   "figure": "5%",
+   "phrase": "Model tokens a minute",
+   "why": "scaling arithmetic, and the measured 4-task use (not yet a claim)"
+  },
+  {
+   "file": "README.md",
+   "figure": "50%",
+   "phrase": "Model tokens a minute",
+   "why": "scaling arithmetic"
+  },
+  {
+   "file": "README.md",
+   "figure": "1,200",
+   "phrase": "Valyu searches a day",
+   "why": "the Valyu plan's limit and its 10x and 100x"
+  },
+  {
+   "file": "README.md",
+   "figure": "12,000",
+   "phrase": "Valyu searches a day",
+   "why": "scaling arithmetic"
+  },
+  {
+   "file": "README.md",
+   "figure": "120,000",
+   "phrase": "Valyu searches a day",
+   "why": "scaling arithmetic"
+  },
+  {
+   "file": "README.md",
+   "figure": "0.01",
+   "phrase": "daily-budget document",
+   "why": "scaling arithmetic"
+  },
+  {
+   "file": "README.md",
+   "figure": "0.1",
+   "phrase": "daily-budget document",
+   "why": "scaling arithmetic"
+  },
+  {
+   "file": "README.md",
+   "figure": "1.1",
+   "phrase": "daily-budget document",
+   "why": "scaling arithmetic"
+  },
+  {
+   "file": "README.md",
+   "figure": "95",
+   "phrase": "p95",
+   "why": "a percentile name (p95), not a figure"
+  },
+  {
+   "file": "README.md",
+   "figure": "3000",
+   "phrase": "port 3000",
+   "why": "the local dev server's port"
+  },
+  {
+   "file": "docs/evaluation.md",
+   "figure": "5.5",
+   "phrase": "Opus 5.5",
+   "why": "the model's version"
+  },
+  {
+   "file": "docs/evaluation.md",
+   "figure": "503",
+   "phrase": "redeliveries got 503",
+   "why": "an HTTP status code of the worker"
+  },
+  {
+   "file": "docs/experiments.md",
+   "figure": "30%",
+   "phrase": "30% of the input",
+   "why": "a writer setting (NAMED_INPUT_SHARE)"
+  },
+  {
+   "file": "docs/experiments.md",
+   "figure": "5.5",
+   "phrase": "Haiku 5.5",
+   "why": "the model's version"
+  },
+  {
+   "file": "docs/experiments.md",
+   "figure": "5.5",
+   "phrase": "Sonnet 5.5",
+   "why": "the model's version"
+  }
+ ]
+}

@@ -1,0 +1,642 @@
+{
+ "reports": 13,
+ "completed": 13,
+ "fallbackEffortLow": 0,
+ "fallbackFirstAnswer": 0,
+ "studies": {
+  "found": 18,
+  "citedOfFound": 18
+ },
+ "keyStudyCells": {
+  "rows": 35,
+  "total": {
+   "own": 9,
+   "trial_linked": 9,
+   "secondary": 17,
+   "nothing": 0
+  },
+  "trialRows": 17,
+  "trials": {
+   "own": 4,
+   "trial_linked": 9,
+   "secondary": 4,
+   "nothing": 0
+  },
+  "ownInEvidenceNotCited": 7,
+  "perQuestion": {
+   "q02": {
+    "own": 1,
+    "trial_linked": 1,
+    "secondary": 1,
+    "nothing": 0,
+    "trialRows": {
+     "own": 1,
+     "trial_linked": 1,
+     "secondary": 1,
+     "nothing": 0
+    },
+    "ownInEvidenceNotCited": 1
+   },
+   "q03": {
+    "own": 2,
+    "trial_linked": 1,
+    "secondary": 1,
+    "nothing": 0,
+    "trialRows": {
+     "own": 0,
+     "trial_linked": 1,
+     "secondary": 0,
+     "nothing": 0
+    },
+    "ownInEvidenceNotCited": 0
+   },
+   "q05": {
+    "own": 0,
+    "trial_linked": 0,
+    "secondary": 0,
+    "nothing": 0,
+    "trialRows": {
+     "own": 0,
+     "trial_linked": 0,
+     "secondary": 0,
+     "nothing": 0
+    },
+    "ownInEvidenceNotCited": 0
+   },
+   "q06": {
+    "own": 0,
+    "trial_linked": 0,
+    "secondary": 0,
+    "nothing": 0,
+    "trialRows": {
+     "own": 0,
+     "trial_linked": 0,
+     "secondary": 0,
+     "nothing": 0
+    },
+    "ownInEvidenceNotCited": 0
+   },
+   "q08": {
+    "own": 1,
+    "trial_linked": 1,
+    "secondary": 0,
+    "nothing": 0,
+    "trialRows": {
+     "own": 1,
+     "trial_linked": 1,
+     "secondary": 0,
+     "nothing": 0
+    },
+    "ownInEvidenceNotCited": 0
+   },
+   "q13": {
+    "own": 0,
+    "trial_linked": 1,
+    "secondary": 1,
+    "nothing": 0,
+    "trialRows": {
+     "own": 0,
+     "trial_linked": 1,
+     "secondary": 0,
+     "nothing": 0
+    },
+    "ownInEvidenceNotCited": 0
+   },
+   "q22": {
+    "own": 0,
+    "trial_linked": 1,
+    "secondary": 1,
+    "nothing": 0,
+    "trialRows": {
+     "own": 0,
+     "trial_linked": 1,
+     "secondary": 0,
+     "nothing": 0
+    },
+    "ownInEvidenceNotCited": 0
+   },
+   "q24": {
+    "own": 0,
+    "trial_linked": 1,
+    "secondary": 3,
+    "nothing": 0,
+    "trialRows": {
+     "own": 0,
+     "trial_linked": 1,
+     "secondary": 1,
+     "nothing": 0
+    },
+    "ownInEvidenceNotCited": 1
+   },
+   "q28": {
+    "own": 1,
+    "trial_linked": 0,
+    "secondary": 2,
+    "nothing": 0,
+    "trialRows": {
+     "own": 0,
+     "trial_linked": 0,
+     "secondary": 0,
+     "nothing": 0
+    },
+    "ownInEvidenceNotCited": 2
+   },
+   "q29": {
+    "own": 1,
+    "trial_linked": 1,
+    "secondary": 3,
+    "nothing": 0,
+    "trialRows": {
+     "own": 0,
+     "trial_linked": 1,
+     "secondary": 1,
+     "nothing": 0
+    },
+    "ownInEvidenceNotCited": 2
+   },
+   "q30": {
+    "own": 1,
+    "trial_linked": 2,
+    "secondary": 0,
+    "nothing": 0,
+    "trialRows": {
+     "own": 0,
+     "trial_linked": 2,
+     "secondary": 0,
+     "nothing": 0
+    },
+    "ownInEvidenceNotCited": 0
+   },
+   "q36": {
+    "own": 2,
+    "trial_linked": 0,
+    "secondary": 2,
+    "nothing": 0,
+    "trialRows": {
+     "own": 2,
+     "trial_linked": 0,
+     "secondary": 1,
+     "nothing": 0
+    },
+    "ownInEvidenceNotCited": 1
+   },
+   "q40": {
+    "own": 0,
+    "trial_linked": 0,
+    "secondary": 3,
+    "nothing": 0,
+    "trialRows": {
+     "own": 0,
+     "trial_linked": 0,
+     "secondary": 0,
+     "nothing": 0
+    },
+    "ownInEvidenceNotCited": 0
+   }
+  }
+ },
+ "numberFlags": {
+  "reports": 13,
+  "flags": 21,
+  "sentencesFlagged": 20,
+  "foundIn": 6,
+  "name": 6,
+  "neither": 9,
+  "perQuestion": {
+   "q02": {
+    "flags": 0,
+    "sentences": 0,
+    "foundIn": 0,
+    "name": 0,
+    "neither": 0
+   },
+   "q03": {
+    "flags": 3,
+    "sentences": 3,
+    "foundIn": 1,
+    "name": 2,
+    "neither": 0
+   },
+   "q05": {
+    "flags": 0,
+    "sentences": 0,
+    "foundIn": 0,
+    "name": 0,
+    "neither": 0
+   },
+   "q06": {
+    "flags": 0,
+    "sentences": 0,
+    "foundIn": 0,
+    "name": 0,
+    "neither": 0
+   },
+   "q08": {
+    "flags": 7,
+    "sentences": 6,
+    "foundIn": 2,
+    "name": 4,
+    "neither": 1
+   },
+   "q13": {
+    "flags": 2,
+    "sentences": 2,
+    "foundIn": 0,
+    "name": 0,
+    "neither": 2
+   },
+   "q22": {
+    "flags": 3,
+    "sentences": 3,
+    "foundIn": 1,
+    "name": 0,
+    "neither": 2
+   },
+   "q24": {
+    "flags": 2,
+    "sentences": 2,
+    "foundIn": 1,
+    "name": 0,
+    "neither": 1
+   },
+   "q28": {
+    "flags": 2,
+    "sentences": 2,
+    "foundIn": 1,
+    "name": 0,
+    "neither": 1
+   },
+   "q29": {
+    "flags": 0,
+    "sentences": 0,
+    "foundIn": 0,
+    "name": 0,
+    "neither": 0
+   },
+   "q30": {
+    "flags": 1,
+    "sentences": 1,
+    "foundIn": 0,
+    "name": 0,
+    "neither": 1
+   },
+   "q36": {
+    "flags": 1,
+    "sentences": 1,
+    "foundIn": 0,
+    "name": 0,
+    "neither": 1
+   },
+   "q40": {
+    "flags": 0,
+    "sentences": 0,
+    "foundIn": 0,
+    "name": 0,
+    "neither": 0
+   }
+  }
+ },
+ "namedLabels": {
+  "found_cited": 27,
+  "found_not_cited": 4,
+  "not_found_related": 5,
+  "not_found": 6,
+  "not_searched": 0
+ },
+ "namedFoundCheck": {
+  "expected": 16,
+  "ownById": 16,
+  "otherWorkById": 0,
+  "noIdOnly": 0,
+  "notExpected": 15
+ },
+ "meanCostUsd": 0.012880138461538461,
+ "meanSecs": 61.125384615384625,
+ "perQuestion": [
+  {
+   "id": "q02",
+   "namedLabels": {
+    "found_cited": 1,
+    "found_not_cited": 0,
+    "not_found_related": 0,
+    "not_found": 0,
+    "not_searched": 0
+   },
+   "namedFound": {
+    "expected": 1,
+    "ownById": 1,
+    "otherWorkById": 0,
+    "noIdOnly": 0,
+    "notExpected": 0
+   },
+   "namedOtherWork": [],
+   "outcome": "complete",
+   "writerFallback": null,
+   "studiesFound": 1,
+   "studiesCited": 1,
+   "foundNotCited": [],
+   "costUsd": 0.0103319,
+   "secs": 46.426
+  },
+  {
+   "id": "q03",
+   "namedLabels": {
+    "found_cited": 2,
+    "found_not_cited": 0,
+    "not_found_related": 0,
+    "not_found": 0,
+    "not_searched": 0
+   },
+   "namedFound": {
+    "expected": 1,
+    "ownById": 1,
+    "otherWorkById": 0,
+    "noIdOnly": 0,
+    "notExpected": 1
+   },
+   "namedOtherWork": [],
+   "outcome": "complete",
+   "writerFallback": null,
+   "studiesFound": 1,
+   "studiesCited": 1,
+   "foundNotCited": [],
+   "costUsd": 0.0123273,
+   "secs": 57.65
+  },
+  {
+   "id": "q05",
+   "namedLabels": {
+    "found_cited": 1,
+    "found_not_cited": 1,
+    "not_found_related": 0,
+    "not_found": 0,
+    "not_searched": 0
+   },
+   "namedFound": {
+    "expected": 1,
+    "ownById": 1,
+    "otherWorkById": 0,
+    "noIdOnly": 0,
+    "notExpected": 1
+   },
+   "namedOtherWork": [],
+   "outcome": "complete",
+   "writerFallback": null,
+   "studiesFound": 1,
+   "studiesCited": 1,
+   "foundNotCited": [],
+   "costUsd": 0.0190723,
+   "secs": 79.583
+  },
+  {
+   "id": "q06",
+   "namedLabels": {
+    "found_cited": 2,
+    "found_not_cited": 0,
+    "not_found_related": 0,
+    "not_found": 0,
+    "not_searched": 0
+   },
+   "namedFound": {
+    "expected": 1,
+    "ownById": 1,
+    "otherWorkById": 0,
+    "noIdOnly": 0,
+    "notExpected": 1
+   },
+   "namedOtherWork": [],
+   "outcome": "complete",
+   "writerFallback": null,
+   "studiesFound": 1,
+   "studiesCited": 1,
+   "foundNotCited": [],
+   "costUsd": 0.012384599999999999,
+   "secs": 61.329
+  },
+  {
+   "id": "q08",
+   "namedLabels": {
+    "found_cited": 3,
+    "found_not_cited": 1,
+    "not_found_related": 1,
+    "not_found": 0,
+    "not_searched": 0
+   },
+   "namedFound": {
+    "expected": 1,
+    "ownById": 1,
+    "otherWorkById": 0,
+    "noIdOnly": 0,
+    "notExpected": 3
+   },
+   "namedOtherWork": [],
+   "outcome": "complete",
+   "writerFallback": null,
+   "studiesFound": 1,
+   "studiesCited": 1,
+   "foundNotCited": [],
+   "costUsd": 0.010912000000000002,
+   "secs": 47.354
+  },
+  {
+   "id": "q13",
+   "namedLabels": {
+    "found_cited": 1,
+    "found_not_cited": 0,
+    "not_found_related": 0,
+    "not_found": 3,
+    "not_searched": 0
+   },
+   "namedFound": {
+    "expected": 1,
+    "ownById": 1,
+    "otherWorkById": 0,
+    "noIdOnly": 0,
+    "notExpected": 0
+   },
+   "namedOtherWork": [],
+   "outcome": "complete",
+   "writerFallback": null,
+   "studiesFound": 1,
+   "studiesCited": 1,
+   "foundNotCited": [],
+   "costUsd": 0.010566200000000001,
+   "secs": 49.695
+  },
+  {
+   "id": "q22",
+   "namedLabels": {
+    "found_cited": 2,
+    "found_not_cited": 0,
+    "not_found_related": 0,
+    "not_found": 0,
+    "not_searched": 0
+   },
+   "namedFound": {
+    "expected": 0,
+    "ownById": 0,
+    "otherWorkById": 0,
+    "noIdOnly": 0,
+    "notExpected": 2
+   },
+   "namedOtherWork": [],
+   "outcome": "complete",
+   "writerFallback": null,
+   "studiesFound": 1,
+   "studiesCited": 1,
+   "foundNotCited": [],
+   "costUsd": 0.0100984,
+   "secs": 50.785
+  },
+  {
+   "id": "q24",
+   "namedLabels": {
+    "found_cited": 3,
+    "found_not_cited": 0,
+    "not_found_related": 0,
+    "not_found": 0,
+    "not_searched": 0
+   },
+   "namedFound": {
+    "expected": 1,
+    "ownById": 1,
+    "otherWorkById": 0,
+    "noIdOnly": 0,
+    "notExpected": 2
+   },
+   "namedOtherWork": [],
+   "outcome": "complete",
+   "writerFallback": null,
+   "studiesFound": 1,
+   "studiesCited": 1,
+   "foundNotCited": [],
+   "costUsd": 0.025655200000000003,
+   "secs": 133.848
+  },
+  {
+   "id": "q28",
+   "namedLabels": {
+    "found_cited": 0,
+    "found_not_cited": 0,
+    "not_found_related": 3,
+    "not_found": 1,
+    "not_searched": 0
+   },
+   "namedFound": {
+    "expected": 0,
+    "ownById": 0,
+    "otherWorkById": 0,
+    "noIdOnly": 0,
+    "notExpected": 0
+   },
+   "namedOtherWork": [],
+   "outcome": "complete",
+   "writerFallback": null,
+   "studiesFound": 1,
+   "studiesCited": 1,
+   "foundNotCited": [],
+   "costUsd": 0.0129276,
+   "secs": 65.685
+  },
+  {
+   "id": "q29",
+   "namedLabels": {
+    "found_cited": 3,
+    "found_not_cited": 0,
+    "not_found_related": 1,
+    "not_found": 1,
+    "not_searched": 0
+   },
+   "namedFound": {
+    "expected": 3,
+    "ownById": 3,
+    "otherWorkById": 0,
+    "noIdOnly": 0,
+    "notExpected": 0
+   },
+   "namedOtherWork": [],
+   "outcome": "complete",
+   "writerFallback": null,
+   "studiesFound": 3,
+   "studiesCited": 3,
+   "foundNotCited": [],
+   "costUsd": 0.0139899,
+   "secs": 74.459
+  },
+  {
+   "id": "q30",
+   "namedLabels": {
+    "found_cited": 3,
+    "found_not_cited": 0,
+    "not_found_related": 0,
+    "not_found": 0,
+    "not_searched": 0
+   },
+   "namedFound": {
+    "expected": 3,
+    "ownById": 3,
+    "otherWorkById": 0,
+    "noIdOnly": 0,
+    "notExpected": 0
+   },
+   "namedOtherWork": [],
+   "outcome": "complete",
+   "writerFallback": null,
+   "studiesFound": 3,
+   "studiesCited": 3,
+   "foundNotCited": [],
+   "costUsd": 0.0099868,
+   "secs": 44.345
+  },
+  {
+   "id": "q36",
+   "namedLabels": {
+    "found_cited": 3,
+    "found_not_cited": 2,
+    "not_found_related": 0,
+    "not_found": 1,
+    "not_searched": 0
+   },
+   "namedFound": {
+    "expected": 1,
+    "ownById": 1,
+    "otherWorkById": 0,
+    "noIdOnly": 0,
+    "notExpected": 4
+   },
+   "namedOtherWork": [],
+   "outcome": "complete",
+   "writerFallback": null,
+   "studiesFound": 1,
+   "studiesCited": 1,
+   "foundNotCited": [],
+   "costUsd": 0.0108454,
+   "secs": 52.54
+  },
+  {
+   "id": "q40",
+   "namedLabels": {
+    "found_cited": 3,
+    "found_not_cited": 0,
+    "not_found_related": 0,
+    "not_found": 0,
+    "not_searched": 0
+   },
+   "namedFound": {
+    "expected": 2,
+    "ownById": 2,
+    "otherWorkById": 0,
+    "noIdOnly": 0,
+    "notExpected": 1
+   },
+   "namedOtherWork": [],
+   "outcome": "complete",
+   "writerFallback": null,
+   "studiesFound": 2,
+   "studiesCited": 2,
+   "foundNotCited": [],
+   "costUsd": 0.0083442,
+   "secs": 30.931
+  }
+ ]
+}

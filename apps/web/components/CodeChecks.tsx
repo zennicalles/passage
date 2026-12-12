@@ -14,7 +14,13 @@ export function codeCheckSummary(report: NonNullable<TaskView['report']>): { tex
   return { text: `All ${cited} citations the model wrote point to a stored passage, and every number appears in a passage it cites`, ok: true };
 }
 
-export function CodeChecks({ report, onPassage, bare = false }: { report: NonNullable<TaskView['report']>; onPassage: (id: string) => void; bare?: boolean }) {
+export function CodeChecks({ report, onPassage, bare = false, trialNames }: {
+  report: NonNullable<TaskView['report']>;
+  onPassage: (id: string) => void;
+  bare?: boolean;
+  /** Trial names by registration number, from the sources' registry records: "RECOVERY, NCT04381936". */
+  trialNames?: Map<string, string>;
+}) {
   const { cited, resolved } = report.citationCheck;
   const allResolve = cited === resolved;
   return (
@@ -55,7 +61,7 @@ export function CodeChecks({ report, onPassage, bare = false }: { report: NonNul
             {report.trialFlags.map((f) => (
               <li key={`${f.sentenceIndex}-${f.nctId}`} className="rounded-lg border border-rule bg-panel p-2.5">
                 <q className="font-serif">{f.sentence}</q>{' '}
-                <span className="text-muted">— names <span className="font-mono">{f.nctId}</span>; cites{' '}
+                <span className="text-muted">— names {trialNames?.get(f.nctId) && <>{trialNames.get(f.nctId)}, </>}<span className="font-mono">{f.nctId}</span>; cites{' '}
                   {f.passageIds.length === 0 ? 'nothing' : f.passageIds.map((id, i) => (
                     <span key={id}>{i > 0 && ', '}<button type="button" onClick={() => onPassage(id)} className="font-mono text-accent underline">{id}</button></span>
                   ))}

@@ -749,3 +749,48 @@ if all of these hold:
 Reported beside these: how many studies leave the list of names the writer is given, and each one's name. If a clause
 fails by a margin a second identical run could explain (W8 saw the same arm's flags go from 1 to 13), the numbers go to
 the lead to decide, and the run does not stop there.
+
+**W10 results (one run, from a clean worktree at a36a662; runs/w10; $0.20).**
+- Inputs: the old arm used the saved evidence's named studies. The new arm used research's re-matched lists at bda2740;
+  the regenerated lists at 31c7746 are identical, all 10.
+- The free check (w10-check.ts) found the writer's input differs on 5 of 10 questions: Q1, Q2, Q5, Q7 and Q11. The
+  passages differ on Q5 and Q11 (4 in, 4 out each), and the names list differs on all five. One study leaves the list:
+  Q7 SPIRE (now not_found, with related sources held).
+
+| clause | old | new | holds? |
+|---|---|---|---|
+| 1. studies whose own report is cited (new definition, both arms) | 18/19 | 18/19 | yes |
+| 2. number flags in neither foundIn nor name | 0 | 5 | no: 4 over the allowed one more |
+| 3. re-asked reports; trial-name flags | 3/5; 3 | 2/5; 3 | yes |
+| 4. prompts over the cap | 0 | 0 | yes |
+
+- The one study not cited in both arms is the Q5 phase 2 retatrutide paper.
+- Where the new arm's flags in neither sit:
+  - Q1 "20": a 20% reduction worked out from a hazard ratio of 0.80.
+  - Q5 "1.83" and "1.61": differences against placebo worked out from the arms' figures.
+  - Q5 "9": a dose in a subgroup sentence.
+  - Q5 "2026": a date.
+  Four of the five are figures the writer worked out rather than copied; the check flags this kind in every arm.
+- All flags: old 4, new 15. Of the new arm's flags, 12 are on Q5, a question whose input changed.
+- Against the rule: clause 2 failed on the first run, by 4. W8 saw the same arm's flags in neither go from 0 to 10
+  between identical runs, so a second identical run could explain this margin. By the rule, the numbers went to the
+  lead, who ordered the repeat below. The repeat settled it.
+
+**W10 repeat on Q5 (the lead's rule, fixed 13 Dec before the runs).** Q5 runs three more times in each arm, from the
+same clean worktree at a36a662. W10 ships as built if the new arm's mean count of flags in neither foundIn nor name on
+Q5, over its four runs (the first plus three), is at most one above the old arm's mean over its four. Every run's
+count is reported for both arms, with total flags and whether the re-ask fired. If it fails: no more runs, and the
+eight counts and Q5's changed passages go to the lead.
+
+**W10 repeat results (runs/w10q5; all at commit a36a6627d7ad; $0.11).** Q5, first run, then repeats 2 to 4:
+
+| arm | flags in neither | all flags | re-ask fired |
+|---|---|---|---|
+| old | 0, 1, 2, 0 (mean 0.75) | 3, 4, 4, 2 | yes, no, yes, no |
+| new | 4, 0, 0, 0 (mean 1.0) | 12, 0, 2, 3 | no, no, yes, no |
+
+- The means differ by 0.25, against the one allowed. The first run's 4 was an outlier; the three repeats are all 0.
+- **Kept: W10 as built.** This covers the strict own-report labels and names list, and the two-tier trim.
+- The first run's clause 2 failure is stated above; this repeat, ordered by the lead under a rule fixed before it, is
+  what settled it.
+
