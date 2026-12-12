@@ -479,8 +479,11 @@ looks for papers and trials, not patents, and its name query adds the word "tria
 - **More thinking, or a larger model, for the writer**: not taken; no better beyond noise, dearer.
 - **Asking the writer again about numbers not found**: dropped; doubled the re-asks for little.
 
-**What I would try next:** a named-study query worded for what the study is (trial, paper or patent); a plan cache,
-so a repeat question runs the same searches and run-to-run variance falls; and choosing which passages of a long
+**What I would try next:** for run-to-run variation, the union of the named studies from two planner calls,
+measured against a control with the same number of searches. The variation is in the plan, not in the search
+wording: a second wording of each search did not steady repeats <!-- claim: tuning-e19 -->. A plan cache would make
+a repeat question repeat, a plan that missed included: it is the product fix for stability, not for the miss. Also a
+named-study query worded for what the study is (trial, paper or patent), and choosing which passages of a long
 source reach the writer by content rather than position ([more](docs/experiments.md#what-i-would-try-next)).
 
 ## Example output
@@ -561,7 +564,8 @@ Also: `apps/web/lib/backend.ts` (the only file with the backend key), `apps/web/
 **The three a user is most likely to meet**
 - **The same question can give a different report on another run.** A key study was kept in one repeat and not
   another 10 times in 58 chances on the development questions <!-- claim: tuning-variance -->; the two example sets
-  above show it. A plan cache is the next thing I would try.
+  above show it. The first thing I would try is the union of two planner calls' named studies
+  ([why](#task-3-research-orchestration)).
 - **A named study is found only if the model recalls its paper's title.** A wrong title means "not found", which the
   gaps section shows (LK-99, one run each way). A study the model gives no title for (often an author-style name)
   gets no title search, and a web copy of its paper is not recognised as its own report.

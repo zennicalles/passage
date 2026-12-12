@@ -108,7 +108,9 @@ this is a lean, not a ranking.
 
 - A named-study query worded for what the study is: trial, paper or patent.
 - A hybrid: the plan, then a loop that knows the user's names.
-- A plan cache, so a repeat question runs the same searches and run-to-run variance falls.
+- For run-to-run variation, the union of the named studies from two planner calls, measured against a control with
+  the same number of searches. The variation is in the plan, not the search wording (E19 above). A plan cache would
+  make a repeat question repeat, a plan that missed included: the product fix for stability, not for the miss.
 - A reranker over a deeper pool, measured by the same rule.
 - Choosing which passages of a long source reach the writer by content rather than position. Today the cut keeps a
   trial's linked papers whole, then the found named studies' sources up to 30% of the input, then each other
