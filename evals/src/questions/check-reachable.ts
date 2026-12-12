@@ -4,7 +4,8 @@
 // If a study cannot be reached this way, recall on it would measure Valyu's index, not our pipeline,
 // so it is marked unreachable and left out of the recall denominator.
 // Writes questions/reachability.json. Paid: every call is logged to runs/valyu-spend.jsonl; hard stop at CAP_USD.
-// Run: node --env-file=<path to .env> src/questions/check-reachable.ts
+// Run: node --env-file=<path to .env> src/questions/check-reachable.ts [--only q41,q42]
+// --only checks just those questions and keeps every other entry as it was (so earlier denominators do not move).
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { loadQuestions } from './load.ts';
 import { identityOf, isStudy } from '../retrieval/identity.ts';
@@ -22,7 +23,8 @@ const titles = new Map(idChecks.filter((c) => c.ok && c.title).map((c) => [c.id,
 
 function spentUsd(): number {
   if (!existsSync(LEDGER)) return 0;
-  return readFileSync(LEDGER, 'utf8').split('\n').filter(Boolean).reduce((sum, line) => sum + JSON.parse(line).costUsd, 0);
+  // This script's own spend: the ledger is shared with other paid scripts.
+  return readFileSync(LEDGER, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((e) => e.script === 'check-reachable').reduce((sum, e) => sum + e.costUsd, 0);
 }
 
 async function search(body: Record<string, unknown>, label: string): Promise<any[]> {
@@ -44,8 +46,12 @@ async function search(body: Record<string, unknown>, label: string): Promise<any
   return data.results ?? [];
 }
 
-const out: { question: string; study: string; reachable: boolean; via: string | null }[] = [];
-for (const q of loadQuestions().questions) {
+type Entry = { question: string; study: string; reachable: boolean; via: string | null };
+const o = process.argv.indexOf('--only');
+const only = o > 0 ? new Set(process.argv[o + 1]!.split(',')) : null;
+const kept: Entry[] = only ? (JSON.parse(readFileSync(new URL('../../questions/reachability.json', import.meta.url), 'utf8')).studies as Entry[]).filter((e) => !only.has(e.question)) : [];
+const out: Entry[] = [...kept];
+for (const q of loadQuestions().questions.filter((x) => !only || only.has(x.id))) {
   for (const s of q.expected) {
     const title = [s.ids.doi, s.ids.nct, s.ids.arxiv, s.ids.patent].map((id) => id && titles.get(id)).find(Boolean) ?? s.study;
     const tries: [string, Record<string, unknown>][] = [['all sources', { query: title, max_num_results: 3 }]];

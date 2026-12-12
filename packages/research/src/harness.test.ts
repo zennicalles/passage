@@ -3,7 +3,7 @@ import { createScriptedModel } from '@research-service/providers/testing';
 import { ProviderFailure, Report, type ModelRequest } from '@research-service/shared';
 import { describe, expect, it } from 'vitest';
 import { LOOP_LIMITS, loopTools, TOOL_MESSAGES, type ConverseClient, type ConverseRequest } from './harness.ts';
-import { WRITER_SYSTEM } from './prompts.ts';
+import { WRITER_SYSTEM } from './write-prompts.ts';
 import { runPipelineInMemory, runRetrieval } from './retrieval.ts';
 import { fakeValyu } from './test-support/fake-valyu.ts';
 

@@ -5,9 +5,7 @@ import {
   SourceFamily,
   type ModelClient,
   type ModelRequest,
-  type ModelResponse,
   type PipelineContext,
-  type PipelineLimits,
   type PipelineResult,
   type SearchRecord,
   type SkipReason,
@@ -15,10 +13,8 @@ import {
   type StepOutcome,
   type ValyuSearchOptions,
   type ValyuSearchResponse,
-  type WrittenSentence,
 } from '@research-service/shared';
 import { z } from 'zod';
-import { checkSentences, sourceYears, type CheckResult } from './check.ts';
 import { DEFAULT_FAMILIES, FAMILY_SEARCH, FOLLOW_UP_SEARCH, searchOptions } from './families.ts';
 import {
   GAP_SCHEMA,
@@ -26,28 +22,22 @@ import {
   PLANNER_SYSTEM,
   PLANNER_SYSTEM_STUDIES,
   PLANNER_SYSTEM_STUDY_TITLES,
-  WRITER_SYSTEM,
+  TITLE_SCHEMA,
+  TITLE_SYSTEM,
   gapPrompt,
   plannerPrompt,
   plannerSchema,
-  writerPrompt,
-  writerSchema,
-  type WriterSource,
+  titlePrompt,
 } from './prompts.ts';
 import { storedResponse } from './parse.ts';
-import { buildReport, venue } from './render.ts';
 import { selectSources, type Entity, type SelectOutput } from './select.ts';
+import { PIPELINE_LIMITS, byPriority, generate, key, must, parseJson, stopFor } from './steps.ts';
 import { normalise } from './text.ts';
+import { writeReport } from './write.ts';
 
-// Output limits include thinking: on Claude Haiku 5.5 thinking counts inside max_tokens, and a call that hits the
-// limit is billed and returns no answer (engine measured 421 thinking tokens on a small summary at effort low).
-// Worst cases at Haiku's price: planner and follow-up check about $0.004 each, writer about $0.013.
-export const PIPELINE_LIMITS: PipelineLimits = {
-  plannerMaxOutputTokens: 8_000,
-  plannerMaxInputChars: 12_000,
-  writerMaxOutputTokens: 16_000,
-  writerMaxInputChars: 90_000,
-};
+export { PIPELINE_LIMITS, key, parseJson } from './steps.ts';
+export { CUT_OFF_PROBLEM, isBlog, writerInput, writeReport, type Evidence } from './write.ts';
+
 export const GAP_MAX_OUTPUT_TOKENS = 8_000;
 export const GAP_MAX_INPUT_CHARS = 70_000;
 export const MAX_ROUND1_SEARCHES = 6;
@@ -87,17 +77,61 @@ export interface Plan {
   studies?: { name: string; query: string; title?: string }[];
 }
 
-/** Experiment arms inside the fixed pipeline. Unset, research() runs as the product does. */
+/**
+ * Named-study search, the one improvement measured against the base design, is one switch: ctx.followUpArm.
+ * - 'on': the planner names up to 5 studies it expects, and each name is searched in the registry and PubMed in
+ *   round 1 (origin 'plan', E12); then the follow-up step names up to 3 studies the first round's passages cite, and
+ *   each is searched in round 2 (origin 'follow_up').
+ * - 'off': neither. Code-fixed families (E3) stay on: they are the base design.
+ * - 'control': the same planner call and the same number of extra searches in the same families, with ordinary
+ *   queries (the question and its sub-questions) in place of the names; round 2 runs up to 3 sub-question searches.
+ * The options below override it for experiment arms only; unset, research() runs as the product does.
+ */
 export interface ResearchOptions {
-  /** E3: 'code' makes sure every default family the user allows gets a search; 'model' (default) leaves it to the plan. */
+  /** E3: 'code' (default) makes sure every default family the user allows gets a search; 'model' leaves it to the plan. */
   families?: 'model' | 'code';
-  /** E12: the planner names up to 5 expected studies; code sends each name to the registry and to PubMed. */
+  /** E12, the plan origin on its own: unset, it follows ctx.followUpArm (on unless the arm is 'off'). */
   namedStudies?: boolean;
-  /** E15: with namedStudies, the planner also gives each study's expected paper title, and PubMed is searched by it. */
+  /** E15 (not kept): with namedStudies, the planner gives each study's paper title, and PubMed is searched by it. */
   studyTitles?: boolean;
+  /**
+   * E15c: with namedStudies, one small call after the planner gives each study's paper title, and PubMed is also
+   * searched by it (the name searches stay). Unset, on with namedStudies; off when studyTitles is set.
+   */
+  titleSearch?: boolean;
 }
 
 export const MAX_NAMED_STUDIES = 5;
+export const TITLE_MAX_OUTPUT_TOKENS = 4_000;
+
+/** E15c: the title call's answer, kept for names that were asked about and titles of at least 4 words. */
+export function readTitles(text: string, names: string[]): Map<string, string> {
+  const parsed = z.object({ titles: z.array(z.object({ name: z.string(), title: z.string() })) }).safeParse(parseJson(text));
+  const out = new Map<string, string>();
+  for (const t of parsed.success ? parsed.data.titles : []) {
+    const name = names.find((n) => normalise(n) === normalise(t.name));
+    const title = clip(t.title, MAX_QUERY_CHARS);
+    if (name && !out.has(name) && title.split(/\s+/).length >= 4) out.set(name, title);
+  }
+  return out;
+}
+
+/** The title call is optional: if it fails or is skipped, the names are still searched, just not by title. */
+async function askTitles(ctx: PipelineContext, names: string[]): Promise<Map<string, string>> {
+  const request: ModelRequest = {
+    system: TITLE_SYSTEM,
+    prompt: titlePrompt(clip(ctx.question, 2000), names),
+    maxOutputTokens: TITLE_MAX_OUTPUT_TOKENS,
+    responseSchema: TITLE_SCHEMA,
+  };
+  const out = await ctx
+    .runStep({ key: 'titles-1-00', kind: 'model', worstCaseUsd: ctx.model.worstCaseUsd(request), optional: true, run: (signal) => generate(ctx, request, signal) })
+    .catch((e: unknown) => {
+      if (e instanceof ProviderFailure) return undefined;
+      throw e;
+    });
+  return out?.status === 'done' ? readTitles(out.value.text, names) : new Map();
+}
 
 /** E12: the planner's expected studies, cleaned: a usable name, a query that holds it, no repeats. */
 export function readStudies(text: string): { name: string; query: string; title?: string }[] {
@@ -198,16 +232,6 @@ export function readPlan(text: string, question: string, allowed: SourceFamily[]
   };
 }
 
-/** Model JSON, tolerating a ```json fence. Undefined when it does not parse. */
-export function parseJson(text: string): unknown {
-  const body = text.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
-  try {
-    return JSON.parse(body);
-  } catch {
-    return undefined;
-  }
-}
-
 // ---------- searches ----------
 
 /** failed: 0 results with source_unavailable; partial: results with it; empty: 0 results without it. */
@@ -306,13 +330,6 @@ function throwIfAllFailed(runs: SearchRun[]): void {
   }
 }
 
-export const key = (stage: string, round: number, index: number) => `${stage}-${round}-${String(index).padStart(2, '0')}`;
-
-/** A step skipped for the cap or the step limit, with no way to go on, ends the task with that reason. */
-function stopFor(reason: SkipReason, step: string): PipelineStop {
-  return new PipelineStop(reason === 'step_limit' ? 'step_limit' : 'budget_exceeded', step);
-}
-
 /** The select step over some searches' results (no prior sources). */
 export async function mustSelect(
   ctx: PipelineContext,
@@ -324,17 +341,6 @@ export async function mustSelect(
     ctx.runStep({ key: step, kind: 'code', worstCaseUsd: 0, run: async () => ({ value: selectSources(input, { entities }), costUsd: 0 }) }),
     step,
   );
-}
-
-async function must<T>(p: Promise<StepOutcome<T>>, step: string): Promise<T> {
-  const o = await p;
-  if (o.status !== 'done') throw stopFor(o.reason, step);
-  return o.value;
-}
-
-async function generate(ctx: PipelineContext, request: ModelRequest, signal: AbortSignal, model: ModelClient = ctx.model) {
-  const r: ModelResponse = await model.generate(request, signal);
-  return { value: r, costUsd: r.costUsd };
 }
 
 // ---------- follow the named study ----------
@@ -394,95 +400,6 @@ function gapInput(question: string, sources: Source[]): string {
   return prompt;
 }
 
-/** Passages in the order to keep them when input must be cut: every source's first passage, then every second, ... */
-function byPriority(sources: Source[]) {
-  return sources
-    .flatMap((s, si) => s.passages.map((p) => ({ ...p, si })))
-    .sort((a, b) => a.order - b.order || a.si - b.si);
-}
-
-// ---------- write ----------
-
-const WriterOutput = z.object({
-  headings: z.array(z.string()).min(1),
-  sentences: z
-    .array(
-      z.object({
-        text: z.string().trim().min(1),
-        passageIds: z.array(z.string()),
-        section: z.number().int().nonnegative(),
-        paragraph: z.number().int().nonnegative(),
-      }),
-    )
-    .min(1),
-});
-
-/** A blog or newsletter page: shown to the writer last, and cut first when input must be cut. */
-export function isBlog(s: Source): boolean {
-  if (s.card.kind !== 'web') return false;
-  const host = s.card.domain.toLowerCase();
-  let path = '';
-  try {
-    path = new URL(s.url).pathname.toLowerCase();
-  } catch {
-    /* a bad URL is judged by its domain alone */
-  }
-  return /(^|\.)(substack|medium|wordpress|blogspot|tumblr)\.com$/.test(host) || /blog/.test(host) || /(^|\/)blogs?(\/|$)/.test(path);
-}
-
-/** The writer's sources, cut to the input limit by dropping later passages first. Also returns the ids offered. */
-export function writerInput(
-  question: string,
-  notMentioned: string[],
-  allSources: Source[],
-): { sources: WriterSource[]; passageIds: string[] } {
-  const sources = [...allSources.filter((s) => !isBlog(s)), ...allSources.filter(isBlog)];
-  const years = sourceYears(sources);
-  const build = (keep: Set<string>): WriterSource[] =>
-    sources
-      .map((s) => {
-        const ws: WriterSource = {
-          id: s.id,
-          title: s.title,
-          kind: s.card.kind,
-          venue: venue(s),
-          passages: s.passages.filter((p) => keep.has(p.id)).map((p) => ({ id: p.id, text: p.text })),
-        };
-        const y = years.get(s.id);
-        if (y) ws.year = y;
-        return ws;
-      })
-      .filter((s) => s.passages.length);
-  const ordered = [...byPriority(allSources.filter((s) => !isBlog(s))), ...byPriority(allSources.filter(isBlog))].map((p) => p.id);
-  let keep = new Set(ordered);
-  let ws = build(keep);
-  while (writerPrompt({ question, notMentioned, sources: ws }).length > PIPELINE_LIMITS.writerMaxInputChars && keep.size > 1) {
-    keep = new Set(ordered.slice(0, Math.floor(keep.size * 0.9)));
-    ws = build(keep);
-  }
-  return { sources: ws, passageIds: ws.flatMap((s) => s.passages.map((p) => p.id)) };
-}
-
-/** What the re-ask tells the writer was wrong. */
-function problemsOf(parsedOk: boolean, check?: CheckResult): string[] {
-  if (!parsedOk) return ['The answer was not valid JSON in the required shape.'];
-  return [
-    ...(check?.issues ?? []).map((i) =>
-      i.kind === 'no_citation'
-        ? `Sentence ${i.sentenceIndex} cites no passage.`
-        : `Sentence ${i.sentenceIndex} cites ${i.passageId}, which is not one of the passages given.`,
-    ),
-    ...(check?.oneSourceConflicts ?? []).map(
-      (c) =>
-        `Sentence ${c.sentenceIndex} sets one study against another but cites only source ${c.sourceId}. Cite both sides, or describe what that one source reports without calling it a disagreement.`,
-    ),
-  ];
-}
-
-/** The re-ask after a first answer cut off at the length limit. */
-export const CUT_OFF_PROBLEM =
-  'The answer was cut off at the length limit and could not be read. Write a shorter report: fewer and shorter sentences, each fact once.';
-
 // ---------- the pipeline ----------
 
 export interface RetrievalOutput {
@@ -498,10 +415,26 @@ export interface RetrievalOutput {
   skipped: boolean;
 }
 
+/**
+ * The control arm's stand-in for a study name: the question, then each sub-question, in turn per family, skipping
+ * any the plan already searches in that family. Ordinary queries, so the arm spends the same searches without names.
+ */
+function ordinaryQueries(question: string, plan: Plan): (family: SourceFamily) => string {
+  const pool = [question, ...plan.items.map((i) => i.question)].map((q) => clip(q, MAX_QUERY_CHARS)).filter(Boolean);
+  let n = 0;
+  return (family) => {
+    // plan.searches grows as each stand-in is added, so a query is used once per family until the pool runs out.
+    const taken = new Set(plan.searches.filter((s) => s.family === family).map((s) => normalise(s.query)));
+    return pool.find((q) => !taken.has(normalise(q))) ?? pool[n++ % pool.length]!;
+  };
+}
+
 /** Plan, search, select and the follow-up round: everything before writing. The evals run this alone. */
 export async function research(ctx: PipelineContext, opts: ResearchOptions = {}): Promise<RetrievalOutput> {
   const allowed = allowedFamilies(ctx.options.sourceFamilies);
   const responses: Record<string, ValyuSearchResponse> = {};
+  const named = opts.namedStudies ?? ctx.followUpArm !== 'off';
+  opts = { ...opts, families: opts.families ?? 'code', namedStudies: named, titleSearch: opts.titleSearch ?? (named && !opts.studyTitles) };
 
   await ctx.progress.stage('planning', 'Planning the searches');
   const planRequest: ModelRequest = {
@@ -520,13 +453,31 @@ export async function research(ctx: PipelineContext, opts: ResearchOptions = {})
   let plan = readPlan(planned.value.text, ctx.question, allowed);
   if (opts.families === 'code') plan = fixFamilies(plan, allowed);
   if (opts.namedStudies) {
-    const studies = readStudies(planned.value.text);
-    plan = { ...plan, studies };
+    let studies = readStudies(planned.value.text);
+    const ordinary = ctx.followUpArm === 'control' ? ordinaryQueries(ctx.question, plan) : undefined;
+    // E15c: the control arm asks for titles too, so both arms make the same calls and the same number of searches.
+    const titleSearch = opts.titleSearch && studies.length > 0 && allowed.includes('papers');
+    if (titleSearch) {
+      const titles = await askTitles(ctx, studies.map((s) => s.name));
+      studies = studies.map((s) => (titles.has(s.name) ? { ...s, title: titles.get(s.name)! } : s));
+    }
+    if (!ordinary && studies.length) plan = { ...plan, studies };
     for (const st of studies) {
       for (const family of ['trials', 'papers'] as const) {
         if (!allowed.includes(family)) continue;
+        if (ordinary) {
+          plan.searches.push({ subQuestionId: '', family, query: ordinary(family) });
+          continue;
+        }
         const byTitle = opts.studyTitles && family === 'papers' && st.title;
         plan.searches.push({ subQuestionId: '', family, query: byTitle ? st.title! : st.query, study: { name: st.name, ...(byTitle ? { title: st.title } : {}) } });
+      }
+      if (titleSearch && st.title) {
+        plan.searches.push(
+          ordinary
+            ? { subQuestionId: '', family: 'papers', query: ordinary('papers') }
+            : { subQuestionId: '', family: 'papers', query: st.title, study: { name: st.name, title: st.title } },
+        );
       }
     }
   }
@@ -681,71 +632,6 @@ export interface PipelineArms {
 /** The whole task: research, then write, check and render. */
 export async function runPipeline(ctx: PipelineContext, arms: PipelineArms = {}): Promise<PipelineResult> {
   const r = await (arms.retrieve ?? research)(ctx);
-  const writer = arms.writer ?? ctx.model;
-  const sources = r.selection.sources;
   const notMentioned = r.selection.entities.filter((e) => !e.mentioned).map((e) => e.name);
-  const input = writerInput(clip(ctx.question, 2000), notMentioned, sources);
-
-  await ctx.progress.stage('writing', `Writing the report from ${input.sources.length} sources`);
-  let written: { headings: string[]; sentences: WrittenSentence[] } | undefined;
-  let problems: string[] = [];
-  for (const attempt of [0, 1]) {
-    const request: ModelRequest = {
-      system: WRITER_SYSTEM,
-      prompt: writerPrompt({ question: clip(ctx.question, 2000), notMentioned, sources: input.sources, problems }),
-      maxOutputTokens: PIPELINE_LIMITS.writerMaxOutputTokens,
-      responseSchema: writerSchema(input.passageIds),
-    };
-    const step = key('write', 1, attempt);
-    const outcome = await ctx
-      .runStep({
-        key: step,
-        kind: 'model',
-        worstCaseUsd: writer.worstCaseUsd(request),
-        fromWriterReserve: true,
-        run: (signal) => generate(ctx, request, signal, writer),
-      })
-      .catch((e: unknown) => {
-        // A first answer cut off at the length limit is asked again, shorter; the second may not be.
-        if (attempt === 0 && e instanceof ProviderFailure && e.kind === 'truncated') return 'cut_off' as const;
-        throw e;
-      });
-    if (outcome === 'cut_off') {
-      problems = [CUT_OFF_PROBLEM];
-      continue;
-    }
-    const res = await must(Promise.resolve(outcome), step);
-    const parsed = WriterOutput.safeParse(parseJson(res.text));
-    const check = parsed.success ? checkSentences(parsed.data.sentences, sources.flatMap((s) => s.passages), sourceYears(sources)) : undefined;
-    if (parsed.success && check?.ok && (attempt === 1 || !check.oneSourceConflicts.length)) {
-      // On the last answer a one-source "disagreement" is dropped rather than failing the report.
-      const drop = new Set(check.oneSourceConflicts.map((c) => c.sentenceIndex));
-      written = { ...parsed.data, sentences: parsed.data.sentences.filter((_, i) => !drop.has(i)) };
-      break;
-    }
-    problems = problemsOf(parsed.success, check);
-  }
-  if (!written) throw new PipelineStop('invalid_output', 'check-1-00');
-
-  await ctx.progress.stage('checking', 'Checking every citation and number');
-  const final = written;
-  const note = r.skipped
-    ? 'This report is partial: the task neared its spending cap, so some searches were skipped and the report was written from the sources already found.'
-    : undefined;
-  const { report } = await must(
-    ctx.runStep({
-      key: 'check-1-00',
-      kind: 'code',
-      worstCaseUsd: 0,
-      run: async () => ({ value: buildReport({ ...final, sources, ...(note ? { note } : {}) }), costUsd: 0 }),
-    }),
-    'check-1-00',
-  );
-  return {
-    outcome: r.skipped ? 'complete_partial' : 'complete',
-    report,
-    sources,
-    sentences: final.sentences,
-    headings: final.headings,
-  };
+  return writeReport(ctx, { question: ctx.question, sources: r.selection.sources, notMentioned, partial: r.skipped, searches: r.searches }, arms.writer ?? ctx.model);
 }

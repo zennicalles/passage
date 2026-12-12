@@ -91,6 +91,47 @@ export const NumberNotFound = z.object({
 });
 export type NumberNotFound = z.infer<typeof NumberNotFound>;
 
+const NctId = z.string().regex(/^NCT\d{8}$/);
+/** YYYY, YYYY-MM or YYYY-MM-DD: a date only as precise as its source gave it. */
+const PartialDate = z.string().regex(/^\d{4}(-\d{2}(-\d{2})?)?$/, 'use YYYY, YYYY-MM or YYYY-MM-DD');
+
+/** A study the system set out to find: named by the planner, or by the follow-up step from a passage (item 20b). */
+export const NamedStudy = z.object({
+  name: z.string(),
+  origin: z.enum(['plan', 'follow_up']),
+  /** The expected paper title, when the planner gave one. */
+  title: z.string().optional(),
+  /** Passage ids that name it; empty for the planner's names. */
+  namedIn: z.array(z.string()),
+  status: z.enum(['not_searched', 'not_found', 'found_not_cited', 'found_cited']),
+  searchIds: z.array(z.string()),
+  sourceIds: z.array(z.string()),
+  /** Why code did not search it. */
+  reason: z.enum(['already_held', 'over_cap', 'not_in_passage', 'duplicate', 'bad_name']).optional(),
+});
+export type NamedStudy = z.infer<typeof NamedStudy>;
+
+/** What was searched and how recent the evidence is (item 20c). The Markdown's as-of line is built from this. */
+export const AsOf = z.object({
+  searchedAt: IsoTime,
+  searches: z.number().int().nonnegative(),
+  failedSearches: z.number().int().nonnegative(),
+  datasets: z.array(z.string()),
+  /** Newest trusted publication date among the selected sources; never padded to a day. */
+  newestEvidence: PartialDate.optional(),
+  dateRange: DateRange.optional(),
+});
+export type AsOf = z.infer<typeof AsOf>;
+
+/** A sentence naming a held trial that cites neither its registry record nor a source linked to it (item 20d). */
+export const TrialFlag = z.object({
+  sentence: z.string(),
+  sentenceIndex: z.number().int().nonnegative(),
+  nctId: NctId,
+  passageIds: z.array(z.string()),
+});
+export type TrialFlag = z.infer<typeof TrialFlag>;
+
 export const Report = z.object({
   /** Each [P12] is a Markdown link to its source; a "## Sources" list ends the report. */
   markdown: z.string(),
@@ -98,6 +139,9 @@ export const Report = z.object({
   /** Why a complete_partial report stopped early, in words for the user. */
   note: z.string().optional(),
   numbersNotFound: z.array(NumberNotFound),
+  namedStudies: z.array(NamedStudy).max(8).optional(),
+  asOf: AsOf.optional(),
+  trialFlags: z.array(TrialFlag).optional(),
 });
 export type Report = z.infer<typeof Report>;
 

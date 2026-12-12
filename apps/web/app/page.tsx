@@ -11,12 +11,12 @@ import type { TaskSummary } from '@/lib/contract';
 
 export const dynamic = 'force-dynamic';
 
-// One clinical, one led by preprints (a disagreement), one from materials science: the range the brief names.
-// The last two are from the evals development set (q33, q39), never the held-out questions.
+// One clinical, one led by preprints (a disagreement), one led by patents: the range the brief names.
+// The last two are from the evals development set (q33, q41), never the held-out questions.
 const EXAMPLE_QUESTIONS = [
   'What is the trial evidence for SGLT2 inhibitors in heart failure with preserved ejection fraction?',
   'Was room-temperature superconductivity in the copper-doped lead apatite LK-99 confirmed by other groups?',
-  'Can metal-organic frameworks harvest drinking water from desert air using only sunlight?',
+  'What do the University of Pennsylvania patents on modified-nucleoside mRNA claim, and which patents has Moderna asserted against the Pfizer-BioNTech COVID-19 vaccine?',
 ];
 
 async function tasksOrEmpty(load: () => ReturnType<typeof listMyTasks>): Promise<TaskSummary[]> {

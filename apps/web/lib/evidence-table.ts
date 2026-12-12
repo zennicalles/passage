@@ -6,9 +6,19 @@ import { formatPhase, formatRegistryValue } from './evidence';
 const CITATION = /\[(P\d+)\]\(/g;
 const SENTENCE_END = /(?<=[.!?]["”’')\]]*)\s+(?=[A-Z0-9“"‘([])/;
 
-/** The report's sentences (table rows count as one each), without the closing Sources list. */
+/** Level-2 sections that list things rather than claim them: their links are not citations of evidence. */
+const NOT_CLAIMS = /^##\s+Looked for, not found\s*$/im;
+
+/**
+ * The report's sentences (table rows count as one each), without the closing Sources list and without a
+ * "Looked for, not found" section, wherever it sits: a record listed there is a gap, not evidence relied on.
+ */
 export function reportSentences(markdown: string): string[] {
-  const body = markdown.split(/^##\s+Sources\s*$/m)[0] ?? '';
+  const beforeSources = markdown.split(/^##\s+Sources\s*$/m)[0] ?? '';
+  const body = beforeSources
+    .split(/^(?=##\s)/m)
+    .filter((section) => !NOT_CLAIMS.test(section.split('\n')[0] ?? ''))
+    .join('');
   return body
     .split('\n')
     .map((line) => line.trim())

@@ -1,0 +1,46 @@
+// Contract item 20: tier, named studies, newest evidence and trial flags are shown when present and absent when not.
+import { renderToStaticMarkup } from 'react-dom/server';
+import { TaskView } from '@research-service/shared';
+import { describe, expect, it } from 'vitest';
+import pcsk9 from '../fake-backend/examples/pcsk9.json';
+import { REPORT, SEARCHES, SOURCES } from '../fake-backend/fixtures';
+import type { Source } from '@/lib/contract';
+import { tierLabel } from '@/lib/evidence';
+import { CodeChecks } from './CodeChecks';
+import { NamedStudies } from './NamedStudies';
+
+const real = TaskView.parse(pcsk9);
+const text = (el: React.ReactElement) => renderToStaticMarkup(el).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+const withFake = { ...real, sources: SOURCES, report: REPORT, progress: { ...real.progress, searches: SEARCHES } } as TaskView;
+
+describe('contract item 20 on the page', () => {
+  it('names the tier in words, never claiming a linked paper is the trial\'s own', () => {
+    const base = { id: 'S1', title: 't', url: 'https://x.org', source: 's', passages: [] };
+    expect(tierLabel({ ...base, tier: 'trial_linked_paper', trialNctId: 'NCT01234567', card: { kind: 'paper' } } as unknown as Source)).toBe('Paper linked to NCT01234567');
+    expect(tierLabel({ ...base, tier: 'web', trialNctId: 'NCT01234567', card: { kind: 'web' } } as unknown as Source)).toBe('Web page, reports NCT01234567');
+    expect(tierLabel({ ...base, tier: 'trial_linked_paper', trialNctId: 'NCT01234567', card: { kind: 'paper' } } as unknown as Source, true)).toBe('Paper linked to a trial');
+    expect(tierLabel({ ...base, card: { kind: 'trial' } } as unknown as Source)).toBe('Clinical trial'); // no tier: the kind
+  });
+
+  it('lists each named study with what became of it, and the reason a study was not searched', () => {
+    const out = text(<NamedStudies task={withFake} onPassage={() => {}} />);
+    expect(out).toContain('Studies it set out to find (4)');
+    expect(out).toContain('TRIAL-X Found and cited');
+    expect(out).toContain('LONG-X Searched, not found');
+    expect(out).toContain('expected paper: Long-term outcomes of drug X in condition Z');
+    expect(out).toContain('EXTEND-Z Not searched: skipped near the cost cap');
+  });
+
+  it('shows nothing for a report without the new fields', () => {
+    expect(renderToStaticMarkup(<NamedStudies task={real} onPassage={() => {}} />)).toBe('');
+    expect(renderToStaticMarkup(<CodeChecks report={real.report!} onPassage={() => {}} />)).not.toContain('data-trial-flags');
+  });
+
+  it('lists a sentence that names a trial without citing its record or a linked paper', () => {
+    const report = { ...REPORT, trialFlags: [{ sentence: 'TRIAL-X changed practice.', sentenceIndex: 3, nctId: 'NCT09990001', passageIds: ['P7'] }] };
+    const out = text(<CodeChecks report={report} onPassage={() => {}} />);
+    expect(out).toContain('1 sentence names a trial but cites neither its registry record nor a paper linked to it');
+    expect(out).toContain('TRIAL-X changed practice.');
+    expect(out).toContain('NCT09990001');
+  });
+});

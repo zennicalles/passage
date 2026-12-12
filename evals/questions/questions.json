@@ -715,6 +715,32 @@
           }
         }
       ]
+    },
+    {
+      "id": "q41",
+      "kind": "landmark",
+      "question": "What do the University of Pennsylvania patents on modified-nucleoside mRNA claim, and which patents has Moderna asserted against the Pfizer-BioNTech COVID-19 vaccine?",
+      "notes": "Patent-led. Added 12 Dec after the split, always dev (see ADDED_AFTER_SPLIT). Each ID was resolved at Google Patents on 12 Dec 2026; titles and assignees as Google Patents gives them.",
+      "expected": [
+        {
+          "study": "Penn patent US8278036 (RNA containing modified nucleosides)",
+          "ids": {
+            "patent": "US8278036"
+          }
+        },
+        {
+          "study": "Moderna patent US10898574 (delivery and formulation of engineered nucleic acids)",
+          "ids": {
+            "patent": "US10898574"
+          }
+        },
+        {
+          "study": "Moderna patent US10933127 (betacoronavirus mRNA vaccine)",
+          "ids": {
+            "patent": "US10933127"
+          }
+        }
+      ]
     }
   ]
 }

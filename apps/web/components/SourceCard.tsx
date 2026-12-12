@@ -2,17 +2,17 @@
 // a field the source did not give reads "not provided", never a guess.
 import type { Source, SourceCard as Card } from '@/lib/contract';
 import {
-  formatPhase, formatRegistryValue, hostOf, identifierLinks, KIND_LABEL, patentKind, shortAuthors,
+  formatPhase, formatRegistryValue, hostOf, identifierLinks, KIND_LABEL, patentKind, shortAuthors, tierLabel,
 } from '@/lib/evidence';
 import { safeUrl } from '@/lib/safe-url';
 import { cleanTitle, trialResults } from '@/lib/evidence-table';
 import { KindIcon } from './KindIcon';
 import { ResultsNote } from './ResultsNote';
 
-export function KindBadge({ kind }: { kind: Card['kind'] }) {
+export function KindBadge({ kind, label }: { kind: Card['kind']; label?: string }) {
   return (
     <span data-kind={kind} className="inline-flex items-center gap-1.5 text-xs font-medium text-muted">
-      <KindIcon kind={kind} />{KIND_LABEL[kind]}
+      <KindIcon kind={kind} />{label ?? KIND_LABEL[kind]}
     </span>
   );
 }
@@ -92,8 +92,9 @@ export function SourceCard({ source, asOf = new Date() }: { source: Source; asOf
   return (
     <section aria-label={`Source ${source.id}`} className="space-y-3">
       <div className="flex flex-wrap items-center gap-2">
-        <KindBadge kind={card.kind} />
-        <span className="font-mono text-xs text-muted">{source.id}</span>
+        {/* No visible source id: the report's Sources list numbers sources in reading order, and two numbers
+            for one source would confuse. The id stays in the label for tests and assistive tech. */}
+        <KindBadge kind={card.kind} label={tierLabel(source)} />
       </div>
       <h3 className="font-serif text-lg leading-snug">{cleanTitle(source.title)}</h3>
       {card.kind === 'preprint' && <p className="text-sm text-warn">Preprint: not peer reviewed.</p>}

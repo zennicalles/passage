@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-12T00:43:40.393Z",
+ "checkedAt": "2026-12-12T02:37:40.039Z",
  "method": "see header of src/questions/check-reachable.ts",
  "studies": [
   {
@@ -325,6 +325,24 @@
    "study": "Broad patent on eukaryotic CRISPR-Cas9",
    "reachable": true,
    "via": "all sources: https://patents.google.com/patent/US8697359B1/en"
+  },
+  {
+   "question": "q41",
+   "study": "Penn patent US8278036 (RNA containing modified nucleosides)",
+   "reachable": true,
+   "via": "all sources: https://patents.google.com/patent/US8278036B2/en"
+  },
+  {
+   "question": "q41",
+   "study": "Moderna patent US10898574 (delivery and formulation of engineered nucleic acids)",
+   "reachable": true,
+   "via": "all sources: https://patents.google.com/patent/US10898574"
+  },
+  {
+   "question": "q41",
+   "study": "Moderna patent US10933127 (betacoronavirus mRNA vaccine)",
+   "reachable": true,
+   "via": "all sources: https://patents.google.com/patent/US10933127"
   }
  ]
 }

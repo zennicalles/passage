@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { loadQuestions } from './load.ts';
-import { FORCED_DEV, GROUPS, split } from './split.ts';
+import { FORCED_DEV, GROUPS, split, ADDED_AFTER_SPLIT } from './split.ts';
 
 const set = loadQuestions();
 const saved = JSON.parse(readFileSync(new URL('../../questions/split.json', import.meta.url), 'utf8'));
@@ -39,6 +39,11 @@ describe('split', () => {
     const side = (id: string) => (result.dev.includes(id) ? 'dev' : 'heldOut');
     for (const [a, groupA] of Object.entries(GROUPS))
       for (const [b, groupB] of Object.entries(GROUPS)) if (groupA === groupB) expect(side(a)).toBe(side(b));
+  });
+
+  it('keeps the held-out set fixed on 12 Dec: questions added later are always dev', () => {
+    expect(result.heldOut).toEqual(['q02', 'q03', 'q05', 'q06', 'q08', 'q13', 'q22', 'q24', 'q28', 'q29', 'q30', 'q36', 'q40']);
+    for (const id of Object.keys(ADDED_AFTER_SPLIT)) expect(result.dev).toContain(id);
   });
 
   it('holds out about a third of every kind', () => {

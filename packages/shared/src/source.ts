@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { SourceFamily } from './lists.ts';
+import { SourceFamily, SourceTier } from './lists.ts';
 
 /** A cut of a source's text, about 900 characters. Numbered across the whole task: P1, P2, ... */
 export const Passage = z.object({
@@ -146,5 +146,7 @@ export const Source = z.object({
    * It links the source to that trial's record; it does not say the source is the trial.
    */
   trialNctId: z.string().regex(/^NCT\d{8}$/).optional(),
+  /** Set by code from card.kind and trialNctId; never "peer-reviewed", never "the trial's own paper". */
+  tier: SourceTier.optional(),
 });
 export type Source = z.infer<typeof Source>;

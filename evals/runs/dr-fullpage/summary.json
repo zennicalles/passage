@@ -1,0 +1,18 @@
+{
+ "judgeRuns": [
+  "dr-fullpage-judge-opus-1",
+  "dr-fullpage-judge-opus-r2",
+  "dr-fullpage-judge-opus-r3"
+ ],
+ "judged": 90,
+ "notJudged": 14,
+ "counts": {
+  "supported": 64,
+  "partly": 25,
+  "null": 1
+ },
+ "splitsBetweenRuns1And2": {
+  "k": 3,
+  "n": 90
+ }
+}

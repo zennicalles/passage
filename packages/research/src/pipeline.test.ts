@@ -1,8 +1,9 @@
 import { createScriptedModel, type ScriptedReply } from '@research-service/providers/testing';
 import { PipelineStop, ProviderFailure, Report, Source, type ModelRequest, type SourceFamily } from '@research-service/shared';
 import { describe, expect, it } from 'vitest';
-import { GAP_SYSTEM, PLANNER_SYSTEM, PLANNER_SYSTEM_STUDIES, PLANNER_SYSTEM_STUDY_TITLES, WRITER_SYSTEM } from './prompts.ts';
-import { CUT_OFF_PROBLEM, acceptNames, fixFamilies, isBlog, readPlan, readStudies, searchStatus, type Plan } from './pipeline.ts';
+import { GAP_SYSTEM, PLANNER_SYSTEM, PLANNER_SYSTEM_STUDIES, PLANNER_SYSTEM_STUDY_TITLES, TITLE_SYSTEM } from './prompts.ts';
+import { WRITER_SYSTEM } from './write-prompts.ts';
+import { CUT_OFF_PROBLEM, acceptNames, fixFamilies, isBlog, readPlan, readStudies, readTitles, searchStatus, type Plan } from './pipeline.ts';
 import { runPipelineInMemory, runRetrieval } from './retrieval.ts';
 import { fakeValyu } from './test-support/fake-valyu.ts';
 import { fixtureIndex } from './test-support/fixtures.ts';
@@ -59,10 +60,13 @@ function writerReply(request: ModelRequest, broken = false): ScriptedReply {
   return { json: { headings: ['Answer', 'Evidence'], sentences } };
 }
 
+/** The saved Q2 plan names no expected studies, so every planner prompt gets the same answer. */
+const PLANNERS = [PLANNER_SYSTEM, PLANNER_SYSTEM_STUDIES, PLANNER_SYSTEM_STUDY_TITLES];
+
 function model(opts: { plan?: unknown; gap?: boolean; brokenWrites?: number } = {}) {
   let writes = 0;
   return createScriptedModel((request) => {
-    if (request.system === PLANNER_SYSTEM) return { json: opts.plan ?? q2Plan() };
+    if (PLANNERS.includes(request.system)) return { json: opts.plan ?? q2Plan() };
     if (request.system === GAP_SYSTEM) return gapReply(request);
     if (request.system === WRITER_SYSTEM) return writerReply(request, writes++ < (opts.brokenWrites ?? 0));
     throw new Error('unknown step');
@@ -154,7 +158,7 @@ describe('runPipelineInMemory on the saved Q2 searches', () => {
 
   it('a failed follow-up check skips round 2 and the report is partial, not the task failed', async () => {
     const m = createScriptedModel((request) => {
-      if (request.system === PLANNER_SYSTEM) return { json: q2Plan() };
+      if (PLANNERS.includes(request.system)) return { json: q2Plan() };
       if (request.system === GAP_SYSTEM) return { failure: new ProviderFailure('model', 'refused', false, 1, 200, 'refusal') };
       return writerReply(request);
     });
@@ -425,10 +429,69 @@ describe('E12: the planner names the studies it expects', () => {
       if (request.system === PLANNER_SYSTEM_STUDIES) return { json: q2Plan({ expectedStudies: [{ name: 'DELIVER', query: 'DELIVER dapagliflozin heart failure' }] }) };
       throw new Error('unknown step');
     });
-    const run = await runRetrieval(QUESTION, {}, { arm: 'off', valyu, model: m, clock: noWait, research: { namedStudies: true } });
+    const run = await runRetrieval(QUESTION, {}, { arm: 'off', valyu, model: m, clock: noWait, research: { namedStudies: true, titleSearch: false } });
     expect(run.plan.studies).toEqual([{ name: 'DELIVER', query: 'DELIVER dapagliflozin heart failure' }]);
     expect(run.searches.slice(-2).map((s) => `${s.family}:${s.query}`)).toEqual(['trials:DELIVER dapagliflozin heart failure', 'papers:DELIVER dapagliflozin heart failure']);
     expect(run.plan.searches.slice(-2).map((s) => s.study)).toEqual([{ name: 'DELIVER' }, { name: 'DELIVER' }]);
+  });
+
+  it('readTitles keeps titles of 4 words or more for names that were asked about, matched loosely', () => {
+    const text = JSON.stringify({
+      titles: [
+        { name: 'deliver', title: 'Dapagliflozin in Heart Failure with Mildly Reduced or Preserved Ejection Fraction' },
+        { name: 'DAPA-HF', title: '' },
+        { name: 'SELECT', title: 'Semaglutide outcomes' },
+        { name: 'NOT-ASKED', title: 'A title for a study nobody asked about' },
+      ],
+    });
+    expect([...readTitles(text, ['DELIVER', 'DAPA-HF', 'SELECT'])]).toEqual([['DELIVER', 'Dapagliflozin in Heart Failure with Mildly Reduced or Preserved Ejection Fraction']]);
+    expect(readTitles('not json', ['DELIVER']).size).toBe(0);
+  });
+
+  it('one switch: arm off names no studies, arm on searches each name, arm control spends the same searches on ordinary queries', async () => {
+    const studies = [{ name: 'DELIVER', query: 'DELIVER dapagliflozin heart failure' }, { name: 'DAPA-HF', query: 'DAPA-HF dapagliflozin' }];
+    const title = 'Dapagliflozin in heart failure with mildly reduced or preserved ejection fraction';
+    const scripted = () =>
+      createScriptedModel((request) => {
+        if (request.system === PLANNER_SYSTEM) return { json: q2Plan() };
+        if (request.system === PLANNER_SYSTEM_STUDIES) return { json: q2Plan({ expectedStudies: studies }) };
+        if (request.system === TITLE_SYSTEM) return { json: { titles: [{ name: 'DELIVER', title }, { name: 'DAPA-HF', title: 'unknown' }] } };
+        if (request.system === GAP_SYSTEM) return { json: { studies: [] } };
+        throw new Error('unknown step');
+      });
+    const runArm = async (arm: 'off' | 'on' | 'control') => {
+      const m = scripted();
+      const run = await runRetrieval(QUESTION, {}, { arm, valyu: fakeValyu(), model: m, clock: noWait });
+      return { run, planner: m.calls[0]!.system, asked: m.calls.map((c) => c.system), round1: run.searches.filter((s) => s.round === 1) };
+    };
+    const off = await runArm('off');
+    const on = await runArm('on');
+    const control = await runArm('control');
+
+    expect(off.planner).toBe(PLANNER_SYSTEM);
+    expect(off.run.plan.studies).toBeUndefined();
+    expect(off.run.searches.some((s) => s.round === 2)).toBe(false);
+
+    expect(on.planner).toBe(PLANNER_SYSTEM_STUDIES);
+    // Each name to the registry and PubMed; DELIVER's paper also by its title (E15c). A one-word title is ignored.
+    expect(on.round1.length).toBe(off.round1.length + 5);
+    expect(on.run.plan.searches.slice(-5).map((s) => `${s.family}:${s.study?.name}`)).toEqual(['trials:DELIVER', 'papers:DELIVER', 'papers:DELIVER', 'trials:DAPA-HF', 'papers:DAPA-HF']);
+    expect(on.run.plan.searches.at(-3)).toMatchObject({ query: title, study: { name: 'DELIVER', title } });
+
+    // Control: the same planner call and the same extra searches in the same families, with no name in any of them.
+    expect(control.planner).toBe(PLANNER_SYSTEM_STUDIES);
+    expect(off.asked.includes(TITLE_SYSTEM)).toBe(false);
+    expect(on.asked.includes(TITLE_SYSTEM) && control.asked.includes(TITLE_SYSTEM)).toBe(true);
+    expect(control.round1.map((s) => s.family)).toEqual(on.round1.map((s) => s.family));
+    const extra = control.run.plan.searches.slice(-5);
+    expect(extra.every((s) => !s.study && !/DELIVER|DAPA-HF/.test(s.query))).toBe(true);
+    expect(extra[0]!.query).toBe(QUESTION.replace(/\s+/g, ' ').trim().slice(0, 200).trim());
+    for (const family of ['trials', 'papers'] as const) {
+      const queries = control.round1.filter((s) => s.family === family).map((s) => s.query);
+      expect(new Set(queries).size).toBe(queries.length);
+    }
+    expect(control.run.plan.studies).toBeUndefined();
+    expect(control.run.searches.filter((s) => s.round === 2).every((s) => !s.trigger)).toBe(true);
   });
 
   it('E15: with titles, PubMed is searched by the expected title and the registry by the name; a short title is ignored', async () => {

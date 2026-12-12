@@ -1,5 +1,5 @@
 /* eslint-disable no-console -- a command-line script */
-// Fills the evals page's judge, blindReaders and reliability blocks from the committed run folders, so no number on the page is
+// Fills the evals page's questionSet, judge, blindReaders and reliability blocks from the committed run folders, so no number on the page is
 // typed by hand. Re-run after any judge or reader run:  node src/site-fill.ts
 //   judge: the chosen judge's planted-set score (per fault type: k = caught, unsure = caught only as "partly"),
 //          and every candidate tried with the same prompt and settings.
@@ -58,7 +58,14 @@ export function fill(site: Record<string, unknown>): Record<string, unknown> {
     blindReaders: `The first batch of ${agreement.n} real report sentences, from three of the pipeline's tuning questions (not the scored set); more batches follow.`,
   };
   const reliability = json<unknown[]>('runs/reliability.json');
-  return { ...site, provisional, judge: { ...judge, selfAgreement }, blindReaders, reliability };
+  const qs = json<{ questions: { expected: unknown[] }[] }>('questions/questions.json').questions;
+  const split = json<{ dev: string[]; heldOut: string[] }>('questions/split.json');
+  const reach = json<{ studies: { reachable: boolean }[] }>('questions/reachability.json').studies;
+  const questionSet = {
+    nQuestions: qs.length, nDev: split.dev.length, nHeldOut: split.heldOut.length,
+    nStudies: qs.reduce((n, q) => n + q.expected.length, 0), nReachable: reach.filter((r) => r.reachable).length,
+  };
+  return { ...site, questionSet, provisional, judge: { ...judge, selfAgreement }, blindReaders, reliability };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

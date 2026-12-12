@@ -60,3 +60,10 @@ describe('cleanTitle', () => {
     expect(cleanTitle('ODYSSEY Outcomes: Evaluation of Cardiovascular Outcomes - a Phase 3 trial')).toBe('ODYSSEY Outcomes: Evaluation of Cardiovascular Outcomes - a Phase 3 trial');
   });
 });
+
+describe('sections that are not claims', () => {
+  it('a "Looked for, not found" list is not counted as cited, before or after Sources', () => {
+    const md = '## Finding\n\nDrug X helped [P1](https://x.org).\n\n## Looked for, not found\n\n- Trial Z: no results posted [P9](https://x.org)\n\n## Sources\n\nS1. [t](https://x.org)';
+    expect(citationsPerSentence(md)).toEqual([['P1']]);
+  });
+});

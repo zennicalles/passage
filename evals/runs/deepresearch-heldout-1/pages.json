@@ -1,0 +1,396 @@
+{
+ "fetchedAt": "2026-12-12T02:28:26.366Z",
+ "via": "Valyu Contents API",
+ "costUsd": 0.08375,
+ "pages": [
+  {
+   "url": "http://www.nejm.org/doi/10.1056/NEJMoa1805689",
+   "status": "success",
+   "chars": 76542
+  },
+  {
+   "url": "https://academic.oup.com/eurjhf/article/25/11/2060/8342918?login=false",
+   "status": "failed",
+   "chars": 0,
+   "error": "The site refused automated access to this URL (bot protection or a challenge page)."
+  },
+  {
+   "url": "https://academic.oup.com/eurjhf/article/28/Supplement_2/xuag193.520/8720644",
+   "status": "success",
+   "chars": 8879
+  },
+  {
+   "url": "https://academic.oup.com/eurjpc/article/33/5/798/8090030",
+   "status": "failed",
+   "chars": 0,
+   "error": "The site refused automated access to this URL (bot protection or a challenge page)."
+  },
+  {
+   "url": "https://cardiovascularnews.com/tct-2024-colchicine-acute-mi/",
+   "status": "success",
+   "chars": 5887
+  },
+  {
+   "url": "https://clinicaltrials.gov/study/NCT04437511",
+   "status": "success",
+   "chars": 1667
+  },
+  {
+   "url": "https://coreem.net/journal-reviews/the-vitamin-c-cocktail-in-sepsis/",
+   "status": "success",
+   "chars": 5441
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3fa2108c-0300-47b8-9d34-f762af7c93c6",
+   "status": "success",
+   "chars": 84920
+  },
+  {
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=487cd7e7-434c-4925-99fa-aa80b1cc776b",
+   "status": "success",
+   "chars": 99978
+  },
+  {
+   "url": "https://doi.org/10.3390/jcm15072695",
+   "status": "success",
+   "chars": 61759
+  },
+  {
+   "url": "https://doi.org/10.64898/2026.03.25.26348968",
+   "status": "success",
+   "chars": 5347
+  },
+  {
+   "url": "https://gooddrugpolicy.org/mdma-therapy-fda/",
+   "status": "success",
+   "chars": 23638
+  },
+  {
+   "url": "https://healthmanagement.org/c/sepsis/news/c-easie-trial-early-administration-of-vitamin-c-in-sepsis-or-septic-shock",
+   "status": "success",
+   "chars": 9208
+  },
+  {
+   "url": "https://innovativegenomics.org/wp-content/uploads/2024/08/Jinek-2012.pdf",
+   "status": "success",
+   "chars": 38525
+  },
+  {
+   "url": "https://investor.lilly.com/news-releases/news-release-details/results-lillys-landmark-phase-3-trial-donanemab-presented",
+   "status": "success",
+   "chars": 18556
+  },
+  {
+   "url": "https://journalclub.wustl.edu/2017/08/22/hydrocortisone-vitamin-c-and-thiamine-for-the-treatment-of-severe-sepsis-and-septic-shock-a-retrospective-before-after-study/",
+   "status": "failed",
+   "chars": 0,
+   "error": "http 400: URL at index 0 targets a restricted address"
+  },
+  {
+   "url": "https://link.springer.com/article/10.1007/s40501-025-00369-6",
+   "status": "success",
+   "chars": 46149
+  },
+  {
+   "url": "https://link.springer.com/article/10.1007/s42399-026-02256-4",
+   "status": "success",
+   "chars": 59272
+  },
+  {
+   "url": "https://particle.news/story/accaha-guideline-reframes-heartdisease-prevention-to-begin-in-infancy",
+   "status": "success",
+   "chars": 1430
+  },
+  {
+   "url": "https://patents.google.com/patent/US10000772",
+   "status": "success",
+   "chars": 99996
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23287722",
+   "status": "success",
+   "chars": 1069
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32997908/",
+   "status": "success",
+   "chars": 2245
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37459141/",
+   "status": "success",
+   "chars": 3825
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41658835/",
+   "status": "success",
+   "chars": 30015
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42019019/?amp=&amp=&amp=&amp=&amp=&amp=&fc=20220524061305&ff=20260422224930&v=2.19.0.post6+133c1fe",
+   "status": "success",
+   "chars": 38916
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43074020/",
+   "status": "success",
+   "chars": 99903
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC10480154",
+   "status": "success",
+   "chars": 32850
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC11790232",
+   "status": "success",
+   "chars": 74793
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC11911778",
+   "status": "success",
+   "chars": 15072
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC12025878",
+   "status": "success",
+   "chars": 32986
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC12108898",
+   "status": "success",
+   "chars": 45745
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC12233006",
+   "status": "success",
+   "chars": 37590
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC12277621",
+   "status": "success",
+   "chars": 43209
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC12318158",
+   "status": "success",
+   "chars": 10204
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC12338111",
+   "status": "success",
+   "chars": 53217
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC12451265",
+   "status": "success",
+   "chars": 41928
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC12471264",
+   "status": "success",
+   "chars": 74522
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC12617502",
+   "status": "success",
+   "chars": 20485
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC12869028",
+   "status": "success",
+   "chars": 52061
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC13301422",
+   "status": "success",
+   "chars": 43211
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC13585581",
+   "status": "success",
+   "chars": 8383
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC13779212",
+   "status": "success",
+   "chars": 42801
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC13845854",
+   "status": "success",
+   "chars": 36221
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC6678038",
+   "status": "success",
+   "chars": 7447
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC8108024",
+   "status": "success",
+   "chars": 26265
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC8205851",
+   "status": "success",
+   "chars": 69445
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC8472602",
+   "status": "success",
+   "chars": 36956
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC8636217",
+   "status": "success",
+   "chars": 12006
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC8870405",
+   "status": "success",
+   "chars": 52215
+  },
+  {
+   "url": "https://repository.ukim.mk/entities/publication/4f72384c-2114-4679-a09b-9cf5859a65cd",
+   "status": "success",
+   "chars": 2796
+  },
+  {
+   "url": "https://research.sunnybrook.ca/2022/06/major-canadian-led-trial-finds-vitamin-c-doesnt-help-sepsis-patients/",
+   "status": "success",
+   "chars": 4528
+  },
+  {
+   "url": "https://utswimjournalwatch.wordpress.com/2017/07/18/hydrocortisone-vitamin-c-and-thiamine-for-the-treatment-of-severe-sepsis-and-septic-shock-a-retrospective-before-after-study/",
+   "status": "success",
+   "chars": 6785
+  },
+  {
+   "url": "https://www.acc.org/latest-in-cardiology/clinical-trials/2024/10/25/04/34/clear-synergy",
+   "status": "success",
+   "chars": 5830
+  },
+  {
+   "url": "https://www.ahajournals.org/doi/10.1161/CIRCHEARTFAILURE.120.008193?doi=10.1161%2FCIRCHEARTFAILURE.120.008193",
+   "status": "failed",
+   "chars": 0,
+   "error": "The page was fetched successfully but no readable text could be extracted from it."
+  },
+  {
+   "url": "https://www.ahajournals.org/doi/10.1161/JAHA.125.044241",
+   "status": "failed",
+   "chars": 0,
+   "error": "The site refused automated access to this URL (bot protection or a challenge page)."
+  },
+  {
+   "url": "https://www.broadinstitute.org/crispr/journalists-statement-and-background-crispr-patent-process",
+   "status": "success",
+   "chars": 25829
+  },
+  {
+   "url": "https://www.covid19treatmentguidelines.nih.gov/therapies/antiviral-therapy/ritonavir-boosted-nirmatrelvir--paxlovid-/",
+   "status": "failed",
+   "chars": 0,
+   "error": "http 400: URL at index 0 targets a restricted address"
+  },
+  {
+   "url": "https://www.feedzop.com/en-us/news/health/new-heart-health-guidelines-prevention-starts-early",
+   "status": "success",
+   "chars": 2174
+  },
+  {
+   "url": "https://www.medrxiv.org/content/10.1101/2022.12.05.22283134",
+   "status": "success",
+   "chars": 37570
+  },
+  {
+   "url": "https://www.morganlewis.com/pubs/2022/03/ptab-issues-decision-awarding-priority-of-invention-of-crispr-gene-editing-patents-to-broad-institute",
+   "status": "success",
+   "chars": 14367
+  },
+  {
+   "url": "https://www.nature.com/articles/s41386-026-02575-z",
+   "status": "success",
+   "chars": 99796
+  },
+  {
+   "url": "https://www.nature.com/articles/s41591-023-02565-4",
+   "status": "success",
+   "chars": 99833
+  },
+  {
+   "url": "https://www.nejm.org/doi/10.1056/NEJMoa2200644",
+   "status": "failed",
+   "chars": 0,
+   "error": "The page could not be fetched - the request to the site timed out or was refused."
+  },
+  {
+   "url": "https://www.nejm.org/doi/10.1056/NEJMoa2215024",
+   "status": "success",
+   "chars": 78239
+  },
+  {
+   "url": "https://www.nejm.org/doi/10.1056/NEJMoa2405922",
+   "status": "failed",
+   "chars": 0,
+   "error": "The page could not be fetched - the request to the site timed out or was refused."
+  },
+  {
+   "url": "https://www.nejm.org/doi/full/10.1056/nejmoa2118542",
+   "status": "success",
+   "chars": 79675
+  },
+  {
+   "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2309003",
+   "status": "success",
+   "chars": 64525
+  },
+  {
+   "url": "https://www.pharmacytimes.com/view/acc-aha-prevention-guideline-starts-cvd-risk-checks-in-childhood",
+   "status": "success",
+   "chars": 15409
+  },
+  {
+   "url": "https://www.prnewswire.com/news-releases/zepbound-tirzepatide-showed-superior-weight-loss-over-wegovy-semaglutide-in-complete-surmount-5-results-published-in-the-new-england-journal-of-medicine-302451241.html",
+   "status": "success",
+   "chars": 31338
+  },
+  {
+   "url": "https://www.reuters.com/article/us-ucberkeley-ip-crispr/university-of-california-to-be-granted-pioneering-crispr-patent-idUSKCN1PX25K/",
+   "status": "success",
+   "chars": 5602
+  },
+  {
+   "url": "https://www.science.org/doi/10.1126/science.1225829",
+   "status": "success",
+   "chars": 77447
+  },
+  {
+   "url": "https://www.sciencedirect.com/science/article/pii/S0924977X2600043X",
+   "status": "success",
+   "chars": 4565
+  },
+  {
+   "url": "https://www.scienceopen.com/document?vid=ff2d0fa4-1c69-49fd-8e22-a19dfa4262d7",
+   "status": "failed",
+   "chars": 0,
+   "error": "The site refused automated access to this URL (bot protection or a challenge page)."
+  },
+  {
+   "url": "https://www.scienceopen.com/document/read?vid=0e19e6c4-1071-42db-8441-a12ffb79c1ce",
+   "status": "success",
+   "chars": 64999
+  },
+  {
+   "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/aspirin-to-prevent-cardiovascular-disease-preventive-medication",
+   "status": "success",
+   "chars": 53367
+  },
+  {
+   "url": "https://www.wsgr.com/en/insights/federal-circuit-revives-crispr-cas9-patent-priority-dispute.html",
+   "status": "success",
+   "chars": 11463
+  }
+ ]
+}

@@ -126,3 +126,22 @@ test('a trial cited only through its journal page still gets its row, and the pa
   await fourier.getByRole('button', { name: /Evolocumab and Clinical Outcomes/ }).click();
   await expect(page.getByRole('complementary', { name: 'Evidence' }).getByRole('region', { name: 'Source S22' })).toBeVisible();
 });
+
+test('a citation inside a report table opens its passage like any other', async ({ page }) => {
+  await completedTask(page);
+  const panel = page.getByRole('complementary', { name: 'Evidence' });
+  await page.locator('.report td a.citation[data-passage="P1"]').click();
+  await expect(panel.getByRole('heading', { name: /Evidence P1/ })).toBeVisible();
+});
+
+test('a finished task shows the tier, the newest evidence and the studies it set out to find', async ({ page }) => {
+  await completedTask(page);
+  await expect(page.locator('[data-newest-evidence]')).toHaveText('Newest evidence Jan 2025');
+  const table = page.getByRole('region', { name: 'What this report rests on' });
+  await expect(table.locator('tr[data-source="S3"]')).toContainText('Registry record');
+  const studies = page.getByRole('group', { name: 'Studies it set out to find' });
+  await expect(studies.locator('[data-named-study]')).toHaveCount(4);
+  await expect(studies.locator('[data-named-study="not_found"]')).toContainText('LONG-X');
+  await studies.getByRole('button', { name: 'P11' }).click();
+  await expect(page.getByRole('complementary', { name: 'Evidence' }).getByRole('heading', { name: /Evidence P11/ })).toBeVisible();
+});

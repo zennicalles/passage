@@ -19,18 +19,18 @@
  "claims": [
   {
    "id": "question-set",
-   "statement": "40 questions (27 development, 13 held out) with 54 expected studies, 52 reachable by a Valyu search",
-   "value": "40 / 27 / 13 / 54 / 52",
+   "statement": "41 questions (28 development, 13 held out) with 57 expected studies, 55 reachable by a Valyu search",
+   "value": "41 / 28 / 13 / 57 / 55",
    "run": "questions/questions.json, questions/split.json, questions/reachability.json",
    "countedOn": "the question set",
    "countedBy": "code",
    "limit": "Written by us, mostly biomedical; not a benchmark and not comparable to any published score.",
    "figures": [
-    "40",
-    "27",
+    "41",
+    "28",
     "13",
-    "54",
-    "52"
+    "57",
+    "55"
    ]
   },
   {
@@ -136,48 +136,6 @@
     "77",
     "9%",
     "9.1%"
-   ]
-  },
-  {
-   "id": "dr-sample1-readers",
-   "statement": "Two blind readers agreed on 99 of 103 Valyu DeepResearch sentences (8 per held-out question), each with the excerpt Valyu returns for its cited sources (kappa 0.94); settled labels: 22 supported, 51 partly, 30 not",
-   "value": "99/103; 22/103 supported",
-   "run": "evals/runs/dr-sample1",
-   "countedOn": "Valyu DeepResearch sentences (8 per held-out question), each with the excerpt Valyu returns for its cited sources",
-   "countedBy": "blind readers",
-   "limit": "Not like for like: Valyu returns one short excerpt per source, while DeepResearch wrote from full pages, so this counts what a reader can check from the excerpt shown.",
-   "figures": [
-    "99",
-    "103",
-    "0.94",
-    "22",
-    "51",
-    "30",
-    "21%",
-    "21.4%"
-   ]
-  },
-  {
-   "id": "dr-sample1-judge",
-   "statement": "The judge, run 3 times, changed verdict on 7 of 104 sentences; by majority it flagged 80 of 81 that the readers flagged and 3 of 23 that they called supported",
-   "value": "7/104; 80/81; 3/23",
-   "run": "evals/runs/dr-sample1",
-   "countedOn": "Valyu DeepResearch sentences (8 per held-out question), each with the excerpt Valyu returns for its cited sources",
-   "countedBy": "judge",
-   "limit": "Not like for like: Valyu returns one short excerpt per source, while DeepResearch wrote from full pages, so this counts what a reader can check from the excerpt shown.",
-   "figures": [
-    "3",
-    "7",
-    "104",
-    "7%",
-    "6.7%",
-    "80",
-    "81",
-    "99%",
-    "98.8%",
-    "23",
-    "13%",
-    "13.0%"
    ]
   },
   {

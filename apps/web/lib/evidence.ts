@@ -27,6 +27,26 @@ export const KIND_LABEL: Record<CardKind, string> = {
   other: 'Database record',
 };
 
+/**
+ * The tier code set (contract item 20a), in words. Nothing finer than the code knows: "paper linked to NCT…", never
+ * "the trial's own paper", because a linked paper is sometimes a commentary.
+ */
+export function tierLabel(source: Source, short = false): string {
+  if (short && source.tier === 'trial_linked_paper') return 'Paper linked to a trial';
+  if (short && source.tier === 'web') return 'Web page';
+  switch (source.tier) {
+    case 'registry_record': return 'Registry record';
+    case 'trial_linked_paper': return source.trialNctId ? `Paper linked to ${source.trialNctId}` : 'Paper linked to a trial';
+    case 'journal_paper': return 'Journal paper';
+    case 'preprint': return 'Preprint';
+    case 'drug_label': return 'Drug label';
+    case 'patent': return 'Patent';
+    case 'compound_record': return 'Compound record';
+    case 'web': return source.trialNctId ? `Web page, reports ${source.trialNctId}` : 'Web page';
+    default: return KIND_LABEL[source.card.kind];
+  }
+}
+
 /** Links built from identifiers the source gave us. Never guessed: no identifier, no link. */
 export function identifierLinks(card: SourceCard): { label: string; url: string }[] {
   const links: { label: string; url: string }[] = [];
