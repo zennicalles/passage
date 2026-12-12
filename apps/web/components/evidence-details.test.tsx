@@ -33,6 +33,17 @@ describe('evidence details on the page', () => {
     expect(out).toContain('EXTEND-Z Not searched: skipped near the cost cap');
   });
 
+  it('lists what was found writing about a study apart from its own report, each opening its passage', () => {
+    const studies = REPORT.namedStudies!.map((st) => (st.name === 'LONG-X' ? { ...st, relatedSourceIds: ['S2'] } : st));
+    const task = { ...withFake, report: { ...REPORT, namedStudies: studies } } as TaskView;
+    const html = renderToStaticMarkup(<NamedStudies task={task} onPassage={() => {}} />);
+    expect(html.match(/data-related-sources/g)).toHaveLength(1);
+    const out = text(<NamedStudies task={task} onPassage={() => {}} />);
+    expect(out).toContain('LONG-X Searched, not found');
+    expect(out).toContain('Found writing about it, not its own report: Longer follow-up of drug X: a preprint');
+    expect(renderToStaticMarkup(<NamedStudies task={withFake} onPassage={() => {}} />)).not.toContain('data-related-sources');
+  });
+
   it('shows nothing for a report without the new fields', () => {
     expect(renderToStaticMarkup(<NamedStudies task={real} onPassage={() => {}} />)).toBe('');
     expect(renderToStaticMarkup(<CodeChecks report={real.report!} onPassage={() => {}} />)).not.toContain('data-trial-flags');

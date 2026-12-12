@@ -127,14 +127,16 @@ export function writerInput(
   // cap before reviews that quote them; then every other source by byPriority (each source's first passages first),
   // blogs last. byPriority itself is research's and is left as it is.
   const linked = allSources.filter((s) => !isBlog(s) && tierOf(s) === 'trial_linked_paper');
-  // Then the sources of the studies the task searched for by name and found, all their passages, so a found study's
-  // result is not cut while first passages of unrelated sources stay. Its record and papers come before a web page
-  // that is the study only because its title names it, and together they take at most NAMED_INPUT_SHARE of the
-  // input; passages past that share wait with the rest.
-  const foundIds = new Set(named.filter((n) => n.status === 'found_cited' || n.status === 'found_not_cited').flatMap((n) => n.sourceIds));
-  const namedSources = allSources
-    .filter((s) => foundIds.has(s.id) && !isBlog(s) && !linked.includes(s))
-    .sort((a, b) => Number(a.family === 'web') - Number(b.family === 'web'));
+  // Then the sources of the studies the task searched for by name, all their passages, so a study's result is not cut
+  // while first passages of unrelated sources stay. A found study's own reports come first (records and papers before
+  // web pages); then sources that only name a study (related: reviews, commentary, secondary papers), papers and
+  // records before web pages. Together they take at most NAMED_INPUT_SHARE of the input; passages past that share
+  // wait with the rest.
+  const ownIds = new Set(named.filter((n) => n.status === 'found_cited' || n.status === 'found_not_cited').flatMap((n) => n.sourceIds));
+  const relatedIds = new Set(named.flatMap((n) => n.relatedSourceIds ?? []).filter((id) => !ownIds.has(id)));
+  const webLast = (a: Source, b: Source) => Number(a.family === 'web') - Number(b.family === 'web');
+  const tier = (ids: Set<string>) => allSources.filter((s) => ids.has(s.id) && !isBlog(s) && !linked.includes(s)).sort(webLast);
+  const namedSources = [...tier(ownIds), ...tier(relatedIds)];
   const namedFirst: string[] = [];
   let namedChars = 0;
   for (const s of namedSources)

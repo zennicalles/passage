@@ -216,6 +216,24 @@ describe('renderMarkdown', () => {
     expect(section).not.toMatch(/DELIVER|PRESERVED-HF/);
   });
 
+  it('says "main report not found" with the count when only sources that name a study are held, and keeps the searches line otherwise', () => {
+    const study = (name: string, relatedSourceIds?: string[]) => ({
+      name, origin: 'plan' as const, namedIn: [], status: 'not_found' as const, searchIds: ['search-1-02', 'search-1-03'], sourceIds: [], ...(relatedSourceIds ? { relatedSourceIds } : {}),
+    });
+    const out = renderMarkdown({
+      headings: [''],
+      sources,
+      sentences: [sentence('One.', ['P1'])],
+      searchedAt,
+      namedStudies: [study('ALPHA-HF', ['S1', 'S2']), study('BETA-HF', ['S2']), study('GAMMA-HF', []), study('DELTA-HF')],
+    });
+    const section = out.slice(out.indexOf('## Gaps in the evidence'), out.indexOf('## Sources'));
+    expect(section).toContain('- ALPHA-HF: main report not found; 2 related sources held.\n' +
+      '- BETA-HF: main report not found; 1 related source held.\n' +
+      '- GAMMA-HF: not returned by 2 searches.\n' +
+      '- DELTA-HF: not returned by 2 searches.');
+  });
+
   it('leaves the gaps section out when no completed trial lacks results and no named study went unfound', () => {
     const out = renderMarkdown({ headings: [''], sources: [...sources, withResults, recruiting], sentences: [sentence('One.', ['P1'])], searchedAt });
     expect(out).not.toContain('Gaps in the evidence');

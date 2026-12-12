@@ -106,7 +106,9 @@ export function buildClaims(): Claim[] {
     countedOn: `the 13 held-out questions, ${nStudies} expected studies, every one reachable by a Valyu search`, countedBy: 'code',
     limit: `${nStudies} studies only, so the intervals of named-study search and the extra-searches control overlap; one repeat for every arm but named-study search; `
       + 'our arms are counted on the sources the pipeline kept, the plain search on its raw results; our questions and our scorer. '
-      + 'No held-out plan searches preprints (every saved plan read), so the later preprints search for named studies leaves these results unchanged.' },
+      + 'No held-out plan searches preprints (every saved plan read), so the later preprints search for named studies leaves these results unchanged. '
+      + 'One finding from these held-out search logs was passed on to retrieval development: on the CRISPR question the named-study search had sent each paper\'s name with "trial" appended. '
+      + 'It was decided then that these figures stand and that the named-search wording does not change before hand-in; the wording code is the same at the measured version and the shipped one (the planner\'s own query, or the name plus "trial"), and the only search added since, the preprints search, runs on no held-out plan.' },
   [13, nStudies, arm('baseline').found, arm('off').found, arm('control').found, arm('loop').found, ...onFound, onRepeats.length].map(String)
     .concat(...['baseline', 'off', 'control', 'on', 'loop'].map((a) => [...usd(arm(a).meanCostUsd), `${Math.round(arm(a).meanSecs)} s`, String(Math.round(arm(a).meanSecs))])));
 
@@ -295,7 +297,7 @@ export function buildClaims(): Claim[] {
   const cellRange = (c: CellCount) => wilson(c.supported, answered(c)).map((x) => Math.round(x * 100));
   const [bLo, bHi] = cellRange(cBefore), [aLo, aHi] = cellRange(cAfter);
   add({ id: 'heldout-after-table-fix',
-    statement: `After the table change, the ${af.reports} held-out reports rewritten on the same evidence: ${af.completed} completed; ${af.studies.citedOfFound} of ${af.studies.found} expected studies cited; ${aRows} key-studies rows (${kcN} before); `
+    statement: `With the writer after the table change and before the W8 trim order (not the shipped version), the ${af.reports} held-out reports rewritten on the same evidence: ${af.completed} completed; ${af.studies.citedOfFound} of ${af.studies.found} expected studies cited; ${aRows} key-studies rows (${kcN} before); `
       + `a review, editorial or news item gives the result in ${aSec} rows (${secHeld + secGap} before): in ${aOffered} (${secOffered} before) a passage of the study's own paper that reached the writer stated the finding, in ${aCut} (${secCut} before) the own paper's result passage was cut by the writer's input limit, in ${aNoResult} (${secNoResult} before) the own sources held no result, in ${aGap} (${secGap} before) the evidence held no report of the study's own; `
       + `blind readers marked ${cAfter.supported} of ${answered(cAfter)} table cells supported (${Math.round((cAfter.supported / answered(cAfter)) * 100)}%, ${aLo}-${aHi}%), against ${cBefore.supported} of ${answered(cBefore)} before (${Math.round((cBefore.supported / answered(cBefore)) * 100)}%, ${bLo}-${bHi}%); the number check flagged ${af.numberFlags.flags} numbers (${hf.flags} before)`,
     value: `secondary rows ${aSec} of ${aRows} (before ${secHeld + secGap} of ${kcN}); writer slips ${aOffered} (before ${secOffered}); cells ${cAfter.supported}/${answered(cAfter)} (before ${cBefore.supported}/${answered(cBefore)})`,
@@ -307,6 +309,22 @@ export function buildClaims(): Claim[] {
     String(secHeld + secGap), String(secOffered), String(secCut), String(secNoResult),
     String(cAfter.supported), String(answered(cAfter)), String(cBefore.supported), String(answered(cBefore)), `${Math.round((cAfter.supported / answered(cAfter)) * 100)}%`, `${Math.round((cBefore.supported / answered(cBefore)) * 100)}%`,
     `${aLo}-${aHi}%`, `${bLo}-${bHi}%`, String(cAfter.unanswered), String(cBefore.unanswered), String(af.numberFlags.flags)]);
+
+  // The same check on the shipped writer (W8: a found named study's sources come first when the input is cut).
+  const sf = json<AfterCode>('runs/heldout-shipped/code.json');
+  const sr = json<{ rows: [string, string, string, string][] }>('runs/heldout-shipped/key-rows-check.json').rows;
+  const srN = (v: string) => sr.filter((r) => r[2] === v).length;
+  const sRows = sf.keyStudyCells.total.own + sf.keyStudyCells.total.trial_linked + sf.keyStudyCells.total.secondary + sf.keyStudyCells.total.nothing;
+  const sOffered = srN('secondary_result_offered'), sCut = srN('secondary_result_cut'), sNoResult = srN('secondary_result_not_held'), sGap = srN('secondary_gap');
+  const sSec = sOffered + sCut + sNoResult + sGap;
+  add({ id: 'heldout-shipped',
+    statement: `With the shipped writer (the W8 trim order), the ${sf.reports} held-out reports rewritten on the same evidence: ${sf.completed} completed, ${sf.fallbackEffortLow + sf.fallbackFirstAnswer} of them by a writer fallback; ${sf.studies.citedOfFound} of ${sf.studies.found} expected studies cited; ${sRows} key-studies rows; `
+      + `a review, editorial or news item gives the result in ${sSec} rows (${aSec} before W8): in ${sOffered} a passage of the study's own paper that reached the writer stated the finding, in ${sCut} (${aCut} before W8) the own paper's result passage was cut by the writer's input limit, in ${sNoResult} (${aNoResult} before W8) the own sources that reached the writer held no result, in ${sGap} (${aGap} before W8) the evidence held no report of the study's own; the number check flagged ${sf.numberFlags.flags} numbers (${af.numberFlags.flags} before W8)`,
+    value: `secondary rows ${sSec} of ${sRows}; cut ${sCut} (before W8 ${aCut}); expected cited ${sf.studies.citedOfFound}/${sf.studies.found}`,
+    run: 'evals/runs/heldout-shipped (code.json, key-rows-check.json) against evals/runs/heldout-after-fix', countedOn: `the ${sf.reports} held-out questions' saved evidence, the writer of main d1ae8f8 with no new search; rows by the code rule, then every rule-secondary row by hand against the writer's rebuilt prompt; no reader round`,
+    countedBy: 'code, hand-checked',
+    limit: 'The held-out set suggested these changes, so this is a check after fixes, not a held-out result; W8\'s mechanism was found on a live example after a suspicion from the earlier check. Of the 3 rows whose result passage was cut, 2 now cite their own paper\'s result; the third is still cut because the named-study search matched a review naming the trial, not the trial\'s own page. Of the rows whose own text held no result, one is a journal page whose passages that reached the writer were an author list, a supplement list and figure captions. The number-flag counts are given as counts, not a comparison: the same writer flagged 1 and 13 in two identical runs (writer-flag-variance). Hand read by one reader.' },
+  [sf.reports, sf.completed, sf.fallbackEffortLow + sf.fallbackFirstAnswer, sf.numberFlags.flags, af.numberFlags.flags, sf.studies.citedOfFound, sf.studies.found, sRows, sSec, sOffered, sCut, sNoResult, sGap, aSec, aCut, aNoResult, aGap].map(String));
 
   // Model choice: the writer at default effort, at effort high (64k output limit), and on Sonnet 5.5, same evidence.
   type E11Cell = { n: number; supported: number; partly: number; not: number; statedMoreWidely: number };
@@ -345,6 +363,38 @@ export function buildClaims(): Claim[] {
     countedOn: 'one report per tuning question from the same saved evidence; a study counts as cited when a sentence cites a source the named-study search matched to it', countedBy: 'code',
     limit: 'A study can still be named in the text without a citation of its own source; this counts citations only. Tuning questions.' },
   [String(w7.B2.namedFound - w7.B2.namedCited), String(w7.B2.namedFound)]);
+
+  // W8: a found named study's sources come ahead when the writer's input is cut. Two runs a side, same prompt and evidence.
+  type W8Arm = W7Arm & { flagsNeither: number; flagsFoundIn: number; flagsName: number };
+  const w8 = json<Record<'B2r1' | 'Tr1' | 'B2r2' | 'Tr2', W8Arm>>('runs/w8/code.json');
+  const pool = (a: W8Arm, b: W8Arm, k: keyof W8Arm) => (a[k] as number) + (b[k] as number);
+  const [bN, tN] = [pool(w8.B2r1, w8.B2r2, 'flagsNeither'), pool(w8.Tr1, w8.Tr2, 'flagsNeither')];
+  const [bR, tR] = [pool(w8.B2r1, w8.B2r2, 'reAsked'), pool(w8.Tr1, w8.Tr2, 'reAsked')];
+  const [bName, tName] = [pool(w8.B2r1, w8.B2r2, 'flagsName'), pool(w8.Tr1, w8.Tr2, 'flagsName')];
+  const w8n = pool(w8.B2r1, w8.B2r2, 'reports');
+  add({ id: 'writer-w8',
+    statement: `Putting found named studies' sources first when the writer's input is cut raised the found named studies a report cites from ${w8.B2r1.namedCited} to ${w8.Tr1.namedCited} of ${w8.B2r1.namedFound} in one run and from ${w8.B2r2.namedCited} to ${w8.Tr2.namedCited} in a second; over both runs, numbers found in no cited passage and not a trial's name went from ${bN} to ${tN}, re-asked reports from ${bR} to ${tR} of ${w8n}, and trial-name flags stayed at ${bName} and ${tName}`,
+    value: `cited ${w8.B2r1.namedCited}→${w8.Tr1.namedCited} and ${w8.B2r2.namedCited}→${w8.Tr2.namedCited} of ${w8.B2r1.namedFound}; neither-kind flags ${bN}→${tN}; re-asks ${bR}→${tR} of ${w8n}`,
+    run: 'evals/runs/w8 (code.json)', countedOn: `six tuning questions (Q1, Q2, Q5, Q7, Q9, Q11), the same saved evidence and writer prompt in every arm, two runs a side; cited as in writer-w7`, countedBy: 'code',
+    limit: 'Tuning questions. Kept under a rule restated after the first run, whose original clause (numbers not found do not rise: 1 to 3) it failed; both runs are reported.' },
+  [w8.B2r1.namedCited, w8.Tr1.namedCited, w8.B2r1.namedFound, w8.B2r2.namedCited, w8.Tr2.namedCited, bN, tN, bR, tR, w8n, bName, tName, w8.B2r1.flags, w8.Tr1.flags].map(String));
+
+  add({ id: 'writer-flag-variance',
+    statement: `Two identical runs of the same writer (same prompt, same evidence, same six tuning questions) flagged ${w8.B2r1.flags} and ${w8.B2r2.flags} numbers found in no cited passage (${w8.B2r1.flagsNeither} and ${w8.B2r2.flagsNeither} of them neither elsewhere in the report nor a trial's name), re-asked ${w8.B2r1.reAsked} and ${w8.B2r2.reAsked} of ${w8.B2r1.reports} reports, and cited ${w8.B2r1.namedCited} and ${w8.B2r2.namedCited} of ${w8.B2r1.namedFound} found named studies`,
+    value: `flags ${w8.B2r1.flags} vs ${w8.B2r2.flags}`, run: 'evals/runs/w8 (code.json, arms B2r1 and B2r2)', countedOn: 'six tuning questions, one report each per run', countedBy: 'code',
+    limit: 'Six reports per run. It shows that a single run\'s flag count decides nothing: compare flag counts over repeated runs only.' },
+  [w8.B2r1.flags, w8.B2r2.flags, w8.B2r1.flagsNeither, w8.B2r2.flagsNeither, w8.B2r1.reAsked, w8.B2r2.reAsked, w8.B2r1.reports, w8.B2r1.namedCited, w8.B2r2.namedCited, w8.B2r1.namedFound].map(String));
+
+  // E20 and E20b: named-study search also asks preprints (research's experiment; counts from its summaries).
+  type E20 = { e20: { questions: string[]; keptFromPreprintSearches: number; netSourcesAdded: number; namedFoundGained: number; expectedKeptChanged: number };
+    e20b: { searchesAdded: number; keptFromThem: number; netSourcesAdded: number; lost: number; expectedKeptChanged: number } };
+  const e20 = json<E20>('runs/e20/code.json');
+  add({ id: 'retrieval-preprints',
+    statement: `Asking preprints for each named study kept ${e20.e20.keptFromPreprintSearches} sources from those searches on ${e20.e20.questions.length} tuning questions (${e20.e20.netSourcesAdded} more in all) and found ${e20.e20.namedFoundGained} more named studies, so it was not kept; keeping only the study itself from that search (the shipped version) added ${e20.e20b.searchesAdded} searches and kept ${e20.e20b.keptFromThem} sources from them (${e20.e20b.netSourcesAdded} more in all), lost ${e20.e20b.lost}, and changed no expected record kept`,
+    value: `as built +${e20.e20.keptFromPreprintSearches} sources, +${e20.e20.namedFoundGained} named; shipped +${e20.e20b.keptFromThem} sources, ${e20.e20b.lost} lost`,
+    run: 'evals/runs/e20 (code.json, counted from the research package\'s E20 summaries)', countedOn: `tuning questions ${e20.e20.questions.join(', ')}, the plans that search preprints; the shipped version a free replay of the same answers`, countedBy: 'code',
+    limit: 'Tuning questions show no gain: plans that search preprints already reach their famous papers with their own queries. The case for it rests on one live example (LK-99) and a probe. No held-out plan searches preprints.' },
+  [e20.e20.keptFromPreprintSearches, e20.e20.netSourcesAdded, e20.e20b.netSourcesAdded, e20.e20.questions.length, e20.e20.namedFoundGained, e20.e20b.searchesAdded, e20.e20b.keptFromThem, e20.e20b.lost].map(String));
 
   // W4b: numbers not found added to the one re-ask. Not kept.
   const w4b = json<Record<'W4' | 'W4b', E11Code & { numberFlags: { flags: number } }>>('runs/w4b/code.json');

@@ -6,6 +6,10 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { commitGuard } from '../../../scripts/commit-guard.mjs';
+
+// The record names the commit whose fixtures and prompts it measured; refuses uncommitted changes to them.
+const { label: commit } = commitGuard({ paths: ['packages/research/fixtures/valyu', 'packages/research/src/prompts.ts', 'packages/providers/scripts'] });
 
 const app = join(import.meta.dirname, '..', '..', '..');
 const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, maxRetries: 2 });
@@ -35,6 +39,6 @@ for (const s of samples) {
 }
 process.stdout.write(`overhead tokens per request: ${base}\nlowest chars/token: ${worst.toFixed(2)}\n`);
 if (process.argv[2]) {
-  const record = { model: 'claude-haiku-5-5', measuredAt: new Date().toISOString(), overheadTokens: base, lowestCharsPerToken: Number(worst.toFixed(3)), samples: rows };
+  const record = { model: 'claude-haiku-5-5', commit, measuredAt: new Date().toISOString(), overheadTokens: base, lowestCharsPerToken: Number(worst.toFixed(3)), samples: rows };
   writeFileSync(process.argv[2], `${JSON.stringify(record, null, 2)}\n`);
 }

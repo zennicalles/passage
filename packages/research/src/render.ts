@@ -270,12 +270,20 @@ export function shownName(name: string): string {
 }
 
 /** Studies the task searched for by name that no search returned (status not_found), one line each. */
-function missingStudyLines(studies: NamedStudy[]): string[] {
+/**
+ * A study not found: no search returned its own report. When sources that only name it are held (related sources:
+ * a review, a commentary, a secondary paper), the line says the main report was not found and how many are held.
+ */
+function missingStudyLines(studies: readonly NamedStudy[]): string[] {
   return studies
     .filter((n) => n.status === 'not_found')
     .map((n) => {
+      const related = n.relatedSourceIds?.length ?? 0;
       const searches = n.searchIds.length === 1 ? '1 search' : `${n.searchIds.length} searches`;
-      return `- ${shownName(n.name)}${n.title ? ` ("${n.title}")` : ''}: not returned by ${searches}.`;
+      const why = related
+        ? `main report not found; ${related} related ${related === 1 ? 'source' : 'sources'} held`
+        : `not returned by ${searches}`;
+      return `- ${shownName(n.name)}${n.title ? ` ("${n.title}")` : ''}: ${why}.`;
     });
 }
 

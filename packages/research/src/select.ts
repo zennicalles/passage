@@ -51,7 +51,41 @@ export interface SelectOutput {
 const num = (id: string) => Number(id.slice(1));
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-const titleWords = (t: string) => new Set(t.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 3));
+/**
+ * A title as plain words, so the same title compares equal however the provider marked it up: LaTeX ("Pb$_{10-x}$"),
+ * inline tags ("<i>x</i>", or the spaces parse.ts leaves where tags were) and Unicode minus or dashes. A chemical
+ * formula split by that markup is joined back ("Pb10- x Cu x (PO4)6O" reads "Pb10-xCux(PO4)6O"); a run of tokens is
+ * joined only if it holds a one-letter variable and a token with a digit, so ordinary words are never glued.
+ */
+export function plainTitle(t: string): string {
+  const flat = t
+    .replace(/<\/?[a-z][^>]*>/gi, '')
+    .replace(/\\[a-z]+/gi, '')
+    .replace(/[$_^{}]/g, '')
+    .replace(/[\u2010-\u2015\u2212]/g, '-');
+  const tokens = flat.split(/\s+/).filter(Boolean);
+  const variable = (w: string) => /^[a-z]$/.test(w);
+  const piece = (w: string) => variable(w) || /^[A-Z][a-z]?$/.test(w) || (/\d/.test(w) && /^[([]?[A-Z(][\w()[\].+-]*$/.test(w));
+  const out: string[] = [];
+  for (let i = 0; i < tokens.length; ) {
+    let j = i;
+    while (j < tokens.length && piece(tokens[j]!)) j++;
+    const run = tokens.slice(i, j);
+    if (run.length >= 2 && run.some(variable) && run.some((w) => /\d/.test(w))) {
+      out.push(run.join(''));
+      i = j;
+    } else {
+      out.push(tokens[i]!);
+      i++;
+    }
+  }
+  return out.join(' ');
+}
+
+const titleWords = (t: string) => new Set(plainTitle(t).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 3));
+
+/** A notice about a paper, not the paper: an erratum, correction, addendum, retraction or reply. */
+const NOTICE = /\b(erratum|errata|corrigendum|correction|addendum|retraction|retracted|expression of concern|reply|response to|comment on)\b/i;
 
 /** E15: a result's title is the expected one when it holds at least 70% of the expected title's longer words. */
 export function sameTitle(actual: string, expected: string): boolean {
@@ -125,6 +159,8 @@ export function closeTitle(actual: string, expected: string): boolean {
   const a = titleWords(actual);
   const e = titleWords(expected);
   if (a.size < 3 || e.size < 3) return false;
+  // "Erratum: <a ten-word title>" shares 10 of 11 words; a notice is never the paper itself.
+  if (NOTICE.test(actual) !== NOTICE.test(expected)) return false;
   const shared = [...e].filter((w) => a.has(w)).length;
   return shared >= 0.9 * e.size && shared >= 0.9 * a.size;
 }

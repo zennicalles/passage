@@ -4,6 +4,9 @@
   "namedFound": 25,
   "namedCited": 15,
   "flags": 16,
+  "flagsNeither": 6,
+  "flagsFoundIn": 8,
+  "flagsName": 2,
   "reAsked": 4,
   "emptyCellsNonTrial": 6,
   "perQuestion": {
@@ -11,6 +14,9 @@
     "namedFound": 2,
     "namedCited": 1,
     "flags": 1,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 1,
     "reAsked": false,
     "emptyCells": null
    },
@@ -18,6 +24,9 @@
     "namedFound": 0,
     "namedCited": 0,
     "flags": 2,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 2,
     "reAsked": false,
     "emptyCells": 0
    },
@@ -25,6 +34,9 @@
     "namedFound": 3,
     "namedCited": 1,
     "flags": 0,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 0,
     "reAsked": true,
     "emptyCells": null
    },
@@ -32,6 +44,9 @@
     "namedFound": 6,
     "namedCited": 5,
     "flags": 3,
+    "flagsName": 2,
+    "flagsFoundIn": 1,
+    "flagsNeither": 0,
     "reAsked": false,
     "emptyCells": null
    },
@@ -39,6 +54,9 @@
     "namedFound": 0,
     "namedCited": 0,
     "flags": 1,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 1,
     "reAsked": true,
     "emptyCells": 0
    },
@@ -46,6 +64,9 @@
     "namedFound": 1,
     "namedCited": 1,
     "flags": 5,
+    "flagsName": 0,
+    "flagsFoundIn": 4,
+    "flagsNeither": 1,
     "reAsked": false,
     "emptyCells": 6
    },
@@ -53,6 +74,9 @@
     "namedFound": 5,
     "namedCited": 2,
     "flags": 2,
+    "flagsName": 0,
+    "flagsFoundIn": 2,
+    "flagsNeither": 0,
     "reAsked": true,
     "emptyCells": null
    },
@@ -60,6 +84,9 @@
     "namedFound": 5,
     "namedCited": 3,
     "flags": 0,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 0,
     "reAsked": true,
     "emptyCells": null
    },
@@ -67,6 +94,9 @@
     "namedFound": 1,
     "namedCited": 1,
     "flags": 1,
+    "flagsName": 0,
+    "flagsFoundIn": 1,
+    "flagsNeither": 0,
     "reAsked": false,
     "emptyCells": 0
    },
@@ -74,6 +104,9 @@
     "namedFound": 2,
     "namedCited": 1,
     "flags": 1,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 1,
     "reAsked": false,
     "emptyCells": 0
    }
@@ -84,6 +117,9 @@
   "namedFound": 25,
   "namedCited": 19,
   "flags": 5,
+  "flagsNeither": 3,
+  "flagsFoundIn": 2,
+  "flagsName": 0,
   "reAsked": 3,
   "emptyCellsNonTrial": 0,
   "perQuestion": {
@@ -91,6 +127,9 @@
     "namedFound": 2,
     "namedCited": 2,
     "flags": 0,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 0,
     "reAsked": false,
     "emptyCells": null
    },
@@ -98,6 +137,9 @@
     "namedFound": 0,
     "namedCited": 0,
     "flags": 1,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 1,
     "reAsked": false,
     "emptyCells": 0
    },
@@ -105,6 +147,9 @@
     "namedFound": 3,
     "namedCited": 2,
     "flags": 0,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 0,
     "reAsked": true,
     "emptyCells": null
    },
@@ -112,6 +157,9 @@
     "namedFound": 6,
     "namedCited": 5,
     "flags": 0,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 0,
     "reAsked": false,
     "emptyCells": null
    },
@@ -119,6 +167,9 @@
     "namedFound": 0,
     "namedCited": 0,
     "flags": 1,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 1,
     "reAsked": true,
     "emptyCells": 0
    },
@@ -126,6 +177,9 @@
     "namedFound": 1,
     "namedCited": 1,
     "flags": 1,
+    "flagsName": 0,
+    "flagsFoundIn": 1,
+    "flagsNeither": 0,
     "reAsked": false,
     "emptyCells": 0
    },
@@ -133,6 +187,9 @@
     "namedFound": 5,
     "namedCited": 4,
     "flags": 0,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 0,
     "reAsked": false,
     "emptyCells": null
    },
@@ -140,6 +197,9 @@
     "namedFound": 5,
     "namedCited": 3,
     "flags": 1,
+    "flagsName": 0,
+    "flagsFoundIn": 1,
+    "flagsNeither": 0,
     "reAsked": true,
     "emptyCells": null
    },
@@ -147,6 +207,9 @@
     "namedFound": 1,
     "namedCited": 1,
     "flags": 1,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 1,
     "reAsked": false,
     "emptyCells": 0
    },
@@ -154,6 +217,9 @@
     "namedFound": 2,
     "namedCited": 1,
     "flags": 0,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 0,
     "reAsked": false,
     "emptyCells": 0
    }
@@ -164,6 +230,9 @@
   "namedFound": 0,
   "namedCited": 0,
   "flags": 3,
+  "flagsNeither": 0,
+  "flagsFoundIn": 3,
+  "flagsName": 0,
   "reAsked": 1,
   "emptyCellsNonTrial": 1,
   "perQuestion": {
@@ -171,6 +240,9 @@
     "namedFound": 0,
     "namedCited": 0,
     "flags": 2,
+    "flagsName": 0,
+    "flagsFoundIn": 2,
+    "flagsNeither": 0,
     "reAsked": true,
     "emptyCells": 1
    },
@@ -178,6 +250,9 @@
     "namedFound": 0,
     "namedCited": 0,
     "flags": 1,
+    "flagsName": 0,
+    "flagsFoundIn": 1,
+    "flagsNeither": 0,
     "reAsked": false,
     "emptyCells": 0
    }
