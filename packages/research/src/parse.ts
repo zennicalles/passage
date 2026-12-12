@@ -306,7 +306,8 @@ export function parseResult(r: ValyuResult): ParsedRecord | undefined {
   const valyuId = str(r.id) ?? url;
   let card: SourceCard;
   let text: string;
-  let title = str(r.title) ?? '';
+  // PubMed titles can carry markup ("<i> PCSK9 </i> Variants ..."): drop the tags and squeeze the spaces.
+  let title = (str(r.title) ?? '').replace(/<\/?[a-z][^>]*>/gi, ' ').replace(/\s+/g, ' ').trim();
   switch (CARD_KIND_BY_FAMILY[family]) {
     case 'trial': {
       const t = readTrialJson(r.content);

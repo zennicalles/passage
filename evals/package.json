@@ -8,6 +8,13 @@
     "questions:split": "node src/questions/split.ts"
   },
   "dependencies": {
+    "@research-service/providers": "workspace:*",
+    "@research-service/research": "workspace:*",
+    "@research-service/shared": "workspace:*",
     "zod": "4.6.7"
+  },
+  "exports": {
+    "./site": "./src/site.ts",
+    "./site/evals.json": "./site/evals.json"
   }
 }

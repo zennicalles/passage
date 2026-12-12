@@ -1,0 +1,261 @@
+// The /evals page body: how we measured the system, read from the evals package's site file.
+// A section that has not been measured is null and says so; it never shows a number.
+import type { EvalsSite } from 'evals/site';
+
+type Arm = 'baseline' | 'off' | 'control' | 'on';
+type Retrieval = NonNullable<EvalsSite['retrieval']>;
+
+export const ARM_LABEL: Record<Arm, { name: string; detail: string }> = {
+  baseline: { name: 'One plain search', detail: 'the question sent to Valyu search as asked' },
+  off: { name: 'Pipeline, no follow-up', detail: 'planned searches across sources, one round' },
+  control: { name: 'Same spend, wider first round', detail: 'the follow-up budget spent on more first-round results' },
+  on: { name: 'Pipeline with follow-up', detail: 'searches by name for studies the sources mention' },
+};
+const ARM_ORDER: Arm[] = ['baseline', 'off', 'control', 'on'];
+
+const pct = (x: number) => `${Math.round(x * 100)}%`;
+const pts = (x: number) => `${x > 0 ? '+' : x < 0 ? '−' : '±'}${Math.abs(Math.round(x * 100))} pts`;
+const usd = (x: number) => `$${x < 0.1 ? x.toFixed(3) : x.toFixed(2)}`;
+
+function NotMeasured({ what }: { what: string }) {
+  return <p className="rounded border border-dashed border-rule p-4 text-sm text-muted">{what}: not measured yet.</p>;
+}
+
+function SectionHead({ id, title, children }: { id: string; title: string; children?: React.ReactNode }) {
+  return (
+    <div className="space-y-1">
+      <h2 id={id} className="font-serif text-xl">{title}</h2>
+      {children && <p className="max-w-prose text-sm text-muted">{children}</p>}
+    </div>
+  );
+}
+
+/** A dot with its 95% range on a 0–100% track. Emphasised for the arm the page is about. */
+function RangeTrack({ value, range, strong, label }: { value: number; range: [number, number]; strong: boolean; label: string }) {
+  const [lo, hi] = range;
+  return (
+    <div className="relative h-5" role="img" aria-label={`${label}: ${pct(value)}, 95% range ${pct(lo)} to ${pct(hi)}`} title={`${pct(value)} (95% range ${pct(lo)}–${pct(hi)})`}>
+      <div className="absolute inset-x-0 top-1/2 h-px bg-rule" />
+      {[0.25, 0.5, 0.75].map((t) => <div key={t} className="absolute top-1 h-3 w-px bg-rule" style={{ left: `${t * 100}%` }} />)}
+      <div className={`absolute top-1/2 h-0.5 -translate-y-1/2 rounded-full ${strong ? 'bg-accent' : 'bg-faint'}`} style={{ left: `${lo * 100}%`, width: `${Math.max(0.5, (hi - lo) * 100)}%` }} />
+      <div className={`absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-paper ${strong ? 'bg-accent' : 'bg-muted'}`} style={{ left: `${value * 100}%` }} />
+    </div>
+  );
+}
+
+function ArmsTable({ retrieval }: { retrieval: Retrieval }) {
+  const arms = ARM_ORDER.filter((a) => retrieval.arms[a]);
+  return (
+    <table className="w-full text-sm">
+      <caption className="sr-only">Expected studies found, per way of searching</caption>
+      <thead className="text-left text-xs text-muted">
+        <tr><th className="py-1 font-normal">Way of searching</th><th className="w-[40%] py-1 font-normal">Share of expected studies found (0–100%)</th><th className="py-1 text-right font-normal">Found</th><th className="py-1 text-right font-normal">Cost / question</th><th className="py-1 text-right font-normal">Time</th></tr>
+      </thead>
+      <tbody className="divide-y divide-rule">
+        {arms.map((a) => {
+          const s = retrieval.arms[a]!;
+          return (
+            <tr key={a} data-arm={a}>
+              <th scope="row" className="py-2 pr-3 text-left font-normal"><span className={a === 'on' ? 'font-semibold' : ''}>{ARM_LABEL[a].name}</span><br /><span className="text-xs text-muted">{ARM_LABEL[a].detail}</span></th>
+              <td className="py-2 pr-3"><RangeTrack value={s.recall} range={s.range} strong={a === 'on'} label={ARM_LABEL[a].name} /></td>
+              <td className="py-2 text-right font-mono">{pct(s.recall)}<br /><span className="text-xs text-muted">{s.found}/{s.total}</span></td>
+              <td className="py-2 text-right font-mono">{usd(s.meanCostUsd)}</td>
+              <td className="py-2 text-right font-mono">{s.meanSecs.toFixed(0)} s</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  );
+}
+
+/** Paired differences on one symmetric axis around zero, with the noise floor (same arm run twice) shaded behind. */
+function Comparisons({ retrieval }: { retrieval: Retrieval }) {
+  const { comparisons, noiseFloor } = retrieval;
+  if (comparisons.length === 0) return null;
+  const extent = Math.max(0.1, ...comparisons.flatMap((c) => c.range.map(Math.abs)), ...(noiseFloor ? noiseFloor.range.map(Math.abs) : []));
+  const at = (x: number) => `${((x + extent) / (2 * extent)) * 100}%`;
+  const verdict = (c: Retrieval['comparisons'][number]) =>
+    c.verdict === 'cannot_tell' ? `Cannot tell apart on ${c.nQuestions} questions`
+      : `${ARM_LABEL[c.verdict === 'b_higher' ? c.b : c.a].name} found more`;
+  return (
+    <div className="space-y-2">
+      <h3 className="text-sm font-semibold">Paired by question: the difference, with its 95% range</h3>
+      <table className="w-full text-sm">
+        <caption className="sr-only">Differences in share of expected studies found</caption>
+        <tbody className="divide-y divide-rule">
+          {comparisons.map((c) => (
+            <tr key={`${c.a}-${c.b}`} data-verdict={c.verdict}>
+              <th scope="row" className="w-[30%] py-2 pr-3 text-left font-normal">{ARM_LABEL[c.b].name} <span className="text-muted">vs</span> {ARM_LABEL[c.a].name}</th>
+              <td className="py-2 pr-3">
+                <div className="relative h-5" role="img" aria-label={`${pts(c.diff)}, 95% range ${pts(c.range[0])} to ${pts(c.range[1])}`} title={`${pts(c.diff)} (95% range ${pts(c.range[0])} to ${pts(c.range[1])}, p = ${c.p.toFixed(3)})`}>
+                  {noiseFloor && <div className="absolute inset-y-0 bg-rule/60" style={{ left: at(noiseFloor.range[0]), right: `calc(100% - ${at(noiseFloor.range[1])})` }} />}
+                  <div className="absolute inset-y-0 w-px bg-muted" style={{ left: at(0) }} />
+                  <div className="absolute top-1/2 h-0.5 -translate-y-1/2 rounded-full bg-ink" style={{ left: at(c.range[0]), right: `calc(100% - ${at(c.range[1])})` }} />
+                  <div className="absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink ring-2 ring-paper" style={{ left: at(c.diff) }} />
+                </div>
+              </td>
+              <td className="py-2 text-right font-mono">{pts(c.diff)}</td>
+              <td className="py-2 pl-3">{verdict(c)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="text-xs text-muted">
+        Left of the line: the second way found fewer. {noiseFloor && <>Shaded: how far the same way of searching moves when simply run twice ({pts(noiseFloor.diff)}, range {pts(noiseFloor.range[0])} to {pts(noiseFloor.range[1])}). </>}
+        “Cannot tell apart” is a result: the range includes no difference, so these questions cannot show one.
+      </p>
+    </div>
+  );
+}
+
+function FollowUpFinds({ retrieval }: { retrieval: Retrieval }) {
+  const finds = retrieval.foundOnlyByFollowUp;
+  return (
+    <div className="space-y-2">
+      <h3 className="text-sm font-semibold">Studies only the follow-up round found</h3>
+      {finds.length === 0 ? <p className="text-sm text-muted">None in this run.</p> : (
+        <ul className="space-y-3">
+          {finds.map((f) => (
+            <li key={`${f.question}-${f.study}`} className="border-l-2 border-accent pl-3 text-sm">
+              <p><span className="font-medium">{f.study}</span> <span className="text-muted">for</span> <q className="font-serif">{f.question}</q></p>
+              <p className="text-muted">Named in: <q className="font-serif text-ink">{f.namedIn}</q> → searched for <span className="font-mono text-ink">{f.searchedFor}</span></p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function PerQuestion({ retrieval }: { retrieval: Retrieval }) {
+  const arms = ARM_ORDER.filter((a) => retrieval.arms[a]);
+  return (
+    <details className="text-sm">
+      <summary className="cursor-pointer text-muted">Every question ({retrieval.perQuestion.length})</summary>
+      <div className="mt-2 overflow-x-auto">
+        <table className="w-full">
+          <thead className="text-left text-xs text-muted"><tr><th className="py-1 pr-3 font-normal">Question</th>{arms.map((a) => <th key={a} className="py-1 pr-3 text-right font-normal">{ARM_LABEL[a].name}</th>)}</tr></thead>
+          <tbody className="divide-y divide-rule">
+            {retrieval.perQuestion.map((q) => (
+              <tr key={q.id}>
+                <td className="py-1.5 pr-3"><span className="font-mono text-xs text-muted">{q.id} · {q.kind}{q.split === 'heldOut' ? ' · held out' : ''}</span><br />{q.question}</td>
+                {arms.map((a) => { const r = q.arms[a]; return <td key={a} className="py-1.5 pr-3 text-right font-mono" title={r ? `${usd(r.costUsd)}, ${r.secs.toFixed(0)} s` : undefined}>{r ? `${r.found}/${r.total}` : '—'}</td>; })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  );
+}
+
+function Judge({ judge }: { judge: NonNullable<EvalsSite['judge']> }) {
+  return (
+    <div className="space-y-3">
+      <table className="w-full text-sm">
+        <caption className="sr-only">Planted faults the checker caught</caption>
+        <thead className="text-left text-xs text-muted"><tr><th className="py-1 font-normal">Planted fault</th><th className="w-[40%] py-1 font-normal">Caught (0–100%)</th><th className="py-1 text-right font-normal">Caught</th><th className="py-1 text-right font-normal">Unsure</th></tr></thead>
+        <tbody className="divide-y divide-rule">
+          {[...judge.misses.map((m) => ({ ...m, label: m.faultType.replaceAll('_', ' '), pooled: false })), { ...judge.pooled, label: 'All planted faults', faultType: 'pooled', unsure: undefined, pooled: true }].map((m) => (
+            <tr key={m.faultType} className={m.pooled ? 'font-semibold' : ''}>
+              <th scope="row" className="py-2 pr-3 text-left font-normal capitalize">{m.label}</th>
+              <td className="py-2 pr-3"><RangeTrack value={m.rate} range={m.range} strong={m.pooled} label={m.label} /></td>
+              <td className="py-2 text-right font-mono">{m.k}/{m.n}</td>
+              <td className="py-2 text-right font-mono">{m.unsure ?? ''}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="text-sm text-muted">
+        {judge.handCheck
+          ? <>Checked by hand ({judge.handCheck.checkedBy}): {judge.handCheck.flagsWrong.k} of {judge.handCheck.flagsWrong.n} flags were wrong; {judge.handCheck.passesWrong.k} of {judge.handCheck.passesWrong.n} passes were wrong. </>
+          : <>Hand check: not done yet. </>}
+        Quotes the checker gave that were not in the passage: {judge.invalidQuotes.k} of {judge.invalidQuotes.n}. Checker model: <span className="font-mono">{judge.model}</span>.
+      </p>
+    </div>
+  );
+}
+
+export function EvalsReport({ site }: { site: EvalsSite }) {
+  const { retrieval, judge, rubric } = site;
+  return (
+    <article className="space-y-10">
+      {site.placeholder && (
+        <p role="note" className="rounded border border-warn bg-warn-soft p-3 text-sm">
+          <strong>No evaluation has run yet.</strong> This page shows the layout and what will be measured; every result below reads “not measured yet” until a real run writes it.
+        </p>
+      )}
+      <header className="space-y-2">
+        <h1 className="font-serif text-3xl">How we know it works</h1>
+        <p className="max-w-prose text-muted">
+          {site.questionSet.nQuestions} questions ({site.questionSet.nDev} used while building, {site.questionSet.nHeldOut} held back until the end), each with the
+          studies a good answer should find, written before any run: {site.questionSet.nStudies} studies, of which {site.questionSet.nReachable} are in the
+          sources the system can search.
+        </p>
+        {!site.placeholder && <p className="font-mono text-xs text-faint">run {site.runId} · commit {site.commit.slice(0, 7)} · {site.ranAt.slice(0, 10)}</p>}
+      </header>
+
+      <section aria-labelledby="retrieval" className="space-y-5">
+        <SectionHead id="retrieval" title="Does it find the studies that matter?">
+          Four ways of searching, run on the same questions. The question is whether following up studies the sources name finds
+          more than spending the same money on a wider first search.
+        </SectionHead>
+        {retrieval ? (
+          <>
+            <ArmsTable retrieval={retrieval} />
+            <Comparisons retrieval={retrieval} />
+            <FollowUpFinds retrieval={retrieval} />
+            <PerQuestion retrieval={retrieval} />
+          </>
+        ) : <NotMeasured what="Studies found" />}
+      </section>
+
+      <section aria-labelledby="judge" className="space-y-5">
+        <SectionHead id="judge" title="Does the checker catch wrong claims?">
+          We plant faults in correct reports (a flipped finding, a changed number, a claim the passage does not make) and count how many the checker flags.
+        </SectionHead>
+        {judge ? <Judge judge={judge} /> : <NotMeasured what="Checker accuracy" />}
+      </section>
+
+      <section aria-labelledby="rubric" className="space-y-3">
+        <SectionHead id="rubric" title="Are the reports good answers?">Each report scored against criteria written with its question.</SectionHead>
+        {rubric ? (
+          <p className="text-sm">Mean score <span className="font-mono">{pct(rubric.meanScore)}</span> (95% range {pct(rubric.range[0])}–{pct(rubric.range[1])}), reports of about {Math.round(rubric.meanReportChars / 100) * 100} characters. Scored by <span className="font-mono">{rubric.judgeModel}</span>.</p>
+        ) : <NotMeasured what="Report quality" />}
+      </section>
+
+      <section aria-labelledby="reliability" className="space-y-3">
+        <SectionHead id="reliability" title="Does it survive faults?">Faults injected into a running system, and what it did.</SectionHead>
+        {site.reliability.length === 0 ? <NotMeasured what="Fault injection" /> : (
+          <table className="w-full text-sm">
+            <thead className="text-left text-xs text-muted"><tr><th className="py-1 font-normal">Fault</th><th className="py-1 font-normal">Expected</th><th className="py-1 font-normal">Happened</th><th className="py-1 font-normal">Result</th></tr></thead>
+            <tbody className="divide-y divide-rule">
+              {site.reliability.map((r) => (
+                <tr key={r.fault} data-passed={r.passed}>
+                  <td className="py-1.5 pr-3 font-mono text-xs">{r.fault.replaceAll('_', ' ')}</td>
+                  <td className="py-1.5 pr-3">{r.expected}</td>
+                  <td className="py-1.5 pr-3">{r.got ?? <span className="text-faint">{r.fired ? 'nothing recorded' : 'fault did not fire'}</span>}</td>
+                  <td className={`py-1.5 ${r.passed ? 'text-ok' : 'text-fail'}`}>{r.passed ? '✓ Passed' : '✗ Failed'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </section>
+
+      <section aria-labelledby="cost" className="space-y-3">
+        <SectionHead id="cost" title="What it costs" />
+        <p className="text-sm">
+          {site.cost.perTaskMeanUsd === null ? 'Cost per question: not measured yet.' : <>A question costs <span className="font-mono">{usd(site.cost.perTaskMeanUsd)}</span> on average, at most <span className="font-mono">{usd(site.cost.perTaskMaxUsd ?? site.cost.perTaskMeanUsd)}</span>.</>}{' '}
+          This evaluation run spent <span className="font-mono">{usd(site.cost.runValyuUsd)}</span> on search and <span className="font-mono">{usd(site.cost.runModelUsd)}</span> on the model.
+        </p>
+      </section>
+
+      <section aria-labelledby="limits" className="space-y-3">
+        <SectionHead id="limits" title="What these numbers do not show" />
+        <ul className="max-w-prose list-disc space-y-1 pl-5 text-sm">{site.limits.map((l) => <li key={l}>{l}</li>)}</ul>
+      </section>
+    </article>
+  );
+}

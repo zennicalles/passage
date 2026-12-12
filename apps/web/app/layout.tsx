@@ -19,6 +19,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <nav className="mx-auto flex max-w-6xl items-baseline gap-6 px-5 py-3 text-sm">
             <Link href="/" className="font-serif text-lg font-semibold text-ink">{PRODUCT_NAME}</Link>
             <span className="hidden text-muted sm:inline">{PRODUCT_TAGLINE}</span>
+            <Link href="/evals" className="ml-auto text-muted hover:text-ink">How we know it works</Link>
           </nav>
         </header>
         <main className="mx-auto max-w-6xl px-5 py-8">{children}</main>

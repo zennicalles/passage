@@ -145,4 +145,9 @@ describe('merge keys from URLs', () => {
     );
     expect(titleKey('Home | NEJM')).toBeUndefined();
   });
+
+  it('drops markup from titles', () => {
+    const r = allResults().find(({ result }) => String(result.title).includes('<i> PCSK9'))!.result;
+    expect(parseResult(r)!.title).toBe('PCSK9 Variants in Familial Hypercholesterolemia: A Comprehensive Synopsis');
+  });
 });

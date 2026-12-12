@@ -1,52 +1,110 @@
 @import "tailwindcss";
 
-/* One place for the look: paper, ink, one accent, a muted hue per source kind, red only for failure. */
-@theme inline {
-  --font-serif: var(--font-source-serif), Georgia, serif;
-  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
-
-  --color-paper: #faf9f6;
-  --color-panel: #ffffff;
-  --color-ink: #1c1b19;
-  --color-muted: #5f5b53;
-  --color-faint: #8a857b;
-  --color-rule: #e4e0d7;
-  --color-accent: #0f5c5c;
-  --color-accent-soft: #e3efee;
-  --color-fail: #a3261d;
-  --color-fail-soft: #fbeceb;
-  --color-warn: #8a5a00;
-  --color-warn-soft: #fbf3e2;
-  --color-ok: #2f6b3a;
-
-  --color-kind-paper: #3d5a80;
-  --color-kind-preprint: #7a5c99;
-  --color-kind-trial: #2f6b3a;
-  --color-kind-patent: #8a5a00;
-  --color-kind-label: #8c3b5a;
-  --color-kind-web: #5f5b53;
+/* The whole look lives here. White page, near-black text, one accent; red, amber and green only ever mean
+   failed, caution and passed. Source kinds are told apart by a label and an icon, not by colour.
+   Every token is a variable so a look can be swapped in one place (see [data-look] below). */
+:root {
+  --paper: #ffffff;
+  --panel: #ffffff;
+  --sunk: #f6f7f9;
+  --ink: #15171a;
+  --muted: #5c626b;
+  --faint: #8d939b;
+  --rule: #e5e7eb;
+  --rule-strong: #d1d5db;
+  --accent: #1f4fa3;
+  --accent-soft: #eef3fb;
+  --mark: #fdf3c4;
+  --fail: #a3261d;
+  --fail-soft: #fdf1f0;
+  --warn: #8a5a00;
+  --warn-soft: #fdf6e7;
+  --ok: #276b39;
+  --report-font: var(--font-source-serif), Georgia, serif;
+  --ui-font: var(--font-plex-sans), system-ui, sans-serif;
+  --report-size: 1.0625rem;
+  --report-leading: 1.72;
 }
 
-html { background: var(--color-paper); color: var(--color-ink); }
-body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+/* Design preview only (switched on by DESIGN_PREVIEW on a local fake-backend run, never in production). */
+[data-look="sans"] {
+  --report-font: var(--font-plex-sans), system-ui, sans-serif;
+  --report-size: 1rem;
+  --report-leading: 1.68;
+}
+[data-look="mono"] {
+  --accent: #15171a;
+  --accent-soft: #f1f2f4;
+  --mark: #e9eaed;
+}
 
-:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 2px; }
+@theme inline {
+  --font-serif: var(--report-font);
+  --font-sans: var(--ui-font);
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-sunk: var(--sunk);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-mark: var(--mark);
+  --color-fail: var(--fail);
+  --color-fail-soft: var(--fail-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-ok: var(--ok);
+}
+
+html { background: var(--paper); color: var(--ink); }
+body { font-family: var(--ui-font); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* The report: long reading in a serif, at a comfortable measure. */
-.report { font-family: var(--font-serif); font-size: 1.0625rem; line-height: 1.7; max-width: 68ch; }
-.report h2 { font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em;
-  text-transform: uppercase; color: var(--color-muted); margin: 2rem 0 0.5rem; }
-.report p { margin: 0 0 1rem; }
-.report ul, .report ol { margin: 0 0 1rem 1.25rem; list-style: disc; }
-.report table { font-family: var(--font-sans); font-size: 0.875rem; border-collapse: collapse; margin: 0 0 1rem;
+/* Small caps-style section labels used across the interface. */
+.label { font-family: var(--ui-font); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted); }
+
+/* The report: long reading at a comfortable measure. */
+.report { font-family: var(--report-font); font-size: var(--report-size); line-height: var(--report-leading); max-width: 66ch; }
+.report h2 { font-family: var(--ui-font); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted); margin: 2.25rem 0 0.75rem; }
+.report h2:first-child { margin-top: 0; }
+.report h3 { font-weight: 600; margin: 1.5rem 0 0.5rem; }
+.report p { margin: 0 0 1.1rem; }
+.report ul, .report ol { margin: 0 0 1.1rem 1.25rem; }
+.report ul { list-style: disc; }
+.report ol { list-style: decimal; }
+.report li { margin: 0.25rem 0; }
+.report table { font-family: var(--ui-font); font-size: 0.875rem; border-collapse: collapse; margin: 0.25rem 0 1.25rem;
   font-variant-numeric: tabular-nums; display: block; overflow-x: auto; }
-.report th, .report td { border-bottom: 1px solid var(--color-rule); padding: 0.375rem 0.75rem 0.375rem 0; text-align: left; }
-.report a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 2px; }
-.report a.citation { font-family: var(--font-mono); font-size: 0.75em; text-decoration: none; vertical-align: super;
-  line-height: 0; padding: 0 0.2em; border-radius: 3px; background: var(--color-accent-soft); }
-.report a.citation:hover { background: var(--color-accent); color: white; }
+.report th { font-weight: 600; color: var(--muted); font-size: 0.75rem; }
+.report th, .report td { border-bottom: 1px solid var(--rule); padding: 0.45rem 1rem 0.45rem 0; text-align: left; vertical-align: top; }
+.report a { color: var(--accent); text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 3px; }
+.report a:hover { text-decoration-color: currentColor; }
+
+/* A citation: a small numbered tab that opens the passage behind the claim. */
+.report a.citation { font-family: var(--font-plex-mono), ui-monospace, monospace; font-size: 0.68em; font-weight: 500;
+  text-decoration: none; vertical-align: 0.4em; line-height: 0; padding: 0.1em 0.32em; margin: 0 0.06em;
+  border-radius: 3px; border: 1px solid var(--rule-strong); color: var(--accent); background: var(--panel);
+  transition: background-color 120ms, border-color 120ms, color 120ms; }
+.report a.citation:hover { border-color: var(--accent); }
+
+/* The sentence a citation backs, while its passage is open (CSS Custom Highlight API). */
+::highlight(cited) { background-color: var(--mark); }
+
+/* Outlined placeholder boxes in the shape of the report, while it is being written. */
+.skeleton { border: 1px dashed var(--rule-strong); border-radius: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton-live { animation: skeleton-breathe 2.4s ease-in-out infinite; }
+}
+@keyframes skeleton-breathe { 50% { border-color: var(--rule); } }

@@ -1,3 +1,5 @@
+/* eslint-disable no-console -- a command-line script: its printed summary is the point */
+/* eslint-disable @typescript-eslint/no-explicit-any -- registry and Valyu JSON, read field by field once */
 // Can Valyu return each expected study at all? One search per study, named by its registry title.
 // If a study cannot be reached this way, recall on it would measure Valyu's index, not our pipeline,
 // so it is marked unreachable and left out of the recall denominator.

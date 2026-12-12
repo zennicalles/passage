@@ -51,7 +51,7 @@ gcloud artifacts repositories describe "$REPO" --location="$REGION" >/dev/null 2
 
 # ---------- 5. Service accounts ----------
 say "Service accounts"
-for name in api worker tasks-invoker builder evals-reader; do
+for name in $SA_NAMES; do
   gcloud iam service-accounts describe "$name@$SA_DOMAIN" >/dev/null 2>&1 \
     || gcloud iam service-accounts create "$name" --display-name="$name"
 done
@@ -82,7 +82,7 @@ retry gcloud iam service-accounts add-iam-policy-binding "$EVALS_SA" \
 say "Firestore (default) in $REGION"
 gcloud firestore databases describe --database='(default)' >/dev/null 2>&1 \
   || gcloud firestore databases create --database='(default)' --location="$REGION" \
-       --type=firestore-native --edition=standard
+       --type=firestore-native --edition=standard --format=none
 
 # The task list: one browser's tasks, newest first. Field names are the ones stored by apps/api.
 say "Firestore index for the task list"
@@ -159,6 +159,8 @@ retry gcloud secrets add-iam-policy-binding "$API_KEYS_SECRET" \
   --member="serviceAccount:$API_SA" --role=roles/secretmanager.secretAccessor --format=none
 
 say "Done. Not scriptable, do by hand once:"
-echo "- Spend cap on the Gemini platform for $PROJECT (Billing > Budgets & alerts > Spend caps)."
-echo "- Claude models in Model Garden: open the model page and enable it (only if a Claude judge is used)."
+echo "- Spend cap for the model: Billing > Budgets & alerts > Create new budget > 'Spend cap enforcement',"
+echo "  project $PROJECT, service 'Agent Platform' (formerly Vertex AI), target amount, Finish."
+echo "- Claude on Vertex (only if a Claude judge is used): a new project's Claude quota is 0 requests a minute;"
+echo "  ask for more under IAM & Admin > Quotas (global_online_prediction_requests_per_base_model)."
 echo "Next: infra/deploy.sh"

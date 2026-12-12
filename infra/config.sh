@@ -13,11 +13,13 @@ export CLOUDSDK_ACTIVE_CONFIG_NAME="${GCP_CONFIG:-valyu}"
 export CLOUDSDK_CORE_PROJECT="$PROJECT"
 export CLOUDSDK_CORE_DISABLE_PROMPTS=1
 
+# Service account names must be 6 to 30 characters.
+SA_NAMES="research-api research-worker tasks-invoker image-builder evals-reader"
 SA_DOMAIN="$PROJECT.iam.gserviceaccount.com"
-API_SA="api@$SA_DOMAIN"
-WORKER_SA="worker@$SA_DOMAIN"
+API_SA="research-api@$SA_DOMAIN"
+WORKER_SA="research-worker@$SA_DOMAIN"
 INVOKER_SA="tasks-invoker@$SA_DOMAIN"
-BUILDER_SA="builder@$SA_DOMAIN"
+BUILDER_SA="image-builder@$SA_DOMAIN"
 EVALS_SA="evals-reader@$SA_DOMAIN"
 
 QUEUE="research"
@@ -34,7 +36,7 @@ MODEL_LOCATION="${MODEL_LOCATION:-global}"
 
 say() { printf '\n== %s\n' "$*"; }
 
-# Stop unless the named configuration exists and points at the project we expect.
+# Stop unless the named configuration has a signed-in account. The project always comes from CLOUDSDK_CORE_PROJECT above.
 check_gcloud_config() {
   local configured
   configured="$(gcloud config get-value project 2>/dev/null || true)"

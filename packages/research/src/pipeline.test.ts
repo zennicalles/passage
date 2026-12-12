@@ -1,0 +1,287 @@
+import { createScriptedModel, type ScriptedReply } from '@research-service/providers/testing';
+import { PipelineStop, ProviderFailure, Report, Source, type ModelRequest, type SourceFamily } from '@research-service/shared';
+import { describe, expect, it } from 'vitest';
+import { GAP_SYSTEM, PLANNER_SYSTEM, WRITER_SYSTEM } from './prompts.ts';
+import { acceptNames, readPlan, searchStatus } from './pipeline.ts';
+import { runPipelineInMemory, runRetrieval } from './retrieval.ts';
+import { fakeValyu } from './test-support/fake-valyu.ts';
+import { fixtureIndex } from './test-support/fixtures.ts';
+
+/** runStep's retry waits, without the waiting. */
+const noWait = { now: () => Date.now(), sleep: async () => {} };
+const QUESTION = 'What did the phase 3 trials of SGLT2 inhibitors in heart failure show?';
+const FAMILY: Record<string, SourceFamily> = { pubmed: 'papers', 'clinical-trials': 'trials', web: 'web' };
+
+/** The planner's answer for Q2: the queries the research round ran, so the fake answers with saved responses. */
+function q2Plan(extra: Record<string, unknown> = {}) {
+  const planned = fixtureIndex.filter((f) => f.file.startsWith('plan-Q2-'));
+  return {
+    subQuestions: planned.map((f) => ({
+      question: `Evidence from ${f.file}`,
+      family: FAMILY[/plan-Q2-([a-z-]+?)(-\d)?\.json/.exec(f.file)![1]!],
+      queries: [f.query],
+    })),
+    entities: [],
+    ...extra,
+  };
+}
+const r2Queries = fixtureIndex.filter((f) => f.file.startsWith('r2web-Q2-')).map((f) => f.query);
+
+const passagesIn = (request: ModelRequest): { id: string; text: string }[] => {
+  const body = JSON.parse(request.prompt) as { passages?: { id: string; text: string }[]; sources?: { passages: { id: string; text: string }[] }[] };
+  return body.passages ?? body.sources!.flatMap((s) => s.passages);
+};
+
+/** The gap check: the two EMPEROR trials, as named in the passages, plus one invented and one held name. */
+function gapReply(request: ModelRequest): ScriptedReply {
+  const ps = passagesIn(request);
+  const naming = (name: string) => ps.filter((p) => p.text.includes(name)).map((p) => p.id).slice(0, 2);
+  return {
+    json: {
+      studies: [
+        { name: 'EMPEROR-Preserved', passageIds: naming('EMPEROR-Preserved'), query: r2Queries[0] },
+        { name: 'EMPEROR-Reduced', passageIds: naming('EMPEROR-Reduced'), query: r2Queries[1] },
+        { name: 'IMAGINED-HF', passageIds: [ps[0]!.id], query: 'IMAGINED-HF trial' },
+      ],
+    },
+  };
+}
+
+/** A writer that cites the first passage of the first four sources, with no numbers. */
+function writerReply(request: ModelRequest, broken = false): ScriptedReply {
+  const body = JSON.parse(request.prompt) as { sources: { id: string; title: string; passages: { id: string }[] }[] };
+  const sentences = body.sources.slice(0, 4).map((s, i) => ({
+    text: `Source ${s.id} reports on the question.`,
+    passageIds: broken && i === 0 ? [] : [s.passages[0]!.id],
+    section: i < 2 ? 0 : 1,
+    paragraph: 0,
+  }));
+  return { json: { headings: ['Answer', 'Evidence'], sentences } };
+}
+
+function model(opts: { plan?: unknown; gap?: boolean; brokenWrites?: number } = {}) {
+  let writes = 0;
+  return createScriptedModel((request) => {
+    if (request.system === PLANNER_SYSTEM) return { json: opts.plan ?? q2Plan() };
+    if (request.system === GAP_SYSTEM) return gapReply(request);
+    if (request.system === WRITER_SYSTEM) return writerReply(request, writes++ < (opts.brokenWrites ?? 0));
+    throw new Error('unknown step');
+  });
+}
+
+describe('runPipelineInMemory on the saved Q2 searches', () => {
+  it('arm on: plans, searches, follows the two EMPEROR trials, writes, checks and renders', async () => {
+    const valyu = fakeValyu();
+    const m = model();
+    const { result, ledger, stages } = await runPipelineInMemory(QUESTION, {}, { arm: 'on', valyu, model: m, writerReserveUsd: 0.1 });
+
+    expect(result.outcome).toBe('complete');
+    expect(() => Report.parse(result.report)).not.toThrow();
+    for (const s of result.sources) expect(() => Source.parse(s)).not.toThrow();
+    expect(result.report.markdown).toMatch(/## Answer[\s\S]*## Evidence[\s\S]*## Sources/);
+    expect(result.report.citationCheck.cited).toBe(result.report.citationCheck.resolved);
+    expect([...ledger.steps.keys()].sort()).toEqual(
+      ['check-1-00', 'gap-1-00', 'plan-1-00', 'search-1-00', 'search-1-01', 'search-1-02', 'search-1-03', 'search-2-00', 'search-2-01', 'select-1-00', 'select-2-00', 'write-1-00'].sort(),
+    );
+    expect(stages.map((s) => s.stage)).toEqual(['planning', 'searching', 'selecting', 'searching', 'writing', 'checking']);
+    expect(valyu.calls.slice(4).map((c) => c.query)).toEqual(r2Queries);
+    expect(valyu.calls.every((c) => typeof c.options.responseLength === 'number' && c.options.maxPrice === undefined)).toBe(true);
+  });
+
+  it('a writer answer with an uncited sentence is asked again once, and a second failure ends invalid_output', async () => {
+    const once = await runPipelineInMemory(QUESTION, {}, { arm: 'off', valyu: fakeValyu(), model: model({ brokenWrites: 1 }), writerReserveUsd: 0.1 });
+    expect(once.ledger.steps.has('write-1-01')).toBe(true);
+    expect(once.result.outcome).toBe('complete');
+    const reask = JSON.parse([...once.ledger.steps.values()].length ? (once.ledger.steps.get('write-1-01')!.value as { text: string }).text : '{}');
+    expect(reask.sentences[0].passageIds.length).toBe(1);
+
+    await expect(
+      runPipelineInMemory(QUESTION, {}, { arm: 'off', valyu: fakeValyu(), model: model({ brokenWrites: 2 }), writerReserveUsd: 0.1 }),
+    ).rejects.toMatchObject({ name: 'PipelineStop', reason: 'invalid_output', step: 'check-1-00' });
+  });
+
+  it('runs short of paid steps: optional searches are skipped and the report is marked partial', async () => {
+    const { result, ledger } = await runPipelineInMemory(QUESTION, {}, { arm: 'off', valyu: fakeValyu(), model: model(), writerReserveUsd: 0.1, maxSteps: 5 });
+    expect(result.outcome).toBe('complete_partial');
+    expect(result.report.note).toMatch(/partial/);
+    expect(ledger.steps.has('write-1-00')).toBe(true);
+  });
+});
+
+describe('runRetrieval (for the evals)', () => {
+  it('records what the gap check proposed, accepted and rejected, and why', async () => {
+    const run = await runRetrieval(QUESTION, {}, { arm: 'on', valyu: fakeValyu(), model: model() });
+    expect(run.gapCheck?.proposed.map((p) => p.name)).toEqual(['EMPEROR-Preserved', 'EMPEROR-Reduced', 'IMAGINED-HF']);
+    expect(run.gapCheck?.accepted.map((a) => a.name)).toEqual(['EMPEROR-Preserved', 'EMPEROR-Reduced']);
+    expect(run.gapCheck?.rejected).toEqual([{ name: 'IMAGINED-HF', reason: 'not_in_passage' }]);
+    const r2 = run.searches.filter((s) => s.round === 2);
+    expect(r2.map((s) => s.trigger?.name)).toEqual(['EMPEROR-Preserved', 'EMPEROR-Reduced']);
+    expect(r2.every((s) => s.status === 'done')).toBe(true);
+    expect(run.selection.sources.length).toBeGreaterThan(run.selection.newSourceIds.length);
+    expect(run.promptHashes.writer).toMatch(/^[0-9a-f]{12}$/);
+  });
+
+  it('arm on can replay the off arm\'s round 1, plan included, paying only for round 2', async () => {
+    const valyuOff = fakeValyu();
+    const off = await runRetrieval(QUESTION, {}, { arm: 'off', valyu: valyuOff, model: model() });
+    const valyuOn = fakeValyu();
+    const m = model();
+    const on = await runRetrieval(QUESTION, {}, { arm: 'on', valyu: valyuOn, model: m, replayRound1From: off.ledger });
+    expect(valyuOn.calls.map((c) => c.query)).toEqual(r2Queries);
+    expect(m.calls.map((c) => c.system)).toEqual([GAP_SYSTEM]);
+    expect(on.plan).toEqual(off.plan);
+    expect(on.selection.sources.slice(0, off.selection.sources.length).map((s) => s.id)).toEqual(off.selection.sources.map((s) => s.id));
+  });
+
+  it('arm control runs the same number of plain web searches, from the sub-questions', async () => {
+    const valyu = fakeValyu();
+    const run = await runRetrieval(QUESTION, {}, { arm: 'control', valyu, model: model() });
+    const r2 = run.searches.filter((s) => s.round === 2);
+    expect(r2).toHaveLength(3);
+    expect(r2.every((s) => s.family === 'web' && !s.trigger)).toBe(true);
+    expect(run.gapCheck).toEqual({ arm: 'control', proposed: [], accepted: [], rejected: [] });
+  });
+
+  it('one failing search is marked failed and the task goes on', async () => {
+    const plan = q2Plan();
+    const failing = plan.subQuestions[0]!.queries[0]!;
+    const valyu = fakeValyu({ [failing]: new ProviderFailure('valyu', 'rejected', false, 1, 400) });
+    const run = await runRetrieval(QUESTION, {}, { arm: 'off', valyu, model: model({ plan }) });
+    expect(run.searches[0]).toMatchObject({ status: 'failed', error: 'The search service refused this search.' });
+    expect(run.selection.sources.length).toBeGreaterThan(0);
+  });
+
+  it('every search failing rethrows the failure, so the engine ends the task with its reason', async () => {
+    const plan = q2Plan();
+    const overrides = Object.fromEntries(plan.subQuestions.map((s) => [s.queries[0]!, new ProviderFailure('valyu', 'rejected', false, 1, 400)]));
+    await expect(runRetrieval(QUESTION, {}, { arm: 'off', valyu: fakeValyu(overrides), model: model({ plan }) })).rejects.toBeInstanceOf(
+      ProviderFailure,
+    );
+  });
+
+  it('one search out of credit ends the task with that failure, even when the others found sources', async () => {
+    const plan = q2Plan();
+    const broke = plan.subQuestions[1]!.queries[0]!;
+    const valyu = fakeValyu({ [broke]: new ProviderFailure('valyu', 'out_of_credit', false, 1, 402) });
+    await expect(runRetrieval(QUESTION, {}, { arm: 'off', valyu, model: model({ plan }) })).rejects.toMatchObject({ kind: 'out_of_credit' });
+  });
+
+  it('all searches failing rethrows a non-rejected failure before a rejected one', async () => {
+    const plan = q2Plan();
+    const overrides = Object.fromEntries(
+      plan.subQuestions.map((s, i) => [s.queries[0]!, new ProviderFailure('valyu', i === 2 ? 'server' : 'rejected', false, 3, i === 2 ? 503 : 400)]),
+    );
+    await expect(runRetrieval(QUESTION, {}, { arm: 'off', valyu: fakeValyu(overrides), model: model({ plan }), clock: noWait })).rejects.toMatchObject({ kind: 'server' });
+  });
+
+  it('a drug no source mentions ends no_sources', async () => {
+    const q = 'Does zorbitinib improve survival in glioblastoma?';
+    const plan = q2Plan({ entities: [{ name: 'zorbitinib', synonyms: [] }] });
+    const run = runRetrieval(q, {}, { arm: 'off', valyu: fakeValyu(), model: model({ plan }) });
+    await expect(run).rejects.toBeInstanceOf(PipelineStop);
+    await expect(run).rejects.toMatchObject({ reason: 'no_sources' });
+  });
+
+  it('every search empty ends no_sources', async () => {
+    const plan = { subQuestions: [{ question: 'x', family: 'papers', queries: ['nothing saved for this query'] }], entities: [] };
+    await expect(runRetrieval(QUESTION, {}, { arm: 'off', valyu: fakeValyu(), model: model({ plan }) })).rejects.toMatchObject({
+      reason: 'no_sources',
+    });
+  });
+});
+
+describe('readPlan', () => {
+  it('falls back to the question as the query when the model answer is unusable', () => {
+    const plan = readPlan('not json', QUESTION, ['papers', 'trials', 'web', 'patents']);
+    expect(plan.fallback).toBe(true);
+    expect(plan.searches.map((s) => s.family)).toEqual(['papers', 'trials', 'web']);
+    expect(plan.searches.every((s) => s.query === QUESTION)).toBe(true);
+  });
+
+  it('keeps allowed families only, at most 6 queries with every first query before any second, and only entities the user wrote', () => {
+    const text = JSON.stringify({
+      subQuestions: [
+        { question: 'a', family: 'papers', queries: ['a1', 'a2'] },
+        { question: 'b', family: 'patents', queries: ['b1'] },
+        { question: 'c', family: 'trials', queries: ['c1', 'c2'] },
+        { question: 'd', family: 'web', queries: ['d1', 'd2'] },
+        { question: 'e', family: 'papers', queries: ['e1', 'e2'] },
+      ],
+      entities: [{ name: 'empagliflozin', synonyms: ['Jardiance'] }, { name: 'dapagliflozin' }],
+    });
+    const plan = readPlan(text, 'Does empagliflozin help?', ['papers', 'trials', 'web']);
+    expect(plan.searches.map((s) => s.query)).toEqual(['a1', 'c1', 'd1', 'e1', 'a2', 'c2']);
+    expect(plan.items.map((i) => i.family)).toEqual(['papers', 'trials', 'web', 'papers']);
+    expect(plan.entities).toEqual([{ name: 'empagliflozin', synonyms: ['Jardiance'] }]);
+  });
+});
+
+describe('acceptNames', () => {
+  const sources = [
+    Source.parse({
+      id: 'S1',
+      url: 'https://clinicaltrials.gov/study/NCT03619213',
+      title: 'DELIVER: Dapagliflozin Evaluation to Improve the LIVEs of Patients With PReserved Ejection Fraction Heart Failure',
+      links: [],
+      source: 'valyu/valyu-clinical-trials',
+      family: 'trials',
+      valyuId: 'NCT03619213',
+      metadata: {},
+      card: { kind: 'trial', nctId: 'NCT03619213', acronym: 'DELIVER' },
+      passages: [{ id: 'P1', sourceId: 'S1', order: 0, text: 'Unlike DELIVER, the EMPEROR-Preserved trial enrolled patients ...' }],
+      foundBy: [],
+    }),
+    Source.parse({
+      id: 'S2',
+      url: 'https://x.org/c',
+      title: 'EMPEROR-Preserved: a promise fulfilled',
+      links: [],
+      source: 'web',
+      family: 'web',
+      valyuId: 'c',
+      metadata: {},
+      card: { kind: 'web', domain: 'x.org', pageDateUnreliable: true },
+      passages: [{ id: 'P2', sourceId: 'S2', order: 0, text: 'A commentary.' }],
+      foundBy: [],
+    }),
+  ];
+
+  it('rejects names not in the cited passage, held as a trial record, repeated or bad; a commentary title does not count as held', () => {
+    const r = acceptNames(
+      JSON.stringify({
+        studies: [
+          { name: 'EMPEROR-Preserved', passageIds: ['P1'], query: 'EMPEROR-Preserved empagliflozin HFpEF' },
+          { name: 'DELIVER', passageIds: ['P1'], query: 'DELIVER dapagliflozin' },
+          { name: 'emperor-preserved', passageIds: ['P1'], query: 'again' },
+          { name: 'PARAGON-HF', passageIds: ['P1'], query: 'PARAGON-HF' },
+          { name: 'X', passageIds: ['P1'], query: 'x' },
+        ],
+      }),
+      sources,
+    );
+    expect(r.accepted).toEqual([{ name: 'EMPEROR-Preserved', passageIds: ['P1'], query: 'EMPEROR-Preserved empagliflozin HFpEF' }]);
+    expect(r.rejected).toEqual([
+      { name: 'DELIVER', reason: 'already_held' },
+      { name: 'emperor-preserved', reason: 'duplicate' },
+      { name: 'PARAGON-HF', reason: 'not_in_passage' },
+      { name: 'X', reason: 'bad_name' },
+    ]);
+  });
+
+  it('an unreadable answer proposes nothing', () => {
+    expect(acceptNames('{', sources)).toEqual({ proposed: [], accepted: [], rejected: [] });
+  });
+});
+
+describe('searchStatus', () => {
+  const base = { txId: null, costUsd: 0, ms: 1, attempts: 1 };
+  const warn = [{ type: 'source_unavailable', message: 'upstream failed' }];
+  it.each([
+    [[], [], 'empty'],
+    [[], warn, 'failed'],
+    [[{ id: 'a' }], warn, 'partial'],
+    [[{ id: 'a' }], [], 'done'],
+  ] as const)('%j results with warnings %j → %s', (results, warnings, status) => {
+    expect(searchStatus({ ...base, results: [...results], warnings: [...warnings] })).toBe(status);
+  });
+});

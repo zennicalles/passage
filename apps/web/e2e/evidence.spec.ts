@@ -1,0 +1,86 @@
+// Task page features beyond the pass-or-fail list: the evidence panel, keys, the research trail, the evals page.
+import { expect, test, type Page } from '@playwright/test';
+
+async function completedTask(page: Page): Promise<string> {
+  await page.goto('/');
+  await page.getByLabel('Research question').fill('Does drug X reduce outcome Y in adults with condition Z? (evidence)');
+  await page.getByRole('button', { name: 'Research this' }).click();
+  await page.waitForURL(/\/t\/[A-Za-z0-9_-]+$/);
+  await expect(page.locator('[data-status]').first()).toHaveAttribute('data-status', 'completed', { timeout: 30_000 });
+  return page.url();
+}
+
+test('clicking a citation opens its passage, the passages around it, and its source', async ({ page }) => {
+  await completedTask(page);
+  const panel = page.getByRole('complementary', { name: 'Evidence' });
+  await page.locator('.report a.citation[data-passage="P2"]').first().click();
+  await expect(panel.getByRole('heading', { name: /Evidence P2/ })).toBeVisible();
+  await expect(panel.locator('[data-passage-text="P2"]')).toBeVisible();
+  await expect(panel.getByText('P1', { exact: true })).toBeVisible(); // the passage before
+  await expect(panel.getByText('P3', { exact: true })).toBeVisible(); // and after
+  await expect(panel.getByRole('region', { name: 'Source S1' })).toBeVisible();
+  expect(new URL(page.url()).hash).toBe('#P2');
+  expect(page.context().pages()).toHaveLength(1); // a plain click stays on the page
+});
+
+test('keys: j moves to a citation, Enter opens it, Esc closes and returns focus', async ({ page }) => {
+  await completedTask(page);
+  await page.locator('body').click({ position: { x: 1, y: 1 } });
+  await page.keyboard.press('j');
+  const first = page.locator('.report a.citation').first();
+  await expect(first).toBeFocused();
+  await page.keyboard.press('j');
+  await expect(page.locator('.report a.citation').nth(1)).toBeFocused();
+  await page.keyboard.press('k');
+  await expect(first).toBeFocused();
+  await page.keyboard.press('Enter');
+  const panel = page.getByRole('complementary', { name: 'Evidence' });
+  await expect(panel).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(panel).toBeHidden();
+  await expect(first).toBeFocused();
+});
+
+test('a link to /t/<id>#P6 opens that passage with its trial card', async ({ page }) => {
+  const url = await completedTask(page);
+  await page.goto(`${url}#P6`);
+  const panel = page.getByRole('complementary', { name: 'Evidence' });
+  await expect(panel.locator('[data-passage-text="P6"]')).toBeVisible();
+  await expect(panel.locator('[data-kind="trial"]')).toBeVisible();
+  await expect(panel.getByRole('link', { name: /ClinicalTrials.gov NCT\d{8}/ })).toHaveAttribute('href', /^https:\/\/clinicaltrials.gov\/study\/NCT\d{8}$/);
+});
+
+test('the research trail shows each kind of search result differently, and the follow-up round with its trigger', async ({ page }) => {
+  await completedTask(page);
+  await page.getByText('What was searched').click();
+  const trail = page.getByRole('region', { name: 'Research trail' });
+  for (const status of ['done', 'partial', 'empty', 'failed', 'skipped_budget']) {
+    await expect(trail.locator(`[data-search-status="${status}"]`).first()).toBeVisible();
+  }
+  await expect(trail.getByText('Round 2: following studies the sources named')).toBeVisible();
+  await expect(trail.getByText(/TRIAL-X/).first()).toBeVisible();
+  await trail.getByRole('button', { name: 'P11' }).click();
+  await expect(page.getByRole('complementary', { name: 'Evidence' }).locator('[data-passage-text="P11"]')).toBeVisible();
+});
+
+test('"what we looked for and didn\'t find" lists only empty, failed and skipped searches', async ({ page }) => {
+  await completedTask(page);
+  const list = page.getByRole('region', { name: "What we looked for and didn't find" });
+  const statuses = await list.locator('[data-search-status]').evaluateAll((els) => els.map((e) => e.getAttribute('data-search-status')));
+  expect(statuses.length).toBeGreaterThan(0);
+  expect(new Set(statuses)).toEqual(new Set(['empty', 'failed', 'skipped_budget']));
+});
+
+test('the code checks flag a number that is not in its cited passage', async ({ page }) => {
+  await completedTask(page);
+  const checks = page.getByRole('region', { name: 'Code checks' });
+  await expect(checks.getByText(/not found in the cited passage/)).toBeVisible();
+  await expect(checks.locator('.font-mono', { hasText: '3.8%' })).toBeVisible();
+});
+
+test('the evals page renders from the site file, saying plainly what is not measured yet', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'How we know it works' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'How we know it works' })).toBeVisible();
+  await expect(page.getByText(/not measured yet/).first()).toBeVisible();
+});

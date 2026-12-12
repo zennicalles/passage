@@ -3,12 +3,19 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "exports": {
     ".": {
       "source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./evals": {
+      "source": "./src/retrieval.ts",
+      "types": "./dist/retrieval.d.ts",
+      "default": "./dist/retrieval.js"
     }
   },
   "scripts": {
@@ -16,6 +23,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@research-service/shared": "workspace:*"
+    "@research-service/providers": "workspace:*",
+    "@research-service/shared": "workspace:*",
+    "zod": "4.6.7"
   }
 }

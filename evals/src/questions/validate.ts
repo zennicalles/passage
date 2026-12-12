@@ -1,3 +1,4 @@
+/* eslint-disable no-console -- a command-line script: its printed summary is the point */
 // Prints a one-line summary, or the schema errors and exit code 1.
 import { loadQuestions } from './load.ts';
 

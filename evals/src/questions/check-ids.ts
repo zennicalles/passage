@@ -1,3 +1,5 @@
+/* eslint-disable no-console -- a command-line script: its printed summary is the point */
+/* eslint-disable @typescript-eslint/no-explicit-any -- registry and Valyu JSON, read field by field once */
 // Checks that every expected ID exists, by asking the registry that issued it (all free, no key):
 //   NCT -> ClinicalTrials.gov API v2; DOI -> Crossref; PMID (looked up from the DOI) -> PubMed E-utilities;
 //   arXiv -> arXiv API; patent -> Google Patents page.
@@ -55,7 +57,7 @@ for (const q of loadQuestions().questions) {
       let r: { ok: boolean; title?: string; pmid?: string };
       try {
         r = kind === 'nct' ? await checkNct(id) : kind === 'doi' ? await checkDoi(id) : kind === 'arxiv' ? await checkArxiv(id) : await checkPatent(id);
-      } catch (e) {
+      } catch {
         r = { ok: false };
       }
       checks.push({ question: q.id, study: s.study, kind, id, ...r });

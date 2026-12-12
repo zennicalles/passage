@@ -1,0 +1,15 @@
+{
+  "placeholder": true,
+  "runId": "placeholder", "commit": "placeholder", "ranAt": "2026-12-12T00:00:00Z",
+  "questionSet": { "nQuestions": 40, "nDev": 27, "nHeldOut": 13, "nStudies": 54, "nReachable": 52 },
+  "retrieval": null,
+  "judge": null,
+  "rubric": null,
+  "reliability": [],
+  "cost": { "runValyuUsd": 0, "runModelUsd": 0, "perTaskMeanUsd": null, "perTaskMaxUsd": null },
+  "limits": [
+    "40 questions written by us, mostly biomedical. Not a benchmark; not comparable to DRACO or any published score.",
+    "Recall counts only the studies we listed in advance; a report can cite other good evidence the score does not credit.",
+    "Live search results change over time; every run records its date and index versions."
+  ]
+}

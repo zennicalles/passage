@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { SimulatedFailure } from '@/lib/contract';
 import { submitQuestion } from '@/lib/submit';
 import { QUESTION_MAX, QUESTION_MIN } from '@/lib/validate';
@@ -21,6 +21,9 @@ export function SubmitForm({ examples }: { examples: string[] }) {
   const [error, setError] = useState<string>();
   // One key per submission: a double click or a retried request finds the same task instead of starting a second one.
   const idempotencyKey = useRef<string>('');
+  const box = useRef<HTMLTextAreaElement>(null);
+  // The '/' key on a task page comes here as /#question.
+  useEffect(() => { if (location.hash === '#question') box.current?.focus(); }, []);
 
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -46,6 +49,7 @@ export function SubmitForm({ examples }: { examples: string[] }) {
     <form onSubmit={onSubmit} className="space-y-3" aria-describedby={error ? 'submit-error' : undefined}>
       <label htmlFor="question" className="block text-sm font-medium">Research question</label>
       <textarea
+        ref={box}
         id="question"
         name="question"
         value={question}

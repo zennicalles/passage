@@ -1,3 +1,4 @@
+/* eslint-disable no-console -- a command-line script: its printed summary is the point */
 // Splits the questions into dev (we may tune on them) and held-out (run only for the final before-and-after).
 // Rule, fixed before any pipeline run: within each kind, sort by sha256(SEED + group) and hold out the lowest third.
 // Questions that share evidence share a group, so a held-out question never shares a study with a dev one.

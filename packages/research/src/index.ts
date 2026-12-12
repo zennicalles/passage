@@ -21,3 +21,16 @@ export {
   type NumberNotFound,
 } from './check.ts';
 export { renderMarkdown, buildReport, markdownUrl, venue, type RenderInput } from './render.ts';
+export {
+  runPipeline,
+  research,
+  PIPELINE_LIMITS,
+  searchStatus,
+  readPlan,
+  fallbackPlan,
+  acceptNames,
+  type Plan,
+  type GapCheck,
+  type RetrievalOutput,
+} from './pipeline.ts';
+export { PROMPT_HASHES } from './prompts.ts';

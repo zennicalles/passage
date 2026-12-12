@@ -1,0 +1,17 @@
+{
+  "about": "The research pipeline's own tuning questions, with the landmark list it used. Never scored: used only to check that this scorer reproduces the counts the research pipeline reported from the same saved responses. Each entry mirrors one item of that list, so the registry record and the paper of SELECT are two entries here.",
+  "questions": [
+    { "id": "Q1", "expected": [
+      { "study": "SELECT trial", "ids": { "nct": "NCT03574597" } },
+      { "study": "Lincoff NEJM 2023", "ids": { "doi": "10.1056/NEJMoa2307563", "pmid": "37952131" } } ] },
+    { "id": "Q2", "expected": [
+      { "study": "DAPA-HF", "ids": { "nct": "NCT03036124", "doi": "10.1056/NEJMoa1911303" } },
+      { "study": "EMPEROR-Reduced", "ids": { "nct": "NCT03057977", "doi": "10.1056/NEJMoa2022190" } },
+      { "study": "DELIVER", "ids": { "nct": "NCT03619213", "doi": "10.1056/NEJMoa2206286" } },
+      { "study": "EMPEROR-Preserved", "ids": { "nct": "NCT03057951", "doi": "10.1056/NEJMoa2107038" } } ] },
+    { "id": "Q7", "expected": [
+      { "study": "Cohen 2006", "ids": { "doi": "10.1056/NEJMoa054013", "pmid": "16554528" } },
+      { "study": "FOURIER", "ids": { "nct": "NCT01764633", "doi": "10.1056/NEJMoa1615664" } },
+      { "study": "ODYSSEY OUTCOMES", "ids": { "nct": "NCT01663402", "doi": "10.1056/NEJMoa1801174" } } ] }
+  ]
+}

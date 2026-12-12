@@ -12,8 +12,10 @@
     "check-bundle": "node --experimental-transform-types --no-warnings scripts/check-bundle.ts"
   },
   "dependencies": {
+    "@radix-ui/react-dialog": "1.3.4",
     "@research-service/shared": "workspace:*",
     "@tanstack/react-query": "5.108.7",
+    "evals": "workspace:*",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",

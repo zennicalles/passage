@@ -1,0 +1,35 @@
+// What code (not a model) checked in the finished report: every citation resolves to a stored passage,
+// and every number in a sentence appears in a passage it cites. Flags are shown, not hidden.
+import type { TaskView } from '@/lib/contract';
+
+export function CodeChecks({ report, onPassage }: { report: NonNullable<TaskView['report']>; onPassage: (id: string) => void }) {
+  const { cited, resolved } = report.citationCheck;
+  const allResolve = cited === resolved;
+  return (
+    <section aria-label="Code checks" className="space-y-2 rounded border border-rule p-4 text-sm">
+      <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">Checked by code</h2>
+      <p className={allResolve ? 'text-ok' : 'text-fail'}>
+        {allResolve ? '✓' : '⚠'} {resolved} of {cited} citations point to a stored passage.
+      </p>
+      {report.numbersNotFound.length === 0 ? (
+        <p className="text-ok">✓ Every number in the report appears in a passage it cites.</p>
+      ) : (
+        <div className="space-y-1">
+          <p className="text-warn">⚠ {report.numbersNotFound.length} number{report.numbersNotFound.length === 1 ? '' : 's'} not found in the cited passage:</p>
+          <ul className="space-y-2">
+            {report.numbersNotFound.map((n) => (
+              <li key={`${n.sentenceIndex}-${n.number}`} className="rounded bg-warn-soft p-2">
+                <q className="font-serif">{n.sentence}</q>{' '}
+                <span className="text-muted">— <span className="font-mono">{n.number}</span> is not in{' '}
+                  {n.passageIds.map((id, i) => (
+                    <span key={id}>{i > 0 && ', '}<button type="button" onClick={() => onPassage(id)} className="font-mono text-accent underline">{id}</button></span>
+                  ))}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+  );
+}
