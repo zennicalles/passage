@@ -15,7 +15,7 @@ import { z } from 'zod';
 import { acronymPattern, citedIds, readerLanguage, sourceYears, trialAcronym, unbackedKinds, type CheckResult } from './check.ts';
 import { buildReport, checkReport, cleanTitle, COLUMN_LABELS, headerPassage, noEvidenceReport, phaseWords, venue, type TableCell, type TableRow } from './render.ts';
 import { PIPELINE_LIMITS, byPriority, generate, key, must, parseJson } from './steps.ts';
-import { TABLE_COLUMNS, WRITER_SYSTEM, writerPrompt, writerSchema, type TableColumn, type WriterSource } from './write-prompts.ts';
+import { TABLE_COLUMNS, WRITER_SYSTEM, WRITER_SYSTEM_DESIGN_RULE, writerPrompt, writerSchema, type TableColumn, type WriterSource } from './write-prompts.ts';
 
 /**
  * The model's default effort. Effort low was tried first (no truncation at 16,000 tokens) but cost support: with the
@@ -27,7 +27,7 @@ import { TABLE_COLUMNS, WRITER_SYSTEM, writerPrompt, writerSchema, type TableCol
 export const WRITER_EFFORT: ModelRequest['thinkingLevel'] = undefined;
 export const WRITER_MAX_OUTPUT_TOKENS = PIPELINE_LIMITS.writerMaxOutputTokens;
 
-export const WRITER_CALL: { maxOutputTokens?: number; thinkingLevel?: ModelRequest['thinkingLevel']; numbersInReask?: boolean; oldTrim?: boolean } = {};
+export const WRITER_CALL: { maxOutputTokens?: number; thinkingLevel?: ModelRequest['thinkingLevel']; numbersInReask?: boolean; oldTrim?: boolean; designRule?: boolean } = {};
 
 const clip = (s: string, n: number) => s.replace(/\s+/g, ' ').trim().slice(0, n).trim();
 
@@ -448,7 +448,7 @@ export async function writeReport(ctx: PipelineContext, evidence: Evidence, writ
   for (const attempt of [0, 1]) {
     const effort = fallback ? 'low' : (WRITER_CALL.thinkingLevel ?? WRITER_EFFORT);
     const request: ModelRequest = {
-      system: WRITER_SYSTEM,
+      system: WRITER_CALL.designRule ? WRITER_SYSTEM_DESIGN_RULE : WRITER_SYSTEM,
       prompt: writerPrompt({ question: clip(evidence.question, 2000), notMentioned, sources: input.sources, studiesSearchedFor: searchedFor(evidence.namedStudies, input.sources), problems }),
       maxOutputTokens: WRITER_CALL.maxOutputTokens ?? WRITER_MAX_OUTPUT_TOKENS,
       ...(effort ? { thinkingLevel: effort } : {}),

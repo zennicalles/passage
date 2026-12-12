@@ -3,7 +3,7 @@
 // and every model call (prompt, answer, tokens incl. thinking, cost, time) for reading and for the evals.
 //
 //   node --conditions=source experiments/writer/replay-writer.ts <runs dir> <out dir> <label> Q2-A-r1 Q7-A-r1 ...
-//     [--dry] [--effort low|medium|high] [--max-tokens 24000] [--number-reask] [--old-trim] [--allow-dirty] [--named-from <dir>] [--sources-from <runs dir>]
+//     [--dry] [--effort low|medium|high] [--max-tokens 24000] [--number-reask] [--old-trim] [--allow-dirty] [--named-from <dir>] [--design-rule] [--sources-from <runs dir>]
 //     [--model claude-sonnet-5-5]
 //
 // Key: ANTHROPIC_API_KEY from the environment, or else from the .env beside app/. Never printed, written or logged.
@@ -32,7 +32,7 @@ const namedFrom = flag('--named-from');
 const modelId = flag('--model');
 const PRICE_PER_MTOK: Record<string, { input: number; output: number }> = { 'claude-sonnet-5-5': { input: 2, output: 10 } };
 if (modelId && !PRICE_PER_MTOK[modelId]) throw new Error(`no price for ${modelId}`);
-const args = argv.filter((a, i) => a !== '--dry' && a !== '--number-reask' && a !== '--old-trim' && a !== '--allow-dirty' && !OPTIONS.includes(a) && !OPTIONS.includes(argv[i - 1] ?? ''));
+const args = argv.filter((a, i) => a !== '--dry' && a !== '--number-reask' && a !== '--old-trim' && a !== '--allow-dirty' && a !== '--design-rule' && !OPTIONS.includes(a) && !OPTIONS.includes(argv[i - 1] ?? ''));
 const dry = argv.includes('--dry');
 if (effort) WRITER_CALL.thinkingLevel = effort;
 if (maxTokens) WRITER_CALL.maxOutputTokens = Number(maxTokens);
@@ -40,6 +40,8 @@ if (maxTokens) WRITER_CALL.maxOutputTokens = Number(maxTokens);
 if (argv.includes('--number-reask')) WRITER_CALL.numbersInReask = true;
 // --old-trim reproduces the input trim before W8 (found named studies get no priority).
 if (argv.includes('--old-trim')) WRITER_CALL.oldTrim = true;
+// --design-rule runs the writer with the rule on weighing designs added (experiment arm).
+if (argv.includes('--design-rule')) WRITER_CALL.designRule = true;
 const [runsDir, outDir, label, ...ids] = args;
 if (!runsDir || !outDir || !label || !ids.length) throw new Error('usage: replay-writer.ts <runs dir> <out dir> <label> Q2-A-r1 ...');
 
@@ -100,7 +102,7 @@ const FAMILY_OF: Record<string, SearchRecord['family']> = { 'valyu/valyu-pubmed'
 
 const model = dry ? undefined : createAnthropicClient({ apiKey: envKey('ANTHROPIC_API_KEY'), ...(modelId ? { model: modelId } : {}) });
 mkdirSync(outDir, { recursive: true });
-process.stdout.write(`${label}: writer ${PROMPT_HASHES.writer}${modelId ? `, model ${modelId}` : ''}${effort ? `, effort ${effort}` : ''}${maxTokens ? `, max ${maxTokens} tokens` : ''}${WRITER_CALL.numbersInReask ? ', numbers in the re-ask' : ''}${WRITER_CALL.oldTrim ? ', old trim' : ''}${namedFrom ? `, named studies from ${namedFrom}` : ''}, ${ids.length} reports, worst case about $${(ids.length * 2 * 0.06).toFixed(2)}\n`);
+process.stdout.write(`${label}: writer ${PROMPT_HASHES.writer}${modelId ? `, model ${modelId}` : ''}${effort ? `, effort ${effort}` : ''}${maxTokens ? `, max ${maxTokens} tokens` : ''}${WRITER_CALL.numbersInReask ? ', numbers in the re-ask' : ''}${WRITER_CALL.oldTrim ? ', old trim' : ''}${WRITER_CALL.designRule ? `, design rule ${PROMPT_HASHES.writerDesignRule}` : ''}${namedFrom ? `, named studies from ${namedFrom}` : ''}, ${ids.length} reports, worst case about $${(ids.length * 2 * 0.06).toFixed(2)}\n`);
 // Every input is checked before any model call goes out: a missing file must not kill calls already in flight.
 const missing = ids.filter((id) => {
   try {

@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { SourceFamily } from '@research-service/shared';
-import { WRITER_SYSTEM, writerSchema } from './write-prompts.ts';
+import { WRITER_SYSTEM, WRITER_SYSTEM_DESIGN_RULE, writerSchema } from './write-prompts.ts';
 
 // Every prompt here is untested against the model until billing opens. Text a user or a web page wrote is always
 // passed as JSON data after the instructions, never spliced into them.
@@ -190,4 +190,6 @@ export const PROMPT_HASHES = {
   gap: hash(PROMPT_LAYOUT_VERSION, GAP_SYSTEM, JSON.stringify(GAP_SCHEMA)),
   studyTitles: hash(PROMPT_LAYOUT_VERSION, TITLE_SYSTEM, JSON.stringify(TITLE_SCHEMA)),
   writer: hash(PROMPT_LAYOUT_VERSION, WRITER_SYSTEM, JSON.stringify(writerSchema(['P1']))),
+  /** The writer with the design rule added: an experiment arm, not shipped. */
+  writerDesignRule: hash(PROMPT_LAYOUT_VERSION, WRITER_SYSTEM_DESIGN_RULE, JSON.stringify(writerSchema(['P1']))),
 } as const;

@@ -2,6 +2,7 @@ import { Source, type NamedStudy, type WrittenSentence } from '@research-service
 import { describe, expect, it } from 'vitest';
 import { readerLanguage, trialAcronym, trialFlags } from './check.ts';
 import { buildReport, checkReport, markCited, ONE_ROW_NOTE, renderMarkdown, SECOND_HAND_NOTE } from './render.ts';
+import { WRITER_SYSTEM, WRITER_SYSTEM_DESIGN_RULE } from './write-prompts.ts';
 import { layOut, problemsOf, REPORT_HEADINGS, searchedFor, sourceWordProblems, tierOf, without, writerInput, type WriterOutput } from './write.ts';
 import { writerPrompt } from './write-prompts.ts';
 import { checkSentences } from './check.ts';
@@ -387,3 +388,10 @@ describe('studiesSearchedFor, the named studies the writer is told about', () =>
   });
 });
 
+describe('the design-rule arm', () => {
+  it('adds the rule to the answer instructions and leaves the shipped prompt as it is', () => {
+    expect(WRITER_SYSTEM_DESIGN_RULE).not.toBe(WRITER_SYSTEM);
+    expect(WRITER_SYSTEM_DESIGN_RULE.replace(/ {3}When the passages hold randomised evidence[^\n]*\n/, '')).toBe(WRITER_SYSTEM);
+    expect(WRITER_SYSTEM).not.toContain('When the passages hold randomised evidence');
+  });
+});

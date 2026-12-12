@@ -97,6 +97,21 @@ export function writerPrompt(input: {
   );
 }
 
+/** The rule on weighing designs, as added to the answer's instructions. */
+const DESIGN_RULE =
+  '   When the passages hold randomised evidence on the comparison the question asks about (a randomised trial\'s record or paper, or a meta-analysis of randomised trials only), the headline and answer report that randomised evidence. A finding from observational studies, or from a meta-analysis that pools observational studies with trials, does not go in the headline or answer: put it under limits, beside the randomised estimate of the same outcome, naming its design as its passage gives it (for example "cohort studies").\n';
+
+/**
+ * The writer's instructions with one rule added on weighing designs: where randomised evidence on the question's
+ * comparison is held, the headline and answer report it, and observational or mixed pooled findings go under limits,
+ * named by design. An experiment arm until it is measured (experiments/writer/INDEX.md, "Randomised evidence leads
+ * the answer").
+ */
+export const WRITER_SYSTEM_DESIGN_RULE = WRITER_SYSTEM.replace(
+  'never join findings from different studies into one claim.\n',
+  `never join findings from different studies into one claim.\n${DESIGN_RULE}`,
+);
+
 /** The table's columns, in order, as the writer names them. */
 export const TABLE_COLUMNS = ['designPopulation', 'intervention', 'primary', 'secondary'] as const;
 export type TableColumn = (typeof TABLE_COLUMNS)[number];
