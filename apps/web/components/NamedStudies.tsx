@@ -1,4 +1,4 @@
-// "Studies it set out to find" (contract item 20b): each study the planner or the follow-up step named, and what
+// "Studies it set out to find": each study the planner or the follow-up step named, and what
 // became of it. Code sets every status from the search records and the report's citations; nothing is guessed.
 import type { NamedStudy, TaskView } from '@/lib/contract';
 import { cleanTitle } from '@/lib/evidence-table';

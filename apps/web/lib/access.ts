@@ -4,7 +4,7 @@
 import 'server-only';
 
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import { gateSettings, type GateMode } from './backend';
+import { gateSettings } from './backend';
 
 export const ACCESS_COOKIE = 'passage_access';
 export const ACCESS_MAX_AGE_S = 30 * 24 * 60 * 60;
@@ -14,10 +14,6 @@ export type AccessNeed = 'read' | 'submit';
 
 function token(code: string): Buffer {
   return createHmac('sha256', code).update(TOKEN_LABEL).digest();
-}
-
-export function gateMode(): GateMode {
-  return gateSettings().mode;
 }
 
 /** Does this request need the code for this kind of use? */

@@ -1,3 +1,5 @@
+// An in-process ValyuClient that answers from the saved responses in fixtures/valyu, for pipeline tests that need
+// real search results. Tests of the HTTP client itself (timeouts, status codes, retries) use providers' fake server.
 import { valyuWorstCaseUsd } from '@research-service/providers';
 import type { ProviderFailure, ValyuClient, ValyuSearchOptions, ValyuSearchResponse } from '@research-service/shared';
 import { fixtureIndex, loadFixture } from './fixtures.ts';

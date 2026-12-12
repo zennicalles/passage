@@ -40,6 +40,16 @@ export interface StoreConfig {
   now?: () => number;
 }
 
+/** Cloud Run's published price for 1 vCPU and 512 MiB, per second of instance time. Compute cost is this × time: an estimate. */
+export const COMPUTE_USD_PER_SECOND = 0.00002525;
+
+/** progress.message once a task is done, by outcome. */
+const DONE_MESSAGE: Record<CompletedReason, string> = {
+  complete: 'Report ready',
+  complete_partial: 'Report ready (stopped early)',
+  no_evidence: 'Nothing found',
+};
+
 export const DEFAULT_STORE_CONFIG: Omit<StoreConfig, 'writerReserveUsd'> = {
   taskCapUsd: 0.4,
   dailyCapUsd: 5,
@@ -49,11 +59,10 @@ export const DEFAULT_STORE_CONFIG: Omit<StoreConfig, 'writerReserveUsd'> = {
   maxSteps: 30,
   maxRuntimeMs: 480_000,
   writerSteps: 2,
-  computeReserveUsd: 500 * 0.00002525,
+  // 8 minutes of worker time plus start-up, at the compute price.
+  computeReserveUsd: 500 * COMPUTE_USD_PER_SECOND,
 };
 
-/** Cloud Run's published price for 1 vCPU and 512 MiB, per second of instance time. Compute cost is this × time: an estimate. */
-export const COMPUTE_USD_PER_SECOND = 0.00002525;
 
 /**
  * The task's cost line by line: every step's lines from the ledger, compute (estimated), and calls whose outcome is
@@ -70,8 +79,6 @@ export function finalCostLines(stepLines: CostLine[], budget: BudgetState, compu
   return lines;
 }
 
-/** Six concurrent searches write to the same task document; the default 5 tries is too few for that. */
-export { TX_OPTIONS } from './tx.ts';
 
 /** A result over this fails clearly instead of hitting Firestore's 1 MiB document limit. */
 export const MAX_RESULT_BYTES = 900_000;
@@ -383,7 +390,7 @@ export function createStore(db: Firestore, config: StoreConfig) {
           costLines: finalCostLines(lines, budget, computeUsd),
           lease: { generation, expiresAt: null },
           activeMs: task.activeMs + finish.activeMsDelta,
-          progress: { ...task.progress, stage: 'done', message: finish.outcome === 'complete' ? 'Report ready' : 'Report ready (stopped early)' },
+          progress: { ...task.progress, stage: 'done', message: DONE_MESSAGE[finish.outcome] },
         });
         settleDay(tx, task, day, budget);
       }));

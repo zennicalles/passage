@@ -19,8 +19,9 @@ function Dash() {
   return <span className="text-faint">—</span>;
 }
 
-export function EvidenceTable({ task, openSourceId, onOpen }: {
+export function EvidenceTable({ task, openSourceId, onOpen, bare = false }: {
   task: TaskView;
+  bare?: boolean;
   openSourceId?: string;
   onOpen: (target: OpenTarget) => void;
 }) {
@@ -30,13 +31,13 @@ export function EvidenceTable({ task, openSourceId, onOpen }: {
   const shown = all ? rows : rows.slice(0, COLLAPSED);
   const trials = rows.filter((r) => r.source.card.kind === 'trial').length;
   const anyNone = rows.some((r) => r.results?.kind === 'none');
-  // Contract item 20d: sentences that name a trial but cite neither its record nor a paper linked to it.
+  // Sentences that name a trial but cite neither its record nor a paper linked to it.
   const flagsByNct = new Map<string, number>();
   for (const f of task.report?.trialFlags ?? []) flagsByNct.set(f.nctId, (flagsByNct.get(f.nctId) ?? 0) + 1);
 
   return (
     <section aria-labelledby="evidence-table" className="space-y-2">
-      <div className="flex items-baseline justify-between gap-4">
+      <div className={bare ? 'sr-only' : 'flex items-baseline justify-between gap-4'}>
         <h2 id="evidence-table" className="label">What this report rests on</h2>
         <p className="text-xs text-faint">{citedSourceCount(rows)} sources cited{trials ? ` · ${trials} trial${trials === 1 ? '' : 's'}` : ''}</p>
       </div>
@@ -77,7 +78,7 @@ export function EvidenceTable({ task, openSourceId, onOpen }: {
                     {row.detail && <span className="mt-0.5 block truncate font-mono text-[0.6875rem] text-muted">{row.detail}</span>}
                     {row.source.card.kind === 'trial' && flagsByNct.get(row.source.card.nctId) ? (
                       <span data-trial-flag className="mt-1 block text-xs text-warn">
-                        ⚠ Named in {flagsByNct.get(row.source.card.nctId)} sentence{flagsByNct.get(row.source.card.nctId) === 1 ? '' : 's'} that
+                        <span aria-hidden className="alert-dot" />Named in {flagsByNct.get(row.source.card.nctId)} sentence{flagsByNct.get(row.source.card.nctId) === 1 ? '' : 's'} that
                         cite neither its record nor a paper linked to it (see Checked by code)
                       </span>
                     ) : null}
@@ -138,7 +139,7 @@ export function EvidenceTable({ task, openSourceId, onOpen }: {
           {anyNone && ' "None posted" means Valyu’s copy of the registry has no results date; check ClinicalTrials.gov, which may be newer.'}
         </p>
         {rows.length > COLLAPSED && (
-          <button type="button" onClick={() => setAll(!all)} className="text-accent underline">
+          <button type="button" onClick={() => setAll(!all)} className="text-ink underline decoration-rule-strong underline-offset-2 hover:decoration-current">
             {all ? 'Show fewer' : `Show all ${rows.length}`}
           </button>
         )}

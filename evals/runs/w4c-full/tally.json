@@ -1,0 +1,37 @@
+{
+ "judge": {
+  "old": {
+   "supported": 265,
+   "n": 300,
+   "share": 0.8833333333333333
+  },
+  "new": {
+   "supported": 407,
+   "n": 458,
+   "share": 0.888646288209607
+  },
+  "pairedByQuestion": {
+   "n": 10,
+   "diffNewMinusOld": 0.009614185759005345,
+   "range": [
+    -0.0406555727407482,
+    0.0598839442587589
+   ],
+   "verdict": "cannot_tell"
+  }
+ },
+ "perArm": {
+  "old": {
+   "meanCostUsd": 0.00857297,
+   "meanSecs": 40.803700000000006,
+   "meanChars": 12152.1,
+   "sentences": 301
+  },
+  "new": {
+   "meanCostUsd": 0.01772497,
+   "meanSecs": 92.3752,
+   "meanChars": 12937.4,
+   "sentences": 461
+  }
+ }
+}

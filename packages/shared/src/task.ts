@@ -88,14 +88,22 @@ export const NumberNotFound = z.object({
   /** A number in the sentence that none of its cited passages contains. */
   number: z.string(),
   passageIds: z.array(z.string()),
-});
+  /**
+   * The id, in the report's numbering ("P21"), of another passage of an already-cited source that holds the number
+   * beside the same word or unit (a bare digit match sets nothing), so the page can link to it. Still a flag: code
+   * never adds that passage to the sentence's citations.
+   */
+  foundIn: z.string().regex(/^P\d+$/, 'a passage id, e.g. P21').optional(),
+  /** The trial name the flagged digit belongs to ("TRIUMPH-3"), when no cited passage, title or the question gives it. */
+  name: z.string().optional(),
+}).refine((n) => n.foundIn === undefined || n.name === undefined, { message: 'at most one of foundIn and name' });
 export type NumberNotFound = z.infer<typeof NumberNotFound>;
 
 const NctId = z.string().regex(/^NCT\d{8}$/);
 /** YYYY, YYYY-MM or YYYY-MM-DD: a date only as precise as its source gave it. */
 const PartialDate = z.string().regex(/^\d{4}(-\d{2}(-\d{2})?)?$/, 'use YYYY, YYYY-MM or YYYY-MM-DD');
 
-/** A study the system set out to find: named by the planner, or by the follow-up step from a passage (item 20b). */
+/** A study the system set out to find: named by the planner, or by the follow-up step from a passage. */
 export const NamedStudy = z.object({
   name: z.string(),
   origin: z.enum(['plan', 'follow_up']),
@@ -111,7 +119,7 @@ export const NamedStudy = z.object({
 });
 export type NamedStudy = z.infer<typeof NamedStudy>;
 
-/** What was searched and how recent the evidence is (item 20c). The Markdown's as-of line is built from this. */
+/** What was searched and how recent the evidence is. The Markdown's as-of line is built from this. */
 export const AsOf = z.object({
   searchedAt: IsoTime,
   searches: z.number().int().nonnegative(),
@@ -123,7 +131,7 @@ export const AsOf = z.object({
 });
 export type AsOf = z.infer<typeof AsOf>;
 
-/** A sentence naming a held trial that cites neither its registry record nor a source linked to it (item 20d). */
+/** A sentence naming a held trial that cites neither its registry record nor a source linked to it. A warning. */
 export const TrialFlag = z.object({
   sentence: z.string(),
   sentenceIndex: z.number().int().nonnegative(),

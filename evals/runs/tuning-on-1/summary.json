@@ -1,0 +1,210 @@
+{
+ "run": "tuning-on-1",
+ "arm": "on",
+ "note": "retrieval only, no report written; evidence for the writer replay in .private/evidence",
+ "questions": {
+  "Q1": {
+   "sources": 30,
+   "searches": 8,
+   "named": [
+    {
+     "name": "SELECT",
+     "origin": "plan",
+     "found": true
+    },
+    {
+     "name": "STEP",
+     "origin": "follow_up",
+     "found": true
+    }
+   ]
+  },
+  "Q10": {
+   "sources": 18,
+   "searches": 6,
+   "named": []
+  },
+  "Q11": {
+   "sources": 35,
+   "searches": 13,
+   "named": [
+    {
+     "name": "LEADER",
+     "origin": "plan",
+     "found": true
+    },
+    {
+     "name": "SUSTAIN-6",
+     "origin": "plan",
+     "found": true
+    },
+    {
+     "name": "EXSCEL",
+     "origin": "follow_up",
+     "found": false
+    },
+    {
+     "name": "REWIND",
+     "origin": "follow_up",
+     "found": true
+    },
+    {
+     "name": "ELIXA",
+     "origin": "follow_up",
+     "found": false
+    }
+   ]
+  },
+  "Q2": {
+   "sources": 65,
+   "searches": 20,
+   "named": [
+    {
+     "name": "DAPA-HF",
+     "origin": "plan",
+     "found": true
+    },
+    {
+     "name": "EMPEROR-Reduced",
+     "origin": "plan",
+     "found": true
+    },
+    {
+     "name": "EMPEROR-Preserved",
+     "origin": "plan",
+     "found": true
+    },
+    {
+     "name": "DELIVER",
+     "origin": "plan",
+     "found": true
+    },
+    {
+     "name": "SOLOIST-WHF",
+     "origin": "plan",
+     "found": true
+    },
+    {
+     "name": "DECLARE-TIMI 58",
+     "origin": "follow_up",
+     "found": true
+    }
+   ]
+  },
+  "Q3": {
+   "sources": 19,
+   "searches": 5,
+   "named": []
+  },
+  "Q4": {
+   "sources": 27,
+   "searches": 9,
+   "named": [
+    {
+     "name": "Kamaya et al. 2011 Li10GeP2S12 lithium superionic conductor",
+     "origin": "plan",
+     "found": true
+    }
+   ]
+  },
+  "Q5": {
+   "sources": 37,
+   "searches": 14,
+   "named": [
+    {
+     "name": "TRIUMPH-1",
+     "origin": "plan",
+     "found": true
+    },
+    {
+     "name": "TRIUMPH-4",
+     "origin": "plan",
+     "found": true
+    },
+    {
+     "name": "Jastreboff phase 2 retatrutide NEJM",
+     "origin": "plan",
+     "found": true
+    },
+    {
+     "name": "TRIUMPH-3",
+     "origin": "follow_up",
+     "found": true
+    },
+    {
+     "name": "TRANSCEND-T2D-1",
+     "origin": "follow_up",
+     "found": true
+    }
+   ]
+  },
+  "Q7": {
+   "sources": 50,
+   "searches": 16,
+   "named": [
+    {
+     "name": "FOURIER",
+     "origin": "plan",
+     "found": true
+    },
+    {
+     "name": "ODYSSEY OUTCOMES",
+     "origin": "plan",
+     "found": true
+    },
+    {
+     "name": "Cohen 2005 PCSK9 sequence variations and coronary heart disease",
+     "origin": "plan",
+     "found": true
+    },
+    {
+     "name": "SPIRE",
+     "origin": "follow_up",
+     "found": true
+    },
+    {
+     "name": "FOURIER-OLE",
+     "origin": "follow_up",
+     "found": true
+    }
+   ]
+  },
+  "Q8": {
+   "sources": 23,
+   "searches": 9,
+   "named": [
+    {
+     "name": "Druker 2001 NEJM BCR-ABL inhibitor CML study",
+     "origin": "plan",
+     "found": true
+    }
+   ]
+  },
+  "Q9": {
+   "sources": 24,
+   "searches": 14,
+   "named": [
+    {
+     "name": "Abramson AlphaFold 3 biomolecular interactions",
+     "origin": "plan",
+     "found": true
+    },
+    {
+     "name": "PoseBusters",
+     "origin": "plan",
+     "found": true
+    },
+    {
+     "name": "PoseBench",
+     "origin": "follow_up",
+     "found": false
+    },
+    {
+     "name": "Runs N' Poses",
+     "origin": "follow_up",
+     "found": false
+    }
+   ]
+  }
+ }
+}

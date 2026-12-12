@@ -1,0 +1,206 @@
+{
+ "rule": "evals/runs/task3-example/RULE.md",
+ "run": "evals/runs/heldout-1 (first run of every arm)",
+ "example": {
+  "id": "q13",
+  "question": "Does nirmatrelvir with ritonavir prevent hospitalisation or death in high-risk unvaccinated adults with COVID-19?",
+  "namedSearches": [
+   {
+    "name": "EPIC-HR",
+    "from": "the plan",
+    "matchedTitle": "Oral Nirmatrelvir for High-Risk, Nonhospitalized Adults with Covid-19",
+    "outcome": "found; no report written in this run",
+    "queries": [
+     {
+      "round": 1,
+      "family": "trials",
+      "query": "EPIC-HR nirmatrelvir ritonavir high-risk COVID-19"
+     },
+     {
+      "round": 1,
+      "family": "papers",
+      "query": "EPIC-HR nirmatrelvir ritonavir high-risk COVID-19"
+     },
+     {
+      "round": 1,
+      "family": "papers",
+      "query": "Oral Nirmatrelvir for High-Risk, Nonhospitalized Adults with Covid-19"
+     }
+    ]
+   },
+   {
+    "name": "PANORAMIC",
+    "from": "the first round's sources",
+    "outcome": "not found",
+    "queries": [
+     {
+      "round": 2,
+      "family": "web",
+      "query": "PANORAMIC nirmatrelvir-ritonavir community trial COVID-19 adults"
+     }
+    ]
+   },
+   {
+    "name": "CanTreatCOVID",
+    "from": "the first round's sources",
+    "outcome": "not found",
+    "queries": [
+     {
+      "round": 2,
+      "family": "web",
+      "query": "CanTreatCOVID nirmatrelvir-ritonavir Canadian primary care trial"
+     }
+    ]
+   },
+   {
+    "name": "EPIC-SR",
+    "from": "the first round's sources",
+    "outcome": "not found",
+    "queries": [
+     {
+      "round": 2,
+      "family": "web",
+      "query": "EPIC-SR nirmatrelvir-ritonavir standard-risk COVID-19 trial"
+     }
+    ]
+   }
+  ],
+  "off": {
+   "found": [],
+   "missed": [
+    "EPIC-HR"
+   ],
+   "foundOf": "0 of 1",
+   "costUsd": 0.0242,
+   "secs": 10
+  },
+  "on": {
+   "found": [
+    "EPIC-HR"
+   ],
+   "missed": [],
+   "foundOf": "1 of 1",
+   "costUsd": 0.0545,
+   "secs": 51
+  },
+  "control": {
+   "found": [
+    "EPIC-HR"
+   ],
+   "missed": [],
+   "foundOf": "1 of 1",
+   "costUsd": 0.0509,
+   "secs": 49
+  },
+  "studyOnlyOnFound": [
+   "EPIC-HR"
+  ]
+ },
+ "counter": {
+  "id": "q40",
+  "question": "What are the foundational papers and patents on CRISPR-Cas9 genome editing?",
+  "namedSearches": [
+   {
+    "name": "Jinek 2012",
+    "from": "the plan",
+    "matchedTitle": "A Programmable Dual-RNA-Guided DNA Endonuclease in Adaptive Bacterial Immunity",
+    "outcome": "found; no report written in this run",
+    "queries": [
+     {
+      "round": 1,
+      "family": "trials",
+      "query": "Jinek 2012 trial"
+     },
+     {
+      "round": 1,
+      "family": "papers",
+      "query": "Jinek 2012 trial"
+     },
+     {
+      "round": 1,
+      "family": "papers",
+      "query": "A Programmable Dual-RNA-Guided DNA Endonuclease in Adaptive Bacterial Immunity"
+     }
+    ]
+   },
+   {
+    "name": "Cong 2013",
+    "from": "the plan",
+    "matchedTitle": "Multiplex Genome Engineering Using CRISPR/Cas Systems",
+    "outcome": "found; no report written in this run",
+    "queries": [
+     {
+      "round": 1,
+      "family": "trials",
+      "query": "Cong 2013 trial"
+     },
+     {
+      "round": 1,
+      "family": "papers",
+      "query": "Cong 2013 trial"
+     },
+     {
+      "round": 1,
+      "family": "papers",
+      "query": "Multiplex Genome Engineering Using CRISPR/Cas Systems"
+     }
+    ]
+   },
+   {
+    "name": "Mali 2013",
+    "from": "the plan",
+    "matchedTitle": "RNA-Guided Human Genome Engineering via Cas9",
+    "outcome": "found; no report written in this run",
+    "queries": [
+     {
+      "round": 1,
+      "family": "trials",
+      "query": "Mali 2013 trial"
+     },
+     {
+      "round": 1,
+      "family": "papers",
+      "query": "Mali 2013 trial"
+     },
+     {
+      "round": 1,
+      "family": "papers",
+      "query": "RNA-Guided Human Genome Engineering via Cas9"
+     }
+    ]
+   }
+  ],
+  "off": {
+   "found": [
+    "Jinek 2012",
+    "Broad patent on eukaryotic CRISPR-Cas9"
+   ],
+   "missed": [],
+   "foundOf": "2 of 2",
+   "costUsd": 0.0551,
+   "secs": 20
+  },
+  "on": {
+   "found": [
+    "Jinek 2012"
+   ],
+   "missed": [
+    "Broad patent on eukaryotic CRISPR-Cas9"
+   ],
+   "foundOf": "1 of 2",
+   "costUsd": 0.0531,
+   "secs": 30
+  },
+  "control": {
+   "found": [
+    "Jinek 2012"
+   ],
+   "missed": [
+    "Broad patent on eukaryotic CRISPR-Cas9"
+   ],
+   "foundOf": "1 of 2",
+   "costUsd": 0.0581,
+   "secs": 17
+  }
+ }
+}

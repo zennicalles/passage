@@ -1,15 +1,16 @@
 # Shared settings for setup.sh, deploy.sh and smoke.sh. Sourced, never run on its own.
-# Every value can be overridden from the environment, so someone else can deploy into their own project:
+# Every value can be overridden from the environment, so anyone can deploy into their own project:
 #   GCP_PROJECT=my-project GCP_CONFIG=my-config infra/setup.sh
 
 set -euo pipefail
 
-PROJECT="${GCP_PROJECT:-valyu-research-500172}"
-REGION="${GCP_REGION:-europe-west1}"
-
 # Use one named gcloud configuration for every command, so the machine's default configuration
 # (which may point at another project) is never used or changed.
 export CLOUDSDK_ACTIVE_CONFIG_NAME="${GCP_CONFIG:-valyu}"
+# The project: GCP_PROJECT, else the one set in that configuration.
+PROJECT="${GCP_PROJECT:-$(gcloud config get-value project 2>/dev/null || true)}"
+[ -n "$PROJECT" ] || { echo "No project: set GCP_PROJECT, or run: gcloud config set project <id> (in configuration $CLOUDSDK_ACTIVE_CONFIG_NAME)" >&2; exit 1; }
+REGION="${GCP_REGION:-europe-west1}"
 export CLOUDSDK_CORE_PROJECT="$PROJECT"
 export CLOUDSDK_CORE_DISABLE_PROMPTS=1
 

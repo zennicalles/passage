@@ -4,11 +4,11 @@ import { Firestore } from '@google-cloud/firestore';
 import { afterEach, describe, expect, it } from 'vitest';
 import { Crash, createPacer, createValyuClient, faultOnce, type Clock, type Faults } from '@research-service/providers';
 import { createScriptedModel, startFakeValyu, type FakeValyu, type ScriptedModel } from '@research-service/providers/testing';
-import { PipelineStop, ProviderFailure, TaskView, type RunPipeline, type TaskOptions } from '@research-service/shared';
+import { FAILURE_MESSAGES, PipelineStop, ProviderFailure, TaskView, type RunPipeline, type TaskOptions } from '@research-service/shared';
 import { dayOf } from '../store/ids.ts';
 import { DEFAULT_STORE_CONFIG, createStore } from '../store/store.ts';
 import { runTask, writerReserveUsd, type WorkerDeps } from './run-task.ts';
-import { limits, stubPipeline } from './stub-pipeline.ts';
+import { limits, searchOptions, stubPipeline } from './stub-pipeline.ts';
 
 const emulator = process.env.FIRESTORE_EMULATOR_HOST;
 if (!emulator) {
@@ -118,7 +118,7 @@ describe.skipIf(!emulator)('worker runTask', { timeout: 30_000 }, () => {
     expect(view!.cost.byKind.modelUsd).toBeCloseTo(0.0004, 9);
   });
 
-  it('ends a search that found nothing as a completed no_evidence result, not a failure (item 22)', async () => {
+  it('ends a search that found nothing as a completed no_evidence result, not a failure', async () => {
     const pipeline: RunPipeline = async () => ({
       outcome: 'no_evidence',
       report: { markdown: 'None of the 2 searches of PubMed returned a result. This means the search found nothing, not that the answer is no.', citationCheck: { cited: 0, resolved: 0 }, numbersNotFound: [] },
@@ -130,7 +130,7 @@ describe.skipIf(!emulator)('worker runTask', { timeout: 30_000 }, () => {
     expect(await runTask(deps, taskId)).toEqual({ status: 200, outcome: 'no_evidence' });
     const view = await store.getTask(taskId);
     expect(TaskView.safeParse(view).success).toBe(true);
-    expect(view).toMatchObject({ status: 'completed', outcome: 'no_evidence', sources: [] });
+    expect(view).toMatchObject({ status: 'completed', outcome: 'no_evidence', sources: [], progress: { stage: 'done', message: 'Nothing found' } });
     expect(view!.error).toBeUndefined();
   });
 
@@ -260,7 +260,7 @@ describe.skipIf(!emulator)('worker runTask', { timeout: 30_000 }, () => {
     expect((await store.readTaskDoc(taskId))?.internalError).toMatchObject({ kind: 'server', httpStatus: 503, attempts: 1 });
   });
 
-  it('runs a simulated no_sources as the "Nothing found" result: completed, no_evidence, no paid call (item 22)', async () => {
+  it('runs a simulated no_sources as the "Nothing found" result: completed, no_evidence, no paid call', async () => {
     const { store, deps, fake, model } = await setup();
     const created = await store.createTask({ clientId: 'sim', idempotencyKey: randomUUID(), question: 'A simulated empty search, please.', options: { simulateFailure: 'no_sources' } });
     const id = created.kind === 'created' ? created.task.id : '';
@@ -289,6 +289,30 @@ describe.skipIf(!emulator)('worker runTask', { timeout: 30_000 }, () => {
     expect(await runTask(deps, taskId)).toEqual({ status: 200, outcome: 'budget_exceeded' });
     expect(fake.calls).toHaveLength(0);
     expect((await store.readTaskDoc(taskId))?.budget.paidSteps).toBe(0);
+  });
+
+  it('words a cap reached mid-task truthfully: money was spent, and the message does not say otherwise', async () => {
+    const pipeline: RunPipeline = async (ctx) => {
+      await ctx.runStep({ key: 'search-1-00', kind: 'valyu', worstCaseUsd: 0.01, run: async (signal) => {
+        const r = await ctx.valyu.search('semaglutide', searchOptions, signal);
+        return { value: r.results.length, costUsd: r.costUsd };
+      } });
+      throw new PipelineStop('budget_exceeded', 'write-1-00');
+    };
+    const { store, deps, taskId } = await setup({ pipeline });
+    expect(await runTask(deps, taskId)).toEqual({ status: 200, outcome: 'budget_exceeded' });
+    const view = await store.getTask(taskId);
+    expect(view!.cost.spentUsd).toBeGreaterThan(0);
+    expect(view!.error!.message).toBe(FAILURE_MESSAGES.budget_exceeded.message);
+    expect(view!.error!.message).not.toMatch(/before making any paid call/);
+  });
+
+  it('words a model answer cut off at its limit truthfully, not as a failed citation check', async () => {
+    const model = createScriptedModel(() => ({ failure: new ProviderFailure('model', 'truncated', false, 1, 200, 'max_tokens', 0.001) }));
+    const { store, deps, taskId } = await setup({ model });
+    expect(await runTask(deps, taskId)).toEqual({ status: 200, outcome: 'invalid_output' });
+    const view = await store.getTask(taskId);
+    expect(view!.error!.message).toMatch(/cut off at its length limit/);
   });
 
   it('answers an unknown task with 200 so the queue drops it', async () => {

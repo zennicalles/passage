@@ -1,5 +1,5 @@
 // How Firestore behaves when transactions fight over one document, measured on the emulator (`pnpm test:store`).
-// Written to find why a task's writes stalled when evals' runs shared an emulator with the store tests.
+// Written to find why a task's writes stalled when the evals package's runs shared an emulator with the store tests.
 import { randomUUID } from 'node:crypto';
 import { Firestore } from '@google-cloud/firestore';
 import { describe, expect, it } from 'vitest';

@@ -29,7 +29,17 @@ export async function submitQuestion(request: CreateTaskRequest, idempotencyKey:
     return { ok: false, message: 'Too many questions from this address. Try again in a few minutes.' };
   }
   const error = (body as ApiErrorBody | undefined)?.error;
-  const wait = error?.retryAfterSeconds ? ` (about ${Math.ceil(error.retryAfterSeconds / 60)} min)` : '';
   if (!error) return { ok: false, message: `Something went wrong (HTTP ${res.status}).` };
+  if (error.code === 'daily_cap_reached' && error.retryAfterSeconds) {
+    return { ok: false, message: `Today's research budget is used up. It resets in about ${aboutWait(error.retryAfterSeconds)}.` };
+  }
+  const wait = error.retryAfterSeconds ? ` (about ${aboutWait(error.retryAfterSeconds)})` : '';
   return { ok: false, message: `${MESSAGES[error.code] ?? error.message}${wait}` };
+}
+
+/** A wait in the unit a person would use: minutes up to an hour and a half, then hours. */
+export function aboutWait(seconds: number): string {
+  const minutes = Math.ceil(seconds / 60);
+  if (minutes < 90) return `${minutes} min`;
+  return `${Math.round(minutes / 60)} hours`;
 }

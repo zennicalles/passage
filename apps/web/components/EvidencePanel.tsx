@@ -22,7 +22,7 @@ export function EvidencePanel({ passageId, hit, citedCount, asOf, takeFocus, onC
   useEffect(() => { if (takeFocus) heading.current?.focus(); }, [passageId, takeFocus]);
 
   return (
-    <aside aria-label="Evidence" className="space-y-5 rounded-lg border border-rule bg-panel p-5">
+    <aside aria-label="Evidence" className="card space-y-5 p-5 shadow-[var(--shadow-lift)]">
       <div className="flex items-baseline justify-between gap-3">
         <h2 ref={heading} tabIndex={-1} className="label">
           Evidence <span className="font-mono text-ink">{passageId}</span>
@@ -31,7 +31,7 @@ export function EvidencePanel({ passageId, hit, citedCount, asOf, takeFocus, onC
       </div>
 
       {!hit ? (
-        <p role="alert" className="rounded border border-fail bg-fail-soft p-3 text-sm text-fail">
+        <p role="alert" className="rounded-lg border border-rule-strong p-3 text-sm text-ink"><span aria-hidden className="alert-dot" />
           Passage {passageId} is not among this report’s sources. The citation cannot be checked.
         </p>
       ) : (
@@ -39,7 +39,7 @@ export function EvidencePanel({ passageId, hit, citedCount, asOf, takeFocus, onC
           <PassageText hit={hit} />
           <p className="text-sm text-muted">
             Cited {citedCount} time{citedCount === 1 ? '' : 's'} in the report.{' '}
-            {citedCount > 1 && <button type="button" onClick={onJumpToNextCitation} className="text-accent underline">Next place ↓</button>}
+            {citedCount > 1 && <button type="button" onClick={onJumpToNextCitation} className="text-ink underline decoration-rule-strong underline-offset-2 hover:decoration-current">Next place ↓</button>}
           </p>
           <hr className="border-rule" />
           <SourceCard source={hit.source} asOf={asOf} />
@@ -54,8 +54,9 @@ function PassageText({ hit }: { hit: PassageHit }) {
   return (
     <div className="space-y-2 font-serif text-[0.95rem] leading-relaxed [overflow-wrap:anywhere]">
       {before && <p className="line-clamp-3 text-faint" title={passageForReading(before.text)}><span className="font-mono text-xs">{before.id}</span> {passageForReading(before.text)}</p>}
-      <blockquote data-passage-text={hit.passage.id} className="rounded-r border-l-2 border-accent bg-accent-soft py-2.5 pl-3.5 pr-3 text-ink">
-        <span className="font-mono text-xs text-accent">{hit.passage.id}</span> {passageForReading(hit.passage.text)}
+      <blockquote data-passage-text={hit.passage.id} className="rounded-r-lg border-l-2 border-gold bg-accent-soft py-3 pl-4 pr-3 text-ink">
+        <span className="mr-1 rounded-full bg-ink px-1.5 py-px align-[0.15em] font-sans text-[0.6875rem] font-semibold text-on-ink">{hit.passage.id}</span>{' '}
+        {passageForReading(hit.passage.text)}
       </blockquote>
       {after && <p className="line-clamp-3 text-faint" title={passageForReading(after.text)}><span className="font-mono text-xs">{after.id}</span> {passageForReading(after.text)}</p>}
     </div>

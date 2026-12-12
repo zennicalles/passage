@@ -1,7 +1,11 @@
 // Number formats shared by the /evals sections. Rates are fractions 0..1; differences are in percentage points.
 export const pct = (x: number) => `${Math.round(x * 100)}%`;
-export const pts = (x: number) => `${x > 0 ? '+' : x < 0 ? '−' : '±'}${Math.abs(Math.round(x * 100))} pts`;
-export const usd = (x: number) => `$${x < 0.1 ? x.toFixed(3) : x.toFixed(2)}`;
+export const pts = (x: number) => {
+  const n = Math.abs(Math.round(x * 100));
+  return `${x > 0 ? '+' : x < 0 ? '−' : '±'}${n} pt${n === 1 ? '' : 's'}`;
+};
+/** Two significant figures under 10 cents ($0.058), three under a dollar ($0.156), cents above ($6.39). */
+export const usd = (x: number) => `$${x >= 1 ? x.toFixed(2) : String(Number(x.toPrecision(x < 0.1 ? 2 : 3)))}`;
 export const pctRange = (r: [number, number]) => `${Math.round(r[0] * 100)}–${Math.round(r[1] * 100)}%`;
 export const ptsRange = (r: [number, number]) => `${pts(r[0])} to ${pts(r[1])}`;
 

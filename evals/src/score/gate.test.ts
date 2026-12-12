@@ -41,7 +41,7 @@ describe('gateRows', () => {
     expect(refusal([...clean.slice(0, 2), row('on', 'q1', { requests: [haiku, r1] }), row('on', 'q2')])).toMatch(/on q1: no follow-up search sent/);
     expect(refusal([...clean.slice(0, 3), row('on', 'q2', { requests: [{ kind: 'model', model: 'claude-sonnet-5-5' }, r1, r2] })])).toMatch(/no request to model/);
   });
-  it('checks item 21: named-study searches only in "on" (on some question), extra ordinary searches only in "control"', () => {
+  it('checks the arms: named-study searches only in "on" (on some question), extra ordinary searches only in "control"', () => {
     const p21: Plan = { questionIds: ['q1', 'q2'], arms: [
       { id: 'off', namedSearch: false, extraSearches: false },
       { id: 'on', namedSearch: true, perArm: true },

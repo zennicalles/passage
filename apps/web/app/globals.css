@@ -1,41 +1,48 @@
 @import "tailwindcss";
 
-/* The whole look lives here. White page, near-black text, one accent; red, amber and green only ever mean
-   failed, caution and passed. Source kinds are told apart by a label and an icon, not by colour.
-   Every token is a variable so a look can be swapped in one place (see [data-look] below). */
+/* The whole look lives here: paper and ink, and one colour with one meaning.
+   - Paper #fcfcfc, ink #121212, soft ink for secondary words, hairlines in ink at 10% and 20%.
+   - Gold marks the tie between a claim and the passage it rests on, and nothing else: the underline under a chosen
+     sentence and its passage, the wash on the open source, and the dot after the name. Gold never carries words
+     (about 2:1 on paper), so every citation also changes shape when open: an outlined chip becomes a filled one.
+   - A problem is a small red dot beside ink words; the words stay ink. There is no amber or green.
+   - Newsreader for everything read (titles, the report, passages); Instrument Sans for everything pressed or counted;
+     a mono only for money, ids and counts.
+   The colour names below are the ones every component already uses; their values are this look's. */
 :root {
-  --paper: #ffffff;
-  --panel: #ffffff;
-  --sunk: #f6f7f9;
-  --ink: #15171a;
-  --muted: #5c626b;
-  --faint: #8d939b;
-  --rule: #e5e7eb;
-  --rule-strong: #d1d5db;
-  --accent: #1f4fa3;
-  --accent-soft: #eef3fb;
-  --mark: #fdf3c4;
-  --fail: #a3261d;
-  --fail-soft: #fdf1f0;
-  --warn: #8a5a00;
-  --warn-soft: #fdf6e7;
-  --ok: #276b39;
-  --report-font: var(--font-source-serif), Georgia, serif;
-  --ui-font: var(--font-plex-sans), system-ui, sans-serif;
-  --report-size: 1.0625rem;
-  --report-leading: 1.72;
-}
-
-/* Design preview only (switched on by DESIGN_PREVIEW on a local fake-backend run, never in production). */
-[data-look="sans"] {
-  --report-font: var(--font-plex-sans), system-ui, sans-serif;
-  --report-size: 1rem;
-  --report-leading: 1.68;
-}
-[data-look="mono"] {
-  --accent: #15171a;
-  --accent-soft: #f1f2f4;
-  --mark: #e9eaed;
+  --paper: #fcfcfc;
+  --panel: #ffffff;            /* cards: white on the paper */
+  --sunk: rgb(18 18 18 / 0.035);
+  --ink: #121212;
+  --on-ink: #ffffff;
+  --ink-hover: #2b2b2b;
+  --muted: #55575c;            /* soft ink: 7.2:1 on paper */
+  --faint: #6b6e74;            /* still 5:1 on paper, so it may carry small words */
+  --rule: rgb(18 18 18 / 0.1);
+  --rule-strong: rgb(18 18 18 / 0.2);
+  --rule-faint: rgb(18 18 18 / 0.035);
+  --shimmer: #9a9a9a;
+  --gold: #e0ad00;             /* the tie; never text */
+  --gold-wash: rgb(224 173 0 / 0.1);
+  --alert: #b42318;            /* a small dot beside a problem; never text */
+  /* What the components call accent is ink: citations, passage ids and links are ink, told apart by shape. */
+  --accent: var(--ink);
+  --accent-soft: var(--gold-wash);
+  --mark: rgb(224 173 0 / 0.16);
+  --fail: var(--ink);
+  --fail-soft: rgb(180 35 24 / 0.035);
+  --warn: var(--ink);
+  --warn-soft: rgb(18 18 18 / 0.035);
+  --ok: var(--ink);
+  --report-font: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --ui-font: var(--font-instrument), "Helvetica Neue", Arial, sans-serif;
+  --report-size: 1.125rem;     /* smaller than a news summary's: a report runs to several screens */
+  --report-leading: 1.62;
+  --shadow-float: 0 18px 40px -20px rgb(0 0 0 / 0.28);
+  --shadow-lift: 0 34px 70px -34px rgb(0 0 0 / 0.38), 0 2px 6px -2px rgb(0 0 0 / 0.08);
+  --ease-soft: cubic-bezier(0.2, 0, 0, 1);
+  color-scheme: light;
+  scrollbar-gutter: stable;
 }
 
 @theme inline {
@@ -47,6 +54,8 @@
   --color-panel: var(--panel);
   --color-sunk: var(--sunk);
   --color-ink: var(--ink);
+  --color-on-ink: var(--on-ink);
+  --color-ink-hover: var(--ink-hover);
   --color-muted: var(--muted);
   --color-faint: var(--faint);
   --color-rule: var(--rule);
@@ -54,57 +63,190 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-mark: var(--mark);
+  --color-gold: var(--gold);
+  --color-alert: var(--alert);
   --color-fail: var(--fail);
   --color-fail-soft: var(--fail-soft);
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
   --color-ok: var(--ok);
+
+  --text-display: clamp(2.75rem, 8vw, 5.25rem);
+  --text-display--line-height: 0.98;
+  --text-headline: clamp(1.75rem, 4vw, 2.375rem);
+  --text-headline--line-height: 1.12;
+
+  --radius-card: 8px;
+  --shadow-float: var(--shadow-float);
+  --shadow-lift: var(--shadow-lift);
+  --ease-soft: var(--ease-soft);
 }
 
-html { background: var(--paper); color: var(--ink); }
-body { font-family: var(--ui-font); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+@layer base {
+  html { background: var(--paper); color: var(--ink); }
+  body { font-family: var(--ui-font); font-size: 0.9375rem; line-height: 1.5; -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility; overflow-x: hidden; }
+  /* The ring shown when something is reached with the keyboard; it follows each element's own rounding. */
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  [tabindex="-1"]:focus { outline: none; }
+}
 
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+@layer components {
+  /* The name, in the reading face, with the gold dot. */
+  .wordmark { font-family: var(--report-font); font-weight: 400; font-size: 1.5rem; line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
+  .wordmark-dot { color: var(--gold); }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  /* Page titles: the reading face, light and tight. */
+  .title { font-family: var(--report-font); font-weight: 400; letter-spacing: -0.015em; color: var(--ink);
+    font-optical-sizing: auto; }
+
+  /* Ordinary links and toggles: ink, underlined in a hairline. */
+  .link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 3px; }
+  .link:hover { text-decoration-color: currentColor; }
+
+  /* A small red dot beside a problem; the words beside it stay ink. */
+  .alert-dot { display: inline-block; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--alert);
+    vertical-align: 0.1em; margin-right: 0.45rem; flex: none; }
+  /* In a row laid out on the text baseline the dot would sit on the line; lift it to the middle of the letters. */
+  .flex > .alert-dot { position: relative; top: -0.18em; }
+
+  /* Pill buttons: one ink-filled primary per screen, ghosts for the rest. */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 9999px;
+    border: 1px solid; font-weight: 600; white-space: nowrap; transition: background-color 150ms var(--ease-soft), border-color 150ms var(--ease-soft); }
+  .btn:disabled { cursor: not-allowed; opacity: 0.45; }
+  .btn-primary { border-color: var(--ink); background: var(--ink); color: var(--on-ink); height: 2.5rem; padding: 0 1.25rem; font-size: 0.9375rem; }
+  .btn-primary:not(:disabled):hover { background: var(--ink-hover); }
+  .btn-ghost { border-color: var(--rule-strong); background: rgb(255 255 255 / 0.6); color: var(--ink); }
+  .btn-ghost:not(:disabled):hover, .btn-ghost[aria-pressed="true"] { border-color: var(--ink); background: var(--panel); }
+  .btn-small { height: 2.125rem; padding: 0 0.875rem; font-size: 0.8125rem; }
+  .chip { display: inline-flex; align-items: center; border-radius: 9999px; border: 1px solid var(--rule-strong);
+    background: rgb(255 255 255 / 0.6); padding: 0.3rem 0.85rem; font-size: 0.8125rem; line-height: 1.35; color: var(--ink);
+    text-align: left; transition: border-color 150ms var(--ease-soft), background-color 150ms var(--ease-soft); }
+  .chip:hover { border-color: var(--ink); background: var(--panel); }
+
+  /* Cards: white on the paper, rounded 8px, a soft long shadow. */
+  .card { background: var(--panel); border-radius: var(--radius-card, 8px); border: 1px solid var(--rule); box-shadow: var(--shadow-float); }
+
+  /* A folded part of the report page: its title and its result on one line, the detail inside. */
+  .fold { border-top: 1px solid var(--rule); }
+  .fold > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.25rem 0.75rem;
+    padding: 1rem 0; }
+  .fold > summary::-webkit-details-marker { display: none; }
+  .fold > summary .chev { display: inline-block; width: 0.75rem; color: var(--faint); transition: transform 160ms var(--ease-soft); }
+  .fold[open] > summary .chev { transform: rotate(90deg); }
+  .fold > summary:hover .fold-title { text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 3px; }
+
+  /* The underline that ties a sentence to its passage: gold when chosen, and thick enough to see without colour. */
+  .tie { text-decoration-line: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em; text-decoration-skip-ink: none; }
 }
 
 /* Small caps-style section labels used across the interface. */
-.label { font-family: var(--ui-font); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em;
+.label { font-family: var(--ui-font); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.09em;
   text-transform: uppercase; color: var(--muted); }
 
 /* The report: long reading at a comfortable measure. */
-.report { font-family: var(--report-font); font-size: var(--report-size); line-height: var(--report-leading); max-width: 66ch; }
-.report h2 { font-family: var(--ui-font); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--muted); margin: 2.25rem 0 0.75rem; }
+/* The text keeps a reading measure; a table may use the column's full width. */
+.report { font-family: var(--report-font); font-size: var(--report-size); line-height: var(--report-leading);
+  font-optical-sizing: auto; }
+/* One measure for every block, in rem: a ch measure would widen wherever the text is set larger (the answer). */
+.report > :not(table) { max-width: 45rem; }
+.report h2 { font-family: var(--ui-font); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.09em;
+  text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 0.85rem; }
 .report h2:first-child { margin-top: 0; }
-.report h3 { font-weight: 600; margin: 1.5rem 0 0.5rem; }
+/* The answer reads a step larger: under the first heading in the earlier shape, or the opening paragraphs in the new
+   one, whose first line is the headline finding. */
+.report > h2:first-child + p,
+.report > p:first-child + p { font-size: calc(var(--report-size) * 1.17); line-height: 1.5; }
+.report > p:first-child { font-size: clamp(1.3125rem, 2.4vw, 1.5rem); line-height: 1.32; letter-spacing: -0.005em; margin-bottom: 1.25rem; }
+.report > p:first-child strong { font-weight: 500; }
+.report h3 { font-family: var(--report-font); font-size: 1.1875rem; font-weight: 500; margin: 1.75rem 0 0.5rem; }
 .report p { margin: 0 0 1.1rem; }
 .report ul, .report ol { margin: 0 0 1.1rem 1.25rem; }
 .report ul { list-style: disc; }
 .report ol { list-style: decimal; }
 .report li { margin: 0.25rem 0; }
-.report table { font-family: var(--ui-font); font-size: 0.875rem; border-collapse: collapse; margin: 0.25rem 0 1.25rem;
-  font-variant-numeric: tabular-nums; display: block; overflow-x: auto; }
-.report th { font-weight: 600; color: var(--muted); font-size: 0.75rem; }
-.report th, .report td { border-bottom: 1px solid var(--rule); padding: 0.45rem 1rem 0.45rem 0; text-align: left; vertical-align: top; }
-.report a { color: var(--accent); text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 3px; }
+/* A table in a report (the key studies): never squeezed; on a narrow screen it scrolls sideways inside its card. */
+.report table { font-family: var(--ui-font); font-size: 0.875rem; line-height: 1.45; border-collapse: collapse; margin: 0.5rem 0 1.5rem;
+  font-variant-numeric: tabular-nums; display: block; overflow-x: auto; max-width: 100%; width: max-content; background: var(--panel);
+  border: 1px solid var(--rule); border-radius: 8px; }
+.report table:has(th:nth-child(4)) td, .report table:has(th:nth-child(4)) th { min-width: 8rem; max-width: 16rem; }
+.report table:has(th:nth-child(4)) td:first-child { min-width: 6.5rem; font-weight: 600; }
+/* When columns are hidden off one side (a phone), a soft shadow shows at that edge; it goes once scrolled to the end. */
+.report table { background:
+  linear-gradient(to right, var(--panel) 40%, rgb(255 255 255 / 0)) left / 2.5rem 100% no-repeat local,
+  linear-gradient(to left, var(--panel) 40%, rgb(255 255 255 / 0)) right / 2.5rem 100% no-repeat local,
+  radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / 0.14), transparent) left / 0.9rem 100% no-repeat scroll,
+  radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 0.14), transparent) right / 0.9rem 100% no-repeat scroll,
+  var(--panel); }
+.report th { font-weight: 600; color: var(--muted); font-size: 0.75rem; background: var(--sunk); }
+.report th, .report td { border-bottom: 1px solid var(--rule); padding: 0.55rem 0.85rem; text-align: left; vertical-align: top; }
+.report tr:last-child td { border-bottom: 0; }
+.report a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 3px; }
 .report a:hover { text-decoration-color: currentColor; }
 
-/* A citation: a small numbered tab that opens the passage behind the claim. */
-.report a.citation { font-family: var(--font-plex-mono), ui-monospace, monospace; font-size: 0.68em; font-weight: 500;
-  text-decoration: none; vertical-align: 0.4em; line-height: 0; padding: 0.1em 0.32em; margin: 0 0.06em;
-  border-radius: 3px; border: 1px solid var(--rule-strong); color: var(--accent); background: var(--panel);
-  transition: background-color 120ms, border-color 120ms, color 120ms; }
-.report a.citation:hover { border-color: var(--accent); }
+/* A citation: a small numbered chip that opens the passage behind the claim. Outlined in a hairline when closed;
+   filled with ink when its passage is open (the open style is written by the task page). Shape, not colour. */
+.report a.citation { font-family: var(--ui-font); font-size: 0.66em; font-weight: 600; letter-spacing: 0.01em;
+  text-decoration: none; vertical-align: 0.42em; line-height: 0; padding: 0.12em 0.42em; margin: 0 0.08em;
+  border-radius: 9999px; border: 1px solid var(--rule-strong); color: var(--muted); background: var(--panel);
+  font-variant-numeric: tabular-nums; transition: background-color 150ms var(--ease-soft), border-color 150ms var(--ease-soft), color 150ms var(--ease-soft); }
+.report a.citation:hover { border-color: var(--ink); color: var(--ink); }
 
-/* The sentence a citation backs, while its passage is open (CSS Custom Highlight API). */
-::highlight(cited) { background-color: var(--mark); }
+/* The sentence a citation backs, while its passage is open (CSS Custom Highlight API): the gold tie. */
+::highlight(cited) { background-color: var(--mark); text-decoration: underline 2px var(--gold); text-underline-offset: 0.3em; }
 
-/* Outlined placeholder boxes in the shape of the report, while it is being written. */
-.skeleton { border: 1px dashed var(--rule-strong); border-radius: 4px; }
-@media (prefers-reduced-motion: no-preference) {
-  .skeleton-live { animation: skeleton-breathe 2.4s ease-in-out infinite; }
+/* ---------- the paper behind every page (components/Paper.tsx) ----------
+   Grain, a faint surface and three large soft shades drifting slowly. Full on the home page, quieter on reading
+   pages so it never sits behind table text, quieter again on a phone. */
+.paper { --grain: 0.14; --surface: 0.15; --fibres: 0.5;
+  position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--paper); pointer-events: none; }
+.paper-quiet { --grain: 0.06; --fibres: 0.3; }
+@media (max-width: 40rem) {
+  .paper { --grain: 0.08; }
+  .paper-quiet { --grain: 0.045; }
 }
-@keyframes skeleton-breathe { 50% { border-color: var(--rule); } }
+.paper-shade { position: absolute; border-radius: 50%; filter: blur(70px); background: #b4b4b4; }
+.paper-shade-1 { width: 70vmax; height: 55vmax; left: -18vmax; bottom: -34vmax; opacity: 0.55; animation: drift-a 38s ease-in-out infinite; }
+.paper-shade-2 { width: 48vmax; height: 40vmax; right: -16vmax; top: -22vmax; opacity: 0.3; animation: drift-b 46s ease-in-out infinite; }
+.paper-shade-3 { width: 46vmax; height: 30vmax; right: -10vmax; bottom: -20vmax; opacity: 0.35; animation: drift-b 52s ease-in-out infinite; }
+.paper-quiet .paper-shade { opacity: 0.22; }
+@keyframes drift-a { 50% { transform: translate(3vmax, -2vmax) scale(1.06); } }
+@keyframes drift-b { 50% { transform: translate(-3vmax, 2.5vmax) scale(0.95); } }
+.paper-layer { position: absolute; inset: 0; background-repeat: repeat; }
+.paper-mottle {
+  mix-blend-mode: multiply; opacity: calc(var(--surface) * 0.3); background-size: 700px 700px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.44  0 0 0 0 0.42  0 0 0 -1.6 1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+}
+.paper-tooth {
+  mix-blend-mode: multiply; opacity: calc(var(--surface) * 0.6); background-size: 320px 320px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23ffffff' surfaceScale='1.3'%3E%3CfeDistantLight azimuth='225' elevation='55'/%3E%3C/feDiffuseLighting%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.22'/%3E%3CfeFuncG type='linear' slope='1.22'/%3E%3CfeFuncB type='linear' slope='1.22'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+.paper-fibres { opacity: var(--fibres); }
+.paper-grain-deep { mix-blend-mode: overlay; opacity: calc(var(--grain) * 3.2); }
+.paper-grain-fine { opacity: calc(var(--grain) * 0.4); }
+.paper-grain-corner { opacity: calc(var(--grain) * 0.8);
+  mask-image: radial-gradient(ellipse 60% 70% at 100% 0%, #000 0%, rgb(0 0 0 / 0.55) 45%, transparent 100%); }
+
+/* ---------- motion: small and slow, and none at all for readers who ask for less ---------- */
+.page-in { animation: page-in 340ms var(--ease-soft) both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } }
+/* Rows and cards rise in one after another (each sets --order); after the eighth the rest come together. */
+.rise-in { animation: rise-in 380ms var(--ease-soft) backwards; animation-delay: calc(min(var(--order, 0), 8) * 40ms); }
+@keyframes rise-in { from { opacity: 0; transform: translateY(10px); } }
+.fade-in { animation: fade-in 240ms var(--ease-soft) backwards; }
+@keyframes fade-in { from { opacity: 0; } }
+/* Outlines standing in for the report while it is written: shown only after a short wait, then a slow sweep. */
+.bone { border-radius: 4px; background: linear-gradient(90deg, var(--rule) 30%, var(--rule-faint) 50%, var(--rule) 70%) 0 0 / 300% 100%;
+  animation: bone-shimmer 1.6s linear infinite; }
+@keyframes bone-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.skeleton-late { animation: fade-in 200ms ease-out 300ms backwards; }
+/* The step that is running now: a band of light passes over its words. */
+.shimmer { background: linear-gradient(90deg, var(--ink) 0%, var(--ink) 35%, var(--shimmer) 50%, var(--ink) 65%, var(--ink) 100%) 0 0 / 300% 100%;
+  background-clip: text; -webkit-background-clip: text; color: transparent; animation: shimmer 1.8s linear infinite; }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .shimmer { color: var(--ink); }
+}

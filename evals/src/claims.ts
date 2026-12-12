@@ -84,11 +84,11 @@ export function buildClaims(): Claim[] {
   add({ id: 'deepresearch-heldout', statement: `Valyu DeepResearch (fast) completed ${dr.completed} of ${dr.nReports} held-out questions and cited ${dr.foundReachable} of the ${dr.expectedReachable} expected studies a Valyu search can reach; median ${dr.medianSecs} s a report; ${dr.credits} credits ($${(dr.credits * 10 / 1600).toFixed(2)})`,
     value: `${dr.foundReachable}/${dr.expectedReachable}`, run: 'evals/runs/deepresearch-heldout-1', countedOn: 'the 13 held-out questions',
     countedBy: 'code, hand-checked',
-    limit: `Run as an outside benchmark only; it wrote no part of any report. Cost is Valyu's price (${perReportUsd.toFixed(3)} USD a report), not a raw API cost; ${hc.falseMisses.k} of ${hc.falseMisses.n} misses were false on hand check.` },
+    limit: `Run as an outside benchmark only; it wrote no part of any report. Cost is Valyu's price (${perReportUsd.toFixed(3)} USD a report), not a raw API cost; ${hc.falseMisses.k} of ${hc.falseMisses.n} misses ${hc.falseMisses.k === 1 ? "was" : "were"} false on hand check.` },
   [dr.completed, dr.nReports, dr.foundReachable, dr.expectedReachable, dr.found, dr.expected, dr.credits, dr.medianSecs, dr.minSecs, dr.maxSecs, 25, hc.falseMisses.k, hc.falseMisses.n].map(String)
     .concat(usd(dr.credits * 10 / 1600), usd(perReportUsd), pct(dr.foundReachable / dr.expectedReachable)));
 
-  // Retrieval on the held-out questions (CONTRACT item 21): each arm run whole, scored by code on what it kept.
+  // Retrieval on the held-out questions: each arm (baseline, off, control, on, loop) run whole, scored by code on what it kept.
   type ArmRow = { found: number; total: number; meanCostUsd: number; meanSecs: number };
   const ho = json<{ arms: Record<string, ArmRow> }>('runs/heldout-1/retrieval.json').arms;
   const onRepeats = ['heldout-1', 'heldout-1-on-r2', 'heldout-1-on-r3'].map((r) => json<{ arms: Record<string, ArmRow> }>(`runs/${r}/retrieval.json`).arms.on!);
@@ -106,7 +106,7 @@ export function buildClaims(): Claim[] {
     limit: `${nStudies} studies only, so the intervals of named-study search and the extra-searches control overlap; one repeat for every arm but named-study search; `
       + 'our arms are counted on the sources the pipeline kept, the plain search on its raw results; our questions and our scorer.' },
   [13, nStudies, arm('baseline').found, arm('off').found, arm('control').found, arm('loop').found, ...onFound, onRepeats.length].map(String)
-    .concat(...['baseline', 'off', 'control', 'on', 'loop'].map((a) => [...usd(arm(a).meanCostUsd), `${Math.round(arm(a).meanSecs)} s`])));
+    .concat(...['baseline', 'off', 'control', 'on', 'loop'].map((a) => [...usd(arm(a).meanCostUsd), `${Math.round(arm(a).meanSecs)} s`, String(Math.round(arm(a).meanSecs))])));
 
   // One run of the deployed service (its own task list only), as the reviewer's key sees each task.
   type Dep = { summary: { taskList?: string; tasks: number; outcomes: Record<string, number>; found: number; expected: number; tasksWithAFailedCheck: number; costUsd: { total: number; max: number }; wallSecs: { median: number } } };
@@ -124,7 +124,7 @@ export function buildClaims(): Claim[] {
   [dep.tasks, dep.outcomes.complete ?? 0, dep.found, dep.expected, dep.tasksWithAFailedCheck, Math.round(dep.wallSecs.median)].map(String)
     .concat(usd(dep.costUsd.total), usd(dep.costUsd.max), pct(dep.found / dep.expected)));
 
-  // The same run, per task: spend and work, from the task views and the platform's export of each task's ledger steps.
+  // The same run, per task: spend and work, from the task views and each task's ledger steps exported from the deployed store.
   type DepWork = { summary: { completedCostUsd: { mean: number; min: number; max: number }; computeUsd: { mean: number };
     steps: { tasks: number; searchesMean: number; modelCallsMean: number; paidCalls: number; paidCallsRetried: number } } };
   const work = json<DepWork>('runs/deployed-run-1/scores.json').summary;
@@ -164,6 +164,81 @@ export function buildClaims(): Claim[] {
     limit: 'Measured on our saved evidence; text unlike it (dense tables, other scripts) can tokenise differently.' },
   [assumed, ratios.length, Math.min(...ratios), Math.max(...ratios), 3].map(String));
 
+  // The writer's report shape, old against new, read blind (src/writer/compare.ts). Each support figure names its reader
+  // instrument: 'passages' shows a reader only the cited passages' text; 'sources' adds each passage's line from the
+  // report's own Sources list (title, venue, year), as the page shows it beside the citation. Never compare across them.
+  type Share = { supported: number; n: number };
+  type Paired = { n: number; diffNewMinusOld: number; range: [number, number] };
+  type Tally = { judge: { old: Share; new: Share; pairedByQuestion: Paired }; readers?: { old: Share; new: Share; pairedByQuestion: Paired }; shape?: { new: number; old: number; tie: number; unanswered: number }; perArm: Record<'old' | 'new', { meanCostUsd: number; meanSecs: number }> };
+  const instrumentOf = (run: string) => json<{ instrument?: string }>(`runs/${run}/plan.json`).instrument ?? 'passages';
+  const shareFigs = (s: Share) => rateFigures({ k: s.supported, n: s.n });
+  const pts = (x: number) => `${x >= 0 ? '+' : '−'}${Math.abs(Math.round(x * 100))}`;
+  const pairFigs = (p: Paired) => [pts(p.diffNewMinusOld), pts(p.range[0]), pts(p.range[1]), String(Math.round(Math.abs(p.diffNewMinusOld) * 100)), String(Math.round(Math.abs(p.range[0]) * 100)), String(Math.round(Math.abs(p.range[1]) * 100)), String(p.n)];
+  const p100 = (s: Share) => Math.round((s.supported / s.n) * 100);
+
+  const w4 = json<Tally>('runs/w4-shape-1/tally.json'), w4r = w4.readers!, w4i = instrumentOf('w4-shape-1');
+  add({ id: 'writer-first-w4',
+    statement: `On the first version of the new report shape, blind readers under the ${w4i} instrument marked ${w4r.old.supported} of ${w4r.old.n} old-shape sentences supported (${p100(w4r.old)}%) against ${w4r.new.supported} of ${w4r.new.n} new-shape sentences (${p100(w4r.new)}%); paired by question ${pts(w4r.pairedByQuestion.diffNewMinusOld)} point${Math.abs(Math.round(w4r.pairedByQuestion.diffNewMinusOld * 100)) === 1 ? "" : "s"} (${pts(w4r.pairedByQuestion.range[0])} to ${pts(w4r.pairedByQuestion.range[1])})`,
+    value: `${p100(w4r.old)}% / ${p100(w4r.new)}%`, run: 'evals/runs/w4-shape-1 (tally.json; readers in w4-shape-1-readers)',
+    countedOn: `a seeded sample of about 150 sentences per shape, ${w4r.pairedByQuestion.n} tuning questions × 2 repeats, instrument ${w4i}`, countedBy: 'blind readers',
+    limit: 'The passages instrument showed readers only the cited passages, not the source line the page prints beside each citation, so sentences naming a study\'s title, venue or year could not be supported from what the reader saw; the new shape named them far more. The sources instrument was added for that, and later rounds use it; figures from the two instruments are never compared.' },
+  [...shareFigs(w4r.old), ...shareFigs(w4r.new), ...pairFigs(w4r.pairedByQuestion), w4i]);
+
+  const sp = w4.shape!;
+  add({ id: 'writer-shape-preference',
+    statement: `Asked which of two reports better serves a scientist, with each pair shown in both orders, a blind reader preferred the new shape for ${sp.new} of ${sp.new + sp.old + sp.tie} answered questions (old ${sp.old}, tie ${sp.tie}; ${sp.unanswered} not answered)`,
+    value: `${sp.new}/${sp.new + sp.old + sp.tie}`, run: 'evals/runs/w4-shape-1 (tally.json shape)',
+    countedOn: `${sp.new + sp.old + sp.tie + sp.unanswered} report pairs (10 tuning questions × 2 repeats), a win only when both orders agree`, countedBy: 'blind readers',
+    limit: 'Measured on the first version of the new shape, by blind readers against our own rubric (answer first, studies easy to compare, gaps stated); the reader model declined the reads for one question.' },
+  [sp.new, sp.old, sp.tie, sp.unanswered, sp.new + sp.old + sp.tie].map(String));
+
+  const supportClaim = (id: string, run: string, what: string, extraLimit: string) => {
+    const t = json<Tally>(`runs/${run}/tally.json`), s = t.judge, i = instrumentOf(run), c = t.perArm;
+    add({ id,
+      statement: `${what}: blind readers under the ${i} instrument marked ${s.old.supported} of ${s.old.n} old-shape sentences supported (${p100(s.old)}%) and ${s.new.supported} of ${s.new.n} new-shape sentences (${p100(s.new)}%); paired by question ${pts(s.pairedByQuestion.diffNewMinusOld)} point${Math.abs(Math.round(s.pairedByQuestion.diffNewMinusOld * 100)) === 1 ? "" : "s"} (${pts(s.pairedByQuestion.range[0])} to ${pts(s.pairedByQuestion.range[1])}), so no worse, not shown better. The new shape cost $${c.new.meanCostUsd.toFixed(4)} and ${Math.round(c.new.meanSecs)} s a report against $${c.old.meanCostUsd.toFixed(4)} and ${Math.round(c.old.meanSecs)} s`,
+      value: `${p100(s.old)}% / ${p100(s.new)}%`, run: `evals/runs/${run} (tally.json; labels in ${run}-readers)`,
+      countedOn: `every sentence of ${s.pairedByQuestion.n} tuning questions, both shapes, instrument ${i}`, countedBy: 'blind readers',
+      limit: `One reader on every sentence, a second on a seeded 30% and a third on their splits; tuning questions the writer was shaped on. ${extraLimit}` },
+    [...shareFigs(s.old), ...shareFigs(s.new), ...pairFigs(s.pairedByQuestion), i, ...usd(c.new.meanCostUsd), ...usd(c.old.meanCostUsd), `$${c.new.meanCostUsd.toFixed(4)}`, `$${c.old.meanCostUsd.toFixed(4)}`, String(Math.round(c.new.meanSecs)), String(Math.round(c.old.meanSecs)), ...usd(c.new.meanCostUsd - c.old.meanCostUsd)]);
+  };
+  supportClaim('writer-round-3', 'w4c-r3', 'Writer round 3, five tuning questions', 'Five questions only.');
+  supportClaim('writer-full-set', 'w4c-full', 'The writer\'s final prompt on ten tuning questions', 'One repeat per question; held-out support is measured once, after the shape is final.');
+
+  // The report checker's "numbers not found" flags on the full set (src/writer/number-flags.ts).
+  type Flags = { flags: number; sentencesFlagged: number; perQuestion: Record<string, { flags: number }> };
+  const nf = json<Record<'old' | 'new', Flags>>('runs/w4c-full/number-flags.json');
+  const nfSent = json<Tally>('runs/w4c-full/tally.json').perArm as unknown as Record<'old' | 'new', { sentences: number }>;
+  const [topQ, topN] = Object.entries(nf.new.perQuestion).sort((a, b) => b[1].flags - a[1].flags)[0]!.map((x) => (typeof x === 'string' ? x.replace(/-A-r1$/, '') : x.flags)) as [string, number];
+  add({ id: 'writer-number-flags',
+    statement: `On the ten-question full set, the report checker flagged a number it could not find in the cited passages ${nf.old.flags} times in ${nf.old.sentencesFlagged} of ${nfSent.old.sentences} old-shape sentences and ${nf.new.flags} times in ${nf.new.sentencesFlagged} of ${nfSent.new.sentences} new-shape sentences; ${topN} of the new shape's ${nf.new.flags} are in one question (${topQ})`,
+    value: `old ${nf.old.flags} / new ${nf.new.flags}`, run: 'evals/runs/w4c-full (number-flags.json)',
+    countedOn: 'the full-set reports of both shapes, one repeat of ten tuning questions', countedBy: 'code',
+    limit: 'A flag is a check for a reader, not a proven error: a number can be right and sit in another passage or a trial\'s name. Tuning questions; one repeat.' },
+  [nf.old.flags, nf.old.sentencesFlagged, nfSent.old.sentences, nf.new.flags, nf.new.sentencesFlagged, nfSent.new.sentences, topN, topQ].map(String));
+
+  // The writer's effort split: the old shape at default effort against effort low, same evidence, read blind.
+  const ef = json<Tally>('runs/w4-effort-1/tally.json'), efi = instrumentOf('w4-effort-1');
+  add({ id: 'writer-effort-split',
+    statement: `With the old report shape, blind readers under the ${efi} instrument marked ${ef.judge.old.supported} of ${ef.judge.old.n} sentences supported at the default effort (${p100(ef.judge.old)}%) and ${ef.judge.new.supported} of ${ef.judge.new.n} at effort low (${p100(ef.judge.new)}%), ${p100(ef.judge.old) - p100(ef.judge.new)} points lower; effort low cost $${ef.perArm.new.meanCostUsd.toFixed(4)} and ${Math.round(ef.perArm.new.meanSecs)} s a report against $${ef.perArm.old.meanCostUsd.toFixed(4)} and ${Math.round(ef.perArm.old.meanSecs)} s`,
+    value: `${p100(ef.judge.old)}% / ${p100(ef.judge.new)}%`, run: 'evals/runs/w4-effort-1 (tally.json; labels in w4-effort-1-readers)',
+    countedOn: `every sentence of ${ef.judge.pairedByQuestion.n} tuning questions, instrument ${efi}`, countedBy: 'blind readers',
+    limit: `${ef.judge.pairedByQuestion.n} questions only (paired ${pts(ef.judge.pairedByQuestion.diffNewMinusOld)} points, ${pts(ef.judge.pairedByQuestion.range[0])} to ${pts(ef.judge.pairedByQuestion.range[1])})), too few to call it by our rule; old shape only.` },
+  [...shareFigs(ef.judge.old), ...shareFigs(ef.judge.new), String(p100(ef.judge.old) - p100(ef.judge.new)), ...pairFigs(ef.judge.pairedByQuestion), efi,
+    ...usd(ef.perArm.new.meanCostUsd), ...usd(ef.perArm.old.meanCostUsd), String(Math.round(ef.perArm.new.meanSecs)), String(Math.round(ef.perArm.old.meanSecs))]);
+
+  // The Task 3 example and counter-case, chosen by the rule committed before looking (runs/task3-example/RULE.md).
+  type ExArm = { foundOf: string; costUsd: number; secs: number; found: string[] };
+  type Ex = { id: string; off: ExArm; on: ExArm; control: ExArm };
+  const ex = json<{ example: Ex; counter: Ex }>('runs/task3-example/example.json');
+  const exLine = (e: Ex) => (['off', 'on', 'control'] as const).map((a) => `${a} ${e[a].foundOf} ($${e[a].costUsd.toFixed(3)}, ${e[a].secs} s)`).join(', ');
+  const exFigs = (e: Ex) => (['off', 'on', 'control'] as const).flatMap((a) => [...e[a].foundOf.split(' of '), ...usd(e[a].costUsd), String(e[a].secs), `${e[a].secs} s`]);
+  add({ id: 'task3-example',
+    statement: `Example ${ex.example.id}: ${exLine(ex.example)}. Counter-case ${ex.counter.id}: ${exLine(ex.counter)}`,
+    value: `${ex.example.id} on ${ex.example.on.foundOf}; ${ex.counter.id} on ${ex.counter.on.foundOf}`, run: 'evals/runs/task3-example (example.json, from evals/runs/heldout-1)',
+    countedOn: 'one held-out question each, first run of each arm, chosen by the rule in RULE.md (committed before looking)', countedBy: 'code',
+    limit: 'Two questions, one run each: they show the mechanism and its limit, not a rate. In the example the extra-searches control found the study too.' },
+  [...exFigs(ex.example), ...exFigs(ex.counter)]);
+
   // The live crash checks: a worker killed mid-task on the deployed service (src/run/crash-checks.ts).
   const crashes = json<{ taskId: string; viewValid: boolean; simulateFailure: string | null; status: string; outcome: string | null; generations: number; possiblyChargedUsd: number; checkPassed: boolean }[]>('runs/deployed-crash/summary.json');
   const recovered = crashes.filter((x) => x.simulateFailure === 'worker_crash' && x.viewValid && x.checkPassed && x.status === 'completed' && x.outcome === 'complete' && x.generations === 2 && x.possiblyChargedUsd > 0);
@@ -174,7 +249,7 @@ export function buildClaims(): Claim[] {
     limit: 'The kill is triggered by a flag (a hard exit after a paid call), not a real outage; three checks over three versions of the service.' },
   [recovered.length, crashes.length, 2].map(String).concat(...crashes.map((x) => usd(x.possiblyChargedUsd))));
 
-  // Store transactions on the 20-task run, from the worker's "run: done" log lines (exported by the platform).
+  // Store transactions on the 20-task run, from the worker's "run: done" log lines (exported from the deployment's logs).
   const done = json<{ taskId: string; txCount: number; txRetries: number; txMaxAttempts: number }[]>('runs/deployed-run-1/worker-run-done.json');
   const tx = done.reduce((n, x) => n + x.txCount, 0), txRetried = done.reduce((n, x) => n + x.txRetries, 0);
   add({ id: 'deployed-run-store-tx',

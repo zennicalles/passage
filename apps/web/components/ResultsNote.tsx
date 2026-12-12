@@ -8,7 +8,7 @@ export function ResultsNote({ results }: { results?: TrialResults }) {
       return <span>Posted {shortDate(results.date)}</span>;
     case 'none':
       return (
-        <span data-results="none" className="text-warn">
+        <span data-results="none" className="text-ink"><span aria-hidden className="alert-dot" />
           None posted{results.monthsSinceCompletion !== undefined ? `, ${results.monthsSinceCompletion} months after it ended` : ''}
         </span>
       );

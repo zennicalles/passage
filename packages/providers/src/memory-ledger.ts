@@ -1,4 +1,4 @@
-// The step ledger in memory: for tests, the evals and research's runRetrieval. Same rules as the Firestore one,
+// The step ledger in memory: for tests, the evals and runRetrieval in packages/research. Same rules as the Firestore one,
 // because both call the pure functions in budget.ts. It does not survive a restart; that is the Firestore one's job.
 import type { RunStep } from '@research-service/shared';
 import { release, reserve, settle, wrapUpReached, type BudgetState } from './budget.ts';
@@ -94,7 +94,7 @@ export function createMemoryLedger(config: MemoryLedgerConfig): MemoryLedger {
   };
 }
 
-/** runStep without Firestore, for the evals and research's runRetrieval. Same budget and retry rules as the worker. */
+/** runStep without Firestore, for the evals and runRetrieval in packages/research. Same budget and retry rules as the worker. */
 export function createInMemoryRunStep(
   config: MemoryLedgerConfig & { signal?: AbortSignal; clock?: Clock; faults?: Faults; owner?: string },
 ): { runStep: RunStep; ledger: MemoryLedger; wrapUpReached: () => boolean } {

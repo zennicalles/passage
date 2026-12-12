@@ -17,11 +17,10 @@ function config() {
   return { url: url.replace(/\/$/, ''), key };
 }
 
-// Finished tasks a visitor can open at once, chosen by us. Comma-separated ids in an env var.
 /**
- * The design preview (switching looks with ?look=) is for choosing a design on a local run against the
- * fake backend. It is on only when asked for, never on a Vercel production deploy, and only while the
- * backend is on this machine.
+ * The local layout preview (the /evals page filled with evals' sample numbers) is for checking a design on a
+ * local run against the fake backend. It is on only when asked for, never on a Vercel production deploy, and
+ * only while the backend is on this machine.
  */
 export function designPreviewEnabled(): boolean {
   if (process.env.DESIGN_PREVIEW !== '1' || process.env.VERCEL_ENV === 'production') return false;
@@ -45,6 +44,7 @@ export function gateSettings(): { mode: GateMode; code: string | null } {
   return { mode, code: code.length >= 8 && code.length <= 128 ? code : null };
 }
 
+// Finished tasks a visitor can open at once, chosen by us. Comma-separated ids in an env var.
 export function exampleTaskIds(): string[] {
   return (process.env.EXAMPLE_TASK_IDS ?? '').split(',').map((s) => s.trim()).filter(isTaskId).slice(0, 20);
 }

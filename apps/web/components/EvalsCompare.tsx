@@ -10,10 +10,12 @@ type Scores = Harness['rows'][number]['scores'];
 type MetricComparison = Harness['comparisons'][number];
 type Rate = { k: number; n: number; rate: number; range: [number, number] };
 
-const NotRun = () => <span className="text-faint">not measured</span>;
+/** The words for an empty cell. A row whose figures wait on the final report shape says so (evals' provisional note). */
+export const PENDING_CELL = 'Measured after the report shape is final.';
+const NotRun = ({ pending }: { pending?: boolean }) => <span className="text-faint">{pending ? PENDING_CELL : 'not measured'}</span>;
 
-function RateCell({ r }: { r: Rate | null }) {
-  if (!r) return <NotRun />;
+function RateCell({ r, pending }: { r: Rate | null; pending?: boolean }) {
+  if (!r) return <NotRun pending={pending} />;
   return (
     <>
       <span className="font-mono text-ink">{pct(r.rate)}</span>
@@ -22,19 +24,39 @@ function RateCell({ r }: { r: Rate | null }) {
   );
 }
 
-const SCORE_COLUMNS: { key: string; head: string; cell: (s: Scores) => React.ReactNode }[] = [
-  { key: 'studiesFound', head: 'Expected studies found', cell: (s) => <RateCell r={s.studiesFound} /> },
-  { key: 'supportedShare', head: 'Sentences supported', cell: (s) => <RateCell r={s.supportedShare} /> },
-  { key: 'newestEvidence', head: 'Newest key study cited', cell: (s) => <RateCell r={s.newestEvidence} /> },
-  { key: 'rubric', head: 'Rubric met', cell: (s) => s.rubric
+const SCORE_COLUMNS: { key: keyof Scores | 'cost' | 'time'; head: string; cell: (s: Scores, pending?: boolean) => React.ReactNode }[] = [
+  { key: 'studiesFound', head: 'Expected studies found', cell: (s, p) => <RateCell r={s.studiesFound} pending={p} /> },
+  { key: 'supportedShare', head: 'Sentences supported', cell: (s, p) => <RateCell r={s.supportedShare} pending={p} /> },
+  { key: 'newestEvidence', head: 'Newest key study cited', cell: (s, p) => <RateCell r={s.newestEvidence} pending={p} /> },
+  { key: 'rubric', head: 'Rubric met', cell: (s, p) => s.rubric
       ? <><span className="font-mono text-ink">{pct(s.rubric.value)}</span><span className="block font-mono text-xs text-muted" title="95% range">{pctRange(s.rubric.range)}</span></>
-      : <NotRun /> },
-  { key: 'cost', head: 'Cost / question', cell: (s) => s.meanCostUsd === null ? <NotRun /> : <span className="font-mono">{usd(s.meanCostUsd)}</span> },
-  { key: 'time', head: 'Time', cell: (s) => s.meanSecs === null ? <NotRun /> : <span className="font-mono">{Math.round(s.meanSecs)} s</span> },
+      : <NotRun pending={p} /> },
+  { key: 'cost', head: 'Mean cost / question', cell: (s, p) => s.meanCostUsd === null ? <NotRun pending={p} /> : <span className="font-mono">{usd(s.meanCostUsd)}</span> },
+  { key: 'time', head: 'Mean time', cell: (s, p) => s.meanSecs === null ? <NotRun pending={p} /> : <span className="font-mono">{Math.round(s.meanSecs)} s</span> },
   { key: 'failed', head: 'Failed', cell: (s) => <span className={`font-mono ${s.failed.k > 0 ? 'text-warn' : ''}`}>{s.failed.k}/{s.failed.n}</span> },
 ];
 
-export function ScoresTable({ caption, rows }: { caption: string; rows: { id: string; label: string; detail?: string; scores: Scores }[] }) {
+const FIELD: Record<string, keyof Scores> = { cost: 'meanCostUsd', time: 'meanSecs' };
+const isEmpty = (s: Scores, key: string) => s[FIELD[key] ?? (key as keyof Scores)] === null;
+
+/** A row's cells. On a row still waiting for the report shape, neighbouring empty cells become one, said once. */
+function cells(s: Scores, pending?: boolean): React.ReactNode[] {
+  const out: React.ReactNode[] = [];
+  for (let i = 0; i < SCORE_COLUMNS.length; i++) {
+    const c = SCORE_COLUMNS[i]!;
+    if (pending && isEmpty(s, c.key)) {
+      let span = 1;
+      while (i + span < SCORE_COLUMNS.length && isEmpty(s, SCORE_COLUMNS[i + span]!.key)) span++;
+      out.push(<td key={c.key} colSpan={span} data-pending className="py-2 pr-3 text-center"><NotRun pending /></td>);
+      i += span - 1;
+    } else {
+      out.push(<td key={c.key} className="py-2 pr-3">{c.cell(s, pending)}</td>);
+    }
+  }
+  return out;
+}
+
+export function ScoresTable({ caption, rows }: { caption: string; rows: { id: string; label: string; detail?: string; scores: Scores; pending?: boolean }[] }) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full min-w-[48rem] text-sm [font-variant-numeric:tabular-nums]">
@@ -52,7 +74,7 @@ export function ScoresTable({ caption, rows }: { caption: string; rows: { id: st
                 {r.label}
                 {r.detail && <span className="block font-mono text-xs text-muted">{r.detail}</span>}
               </th>
-              {SCORE_COLUMNS.map((c) => <td key={c.key} className="py-2 pr-3">{c.cell(r.scores)}</td>)}
+              {cells(r.scores, r.pending)}
             </tr>
           ))}
         </tbody>
@@ -67,7 +89,7 @@ export function MetricComparisons({ comparisons, nameOf }: { comparisons: Metric
   const extent = Math.max(0.1, ...comparisons.flatMap((c) => c.range.map(Math.abs)));
   const at = (x: number) => `${((x + extent) / (2 * extent)) * 100}%`;
   const verdict = (c: MetricComparison) =>
-    c.verdict === 'cannot_tell' ? `Cannot tell apart on ${c.nQuestions} questions`
+    c.verdict === 'cannot_tell' ? `The range includes zero: ${c.nQuestions} questions cannot tell these two apart`
       : `${nameOf(c.verdict === 'b_higher' ? c.b : c.a)} higher`;
   return (
     <div className="space-y-2">
@@ -96,7 +118,7 @@ export function MetricComparisons({ comparisons, nameOf }: { comparisons: Metric
           </tbody>
         </table>
       </div>
-      <p className="text-xs text-muted">Right of the line: the first-named system scored higher. “Cannot tell apart” is a result: the range includes no difference.</p>
+      <p className="text-xs text-muted">Right of the line: the first-named system scored higher. A range that crosses zero is a result: these questions cannot show a difference, though there may be one.</p>
     </div>
   );
 }
@@ -114,13 +136,14 @@ const PIPELINE: Record<Harness['rows'][number]['pipeline'], string> = {
   fixed: 'fixed pipeline', agent_one_tool: 'agent loop, one tool', agent_many_tools: 'agent loop, several tools', agent_code: 'agent loop, writes code',
 };
 
-export function HarnessSection({ harness }: { harness: Harness }) {
+/** pending: evals' provisional note for the section is set, so empty cells wait on the final report shape. */
+export function HarnessSection({ harness, pending = false }: { harness: Harness; pending?: boolean }) {
   const name = (id: string) => harness.rows.find((r) => r.id === id)?.label ?? id;
   return (
     <>
       <ScoresTable
         caption={`Harnesses compared on ${harness.nQuestions} questions`}
-        rows={harness.rows.map((r) => ({ id: r.id, label: r.label, detail: `${PIPELINE[r.pipeline]} · ${r.writer}`, scores: r.scores }))}
+        rows={harness.rows.map((r) => ({ id: r.id, label: r.label, detail: `${PIPELINE[r.pipeline]} · writer: ${r.writer}`, scores: r.scores, pending }))}
       />
       <p className="text-xs text-muted">
         {harness.nQuestions} {harness.split === 'dev' ? 'questions used while building (the choice was made on these)' : 'held-out questions, not seen while building'}.
@@ -132,18 +155,19 @@ export function HarnessSection({ harness }: { harness: Harness }) {
   );
 }
 
-export function OutsideSection({ outside }: { outside: Outside }) {
+export function OutsideSection({ outside, pending = false }: { outside: Outside; pending?: boolean }) {
   const name = (id: string) => (id === 'ours' ? outside.ours.label : id === 'theirs' ? outside.theirs.label : id);
   const differs = outside.metrics.filter((m) => !m.sameMethod);
   return (
     <>
-      <p role="note" className="max-w-prose border-l-2 border-warn pl-3 text-sm">
+      <p role="note" className="max-w-prose border-l-2 border-ink pl-3 text-sm">
         <strong>Not like for like.</strong> {outside.product} answers in its own form, at its own breadth and speed. Both ran on the
         same {outside.nQuestions} questions and were scored by the same code where the measure allows.
       </p>
       <ScoresTable
         caption={`This system and ${outside.product} on ${outside.nQuestions} questions`}
-        rows={[{ id: 'ours', label: outside.ours.label, scores: outside.ours.scores }, { id: 'theirs', label: outside.theirs.label, scores: outside.theirs.scores }]}
+        // Only our row waits on the report shape; theirs is final as run, so its gaps stay "not measured".
+        rows={[{ id: 'theirs', label: outside.theirs.label, scores: outside.theirs.scores }, { id: 'ours', label: outside.ours.label, scores: outside.ours.scores, pending }]}
       />
       {differs.length > 0 && (
         <div className="space-y-1 text-sm">
@@ -177,7 +201,7 @@ export function JudgeCandidates({ judge }: { judge: NonNullable<EvalsSite['judge
                 <tr key={c.model} data-chosen={chosen || undefined} className="align-top">
                   <th scope="row" className="py-2 pr-3 text-left font-normal">
                     <span className="font-mono">{c.model}</span>
-                    {chosen && <span className="ml-2 rounded border border-accent px-1.5 text-xs text-accent">chosen</span>}
+                    {chosen && <span className="ml-2 rounded border border-ink px-1.5 text-xs text-ink">chosen</span>}
                   </th>
                   <td className="py-2 pr-3"><RateCell r={c.caught} /></td>
                   <td className="py-2 pr-3"><RateCell r={c.falseAlarms} /></td>
@@ -250,19 +274,19 @@ export function RawOutputs({ runsUrl, rerun, files }: { runsUrl: string | null; 
         <ul className="divide-y divide-rule rounded border border-rule">
           {files.map((f) => (
             <li key={f.file} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 px-3 py-2">
-              <a href={`${runsUrl}${f.file}`} download className="font-mono text-accent underline underline-offset-2">{f.file}</a>
+              <a href={`${runsUrl}${f.file}`} download className="font-mono text-ink underline decoration-rule-strong underline-offset-2 hover:decoration-current">{f.file}</a>
               <span className="text-muted">{f.about}</span>
             </li>
           ))}
         </ul>
-      ) : <p className="text-muted">Raw outputs: <a href={runsUrl} className="font-mono text-accent underline underline-offset-2">{runsUrl}</a></p>)}
+      ) : <p className="text-muted">Raw outputs: <a href={runsUrl} className="font-mono text-ink underline decoration-rule-strong underline-offset-2 hover:decoration-current">{runsUrl}</a></p>)}
       {rerun && (
         <div className="space-y-1">
           <p className="text-muted">To rescore this run from its saved outputs, from the <span className="font-mono">evals</span> folder:</p>
           <pre className="overflow-x-auto rounded bg-sunk px-3 py-2 font-mono text-xs"><code>{rerun}</code></pre>
         </div>
       )}
-      <p className="text-xs text-muted">Long texts in these files are cut to 300 characters to keep them small; the numbers are complete.</p>
+      {runsUrl && <p className="text-xs text-muted">Long texts in these files are cut to 300 characters to keep them small; the numbers are complete.</p>}
     </div>
   );
 }

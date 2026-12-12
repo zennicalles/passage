@@ -11,7 +11,7 @@ describe('example states', () => {
     const tasks = [
       t({ id: 'f', status: 'failed', outcome: 'provider_error', simulated: true }),
       t({ id: 'n', status: 'completed', outcome: 'no_evidence' }),
-      t({ id: 'old', status: 'failed', outcome: 'no_sources' }), // stored before item 22
+      t({ id: 'old', status: 'failed', outcome: 'no_sources' }), // stored before nothing-found became a completed result
       t({ id: 'r', status: 'running' }),
       t({ id: 'p', outcome: 'complete_partial' }),
       t({ id: 'c', outcome: 'complete' }),

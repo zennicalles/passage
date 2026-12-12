@@ -75,14 +75,14 @@ describe('SourceCard, new fields', () => {
   });
 });
 
-describe('trial flags in the table (contract item 20d)', () => {
+describe('trial flags in the table', () => {
   it('marks a cited trial that other sentences name without citing its record', () => {
     const flagged = { ...demoTask, report: { ...demoTask.report!, trialFlags: [
       { sentence: 'DEMO-1 changed practice.', sentenceIndex: 2, nctId: 'NCT09999999', passageIds: [] },
       { sentence: 'DEMO-1 was large.', sentenceIndex: 3, nctId: 'NCT09999999', passageIds: [] },
     ] } } as TaskView;
-    expect(text(<EvidenceTable task={flagged} onOpen={() => {}} />)).toContain('⚠ Named in 2 sentences that cite neither its record nor a paper linked to it');
-    expect(text(<EvidenceTable task={demoTask} onOpen={() => {}} />)).not.toContain('⚠ Named in');
+    expect(text(<EvidenceTable task={flagged} onOpen={() => {}} />)).toContain('Named in 2 sentences that cite neither its record nor a paper linked to it');
+    expect(text(<EvidenceTable task={demoTask} onOpen={() => {}} />)).not.toContain('Named in');
   });
 });
 

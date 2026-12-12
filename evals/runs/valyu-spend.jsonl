@@ -112,3 +112,4 @@
 {"at":"2026-12-12T16:00:00.000Z","script":"arms-run","label":"heldout-1","costUsd":2.3665,"note":"the run's own live total; replaces per-question lines that over-counted with 4 questions in flight"}
 {"at":"2026-12-12T16:00:00.000Z","script":"arms-run","label":"heldout-1-on-r2","costUsd":0.7059,"note":"the run's own live total; replaces per-question lines that over-counted with 4 questions in flight"}
 {"at":"2026-12-12T16:00:00.000Z","script":"arms-run","label":"heldout-1-on-r3","costUsd":0.7066,"note":"the run's own live total; replaces per-question lines that over-counted with 4 questions in flight"}
+{"at":"2026-12-12T14:48:20.736Z","script":"tuning-evidence","label":"tuning-on-1","costUsd":0.45212500000000044}

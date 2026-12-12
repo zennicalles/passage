@@ -71,10 +71,28 @@ async function setup(opts: { store?: Partial<StoreConfig>; queue?: 'run' | 'hold
       ...(init.body !== undefined ? { body: typeof init.body === 'string' ? init.body : JSON.stringify(init.body) } : {}),
     });
   const post = (body: unknown, headers: Record<string, string> = {}) => call('/tasks', { method: 'POST', body, headers });
-  return { store, fake, logs, enqueued, call, post, idle: () => inProcess.idle() };
+  return { app, store, fake, logs, enqueued, call, post, idle: () => inProcess.idle() };
 }
 
 describe.skipIf(!emulator)('API', { timeout: 30_000 }, () => {
+  it('refuses a body over 16 KB, whether it states its length or arrives in chunks without one', async () => {
+    const { app, post, enqueued } = await setup();
+    const big = JSON.stringify({ question: 'x'.repeat(20_000) });
+    const stated = await post(big, { 'Content-Length': String(big.length) });
+    expect(stated.status).toBe(400);
+    const chunks = new TextEncoder().encode(big);
+    const stream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        for (let i = 0; i < chunks.length; i += 4096) controller.enqueue(chunks.subarray(i, i + 4096));
+        controller.close();
+      },
+    });
+    const chunked = await app.request('/tasks', { method: 'POST', headers: { Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked' }, body: stream, duplex: 'half' } as RequestInit);
+    expect(chunked.status).toBe(400);
+    expect(ErrorBody.parse(await chunked.json()).error.message).toBe('The request body is too large.');
+    expect(enqueued).toHaveLength(0);
+  });
+
   it('runs a task end to end: 202 at once, then GET shows the finished report and its cost', async () => {
     const { post, call, idle, fake } = await setup();
     const res = await post({ question: QUESTION }, { 'Idempotency-Key': randomUUID() });

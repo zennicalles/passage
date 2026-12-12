@@ -21,20 +21,20 @@ export function FailedPanel({ task }: { task: TaskView }) {
   }
 
   return (
-    <section role="alert" aria-label="Task failed" className="space-y-2 rounded border border-fail bg-fail-soft p-4">
-      <h2 className="font-medium text-fail">
-        Failed: {STOP_REASON_LABEL[reason]}{task.simulated && <span className="ml-2 rounded border border-fail px-1.5 text-xs">simulated</span>}
+    <section role="alert" aria-label="Task failed" className="card max-w-[44rem] space-y-3 p-5">
+      <h2 className="flex flex-wrap items-baseline font-serif text-[1.375rem] leading-tight text-ink">
+        <span aria-hidden className="alert-dot" />Failed: {STOP_REASON_LABEL[reason]}{task.simulated && <span className="ml-2 rounded-full border border-rule-strong px-2 font-sans text-xs text-muted">simulated</span>}
       </h2>
       <p className="text-ink">{task.error?.message ?? 'The task stopped without a message.'}</p>
       <p className="text-sm text-muted">
         Before it stopped: {finishedSearches} search{finishedSearches === 1 ? '' : 'es'} finished, {formatUsd(task.cost.spentUsd)} spent.
       </p>
       {task.error?.retryable && (
-        <button type="button" onClick={runAgain} className="rounded border border-fail px-3 py-1 text-sm text-fail hover:bg-white">
-          Run the same question again
+        <button type="button" onClick={runAgain} className="btn btn-primary">
+          {task.simulated ? 'Run the same question again, without the fault' : 'Run the same question again'}
         </button>
       )}
-      {error && <p className="text-sm text-fail">{error}</p>}
+      {error && <p className="text-sm text-ink"><span aria-hidden className="alert-dot" />{error}</p>}
     </section>
   );
 }

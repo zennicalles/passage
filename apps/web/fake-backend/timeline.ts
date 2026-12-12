@@ -12,7 +12,7 @@ export interface FakeTask {
   createdAtMs: number;
   /** Finish with outcome complete_partial: a report, marked as stopped early. */
   partial?: true;
-  /** Every search runs and comes back empty: ends completed/no_evidence (contract item 22), not simulated. */
+  /** Every search runs and comes back empty: ends completed/no_evidence, not simulated. */
   nothingFound?: true;
 }
 
@@ -32,7 +32,7 @@ const FAIL_AT: Record<Exclude<Simulated, 'worker_crash' | 'no_sources'>, number>
 // Item 22: simulate 'no_sources' ends completed/no_evidence with no paid call and no search, shortly after planning.
 const SIMULATED_NOTHING_AT = 2;
 
-/** The code-written report of a task that found nothing (item 22), as the writer's noEvidenceReport words it. */
+/** The code-written report of a task that found nothing, as the writer's noEvidenceReport words it. */
 function nothingReport(searchCount: number, simulated: boolean): NonNullable<TaskView['report']> {
   const lines = simulated
     ? ['This is a simulated result: no search was run, so nothing was found. It shows how the page looks when a question finds no evidence.']
@@ -42,7 +42,7 @@ function nothingReport(searchCount: number, simulated: boolean): NonNullable<Tas
   return { markdown: `${lines.join(' ')}\n`, citationCheck: { cited: 0, resolved: 0 }, numbersNotFound: [] };
 }
 
-// The agreed schedule (CONTRACT.md Part 0, C4): 2 s for 20 s, 4 s to 3 min, 8 s after, 0 when final.
+// The polling schedule: 2 s for 20 s, 4 s to 3 min, 8 s after, 0 when final.
 export function pollAfterMs(ageMs: number, final: boolean): number {
   if (final) return 0;
   if (ageMs < 20_000) return 2_000;

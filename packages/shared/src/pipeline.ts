@@ -1,4 +1,4 @@
-// How the research pipeline (packages/research) runs inside the engine's worker (apps/api).
+// How the research pipeline (packages/research) runs inside the worker (apps/api).
 // The engine owns saving, retrying, timing and paying for each step; the pipeline owns what the steps do.
 import type { FailedReason, Stage } from './lists.ts';
 import type { ModelClient, ValyuClient } from './providers.ts';
@@ -65,7 +65,7 @@ export interface PipelineContext {
   wrapUpReached(): boolean;
   /** The follow-up round's switch for the evals' three arms. Set by env or in process only, never by the public API. */
   followUpArm: 'off' | 'control' | 'on';
-  /** Aborts on the runtime cap, a lost lease or shutdown. Pass it on; the engine records why. */
+  /** Aborts on the runtime cap, a lost lease or shutdown. Pass it on; the worker records why. */
   signal: AbortSignal;
 }
 
@@ -102,7 +102,7 @@ export class PipelineStop extends Error {
   }
 }
 
-/** The sizes the engine needs before the task starts, to set aside the planner's and the writer's money. */
+/** The sizes the worker needs before the task starts, to set aside the planner's and the writer's money. */
 export interface PipelineLimits {
   plannerMaxOutputTokens: number;
   plannerMaxInputChars: number;

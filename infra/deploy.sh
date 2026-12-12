@@ -30,7 +30,8 @@ if [ ! -f "$RECORD" ]; then
 fi
 [ -f "$RECORD" ] || { echo "No check record for $COMMIT: not deploying." >&2; exit 1; }
 node -e 'const r=require(process.argv[1]);console.log(r.totals);process.exit(r.passed===true?0:1)' "$RECORD" \
-  || { echo "$COMMIT did not pass the check: not deploying." >&2; exit 1; }
+  || { echo "$COMMIT did not pass the check: not deploying. To check it again (e.g. after a test that failed only" >&2
+       echo "because the machine was busy): pnpm verify:clean $REF, or delete $RECORD and rerun this script." >&2; exit 1; }
 IMAGE="$IMAGE_BASE:$COMMIT"
 NUMBER="$(project_number)"
 # Cloud Run's predictable address, so the api knows the worker's address before the worker exists.

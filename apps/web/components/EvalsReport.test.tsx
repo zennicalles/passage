@@ -32,7 +32,7 @@ describe('EvalsReport', () => {
     const out = text(SAMPLE_SITE);
     expect(out).not.toContain('No evaluation has run yet');
     for (const name of ['One plain search', 'Pipeline, named-study search off', 'Extra searches, not by name', 'Pipeline with named-study search']) expect(out).toContain(name);
-    expect(out).toContain('Cannot tell apart on 40 questions');
+    expect(out).toContain('The range includes zero: 40 questions cannot tell these two apart');
     expect(out).toContain('Pipeline, named-study search off found more');
     expect(out).toContain('SAMPLE-TRIAL');
     expect(out).toContain('Hand check: not done yet');
@@ -42,9 +42,9 @@ describe('EvalsReport', () => {
   it('harness and outside comparisons: one table each, ranges, caveats, and the not-like-for-like notes', () => {
     const out = text(SAMPLE_SITE);
     expect(out).toContain('Fixed pipeline, Haiku writer');
-    expect(out).toContain('agent loop, one tool · claude-haiku-5-5');
+    expect(out).toContain('agent loop, one tool · writer: claude-haiku-5-5');
     expect(out).toContain('52–78%'); // a rate always comes with its range
-    expect(out).toContain('Cannot tell apart on 27 questions');
+    expect(out).toContain('The range includes zero: 27 questions cannot tell these two apart');
     expect(out).toContain('Not like for like.');
     expect(out).toContain('Valyu DeepResearch (fast)');
     expect(out).toContain('SAMPLE: not measured for theirs (no sentence-level citations).'); // sameMethod false prints its note
@@ -87,10 +87,22 @@ describe('EvalsReport', () => {
   });
 });
 
-describe('named-study search origins (contract item 21)', () => {
+describe('named-study search origins', () => {
   it('says where the improvement\'s finds came from, when evals reports it', () => {
     const site = { ...SAMPLE_SITE, retrieval: { ...SAMPLE_SITE.retrieval!, onOrigins: { found: 20, plan: 9, followUp: 4, onlyOrdinary: 7 } } };
     const out = text(site).replace(/\s+/g, ' ');
     expect(out).toContain('Of the 20 key studies the pipeline with named-study search found, 9 came back from a search by a name the plan gave, 4 from a search by a name the first sources gave, and 7 only from ordinary searches. A study can come back from more than one kind of search, so these need not add up.');
+  });
+});
+
+describe('evals figures as the 1fd9b59 build writes them', () => {
+  it('formats money and points the way the notes beside them do', async () => {
+    const { pts, usd } = await import('@/lib/evals-format');
+    expect(usd(0.1563)).toBe('$0.156'); // their cost, as the outside note states it
+    expect(usd(0.0579)).toBe('$0.058');
+    expect(usd(0.0054)).toBe('$0.0054');
+    expect(usd(37.77)).toBe('$37.77');
+    expect(pts(-0.01)).toBe('−1 pt');
+    expect(pts(0.22)).toBe('+22 pts');
   });
 });

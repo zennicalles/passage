@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cleanText, splitPassages, trimText } from './text.ts';
+import { cleanText, dropCaptions, splitPassages, trimText } from './text.ts';
 
 const sentence = (i: number) => `Sentence number ${i} reports a hazard ratio of 0.${i} with a confidence interval.`;
 
@@ -45,3 +45,19 @@ describe('cleanText: Markdown escapes', () => {
     );
   });
 });
+
+describe('dropCaptions', () => {
+  it('drops a photo credit inside running text and caption lines, and keeps the sentence after them', () => {
+    expect(dropCaptions('Credit: Rokas Tenys / Alamy Stock Photo In the weeks since then, labs failed to replicate it.')).toBe(
+      'In the weeks since then, labs failed to replicate it.',
+    );
+    expect(dropCaptions('First paragraph.\nImage: a sample of LK-99 on a magnet\nSecond paragraph.')).toBe('First paragraph.\nSecond paragraph.');
+    expect(dropCaptions('Photograph: Jane Doe/Getty Images\nThe trial enrolled 4,744 patients.')).toBe('The trial enrolled 4,744 patients.');
+  });
+
+  it('leaves text alone that only mentions credit', () => {
+    const t = 'Credit is due to the investigators. The tax credit: 20% of costs.';
+    expect(dropCaptions(t)).toBe(t);
+  });
+});
+

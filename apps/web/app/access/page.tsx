@@ -33,11 +33,11 @@ export default async function AccessPage({ searchParams }: { searchParams: Promi
             <input
               name="code" type="password" required minLength={8} maxLength={128} autoComplete="off" autoFocus spellCheck={false}
               aria-invalid={message ? true : undefined} aria-describedby={message ? 'access-error' : undefined}
-              className="w-full rounded border border-rule bg-paper px-3 py-2 font-mono focus:border-accent focus:outline-none"
+              className="w-full rounded border border-rule bg-paper px-3 py-2 font-mono focus:border-ink focus:outline-none"
             />
           </label>
           {message && <p id="access-error" role="alert" className="text-sm text-fail">{message}</p>}
-          <button type="submit" className="rounded bg-ink px-4 py-2 text-sm font-medium text-paper hover:bg-accent">Continue</button>
+          <button type="submit" className="rounded bg-ink px-4 py-2 text-sm font-medium text-paper hover:bg-ink/85">Continue</button>
         </form>
       ) : (
         <p role="alert" className="text-sm text-fail">The site is not configured to accept a code yet, so it stays locked.</p>

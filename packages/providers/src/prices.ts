@@ -1,7 +1,7 @@
 // Prices the budget reserves against. Valyu charges per result by dataset; the model per token.
 
 /**
- * Dollars per result, from Valyu's pricing page and research's 88 saved searches (12 Dec 2026):
+ * Dollars per result, from Valyu's pricing page and our 88 saved searches (12 Dec 2026):
  * 1,600 credits per $10, so 0.05 credit = $0.0003125.
  */
 export const VALYU_PRICE_PER_RESULT_USD: Readonly<Record<string, number>> = {

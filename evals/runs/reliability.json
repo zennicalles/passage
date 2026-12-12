@@ -127,8 +127,8 @@
  },
  {
   "fault": "19. every search comes back empty",
-  "expected": "no_sources",
-  "got": "no_sources",
+  "expected": "no_evidence",
+  "got": "no_evidence",
   "fired": true,
   "passed": true
  },
@@ -143,6 +143,13 @@
   "fault": "21. the worker process dies with a paid call in flight",
   "expected": "complete",
   "got": "complete",
+  "fired": true,
+  "passed": true
+ },
+ {
+  "fault": "22. one search fails and every other comes back empty",
+  "expected": "provider_error",
+  "got": "provider_error",
   "fired": true,
   "passed": true
  }

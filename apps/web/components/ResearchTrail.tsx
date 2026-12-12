@@ -9,7 +9,7 @@ export const SEARCH_STATUS: Record<SearchStatus, { icon: string; label: string; 
   done: { icon: '✓', label: 'Found results', style: 'text-ok' },
   partial: { icon: '◐', label: 'Some sources skipped', style: 'text-warn' },
   empty: { icon: '∅', label: 'No matches', style: 'text-muted' },
-  failed: { icon: '⚠', label: 'Search failed', style: 'text-fail' },
+  failed: { icon: '●', label: 'Search failed', style: 'text-alert' },
   skipped_budget: { icon: '⊘', label: 'Not run: budget', style: 'text-warn' },
 };
 
@@ -109,8 +109,7 @@ export function ResearchTrail({ task, onPassage }: { task: TaskView; onPassage?:
 }
 
 /** Built from the search records, not from the model's prose: what was looked for and not found, or not searched. */
-/** Built from the search records, not from the model's prose: what was looked for and not found, or not searched. */
-export function NotFoundList({ task }: { task: TaskView }) {
+export function NotFoundList({ task, bare = false }: { task: TaskView; bare?: boolean }) {
   const none = task.progress.searches.filter((s) => s.status === 'empty');
   const couldNot = task.progress.searches.filter((s) => s.status === 'failed' || s.status === 'skipped_budget');
   if (none.length === 0 && couldNot.length === 0) return null;
@@ -127,23 +126,23 @@ export function NotFoundList({ task }: { task: TaskView }) {
     );
   };
   return (
-    <section aria-label="What we looked for and didn't find" className="space-y-3">
-      <h2 className="label">What we looked for and didn’t find</h2>
+    <section aria-label="Searches that found nothing" className="space-y-3">
+      {!bare && <h2 className="label">Searches that found nothing</h2>}
       <div className="grid gap-6 text-sm sm:grid-cols-2">
         {none.length > 0 && (
           <div className="space-y-1.5">
-            <h3 className="font-medium">Searched, no matches <span className="font-normal text-muted">({none.length})</span></h3>
+            <h3 className="font-medium">Ran and found nothing <span className="font-normal text-muted">({none.length})</span></h3>
             <ul className="space-y-1">{none.map(item)}</ul>
           </div>
         )}
         {couldNot.length > 0 && (
           <div className="space-y-1.5">
-            <h3 className="font-medium">Could not search <span className="font-normal text-muted">({couldNot.length})</span></h3>
+            <h3 className="font-medium">Could not run <span className="font-normal text-muted">({couldNot.length})</span></h3>
             <ul className="space-y-1">{couldNot.map(item)}</ul>
           </div>
         )}
       </div>
-      <p className="text-xs text-muted">No matches means the search ran and found nothing there. A search that failed or was not run is not evidence that nothing exists.</p>
+      <p className="text-xs text-muted">Found nothing means the search ran and returned nothing there. A search that could not run is not evidence that nothing exists.</p>
     </section>
   );
 }

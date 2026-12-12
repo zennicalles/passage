@@ -171,7 +171,7 @@ describe('prices', () => {
     expect(valyuWorstCaseUsd({ maxNumResults: 2, responseLength: 'short' })).toBe(0.016);
   });
 
-  // The lowest max_price Valyu accepted, by results asked for (research's probes, 12 Dec 2026).
+  // The lowest max_price Valyu accepted, by results asked for (our probes, 12 Dec 2026).
   const trials = ['valyu/valyu-clinical-trials'];
   it.each([
     ['pubmed', { includedSources: ['valyu/valyu-pubmed'] }, [[2, 0.94], [3, 0.94], [4, 1.88], [5, 1.88], [6, 2.81], [8, 3.75], [10, 4.69], [20, 9.38]]],

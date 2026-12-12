@@ -10,8 +10,6 @@ export const stdoutLogger: Logger = (severity, message, fields = {}) => {
   process.stdout.write(`${JSON.stringify(line)}\n`);
 };
 
-export const silentLogger: Logger = () => {};
-
 /** The name of an error and nothing else: a message can quote a request, a key or a user's question. */
 export function errorName(error: unknown): string {
   return error instanceof Error ? error.name : typeof error;

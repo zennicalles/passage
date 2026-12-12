@@ -22,7 +22,7 @@ if (flag !== '--paid' || !questionsPath || !outDir) {
 const env = {
   ...process.env,
   CLOUDSDK_ACTIVE_CONFIG_NAME: process.env.GCP_CONFIG ?? 'valyu',
-  CLOUDSDK_CORE_PROJECT: process.env.GCP_PROJECT ?? 'valyu-research-500172',
+  ...(process.env.GCP_PROJECT ? { CLOUDSDK_CORE_PROJECT: process.env.GCP_PROJECT } : {}), // else the configuration's project
   CLOUDSDK_CORE_DISABLE_PROMPTS: '1',
 };
 const REGION = process.env.GCP_REGION ?? 'europe-west1';
@@ -57,7 +57,7 @@ let outOfCredit = null;
 const save = () => writeFileSync(join(outDir, 'tasks.json'), JSON.stringify(created, null, 2) + '\n');
 
 // The api lets one client run 2 tasks at once; 4 client ids let the run keep 4 in flight, like 4 users.
-const clientFor = (q) => `platform-deployed-run-${questions.indexOf(q) % 4}`;
+const clientFor = (q) => `deployed-run-${questions.indexOf(q) % 4}`;
 let dayCapHit = null;
 
 async function create(q) {

@@ -203,7 +203,7 @@ describe('the trial a source states', () => {
   });
 });
 
-describe('item 20: tier and the named-study match', () => {
+describe('evidence tier and the named-study match', () => {
   const src = (card: Record<string, unknown>, extra: Partial<Source> = {}) =>
     ({ title: 'A title', card: card as Source['card'], ...extra }) as Pick<Source, 'title' | 'card' | 'trialNctId'>;
 
@@ -232,5 +232,15 @@ describe('item 20: tier and the named-study match', () => {
     expect(isNamedStudy(paper, 'DELIVER')).toBe(false);
     expect(isNamedStudy(paper, 'DELIVER', 'Dapagliflozin in heart failure with mildly reduced or preserved ejection fraction')).toBe(true);
     expect(isNamedStudy({ title: 'Results of the DELIVERANCE study', card: { kind: 'paper' } as Source['card'] }, 'DELIVER')).toBe(false);
+  });
+
+  it("a sibling trial's paper is not the study's own by title (seen in E17b and the E15b runs)", () => {
+    const paper = (title: string) => ({ title, card: { kind: 'paper' } as Source['card'] });
+    const dapaHf = 'Dapagliflozin in Patients with Heart Failure and Reduced Ejection Fraction';
+    expect(isNamedStudy(paper('Dapagliflozin in Heart Failure with Mildly Reduced or Preserved Ejection Fraction.'), 'DAPA-HF', dapaHf)).toBe(false);
+    expect(isNamedStudy(paper('Dapagliflozin in Patients with Heart Failure and Reduced Ejection Fraction.'), 'DAPA-HF', dapaHf)).toBe(true);
+    const sustain6 = 'Semaglutide and Cardiovascular Outcomes in Patients with Type 2 Diabetes';
+    expect(isNamedStudy(paper('Oral Semaglutide and Cardiovascular Outcomes in Patients with Type 2 Diabetes.'), 'SUSTAIN-6', sustain6)).toBe(false);
+    expect(isNamedStudy(paper('Empagliflozin in Heart Failure with a Preserved Ejection Fraction.'), 'EMPEROR-Reduced', 'Empagliflozin in Heart Failure with a Reduced Ejection Fraction')).toBe(false);
   });
 });

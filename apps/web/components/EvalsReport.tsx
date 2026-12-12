@@ -9,7 +9,7 @@ type Retrieval = NonNullable<EvalsSite['retrieval']>;
 type Arm = keyof Retrieval['arms'] & string;
 interface ArmLabel { name: string; detail: string }
 
-// Contract item 21: the one improvement is named-study search, from the plan and from the first round's sources,
+// The one improvement is named-study search, from the plan and from the first round's sources,
 // behind one switch. "off" and "on" are the same pipeline with the switch off and on.
 const LABELS = {
   baseline: { name: 'One plain search', detail: 'the question sent to Valyu search as asked' },
@@ -30,10 +30,10 @@ function SectionHead({ id, title, provisional, children }: { id: string; title: 
     <div className="space-y-1">
       <h2 id={id} className="font-serif text-xl">
         {title}
-        {provisional && <span className="ml-3 align-middle rounded border border-warn px-1.5 py-0.5 font-sans text-xs text-warn">Provisional</span>}
+        {provisional && <span className="ml-3 align-middle rounded-full border border-rule-strong px-2 py-0.5 font-sans text-xs font-semibold text-ink">Provisional</span>}
       </h2>
       {children && <p className="max-w-prose text-sm text-muted">{children}</p>}
-      {provisional && <p data-provisional={id} className="max-w-prose text-sm text-warn">{provisional}</p>}
+      {provisional && <p data-provisional={id} className="max-w-prose text-sm italic text-ink">{provisional}</p>}
     </div>
   );
 }
@@ -57,7 +57,7 @@ function ArmsTable({ retrieval }: { retrieval: Retrieval }) {
     <table className="w-full text-sm">
       <caption className="sr-only">Expected studies found, per way of searching</caption>
       <thead className="text-left text-xs text-muted">
-        <tr><th className="py-1 font-normal">Way of searching</th><th className="w-[40%] py-1 font-normal">Share of expected studies found (0–100%)</th><th className="py-1 text-right font-normal">Found</th><th className="py-1 text-right font-normal">Cost / question</th><th className="py-1 text-right font-normal">Time</th></tr>
+        <tr><th className="py-1 font-normal">Way of searching</th><th className="w-[40%] py-1 font-normal">Share of expected studies found (0–100%)</th><th className="py-1 text-right font-normal">Found</th><th className="whitespace-nowrap py-1 pl-6 text-right font-normal">Cost / question</th><th className="py-1 pl-6 text-right font-normal">Time</th></tr>
       </thead>
       <tbody className="divide-y divide-rule">
         {arms.map((a) => {
@@ -67,8 +67,8 @@ function ArmsTable({ retrieval }: { retrieval: Retrieval }) {
               <th scope="row" className="py-2 pr-3 text-left font-normal"><span className={a === 'on' ? 'font-semibold' : ''}>{ARM_LABEL[a].name}</span><br /><span className="text-xs text-muted">{ARM_LABEL[a].detail}</span></th>
               <td className="py-2 pr-3"><RangeTrack value={s.recall} range={s.range} strong={a === 'on'} label={ARM_LABEL[a].name} /></td>
               <td className="py-2 text-right font-mono">{pct(s.recall)}<br /><span className="text-xs text-muted">{s.found}/{s.total}</span></td>
-              <td className="py-2 text-right font-mono">{usd(s.meanCostUsd)}</td>
-              <td className="py-2 text-right font-mono">{s.meanSecs.toFixed(0)} s</td>
+              <td className="whitespace-nowrap py-2 pl-6 text-right font-mono">{usd(s.meanCostUsd)}</td>
+              <td className="whitespace-nowrap py-2 pl-6 text-right font-mono">{s.meanSecs.toFixed(0)} s</td>
             </tr>
           );
         })}
@@ -84,34 +84,49 @@ function Comparisons({ retrieval }: { retrieval: Retrieval }) {
   const extent = Math.max(0.1, ...comparisons.flatMap((c) => c.range.map(Math.abs)), ...(noiseFloor ? noiseFloor.range.map(Math.abs) : []));
   const at = (x: number) => `${((x + extent) / (2 * extent)) * 100}%`;
   const verdict = (c: Retrieval['comparisons'][number]) =>
-    c.verdict === 'cannot_tell' ? `Cannot tell apart on ${c.nQuestions} questions`
+    c.verdict === 'cannot_tell' ? `The range includes zero: ${c.nQuestions} questions cannot tell these two apart`
       : `${ARM_LABEL[c.verdict === 'b_higher' ? c.b : c.a].name} found more`;
   return (
     <div className="space-y-2">
       <h3 className="text-sm font-semibold">Paired by question: the difference, with its 95% range</h3>
       <table className="w-full text-sm">
         <caption className="sr-only">Differences in share of expected studies found</caption>
+        <thead className="text-xs text-muted">
+          <tr>
+            <th scope="col" className="py-1 pr-3 text-left font-normal">Second way vs first</th>
+            <th scope="col" className="py-1 pr-3 font-normal">
+              <div className="relative flex h-4 justify-between font-mono text-[0.6875rem]">
+                <span>{pts(-extent)}</span>
+                <span className="absolute -translate-x-1/2" style={{ left: at(0) }}>0</span>
+                <span>{pts(extent)}</span>
+              </div>
+            </th>
+            <th scope="col" className="py-1 text-right font-normal">Difference</th>
+            <th scope="col" className="py-1 pl-4 text-left font-normal">What it shows</th>
+          </tr>
+        </thead>
         <tbody className="divide-y divide-rule">
           {comparisons.map((c) => (
             <tr key={`${c.a}-${c.b}`} data-verdict={c.verdict}>
-              <th scope="row" className="w-[30%] py-2 pr-3 text-left font-normal">{ARM_LABEL[c.b].name} <span className="text-muted">vs</span> {ARM_LABEL[c.a].name}</th>
-              <td className="py-2 pr-3">
+              <th scope="row" className="w-[26%] py-2 pr-3 text-left font-normal">{ARM_LABEL[c.b].name} <span className="text-muted">vs</span> {ARM_LABEL[c.a].name}</th>
+              <td className="w-[30%] min-w-[10rem] py-2 pr-3">
                 <div className="relative h-5" role="img" aria-label={`${pts(c.diff)}, 95% range ${pts(c.range[0])} to ${pts(c.range[1])}`} title={`${pts(c.diff)} (95% range ${pts(c.range[0])} to ${pts(c.range[1])}, p = ${c.p.toFixed(3)})`}>
                   {noiseFloor && <div className="absolute inset-y-0 bg-rule/60" style={{ left: at(noiseFloor.range[0]), right: `calc(100% - ${at(noiseFloor.range[1])})` }} />}
+                  <div className="absolute inset-x-0 top-1/2 h-px bg-rule" />
                   <div className="absolute inset-y-0 w-px bg-muted" style={{ left: at(0) }} />
-                  <div className="absolute top-1/2 h-0.5 -translate-y-1/2 rounded-full bg-ink" style={{ left: at(c.range[0]), right: `calc(100% - ${at(c.range[1])})` }} />
+                  <div className="absolute top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-ink/45" style={{ left: at(c.range[0]), right: `calc(100% - ${at(c.range[1])})` }} />
                   <div className="absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink ring-2 ring-paper" style={{ left: at(c.diff) }} />
                 </div>
               </td>
-              <td className="py-2 text-right font-mono">{pts(c.diff)}</td>
-              <td className="py-2 pl-3">{verdict(c)}</td>
+              <td className="whitespace-nowrap py-2 text-right font-mono">{pts(c.diff)}<span className="block text-xs text-muted">{pts(c.range[0])} to {pts(c.range[1])}</span></td>
+              <td className="py-2 pl-4 text-muted">{verdict(c)}</td>
             </tr>
           ))}
         </tbody>
       </table>
       <p className="text-xs text-muted">
-        Left of the line: the second way found fewer. {noiseFloor && <>Shaded: how far the same way of searching moves when simply run twice ({pts(noiseFloor.diff)}, range {pts(noiseFloor.range[0])} to {pts(noiseFloor.range[1])}). </>}
-        “Cannot tell apart” is a result: the range includes no difference, so these questions cannot show one.
+        Each bar is a 95% range; the dot is the difference measured. Left of zero: the second way found fewer. {noiseFloor && <>Shaded: how far the same way of searching moves when simply run twice ({pts(noiseFloor.diff)}, range {pts(noiseFloor.range[0])} to {pts(noiseFloor.range[1])}). </>}
+        A range that crosses zero is a result: these questions cannot show a difference, though there may be one.
       </p>
     </div>
   );
@@ -215,7 +230,7 @@ export function EvalsReport({ site, runFiles = null }: { site: EvalsSite; runFil
   return (
     <article className="space-y-10">
       {site.placeholder && (
-        <p role="note" className="rounded border border-warn bg-warn-soft p-3 text-sm">
+        <p role="note" className="card p-3 text-sm">
           {anyMeasured(site)
             ? <><strong>Evaluation in progress.</strong> The sections with numbers come from real runs; the rest say “not measured yet” until their run is done.</>
             : <><strong>No evaluation has run yet.</strong> This page shows the layout and what will be measured; every result below reads “not measured yet” until a real run writes it.</>}
@@ -233,8 +248,9 @@ export function EvalsReport({ site, runFiles = null }: { site: EvalsSite; runFil
 
       <section aria-labelledby="retrieval" className="space-y-5">
         <SectionHead id="retrieval" provisional={site.provisional?.retrieval} title="Does it find the studies that matter?">
-          Four ways of searching, run on the same questions. The question is whether aiming the extra searches at studies the sources
-          name finds more than the same number of extra searches that are not aimed.
+          Four ways of searching in the product's design, run on the same questions, and a model loop measured beside them for
+          comparison. The question is whether aiming the extra searches at studies the sources name finds more than the same
+          number of extra searches that are not aimed.
         </SectionHead>
         {retrieval ? (
           <>
@@ -272,14 +288,14 @@ export function EvalsReport({ site, runFiles = null }: { site: EvalsSite; runFil
         <SectionHead id="harness" provisional={site.provisional?.harness} title="Would an agent loop do better than a fixed pipeline?">
           The same questions through a fixed pipeline and through agent loops with one tool and with several, with a smaller and a larger model writing.
         </SectionHead>
-        {site.harness ? <HarnessSection harness={site.harness} /> : <NotMeasured what="Harness comparison" />}
+        {site.harness ? <HarnessSection harness={site.harness} pending={!!site.provisional?.harness} /> : <NotMeasured what="Harness comparison" />}
       </section>
 
       <section aria-labelledby="outside" className="space-y-5">
         <SectionHead id="outside" provisional={site.provisional?.outside} title="Against Valyu’s own research product">
           An outside reference point, not a contest: a different product built for a broader job.
         </SectionHead>
-        {site.outside ? <OutsideSection outside={site.outside} /> : <NotMeasured what="Outside comparison" />}
+        {site.outside ? <OutsideSection outside={site.outside} pending={!!site.provisional?.outside} /> : <NotMeasured what="Outside comparison" />}
       </section>
 
       <section aria-labelledby="review" className="space-y-3">
@@ -298,7 +314,7 @@ export function EvalsReport({ site, runFiles = null }: { site: EvalsSite; runFil
                   <td className="py-1.5 pr-3 font-mono text-xs">{r.fault.replaceAll('_', ' ')}</td>
                   <td className="py-1.5 pr-3">{r.expected}</td>
                   <td className="py-1.5 pr-3">{r.got ?? <span className="text-faint">{r.fired ? 'nothing recorded' : 'fault did not fire'}</span>}</td>
-                  <td className={`py-1.5 ${r.passed ? 'text-ok' : 'text-fail'}`}>{r.passed ? '✓ Passed' : '✗ Failed'}</td>
+                  <td className="py-1.5">{r.passed ? '✓ Passed' : <><span aria-hidden className="alert-dot" />Failed</>}</td>
                 </tr>
               ))}
             </tbody>

@@ -63,12 +63,6 @@ export function titlePrompt(question: string, studies: string[]): string {
   return JSON.stringify({ question, studies });
 }
 
-/** E15 (not kept): each named study also carries its main paper's expected title, which code sends to PubMed. */
-export const PLANNER_SYSTEM_STUDY_TITLES = PLANNER_SYSTEM_STUDIES.replace(
-  'Only what a search returns reaches the report.',
-  `For each, also give the title of its main published paper as you remember it, in the paper's own words (a database title search uses it); give an empty title if you do not know it. Only what a search returns reaches the report.`,
-);
-
 export function plannerPrompt(question: string, allowed: readonly SourceFamily[]): string {
   return JSON.stringify(
     {
@@ -94,7 +88,7 @@ function closed<T>(schema: T): T {
   return out as T;
 }
 
-export function plannerSchema(allowed: readonly SourceFamily[], studies = false, titles = false): Record<string, unknown> {
+export function plannerSchema(allowed: readonly SourceFamily[], studies = false): Record<string, unknown> {
   const schema = closed({
     type: 'object',
     properties: {
@@ -133,9 +127,7 @@ export function plannerSchema(allowed: readonly SourceFamily[], studies = false,
       expectedStudies: closed({
         type: 'array',
         maxItems: 5,
-        items: titles
-          ? { type: 'object', properties: { name: { type: 'string' }, query: { type: 'string' }, title: { type: 'string' } }, required: ['name', 'query', 'title'] }
-          : { type: 'object', properties: { name: { type: 'string' }, query: { type: 'string' } }, required: ['name', 'query'] },
+        items: { type: 'object', properties: { name: { type: 'string' }, query: { type: 'string' } }, required: ['name', 'query'] },
       }),
     },
     required: ['subQuestions', 'entities', 'expectedStudies'],
@@ -194,7 +186,6 @@ export const PROMPT_LAYOUT_VERSION = '1';
 export const PROMPT_HASHES = {
   planner: hash(PROMPT_LAYOUT_VERSION, PLANNER_SYSTEM, JSON.stringify(plannerSchema(['papers']))),
   plannerStudies: hash(PROMPT_LAYOUT_VERSION, PLANNER_SYSTEM_STUDIES, JSON.stringify(plannerSchema(['papers'], true))),
-  plannerStudyTitles: hash(PROMPT_LAYOUT_VERSION, PLANNER_SYSTEM_STUDY_TITLES, JSON.stringify(plannerSchema(['papers'], true, true))),
   gap: hash(PROMPT_LAYOUT_VERSION, GAP_SYSTEM, JSON.stringify(GAP_SCHEMA)),
   studyTitles: hash(PROMPT_LAYOUT_VERSION, TITLE_SYSTEM, JSON.stringify(TITLE_SCHEMA)),
   writer: hash(PROMPT_LAYOUT_VERSION, WRITER_SYSTEM, JSON.stringify(writerSchema(['P1']))),

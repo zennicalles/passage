@@ -2,7 +2,7 @@
 // the rendered report, every model call (prompt, answer, tokens incl. thinking, cost), every Valyu call, the ledger.
 //
 //   node --conditions=source scripts/real-run.ts <out folder> Q1 Q2 Q7 [--arm on|off|control] [--dry]
-//     [--harness fixed|loop-one|loop-family|loop-runner] [--families code] [--named] [--no-title-search] [--titles] [--writer sonnet]
+//     [--harness fixed|loop-one|loop-family|loop-runner] [--families code] [--named] [--no-title-search] [--writer sonnet]
 //     [--retrieval-only] [--label <text>]
 //
 // Identical Valyu requests (same query and options) are answered from <out folder>/valyu-cache-<date>.json when an
@@ -62,12 +62,11 @@ const flag = (name: string) => {
 const harness = (flag('--harness') ?? 'fixed') as Harness;
 const familiesArm = flag('--families') === 'code' ? 'code' : 'model';
 const named = args.includes('--named');
-const titles = args.includes('--titles');
 // E15c's title call and title searches come with --named unless switched off (as in the product).
-const titleSearch = named && !titles && !args.includes('--no-title-search');
+const titleSearch = named && !args.includes('--no-title-search');
 const writerArm = flag('--writer') === 'sonnet' ? 'sonnet' : 'haiku';
 const retrievalOnly = args.includes('--retrieval-only');
-const label = flag('--label') ?? [harness, familiesArm === 'code' ? 'fam-code' : '', named ? 'named' : '', titles ? 'titles' : '', writerArm === 'sonnet' ? 'sonnet' : '', retrievalOnly ? 'retrieval' : arm].filter(Boolean).join('-');
+const label = flag('--label') ?? [harness, familiesArm === 'code' ? 'fam-code' : '', named ? 'named' : '', writerArm === 'sonnet' ? 'sonnet' : '', retrievalOnly ? 'retrieval' : arm].filter(Boolean).join('-');
 const ids = args.slice(1).filter((a) => /^Q\d+$/.test(a));
 if (!['fixed', 'loop-one', 'loop-family', 'loop-runner'].includes(harness)) throw new Error(`unknown harness ${harness}`);
 if (!out || !ids.length || ids.some((id) => !TUNING_QUESTIONS[id])) {
@@ -250,7 +249,7 @@ await Promise.all(
         capUsd: writerArm === 'sonnet' ? 1 : CAP_USD,
         writerReserveUsd: retrievalOnly ? 0 : writerArm === 'sonnet' ? 0.6 : WRITER_RESERVE_USD,
         harness,
-        research: { families: familiesArm, namedStudies: named, studyTitles: titles, titleSearch },
+        research: { families: familiesArm, namedStudies: named, titleSearch },
         ...(converse ? { converse: loggedConverse(converse, modelCalls) } : {}),
         ...(sonnet ? { writer: logged(sonnet, modelCalls) } : {}),
       };
@@ -281,7 +280,7 @@ await Promise.all(
     line += ` | model $${modelUsd.toFixed(4)} (${modelCalls.length} calls; thinking tokens ${thinking}) | Valyu $${valyuUsd.toFixed(4)} (${valyuCalls.length} searches) | ${Math.round((Date.now() - started) / 1000)} s`;
     writeFileSync(join(dir, 'model-calls.json'), JSON.stringify(modelCalls, null, 2));
     writeFileSync(join(dir, 'valyu-calls.json'), JSON.stringify(valyuCalls, null, 2));
-    writeFileSync(join(dir, 'run.json'), JSON.stringify({ id, question: TUNING_QUESTIONS[id], arm, label, harness, families: familiesArm, namedStudies: named, studyTitles: titles, titleSearch, writer: writerArm, model: MODEL, promptHashes: PROMPT_HASHES, loopPromptHash: LOOP_PROMPT_HASH, capUsd: CAP_USD, summary: line }, null, 2));
+    writeFileSync(join(dir, 'run.json'), JSON.stringify({ id, question: TUNING_QUESTIONS[id], arm, label, harness, families: familiesArm, namedStudies: named, titleSearch, writer: writerArm, model: MODEL, promptHashes: PROMPT_HASHES, loopPromptHash: LOOP_PROMPT_HASH, capUsd: CAP_USD, summary: line }, null, 2));
     summary.push(`${line}\n  ${dir}`);
   }),
 );

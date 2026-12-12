@@ -14,6 +14,9 @@ const json = <T>(p: string) => JSON.parse(readFileSync(root(p), 'utf8')) as T;
 const jsonl = <T>(p: string) => readFileSync(root(p), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as T);
 
 export const SITE_FILE = 'site/evals.json';
+/** The one switch for the page's raw-file downloads: null while the repository is private; set it to the public
+ *  address of evals/runs (e.g. the repository's tree URL) and rebuild to turn the downloads on. */
+export const RUNS_URL: string | null = null;
 export const RETRIEVAL_RUN = 'heldout-1';
 export const ON_REPEATS = ['heldout-1', 'heldout-1-on-r2', 'heldout-1-on-r3'];
 /** Shown where a figure waits for the writer's final report shape, instead of "not measured yet". */
@@ -31,6 +34,7 @@ export function buildSite(): EvalsSite {
   const nHeld = retrieval.perQuestion.length;
 
   const dr = json<{ nReports: number; completed: number; foundReachable: number; expectedReachable: number; credits: number; medianSecs: number }>('runs/deepresearch-heldout-1/summary.json');
+  const drSecs = json<{ secs: number | null }[]>('runs/deepresearch-heldout-1/studies.json').map((s) => s.secs).filter((x): x is number => x !== null);
   const shape = json<{ reports: number; withTable: number; sources: number; sourcesWithExcerpt: number; sourcesWithDeepLink: number; sentences: number; sentencesUncited: number }>('runs/deepresearch-heldout-1/shape.json');
   const dep = json<{ summary: { tasks: number; outcomes: Record<string, number>; wallSecs: { median: number }; completedCostUsd: { mean: number; max: number } } }>('runs/deployed-run-1/scores.json').summary;
   const drUsd = dr.credits * 10 / 1600 / dr.nReports;
@@ -39,7 +43,7 @@ export function buildSite(): EvalsSite {
   const outside: EvalsSite['outside'] = {
     product: 'Valyu DeepResearch (fast mode)', nQuestions: dr.nReports, notLikeForLike: true,
     ours: { label: 'Our pipeline, named-study search on', scores: { ...none, studiesFound: rate(on.found, on.total), meanCostUsd: null, meanSecs: null, failed: { k: 0, n: nHeld } } },
-    theirs: { label: 'Valyu DeepResearch, fast mode, one run', scores: { ...none, studiesFound: rate(dr.foundReachable, dr.expectedReachable), meanCostUsd: round(drUsd), meanSecs: null, failed: { k: dr.nReports - dr.completed, n: dr.nReports } } },
+    theirs: { label: 'Valyu DeepResearch, fast mode, one run', scores: { ...none, studiesFound: rate(dr.foundReachable, dr.expectedReachable), meanCostUsd: round(drUsd), meanSecs: Math.round(drSecs.reduce((a, b) => a + b, 0) / drSecs.length), failed: { k: dr.nReports - dr.completed, n: dr.nReports } } },
     // Their stronger rows first, then ours; each says whether it is measured the same way for both.
     metrics: [
       { name: 'Report form', sameMethod: false, comparison: null,
@@ -78,7 +82,7 @@ export function buildSite(): EvalsSite {
   const base = {
     placeholder: false,
     runId: run.runId, commit: run.commit, ranAt: run.startedAt,
-    runsUrl: null,
+    runsUrl: RUNS_URL,
     rerun: 'cd evals && node --conditions=source src/claims.ts && node --conditions=source src/site-build.ts',
     retrieval,
     rubric: null,

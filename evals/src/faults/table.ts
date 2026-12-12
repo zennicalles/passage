@@ -1,4 +1,4 @@
-// The 19 fault rows of CONTRACT.md Part 0 (C8), plus row 20 (CONTRACT.md Part 0, C8): one fault each, one expected StopReason each.
+// The injected faults, each with the one outcome (stop reason, or "complete" / "no_evidence") the task must end in.
 // `layer` says where a row can be produced: 'pipeline' rows run through the in-memory pipeline with the real Valyu
 // client against the fake Valyu server; 'worker' rows need the worker handler (queue delivery, lease, kill, clock).
 import type { StopReason } from '@research-service/shared';
@@ -24,13 +24,13 @@ export const FAULT_ROWS: readonly FaultRow[] = [
   { row: 16, fault: 'maxSteps reached with passages held', expected: 'complete_partial', layer: 'pipeline' },
   { row: 17, fault: 'maxSteps reached with no passages', expected: 'step_limit', layer: 'pipeline' },
   { row: 18, fault: 'the runtime cap passes', expected: 'timeout', layer: 'worker' },
-  // Item 22 (13 Dec): an honest empty answer is a completed task with the code-written "nothing found" report.
+  // An honest empty answer is a completed task with the code-written "nothing found" report, not a failure.
   { row: 19, fault: 'every search comes back empty', expected: 'no_evidence', layer: 'pipeline' },
-  // Added 12 Dec with the model_refused stop reason (CONTRACT Part 0 item 17).
+  // The model's refusal is its own stop reason, so the page can say why no report was written.
   { row: 20, fault: 'the model declines to answer (refusal)', expected: 'model_refused', layer: 'pipeline' },
-  // Added 12 Dec with simulateFailure 'worker_crash' (CONTRACT Part 0 item 19): the process dies mid-task.
+  // simulateFailure 'worker_crash': the process dies mid-task; a second lease must finish it and count the lost call.
   { row: 21, fault: 'the worker process dies with a paid call in flight', expected: 'complete', layer: 'worker' },
-  // Item 22: nothing kept and a search failed is not "nothing found": the failure may have hidden the evidence.
+  // Nothing kept and a search failed is not "nothing found": the failure may have hidden the evidence.
   { row: 22, fault: 'one search fails and every other comes back empty', expected: 'provider_error', layer: 'pipeline' },
 ];
 

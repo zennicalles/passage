@@ -1,6 +1,7 @@
 // The public API. Every route but /health needs `Authorization: Bearer <key>`. POST /tasks only writes the task and
 // queues it: the research runs in the worker, so the request returns at once.
 import { Hono, type Context } from 'hono';
+import { bodyLimit } from 'hono/body-limit';
 import { routePath } from 'hono/route';
 import { CreateTaskRequest, ListTasksQuery, type ErrorBody, type ErrorCode } from '@research-service/shared';
 import { addHealth } from '../health.ts';
@@ -67,9 +68,9 @@ export function createApiApp(deps: ApiDeps): Hono<Vars> {
     await next();
   }
 
-  app.post('/tasks', async (c) => {
-    const length = Number(c.req.header('Content-Length') ?? 0);
-    if (length > MAX_BODY_BYTES) return fail(c, 400, 'validation_failed', 'The request body is too large.');
+  // Counts the bytes as they arrive, so a chunked body with no Content-Length is cut off at the limit too.
+  const tooLarge = bodyLimit({ maxSize: MAX_BODY_BYTES, onError: (c) => fail(c, 400, 'validation_failed', 'The request body is too large.') });
+  app.post('/tasks', tooLarge, async (c) => {
     let json: unknown;
     try {
       json = await c.req.json();

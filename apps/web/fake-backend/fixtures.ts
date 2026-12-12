@@ -142,7 +142,7 @@ export const SOURCES: Source[] = [
   },
 ];
 
-// Contract item 20a: the tier is set by code from the card's kind and trialNctId; the fake applies the same rule.
+// The tier is set by code from the card's kind and trialNctId; the fake applies the same rule.
 const TIER_OF_KIND = { trial: 'registry_record', paper: 'journal_paper', preprint: 'preprint', drug_label: 'drug_label',
   patent: 'patent', other: 'compound_record', web: 'web' } as const;
 for (const source of SOURCES) {
@@ -175,7 +175,7 @@ ${SOURCES.filter((s) => s.id !== 'S8').map((s) => `${s.id}. [${s.title}](${s.url
 export const REPORT: NonNullable<TaskView['report']> = {
   markdown: REPORT_MARKDOWN,
   citationCheck: { cited: 10, resolved: 10 },
-  // Contract item 20b and c: what the system set out to find, and how recent the evidence is.
+  // What the system set out to find, and how recent the evidence is.
   namedStudies: [
     { name: 'TRIAL-X', origin: 'follow_up', namedIn: ['P2', 'P11'], status: 'found_cited', searchIds: ['search-2-01'], sourceIds: ['S3'] },
     { name: 'DOSE-X', origin: 'plan', namedIn: [], status: 'found_cited', searchIds: ['search-1-01'], sourceIds: ['S9'] },

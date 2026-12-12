@@ -1,5 +1,5 @@
 /* eslint-disable no-console -- a command-line script: its printed lines are question ids, arms, counts and costs */
-// The before/after of CONTRACT item 21, run on a question list through the retrieval arms (arms.ts), each arm whole.
+// The before/after of named-study search, run on a question list through the retrieval arms (arms.ts), each arm whole.
 //   node --conditions=source --env-file=<.env> src/run/arms-run.ts --run <runId> --questions heldout|dev|q01,q02 [--arms off,on,control,loop] [--repeat 1] --paid
 //   node --conditions=source src/run/arms-run.ts --run <runId> --fake        $0 dry run: the research package's saved Q2 responses, a scripted model
 // Writes the run folder (run-folder.ts): questions/<id>.r<n>.json, run.json, and per arm the full retrieval ledger in
@@ -24,7 +24,7 @@ import { openRun, readRepeats } from './run-folder.ts';
 export const CAPS_USD = { valyu: 5, model: 15 };
 const RUNS = fileURLToPath(new URL('../../runs/', import.meta.url));
 
-/** Item 21's proof rules per arm (gate.ts rule 3). */
+/** Each arm's proof rules: what its requests must show (gate.ts rule 3). */
 export const ARM_SPECS: Record<string, ArmSpec> = {
   off: { id: 'off', namedSearch: false, extraSearches: false },
   on: { id: 'on', namedSearch: true, perArm: true },

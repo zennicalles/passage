@@ -11,13 +11,28 @@ const MIN_PASSAGE_SIGNAL = 20;
  * "aged >= 40"): passages are shown as plain text. A backslash before a letter (LaTeX such as \\alpha) stays.
  */
 export function cleanText(text: string): string {
-  return text
+  return dropCaptions(text)
     .replace(/\\([\\`*_{}[\]()#+\-.!<>|~])/g, '$1')
     .replace(/\r\n?/g, '\n')
     .replace(/[ \t\f\v\u00a0]+/g, ' ')
     .replace(/ *\n */g, '\n')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
+}
+
+const AGENCY = String.raw`(?:Alamy(?: Stock Photo)?|Getty Images|Shutterstock|iStock(?:photo)?|Science Photo Library|Reuters|AP Photo|AFP|EPA|Wikimedia Commons|Stock Photo)`;
+/** "Credit: Rokas Tenys / Alamy Stock Photo" inside running text: a credit that ends in a picture agency's name. */
+const INLINE_CREDIT = new RegExp(String.raw`(?:(?:Image|Photo|Picture) )?Credits?:\s[^\n]{0,120}?${AGENCY}\.?\s*`, 'gi');
+/** A line of its own that only labels a picture: "Image: …", "Photograph: …", "Credit: …", "Caption: …". */
+const CAPTION_LINE = /^[ \t]*(?:Image|Photograph|Photo|Picture|Credit|Credits|Caption|Illustration)s?:[^\n]{0,200}$\n?/gim;
+
+/**
+ * Picture captions and photo credits on crawled pages ("Credit: … / Alamy Stock Photo") are dropped before passages
+ * are cut, so the writer, the citation check and the reader all see the same text without them.
+ */
+export function dropCaptions(text: string): string {
+  // Inline credits first, so a line that starts with a credit and goes on with real text keeps the text.
+  return text.replace(INLINE_CREDIT, '').replace(CAPTION_LINE, '');
 }
 
 /** Cut a text at a character limit, backing off to the last space so no word is split. */

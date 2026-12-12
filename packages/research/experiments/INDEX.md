@@ -36,7 +36,7 @@ trial account). Run 0 below used Gemini (`gemini-3.8-flash`), which is no longer
 | gap check | `3584440018f1` | run 1 |
 | writer | `e7bf480b9140` | fc42e1a: numbers in plain form, blogs shown last. Not yet measured; first used in E10 and E11 |
 | planner naming studies | `85191645b0ff` | E12 arm |
-| planner naming studies with paper titles | `a6ac7aa2d664` | E15 arm (not kept) |
+| planner naming studies with paper titles | `a6ac7aa2d664` | E15 arm (not kept; option removed 13 Dec, with a test that the default search list did not change) |
 | named studies' paper titles, separate call | `6c7e8a0a7470` | E15c (measured as `TITLE_SYSTEM` in `runs/e15b/replay.ts`, same text and schema); product from 12 Dec |
 | named patents by title | `f9d184f2586a` | E16 arm (not kept; code in 12c798b, removed after) |
 | query variants | `3c0d6de70a5b` | E19 arm (not kept; code in a379a92, removed after) |
@@ -106,7 +106,7 @@ surfaces.
   a closer estimate put the first design near $1.90; a planned trials search at 9 results costs $0.045.)
 
 **E19. Two wordings per planned search, for steadier repeats (rule fixed 13 Dec, before any run).** A setting of
-the base plan, not a new technique (item 21 is untouched). The case: the same question holds a key record on one run
+the base plan, not a new technique (the named-study search is untouched). The case: the same question holds a key record on one run
 and loses it on the next, because the plan words its searches differently. Measured first, at $0, on E10 arm A's 3
 repeats of the 10 tuning questions with key records: 10 of the 58 (record, pair of repeats) cases where a record
 was held in either repeat were held in only one (17%). The unstable records came from PubMed (Q4, Q9 twice, Q11)
@@ -126,6 +126,22 @@ another.
   fall, and no question's worst repeat falls. Otherwise retrieval tuning stops here, and the write-up states
   run-to-run variance as the main remaining weakness with its size.
 - Budget: up to $1.50 Valyu (the script stops starting runs past $1.45).
+
+**E17b. The trial's main paper read in full (rule fixed 13 Dec, before any fetch).** E17's measure on the writing
+side (W5b): all 36 added passages reached the writer, it cited 1, and trial result cells citing the trial's own
+source fell from 65% to 56%. Not kept. The papers read were the wrong ones: in the E10 runs the paper linked to a
+trial was a secondary analysis, and the trials' main papers were not held at all (checked by title: Q2 held 0 or 1
+of 4, Q7 1 of 2). Since E15c the product searches each named study's main paper by title, and the current-product
+runs hold them (runs/pin: Q2 DAPA-HF, DELIVER and EMPEROR-Preserved; Q7 FOURIER and ODYSSEY OUTCOMES, each a PubMed
+paper). So E17b reads the right paper:
+- Which paper: a held PubMed paper whose title matches a named study's expected title from the title call
+  (`sameTitle`, the rule the named-study trail already uses), at most 3 per task, in the order the studies were named.
+- Passages: as E17 (abstract and Results paragraphs, 600 to 1,000 characters, at most 6 a paper, numbers first,
+  kept in paper order, new ids after the existing ones; only kept passages stored).
+- Data: the two current-product full runs, runs/pin Q2-on-r1 and Q7-on-r1. Two runs make this a check, not a
+  measure: if the writing side's measure (its rule, written before it runs) shows no gain, E17 is closed; if it
+  shows a gain, a larger test needs new runs, and only that test could add it to the product.
+- Budget: under $0.02 Valyu.
 
 Ordered cheapest first. Each gates the next where it says so. Every model experiment runs on the saved evidence
 for the 11 ($0 Valyu) unless it says otherwise. The model is Claude Haiku 5.5; thinking effort is set per step in E7; no other
@@ -210,9 +226,9 @@ characters) on Q1, Q2 and Q7. By a rough pattern, about 1 in 7 of them are autho
 
 **E8. Are the cost estimates safe?** Free, from the logged calls.
 - Measure: real input tokens against characters, and output plus thinking tokens against the output limit.
-- Verdict: the estimate holds, or the corrected figure goes to the engine.
+- Verdict: the estimate holds, or the corrected figure goes into the model client's token bound.
 
-**E9. How often is a "linked trial" tie right?** (CONTRACT item 13: `trialNctId` links a paper, preprint or web source
+**E9. How often is a "linked trial" tie right?** (`trialNctId` links a paper, preprint or web source
 to a trial when the source's own text holds exactly one registration statement.)
 - Input: every non-trial source that mentions an NCT number, in the evidence saved for the 11 questions (task 4)
   plus the earlier saved responses. $0 Valyu.
@@ -241,7 +257,7 @@ execution, our own agent loop or someone else's agent: which works best?)
     The best of B and C also runs once on the Anthropic SDK's tool runner (C-runner), same tools, prompt and
     model, to show whether a ready-made loop changes anything. The runner makes its calls itself, so the cap can
     only be checked between turns, not reserved before each call: it can win the table, but it can only go live
-    if it meets engine's crash-safety list.
+    if it meets the worker's crash-safety rules (each call reserved and recorded before it runs).
   - Outside arm: Valyu's own DeepResearch, run by evals only, scored the same way. It never writes our reports.
   - Not built, D (a loop that can run code over the results): our evidence is passages of text, not data tables;
     any arithmetic a report needs is already checked in code, and computed pooled figures would be new numbers no
@@ -328,6 +344,25 @@ two paragraphs later; Q1's headline numbers are cited to an editorial and a comm
   addition, not an experiment.
 
 ## Finished
+
+### E17 and E17b: the trial's own paper read in full through Valyu Contents (13 Dec). Verdict: NOT KEPT, closed
+
+Rules in "Planned" (E17, E17b). Scripts in `runs/e17/`. Only the kept passages were stored; full texts never.
+- Price: $0.00125 for each paper read from Valyu's PubMed index. Publisher pages failed (an NEJM page and a doi.org
+  link), and failed reads are free.
+- E17, on 12 E10 runs: 13 papers read, only 5 came back as full text, and the paper linked to a trial was usually
+  a secondary analysis. Measured on the writing side (its W5b): all 36 added passages reached the writer, it
+  cited 1, and trial result cells citing the trial's own source fell from 65% to 56% (its rule asked for +15).
+  Not kept.
+- E17b, the main papers on the 2 current-product runs: 6 papers chosen, and all 6 came back as the abstract only
+  (1,800 to 3,100 characters), which the sources already held. So nothing was added. The full text of these
+  journal papers is not available through Contents.
+- Seen on the way: the title match (`sameTitle`, 70% of the longer title words) took DAPA-HF's expected title
+  ("Dapagliflozin in Patients with Heart Failure and Reduced Ejection Fraction") as matching DELIVER's paper, and
+  EMPEROR-Preserved's as matching DAPA-HF's. Trial titles in one field share most of their words. The named-study
+  trail uses the same match, so on such questions a study can be marked found by a sibling trial's paper. Noted,
+  not fixed.
+- Cost: Valyu $0.025 in all (price check, E17 and E17b).
 
 ### E19: two wordings per planned search (13 Dec). Verdict: NOT KEPT; retrieval tuning stops here
 
@@ -673,8 +708,8 @@ Retrieval only, 11 questions × 2 arms × 2 repeats, real Valyu. Code at 4982201
   outside it were.
   1. **Every PubMed search was refused by Valyu:** "Insufficient max_price. Search requires max_price >= 1.88 for
      your query". The client sent 1.57 for 5 PubMed results, priced as 5 × $0.0003125 × 1,000, but Valyu wants the
-     price of 6. Web and trial searches went through. The client now prices one extra result (fixed in the engine
-     at b06fe8f). A free probe grid (every call sent max_price 0.01, so each one is refused and names its minimum)
+     price of 6. Web and trial searches went through. The client now prices one extra result (fixed in the
+     Valyu client at b06fe8f). A free probe grid (every call sent max_price 0.01, so each one is refused and names its minimum)
      measures the exact rule.
   2. **Gemini on Vertex refused some calls:** HTTP 403 "Access requires an eligible paid billing account in a
      supported region, subject to our terms and policies." Calls in the same minute succeeded or failed with no

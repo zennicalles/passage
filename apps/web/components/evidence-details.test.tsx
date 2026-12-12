@@ -1,4 +1,5 @@
-// Contract item 20: tier, named studies, newest evidence and trial flags are shown when present and absent when not.
+// The evidence details beside a report: tier, named studies, newest evidence, trial flags and the code checks are
+// shown when present and absent when not.
 import { renderToStaticMarkup } from 'react-dom/server';
 import { TaskView } from '@research-service/shared';
 import { describe, expect, it } from 'vitest';
@@ -6,14 +7,14 @@ import pcsk9 from '../fake-backend/examples/pcsk9.json';
 import { REPORT, SEARCHES, SOURCES } from '../fake-backend/fixtures';
 import type { Source } from '@/lib/contract';
 import { tierLabel } from '@/lib/evidence';
-import { CodeChecks } from './CodeChecks';
+import { CodeChecks, codeCheckSummary } from './CodeChecks';
 import { NamedStudies } from './NamedStudies';
 
 const real = TaskView.parse(pcsk9);
 const text = (el: React.ReactElement) => renderToStaticMarkup(el).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 const withFake = { ...real, sources: SOURCES, report: REPORT, progress: { ...real.progress, searches: SEARCHES } } as TaskView;
 
-describe('contract item 20 on the page', () => {
+describe('evidence details on the page', () => {
   it('names the tier in words, never claiming a linked paper is the trial\'s own', () => {
     const base = { id: 'S1', title: 't', url: 'https://x.org', source: 's', passages: [] };
     expect(tierLabel({ ...base, tier: 'trial_linked_paper', trialNctId: 'NCT01234567', card: { kind: 'paper' } } as unknown as Source)).toBe('Paper linked to NCT01234567');
@@ -45,12 +46,23 @@ describe('contract item 20 on the page', () => {
   });
 });
 
-describe('contract item 23: the writer fallback', () => {
+describe('the writer fallback', () => {
   it('says so in Checked by code only when the report was rewritten short', () => {
     const real = TaskView.parse(pcsk9);
     const plain = renderToStaticMarkup(<CodeChecks report={real.report!} onPassage={() => {}} />);
     expect(plain).not.toContain('data-writer-fallback');
     const short = renderToStaticMarkup(<CodeChecks report={{ ...real.report!, writerFallback: 'effort_low' }} onPassage={() => {}} />);
     expect(short).toContain('a shorter rewrite written with less reasoning time');
+  });
+});
+
+describe('the one-line result of the code checks, shown on its fold', () => {
+  it('says all is well only when nothing is flagged, and names each kind of flag otherwise', () => {
+    const real = TaskView.parse(pcsk9).report!;
+    const clean = { ...real, numbersNotFound: [], trialFlags: [], citationCheck: { cited: 12, resolved: 12 } };
+    expect(codeCheckSummary(clean)).toEqual({ ok: true, text: 'All 12 citations point to a stored passage, and every number appears in a passage it cites' });
+    const flagged = codeCheckSummary({ ...clean, citationCheck: { cited: 12, resolved: 11 }, numbersNotFound: [{ sentence: 's', sentenceIndex: 0, number: '3.8%', passageIds: ['P1'] }] });
+    expect(flagged.ok).toBe(false);
+    expect(flagged.text).toBe('1 citation points to no stored passage; 1 number not found in the cited passage');
   });
 });

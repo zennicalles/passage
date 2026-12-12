@@ -13,7 +13,7 @@ export default async function TaskPage({ params }: { params: Promise<{ id: strin
   if (result.kind === 'error' && result.status === 404) notFound();
   if (result.kind !== 'ok') {
     const message = result.kind === 'error' ? result.body.error.message : 'Unexpected response.';
-    return <p role="alert" className="rounded border border-fail bg-fail-soft p-4 text-fail">Could not load this task: {message}</p>;
+    return <p role="alert" className="card p-4 text-ink"><span aria-hidden className="alert-dot" />Could not load this task: {message}</p>;
   }
   return <TaskLive key={result.body.id} initial={result.body} />;
 }

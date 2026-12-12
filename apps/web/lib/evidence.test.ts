@@ -45,3 +45,11 @@ describe('passage text for reading', () => {
     expect(shortAuthors(['recoverytrial@ndph.ox.ac.uk', 'Wei Shen Lim'])).toBe('Wei Shen Lim');
   });
 });
+
+describe('identifiers given only inside the citation string', () => {
+  it('links the DOI Valyu ran on to the end of its citation', async () => {
+    const { identifierLinks: links } = await import('./evidence');
+    const card = { kind: 'paper', citation: 'Kow et al. (2023). Intermediate- to high-dose dexamethasone. https://doi.org/10.1007/s10787-023-01251-8' } as Parameters<typeof links>[0];
+    expect(links(card)).toEqual([{ label: 'DOI 10.1007/s10787-023-01251-8', url: 'https://doi.org/10.1007/s10787-023-01251-8' }]);
+  });
+});

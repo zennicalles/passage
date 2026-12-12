@@ -86,7 +86,7 @@ describe('fake backend', () => {
     expect(view.report).toBeUndefined();
   });
 
-  it('ends a simulated no_sources as "nothing found": completed, a code-written report, no search, no cost (item 22)', async () => {
+  it('ends a simulated no_sources as "nothing found": completed, a code-written report, no search, no cost', async () => {
     const { task } = await (await post({ question: 'Does drug X reduce outcome Y?', options: { simulateFailure: 'no_sources' } })).json();
     clock += 10 * TICK;
     const view = await (await get(`/tasks/${task.id}`)).json();

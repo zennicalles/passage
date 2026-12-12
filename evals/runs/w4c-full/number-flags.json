@@ -1,0 +1,162 @@
+{
+ "old": {
+  "reports": 10,
+  "flags": 9,
+  "sentencesFlagged": 9,
+  "foundIn": 0,
+  "name": 0,
+  "neither": 9,
+  "perQuestion": {
+   "Q1-A-r1": {
+    "flags": 0,
+    "sentences": 0,
+    "foundIn": 0,
+    "name": 0,
+    "neither": 0
+   },
+   "Q10-A-r1": {
+    "flags": 3,
+    "sentences": 3,
+    "foundIn": 0,
+    "name": 0,
+    "neither": 3
+   },
+   "Q11-A-r1": {
+    "flags": 3,
+    "sentences": 3,
+    "foundIn": 0,
+    "name": 0,
+    "neither": 3
+   },
+   "Q2-A-r1": {
+    "flags": 0,
+    "sentences": 0,
+    "foundIn": 0,
+    "name": 0,
+    "neither": 0
+   },
+   "Q3-A-r1": {
+    "flags": 0,
+    "sentences": 0,
+    "foundIn": 0,
+    "name": 0,
+    "neither": 0
+   },
+   "Q4-A-r1": {
+    "flags": 3,
+    "sentences": 3,
+    "foundIn": 0,
+    "name": 0,
+    "neither": 3
+   },
+   "Q5-A-r1": {
+    "flags": 0,
+    "sentences": 0,
+    "foundIn": 0,
+    "name": 0,
+    "neither": 0
+   },
+   "Q7-A-r1": {
+    "flags": 0,
+    "sentences": 0,
+    "foundIn": 0,
+    "name": 0,
+    "neither": 0
+   },
+   "Q8-A-r1": {
+    "flags": 0,
+    "sentences": 0,
+    "foundIn": 0,
+    "name": 0,
+    "neither": 0
+   },
+   "Q9-A-r1": {
+    "flags": 0,
+    "sentences": 0,
+    "foundIn": 0,
+    "name": 0,
+    "neither": 0
+   }
+  }
+ },
+ "new": {
+  "reports": 10,
+  "flags": 30,
+  "sentencesFlagged": 20,
+  "foundIn": 0,
+  "name": 0,
+  "neither": 30,
+  "perQuestion": {
+   "Q1-A-r1": {
+    "flags": 5,
+    "sentences": 2,
+    "foundIn": 0,
+    "name": 0,
+    "neither": 5
+   },
+   "Q10-A-r1": {
+    "flags": 1,
+    "sentences": 1,
+    "foundIn": 0,
+    "name": 0,
+    "neither": 1
+   },
+   "Q11-A-r1": {
+    "flags": 2,
+    "sentences": 2,
+    "foundIn": 0,
+    "name": 0,
+    "neither": 2
+   },
+   "Q2-A-r1": {
+    "flags": 5,
+    "sentences": 5,
+    "foundIn": 0,
+    "name": 0,
+    "neither": 5
+   },
+   "Q3-A-r1": {
+    "flags": 1,
+    "sentences": 1,
+    "foundIn": 0,
+    "name": 0,
+    "neither": 1
+   },
+   "Q4-A-r1": {
+    "flags": 1,
+    "sentences": 1,
+    "foundIn": 0,
+    "name": 0,
+    "neither": 1
+   },
+   "Q5-A-r1": {
+    "flags": 15,
+    "sentences": 8,
+    "foundIn": 0,
+    "name": 0,
+    "neither": 15
+   },
+   "Q7-A-r1": {
+    "flags": 0,
+    "sentences": 0,
+    "foundIn": 0,
+    "name": 0,
+    "neither": 0
+   },
+   "Q8-A-r1": {
+    "flags": 0,
+    "sentences": 0,
+    "foundIn": 0,
+    "name": 0,
+    "neither": 0
+   },
+   "Q9-A-r1": {
+    "flags": 0,
+    "sentences": 0,
+    "foundIn": 0,
+    "name": 0,
+    "neither": 0
+   }
+  }
+ }
+}

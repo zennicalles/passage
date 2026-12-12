@@ -1,4 +1,4 @@
-// Where runStep keeps each step and the task's budget. Two versions: in memory here (tests, evals, research's
+// Where runStep keeps each step and the task's budget. Two versions: in memory here (tests, evals, packages/research's
 // runRetrieval) and Firestore in the worker. Each method is one atomic change.
 import type { CostLine, FailureKind, SkipReason } from '@research-service/shared';
 import type { ProviderReceipt, StepMeter } from './metering.ts';

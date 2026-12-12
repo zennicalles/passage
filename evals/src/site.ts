@@ -6,7 +6,7 @@ import { z } from 'zod';
 export const Range = z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]);
 const Rate = z.object({ k: z.number().int(), n: z.number().int(), rate: z.number().min(0).max(1), range: Range });
 
-// Each arm runs whole (CONTRACT item 21). baseline = one plain search of the question as typed (10 results).
+// Each arm runs whole. baseline = one plain search of the question as typed (10 results).
 // off = our pipeline with named-study search switched off. on = named-study search on: the planner's names and the
 // follow-up step's are searched by name. control = switched off, with the same number of extra searches worded as
 // ordinary queries.
@@ -68,7 +68,7 @@ export const EvalsSite = z.object({
     comparisons: z.array(Comparison),
     perQuestion: z.array(QuestionRow),
     foundOnlyByFollowUp: z.array(z.object({ question: z.string(), study: z.string(), searchedFor: z.string(), namedIn: z.string() })),
-    // Item 21's per-origin detail inside "on": of the expected studies "on" found, how many came in through a
+    // The per-origin detail inside "on": of the expected studies "on" found, how many came in through a
     // named-study search from the plan, from the follow-up step, or only through ordinary searches.
     onOrigins: z.object({ found: z.number().int(), plan: z.number().int(), followUp: z.number().int(), onlyOrdinary: z.number().int() }).optional(),
   }).nullable(),

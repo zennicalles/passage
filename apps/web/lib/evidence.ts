@@ -28,7 +28,7 @@ export const KIND_LABEL: Record<CardKind, string> = {
 };
 
 /**
- * The tier code set (contract item 20a), in words. Nothing finer than the code knows: "paper linked to NCT…", never
+ * The tier code set, in words. Nothing finer than the code knows: "paper linked to NCT…", never
  * "the trial's own paper", because a linked paper is sometimes a commentary.
  */
 export function tierLabel(source: Source, short = false): string {
@@ -51,7 +51,9 @@ export function tierLabel(source: Source, short = false): string {
 export function identifierLinks(card: SourceCard): { label: string; url: string }[] {
   const links: { label: string; url: string }[] = [];
   if (card.kind === 'paper' || card.kind === 'preprint') {
-    if (card.doi) links.push({ label: `DOI ${card.doi.replace(/^https?:\/\/(dx\.)?doi\.org\//, '')}`, url: card.doi.startsWith('http') ? card.doi : `https://doi.org/${card.doi}` });
+    // Valyu often gives the DOI only at the end of its citation string; it is still the source's own identifier.
+    const doi = card.doi ?? card.citation?.match(/https?:\/\/doi\.org\/(10\.\S+?)[.,;]?$/)?.[1];
+    if (doi) links.push({ label: `DOI ${doi.replace(/^https?:\/\/(dx\.)?doi\.org\//, '')}`, url: doi.startsWith('http') ? doi : `https://doi.org/${doi}` });
     if (card.pmid) links.push({ label: `PubMed ${card.pmid}`, url: `https://pubmed.ncbi.nlm.nih.gov/${card.pmid}/` });
     if (card.pmcid) links.push({ label: card.pmcid, url: `https://pmc.ncbi.nlm.nih.gov/articles/${card.pmcid}/` });
   }

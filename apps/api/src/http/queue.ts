@@ -61,7 +61,8 @@ export function createCloudTasksQueue(config: CloudTasksConfig): TaskQueue {
     const body = {
       task: {
         name: `${config.queue}/tasks/${queueTaskName(taskId)}`,
-        // The worker may run a task for up to 15 minutes; Cloud Tasks waits that long before it counts a failure.
+        // One delivery may take up to the worker's 15-minute request limit (a task's own worker time is capped at
+        // 8 minutes, summed across deliveries); Cloud Tasks waits that long before it counts the delivery as failed.
         dispatchDeadline: '900s',
         httpRequest: {
           url: config.workerUrl,

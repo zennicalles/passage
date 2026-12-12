@@ -1,0 +1,140 @@
+{
+ "w4c-full/new": {
+  "rows": 42,
+  "total": {
+   "own": 5,
+   "trial_linked": 4,
+   "secondary": 31,
+   "nothing": 2
+  },
+  "trialRows": 12,
+  "trials": {
+   "own": 3,
+   "trial_linked": 4,
+   "secondary": 4,
+   "nothing": 1
+  },
+  "perQuestion": {
+   "Q1-A-r1": {
+    "own": 0,
+    "trial_linked": 2,
+    "secondary": 1,
+    "nothing": 0,
+    "trialRows": {
+     "own": 0,
+     "trial_linked": 2,
+     "secondary": 1,
+     "nothing": 0
+    }
+   },
+   "Q10-A-r1": {
+    "own": 0,
+    "trial_linked": 0,
+    "secondary": 3,
+    "nothing": 0,
+    "trialRows": {
+     "own": 0,
+     "trial_linked": 0,
+     "secondary": 0,
+     "nothing": 0
+    }
+   },
+   "Q11-A-r1": {
+    "own": 0,
+    "trial_linked": 0,
+    "secondary": 6,
+    "nothing": 0,
+    "trialRows": {
+     "own": 0,
+     "trial_linked": 0,
+     "secondary": 0,
+     "nothing": 0
+    }
+   },
+   "Q2-A-r1": {
+    "own": 1,
+    "trial_linked": 0,
+    "secondary": 2,
+    "nothing": 1,
+    "trialRows": {
+     "own": 1,
+     "trial_linked": 0,
+     "secondary": 1,
+     "nothing": 1
+    }
+   },
+   "Q3-A-r1": {
+    "own": 0,
+    "trial_linked": 0,
+    "secondary": 6,
+    "nothing": 0,
+    "trialRows": {
+     "own": 0,
+     "trial_linked": 0,
+     "secondary": 0,
+     "nothing": 0
+    }
+   },
+   "Q4-A-r1": {
+    "own": 2,
+    "trial_linked": 0,
+    "secondary": 4,
+    "nothing": 0,
+    "trialRows": {
+     "own": 0,
+     "trial_linked": 0,
+     "secondary": 0,
+     "nothing": 0
+    }
+   },
+   "Q5-A-r1": {
+    "own": 1,
+    "trial_linked": 1,
+    "secondary": 3,
+    "nothing": 0,
+    "trialRows": {
+     "own": 1,
+     "trial_linked": 1,
+     "secondary": 1,
+     "nothing": 0
+    }
+   },
+   "Q7-A-r1": {
+    "own": 1,
+    "trial_linked": 1,
+    "secondary": 4,
+    "nothing": 0,
+    "trialRows": {
+     "own": 1,
+     "trial_linked": 1,
+     "secondary": 1,
+     "nothing": 0
+    }
+   },
+   "Q8-A-r1": {
+    "own": 0,
+    "trial_linked": 0,
+    "secondary": 0,
+    "nothing": 0,
+    "trialRows": {
+     "own": 0,
+     "trial_linked": 0,
+     "secondary": 0,
+     "nothing": 0
+    }
+   },
+   "Q9-A-r1": {
+    "own": 0,
+    "trial_linked": 0,
+    "secondary": 2,
+    "nothing": 1,
+    "trialRows": {
+     "own": 0,
+     "trial_linked": 0,
+     "secondary": 0,
+     "nothing": 0
+    }
+   }
+  }
+ }
+}

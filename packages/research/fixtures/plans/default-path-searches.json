@@ -1,0 +1,396 @@
+{
+ "about": "Round-1 searches built from saved-plans.json by test-support/default-path.ts, recorded before the not-kept studyTitles option was removed (13 Dec 2026).",
+ "searches": {
+  "Q1": {
+   "off": [
+    "papers | SELECT trial semaglutide major adverse cardiovascular events obesity | valyu/valyu-pubmed",
+    "trials | semaglutide cardiovascular outcomes trial obesity without diabetes | valyu/valyu-clinical-trials",
+    "drug_labels | semaglutide Wegovy cardiovascular risk reduction indication label | valyu/valyu-drug-labels",
+    "web | semaglutide cardiovascular risk reduction obesity guideline recommendation | ",
+    "papers | semaglutide cardiovascular outcomes obesity without diabetes randomized trial | valyu/valyu-pubmed"
+   ],
+   "control": [
+    "papers | SELECT trial semaglutide major adverse cardiovascular events obesity | valyu/valyu-pubmed",
+    "trials | semaglutide cardiovascular outcomes trial obesity without diabetes | valyu/valyu-clinical-trials",
+    "drug_labels | semaglutide Wegovy cardiovascular risk reduction indication label | valyu/valyu-drug-labels",
+    "web | semaglutide cardiovascular risk reduction obesity guideline recommendation | ",
+    "papers | semaglutide cardiovascular outcomes obesity without diabetes randomized trial | valyu/valyu-pubmed",
+    "trials | Does semaglutide reduce major adverse cardiovascular events in people with obesity who do not have diabetes? | valyu/valyu-clinical-trials",
+    "papers | Does semaglutide reduce major adverse cardiovascular events in people with obesity who do not have diabetes? | valyu/valyu-pubmed",
+    "papers | What did the SELECT trial find for major adverse cardiovascular events with semaglutide in people with overweight or obesity and no diabetes? | valyu/valyu-pubmed"
+   ],
+   "on": [
+    "papers | SELECT trial semaglutide major adverse cardiovascular events obesity | valyu/valyu-pubmed",
+    "trials | semaglutide cardiovascular outcomes trial obesity without diabetes | valyu/valyu-clinical-trials",
+    "drug_labels | semaglutide Wegovy cardiovascular risk reduction indication label | valyu/valyu-drug-labels",
+    "web | semaglutide cardiovascular risk reduction obesity guideline recommendation | ",
+    "papers | semaglutide cardiovascular outcomes obesity without diabetes randomized trial | valyu/valyu-pubmed",
+    "trials | SELECT trial semaglutide cardiovascular events overweight obesity | valyu/valyu-clinical-trials",
+    "papers | SELECT trial semaglutide cardiovascular events overweight obesity | valyu/valyu-pubmed",
+    "papers | The main results paper of the SELECT study | valyu/valyu-pubmed"
+   ]
+  },
+  "Q2": {
+   "off": [
+    "papers | SGLT2 inhibitors heart failure hospitalisation cardiovascular death | valyu/valyu-pubmed",
+    "papers | SGLT2 inhibitors heart failure preserved ejection fraction outcomes trials | valyu/valyu-pubmed",
+    "trials | SGLT2 inhibitor heart failure phase 3 outcome trial | valyu/valyu-clinical-trials",
+    "papers | SGLT2 inhibitors heart failure reduced ejection fraction outcomes trials | valyu/valyu-pubmed",
+    "web | SGLT2 inhibitors heart failure hospitalisation cardiovascular death | "
+   ],
+   "control": [
+    "papers | SGLT2 inhibitors heart failure hospitalisation cardiovascular death | valyu/valyu-pubmed",
+    "papers | SGLT2 inhibitors heart failure preserved ejection fraction outcomes trials | valyu/valyu-pubmed",
+    "trials | SGLT2 inhibitor heart failure phase 3 outcome trial | valyu/valyu-clinical-trials",
+    "papers | SGLT2 inhibitors heart failure reduced ejection fraction outcomes trials | valyu/valyu-pubmed",
+    "web | SGLT2 inhibitors heart failure hospitalisation cardiovascular death | ",
+    "trials | What did the phase 3 trials of SGLT2 inhibitors in heart failure show for heart failure hospitalisation and cardiovascular death? | valyu/valyu-clinical-trials",
+    "papers | What did the phase 3 trials of SGLT2 inhibitors in heart failure show for heart failure hospitalisation and cardiovascular death? | valyu/valyu-pubmed",
+    "papers | What did SGLT2 inhibitor trials in heart failure with reduced ejection fraction show for heart failure hospitalisation and cardiovascular death? | valyu/valyu-pubmed",
+    "trials | What did SGLT2 inhibitor trials in heart failure with reduced ejection fraction show for heart failure hospitalisation and cardiovascular death? | valyu/valyu-clinical-trials",
+    "papers | What did SGLT2 inhibitor trials in heart failure with preserved ejection fraction show for the same outcomes? | valyu/valyu-pubmed",
+    "papers | Which phase 3 SGLT2 inhibitor heart failure outcome trials are registered, running or completed, and what outcomes do they measure? | valyu/valyu-pubmed",
+    "trials | What did SGLT2 inhibitor trials in heart failure with preserved ejection fraction show for the same outcomes? | valyu/valyu-clinical-trials",
+    "papers | What did the phase 3 trials of SGLT2 inhibitors in heart failure show for heart failure hospitalisation and cardiovascular death? | valyu/valyu-pubmed",
+    "papers | What did SGLT2 inhibitor trials in heart failure with reduced ejection fraction show for heart failure hospitalisation and cardiovascular death? | valyu/valyu-pubmed",
+    "trials | Which phase 3 SGLT2 inhibitor heart failure outcome trials are registered, running or completed, and what outcomes do they measure? | valyu/valyu-clinical-trials",
+    "papers | What did SGLT2 inhibitor trials in heart failure with preserved ejection fraction show for the same outcomes? | valyu/valyu-pubmed",
+    "papers | Which phase 3 SGLT2 inhibitor heart failure outcome trials are registered, running or completed, and what outcomes do they measure? | valyu/valyu-pubmed"
+   ],
+   "on": [
+    "papers | SGLT2 inhibitors heart failure hospitalisation cardiovascular death | valyu/valyu-pubmed",
+    "papers | SGLT2 inhibitors heart failure preserved ejection fraction outcomes trials | valyu/valyu-pubmed",
+    "trials | SGLT2 inhibitor heart failure phase 3 outcome trial | valyu/valyu-clinical-trials",
+    "papers | SGLT2 inhibitors heart failure reduced ejection fraction outcomes trials | valyu/valyu-pubmed",
+    "web | SGLT2 inhibitors heart failure hospitalisation cardiovascular death | ",
+    "trials | DAPA-HF dapagliflozin heart failure reduced ejection fraction | valyu/valyu-clinical-trials",
+    "papers | DAPA-HF dapagliflozin heart failure reduced ejection fraction | valyu/valyu-pubmed",
+    "papers | The main results paper of the DAPA-HF study | valyu/valyu-pubmed",
+    "trials | EMPEROR-Reduced empagliflozin heart failure reduced ejection fraction | valyu/valyu-clinical-trials",
+    "papers | EMPEROR-Reduced empagliflozin heart failure reduced ejection fraction | valyu/valyu-pubmed",
+    "papers | The main results paper of the EMPEROR-Reduced study | valyu/valyu-pubmed",
+    "trials | DELIVER dapagliflozin heart failure preserved ejection fraction | valyu/valyu-clinical-trials",
+    "papers | DELIVER dapagliflozin heart failure preserved ejection fraction | valyu/valyu-pubmed",
+    "papers | The main results paper of the DELIVER study | valyu/valyu-pubmed",
+    "trials | EMPEROR-Preserved empagliflozin heart failure preserved ejection fraction | valyu/valyu-clinical-trials",
+    "papers | EMPEROR-Preserved empagliflozin heart failure preserved ejection fraction | valyu/valyu-pubmed",
+    "papers | The main results paper of the EMPEROR-Preserved study | valyu/valyu-pubmed"
+   ]
+  },
+  "Q3": {
+   "off": [
+    "papers | perovskite solar cells operational stability degradation mechanisms review | valyu/valyu-pubmed",
+    "web | perovskite solar cell encapsulation damp heat operational lifetime | ",
+    "preprints | mixed halide perovskite light soaking ion migration stability | valyu/valyu-arxiv,valyu/valyu-biorxiv,valyu/valyu-medrxiv",
+    "web | ISOS stability testing protocols perovskite solar cells | ",
+    "papers | perovskite interface passivation operational stability extended lifetime | valyu/valyu-pubmed",
+    "trials | perovskite solar cells operational stability degradation mechanisms review | valyu/valyu-clinical-trials"
+   ],
+   "control": [
+    "papers | perovskite solar cells operational stability degradation mechanisms review | valyu/valyu-pubmed",
+    "web | perovskite solar cell encapsulation damp heat operational lifetime | ",
+    "preprints | mixed halide perovskite light soaking ion migration stability | valyu/valyu-arxiv,valyu/valyu-biorxiv,valyu/valyu-medrxiv",
+    "web | ISOS stability testing protocols perovskite solar cells | ",
+    "papers | perovskite interface passivation operational stability extended lifetime | valyu/valyu-pubmed",
+    "trials | perovskite solar cells operational stability degradation mechanisms review | valyu/valyu-clinical-trials",
+    "trials | What limits the operational stability of perovskite solar cells, and how far do encapsulation and other strategies extend their lifetime? | valyu/valyu-clinical-trials",
+    "papers | What limits the operational stability of perovskite solar cells, and how far do encapsulation and other strategies extend their lifetime? | valyu/valyu-pubmed",
+    "papers | What degradation mechanisms limit the operational stability of perovskite solar cells? | valyu/valyu-pubmed"
+   ],
+   "on": [
+    "papers | perovskite solar cells operational stability degradation mechanisms review | valyu/valyu-pubmed",
+    "web | perovskite solar cell encapsulation damp heat operational lifetime | ",
+    "preprints | mixed halide perovskite light soaking ion migration stability | valyu/valyu-arxiv,valyu/valyu-biorxiv,valyu/valyu-medrxiv",
+    "web | ISOS stability testing protocols perovskite solar cells | ",
+    "papers | perovskite interface passivation operational stability extended lifetime | valyu/valyu-pubmed",
+    "trials | perovskite solar cells operational stability degradation mechanisms review | valyu/valyu-clinical-trials",
+    "trials | Hoke et al. 2015 photoinduced halide segregation in mixed-halide perovskites trial | valyu/valyu-clinical-trials",
+    "papers | Hoke et al. 2015 photoinduced halide segregation in mixed-halide perovskites trial | valyu/valyu-pubmed",
+    "papers | The main results paper of the Hoke et al. 2015 photoinduced halide segregation in mixed-halide perovskites study | valyu/valyu-pubmed"
+   ]
+  },
+  "Q4": {
+   "off": [
+    "papers | sulfide solid electrolyte ionic conductivity Li10GeP2S12 Li6PS5Cl | valyu/valyu-pubmed",
+    "papers | sulfide electrolyte lithium metal interface stability reduction decomposition | valyu/valyu-pubmed",
+    "patents | sulfide solid electrolyte patent lithium ion conductivity composition | valyu/valyu-patents,valyu/valyu-patents-epo",
+    "preprints | recent sulfide solid electrolyte lithium metal compatibility preprint | valyu/valyu-arxiv,valyu/valyu-biorxiv,valyu/valyu-medrxiv",
+    "trials | sulfide solid electrolyte ionic conductivity Li10GeP2S12 Li6PS5Cl | valyu/valyu-clinical-trials",
+    "web | sulfide solid electrolyte ionic conductivity Li10GeP2S12 Li6PS5Cl | "
+   ],
+   "control": [
+    "papers | sulfide solid electrolyte ionic conductivity Li10GeP2S12 Li6PS5Cl | valyu/valyu-pubmed",
+    "papers | sulfide electrolyte lithium metal interface stability reduction decomposition | valyu/valyu-pubmed",
+    "patents | sulfide solid electrolyte patent lithium ion conductivity composition | valyu/valyu-patents,valyu/valyu-patents-epo",
+    "preprints | recent sulfide solid electrolyte lithium metal compatibility preprint | valyu/valyu-arxiv,valyu/valyu-biorxiv,valyu/valyu-medrxiv",
+    "trials | sulfide solid electrolyte ionic conductivity Li10GeP2S12 Li6PS5Cl | valyu/valyu-clinical-trials",
+    "web | sulfide solid electrolyte ionic conductivity Li10GeP2S12 Li6PS5Cl | ",
+    "trials | What do recent patents and papers report on sulfide solid-state electrolytes for lithium batteries, including ionic conductivity and stability against lithium metal? | valyu/valyu-clinical-trials",
+    "papers | What do recent patents and papers report on sulfide solid-state electrolytes for lithium batteries, including ionic conductivity and stability against lithium metal? | valyu/valyu-pubmed",
+    "papers | What ionic conductivities do published papers report for sulfide solid-state electrolytes such as Li10GeP2S12 and argyrodite Li6PS5Cl? | valyu/valyu-pubmed"
+   ],
+   "on": [
+    "papers | sulfide solid electrolyte ionic conductivity Li10GeP2S12 Li6PS5Cl | valyu/valyu-pubmed",
+    "papers | sulfide electrolyte lithium metal interface stability reduction decomposition | valyu/valyu-pubmed",
+    "patents | sulfide solid electrolyte patent lithium ion conductivity composition | valyu/valyu-patents,valyu/valyu-patents-epo",
+    "preprints | recent sulfide solid electrolyte lithium metal compatibility preprint | valyu/valyu-arxiv,valyu/valyu-biorxiv,valyu/valyu-medrxiv",
+    "trials | sulfide solid electrolyte ionic conductivity Li10GeP2S12 Li6PS5Cl | valyu/valyu-clinical-trials",
+    "web | sulfide solid electrolyte ionic conductivity Li10GeP2S12 Li6PS5Cl | ",
+    "trials | Kamaya et al. 2011 Nature Materials lithium superionic conductor trial | valyu/valyu-clinical-trials",
+    "papers | Kamaya et al. 2011 Nature Materials lithium superionic conductor trial | valyu/valyu-pubmed",
+    "papers | The main results paper of the Kamaya et al. 2011 Nature Materials lithium superionic conductor study | valyu/valyu-pubmed"
+   ]
+  },
+  "Q5": {
+   "off": [
+    "papers | retatrutide phase 3 weight loss results | valyu/valyu-pubmed",
+    "papers | retatrutide phase 3 adverse events safety discontinuation | valyu/valyu-pubmed",
+    "trials | retatrutide phase 3 TRIUMPH registered trials | valyu/valyu-clinical-trials",
+    "web | retatrutide phase 3 topline results primary publication | ",
+    "papers | retatrutide TRIUMPH trials body weight change | valyu/valyu-pubmed"
+   ],
+   "control": [
+    "papers | retatrutide phase 3 weight loss results | valyu/valyu-pubmed",
+    "papers | retatrutide phase 3 adverse events safety discontinuation | valyu/valyu-pubmed",
+    "trials | retatrutide phase 3 TRIUMPH registered trials | valyu/valyu-clinical-trials",
+    "web | retatrutide phase 3 topline results primary publication | ",
+    "papers | retatrutide TRIUMPH trials body weight change | valyu/valyu-pubmed",
+    "trials | What did the phase 3 trials of retatrutide show for weight loss and safety? | valyu/valyu-clinical-trials",
+    "papers | What did the phase 3 trials of retatrutide show for weight loss and safety? | valyu/valyu-pubmed",
+    "papers | How much weight loss did retatrutide produce in phase 3 trials? | valyu/valyu-pubmed",
+    "trials | How much weight loss did retatrutide produce in phase 3 trials? | valyu/valyu-clinical-trials",
+    "papers | What adverse events and discontinuations did retatrutide cause in phase 3 trials? | valyu/valyu-pubmed",
+    "papers | Which retatrutide phase 3 trials are registered, and what outcomes do they measure? | valyu/valyu-pubmed",
+    "trials | What adverse events and discontinuations did retatrutide cause in phase 3 trials? | valyu/valyu-clinical-trials",
+    "papers | What do primary publications or regulator statements report on retatrutide phase 3 topline results? | valyu/valyu-pubmed",
+    "papers | What did the phase 3 trials of retatrutide show for weight loss and safety? | valyu/valyu-pubmed"
+   ],
+   "on": [
+    "papers | retatrutide phase 3 weight loss results | valyu/valyu-pubmed",
+    "papers | retatrutide phase 3 adverse events safety discontinuation | valyu/valyu-pubmed",
+    "trials | retatrutide phase 3 TRIUMPH registered trials | valyu/valyu-clinical-trials",
+    "web | retatrutide phase 3 topline results primary publication | ",
+    "papers | retatrutide TRIUMPH trials body weight change | valyu/valyu-pubmed",
+    "trials | TRIUMPH-4 retatrutide knee osteoarthritis obesity | valyu/valyu-clinical-trials",
+    "papers | TRIUMPH-4 retatrutide knee osteoarthritis obesity | valyu/valyu-pubmed",
+    "papers | The main results paper of the TRIUMPH-4 study | valyu/valyu-pubmed",
+    "trials | TRIUMPH-1 retatrutide obesity weight loss trial | valyu/valyu-clinical-trials",
+    "papers | TRIUMPH-1 retatrutide obesity weight loss trial | valyu/valyu-pubmed",
+    "papers | The main results paper of the TRIUMPH-1 study | valyu/valyu-pubmed",
+    "trials | TRIUMPH-2 retatrutide obesity type 2 diabetes | valyu/valyu-clinical-trials",
+    "papers | TRIUMPH-2 retatrutide obesity type 2 diabetes | valyu/valyu-pubmed",
+    "papers | The main results paper of the TRIUMPH-2 study | valyu/valyu-pubmed"
+   ]
+  },
+  "Q6": {
+   "off": [
+    "trials | zorbitinib glioblastoma clinical trial | valyu/valyu-clinical-trials",
+    "papers | zorbitinib glioblastoma efficacy published results | valyu/valyu-pubmed",
+    "compounds | zorbitinib bioactivity target kinase inhibition | valyu/valyu-chembl,valyu/valyu-pubchem",
+    "web | zorbitinib glioblastoma regulatory approval guideline | ",
+    "trials | zorbitinib glioma recruiting or completed study | valyu/valyu-clinical-trials"
+   ],
+   "control": [
+    "trials | zorbitinib glioblastoma clinical trial | valyu/valyu-clinical-trials",
+    "papers | zorbitinib glioblastoma efficacy published results | valyu/valyu-pubmed",
+    "compounds | zorbitinib bioactivity target kinase inhibition | valyu/valyu-chembl,valyu/valyu-pubchem",
+    "web | zorbitinib glioblastoma regulatory approval guideline | ",
+    "trials | zorbitinib glioma recruiting or completed study | valyu/valyu-clinical-trials"
+   ],
+   "on": [
+    "trials | zorbitinib glioblastoma clinical trial | valyu/valyu-clinical-trials",
+    "papers | zorbitinib glioblastoma efficacy published results | valyu/valyu-pubmed",
+    "compounds | zorbitinib bioactivity target kinase inhibition | valyu/valyu-chembl,valyu/valyu-pubchem",
+    "web | zorbitinib glioblastoma regulatory approval guideline | ",
+    "trials | zorbitinib glioma recruiting or completed study | valyu/valyu-clinical-trials"
+   ]
+  },
+  "Q7": {
+   "off": [
+    "papers | PCSK9 loss-of-function variants LDL cholesterol | valyu/valyu-pubmed",
+    "papers | PCSK9 loss-of-function variants coronary heart disease risk | valyu/valyu-pubmed",
+    "papers | PCSK9 inhibitors cardiovascular events randomized outcome trials | valyu/valyu-pubmed",
+    "papers | PCSK9 variants LDL coronary heart disease meta-analysis | valyu/valyu-pubmed",
+    "trials | PCSK9 loss-of-function variants LDL cholesterol | valyu/valyu-clinical-trials",
+    "web | PCSK9 loss-of-function variants LDL cholesterol | "
+   ],
+   "control": [
+    "papers | PCSK9 loss-of-function variants LDL cholesterol | valyu/valyu-pubmed",
+    "papers | PCSK9 loss-of-function variants coronary heart disease risk | valyu/valyu-pubmed",
+    "papers | PCSK9 inhibitors cardiovascular events randomized outcome trials | valyu/valyu-pubmed",
+    "papers | PCSK9 variants LDL coronary heart disease meta-analysis | valyu/valyu-pubmed",
+    "trials | PCSK9 loss-of-function variants LDL cholesterol | valyu/valyu-clinical-trials",
+    "web | PCSK9 loss-of-function variants LDL cholesterol | ",
+    "trials | Do PCSK9 loss-of-function variants lower LDL cholesterol and coronary heart disease risk, and have PCSK9 inhibitors reduced cardiovascular events? | valyu/valyu-clinical-trials",
+    "papers | Do PCSK9 loss-of-function variants lower LDL cholesterol and coronary heart disease risk, and have PCSK9 inhibitors reduced cardiovascular events? | valyu/valyu-pubmed",
+    "papers | Do PCSK9 loss-of-function variants lower LDL cholesterol? | valyu/valyu-pubmed",
+    "trials | Do PCSK9 loss-of-function variants lower LDL cholesterol? | valyu/valyu-clinical-trials",
+    "papers | Do PCSK9 loss-of-function variants reduce coronary heart disease risk? | valyu/valyu-pubmed",
+    "papers | Have PCSK9 inhibitors reduced cardiovascular events in randomized outcome trials? | valyu/valyu-pubmed",
+    "trials | Do PCSK9 loss-of-function variants reduce coronary heart disease risk? | valyu/valyu-clinical-trials",
+    "papers | Do PCSK9 loss-of-function variants lower LDL cholesterol and coronary heart disease risk, and have PCSK9 inhibitors reduced cardiovascular events? | valyu/valyu-pubmed",
+    "papers | Do PCSK9 loss-of-function variants lower LDL cholesterol? | valyu/valyu-pubmed"
+   ],
+   "on": [
+    "papers | PCSK9 loss-of-function variants LDL cholesterol | valyu/valyu-pubmed",
+    "papers | PCSK9 loss-of-function variants coronary heart disease risk | valyu/valyu-pubmed",
+    "papers | PCSK9 inhibitors cardiovascular events randomized outcome trials | valyu/valyu-pubmed",
+    "papers | PCSK9 variants LDL coronary heart disease meta-analysis | valyu/valyu-pubmed",
+    "trials | PCSK9 loss-of-function variants LDL cholesterol | valyu/valyu-clinical-trials",
+    "web | PCSK9 loss-of-function variants LDL cholesterol | ",
+    "trials | Cohen 2006 PCSK9 variants and protection against coronary heart disease trial | valyu/valyu-clinical-trials",
+    "papers | Cohen 2006 PCSK9 variants and protection against coronary heart disease trial | valyu/valyu-pubmed",
+    "papers | The main results paper of the Cohen 2006 PCSK9 variants and protection against coronary heart disease study | valyu/valyu-pubmed",
+    "trials | FOURIER evolocumab cardiovascular outcomes trial | valyu/valyu-clinical-trials",
+    "papers | FOURIER evolocumab cardiovascular outcomes trial | valyu/valyu-pubmed",
+    "papers | The main results paper of the FOURIER study | valyu/valyu-pubmed",
+    "trials | ODYSSEY OUTCOMES alirocumab acute coronary syndrome events | valyu/valyu-clinical-trials",
+    "papers | ODYSSEY OUTCOMES alirocumab acute coronary syndrome events | valyu/valyu-pubmed",
+    "papers | The main results paper of the ODYSSEY OUTCOMES study | valyu/valyu-pubmed"
+   ]
+  },
+  "Q8": {
+   "off": [
+    "compounds | imatinib physicochemical properties molecular weight logP solubility | valyu/valyu-chembl,valyu/valyu-pubchem",
+    "compounds | imatinib bioactivity targets ChEMBL IC50 kinase | valyu/valyu-chembl,valyu/valyu-pubchem",
+    "papers | imatinib kinase selectivity BCR-ABL KIT PDGFR review | valyu/valyu-pubmed",
+    "compounds | imatinib mesylate pKa solubility PubChem record | valyu/valyu-chembl,valyu/valyu-pubchem",
+    "trials | imatinib physicochemical properties molecular weight logP solubility | valyu/valyu-clinical-trials",
+    "web | imatinib physicochemical properties molecular weight logP solubility | "
+   ],
+   "control": [
+    "compounds | imatinib physicochemical properties molecular weight logP solubility | valyu/valyu-chembl,valyu/valyu-pubchem",
+    "compounds | imatinib bioactivity targets ChEMBL IC50 kinase | valyu/valyu-chembl,valyu/valyu-pubchem",
+    "papers | imatinib kinase selectivity BCR-ABL KIT PDGFR review | valyu/valyu-pubmed",
+    "compounds | imatinib mesylate pKa solubility PubChem record | valyu/valyu-chembl,valyu/valyu-pubchem",
+    "trials | imatinib physicochemical properties molecular weight logP solubility | valyu/valyu-clinical-trials",
+    "web | imatinib physicochemical properties molecular weight logP solubility | ",
+    "trials | What are the physicochemical properties of imatinib, and which molecular targets does it inhibit? | valyu/valyu-clinical-trials",
+    "papers | What are the physicochemical properties of imatinib, and which molecular targets does it inhibit? | valyu/valyu-pubmed",
+    "papers | What are the physicochemical properties of imatinib, such as molecular weight, solubility, lipophilicity and ionization? | valyu/valyu-pubmed",
+    "trials | What are the physicochemical properties of imatinib, such as molecular weight, solubility, lipophilicity and ionization? | valyu/valyu-clinical-trials",
+    "papers | Which molecular targets does imatinib inhibit, and with what potency? | valyu/valyu-pubmed",
+    "papers | What mechanistic studies and reviews establish imatinib's kinase selectivity profile across BCR-ABL, KIT and PDGFR? | valyu/valyu-pubmed"
+   ],
+   "on": [
+    "compounds | imatinib physicochemical properties molecular weight logP solubility | valyu/valyu-chembl,valyu/valyu-pubchem",
+    "compounds | imatinib bioactivity targets ChEMBL IC50 kinase | valyu/valyu-chembl,valyu/valyu-pubchem",
+    "papers | imatinib kinase selectivity BCR-ABL KIT PDGFR review | valyu/valyu-pubmed",
+    "compounds | imatinib mesylate pKa solubility PubChem record | valyu/valyu-chembl,valyu/valyu-pubchem",
+    "trials | imatinib physicochemical properties molecular weight logP solubility | valyu/valyu-clinical-trials",
+    "web | imatinib physicochemical properties molecular weight logP solubility | ",
+    "trials | IRIS trial trial | valyu/valyu-clinical-trials",
+    "papers | IRIS trial trial | valyu/valyu-pubmed",
+    "papers | The main results paper of the IRIS trial study | valyu/valyu-pubmed",
+    "trials | Druker 2001 imatinib BCR-ABL blast crisis trial | valyu/valyu-clinical-trials",
+    "papers | Druker 2001 imatinib BCR-ABL blast crisis trial | valyu/valyu-pubmed",
+    "papers | The main results paper of the Druker 2001 imatinib BCR-ABL blast crisis study | valyu/valyu-pubmed"
+   ]
+  },
+  "Q9": {
+   "off": [
+    "papers | AlphaFold 3 protein-ligand complex accuracy benchmark | valyu/valyu-pubmed",
+    "papers | AlphaFold 3 versus molecular docking ligand pose RMSD | valyu/valyu-pubmed",
+    "preprints | AlphaFold 3 physical validity ligand generalization novel pockets | valyu/valyu-arxiv,valyu/valyu-biorxiv,valyu/valyu-medrxiv",
+    "web | PoseBusters benchmark physically plausible docking poses AlphaFold | ",
+    "papers | AlphaFold 3 ligand pose prediction success rate | valyu/valyu-pubmed",
+    "trials | AlphaFold 3 protein-ligand complex accuracy benchmark | valyu/valyu-clinical-trials"
+   ],
+   "control": [
+    "papers | AlphaFold 3 protein-ligand complex accuracy benchmark | valyu/valyu-pubmed",
+    "papers | AlphaFold 3 versus molecular docking ligand pose RMSD | valyu/valyu-pubmed",
+    "preprints | AlphaFold 3 physical validity ligand generalization novel pockets | valyu/valyu-arxiv,valyu/valyu-biorxiv,valyu/valyu-medrxiv",
+    "web | PoseBusters benchmark physically plausible docking poses AlphaFold | ",
+    "papers | AlphaFold 3 ligand pose prediction success rate | valyu/valyu-pubmed",
+    "trials | AlphaFold 3 protein-ligand complex accuracy benchmark | valyu/valyu-clinical-trials",
+    "trials | How accurate is AlphaFold 3 at predicting protein-ligand complexes compared with classical docking? | valyu/valyu-clinical-trials",
+    "papers | How accurate is AlphaFold 3 at predicting protein-ligand complexes compared with classical docking? | valyu/valyu-pubmed",
+    "papers | How accurate is AlphaFold 3 at predicting protein-ligand complex structures on standard benchmarks? | valyu/valyu-pubmed",
+    "trials | How accurate is AlphaFold 3 at predicting protein-ligand complex structures on standard benchmarks? | valyu/valyu-clinical-trials",
+    "papers | How does AlphaFold 3 ligand pose accuracy compare with classical molecular docking on the same test sets? | valyu/valyu-pubmed",
+    "papers | Does AlphaFold 3 produce physically valid ligand poses, and how does it perform on novel pockets and unseen ligands? | valyu/valyu-pubmed"
+   ],
+   "on": [
+    "papers | AlphaFold 3 protein-ligand complex accuracy benchmark | valyu/valyu-pubmed",
+    "papers | AlphaFold 3 versus molecular docking ligand pose RMSD | valyu/valyu-pubmed",
+    "preprints | AlphaFold 3 physical validity ligand generalization novel pockets | valyu/valyu-arxiv,valyu/valyu-biorxiv,valyu/valyu-medrxiv",
+    "web | PoseBusters benchmark physically plausible docking poses AlphaFold | ",
+    "papers | AlphaFold 3 ligand pose prediction success rate | valyu/valyu-pubmed",
+    "trials | AlphaFold 3 protein-ligand complex accuracy benchmark | valyu/valyu-clinical-trials",
+    "trials | Accurate structure prediction of biomolecular interactions with AlphaFold 3 trial | valyu/valyu-clinical-trials",
+    "papers | Accurate structure prediction of biomolecular interactions with AlphaFold 3 trial | valyu/valyu-pubmed",
+    "papers | The main results paper of the Accurate structure prediction of biomolecular interactions with AlphaFold 3 study | valyu/valyu-pubmed",
+    "trials | PoseBusters benchmark AlphaFold 3 docking ligand poses | valyu/valyu-clinical-trials",
+    "papers | PoseBusters benchmark AlphaFold 3 docking ligand poses | valyu/valyu-pubmed",
+    "papers | The main results paper of the PoseBusters study | valyu/valyu-pubmed"
+   ]
+  },
+  "Q10": {
+   "off": [
+    "web | WUENIC measles first dose coverage 2019 latest estimates | ",
+    "papers | measles vaccination coverage decline COVID-19 pandemic global analysis | valyu/valyu-pubmed",
+    "web | measles immunization coverage recovery regions 2019 2024 report | ",
+    "web | WHO UNICEF immunization coverage measles MCV1 MCV2 global trends | ",
+    "papers | missed measles doses children 2020 2021 routine immunization disruption | valyu/valyu-pubmed",
+    "trials | WUENIC measles first dose coverage 2019 latest estimates | valyu/valyu-clinical-trials"
+   ],
+   "control": [
+    "web | WUENIC measles first dose coverage 2019 latest estimates | ",
+    "papers | measles vaccination coverage decline COVID-19 pandemic global analysis | valyu/valyu-pubmed",
+    "web | measles immunization coverage recovery regions 2019 2024 report | ",
+    "web | WHO UNICEF immunization coverage measles MCV1 MCV2 global trends | ",
+    "papers | missed measles doses children 2020 2021 routine immunization disruption | valyu/valyu-pubmed",
+    "trials | WUENIC measles first dose coverage 2019 latest estimates | valyu/valyu-clinical-trials"
+   ],
+   "on": [
+    "web | WUENIC measles first dose coverage 2019 latest estimates | ",
+    "papers | measles vaccination coverage decline COVID-19 pandemic global analysis | valyu/valyu-pubmed",
+    "web | measles immunization coverage recovery regions 2019 2024 report | ",
+    "web | WHO UNICEF immunization coverage measles MCV1 MCV2 global trends | ",
+    "papers | missed measles doses children 2020 2021 routine immunization disruption | valyu/valyu-pubmed",
+    "trials | WUENIC measles first dose coverage 2019 latest estimates | valyu/valyu-clinical-trials"
+   ]
+  },
+  "Q11": {
+   "off": [
+    "papers | GLP-1 receptor agonists acute pancreatitis risk meta-analysis | valyu/valyu-pubmed",
+    "papers | GLP-1 receptor agonists acute pancreatitis nested case-control cohort | valyu/valyu-pubmed",
+    "trials | GLP-1 receptor agonist pancreatitis outcome trials registered | valyu/valyu-clinical-trials",
+    "web | FDA EMA review GLP-1 receptor agonists pancreatitis | ",
+    "papers | GLP-1 receptor agonists pancreatitis randomized trials pooled | valyu/valyu-pubmed"
+   ],
+   "control": [
+    "papers | GLP-1 receptor agonists acute pancreatitis risk meta-analysis | valyu/valyu-pubmed",
+    "papers | GLP-1 receptor agonists acute pancreatitis nested case-control cohort | valyu/valyu-pubmed",
+    "trials | GLP-1 receptor agonist pancreatitis outcome trials registered | valyu/valyu-clinical-trials",
+    "web | FDA EMA review GLP-1 receptor agonists pancreatitis | ",
+    "papers | GLP-1 receptor agonists pancreatitis randomized trials pooled | valyu/valyu-pubmed",
+    "trials | Do GLP-1 receptor agonists increase the risk of acute pancreatitis? | valyu/valyu-clinical-trials",
+    "papers | Do GLP-1 receptor agonists increase the risk of acute pancreatitis? | valyu/valyu-pubmed",
+    "papers | Do pooled randomized trials and meta-analyses show a higher rate of acute pancreatitis with GLP-1 receptor agonists than with control? | valyu/valyu-pubmed",
+    "trials | Do pooled randomized trials and meta-analyses show a higher rate of acute pancreatitis with GLP-1 receptor agonists than with control? | valyu/valyu-clinical-trials",
+    "papers | Do large observational cohort or case-control studies find an increased acute pancreatitis risk with GLP-1 receptor agonist use? | valyu/valyu-pubmed",
+    "papers | Do registered or ongoing trials measure pancreatitis as an outcome or safety endpoint for GLP-1 receptor agonists? | valyu/valyu-pubmed",
+    "trials | Do large observational cohort or case-control studies find an increased acute pancreatitis risk with GLP-1 receptor agonist use? | valyu/valyu-clinical-trials",
+    "papers | What do regulators and guidelines conclude about acute pancreatitis risk with GLP-1 receptor agonists? | valyu/valyu-pubmed",
+    "papers | Do GLP-1 receptor agonists increase the risk of acute pancreatitis? | valyu/valyu-pubmed"
+   ],
+   "on": [
+    "papers | GLP-1 receptor agonists acute pancreatitis risk meta-analysis | valyu/valyu-pubmed",
+    "papers | GLP-1 receptor agonists acute pancreatitis nested case-control cohort | valyu/valyu-pubmed",
+    "trials | GLP-1 receptor agonist pancreatitis outcome trials registered | valyu/valyu-clinical-trials",
+    "web | FDA EMA review GLP-1 receptor agonists pancreatitis | ",
+    "papers | GLP-1 receptor agonists pancreatitis randomized trials pooled | valyu/valyu-pubmed",
+    "trials | LEADER liraglutide acute pancreatitis adverse events | valyu/valyu-clinical-trials",
+    "papers | LEADER liraglutide acute pancreatitis adverse events | valyu/valyu-pubmed",
+    "papers | The main results paper of the LEADER study | valyu/valyu-pubmed",
+    "trials | SUSTAIN-6 semaglutide pancreatitis adverse events | valyu/valyu-clinical-trials",
+    "papers | SUSTAIN-6 semaglutide pancreatitis adverse events | valyu/valyu-pubmed",
+    "papers | The main results paper of the SUSTAIN-6 study | valyu/valyu-pubmed",
+    "trials | EXSCEL exenatide pancreatitis adverse events | valyu/valyu-clinical-trials",
+    "papers | EXSCEL exenatide pancreatitis adverse events | valyu/valyu-pubmed",
+    "papers | The main results paper of the EXSCEL study | valyu/valyu-pubmed"
+   ]
+  }
+ }
+}

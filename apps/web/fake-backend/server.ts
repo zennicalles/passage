@@ -1,5 +1,5 @@
 // A fake of the research API, for building and testing the web app with no cloud, no Valyu and no model.
-// It follows CONTRACT.md: the same paths, headers, status codes and bodies as the real API.
+// It copies the real API: the same paths, headers, status codes and bodies, checked against packages/shared.
 // Run: pnpm fake-backend with BACKEND_API_KEY set (and FAKE_PORT, FAKE_TICK_MS, FAKE_ALLOW_SIMULATED_FAILURES).
 // It also serves finished examples by id: sample-pcsk9 (real data, examples/), sample-partial (stopped early),
 // sample-nothing (nothing found: completed/no_evidence) and sample-failed (a simulated provider failure).
@@ -79,7 +79,7 @@ export function loadExamples(): TaskView[] {
     id: 'sample-partial', createdAtMs: 0, partial: true,
     request: { question: 'Does drug X reduce outcome Y in adults with condition Z? (an example that stopped early)' },
   }, Number.MAX_SAFE_INTEGER, 1);
-  // "Nothing found": on the live site a real task about an invented drug, ending completed/no_evidence (item 22).
+  // "Nothing found": on the live site a real task about an invented drug, ending completed/no_evidence.
   const nothing = viewAt({
     id: 'sample-nothing', createdAtMs: 0, nothingFound: true,
     request: { question: 'Does pelvorastat lower LDL cholesterol in adults with familial hypercholesterolaemia?' },

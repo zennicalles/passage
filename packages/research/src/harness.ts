@@ -2,7 +2,7 @@
 // study and stops. These arms let the model decide every search and when to stop, inside a cap on turns, searches
 // and money: B has one search tool over everything, C one tool per source family. Both hand what they found to the
 // same select, writer and checks as A, so a difference in the scores is the harness's, not the writer's.
-// Our own loop follows engine's rules for a loop that could go live: every turn and every search is its own
+// Our own loop follows the worker's rules for a loop that could go live: every turn and every search is its own
 // runStep, keyed by position, optional, and the loop ends by code when runStep skips. The SDK's tool runner
 // (C-runner) makes its calls itself, so its turns are booked after they happen: it can win the table, not go live.
 import { createHash } from 'node:crypto';
@@ -62,10 +62,10 @@ function usageOf(u: Anthropic.Usage | Anthropic.Beta.BetaUsage): ModelResponse['
   };
 }
 
-/** Claude Haiku 5.5 with tools, priced like engine's client. The experiment's seam: engine's converse() can replace it. */
+/** Claude Haiku 5.5 with tools, priced like the live model client. The experiment's seam: a converse() on that client could replace it. */
 export function createConverseClient(config: { apiKey: string; model?: string }): ConverseClient {
   const model = config.model ?? 'claude-haiku-5-5';
-  // No SDK retries: runStep retries and books every attempt, as for engine's client.
+  // No SDK retries: runStep retries and books every attempt, as for the live model client.
   const sdk = new Anthropic({ apiKey: config.apiKey, maxRetries: 0 });
   return {
     sdk,

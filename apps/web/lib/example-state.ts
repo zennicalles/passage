@@ -5,7 +5,7 @@ import type { TaskSummary } from './contract';
 export type ExampleState = 'complete' | 'partial' | 'nothing' | 'failed';
 
 export const EXAMPLE_STATE: Record<ExampleState, { label: string; shows: string }> = {
-  complete: { label: 'Complete', shows: 'A finished report. Every sentence opens the passage it rests on.' },
+  complete: { label: 'Complete', shows: 'A finished report. Every claim opens the passage it rests on.' },
   partial: { label: 'Stopped early', shows: 'It reached a limit, kept what it had, and says so.' },
   nothing: { label: 'Nothing found', shows: 'A result, not a failure: it says what it searched and that finding nothing is not a no.' },
   failed: { label: 'Failed', shows: 'A visible failure: the reason, and what was spent before it stopped.' },
@@ -16,7 +16,7 @@ const ORDER: ExampleState[] = ['complete', 'partial', 'nothing', 'failed'];
 /** The state a finished task ended in; undefined for a task that has not finished. */
 export function exampleState(t: TaskSummary): ExampleState | undefined {
   if (t.status === 'completed') return t.outcome === 'complete_partial' ? 'partial' : t.outcome === 'no_evidence' ? 'nothing' : 'complete';
-  // no_sources: tasks stored before item 22 ended failed when nothing was found.
+  // no_sources: tasks stored before nothing-found became a completed result ended failed when nothing was found.
   if (t.status === 'failed') return t.outcome === 'no_sources' ? 'nothing' : 'failed';
   return undefined;
 }

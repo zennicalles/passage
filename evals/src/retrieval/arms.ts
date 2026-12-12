@@ -1,4 +1,5 @@
-// Runs one question through the retrieval arms of CONTRACT item 21 and scores each by recall of its expected studies.
+// Runs one question through the retrieval arms (named-study search off, on, an extra-searches control, an agent loop)
+// and scores each by recall of its expected studies.
 //   baseline: one plain search of the question as typed.
 //   off:      the pipeline with named-study search switched off (code-fixed families stay on: base design).
 //   on:       the switch on: the planner's names (origin 'plan', round 1) and the follow-up step's (origin
@@ -31,7 +32,7 @@ export type FollowUpFind = { question: string; study: string; searchedFor: strin
 export type QuestionArms = {
   question: string;
   arms: Partial<Record<ArmName, ArmScore>>;
-  /** For "on": each found study and the searches that brought it in (item 21's per-origin detail). */
+  /** For "on": each found study and the searches that brought it in (which origin brought each one in). */
   onOrigins?: StudyOrigin[];
   foundOnlyByFollowUp: FollowUpFind[];
   promptHashes?: RetrievalRun['promptHashes'];

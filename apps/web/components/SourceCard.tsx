@@ -17,12 +17,12 @@ export function KindBadge({ kind, label }: { kind: Card['kind']; label?: string 
   );
 }
 
-type Row = [label: string, value: React.ReactNode | undefined];
+type Row = [label: string, value: React.ReactNode | undefined | null];
 
 function Fields({ rows }: { rows: Row[] }) {
   return (
-    <dl className="grid grid-cols-[7.5rem_1fr] gap-x-4 gap-y-1.5 text-[0.8125rem] leading-snug">
-      {rows.map(([label, value]) => (
+    <dl className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-[0.8125rem] leading-snug [overflow-wrap:anywhere]">
+      {rows.filter(([, value]) => value !== null).map(([label, value]) => (
         <div key={label} className="contents">
           <dt className="text-muted">{label}</dt>
           <dd>{value === undefined || value === '' ? <span className="text-faint" title="The source did not provide this">not provided</span> : value}</dd>
@@ -32,15 +32,28 @@ function Fields({ rows }: { rows: Row[] }) {
   );
 }
 
-function rowsFor(card: Card, asOf: Date): Row[] {
+/**
+ * Valyu's "citation" is often the whole reference (authors, year, title, then a DOI run on): repeating the title is
+ * noise, so it is shown only when it is something else, such as a journal name. The DOI becomes its own link.
+ */
+export function publishedIn(citation: string | undefined, title: string): string | undefined {
+  if (!citation) return undefined;
+  const plain = citation.replace(/\s*https?:\/\/doi\.org\/\S+$/, '').trim();
+  const head = title.trim().slice(0, 40).toLowerCase();
+  if (!plain || (head.length >= 10 && plain.toLowerCase().includes(head))) return undefined;
+  return plain;
+}
+
+function rowsFor(card: Card, asOf: Date, title: string): Row[] {
   switch (card.kind) {
     case 'paper':
     case 'preprint':
       return [
         ['Authors', shortAuthors(card.authors)],
-        ['Published in', card.citation],
+        // null: the source gave it, but it only repeats the title, so the row is left out rather than "not provided".
+        ['Published in', card.citation ? publishedIn(card.citation, title) ?? null : undefined],
         ['Date', card.publicationDate],
-        ['Cited by', card.citationCount === undefined ? undefined : `${card.citationCount} papers`],
+        ['Cited by', card.citationCount === undefined ? undefined : `${card.citationCount.toLocaleString('en-GB')} papers`],
       ];
     case 'trial':
       return [
@@ -102,11 +115,11 @@ export function SourceCard({ source: given, asOf = new Date() }: { source: Sourc
       {card.kind === 'trial' && card.incomplete && (
         <p className="text-sm text-warn">The registry text was cut short, so some fields below are missing.</p>
       )}
-      <Fields rows={rowsFor(card, asOf)} />
+      <Fields rows={rowsFor(card, asOf, source.title)} />
       {source.trialNctId && card.kind !== 'trial' && (
         <p className="text-sm">
           <span className="text-muted">Linked trial: </span>
-          <a href={`https://clinicaltrials.gov/study/${source.trialNctId}`} target="_blank" rel="noopener noreferrer nofollow" className="font-mono text-accent underline">{source.trialNctId}</a>
+          <a href={`https://clinicaltrials.gov/study/${source.trialNctId}`} target="_blank" rel="noopener noreferrer nofollow" className="font-mono text-ink underline decoration-rule-strong underline-offset-2 hover:decoration-current">{source.trialNctId}</a>
           <span className="text-muted"> (this source gives that registration number)</span>
         </p>
       )}
@@ -118,9 +131,9 @@ export function SourceCard({ source: given, asOf = new Date() }: { source: Sourc
       )}
       {card.kind === 'trial' && card.registryNote && <p className="text-xs text-muted">{card.registryNote}</p>}
       <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-        {url && <li><a href={url} target="_blank" rel="noopener noreferrer nofollow" className="text-accent underline">Open source ↗</a> <span className="text-faint">{hostOf(url)}</span></li>}
+        {url && <li><a href={url} target="_blank" rel="noopener noreferrer nofollow" className="text-ink underline decoration-rule-strong underline-offset-2 hover:decoration-current">Open source ↗</a> <span className="text-faint">{hostOf(url)}</span></li>}
         {identifierLinks(card).map((l) => (
-          <li key={l.url}><a href={l.url} target="_blank" rel="noopener noreferrer nofollow" className="text-accent underline">{l.label} ↗</a></li>
+          <li key={l.url}><a href={l.url} target="_blank" rel="noopener noreferrer nofollow" className="text-ink underline decoration-rule-strong underline-offset-2 hover:decoration-current">{l.label} ↗</a></li>
         ))}
       </ul>
     </section>

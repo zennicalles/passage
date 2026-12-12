@@ -149,7 +149,7 @@ describe.skipIf(!emulator)('fault rows that need the worker, on research\'s real
     expect(TaskView.safeParse(await store.getTask(taskId)).success).toBe(true);
   });
 
-  it('simulateFailure no_sources: shows the "Nothing found" result, completed and marked simulated, with no paid call (item 22)', async () => {
+  it('simulateFailure no_sources: shows the "Nothing found" result, completed and marked simulated, with no paid call', async () => {
     const { store, deps, fake, model } = await setup();
     const created = await store.createTask({ clientId: 'evals', idempotencyKey: randomUUID(), question: QUESTION, options: { simulateFailure: 'no_sources' } });
     if (created.kind !== 'created') throw new Error(created.kind);

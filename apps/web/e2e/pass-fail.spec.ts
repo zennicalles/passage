@@ -42,6 +42,9 @@ test('3. the completed report renders as Markdown with citations as working link
   for (const href of await citations.evaluateAll((as) => as.map((a) => a.getAttribute('href')))) {
     expect(href).toMatch(/^https?:\/\//);
   }
+  // The numbered Sources list sits folded under the evidence table, below the report.
+  await page.locator('#sources > summary').click();
+  await page.getByText('The numbered list, as written at the end of the report').click();
   await expect(report.getByRole('heading', { name: 'Sources' })).toBeVisible();
 });
 
@@ -84,7 +87,7 @@ test('a simulated worker crash recovers: the report arrives, says it was a test,
   await submit(page, QUESTION, 'worker_crash');
   await expect(page.locator('[data-status]').first()).toHaveAttribute('data-status', 'completed', { timeout: 30_000 });
   await expect(page.getByRole('note', { name: 'Recovered from a crash' })).toBeVisible();
-  await page.getByText(/What it cost, line by line/).click();
+  await page.locator('#cost > summary').click();
   await expect(page.locator('[data-cost-kind="possibly_charged"]')).toBeVisible();
 });
 

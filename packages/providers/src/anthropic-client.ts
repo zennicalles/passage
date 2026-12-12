@@ -23,7 +23,7 @@ export const HAIKU_PRICE_USD = {
 
 /**
  * Characters per input token we assume before sending, so that characters / this is an upper bound on tokens.
- * Measured on 12 Dec 2026 with Anthropic's free token-counting endpoint over research's saved Valyu responses:
+ * Measured on 12 Dec 2026 with Anthropic's free token-counting endpoint over saved Valyu responses (scripts/count-tokens.mjs):
  * 1.91 (ChEMBL/PubChem/web) to 2.98 (EPO patents), PubMed abstracts 2.49, trials 2.54, English prompts 2.74.
  * 1.8 sits below the lowest. The common rule of thumb of 3 characters a token would have under-reserved by up to a
  * third here.

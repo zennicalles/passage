@@ -123,7 +123,7 @@ export function valyuWorstCaseUsd(options: ValyuSearchOptions): number {
 
 /**
  * The max_price we send, in dollars per 1,000 requests. It only has to pass Valyu's pre-check, which is not the
- * charge: research's probes (12 Dec 2026, every refusal free) found the check wants 3 × floor(n / 2) results at
+ * charge: our probes (12 Dec 2026, every refusal free) found the check wants 3 × floor(n / 2) results at
  * $0.0003125 for academic datasets, trials included (trials are charged $0.005 a result), and n results at
  * $0.000625 for web. ceil(1.5 n) results at the dearest price passes all of them. Because the check sits below the
  * charge for trials, max_price does not bound what we pay; the reservation above does.

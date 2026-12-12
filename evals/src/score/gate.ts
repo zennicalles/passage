@@ -13,7 +13,7 @@ import { seededRng } from '../planted/mutate.ts';
 
 export type LoggedRequest = {
   kind: 'model' | 'valyu'; model?: string; tool?: string; round?: number;
-  named?: boolean; // a named-study search (item 21)
+  named?: boolean; // a named-study search
   extra?: boolean; // a search beyond the base plan: a study slot or the second round
 };
 export type ArmRow<S> = {

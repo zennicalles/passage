@@ -1,7 +1,7 @@
 // Cost lines and provider receipts, counted exactly once. runStep opens a scope around each step's run; the clients
 // record into the current scope the lines of every call they complete and a receipt for every call a provider
 // answered; runStep saves both with the step in the ledger, so a replayed step brings them back and a lost one is
-// never counted. Outside a scope (research's in-memory runs) nothing is recorded.
+// never counted. Outside a scope (the in-memory runs of packages/research) nothing is recorded.
 import { AsyncLocalStorage } from 'node:async_hooks';
 import type { CostLine } from '@research-service/shared';
 

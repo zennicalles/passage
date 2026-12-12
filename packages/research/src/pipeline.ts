@@ -22,7 +22,6 @@ import {
   GAP_SYSTEM,
   PLANNER_SYSTEM,
   PLANNER_SYSTEM_STUDIES,
-  PLANNER_SYSTEM_STUDY_TITLES,
   TITLE_SCHEMA,
   TITLE_SYSTEM,
   gapPrompt,
@@ -93,11 +92,9 @@ export interface ResearchOptions {
   families?: 'model' | 'code';
   /** E12, the plan origin on its own: unset, it follows ctx.followUpArm (on unless the arm is 'off'). */
   namedStudies?: boolean;
-  /** E15 (not kept): with namedStudies, the planner gives each study's paper title, and PubMed is searched by it. */
-  studyTitles?: boolean;
   /**
    * E15c: with namedStudies, one small call after the planner gives each study's paper title, and PubMed is also
-   * searched by it (the name searches stay). Unset, on with namedStudies; off when studyTitles is set.
+   * searched by it (the name searches stay). Unset, on with namedStudies.
    */
   titleSearch?: boolean;
 }
@@ -138,16 +135,14 @@ async function askTitles(ctx: PipelineContext, names: string[]): Promise<Map<str
 export function readStudies(text: string): { name: string; query: string; title?: string }[] {
   // Read on their own: names are still useful when the rest of the plan was not.
   const parsed = z
-    .object({ expectedStudies: z.array(z.object({ name: z.string(), query: z.string(), title: z.string().optional() })) })
+    .object({ expectedStudies: z.array(z.object({ name: z.string(), query: z.string() })) })
     .safeParse(parseJson(text));
   const out: { name: string; query: string; title?: string }[] = [];
   for (const st of parsed.success ? parsed.data.expectedStudies : []) {
     const name = clip(st.name, 80);
     if (normalise(name).length < 3 || out.some((o) => normalise(o.name) === normalise(name))) continue;
     const query = clip(st.query, MAX_QUERY_CHARS);
-    // E15: a title is used only if it is long enough to be a title rather than a keyword or two.
-    const title = clip(st.title?.trim() ?? '', MAX_QUERY_CHARS);
-    out.push({ name, query: mentionedIn(query, name) ? query : `${name} trial`, ...(title.split(/\s+/).length >= 4 ? { title } : {}) });
+    out.push({ name, query: mentionedIn(query, name) ? query : `${name} trial` });
     if (out.length >= MAX_NAMED_STUDIES) break;
   }
   return out;
@@ -322,7 +317,7 @@ export async function runSearch(ctx: PipelineContext, spec: SearchSpec): Promise
   return { record: done, response: r };
 }
 
-/** Round 1 with nothing usable: every search failed. Rethrow a failure so the engine ends the task with its reason. */
+/** Round 1 with nothing usable: every search failed. Rethrow a failure so the worker ends the task with its reason. */
 function throwIfAllFailed(runs: SearchRun[]): void {
   if (!runs.length || runs.some((r) => r.record.status !== 'failed')) return;
   const failures = runs.map((r) => r.failure).filter((f): f is ProviderFailure => !!f);
@@ -414,12 +409,12 @@ export interface RetrievalOutput {
   gapCheck?: GapCheck;
   /** True when a search or step was skipped for budget, so the report must say it is partial. */
   skipped: boolean;
-  /** Item 20(b): every study the task set out to find and what became of it (the writer sets found_cited). */
+  /** Every study the task set out to find and what became of it (the writer sets found_cited). */
   namedStudies: NamedStudy[];
-  /** Item 20(c): when retrieval ended. */
+  /** When retrieval ended: the report's as-of line says when the search was made. */
   searchedAt: string;
   /**
-   * Item 22: every round-1 search ran (none failed or skipped) and selection kept nothing usable. The task ends
+   * Nothing found: every round-1 search ran (none failed or skipped) and selection kept nothing usable. The task ends
    * no_evidence with a report written by code; no writer call, no round 2.
    */
   noEvidence?: true;
@@ -428,7 +423,7 @@ export interface RetrievalOutput {
 export const MAX_NAMED_STUDY_TRAIL = 8;
 
 /**
- * Item 20(b): the planner's names (origin 'plan') then the follow-up step's (origin 'follow_up'), each with its
+ * The named-study trail: the planner's names (origin 'plan') then the follow-up step's (origin 'follow_up'), each with its
  * searches and the held sources that are that study (isNamedStudy). found_cited is the writer's to set.
  */
 export function namedStudyTrail(input: {
@@ -479,14 +474,14 @@ export async function research(ctx: PipelineContext, opts: ResearchOptions = {})
   const allowed = allowedFamilies(ctx.options.sourceFamilies);
   const responses: Record<string, ValyuSearchResponse> = {};
   const named = opts.namedStudies ?? ctx.followUpArm !== 'off';
-  opts = { ...opts, families: opts.families ?? 'code', namedStudies: named, titleSearch: opts.titleSearch ?? (named && !opts.studyTitles) };
+  opts = { ...opts, families: opts.families ?? 'code', namedStudies: named, titleSearch: opts.titleSearch ?? named };
 
   await ctx.progress.stage('planning', 'Planning the searches');
   const planRequest: ModelRequest = {
-    system: opts.namedStudies ? (opts.studyTitles ? PLANNER_SYSTEM_STUDY_TITLES : PLANNER_SYSTEM_STUDIES) : PLANNER_SYSTEM,
+    system: opts.namedStudies ? PLANNER_SYSTEM_STUDIES : PLANNER_SYSTEM,
     prompt: plannerPrompt(clip(ctx.question, 2000), allowed),
     maxOutputTokens: PIPELINE_LIMITS.plannerMaxOutputTokens,
-    responseSchema: plannerSchema(allowed, opts.namedStudies, opts.namedStudies && opts.studyTitles),
+    responseSchema: plannerSchema(allowed, opts.namedStudies),
   };
   const planned = await ctx.runStep({
     key: 'plan-1-00',
@@ -514,8 +509,7 @@ export async function research(ctx: PipelineContext, opts: ResearchOptions = {})
           plan.searches.push({ subQuestionId: '', family, query: ordinary(family) });
           continue;
         }
-        const byTitle = opts.studyTitles && family === 'papers' && st.title;
-        plan.searches.push({ subQuestionId: '', family, query: byTitle ? st.title! : st.query, study: { name: st.name, ...(byTitle ? { title: st.title } : {}) } });
+        plan.searches.push({ subQuestionId: '', family, query: st.query, study: { name: st.name } });
       }
       if (titleSearch && st.title) {
         plan.searches.push(
@@ -576,7 +570,7 @@ export async function research(ctx: PipelineContext, opts: ResearchOptions = {})
       sources: selection.sources,
     });
   if (!selection.sources.length) {
-    // Item 22. Nothing held. A skipped search (cap, step limit) or a failed one may have held the evidence, so the
+    // Nothing held. A skipped search (cap, step limit) or a failed one may have held the evidence, so the
     // task fails; only when every search ran and came back with nothing usable is "nothing found" the result.
     const skip = round1.find((r) => r.skipped)?.skipped;
     if (skip) throw stopFor(skip, 'select-1-00');

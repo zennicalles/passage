@@ -1,6 +1,6 @@
 // pnpm dev:backend — the whole backend on this machine: the Firestore emulator, then the api and worker in one
 // process (src/local.ts) on PORT (default 8080). Needs VALYU_API_KEY, ANTHROPIC_API_KEY and API_KEYS in the
-// environment, e.g. `node --env-file=.env apps/api/scripts/dev-backend.mjs`. Ctrl+C stops both.
+// environment: `pnpm dev:backend` reads them from .env (see .env.example). Ctrl+C stops both.
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { isWindows, startEmulator } from './emulator.mjs';
@@ -9,8 +9,8 @@ const missing = ['VALYU_API_KEY', 'ANTHROPIC_API_KEY', 'API_KEYS'].filter((name)
 if (missing.length > 0) {
   process.stderr.write(
     `Set ${missing.join(', ')} first. API_KEYS names your own keys for this server, e.g. {"local":"<any 16+ characters>"};\n` +
-      'requests then send "Authorization: Bearer <that key>". Put them in a .env file and run\n' +
-      '  node --env-file=.env apps/api/scripts/dev-backend.mjs\n',
+      'requests then send "Authorization: Bearer <that key>". Put them in .env (see .env.example) and run\n' +
+      '  pnpm dev:backend\n',
   );
   process.exit(1);
 }

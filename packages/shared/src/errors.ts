@@ -45,7 +45,7 @@ export const FAILURE_MESSAGES: Readonly<Record<FailedReason, { message: string; 
     retryable: false,
   },
   budget_exceeded: {
-    message: 'This task could not fit inside its spending cap, so it stopped before making any paid call.',
+    message: 'This task reached its spending cap before it could write a report, so it stopped. What it spent is shown in its cost.',
     retryable: false,
   },
   step_limit: {
@@ -57,7 +57,7 @@ export const FAILURE_MESSAGES: Readonly<Record<FailedReason, { message: string; 
     retryable: true,
   },
   invalid_output: {
-    message: 'The language model twice produced a report that failed our citation checks, so we did not show it.',
+    message: 'The language model did not produce a usable answer: it was cut off at its length limit, or its report failed our citation checks twice. Submitting again may work.',
     retryable: true,
   },
   internal: {

@@ -38,7 +38,7 @@ describe('TaskView consistency checks', () => {
   });
 });
 
-describe('evidence data beside the report (contract item 20)', () => {
+describe('evidence data beside the report: tier, named studies, as-of, trial flags', () => {
   const report = completedTask.report!;
   const withReport = (extra: object) => ({ ...completedTask, report: { ...report, ...extra } });
 
@@ -59,6 +59,14 @@ describe('evidence data beside the report (contract item 20)', () => {
   it('marks a report written on the low-effort fallback, and nothing else', () => {
     expect(TaskView.safeParse(withReport({ writerFallback: 'effort_low' })).success).toBe(true);
     expect(TaskView.safeParse(withReport({ writerFallback: 'effort_high' })).success).toBe(false);
+  });
+
+  it('lets a number flag say where else the number was found, or the trial name it belongs to, but not both', () => {
+    const flag = { sentence: 'TRIUMPH-3 enrolled 1,200 patients.', sentenceIndex: 0, number: '3', passageIds: ['P1'] };
+    expect(TaskView.safeParse(withReport({ numbersNotFound: [{ ...flag, name: 'TRIUMPH-3' }] })).success).toBe(true);
+    expect(TaskView.safeParse(withReport({ numbersNotFound: [{ ...flag, foundIn: 'P4' }] })).success).toBe(true);
+    expect(TaskView.safeParse(withReport({ numbersNotFound: [{ ...flag, foundIn: 'P4', name: 'TRIUMPH-3' }] })).success).toBe(false);
+    expect(TaskView.safeParse(withReport({ numbersNotFound: [{ ...flag, foundIn: 'the methods section' }] })).success).toBe(false);
   });
 
   it('keeps a date as precise as its source gave it, and no more', () => {

@@ -32,7 +32,7 @@ export function scoreView(q: Question, view: TaskView, unreachable: Set<string>)
   };
 }
 
-/** A ledger step as the platform exported it (steps.json: task id -> steps); text values are not read. */
+/** A ledger step as exported from the deployed store (steps.json: task id -> steps); text values are not read. */
 export type StepRow = { kind: string; receipts?: { attempts?: number }[] };
 
 /** Per task: Valyu searches and model calls (paid steps), and how many paid calls needed more than one attempt. */

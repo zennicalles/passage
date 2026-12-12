@@ -62,7 +62,7 @@ export function sameTitle(actual: string, expected: string): boolean {
 }
 
 /**
- * Item 20(a): what kind of evidence a source is, from its card and its stated trial only. Nothing finer: PubMed
+ * The evidence tier: what kind of evidence a source is, from its card and its stated trial only. Nothing finer: PubMed
  * indexes letters and editorials too, so no tier says "peer-reviewed", and a paper linked to a trial is not called
  * that trial's own paper.
  */
@@ -86,14 +86,28 @@ export function tierOf(s: Pick<Source, 'card' | 'trialNctId'>): SourceTier {
 }
 
 /**
- * Item 20(b)'s match rule: the source is the named study itself, not a paper that cites it. Its title, its registry
+ * The named-study match rule: the source is the named study itself, not a paper that cites it. Its title, its registry
  * acronym or its NCT id names the study as a whole word, or its title is the study's expected paper title.
  * Passage text never counts.
  */
 export function isNamedStudy(s: Pick<Source, 'title' | 'card'>, name: string, title?: string): boolean {
   if (mentions(s.title, name)) return true;
   if (s.card.kind === 'trial' && (s.card.nctId.toUpperCase() === name.trim().toUpperCase() || (s.card.acronym && mentions(s.card.acronym, name)))) return true;
-  return Boolean(title && sameTitle(s.title, title));
+  return Boolean(title && closeTitle(s.title, title));
+}
+
+/**
+ * For the named-study list: the title is the study's own only if at least 90% of each title's longer words are in
+ * the other. The looser `sameTitle` (70%, one way) took sibling trials' papers as the study's own: "Dapagliflozin in
+ * Heart Failure with Mildly Reduced or Preserved Ejection Fraction" (DELIVER) for DAPA-HF, "Oral Semaglutide and
+ * Cardiovascular Outcomes…" (PIONEER 6) for SUSTAIN-6. Every true match in the E15b runs scores 100% both ways.
+ */
+export function closeTitle(actual: string, expected: string): boolean {
+  const a = titleWords(actual);
+  const e = titleWords(expected);
+  if (a.size < 3 || e.size < 3) return false;
+  const shared = [...e].filter((w) => a.has(w)).length;
+  return shared >= 0.9 * e.size && shared >= 0.9 * a.size;
 }
 
 function mentions(text: string, term: string): boolean {

@@ -7,9 +7,9 @@ export const Stage = z.enum(['queued', 'planning', 'searching', 'selecting', 'wr
 export type Stage = z.infer<typeof Stage>;
 
 /**
- * Why a task ended. The first three end `completed`; every other one ends `failed`. `no_evidence` (item 22): every
- * search ran and nothing found names the question's subject, a result in its own right. `no_sources` is no longer
- * produced; it is kept so tasks stored before item 22 still read.
+ * Why a task ended. The first three end `completed`; every other one ends `failed`. `no_evidence`: every search ran
+ * and nothing found names the question's subject, a result in its own right, not a failure. `no_sources` is no longer
+ * produced; it is kept so tasks stored before `no_evidence` existed still read.
  */
 export const StopReason = z.enum([
   'complete',
@@ -37,7 +37,7 @@ export type FailedReason = z.infer<typeof FailedReason>;
 /**
  * Failures a caller can ask for, honoured only when the server allows it, all with no paid call except
  * worker_crash. `provider_error` and `timeout` end the task failed with that reason. `no_sources` (name kept for
- * compatibility) shows the "Nothing found" result instead: completed, outcome no_evidence (item 22). `worker_crash` (Part 0 item 19) hard-kills the worker process mid-task on its first
+ * compatibility) shows the "Nothing found" result instead: completed, outcome no_evidence. `worker_crash` hard-kills the worker process mid-task on its first
  * attempt, after one paid step is saved and while the next is in flight; the task should then finish on a retry.
  */
 export const SimulatedFailure = z.enum(['provider_error', 'timeout', 'no_sources', 'worker_crash']);
@@ -54,7 +54,10 @@ export type SearchStatus = z.infer<typeof SearchStatus>;
 export const SourceFamily = z.enum(['papers', 'preprints', 'trials', 'web', 'patents', 'drug_labels', 'compounds']);
 export type SourceFamily = z.infer<typeof SourceFamily>;
 
-/** What kind of evidence a source is, set by code from its card and trialNctId (contract item 20a). */
+/**
+ * What kind of evidence a source is, set by code from its card and trialNctId. Nothing finer is claimed: code cannot
+ * tell a peer-reviewed paper from a letter, and a paper linked to a trial is not always the trial's own paper.
+ */
 export const SourceTier = z.enum(['registry_record', 'trial_linked_paper', 'journal_paper', 'preprint', 'drug_label', 'patent', 'compound_record', 'web']);
 export type SourceTier = z.infer<typeof SourceTier>;
 

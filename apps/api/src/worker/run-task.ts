@@ -157,7 +157,7 @@ export async function runTask(deps: WorkerDeps, taskId: string): Promise<RunAnsw
   // A simulated failure runs through the real queue and worker but makes no paid call. A simulated crash runs the
   // task for real and kills the first attempt part-way.
   const simulate = task.options.simulateFailure;
-  // 'no_sources' shows the "Nothing found" result (item 22): completed, no_evidence, written by code, no paid call.
+  // 'no_sources' shows the "Nothing found" result: completed, no_evidence, written by code, no paid call.
   if (simulate === 'no_sources') {
     const result = noEvidenceReport({ question: task.question, searches: [], searchedAt: new Date(clock.now()).toISOString(), notMentioned: [], simulated: true });
     try {

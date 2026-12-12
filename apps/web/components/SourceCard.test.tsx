@@ -64,3 +64,12 @@ describe('SourceCard on real sources (parsed from saved Valyu responses)', async
     expect(out).not.toMatch(/undefined|NaN|\[object Object\]/);
   });
 });
+
+describe('"Published in" shows only what the title does not already say', () => {
+  it('drops a citation that repeats the title, keeps a journal name', async () => {
+    const { publishedIn } = await import('./SourceCard');
+    const title = 'Effect of dexamethasone dose on outcomes in acute COVID-19 disease';
+    expect(publishedIn('Snow et al. (2023). Effect of dexamethasone dose on outcomes in acute COVID-19 disease: A meta-analysis.https://doi.org/10.1016/j.jinf.2023.09.008', title)).toBeUndefined();
+    expect(publishedIn('Journal of Infection', title)).toBe('Journal of Infection');
+  });
+});

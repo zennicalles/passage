@@ -1,7 +1,7 @@
 import { createScriptedModel, type ScriptedReply } from '@research-service/providers/testing';
 import { NamedStudy, PipelineStop, ProviderFailure, Report, Source, type ModelRequest, type SearchRecord, type SourceFamily } from '@research-service/shared';
 import { describe, expect, it } from 'vitest';
-import { GAP_SYSTEM, PLANNER_SYSTEM, PLANNER_SYSTEM_STUDIES, PLANNER_SYSTEM_STUDY_TITLES, TITLE_SYSTEM } from './prompts.ts';
+import { GAP_SYSTEM, PLANNER_SYSTEM, PLANNER_SYSTEM_STUDIES, TITLE_SYSTEM } from './prompts.ts';
 import { WRITER_SYSTEM } from './write-prompts.ts';
 import { CUT_OFF_PROBLEM, acceptNames, fixFamilies, isBlog, namedStudyTrail, readPlan, readStudies, readTitles, searchStatus, type Plan } from './pipeline.ts';
 import { runPipelineInMemory, runRetrieval } from './retrieval.ts';
@@ -61,7 +61,7 @@ function writerReply(request: ModelRequest, broken = false): ScriptedReply {
 }
 
 /** The saved Q2 plan names no expected studies, so every planner prompt gets the same answer. */
-const PLANNERS = [PLANNER_SYSTEM, PLANNER_SYSTEM_STUDIES, PLANNER_SYSTEM_STUDY_TITLES];
+const PLANNERS = [PLANNER_SYSTEM, PLANNER_SYSTEM_STUDIES];
 
 function model(opts: { plan?: unknown; gap?: boolean; brokenWrites?: number } = {}) {
   let writes = 0;
@@ -211,7 +211,7 @@ describe('runRetrieval (for the evals)', () => {
     expect(run.selection.sources.length).toBeGreaterThan(0);
   });
 
-  it('every search failing rethrows the failure, so the engine ends the task with its reason', async () => {
+  it('every search failing rethrows the failure, so the worker ends the task with its reason', async () => {
     const plan = q2Plan();
     const overrides = Object.fromEntries(plan.subQuestions.map((s) => [s.queries[0]!, new ProviderFailure('valyu', 'rejected', false, 1, 400)]));
     await expect(runRetrieval(QUESTION, {}, { arm: 'off', valyu: fakeValyu(overrides), model: model({ plan }) })).rejects.toBeInstanceOf(
@@ -234,7 +234,7 @@ describe('runRetrieval (for the evals)', () => {
     await expect(runRetrieval(QUESTION, {}, { arm: 'off', valyu: fakeValyu(overrides), model: model({ plan }), clock: noWait })).rejects.toMatchObject({ kind: 'server' });
   });
 
-  it('item 22: a drug no source mentions ends no_evidence, with no round 2 and the searches kept', async () => {
+  it('nothing found: a drug no source mentions ends no_evidence, with no round 2 and the searches kept', async () => {
     const q = 'Does zorbitinib improve survival in glioblastoma?';
     const plan = q2Plan({ entities: [{ name: 'zorbitinib', synonyms: [] }] });
     const m = model({ plan });
@@ -246,13 +246,13 @@ describe('runRetrieval (for the evals)', () => {
     expect(m.calls.some((c) => c.system === GAP_SYSTEM)).toBe(false);
   });
 
-  it('item 22: every search empty ends no_evidence', async () => {
+  it('nothing found: every search empty ends no_evidence', async () => {
     const plan = { subQuestions: [{ question: 'x', family: 'papers', queries: ['nothing saved for this query'] }], entities: [] };
     const run = await runRetrieval(QUESTION, {}, { arm: 'off', valyu: fakeValyu(), model: model({ plan }), research: { families: 'model' } });
     expect(run.noEvidence).toBe(true);
   });
 
-  it('item 22: nothing kept but a search failed ends provider_error, saying how many failed', async () => {
+  it('nothing kept but a search failed ends provider_error, saying how many failed', async () => {
     const plan = q2Plan({ entities: [{ name: 'zorbitinib', synonyms: [] }] });
     const first = plan.subQuestions[0]!.queries[0]!;
     const run = runRetrieval('Does zorbitinib work?', {}, { arm: 'off', valyu: fakeValyu({ [first]: new ProviderFailure('valyu', 'server', false, 3, 503) }), model: model({ plan }), clock: noWait });
@@ -543,30 +543,5 @@ describe('E12: the planner names the studies it expects', () => {
     ]);
     expect(on.run.namedStudies.every((n) => n.status !== 'found_cited')).toBe(true);
     expect(control.run.searches.filter((s) => s.round === 2).every((s) => !s.trigger)).toBe(true);
-  });
-
-  it('E15: with titles, PubMed is searched by the expected title and the registry by the name; a short title is ignored', async () => {
-    const valyu = fakeValyu();
-    const title = 'Dapagliflozin in heart failure with mildly reduced or preserved ejection fraction';
-    const m = createScriptedModel((request) => {
-      if (request.system === PLANNER_SYSTEM_STUDY_TITLES)
-        return {
-          json: q2Plan({
-            expectedStudies: [
-              { name: 'DELIVER', query: 'DELIVER dapagliflozin heart failure', title },
-              { name: 'DAPA-HF', query: 'DAPA-HF dapagliflozin', title: 'DAPA-HF trial' },
-            ],
-          }),
-        };
-      throw new Error('unknown step');
-    });
-    const run = await runRetrieval(QUESTION, {}, { arm: 'off', valyu, model: m, clock: noWait, research: { namedStudies: true, studyTitles: true } });
-    expect(run.searches.slice(-4).map((s) => `${s.family}:${s.query}`)).toEqual([
-      'trials:DELIVER dapagliflozin heart failure',
-      `papers:${title}`,
-      'trials:DAPA-HF dapagliflozin',
-      'papers:DAPA-HF dapagliflozin',
-    ]);
-    expect(run.plan.searches.slice(-4).map((s) => s.study)).toEqual([{ name: 'DELIVER' }, { name: 'DELIVER', title }, { name: 'DAPA-HF' }, { name: 'DAPA-HF' }]);
   });
 });
