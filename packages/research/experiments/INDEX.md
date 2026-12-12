@@ -35,11 +35,16 @@ trial account). Run 0 below used Gemini (`gemini-3.8-flash`), which is no longer
 | planner | `36e402d38d3f` | run 1 (the product's planner) |
 | gap check | `3584440018f1` | run 1 |
 | writer | `e7bf480b9140` | fc42e1a: numbers in plain form, blogs shown last. Not yet measured; first used in E10 and E11 |
+| writer (W4 shape) | `f2c9cb961732` | writer W4: headline, key studies table, evidence and limits by topic, a year only when given; measured in `writer/INDEX.md` W4 |
+| writer (W4c, reporting only) | `3840951ff80c` | writer W4c: each sentence reports what its passages state, no inference; limits = estimates side by side and authors' stated limits; measured in `writer/INDEX.md` W4c |
+| writer (W4c round 2) | `00ae4a87283b` | writer W4c round 2: no source described by year, venue, tier or kind unless a passage says it; one study per row; `writer/INDEX.md` W4c |
+| writer (W4c round 3) | `df6eca6d4b74` | writer W4c round 3: a source's year as the list gives it, kind words only where title, passage or tier backs them, never peer-reviewed; code checks both in the one re-ask; `writer/INDEX.md` W4c |
+| writer (W4c final) | `c18c66ba71bd` | writer W4c final: round 3 plus "every detail in a sentence or cell is in a passage it cites; a cell cites a passage naming its study"; the full-set merge test, `writer/INDEX.md` W4c |
 | planner naming studies | `85191645b0ff` | E12 arm |
 | planner naming studies with paper titles | `a6ac7aa2d664` | E15 arm (not kept) |
 | named studies' paper titles, separate call | `6c7e8a0a7470` | E15c (measured as `TITLE_SYSTEM` in `runs/e15b/replay.ts`, same text and schema); product from 12 Dec |
 | named patents by title | `f9d184f2586a` | E16 arm (not kept; code in 12c798b, removed after) |
-| query variants | `3c0d6de70a5b` | E19 arm |
+| query variants | `3c0d6de70a5b` | E19 arm (not kept; code in a379a92, removed after) |
 | loop (E10 arms B and C) | `be58e9c97471` | E10 arms |
 
 ## Planned (rules fixed before running; list and order decided 12 Dec)
@@ -328,6 +333,31 @@ two paragraphs later; Q1's headline numbers are cited to an editorial and a comm
   addition, not an experiment.
 
 ## Finished
+
+### E19: two wordings per planned search (13 Dec). Verdict: NOT KEPT; retrieval tuning stops here
+
+Rule as fixed in "Planned" (E19). Code at a379a92 (removed after); runs in `runs/e19/` (script `run.ts`). Round 1 on
+Q1, Q2, Q4, Q5, Q7, Q9, Q11 and q41. Deviation: 2 repeats, not 3. The script's guard stopped before the third
+(paid $1.06; it reserved $0.55 a repeat against a $1.45 limit).
+
+| Arm | Key records per question, r1 / r2 | Sum of worst repeats | Records held in only one repeat |
+|---|---|---|---|
+| Today (one wording) | Q1 1/1, Q2 4/4, Q4 1/0, Q5 2/3, Q7 3/3, Q9 2/1, Q11 3/2, q41 0/0 | 13 | 4 of 17 |
+| Two wordings | the same, except q41 1/0 | 13 | 5 of 18 |
+
+- Not kept: the worst repeats did not rise (the rule needed 2 more), and the records held in only one repeat rose
+  by one. The only gain was q41 repeat 1, which held Penn's US8278036 through a reworded patent search.
+- Cost: 3 to 5 extra searches a task, +$0.01 to +$0.05 a task in round 1 (about +30%). The slowest search rose where
+  a patent variant ran (Q4: 4.9 to 9.6 s, 9.4 to 12.7 s).
+- Cost of the run: Valyu $1.06, model $0.02.
+
+**Run-to-run variance is the main remaining weakness of retrieval (measured, not fixed).** Across repeats of the same
+question at the same settings, a key record held on one run is missed on another in about 1 case in 5. On E10 arm
+A's 3 repeats of 10 tuning questions: 10 of 58 (17%). In E19's today arm, 2 repeats of 8 questions: 4 of 17 (24%).
+The unstable records come from PubMed, the trial registry and patents. Web and PubChem records were steady. Totals
+move less than single records (E10 arm A: 17, 18, 18 of 25), because a miss on one run is often a hit on another
+record. Neither deeper searches (E18) nor a second wording (E19) narrowed it. What varies is which queries the plan
+writes and which records the search ranks first for them.
 
 ### E18: depth, results per search by family (13 Dec). Verdict: NOT KEPT, defaults unchanged
 

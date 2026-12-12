@@ -1,4 +1,4 @@
-import type { Passage, Report, Source, TrialFlag, WrittenSentence } from '@research-service/shared';
+import type { Passage, Report, Source, SourceTier, TrialFlag, WrittenSentence } from '@research-service/shared';
 
 /** A citation group as the writer may put it in the text: `[P12]` or `[P52, P63]`. */
 export const CITATION_GROUP = /\s*\[(P\d+(?:\s*,\s*P\d+)*)\]/g;
@@ -37,6 +37,50 @@ const TWO_PARTIES = /\b(another|the other|a second|other (studies|trials|reviews
 
 export function claimsTwoPartyConflict(text: string): boolean {
   return CONFLICT.test(text) && TWO_PARTIES.test(text);
+}
+
+/**
+ * Words that speak of our own machinery rather than the evidence: "the passages give no figures", "the interval is
+ * cut off". Returns the words found, or undefined. "Passage" alone is left alone (cells are passaged in biology).
+ */
+export function readerLanguage(text: string): string | undefined {
+  const m =
+    /\b(?:the|these|this|those|a|an|no|any|cited|given|other)\s+(?:passages?|excerpts?)\b/i.exec(text) ??
+    /\b(?:is|was|are|were|been|being|gets?|got)\s+(?:cut off|cut short|truncated)\b/i.exec(text);
+  return m?.[0];
+}
+
+/**
+ * Words that describe a source's kind, and what must back each one: a cited source's title or a cited passage
+ * (`text`), or a cited source's tier. "Peer-reviewed" is never backed: a paper's review status is not known
+ * (contract item 20(a)).
+ */
+const SOURCE_KINDS: { word: RegExp; text?: RegExp; tier?: SourceTier }[] = [
+  { word: /\bmeta-?analys[ie]s\b/i, text: /meta-?analy|pooled analysis of \d+ (?:randomi[sz]ed )?trials/i },
+  { word: /\bsystematic(?:ally)? review(?:s|ed)?\b/i, text: /systematic(?:ally)? review/i },
+  { word: /\brandomi[sz]ed\b/i, text: /randomi[sz]|random allocation|randomly (?:assigned|allocated)|\bRCTs?\b/i },
+  { word: /\bpreprints?\b/i, text: /preprint/i, tier: 'preprint' },
+  { word: /\bregistry records?\b/i, tier: 'registry_record' },
+  // "Not peer reviewed" (said of a preprint) is a true statement and is left alone.
+  { word: /(?<!\bnot (?:yet )?)\bpeer[- ]reviewed\b/i },
+];
+
+/**
+ * The kind words in a sentence that nothing it cites backs: "a meta-analysis" whose cited sources' titles and
+ * passages never say meta-analysis, "peer-reviewed" always. Returns the words found.
+ */
+export function unbackedKinds(text: string, cited: { title: string; tier: SourceTier; passages: string[] }[]): string[] {
+  // Titles and passages often use a non-breaking or other Unicode hyphen ("meta‑analysis").
+  const flat = (t: string) => t.replace(/[\u2010-\u2015\u2212]/g, '-');
+  cited = cited.map((c) => ({ ...c, title: flat(c.title), passages: c.passages.map(flat) }));
+  const out: string[] = [];
+  for (const k of SOURCE_KINDS) {
+    const m = k.word.exec(flat(stripCitations(text)));
+    if (!m) continue;
+    const backed = cited.some((c) => (k.tier && c.tier === k.tier) || (k.text && (k.text.test(c.title) || c.passages.some((p) => k.text!.test(p)))));
+    if (!backed) out.push(m[0]);
+  }
+  return out;
 }
 
 /** Sentence text without citation brackets. */
@@ -157,8 +201,12 @@ export function checkSentences(
   sentences: WrittenSentence[],
   passages: Passage[],
   years: Map<string, string> = new Map(),
-  /** Where a name with a number in it may also be found: the question, and each source's title by source id. */
-  names: { question?: string; titles?: Map<string, string> } = {},
+  /**
+   * Where a name with a number in it may also be found: the question, and each source's title by source id.
+   * labels: a sentence's leading label (a table row's study name, "DECLARE-TIMI 58, "), left out of that sentence's
+   * number check and checked once for all sentences sharing it, against every passage they cite together.
+   */
+  names: { question?: string; titles?: Map<string, string>; labels?: Map<number, string> } = {},
 ): CheckResult {
   const byId = new Map(passages.map((p) => [p.id, p]));
   const numberCache = new Map<string, Set<string>>();
@@ -177,6 +225,7 @@ export function checkSentences(
   const oneSourceConflicts: CheckResult['oneSourceConflicts'] = [];
   let cited = 0;
   let resolved = 0;
+  const labelGroups = new Map<string, { first: number; ids: Set<string>; held: Map<string, Passage> }>();
 
   sentences.forEach((s, sentenceIndex) => {
     const ids = citedIds(s);
@@ -196,13 +245,34 @@ export function checkSentences(
     const citedSources = new Set(held.map((p) => p.sourceId));
     if (citedSources.size === 1 && claimsTwoPartyConflict(text)) oneSourceConflicts.push({ sentenceIndex, sourceId: [...citedSources][0]! });
     const vouchers = [...held.map((p) => p.text), ...[...citedSources].map((id) => names.titles?.get(id) ?? ''), names.question ?? ''];
-    const nameNums = nameNumbers(text, vouchers);
-    for (const n of new Set(numbersIn(text))) {
+    const label = names.labels?.get(sentenceIndex);
+    const body = label && text.startsWith(label) ? text.slice(label.length) : text;
+    if (label && body !== text) {
+      const group = labelGroups.get(label) ?? { first: sentenceIndex, ids: new Set<string>(), held: new Map<string, Passage>() };
+      for (const id of ids) group.ids.add(id);
+      for (const p of held) group.held.set(p.id, p);
+      labelGroups.set(label, group);
+    }
+    const nameNums = nameNumbers(body, vouchers);
+    for (const n of new Set(numbersIn(body))) {
       if (!nameNums.has(n) && !held.some((p) => numbersOf(p).has(n))) {
         numbersNotFound.push({ sentence: text, sentenceIndex, number: n, passageIds: ids });
       }
     }
   });
+
+  for (const [label, g] of labelGroups) {
+    const held = [...g.held.values()];
+    const sourcesCited = new Set(held.map((p) => p.sourceId));
+    const vouchers = [...held.map((p) => p.text), ...[...sourcesCited].map((id) => names.titles?.get(id) ?? ''), names.question ?? ''];
+    const name = label.replace(/,\s*$/, '');
+    const nameNums = nameNumbers(name, vouchers);
+    for (const n of new Set(numbersIn(name))) {
+      if (!nameNums.has(n) && !held.some((p) => numbersOf(p).has(n))) {
+        numbersNotFound.push({ sentence: name, sentenceIndex: g.first, number: n, passageIds: [...g.ids] });
+      }
+    }
+  }
 
   return { ok: issues.length === 0, issues, numbersNotFound, citationCheck: { cited, resolved }, oneSourceConflicts };
 }

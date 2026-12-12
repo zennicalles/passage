@@ -2,7 +2,7 @@
 
 // Beside the report: the exact passage a citation points at, the passages around it, and its source.
 import { useEffect, useRef } from 'react';
-import { neighbours, type PassageHit } from '@/lib/evidence';
+import { neighbours, passageForReading, type PassageHit } from '@/lib/evidence';
 import { SourceCard } from './SourceCard';
 
 interface Props {
@@ -52,12 +52,12 @@ export function EvidencePanel({ passageId, hit, citedCount, asOf, takeFocus, onC
 function PassageText({ hit }: { hit: PassageHit }) {
   const { before, after } = neighbours(hit);
   return (
-    <div className="space-y-2 font-serif text-[0.95rem] leading-relaxed">
-      {before && <p className="line-clamp-3 text-faint" title={before.text}><span className="font-mono text-xs">{before.id}</span> {before.text}</p>}
+    <div className="space-y-2 font-serif text-[0.95rem] leading-relaxed [overflow-wrap:anywhere]">
+      {before && <p className="line-clamp-3 text-faint" title={passageForReading(before.text)}><span className="font-mono text-xs">{before.id}</span> {passageForReading(before.text)}</p>}
       <blockquote data-passage-text={hit.passage.id} className="rounded-r border-l-2 border-accent bg-accent-soft py-2.5 pl-3.5 pr-3 text-ink">
-        <span className="font-mono text-xs text-accent">{hit.passage.id}</span> {hit.passage.text}
+        <span className="font-mono text-xs text-accent">{hit.passage.id}</span> {passageForReading(hit.passage.text)}
       </blockquote>
-      {after && <p className="line-clamp-3 text-faint" title={after.text}><span className="font-mono text-xs">{after.id}</span> {after.text}</p>}
+      {after && <p className="line-clamp-3 text-faint" title={passageForReading(after.text)}><span className="font-mono text-xs">{after.id}</span> {passageForReading(after.text)}</p>}
     </div>
   );
 }

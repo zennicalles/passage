@@ -1,0 +1,11 @@
+id	arm	words outside table	numbers not found	trial flags	writer calls	cost USD	secs
+Q2-A-r1	old	866	0	0	1	0.0100	48
+Q2-A-r1	new	677	7	1	1	0.0136	71
+Q4-A-r1	old	981	3	0	1	0.0087	46
+Q4-A-r1	new	729	0	0	1	0.0136	75
+Q5-A-r1	old	934	0	7	1	0.0100	48
+Q5-A-r1	new	905	5	7	1	0.0131	64
+Q7-A-r1	old	932	0	2	1	0.0093	42
+Q7-A-r1	new	872	2	3	1	0.0148	82
+Q10-A-r1	old	731	3	0	1	0.0087	40
+Q10-A-r1	new	561	2	0	1	0.0104	49

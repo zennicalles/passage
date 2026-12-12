@@ -1,0 +1,3 @@
+Q2-A-r1: FAILED ProviderFailure: model truncated (HTTP 200 max_tokens) after 1 attempt(s)
+Q7-A-r1: 2 writer call(s), 52 sentences, numbers not found 0, 14309 chars | $0.0096 | 109 s
+Q9-A-r1: 1 writer call(s), 38 sentences, numbers not found 4, 12440 chars | $0.0094 | 49 s

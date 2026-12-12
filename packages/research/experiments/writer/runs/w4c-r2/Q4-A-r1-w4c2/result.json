@@ -1,0 +1,2071 @@
+{
+ "outcome": "complete",
+ "report": {
+  "markdown": "**A lithium superionic conductor reports 12 mS cm-1 room-temperature conductivity for Li10GeP2S12, while first-principles analyses show sulfide electrolytes are not intrinsically stable against lithium metal [P93](https://pubmed.ncbi.nlm.nih.gov/21804556), [P17](https://pubmed.ncbi.nlm.nih.gov/PMC13148122).**\n\nLi10GeP2S12 is reported at 12 mS cm-1 at room temperature, which the paper describes as exceeding even those of liquid organic electrolytes [P93](https://pubmed.ncbi.nlm.nih.gov/21804556), [P94](https://pubmed.ncbi.nlm.nih.gov/21804556). A BH4-doped Li6PS5Cl0.9(BH4)0.1 electrolyte reached 2.83 × 10-3 S cm-1 at 25 °C, and its Li/Li symmetric cell ran stably for more than 400 h at 0.2 mA cm-2 [P6](https://pubmed.ncbi.nlm.nih.gov/38853459). First-principles thermodynamic analyses put reduction of thio-phosphate sulfide electrolytes at about 1.6-1.7 V, so they are not intrinsically stable against Li metal [P17](https://pubmed.ncbi.nlm.nih.gov/PMC13148122).\n\n## Key studies\n\n| Study | Design and population | Intervention or comparison | Primary result | Key secondary result |\n| --- | --- | --- | --- | --- |\n| A lithium superionic conductor (LGPS) | not reported in the sources | not reported in the sources | Li10GeP2S12 ionic conductivity 12 mS cm-1 at room temperature [P93](https://pubmed.ncbi.nlm.nih.gov/21804556) | Described as exceeding even those of liquid organic electrolytes [P94](https://pubmed.ncbi.nlm.nih.gov/21804556) |\n| BH4-doped Li6PS5Cl | not reported in the sources | Li6PS5Cl0.9(BH4)0.1 electrolyte; Li/SE/Li symmetric cell [P6](https://pubmed.ncbi.nlm.nih.gov/38853459) | 2.83 × 10-3 S cm-1 at 25 °C [P6](https://pubmed.ncbi.nlm.nih.gov/38853459) | Li/Li6PS5Cl0.9(BH4)0.1/Li symmetric cell stable for more than 400 h at 0.2 mA cm-2 [P6](https://pubmed.ncbi.nlm.nih.gov/38853459) |\n| In situ X-ray CT crack study of Li/LPS cells | In situ X-ray computed tomography plus SEM after short-circuiting [P24](https://pubmed.ncbi.nlm.nih.gov/33470786) | Li metal against Li3PS4 (LPS) sulfide electrolyte [P24](https://pubmed.ncbi.nlm.nih.gov/33470786) | LPS reduced at the Li interface; expansion formed cracks that led to short-circuiting [P24](https://pubmed.ncbi.nlm.nih.gov/33470786) | LPS-LiI electrolytes, highly stable to reduction, prevented the repeated degradation [P25](https://pubmed.ncbi.nlm.nih.gov/33470786) |\n| Lu et al. glassy-ceramic Li10GeP2S12 | Single-step high-energy ball milling; heat treatment of as-milled glassy-ceramic [P10](https://pubmed.ncbi.nlm.nih.gov/PMC10375472), [P12](https://pubmed.ncbi.nlm.nih.gov/PMC10375472) | As-milled glassy-ceramic vs post-heated Li10GeP2S12 [P12](https://pubmed.ncbi.nlm.nih.gov/PMC10375472) | 3.27 × 10-3 S cm-1 at room temperature for the optimal heat-treated sample [P12](https://pubmed.ncbi.nlm.nih.gov/PMC10375472) | As-milled glassy-ceramic: 1.07 × 10-3 S cm-1 at room temperature; 44.4 wt % X-ray amorphous [P11](https://pubmed.ncbi.nlm.nih.gov/PMC10375472) |\n| Tanigaki et al. (water-solvent synthesis) | not reported in the sources | Liquid-phase synthesis with water as main solvent [P13](https://pubmed.ncbi.nlm.nih.gov/39660602) | Li10GeP2S12 ionic conductivity 7.7 × 10-3 S cm-1 at 25 °C [P13](https://pubmed.ncbi.nlm.nih.gov/39660602) | Battery with the prepared electrolyte showed reversible operation [P13](https://pubmed.ncbi.nlm.nih.gov/39660602) |\n| Kim et al. (moisture degradation) | First-principles calculations with depth-profiling X-ray photoelectron spectroscopy [P82](https://www.nature.com/articles/s41467-026-75537-0) | Argyrodite Li6PS5Cl exposed to dry-room moisture, dew point −60 to −70 °C [P82](https://www.nature.com/articles/s41467-026-75537-0) | Ionic conductivity drop of 36% within three days [P83](https://www.nature.com/articles/s41467-026-75537-0) | Porous O-enriched surface layer fails to passivate the electrolyte [P83](https://www.nature.com/articles/s41467-026-75537-0) |\n\n## The evidence\n\n### Li10GeP2S12 and liquid-phase routes\n\nA liquid-phase study made Li10GeP2S12 by suspension shaking in 1 d and by solution synthesis in 7.5 h, with 1.6 × 10-3 S cm-1 [P15](https://pubmed.ncbi.nlm.nih.gov/37165722). Solution synthesis in a mixed solvent of 1,2-ethylenediamine and 1,2-ethanedithiol gave Li10GeP2S12 at 0.74 mS cm-1 and Li6PS5Cl at 1.3 mS cm-1, both at 30 °C [P80](https://pubmed.ncbi.nlm.nih.gov/35196412). A rod-like Li6PS5Cl made by a stirring-only liquid-phase process had 1.1 × 10-3 S cm-1 at room temperature [P90](https://iopscience.iop.org/article/10.1149/2.0301903jes/pdf).\n\n### Doping and halide composition of argyrodites\n\nZhang et al. reported Li5.4Al0.2PS5Br at 2.4 × 10-3 S cm-1 at room temperature, and another group reported Te-doped Li6.25PTe0.125S5.125Cl0.75 at 4.5 × 10-3 S cm-1 [P4](https://pubmed.ncbi.nlm.nih.gov/PMC9783369). Fluorine doping to Li6PS5Cl0.3F0.7 highly improved electrochemical stability but reduced ionic conductivity dramatically to 6.63 × 10-4 S cm-1 [P7](https://pubmed.ncbi.nlm.nih.gov/38853459). Li6PS5Cl is reported at about 10-3 S cm-1, against 10-6 to 10-4 S cm-1 for Li6PS5I and Li6PS5Br [P3](https://pubmed.ncbi.nlm.nih.gov/PMC9783369).\n\n### Patents\n\nUS 10541443 B2 provides a sulfide electrolyte (Li2S)x(MS2)y(P2S5)z, with M one of Ge, Sb, Si, Sn, B, Al, Ga, In, Zr, V, Nb and 0.53≤x≤0.74, for favorable ion conductivity [P38](https://patents.google.com/patent/US10541443), [P37](https://patents.google.com/patent/US10541443). EP3163665A1 provides a Li2y+3PS4 material (0.1 ≤ y ≤ 0.175) with an X-ray peak at 2θ = 29.86° ± 1.00°, aiming at favorable ion conductivity and resistance to reduction [P42](https://patents.google.com/patent/EP3163665A1). That application states that the LiGePS-based materials of earlier patent literature have low resistance to reduction [P46](https://patents.google.com/patent/EP3163665A1). US 10903517 B2 discloses a sulfide electrolyte with Li, P, S, Br, I and N, of high robustness in its production step and high lithium ion conductivity [P47](https://patents.google.com/patent/US10903517).\n\n### Stability against lithium metal\n\nSeveral computational and experimental studies found that LGPS, LPS and Li6PS5Cl undergo reduction at low potentials and oxidation at high potentials, despite their cyclic voltammetry windows [P16](https://pubmed.ncbi.nlm.nih.gov/PMC13148122). Cyclic voltammetry often suggests a wider stability window, which is now understood to arise from kinetic limitations and overpotential-driven suppression of decomposition [P17](https://pubmed.ncbi.nlm.nih.gov/PMC13148122). Sulfide electrolytes undergo spontaneous redox reactions on contact with Li metal, and the interfacial resistance rises rapidly and continuously [P18](https://pubmed.ncbi.nlm.nih.gov/PMC13148122). LGPS, LPS and argyrodite LPSX readily break down to Li2S, Li3P, S, GeS2 and LiCl upon contact with Li metal [P19](https://pubmed.ncbi.nlm.nih.gov/PMC13148122). Interphase formation induces void formation and contact loss during Li stripping, leading to current localization and lithium filament growth [P20](https://pubmed.ncbi.nlm.nih.gov/PMC13148122). Li6PS5Cl0.9(BH4)0.1 has a critical current density of 3.5 mA cm-2 from a stepwise current method [P7](https://pubmed.ncbi.nlm.nih.gov/38853459).\n\n### Moisture\n\nTrace moisture in industrial dry rooms degrades the surface of argyrodite Li6PS5Cl, which diminishes ionic transport [P82](https://www.nature.com/articles/s41467-026-75537-0). The resulting porous, O-enriched layer fails to passivate the electrolyte [P83](https://www.nature.com/articles/s41467-026-75537-0).\n\n## Safety\n\nIn one in situ study, lithium short-circuited a cell after the Li3PS4 electrolyte was reduced at the lithium interface, and the expansion formed cracks [P24](https://pubmed.ncbi.nlm.nih.gov/33470786).\n\n## Where the studies differ, and their stated limits\n\n### Room-temperature conductivity of Li10GeP2S12\n\nEstimates, newest first: 1.6 × 10-3 S cm-1 at 25 °C in a powder compact from aqueous synthesis; 7.7 × 10-3 S cm-1 at 25 °C with water as main solvent; 1.6 × 10-3 S cm-1 from liquid-phase synthesis; 3.27 × 10-3 S cm-1 for the optimal post-heated sample; 1.07 × 10-3 S cm-1 for the as-milled glassy-ceramic; 12 mS cm-1 at room temperature in the superionic conductor paper [P87](https://pubmed.ncbi.nlm.nih.gov/41557887/), [P13](https://pubmed.ncbi.nlm.nih.gov/39660602), [P15](https://pubmed.ncbi.nlm.nih.gov/37165722), [P12](https://pubmed.ncbi.nlm.nih.gov/PMC10375472), [P11](https://pubmed.ncbi.nlm.nih.gov/PMC10375472), [P93](https://pubmed.ncbi.nlm.nih.gov/21804556). The authors note that a small change in heat treatment temperature could drastically affect the amounts of amorphous and crystalline phases [P12](https://pubmed.ncbi.nlm.nih.gov/PMC10375472).\n\n### Conductivity of Li6PS5Cl\n\nEstimates, newest first: 2.83 × 10-3 S cm-1 at 25 °C for Li6PS5Cl0.9(BH4)0.1; 1.3 mS cm-1 at 30 °C for solution-synthesized Li6PS5Cl; 1.1 × 10-3 S cm-1 at room temperature for rod-like Li6PS5Cl; 1.1 × 10-3 S cm-1 for Li6PS5Cl made by ball milling and annealing [P6](https://pubmed.ncbi.nlm.nih.gov/38853459), [P80](https://pubmed.ncbi.nlm.nih.gov/35196412), [P90](https://iopscience.iop.org/article/10.1149/2.0301903jes/pdf), [P4](https://pubmed.ncbi.nlm.nih.gov/PMC9783369).\n\n### Stability window against lithium metal\n\nFirst-principles analyses give reduction at about 1.6-1.7 V and oxidation near 2.0-2.3 V for thio-phosphate sulfide electrolytes [P17](https://pubmed.ncbi.nlm.nih.gov/PMC13148122). Earlier cyclic voltammetry windows for these sulfides are described as derived from CV, and the same source attributes apparent stability to kinetic limitations [P16](https://pubmed.ncbi.nlm.nih.gov/PMC13148122), [P17](https://pubmed.ncbi.nlm.nih.gov/PMC13148122).\n\n*Searched on 12 December 2026: 8 searches of PubMed, patents, preprint servers, ClinicalTrials.gov and the web. The newest source cited is from May 2026; the newest found, July 2026.*\n\n## Sources\n\n1. [A lithium superionic conductor](https://pubmed.ncbi.nlm.nih.gov/21804556). PubMed, 2011. Cited as P93, P94.\n2. [Interlayer‐Driven Interfacial Stabilization in Solid Electrolytes for Lithium Batteries: Promises and Challenges](https://pubmed.ncbi.nlm.nih.gov/PMC13148122). PubMed, 2026. Cited as P16, P17, P18, P19, P20.\n3. [Fluorine-Like BH4-Doped Li6PS5Cl with Improved Ionic Conductivity and Electrochemical Stability](https://pubmed.ncbi.nlm.nih.gov/38853459). PubMed, 2024. Cited as P6, P7.\n4. [Visualization and Control of Chemically Induced Crack Formation in All-Solid-State Lithium-Metal Batteries with Sulfide Electrolyte](https://pubmed.ncbi.nlm.nih.gov/33470786). PubMed, 2021. Cited as P24, P25.\n5. [Li-Ion Conductivity of Single-Step Synthesized Glassy-Ceramic Li 10 GeP 2 S 12 and Post-heated Highly Crystalline Li 10 GeP 2 S 12](https://pubmed.ncbi.nlm.nih.gov/PMC10375472). PubMed, 2023. Cited as P10, P11, P12.\n6. [Liquid-phase synthesis of Li4GeS4 and Li10GeP2S12 electrolytes using water as the main solvent](https://pubmed.ncbi.nlm.nih.gov/39660602). PubMed, 2025. Cited as P13.\n7. [Moisture-induced surface degradation mechanism of argyrodite Li6PS5Cl under dry-room conditions](https://www.nature.com/articles/s41467-026-75537-0). nature.com. Cited as P82, P83.\n8. [Li10GeP2S12 solid electrolytes synthesised via liquid-phase methods](https://pubmed.ncbi.nlm.nih.gov/37165722). PubMed, 2023. Cited as P15.\n9. [Universal Solution Synthesis of Sulfide Solid Electrolytes Using Alkahest for All-Solid-State Batteries](https://pubmed.ncbi.nlm.nih.gov/35196412). PubMed, 2022. Cited as P80.\n10. [Application of Rod-Like Li6PS5Cl Directly Synthesized by a Liquid Phase Process to Sheet-Type Electrodes for All-Solid-State Lithium Batteries](https://iopscience.iop.org/article/10.1149/2.0301903jes/pdf). iopscience.iop.org. Cited as P90.\n11. [Cl- and Al-Doped Argyrodite Solid Electrolyte Li 6 PS 5 Cl for All-Solid-State Lithium Batteries with Improved Ionic Conductivity](https://pubmed.ncbi.nlm.nih.gov/PMC9783369). PubMed, 2022. Cited as P3, P4.\n12. [Lithium solid electrolyte](https://patents.google.com/patent/US10541443). Patent US 10541443, 2020. Cited as P37, P38.\n13. [SULFIDE SOLID ELECTROLYTE MATERIAL, BATTERY, AND METHOD FOR PRODUCING SULFIDE SOLID ELECTROLYTE MATERIAL](https://patents.google.com/patent/EP3163665A1). Patent EP3163665A1, 2017. Cited as P42, P46.\n14. [Sulfide solid electrolyte and method of producing the same](https://patents.google.com/patent/US10903517). Patent US 10903517, 2021. Cited as P47.\n15. [Synthesis of Li10GeP2S12 Electrolyte Using Aqueous Solution](https://pubmed.ncbi.nlm.nih.gov/41557887/). PubMed, 2026. Cited as P87.\n",
+  "citationCheck": {
+   "cited": 61,
+   "resolved": 61
+  },
+  "numbersNotFound": [],
+  "asOf": {
+   "searchedAt": "2026-12-12T00:00:00.000Z",
+   "searches": 8,
+   "failedSearches": 0,
+   "datasets": [
+    "valyu/valyu-pubmed",
+    "valyu/valyu-patents",
+    "valyu/valyu-patents-epo",
+    "valyu/valyu-arxiv",
+    "valyu/valyu-biorxiv",
+    "valyu/valyu-medrxiv",
+    "valyu/valyu-clinical-trials",
+    "web"
+   ],
+   "newestEvidence": "2026-07-22"
+  }
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC9783369",
+   "title": "Cl- and Al-Doped Argyrodite Solid Electrolyte Li 6 PS 5 Cl for All-Solid-State Lithium Batteries with Improved Ionic Conductivity",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC9783369",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "2611fcba-1d8e-400b-9c4b-42de343cb54c:PMC9783369:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Yeong Jun Choi",
+     "Sun-I Kim",
+     "Mingyu Son",
+     "Jung Woo Lee",
+     "Duck Hyun Lee",
+     "Dawei Su",
+     "Jun Liu"
+    ],
+    "citation": "Yeong Jun Choi et al. (2022). Cl- and Al-Doped Argyrodite Solid Electrolyte Li 6 PS 5 Cl for All-Solid-State Lithium Batteries with Improved Ionic Conductivity.https://doi.org/10.3390/nano12244355",
+    "publicationDate": "2022-12-07",
+    "doi": "10.3390/nano12244355",
+    "pmid": "36558208",
+    "pmcid": "PMC9783369",
+    "citationCount": 29
+   },
+   "passages": [
+    {
+     "id": "P1",
+     "sourceId": "S1",
+     "order": 0,
+     "text": "## 1. Introduction\nLithium-ion batteries are the core technology for electric vehicles and energy storage systems due to their high energy density and long cycle life [1,2,3,4]. However, most commercialized lithium-ion batteries use liquid electrolytes, which increases the risk of ignition and explosion [5,6,7,8]. All-solid-state batteries use solid electrolytes, which are safer than flammable organic solvents, and they have a high energy density as well. Thus, they are expected to outperform lithium-ion batteries in most aspects [9,10,11,12]. Despite these advantages, all-solid-state batteries have faced challenges in commercialization because the ionic conductivity of the solid electrolyte is generally several tens of times lower than that of the liquid electrolyte [7,13]."
+    },
+    {
+     "id": "P2",
+     "sourceId": "S1",
+     "order": 1,
+     "text": "Since ionic conductivity is linked to cell performance, high ionic conductivity is required to realize high charge/discharge rates and capacity [5]. Therefore, extensive research has been conducted to improve the ionic conductivity of solid electrolytes [14].\n\nSolid electrolytes are divided into organic solid electrolytes (polymer-based) and inorganic solid electrolytes (oxide-based or sulfide-based) depending on the material used. The polymer-based solid electrolyte has excellent mechanical properties and is easy to apply as a flexible battery but has very low ionic conductivity (10−5-10−8 S cm−1) [15]. In contrast, oxide-based solid electrolytes have high voltage stability and are stable in air but require high temperatures (800-1000 °C) for the sintering process and have low ionic conductivities (10−5-10−6 S cm−1) [16]."
+    },
+    {
+     "id": "P3",
+     "sourceId": "S1",
+     "order": 2,
+     "text": "Among many solid electrolytes, sulfide-based solid electrolytes, particularly argyrodite solid electrolytes, having the structure of lithium phosphorus sulfur X (Li6PS5X, where X = Cl, Br, or I), are attracting attention because they have relatively high ionic conductivities and enable the synthesis of materials with various compositions through the substitution of cations and anions [17].\n\nLi6PS5Cl has a relatively high ionic conductivity of 10−3 S cm−1 as compared to Li6PS5I and Li6PS5Br, which have low ionic conductivities in the range of 10−6-10−4 S cm−1 [18,19,20]. Therefore, the Li6PS5Cl solid electrolyte has received great attention for its potential use in commercial all-solid-state batteries. Generally, argyrodite Li6PS5Cl is synthesized by ball milling precursors and annealing [21,22]."
+    },
+    {
+     "id": "P4",
+     "sourceId": "S1",
+     "order": 3,
+     "text": "Yu et al. prepared a Li6PS5Cl solid electrolyte with a conductivity of 1.1 × 10−3 S cm−1 by ball milling the precursors at 550 rpm for 10 h and annealing at 550 °C for 5 h [23]. Recently, several studies have reported the increased ionic conductivity of solid electrolytes with ionic doping [17,24,25,26,27,28,29]. Doping is the intentional introduction of impurities into an intrinsic material to modulate its electrical, optical, and structural properties. Zhang et al. reported Al3+/B3+ as a partial substitution of lithium (Li) sites for Li6PS5X (X = Cl and Br) based on X-ray diffraction (XRD) refinement, and Li5.4Al0.2PS5Br showed an increased ionic conductivity of 2.4 × 10−3 S cm−1 at room temperature [24]. In another group, tellurium (Te)-doped Li6.25PTe0.125S5.125Cl0.75 exhibited a relatively high ionic conductivity of 4.5 × 10−3 S cm−1 at room temperature [29]."
+    },
+    {
+     "id": "P5",
+     "sourceId": "S1",
+     "order": 4,
+     "text": "In this study, we report the co-doping of cations and halogen elements into argyrodite LI6PS5Cl to improve the ionic conductivity of the solid electrolyte for all-solid-state lithium batteries. The crystal structure of cubic Li6PS5Cl within the argyrodite group consists of PS43− tetrahedra and isolated S2−/Cl− and Li+ ions [20]. Li+ sites are capable of various Li+ ion jumps. The high ionic conductivity is indicated by disordered phases of S2− and Cl− at two crystallographic positions (4a, 4c Wyckoff) in the cubic lattice. The substitution of Cl− in the lattice of two mixed S2−/Cl− sites induces vacancies at Li+ sites [30]...."
+    }
+   ],
+   "foundBy": [
+    "search-1-00"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2022-12-07",
+   "authors": [
+    "Yeong Jun Choi",
+    "Sun-I Kim",
+    "Mingyu Son",
+    "Jung Woo Lee",
+    "Duck Hyun Lee",
+    "Dawei Su",
+    "Jun Liu"
+   ],
+   "doi": "10.3390/nano12244355",
+   "citation": "Yeong Jun Choi et al. (2022). Cl- and Al-Doped Argyrodite Solid Electrolyte Li 6 PS 5 Cl for All-Solid-State Lithium Batteries with Improved Ionic Conductivity.https://doi.org/10.3390/nano12244355",
+   "citationCount": 29,
+   "abstract": "Title: Cl- and Al-Doped Argyrodite Solid Electrolyte Li 6 PS 5 Cl for All-Solid-State Lithium Batteries with Improved Ionic Conductivity\n\nAuthors: ['Yeong Jun Choi' 'Sun-I Kim' 'Mingyu Son' 'Jung Woo Lee' 'Duck Hyun Lee'\n 'Dawei Su' 'Jun Liu']\n\nArgyrodite solid electrolytes such as lithium phosphorus sulfur chloride (Li6PS5Cl) have recently attracted great attention due to their excellent lithium-ion transport properties, which are applicable to all-solid-state lithium batteries. In this study, we report the improved ionic conductivity of an argyrodite solid electrolyte, Li6PS5Cl, in all-solid-state lithium batteries via the co-doping of chlorine (Cl) and aluminum (Al) elements. Electrochemical analysis was conducted on the doped argyrodite structure of Li6PS5Cl, which revealed that the substitution of cations and anions greatly improved the ionic conductivity of solid electrolytes. The ionic conductivity of the Cl- and Al-doped Li6PS5Cl (Li5.4Al0.1PS4.7Cl1.3) electrolyte was 7.29 × 10−3 S cm−1 at room temperature, which is 4.7 times higher than that of Li6PS5Cl. The Arrhenius plot of the Li5.4Al0.1PS4.7Cl1.3 electrolyte further elucidated its low activation energy at 0.09 eV.",
+   "relevanceScore": 0.9030428851695068
+  },
+  {
+   "id": "S2",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38853459",
+   "title": "Fluorine-Like BH4-Doped Li6PS5Cl with Improved Ionic Conductivity and Electrochemical Stability.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38853459",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "239f4b15-f86a-5d76-9f42-a0a7e04898b6:38853459:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Lulin Liu",
+     "Heng Wang",
+     "Daixin Ye",
+     "Hongbin Zhao",
+     "Jiujun Zhang",
+     "Ya Tang"
+    ],
+    "citation": "Lulin Liu et al. (2024). Fluorine-Like BH4-Doped Li6PS5Cl with Improved Ionic Conductivity and Electrochemical Stability.https://doi.org/10.1021/acsami.4c05403",
+    "publicationDate": "2024-06-19",
+    "doi": "10.1021/acsami.4c05403",
+    "pmid": "38853459",
+    "citationCount": 12
+   },
+   "passages": [
+    {
+     "id": "P6",
+     "sourceId": "S2",
+     "order": 0,
+     "text": "Sulfide-based solid electrolytes with high ionic conductivity have attracted a lot of attention. However, the incompatibility and interfacial instability of sulfides with the lithium metal anode have emerged as pivotal constraints on their development. To address this challenge, we proposed and successfully synthesized the BH4- doped argyrodite-type electrolyte Li6PS5Cl0.9(BH4)0.1 by mechanical ball milling and annealing. This electrolyte not only exhibits an exceptionally high ionic conductivity of 2.83 × 10-3 S cm-1 at 25 °C but also demonstrates outstanding electrochemical stability. The Li/Li6PS5Cl0.9(BH4)0.1/Li symmetric cell can stably run for more than 400 h at a current density of 0.2 mA cm-2."
+    },
+    {
+     "id": "P7",
+     "sourceId": "S2",
+     "order": 1,
+     "text": "In sharp contrast, although the F- doped sample, Li6PS5Cl0.3F0.7, can highly improve Li6PS5Cl's electrochemical stability, the ionic conductivity will reduce dramatically to 6.63 × 10-4 S cm-1. The stepwise current method reveals a critical current density of 3.5 mA cm-2 for Li6PS5Cl0.9(BH4)0.1, which makes it a competitive sulfide-based solid electrolyte. This research offers valuable insights for designing new borohydride-containing solid electrolytes."
+    }
+   ],
+   "foundBy": [
+    "search-1-00"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2024-06-19",
+   "authors": [
+    "Lulin Liu",
+    "Heng Wang",
+    "Daixin Ye",
+    "Hongbin Zhao",
+    "Jiujun Zhang",
+    "Ya Tang"
+   ],
+   "doi": "10.1021/acsami.4c05403",
+   "citation": "Lulin Liu et al. (2024). Fluorine-Like BH4-Doped Li6PS5Cl with Improved Ionic Conductivity and Electrochemical Stability.https://doi.org/10.1021/acsami.4c05403",
+   "citationCount": 12,
+   "abstract": "Title: Fluorine-Like BH4-Doped Li6PS5Cl with Improved Ionic Conductivity and Electrochemical Stability.\n\nAuthors: Lulin Liu, Heng Wang, Daixin Ye, Hongbin Zhao, Jiujun Zhang, Ya Tang\n\nSulfide-based solid electrolytes with high ionic conductivity have attracted a lot of attention. However, the incompatibility and interfacial instability of sulfides with the lithium metal anode have emerged as pivotal constraints on their development. To address this challenge, we proposed and successfully synthesized the BH4- doped argyrodite-type electrolyte Li6PS5Cl0.9(BH4)0.1 by mechanical ball milling and annealing. This electrolyte not only exhibits an exceptionally high ionic conductivity of 2.83 × 10-3 S cm-1 at 25 °C but also demonstrates outstanding electrochemical stability. The Li/Li6PS5Cl0.9(BH4)0.1/Li symmetric cell can stably run for more than 400 h at a current density of 0.2 mA cm-2. In sharp contrast, although the F- doped sample, Li6PS5Cl0.3F0.7, can highly improve Li6PS5Cl's electrochemical stability, the ionic conductivity will reduce dramatically to 6.63 × 10-4 S cm-1. The stepwise current method reveals a critical current density of 3.5 mA cm-2 for Li6PS5Cl0.9(BH4)0.1, which makes it a competitive sulfide-based solid electrolyte. This research offers valuable insights for designing new borohydride-containing solid electrolytes.",
+   "relevanceScore": 0.8938401946002672
+  },
+  {
+   "id": "S3",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC10375472",
+   "title": "Li-Ion Conductivity of Single-Step Synthesized Glassy-Ceramic Li 10 GeP 2 S 12 and Post-heated Highly Crystalline Li 10 GeP 2 S 12",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC10375472",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "f33873b6-78bf-4933-a93a-ce1537699215:PMC10375472:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Xin Lu",
+     "Anna Windmüller",
+     "Dana Schmidt",
+     "Sandro Schöner",
+     "Chih-Long Tsai",
+     "Hans Kungl",
+     "Xunfan Liao",
+     "Yiwang Chen",
+     "Shicheng Yu",
+     "Hermann Tempel",
+     "Rüdiger-A. Eichel"
+    ],
+    "citation": "Xin Lu et al. (2023). Li-Ion Conductivity\nof Single-Step Synthesized Glassy-Ceramic\nLi 10 GeP 2 S 12 and Post-heated Highly\nCrystalline Li 10 GeP 2 S 12.https://doi.org/10.1021/acsami.3c05878",
+    "publicationDate": "2023-07-13",
+    "doi": "10.1021/acsami.3c05878",
+    "pmid": "37442800",
+    "pmcid": "PMC10375472",
+    "citationCount": 13
+   },
+   "passages": [
+    {
+     "id": "P8",
+     "sourceId": "S3",
+     "order": 0,
+     "text": "of Single-Step Synthesized Glassy-Ceramic\nLi 10 GeP 2 S 12 and Post-heated Highly\nCrystalline Li 10 GeP 2 S 12\n\nAuthors: Xin Lu, Anna Windmüller, Dana Schmidt, Sandro Schöner, Chih-Long Tsai, Hans Kungl, Xunfan Liao, Yiwang Chen, Shicheng Yu, Hermann Tempel, Rüdiger-A. Eichel\n\n## Introduction\nSince their first commercialization in\n1991, Li-ion batteries have\nbeen used in more and more daily electronic devices and have become\nintegral to modern society.1 However, the\never-increasing demand for higher energy storage and increased safety\nhas accelerated the need for new battery technologies. All-solid-state\nbatteries (ASSBs) have therefore been proposed as a replacement."
+    },
+    {
+     "id": "P9",
+     "sourceId": "S3",
+     "order": 1,
+     "text": "To\ncreate a practical ASSB, a suitable solid-state electrolyte (SSE)\nwith sufficiently high Li-ion conductivity is essential.2\nThe search for a suitable electrolyte to\nbe used in ASSBs has led\nto a rich research history of solid-state electrolytes (SSEs). While\nsulfide-based SSEs have been in early development since the 1980s\nwith the development of Li4SiS4,3 a large push in the development of lithium phosphosulfide\nelectrolytes started around the new millennium.4−6 Due to the renewed\ninterest in lithium phosphosulfide, a breakthrough was made with the\nsynthesis of Li10GeP2S12, commonly\nreferred to as LGPS.7 Li10GeP2S12 was synthesized by first mixing Li2S, P2S5, and GeS2 via vibration\nmilling after which it was heat-treated at 550 °C in an evacuated\nquartz tube."
+    },
+    {
+     "id": "P10",
+     "sourceId": "S3",
+     "order": 2,
+     "text": "Due to the high room temperature Li-ion conductivity\nachieved, in the range of 10-2 S cm-1, a large amount of research has subsequently been carried out on\nLi10GeP2S12 by various groups. Although\nvarious synthesis routes for Li10GeP2S12 have been proposed, they all typically follow a two-step regime\nin which the material is first milled after which a heat treatment\nprocess is carried out.8−15\nThis work begins by first presenting an alternative synthesis\nmethod,\nwhich is capable of producing glassy-ceramic Li10GeP2S12 via single-step high energy ball milling. While\nvarious lithium phosphosulfide-based solid electrolytes have been\nsynthesized via continuous ball milling, none have so far been reported\nfor the lithium superionic conductor Li10GeP2S12.16−20 In this work, stoichiometric ratios of Li2S, GeS2, and P2S5 were subjected to intensive\nkinetic collisions via high-energy ball milling."
+    },
+    {
+     "id": "P11",
+     "sourceId": "S3",
+     "order": 3,
+     "text": "Investigations were\nthen carried out after various continuous milling times utilizing\npowder X-ray diffraction (XRD). It was determined that three distinct\nstages could be identified and that with sufficient milling times,\na glassy-ceramic Li10GeP2S12 could\nbe achieved without a heat treatment step. Electrochemical impedance\nspectroscopy (EIS) was carried out to show that, despite its low crystallinity\nand high amorphous content, a high Li-ion conductivity was achieved\nwith a value of 1.07 × 10-3 S cm-1 at room temperature.\n\nIn the second part of this work, the\ncrystallinity of the as-milled\nLi10GeP2S12 was investigated utilizing\ntransmission XRD with hard X-rays (HXRD) along with quantitative phase\nanalysis (QPA) where it was shown to contain a large percentage of\nX-ray amorphous phases (44.4 wt % of amorphous content)."
+    },
+    {
+     "id": "P12",
+     "sourceId": "S3",
+     "order": 4,
+     "text": "The crystallinity\nof the as-milled Li10GeP2S12 was\nthen increased by utilizing an additional heat treatment step. The\nheat treatment was carried out at various temperatures, and its X-ray\namorphous and crystalline content was determined via QPA. Under optimal\nheat treatment conditions, the crystallinity of the heat-treated as-milled\nglassy-ceramic Li10GeP2S12 increased\ndrastically, which results in an almost fully crystalline Li10GeP2S12. With the increase in crystallinity,\nit was found that the Li-ion conductivity also increased significantly\nby over 200% to 3.27 × 10-3 S cm-1 at room temperature for the optimal sample. However, it was also\nobserved that a small change in the heat treatment temperature could\ndrastically affect the amount of amorphous and crystalline phases,\n..."
+    }
+   ],
+   "foundBy": [
+    "search-1-00"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2023-07-13",
+   "authors": [
+    "Xin Lu",
+    "Anna Windmüller",
+    "Dana Schmidt",
+    "Sandro Schöner",
+    "Chih-Long Tsai",
+    "Hans Kungl",
+    "Xunfan Liao",
+    "Yiwang Chen",
+    "Shicheng Yu",
+    "Hermann Tempel",
+    "Rüdiger-A. Eichel"
+   ],
+   "doi": "10.1021/acsami.3c05878",
+   "citation": "Xin Lu et al. (2023). Li-Ion Conductivity\nof Single-Step Synthesized Glassy-Ceramic\nLi 10 GeP 2 S 12 and Post-heated Highly\nCrystalline Li 10 GeP 2 S 12.https://doi.org/10.1021/acsami.3c05878",
+   "citationCount": 13,
+   "abstract": "Title: Li-Ion Conductivity\nof Single-Step Synthesized Glassy-Ceramic\nLi 10 GeP 2 S 12 and Post-heated Highly\nCrystalline Li 10 GeP 2 S 12\n\nAuthors: ['Xin Lu' 'Anna Windmüller' 'Dana Schmidt' 'Sandro Schöner'\n 'Chih-Long Tsai' 'Hans Kungl' 'Xunfan Liao' 'Yiwang Chen' 'Shicheng Yu'\n 'Hermann Tempel' 'Rüdiger-A. Eichel']\n\nLi10GeP2S12 is a phosphosulfide\nsolid electrolyte that exhibits exceptionally high Li-ion conductivity,\nreaching a conductivity above 10-3 S cm-1 at room temperature, rivaling that of liquid electrolytes. Herein,\na method to produce glassy-ceramic Li10GeP2S12 via a single-step utilizing high-energy ball milling was\ndeveloped and systematically studied. During the high energy milling\nprocess, the precursors experience three different stages, namely,\nthe ‘Vitrification zone’ where the precursors undergo\nhomogenization and amorphization, ‘Intermediary zone’\nwhere Li3PS4 and Li4GeS4 are formed, and the ‘Product stage’ where the desired\nglassy-ceramic Li10GeP2S12 is formed\nafter 520 min of milling. At room temperature, the as-milled sample\nachieved a high ionic conductivity of 1.07 × 10-3 S cm-1. It was determined via quantitative phase\nanalyses (QPA) of transmission X-ray diffraction results that the\nas-milled Li10GeP2S12 possessed a\nhigh degree of amorphization (44.4 wt %). To further improve the crystallinity\nand ionic conductivity of the Li10GeP2S12, heat treatment of the as-milled sample was carried out.\nThe optimal heat-treated Li10GeP2S12 is almost fully crystalline and possesses a room temperature ionic\nconductivity of 3.27 × 10-3 S cm-1, an over 200% increase compared to the glassy-ceramic Li10GeP2S12. These findings help provide previously\nlacking insights into the controllable preparation of Li10GeP2S12 material.",
+   "relevanceScore": 0.8486623184613508
+  },
+  {
+   "id": "S4",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39660602",
+   "title": "Liquid-phase synthesis of Li4GeS4 and Li10GeP2S12 electrolytes using water as the main solvent.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39660602",
+     "source": "valyu/valyu-pubmed"
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39660602/",
+     "source": "web"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "ae079cae-5db4-5861-b0f4-8a5eb3eeca0f:39660602:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Hayata Tanigaki",
+     "Takuya Kimura",
+     "Eiji Kurioka",
+     "Kota Motohashi",
+     "Atsushi Sakuda",
+     "Masahiro Tatsumisago",
+     "Akitoshi Hayashi"
+    ],
+    "citation": "Hayata Tanigaki et al. (2025). Liquid-phase synthesis of Li4GeS4 and Li10GeP2S12 electrolytes using water as the main solvent.https://doi.org/10.1039/d4cc04708g",
+    "publicationDate": "2025-01-07",
+    "doi": "10.1039/d4cc04708g",
+    "pmid": "39660602",
+    "citationCount": 2
+   },
+   "passages": [
+    {
+     "id": "P13",
+     "sourceId": "S4",
+     "order": 0,
+     "text": "Liquid-phase synthesis using water as a solvent with low environmental impact was demonstrated to synthesize sulfide electrolytes. Li10GeP2S12 was successfully synthesized and exhibited an ionic conductivity of 7.7 × 10-3 S cm-1 at 25 °C. An all-solid-state battery was fabricated using the prepared electrolyte and its reversible operation was demonstrated."
+    },
+    {
+     "id": "P14",
+     "sourceId": "S4",
+     "order": 1,
+     "text": "Title: Liquid-phase synthesis of Li4GeS4 and Li10GeP2S12 electrolytes using water as the main solvent.\n\nAuthors: Hayata Tanigaki, Takuya Kimura, Eiji Kurioka, Kota Motohashi, Atsushi Sakuda, Masahiro Tatsumisago, Akitoshi Hayashi\n\nLiquid-phase synthesis using water as a solvent with low environmental impact was demonstrated to synthesize sulfide electrolytes. Li10GeP2S12 was successfully synthesized and exhibited an ionic conductivity of 7.7 × 10-3 S cm-1 at 25 °C. An all-solid-state battery was fabricated using the prepared electrolyte and its reversible operation was demonstrated."
+    }
+   ],
+   "foundBy": [
+    "search-1-00",
+    "search-1-05"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2025-01-07",
+   "authors": [
+    "Hayata Tanigaki",
+    "Takuya Kimura",
+    "Eiji Kurioka",
+    "Kota Motohashi",
+    "Atsushi Sakuda",
+    "Masahiro Tatsumisago",
+    "Akitoshi Hayashi"
+   ],
+   "doi": "10.1039/d4cc04708g",
+   "citation": "Hayata Tanigaki et al. (2025). Liquid-phase synthesis of Li4GeS4 and Li10GeP2S12 electrolytes using water as the main solvent.https://doi.org/10.1039/d4cc04708g",
+   "citationCount": 2,
+   "abstract": "Title: Liquid-phase synthesis of Li4GeS4 and Li10GeP2S12 electrolytes using water as the main solvent.\n\nAuthors: Hayata Tanigaki, Takuya Kimura, Eiji Kurioka, Kota Motohashi, Atsushi Sakuda, Masahiro Tatsumisago, Akitoshi Hayashi\n\nLiquid-phase synthesis using water as a solvent with low environmental impact was demonstrated to synthesize sulfide electrolytes. Li10GeP2S12 was successfully synthesized and exhibited an ionic conductivity of 7.7 × 10-3 S cm-1 at 25 °C. An all-solid-state battery was fabricated using the prepared electrolyte and its reversible operation was demonstrated.",
+   "relevanceScore": 0.8308995819056679
+  },
+  {
+   "id": "S5",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37165722",
+   "title": "Li10GeP2S12 solid electrolytes synthesised via liquid-phase methods.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37165722",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "9c406b1c-c1f1-5ffc-bfcf-8cb2f2cb53df:37165722:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Kazuhiro Hikima",
+     "Kaito Ogawa",
+     "Hirotada Gamo",
+     "Atsunori Matsuda"
+    ],
+    "citation": "Kazuhiro Hikima et al. (2023). Li10GeP2S12 solid electrolytes synthesised via liquid-phase methods.https://doi.org/10.1039/d3cc01018j",
+    "publicationDate": "2023-05-25",
+    "doi": "10.1039/d3cc01018j",
+    "pmid": "37165722",
+    "citationCount": 22
+   },
+   "passages": [
+    {
+     "id": "P15",
+     "sourceId": "S5",
+     "order": 0,
+     "text": "Li10GeP2S12 solid electrolytes for all-solid-state batteries were synthesised through liquid-phase shaking, which is a suspension synthesis method, in 1 d. Additionally, Li10GeP2S12 solid electrolytes were prepared in 7.5 h, which is the fastest synthesis time, through solution synthesis using excess sulfur and a mixed solvent of acetonitrile, tetrahydrofuran, and ethanol. These Li10GeP2S12 solid electrolytes exhibited an ionic conductivity of 1.6 × 10-3 S cm-1, which is the highest ionic conductivity of previous studies of liquid phase synthesis. Therefore, Li10GeP2S12 solid electrolytes with high ionic conductivity can be rapidly synthesised via liquid-phase methods."
+    }
+   ],
+   "foundBy": [
+    "search-1-00"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2023-05-25",
+   "authors": [
+    "Kazuhiro Hikima",
+    "Kaito Ogawa",
+    "Hirotada Gamo",
+    "Atsunori Matsuda"
+   ],
+   "doi": "10.1039/d3cc01018j",
+   "citation": "Kazuhiro Hikima et al. (2023). Li10GeP2S12 solid electrolytes synthesised via liquid-phase methods.https://doi.org/10.1039/d3cc01018j",
+   "citationCount": 22,
+   "abstract": "Title: Li10GeP2S12 solid electrolytes synthesised via liquid-phase methods.\n\nAuthors: Kazuhiro Hikima, Kaito Ogawa, Hirotada Gamo, Atsunori Matsuda\n\nLi10GeP2S12 solid electrolytes for all-solid-state batteries were synthesised through liquid-phase shaking, which is a suspension synthesis method, in 1 d. Additionally, Li10GeP2S12 solid electrolytes were prepared in 7.5 h, which is the fastest synthesis time, through solution synthesis using excess sulfur and a mixed solvent of acetonitrile, tetrahydrofuran, and ethanol. These Li10GeP2S12 solid electrolytes exhibited an ionic conductivity of 1.6 × 10-3 S cm-1, which is the highest ionic conductivity of previous studies of liquid phase synthesis. Therefore, Li10GeP2S12 solid electrolytes with high ionic conductivity can be rapidly synthesised via liquid-phase methods.",
+   "relevanceScore": 0.7999831570016821
+  },
+  {
+   "id": "S6",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC13148122",
+   "title": "Interlayer‐Driven Interfacial Stabilization in Solid Electrolytes for Lithium Batteries: Promises and Challenges",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC13148122",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "6e5ade19-3954-5000-ad1d-833cb5737726:PMC13148122:1",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Madan Bahadur Saud",
+     "Hansheng Li",
+     "M. Bilal Faheem",
+     "Ruosi Qiao",
+     "Yeqing Wang",
+     "Quinn Qiao"
+    ],
+    "citation": "Madan Bahadur Saud et al. (2026). Interlayer‐Driven Interfacial Stabilization in Solid Electrolytes for Lithium Batteries: Promises and Challenges.https://doi.org/10.1002/cssc.70673",
+    "publicationDate": "2026-05-06",
+    "doi": "10.1002/cssc.70673",
+    "pmid": "42089597",
+    "pmcid": "PMC13148122",
+    "citationCount": 2
+   },
+   "passages": [
+    {
+     "id": "P16",
+     "sourceId": "S6",
+     "order": 0,
+     "text": "2## Engineering of Li Metal Anode/Sulfide SE Interfaces\nSignificant interfacial challenges, including inadequate physical contact, limited chemical and electrochemical stability, dendritic lithium growth, and the buildup of mechanical stress at the Li/sulfide SEs interface, continue to hinder long-term cycling stability of sulfide-based ASSLBs [29, 30]. A primary origin of these failures is the poor thermodynamic stability of sulfide solid electrolytes against Li metal [31]. Several computational and experimental studies revealed that most of the highly conductive sulfide-type solid electrolytes, such as LGPS, LPS, and Li6PS5Cl (LPSCl), undergo reduction at low potentials and oxidation at high potentials, despite their originally reported wide electrochemical stability windows derived from cyclic voltammetry (CV) [31, 32, 33]."
+    },
+    {
+     "id": "P17",
+     "sourceId": "S6",
+     "order": 1,
+     "text": "First-principles thermodynamic analyses show that sulfide SEs possess intrinsically narrow electrochemical stability windows, with thio-phosphate SEs reducing at ∼1.6-1.7 V and oxidizing near ∼2.0-2.3 V, demonstrating that, despite their widespread use, they are not intrinsically stable against either Li metal or high-voltage cathodes [31]. Although cyclic voltammetry often suggests a wider stability window, this apparent stability is now understood to arise from kinetic limitations and overpotential-driven suppression of decomposition, and current understanding suggests that decomposition products form passivating interphases that slow further electrolyte degradation and create the appearance of a wider operating window [33, 34, 35]."
+    },
+    {
+     "id": "P18",
+     "sourceId": "S6",
+     "order": 2,
+     "text": "Fundamentally, the thermodynamic driving force for chemical reactions at the electrode-electrolyte interface is governed by the electrode's chemical potential (µa) and the electrolyte's lowest unoccupied molecular orbital (LUMO) energy level (Figure [cssc70673-fig-0002]) [29]. Owing to the exceptionally low chemical potential of metallic lithium (−3.04 V vs the standard hydrogen electrode), achieving chemical compatibility with most solid electrolyte systems is inherently challenging. As a result, sulfide electrolytes undergo spontaneous redox reactions upon contact with Li metal, producing various decomposition species at the Li/SE interface (Figure [cssc70673-fig-0002]) [37]. Electrochemical impedance spectroscopy further reveals that this interfacial reaction is accompanied by a rapid and continuous increase in interfacial resistance."
+    },
+    {
+     "id": "P19",
+     "sourceId": "S6",
+     "order": 3,
+     "text": "As shown in Figure [cssc70673-fig-0002], time-dependent Nyquist plots of symmetric Li/LPS/Li cells exhibit a progressive increase in overall impedance with contact time, which can be assigned to the formation and thickening of a resistive interphase at the Li/sulfide SE interface [25]. These reactions typically yield chemically heterogeneous interphases that can be either kinetically stabilized or continue to evolve depending on the electrolyte chemistry and cycling conditions, driving chemo-mechanical degradation, electrolyte consumption, and rising interfacial impedance [38]. For instance, LGPS, LPS, and argyrodite-type LPS*X* readily break down to Li2S, Li3P, S, GeS2, and LiCl upon contact with Li metal [17]."
+    },
+    {
+     "id": "P20",
+     "sourceId": "S6",
+     "order": 4,
+     "text": "In situ spectroscopy and imaging studies further demonstrate that interphase formation induces void formation and contact loss during Li stripping, leading to current localization and lithium filament growth upon subsequent plating (Figure [cssc70673-fig-0002]), ultimately limiting the critical current density (CCD) and causing premature cell failure [33, 36]. With prolonged cycling, continuous accumulation of such interfacial byproducts, which exhibit lower Li-ion conductivity and higher electronic conductivity than the pristine electrolyte, impede Li-ion transport, increase interfacial resistance, accelerate dendrite propagation, and ultimately lead to severe performance degradation [7, 25, 39]. Therefore, the stable long-term operation of sulfide-based ASSLBs fundamentally relies on engineering robust interphases or artificial"
+    },
+    {
+     "id": "P21",
+     "sourceId": "S6",
+     "order": 5,
+     "text": "Apart from the aforementioned inorganic surface coatings, the insertion of a thin solid polymer electrolyte (SPE) interlayer at the cathode/sulfide SE interface has also emerged as an effective strategy for mitigating interfacial challenges. Owing to their mechanical compliance and good interfacial wettability, SPE interlayers can accommodate chemo-mechanical mismatches and maintain intimate contact between the cathode active material and the sulfide electrolyte. For example, a PVDF-HFP-based SPE interlayer has been introduced at the LiFePO4 (LFP)/sulfide SE interface (Figure [cssc70673-fig-0005])."
+    },
+    {
+     "id": "P22",
+     "sourceId": "S6",
+     "order": 6,
+     "text": "The inclusion of the SPE interlayer at cathode/sulfide SE interface enabled stable cycling of ASSLBs without applying any protective coating on the cathode active materials and under zero external stack pressure, highlighting the ability of polymer interlayers to decouple mechanical stabilization from chemical passivation at the cathode/sulfide SE interface [70].\n\nCollectively, these studies demonstrate that thin, conformal inorganic coatings represent an effective and widely adopted strategy for mitigating interfacial degradation at the cathode-sulfide electrolyte interface. Oxide-based interlayers such as ZrO2 and LiNbO3 can suppress electrolyte oxidation, limit oxygen release from layered oxide cathodes, and reduce the formation of resistive interphases, thereby improving cycling stability in sulfide-based ASSBs."
+    },
+    {
+     "id": "P23",
+     "sourceId": "S6",
+     "order": 7,
+     "text": "However, their effectiveness strongly depends on coating uniformity, interfacial adhesion, and chemical stability under prolonged high-voltage operation. Incomplete surface coverage or gradual chemical degradation can still lead to interfacial failure over extended cycling. These limitations underscore the need for next-generation cathode interlayers that combine chemical robustness with mechanical compliance and scalable processing, motivating continued exploration of hybrid, self-forming, and adaptive interlayer architectures.\n\n4## Engineering of Li Metal Anode/Halide SE Interfaces\nHalide SEs have become the promising SEs for ASSBs alongside sulfide and oxide SEs after Asano et al. reported lithium halide SEs, Li3YCl6 (LYC) and Li3YBr6 (LYB), to exhibit high lithium-ion conductivity, high deformability, and high chemical and electrochemical stability in 2018 [19]."
+    }
+   ],
+   "foundBy": [
+    "search-1-01"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2026-05-06",
+   "authors": [
+    "Madan Bahadur Saud",
+    "Hansheng Li",
+    "M. Bilal Faheem",
+    "Ruosi Qiao",
+    "Yeqing Wang",
+    "Quinn Qiao"
+   ],
+   "doi": "10.1002/cssc.70673",
+   "citation": "Madan Bahadur Saud et al. (2026). Interlayer‐Driven Interfacial Stabilization in Solid Electrolytes for Lithium Batteries: Promises and Challenges.https://doi.org/10.1002/cssc.70673",
+   "citationCount": 2,
+   "abstract": "Title: Interlayer‐Driven Interfacial Stabilization in Solid Electrolytes for Lithium Batteries: Promises and Challenges\n\nAuthors: Madan Bahadur Saud, Hansheng Li, M. Bilal Faheem, Ruosi Qiao, Yeqing Wang, Quinn Qiao\n\nDespite major progress in developing solid electrolytes (SEs) with high ionic conductivity, the performance of all-solid-state Li-metal batteries (ASSLBs) remains dominated by interfacial impedance that develops at the electrode-electrolyte interface. Sulfide and halide SEs have emerged as leading candidates for high-energy density ASSLBs owing to their exceptional ionic conductivities, low grain-boundary resistance, and favorable mechanical deformability. However, their practical implementation is still constrained by severe interfacial instabilities with both Li-metal anodes and high-voltage layered oxide cathodes. Interlayer engineering, specifically the incorporation of a functional interlayer between the electrode and SE, has become one of the most effective strategies to mitigate these challenges, enabling suppression of electrolyte decomposition, reduction of space-charge effects, homogenization of Li flux, and stabilization of interphases under high current densities. In this review, we aim to recapitulate the recent developments made in the interlayer-engineering approaches that span over a range of sulfide- and halide-based SE systems, which play a central role as fast Li+-conducting media in enabling high-energy-density ASSLB architectures, and distill unified design principles that connect electrochemical stability, ion-transport behavior, and mechanical compliance. Finally, we discuss future directions and research opportunities that define key priorities for scalable interlayer engineering, aimed at accelerating the development of next-generation high-performance ASSLBs.",
+   "relevanceScore": 0.917003911370111
+  },
+  {
+   "id": "S7",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33470786",
+   "title": "Visualization and Control of Chemically Induced Crack Formation in All-Solid-State Lithium-Metal Batteries with Sulfide Electrolyte.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33470786",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "96c3bf53-4276-5cd7-98d7-a23626242d43:33470786:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Misae Otoyama",
+     "Motoshi Suyama",
+     "Chie Hotehama",
+     "Hiroe Kowada",
+     "Yoshihiro Takeda",
+     "Koichiro Ito",
+     "Atsushi Sakuda",
+     "Masahiro Tatsumisago",
+     "Akitoshi Hayashi"
+    ],
+    "citation": "Misae Otoyama et al. (2021). Visualization and Control of Chemically Induced Crack Formation in All-Solid-State Lithium-Metal Batteries with Sulfide Electrolyte.https://doi.org/10.1021/acsami.0c18314",
+    "publicationDate": "2021-02-03",
+    "doi": "10.1021/acsami.0c18314",
+    "pmid": "33470786",
+    "citationCount": 84
+   },
+   "passages": [
+    {
+     "id": "P24",
+     "sourceId": "S7",
+     "order": 0,
+     "text": "The application of lithium metal as a negative electrode in all-solid-state batteries shows promise for optimizing battery safety and energy density. However, further development relies on a detailed understanding of the chemo-mechanical issues at the interface between the lithium metal and solid electrolyte (SE). In this study, crack formation inside the sulfide SE (Li3PS4: LPS) layers during battery operation was visualized using in situ X-ray computed tomography (X-ray CT). Moreover, the degradation mechanism that causes short-circuiting was proposed based on a combination of the X-ray CT results and scanning electron microscopy images after short-circuiting. The primary cause of short-circuiting was a chemical reaction in which LPS was reduced at the lithium interface. The LPS expanded during decomposition, thereby forming small cracks."
+    },
+    {
+     "id": "P25",
+     "sourceId": "S7",
+     "order": 1,
+     "text": "Lithium penetrated the small cracks to form new interfaces with fresh LPS on the interior of the LPS layers. This combination of reduction-expansion-cracking of LPS was repeated at these new interfaces. Lithium clusters eventually formed, thereby generating large cracks due to stress concentration. Lithium penetrated these large cracks easily, finally causing short-circuiting. Therefore, preventing the reduction reaction at the interface between the SE and lithium metal is effective in suppressing degradation. In fact, LPS-LiI electrolytes, which are highly stable to reduction, were demonstrated to prevent the repeated degradation mechanism. These findings will promote all-solid-state lithium-metal battery development by providing valuable insight into the design of the interface between SEs and lithium, where the selection of a suitable SE is vital."
+    }
+   ],
+   "foundBy": [
+    "search-1-01"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2021-02-03",
+   "authors": [
+    "Misae Otoyama",
+    "Motoshi Suyama",
+    "Chie Hotehama",
+    "Hiroe Kowada",
+    "Yoshihiro Takeda",
+    "Koichiro Ito",
+    "Atsushi Sakuda",
+    "Masahiro Tatsumisago",
+    "Akitoshi Hayashi"
+   ],
+   "doi": "10.1021/acsami.0c18314",
+   "citation": "Misae Otoyama et al. (2021). Visualization and Control of Chemically Induced Crack Formation in All-Solid-State Lithium-Metal Batteries with Sulfide Electrolyte.https://doi.org/10.1021/acsami.0c18314",
+   "citationCount": 84,
+   "abstract": "Title: Visualization and Control of Chemically Induced Crack Formation in All-Solid-State Lithium-Metal Batteries with Sulfide Electrolyte.\n\nAuthors: Misae Otoyama, Motoshi Suyama, Chie Hotehama, Hiroe Kowada, Yoshihiro Takeda, Koichiro Ito, Atsushi Sakuda, Masahiro Tatsumisago, Akitoshi Hayashi\n\nThe application of lithium metal as a negative electrode in all-solid-state batteries shows promise for optimizing battery safety and energy density. However, further development relies on a detailed understanding of the chemo-mechanical issues at the interface between the lithium metal and solid electrolyte (SE). In this study, crack formation inside the sulfide SE (Li3PS4: LPS) layers during battery operation was visualized using in situ X-ray computed tomography (X-ray CT). Moreover, the degradation mechanism that causes short-circuiting was proposed based on a combination of the X-ray CT results and scanning electron microscopy images after short-circuiting. The primary cause of short-circuiting was a chemical reaction in which LPS was reduced at the lithium interface. The LPS expanded during decomposition, thereby forming small cracks. Lithium penetrated the small cracks to form new interfaces with fresh LPS on the interior of the LPS layers. This combination of reduction-expansion-cracking of LPS was repeated at these new interfaces. Lithium clusters eventually formed, thereby generating large cracks due to stress concentration. Lithium penetrated these large cracks easily, finally causing short-circuiting. Therefore, preventing the reduction reaction at the interface between the SE and lithium metal is effective in suppressing degradation. In fact, LPS-LiI electrolytes, which are highly stable to reduction, were demonstrated to prevent the repeated degradation mechanism. These findings will promote all-solid-state lithium-metal battery development by providing valuable insight into the design of the interface between SEs and lithium, where the selection of a suitable SE is vital.",
+   "relevanceScore": 0.916819608691972
+  },
+  {
+   "id": "S8",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC13182192",
+   "title": "Interface Stability and Kinetics of Sulfide Electrolytes in all‐Solid‐State Batteries",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC13182192",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "9553b9b4-00e2-4433-b365-bed174f25da3:PMC13182192:1",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Kangli Wang",
+     "Wolfgang G. Zeier",
+     "Jürgen Janek",
+     "Doreen Mollenhauer"
+    ],
+    "citation": "Kangli Wang et al. (2026). Interface Stability and Kinetics of Sulfide Electrolytes in all‐Solid‐State Batteries.https://doi.org/10.1002/anie.202519663",
+    "publicationDate": "2026-04-10",
+    "doi": "10.1002/anie.202519663",
+    "pmid": "41964209",
+    "pmcid": "PMC13182192",
+    "citationCount": 0
+   },
+   "passages": [
+    {
+     "id": "P26",
+     "sourceId": "S8",
+     "order": 0,
+     "text": "From Figure [anie71918-fig-0001], it is evident that the sulfide and phosphate-type cathode materials exhibit less negative reaction energies (from 0.00 to -261 meV/atom) with sulfide electrolytes compared to the oxide cathode materials (from -175 to -963 meV/atom). This suggests that phosphate-type and sulfide cathode materials are thermodynamically more stable in contact with sulfide electrolytes, which is consistent with previous studies [31, 32, 33, 34, 35]. This is also observed in electrochemical reactions as indicated in the Figure [anie71918-fig-0002] and Figures [anie71918-supinfo-0001]. The investigated phosphate-type cathode materials containing PO43− anions possess strong P-O bonds. These chemically stable covalent bonds reduce the reactivity of the phosphate cathode with the sulfide electrolytes."
+    },
+    {
+     "id": "P27",
+     "sourceId": "S8",
+     "order": 1,
+     "text": "Sulfide cathode materials share chemical similarities with the sulfide electrolytes, leading to better chemical compatibility. Therefore, the lack of significant differences in bonding types reduces the driving force for reactions at the interface. In contrast, for oxide cathode materials the large chemical potential difference between oxygen in the cathode and sulfur in the electrolyte promotes interfacial reactions, leading to the ion mutual diffusion at the interface and the formation of byproducts such as Li2S, transition metal sulfides and/or transition metal oxides. The thermal instability of oxide cathode materials when combined with sulfide solid electrolytes is also observed experimentally [36]."
+    },
+    {
+     "id": "P28",
+     "sourceId": "S8",
+     "order": 2,
+     "text": "Taking a closer look at oxide cathodes, layered oxide cathodes generally exhibit more negative (electro)chemical reaction energies with sulfide electrolytes compared to spinel oxide cathodes, indicating that interfaces formed by layered oxide cathodes are less stable when in contact with sulfide electrolytes. This observation agrees well with experimental work, which demonstrates that the use of a spinel phase rather than a layered oxide cathode can improve the cycling stability in ASSBs [37, 38]. Experimental studies have also demonstrated significant interfacial degradation between layered oxides such as LNCA and Li6PS5Cl during cycling [39]."
+    },
+    {
+     "id": "P29",
+     "sourceId": "S8",
+     "order": 3,
+     "text": "Layered oxides consist of alternating layers of lithium and transition metals, with the transition metals typically occupying octahedral coordination sites; whereas spinel oxides have a more robust three-dimensional (3D) framework, with lithium occupying tetrahedral sites and transition metals occupying octahedral sites. The structural differences between layered and spinel oxides can influence their interfacial reactivity with sulfide electrolytes, potentially contributing to the observed differences in chemical and electrochemical stability.\n\nIt is important to note that when sulfide SEs are in contact with phosphate-type or certain oxide cathode materials (such as LiMn2O4 and MnO2), the decomposition of materials exhibits more negative reaction energy than the interface reactions at high voltages (indicated by dots in Figure [anie71918-fig-0002])."
+    },
+    {
+     "id": "P30",
+     "sourceId": "S8",
+     "order": 4,
+     "text": "For example, at 3.75 V, the decomposition of Li6PS5Cl (into Li, P2S7, SCl and S8) has lower reaction energy than its interfacial reaction with MnO2. In contrast, the opposite trend is observed at lower voltages, where interfacial reactions become more favorable. This indicates that both material decomposition and interfacial reactions can occur with the dominant degradation pathway determined by which process is thermodynamically more favorable. The decomposition of materials is closely related to the limited electrochemical stability window of the materials, as illustrated in Figure [anie71918-supinfo-0001]. However, different behaviors are observed at other cathode/SE interfaces studied."
+    },
+    {
+     "id": "P31",
+     "sourceId": "S8",
+     "order": 5,
+     "text": "For instance, at the Li2S/Li6PS5Cl interface, only the decomposition of Li2S and Li6PS5Cl, rather than any distinct interfacial reaction, is observed across the voltage range of 2.0∼4.5 V (Figure [anie71918-fig-0002])...."
+    }
+   ],
+   "foundBy": [
+    "search-1-01"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2026-04-10",
+   "authors": [
+    "Kangli Wang",
+    "Wolfgang G. Zeier",
+    "Jürgen Janek",
+    "Doreen Mollenhauer"
+   ],
+   "doi": "10.1002/anie.202519663",
+   "citation": "Kangli Wang et al. (2026). Interface Stability and Kinetics of Sulfide Electrolytes in all‐Solid‐State Batteries.https://doi.org/10.1002/anie.202519663",
+   "citationCount": 0,
+   "abstract": "Title: Interface Stability and Kinetics of Sulfide Electrolytes in all‐Solid‐State Batteries\n\nAuthors: Kangli Wang, Wolfgang G. Zeier, Jürgen Janek, Doreen Mollenhauer\n\nTitle: ABSTRACT\nAll-solid-state batteries (ASSBs) are considered promising candidates for next-generation energy storage systems, offering superior safety and energy density compared to conventional liquid-based batteries. However, achieving stable long-term cycling remains a significant challenge due to complex interfacial reactions, so interfacial stability has become a critical focus in the design and development of ASSBs. In this study, we present a comprehensive computational thermodynamic analysis of sulfide-based solid electrolytes (SEs) and their various interfaces in ASSBs, with particular emphasis on cathode/SE, SE/interlayer, SE/coating, cathode/interlayer, cathode/coating and lithium-silicon alloy/SE anode interfaces. The (electro)chemical stabilities of these interfaces are systematically evaluated. Our findings reveal that phosphate and sulfide-type cathodes exhibit high thermodynamic stability when paired with sulfide SEs owing to favorable chemical bonding and compatibility. Furthermore, interlayers and coatings of cathode materials, such as phosphates and binary halides, notably improve interface stability by mitigating detrimental side reactions, making them particularly advantageous for long-term cycling. For the lithium-alloy anode, incorporation of silicon markedly improves stability by lowering the reaction energy, with the stabilization effect intensifying as the Si content increases. Kinetic analyses reveal that the interphase at Li*x*Si/Li6PS5Cl interface exhibits lower activation energy barriers for lithium-ion migration compared to the bulk phases, thereby enhancing ionic transport.",
+   "relevanceScore": 0.7581204072539754
+  },
+  {
+   "id": "S9",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC6331553",
+   "title": "Achieving three-dimensional lithium sulfide growth in lithium-sulfur batteries using high-donor-number anions",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC6331553",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "e31b8c59-6597-4b76-b9d4-bd8e8f99ca2d:PMC6331553:2",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Hyunwon Chu",
+     "Hyungjun Noh",
+     "Yun-Jung Kim",
+     "Seongmin Yuk",
+     "Ju-Hyuk Lee",
+     "Jinhong Lee",
+     "Hobeom Kwack",
+     "YunKyoung Kim",
+     "Doo-Kyung Yang",
+     "Hee-Tak Kim"
+    ],
+    "citation": "Hyunwon Chu et al. (2019). Achieving three-dimensional lithium sulfide growth in lithium-sulfur batteries using high-donor-number anions.https://doi.org/10.1038/s41467-018-07975-4",
+    "publicationDate": "2019-01-14",
+    "doi": "10.1038/s41467-018-07975-4",
+    "pmid": "30643115",
+    "pmcid": "PMC6331553",
+    "citationCount": 349
+   },
+   "passages": [
+    {
+     "id": "P32",
+     "sourceId": "S9",
+     "order": 0,
+     "text": "### Lithium sulfide morphology and electrode passivation\nFor the three electrolytes, the evolution of Li2S morphology was investigated using scanning electron microscopy (SEM) to verify the origin of the extended lower plateau. The SEM images of the cathodes taken at different states of discharge (SOD) are presented in Fig. [Fig2]. At the specified capacity stages marked as “1”, “2”, and “3” along the discharge (Fig. [Fig2]), the cells were individually disassembled and imaged. Comparison of the cathode with the LiTFSI electrolyte (Fig. [Fig2]) and the pristine electrode (Fig. [Fig2]) confirms that the carbon surfaces are mostly covered by the laterally deposited Li2S. The insulating Li2S layer blocks the electrochemical reduction of short-chain LiPS to Li2S, thereby causing the earlier failure of the lower plateau reaction."
+    },
+    {
+     "id": "P33",
+     "sourceId": "S9",
+     "order": 1,
+     "text": "However, with the higher-DN anions (LiTf and LiBr), 3D growth of Li2S was induced, creating particle-like Li2S deposits. As shown in Fig. [Fig2] and h-j for the LiTf and LiBr electrolytes, respectively, globular nuclei formed at the beginning of the lower plateau and then grew in three dimensions. By the end of the discharge, the Li2S particles had evolved to several micrometer-sized deposits on the fiber surfaces and in the interstitial spaces. At the same discharge capacity of ~400 mA h g−1 (Stage 2), the carbon surfaces were acutely passivated when using the LiTFSI electrolyte, whereas those for the LiTf and LiBr electrolytes were nearly uncovered because of the 3D Li2S growth. These results clearly demonstrate that 3D Li2S growth, induced by the high-DN salt electrolytes, delayed surface passivation of the electrode and enabled high sulfur utilization."
+    },
+    {
+     "id": "P34",
+     "sourceId": "S9",
+     "order": 2,
+     "text": "Gerber and co-workers previously reported that 3D Li2S growth induced by a redox mediator suppressed the surface passivation and augmented the lower plateau capacity in the system39. The same phenomenon was realized simply by modifying the property of the salt anions, and the morphological discrepancies observed in the SEM analysis agree with the enhanced cell performances of the high-DN anions in Fig. [Fig1]. Moreover, the Li2S decomposition behaviors during the subsequent charge step were also examined using SEM analysis (Supplementary Fig. [MOESM1]). For Li-S systems, not only capacity enhancement, but also the cycle reversibility must be attained."
+    },
+    {
+     "id": "P35",
+     "sourceId": "S9",
+     "order": 3,
+     "text": "The images of the cathodes in mid-charge, marked C1, suggest that Li2S decomposition was initiated from the deposits on the fiber networks, and was then transferred to bulk particles in the interspaces due to the active electron transfer through the carbon fiber networks. At the end of charge (Stage C2), the carbon surfaces of all three electrode samples were completely recovered. The observation proves that regardless of the morphological differences of the deposited Li2S, reversible cycling can be achieved without severe active mass losses even for the high-DN electrolytes.\n<FG id='Fig2'>\n**Figure 2**: Fig. 2\n<F href='41467_2018_7975_Fig2_HTML.jpg'>\nMorphological evolutions of lithium sulfide at different states of discharge. **a** The first discharge curves at 0.05 C."
+    },
+    {
+     "id": "P36",
+     "sourceId": "S9",
+     "order": 4,
+     "text": "Discharge of the individual cells stopped at the marked states of discharge (SOD) for Scanning electron microscopy (SEM) analysis. **d** A SEM image of the pristine carbon paper (CP) electrode, SEM images of the CP electrodes at different SODs with the **b**, **c** lithium bistriflimide (LiTFSI), **e**-**g** lithium triflate (LiTf), and **h**-**j** lithium bromide (LiBr) electrolytes. Scale bars, 5 μm (**b**, **d**, **e**, **h**); 10 μm (**c**, **f**, **g**, **i**, **j**). The Nyquist plots of the impedances measured at the points are provided in the insets. (The range of the *x* and *y*-axes is from −100 to 1400 Ω cm2; enlarged figures are given in Supplementary Fig. <REF id=\"MOESM1\" type=\"media\">6</REF>.)\n</F>\n</FG> <FG id='Fig1'>\n**Figure 1**: Fig. 1\n<F href='41467_2018_7975_Fig1_HTML.jpg'>\n..."
+    }
+   ],
+   "foundBy": [
+    "search-1-01"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2019-01-14",
+   "authors": [
+    "Hyunwon Chu",
+    "Hyungjun Noh",
+    "Yun-Jung Kim",
+    "Seongmin Yuk",
+    "Ju-Hyuk Lee",
+    "Jinhong Lee",
+    "Hobeom Kwack",
+    "YunKyoung Kim",
+    "Doo-Kyung Yang",
+    "Hee-Tak Kim"
+   ],
+   "doi": "10.1038/s41467-018-07975-4",
+   "citation": "Hyunwon Chu et al. (2019). Achieving three-dimensional lithium sulfide growth in lithium-sulfur batteries using high-donor-number anions.https://doi.org/10.1038/s41467-018-07975-4",
+   "citationCount": 349,
+   "abstract": "Title: Achieving three-dimensional lithium sulfide growth in lithium-sulfur batteries using high-donor-number anions\n\nAuthors: ['Hyunwon Chu' 'Hyungjun Noh' 'Yun-Jung Kim' 'Seongmin Yuk' 'Ju-Hyuk Lee'\n 'Jinhong Lee' 'Hobeom Kwack' 'YunKyoung Kim' 'Doo-Kyung Yang'\n 'Hee-Tak Kim']\n\nUncontrolled growth of insulating lithium sulfide leads to passivation of sulfur cathodes, which limits high sulfur utilization in lithium-sulfur batteries. Sulfur utilization can be augmented in electrolytes based on solvents with high Gutmann Donor Number; however, violent lithium metal corrosion is a drawback. Here we report that particulate lithium sulfide growth can be achieved using a salt anion with a high donor number, such as bromide or triflate. The use of bromide leads to ~95 % sulfur utilization by suppressing electrode passivation. More importantly, the electrolytes with high-donor-number salt anions are notably compatible with lithium metal electrodes. The approach enables a high sulfur-loaded cell with areal capacity higher than 4 mA h cm−2 and high sulfur utilization ( > 90 %). This work offers a simple but practical strategy to modulate lithium sulfide growth, while conserving stability for high-performance lithium-sulfur batteries.",
+   "relevanceScore": 0.607853692980793
+  },
+  {
+   "id": "S10",
+   "url": "https://patents.google.com/patent/US10541443",
+   "title": "Lithium solid electrolyte",
+   "links": [
+    {
+     "url": "https://patents.google.com/patent/US10541443",
+     "source": "valyu/valyu-patents"
+    }
+   ],
+   "source": "valyu/valyu-patents",
+   "family": "patents",
+   "valyuId": "10541443",
+   "metadata": {
+    "patent_number": "10541443",
+    "application_number": "15742563",
+    "filing_date": "2016-07-08",
+    "date_published": "2020-01-21",
+    "date_produced": "2020-01-06",
+    "parties_assignees_name": "Tokyo Institute of Technology, Tokyo Jidosha Kabushiki Kaisha",
+    "number_of_claims": "4",
+    "ipcr_section": "H",
+    "ipcr_class": "01",
+    "ipcr_subclass": "M",
+    "ipcr_main_group": "10",
+    "ipcr_subgroup": "0562",
+    "total_citations": 0,
+    "patent_citations": 0,
+    "non_patent_citations": 0,
+    "application_series_code": "15",
+    "parent_folder": "US10541443",
+    "_relevance_score": 0.016393441706895828,
+    "bibliographic_data": {
+     "application_number": "15742563",
+     "application_series_code": "15",
+     "filing_date": "2016-07-08",
+     "kind_code": "B2",
+     "number_of_claims": "4",
+     "patent_number": "10541443",
+     "publication_date": "2020-01-21",
+     "title": "Lithium solid electrolyte"
+    },
+    "country": "US",
+    "examiners": "Kenneth J Douyette",
+    "references": {
+     "citations": {
+      "non_patent_citations": 0,
+      "patent_citations": 0,
+      "total_citations": 0
+     }
+    }
+   },
+   "card": {
+    "kind": "patent",
+    "patentNumber": "10541443",
+    "kindCode": "B2",
+    "assignee": "Tokyo Institute of Technology, Tokyo Jidosha Kabushiki Kaisha",
+    "filingDate": "2016-07-08",
+    "publishedDate": "2020-01-21",
+    "numberOfClaims": 4,
+    "ipc": "H01M 10/0562",
+    "country": "US"
+   },
+   "passages": [
+    {
+     "id": "P37",
+     "sourceId": "S10",
+     "order": 0,
+     "text": "# Patent Grant Information\n\n**Patent Number:** US 10541443 B2\n**Publication Date:** 2020-01-21\n**Application Number:** 15742563\n**Filing Date:** 2016-07-08\n\n## Lithium solid electrolyte\n\n### Assignees\n- **Tokyo Institute of Technology** (Tokyo, JP)\n- **Tokyo Jidosha Kabushiki Kaisha** (Aichi-ken, JP)\n\n**Number of Claims:** 4\n\n## Abstract\n\n(Problem to be Solved) A solid electrolyte material with favorable ion conductivity is demanded from the viewpoint of the higher output of a battery. The present invention was made in view of the above-described problems, with an object of providing a sulfide solid electrolyte material with favorable Li ion conductivity and providing a lithium battery including the sulfide solid electrolyte material."
+    },
+    {
+     "id": "P38",
+     "sourceId": "S10",
+     "order": 1,
+     "text": "(Solution) There are provided: a solid electrolyte including a sulfide-based solid electrolyte represented by a composition formula: (Li~2~S)~x~(MS~2~)~y~(P~2~S~5~)~z~, in which M is at least one selected from the group consisting of Ge, Sb, Si, Sn, B, Al, Ga, In, Zr, V, and Nb, and 0.53≤x≤0.74, 0.13≤y≤0.37, 0.04≤z≤0.15, and x+y+z=1 are satisfied; and a lithium battery including the solid electrolyte.\n\n## Description\n\n### Description of Drawings\n\n#### BRIEF DESCRIPTION OF DRAWINGS\n[Figure FIG. 1] is a ternary composition diagram of an Li~2~S-MS~2~-P~2~S~5~system illustrating the composition range of a sulfide-based solid electrolyte of the present invention.\n\n[Figure FIG. 2] illustrates the X-ray diffraction pattern of a solid electrolyte including an argyrodite phase of the present invention (example and reference example).\n\n[Figure FIG."
+    },
+    {
+     "id": "P39",
+     "sourceId": "S10",
+     "order": 2,
+     "text": "3] is an explanatory diagram illustrating an example of a method of producing a sulfide-based solid electrolyte material of the present invention.\n\n[Figure FIG. 4] is a schematic view illustrating a cross section of a lithium battery of the present invention.\n\n[Figure FIG. 5] is a ternary composition diagram of an Li~2~S-MS~2~((Sn, Si)S~2~)—P~2~S~5~system illustrating the composition range of a sulfide-based solid electrolyte of the present invention.\n\n[Figure FIG. 6] illustrates the X-ray diffraction patterns of sulfide-based solid electrolytes of the present invention.\n\n[Figure FIG. 7] illustrates the results of measurement of the X-ray diffraction and Li ion conductivity of a sulfide-based solid electrolyte material including Sn and Si of the present invention."
+    },
+    {
+     "id": "P40",
+     "sourceId": "S10",
+     "order": 3,
+     "text": "### CROSS-REFERENCE TO RELATED APPLICATIONS\nThis application is a national phase application of International Application No. PCT/JP2016/070331, filed Jul. 8, 2016, and claims the priority of Japanese Application No. 2015-138029, filed Jul. 9, 2015, the content of both of which is incorporated herein by reference.\n\n### TECHNICAL FIELD\nThe present invention relates to a lithium solid electrolyte with favorable ion conductivity and to a lithium battery including the solid electrolyte.\n\n### BACKGROUND ART\nWith the rapid spread of information-related and communication apparatuses such as personal computers, video cameras, and mobile phones in recent years, the development of batteries utilized as power supplies for the apparatuses has been regarded as important."
+    },
+    {
+     "id": "P41",
+     "sourceId": "S10",
+     "order": 4,
+     "text": "The development of high-output and high-capacity batteries for electric or hybrid vehicles has also been pursued in the automobile industry and the like. Among the various batteries, lithium batteries currently attract attention from the viewpoint of having high energy densities.\n\nIn currently commercially available lithium batteries, electrolytic solutions including flammable organic solvents are used, and therefore it is preferable to attach safety devices that inhibit temperature from increasing in the event of a short circuit and to improve structures and materials for preventing a short circuit. In contrast, all-solid-state lithium batteries in which solid electrolyte layers are used instead of electrolytic solutions are considered to allow the simplification of safety devices and to be excellent in production cost and productivity because any flamm"
+    }
+   ],
+   "foundBy": [
+    "search-1-02"
+   ],
+   "sourceType": "report",
+   "publicationDate": "2020-01-21",
+   "citationCount": 0,
+   "relevanceScore": 0.9115485881264435
+  },
+  {
+   "id": "S11",
+   "url": "https://patents.google.com/patent/EP3163665A1",
+   "title": "SULFIDE SOLID ELECTROLYTE MATERIAL, BATTERY, AND METHOD FOR PRODUCING SULFIDE SOLID ELECTROLYTE MATERIAL",
+   "links": [
+    {
+     "url": "https://patents.google.com/patent/EP3163665A1",
+     "source": "valyu/valyu-patents-epo"
+    }
+   ],
+   "source": "valyu/valyu-patents-epo",
+   "family": "patents",
+   "valyuId": "EP3163665A1",
+   "metadata": {
+    "patent_number": "EP3163665A1",
+    "application_number": "EP15811111.2",
+    "filing_date": "2015-06-08",
+    "date_published": "2017-05-03",
+    "date_produced": "2026-06-10",
+    "number_of_claims": "6",
+    "total_citations": 0,
+    "patent_citations": 0,
+    "non_patent_citations": 0,
+    "parent_folder": "EP15811111NWA1",
+    "_relevance_score": 0.016129031777381897,
+    "embed_model": "Qwen/Qwen3-Embedding-0.6B",
+    "embed_dim": 1024,
+    "gcs_prefix": "2017-05-03/EP15811111NWA1"
+   },
+   "card": {
+    "kind": "patent",
+    "patentNumber": "EP3163665A1",
+    "kindCode": "A1",
+    "filingDate": "2015-06-08",
+    "publishedDate": "2017-05-03",
+    "numberOfClaims": 6,
+    "country": "EP"
+   },
+   "passages": [
+    {
+     "id": "P42",
+     "sourceId": "S11",
+     "order": 0,
+     "text": "## Abstract\n\nThe main object of the present invention is to provide a sulfide solid electrolyte material with favorable ion conductivity and resistance to reduction. To achieve the above object, the present invention provides a sulfide solid electrolyte material comprising a peak at a position of 2θ = 29.86° ± 1.00° in X-ray diffraction measurement using a CuKα ray, and a composition of Li~2y+3~PS~4~ (0.1 ≤ y ≤ 0.175).![drawing](imgaf001.tif)\n\n## Description\n\n### Technical Field\n\nThe present invention relates to a sulfide solid electrolyte material with favorable ion conductivity and resistance to reduction.\n\n### Background Art"
+    },
+    {
+     "id": "P43",
+     "sourceId": "S11",
+     "order": 1,
+     "text": "In accordance with a rapid spread of information relevant apparatuses and communication apparatuses such as a personal computer, a video camera and a portable telephone in recent years, the development of a battery to be utilized as a power source thereof has been emphasized. The development of a high-output and high-capacity battery for an electric automobile or a hybrid automobile has been advanced also in the automobile industry. A lithium battery has been presently noticed from the viewpoint of a high energy density among various kinds of batteries.\n\nLiquid electrolyte containing a flammable organic solvent is used for a presently commercialized lithium battery, so that the installation of a safety device for restraining temperature rise during a short circuit and the structure for preventing the short circuit are necessary therefor."
+    },
+    {
+     "id": "P44",
+     "sourceId": "S11",
+     "order": 2,
+     "text": "In contrast, a lithium battery, namely a battery all-solidified by replacing the liquid electrolyte with a solid electrolyte layer, is conceived to intend the simplification of the safety device and be excellent in production cost and productivity for the reason that the flammable organic solvent is not used in the battery.\n\nA sulfide solid electrolyte material is known as a solid electrolyte material to be used for an all solid lithium battery. Patent Literature 1 discloses a sulfide solid electrolyte material having a specif ic peak in X-ray diffraction measurement; in particular, resistance to reduction is improved by using a Si element. Patent Literature 2 discloses a sulfide solid electrolyte material having a specific peak in X-ray diffraction measurement; in particular, a LiGePS-based sulfide solid electrolyte material is disclosed."
+    },
+    {
+     "id": "P45",
+     "sourceId": "S11",
+     "order": 3,
+     "text": "Patent Literature 3 discloses a battery containing a sulfide solid electrolyte material having a specif ic peak in X-ray diffraction measurement. In particular, a controlling part for controlling the potential of an anode active material layer is arranged so as to prevent reduction decomposition of the sulfide solid electrolyte material and to improve the charge and discharge efficiency. Patent Literature 4 discloses a producing method for a sulfide solid electrolyte material having a first vitrification step of forming a middle body not having Li~2~S by adjusting the proportion of Li~2~S in the raw material composition.\n\n### Citation List\n\n### Patent Literatures\n\n- Patent Literature 1: Japanese Patent Application Laid-Open ([Patent: JP-A) No. 2013-177288]\n- Patent Literature 2: [Patent: WO 2011/118801]\n- Patent Literature 3: [Patent: JP-A No."
+    },
+    {
+     "id": "P46",
+     "sourceId": "S11",
+     "order": 4,
+     "text": "2013-120700]\n- Patent Literature 4: [Patent: JP-A No. 2011-129312]\n\n### Summary of Invention\n\n### Technical Problem\n\nA solid electrolyte material with favorable ion conductivity is demanded from the viewpoint of achieving higher output of a battery. Patent Literatures 1 to 3 disclose that a sulfide solid electrolyte material having a specific peak in X-ray diffraction measurement has favorable ion conductivity. On the other hand, the problem in the sulfide solid electrolyte material described in Patent Literatures 1 to 3 (particularly LiGePS) is its low resistance to reduction.\n\nThe present invention has been made in view of the problem, and the main object thereof is to provide a sulfide solid electrolyte material with favorable ion conductivity and resistance to reduction.\n\n### Solution to Pr"
+    }
+   ],
+   "foundBy": [
+    "search-1-02"
+   ],
+   "sourceType": "report",
+   "publicationDate": "2017-05-03",
+   "citationCount": 0,
+   "relevanceScore": 0.8753633546617704
+  },
+  {
+   "id": "S12",
+   "url": "https://patents.google.com/patent/US10903517",
+   "title": "Sulfide solid electrolyte and method of producing the same",
+   "links": [
+    {
+     "url": "https://patents.google.com/patent/US10903517",
+     "source": "valyu/valyu-patents"
+    }
+   ],
+   "source": "valyu/valyu-patents",
+   "family": "patents",
+   "valyuId": "10903517",
+   "metadata": {
+    "patent_number": "10903517",
+    "application_number": "15901116",
+    "filing_date": "2018-02-21",
+    "date_published": "2021-01-26",
+    "date_produced": "2021-01-11",
+    "parties_assignees_name": "Toyota Jidosha Kabushiki Kaisha",
+    "number_of_claims": "4",
+    "ipcr_section": "H",
+    "ipcr_class": "01",
+    "ipcr_subclass": "M",
+    "ipcr_main_group": "10",
+    "ipcr_subgroup": "00",
+    "total_citations": 0,
+    "patent_citations": 0,
+    "non_patent_citations": 0,
+    "application_series_code": "15",
+    "parent_folder": "US10903517",
+    "_relevance_score": 0.016393441706895828,
+    "bibliographic_data": {
+     "application_number": "15901116",
+     "application_series_code": "15",
+     "filing_date": "2018-02-21",
+     "kind_code": "B2",
+     "number_of_claims": "4",
+     "patent_number": "10903517",
+     "publication_date": "2021-01-26",
+     "title": "Sulfide solid electrolyte and method of producing the same"
+    },
+    "country": "US",
+    "examiners": [
+     "Milton I Cano",
+     "Mary G Henshaw"
+    ],
+    "references": {
+     "citations": {
+      "non_patent_citations": 0,
+      "patent_citations": 0,
+      "total_citations": 0
+     }
+    }
+   },
+   "card": {
+    "kind": "patent",
+    "patentNumber": "10903517",
+    "kindCode": "B2",
+    "assignee": "Toyota Jidosha Kabushiki Kaisha",
+    "filingDate": "2018-02-21",
+    "publishedDate": "2021-01-26",
+    "numberOfClaims": 4,
+    "ipc": "H01M 10/00",
+    "country": "US"
+   },
+   "passages": [
+    {
+     "id": "P47",
+     "sourceId": "S12",
+     "order": 0,
+     "text": "# Patent Grant Information\n\n**Patent Number:** US 10903517 B2\n**Publication Date:** 2021-01-26\n**Application Number:** 15901116\n**Filing Date:** 2018-02-21\n\n## Sulfide solid electrolyte and method of producing the same\n\n### Assignees\n- **Toyota Jidosha Kabushiki Kaisha** (Toyota, JP)\n\n**Number of Claims:** 4\n\n## Abstract\n\nDisclosed is a sulfide solid electrolyte of high robustness in its production step and of high lithium ion conductivity, the sulfide solid electrolyte including Li, P, S, Br, I, and N as its constituent elements.\n\n## Description\n\n### Description of Drawings\n\n#### BRIEF DESCRIPTION OF DRAWINGS\n[Figure FIG. 1] is a flowchart to explain a method of producing a sulfide solid electrolyte;\n[Figure FIG."
+    },
+    {
+     "id": "P48",
+     "sourceId": "S12",
+     "order": 1,
+     "text": "2] is a graph to show the relationship between the amount of Li~3~N in a raw material composition for producing the sulfide solid electrolyte and the lithium ion conductivity of the sulfide solid electrolyte; and\n[Figure FIG. 3] is a graph to show the relationship between the amount of Li~3~N in the raw material composition for producing the sulfide solid electrolyte and the heating treatment temperature at which a high ion conductivity is shown.\n\n### CROSS-REFERENCE TO RELATED APPLICATIONS\nThe present application claims priority to Japanese Patent Application No. 2017-050258 filed on Mar. 15, 2017, the entire contents of which are incorporated in the present specification by reference.\n\n### FIELD\nThe present application discloses a sulfide solid electrolyte and a method of producing the sulfide solid electrolyte."
+    },
+    {
+     "id": "P49",
+     "sourceId": "S12",
+     "order": 2,
+     "text": "### BACKGROUND\nSulfide solid electrolytes are known as solid electrolytes for lithium ion batteries, and various studies have been carried out in order to increase their performance.\n\nFor example, JP2015-011898 A (Patent Literature 1) discloses a technique of amorphizing a raw material composition that contains Li~2~S, P~2~S~5~, LiI, and LiBr to form a glass, and thereafter carrying out a heating treatment to the glass to crystallize the glass. In Patent Literature 1, the lithium ion conductivity of the sulfide solid electrolyte that is the final product is improved by addition of LiBr in the raw material composition. JP2015-146239 A (Patent Literature 2) discloses a technique of amorphizing a raw material composition that contains Li~2~S, P~2~S~5~, and Li~3~N to form a glass, and thereafter carrying out a heating treatment to the glass to crystallize the glass."
+    },
+    {
+     "id": "P50",
+     "sourceId": "S12",
+     "order": 3,
+     "text": "In Patent Literature 2, Li~3~N works to increase the lithium amount in a sulfide solid electrolyte, and N in Li~3~N is discharged outside the system as N~2~. As disclosed in JPS61-035642 B (Patent Literature 3), it is also possible to obtain a predetermined ion conductive material by mixing lithium nitride and lithium halide and carrying out a heating treatment to the resulting mixture.\n\n### Technical Problem\nThe Li~2~S—P~2~S~5~—LiI—LiBr based sulfide solid electrolyte disclosed in Patent Literature 1 still has room for improvement in increasing its lithium ion conductivity. According to the finding of the inventor of the present disclosure, the temperature at which a high ion conduction phase forms is low and the temperature range where the high ion conduction phase can exist is narrow with the sulfide solid electrolyte disclosed in Patent Literature 1."
+    },
+    {
+     "id": "P51",
+     "sourceId": "S12",
+     "order": 4,
+     "text": "That is, when the glass disclosed in Patent Literature 1 is heated to a temperature no less than the temperature at which the glass crystallizes, its high ion conduction phase transfers to a low ion conduction phase with only a heating temperature slightly higher than the temperature at which the glass crystallizes, and there is a possibility that a sufficient lithium ion conductivity is not exerted with the sulfide solid electrolyte that is the final product. To avoid this, a strict temperature control is needed in the heating treatment, resulting in a large restriction of the heating treatment apparatus used for producing the sulfide solid electrolyte.\n\n### Solution to Problem\nThe inventor of the"
+    }
+   ],
+   "foundBy": [
+    "search-1-02"
+   ],
+   "sourceType": "report",
+   "publicationDate": "2021-01-26",
+   "citationCount": 0,
+   "relevanceScore": 0.8609525701110498
+  },
+  {
+   "id": "S13",
+   "url": "https://arxiv.org/abs/2607.19664",
+   "title": "Synergistic Interface Stability and High Room-Temperature Ionic Conductivity for Wide-Temperature All-Solid-State Batteries Based on Li6+xSixSb1-xS5I Electrolytes",
+   "links": [
+    {
+     "url": "https://arxiv.org/abs/2607.19664",
+     "source": "valyu/valyu-arxiv"
+    }
+   ],
+   "source": "valyu/valyu-arxiv",
+   "family": "preprints",
+   "valyuId": "2607.19664:0",
+   "metadata": {},
+   "card": {
+    "kind": "preprint",
+    "authors": [
+     "Liang Ming",
+     "Qizhiran Sun",
+     "Guanping Xu",
+     "Muqing Su",
+     "Enyan Zhao",
+     "Wenzhe Gu",
+     "Weng-Fu Io",
+     "Kwun Nam Hui",
+     "Chuang Yu",
+     "Hai-Feng Li"
+    ],
+    "citation": "Liang Ming et al. (2026). Synergistic Interface Stability and High Room-Temperature Ionic Conductivity for Wide-Temperature All-Solid-State Batteries Based on Li6+xSixSb1-xS5I Electrolytes.https://doi.org/10.48550/arxiv.2607.19664",
+    "publicationDate": "2026-07-22",
+    "doi": "10.48550/arxiv.2607.19664",
+    "citationCount": 0
+   },
+   "passages": [
+    {
+     "id": "P52",
+     "sourceId": "S13",
+     "order": 0,
+     "text": "### 1. Introduction\n\nLithium-ion batteries (LIBs) are among the most promising energy-storage technologies, offering high energy density (3860 mAh g<sup>−</sup><sup>1</sup> ) and excellent charge retention. LIBs have achieved widespread adoption across modern applications and are integral to ongoing research, particularly with the rapid growth of electric vehicles [[1](#page-24-0)[–7]](#page-24-1). Accordingly, considerable efforts have focused on improving cycle life, energy efficiency, safety, and battery design. However, safety concerns arising from the thermal and electrochemical instability of organic solvents, as well as intrinsic energy limitations, continue to hinder progress in liquid lithium-metal batteries."
+    },
+    {
+     "id": "P53",
+     "sourceId": "S13",
+     "order": 1,
+     "text": "Solid electrolytes (SEs) have emerged as viable alternatives due to their nonflammability, chemical stability, and compatibility with lithium metal, which can suppress lithium dendrite growth [[6–](#page-24-2) [11]](#page-24-3). Among SEs, sulfide-based electrolytes are notable for their high room-temperature (RT)\n\nEmail addresses: cyu2020@hust.edu.cn (Chuang Yu), haifengli@um.edu.mo (Hai-Feng Li)\n\na Institute of Applied Physics and Materials Engineering, University of Macau, Avenida da Universidade, Taipa, Macao S.A.R., 999078, China\n\n<sup>b</sup>School of Information Mechanics and Sensing Engineering, Xidian University, Xian PR, 710126, China\n\n<sup>∗</sup>Corresponding authors.\n\nionic conductivity (10<sup>−</sup><sup>4</sup>–10<sup>−</sup><sup>2</sup> S cm<sup>−</sup><sup>1</sup> ), soft mechanical properties, and straightforward synthesis [[12](#page-24-4)[–14]](#page-25-0)."
+    },
+    {
+     "id": "P54",
+     "sourceId": "S13",
+     "order": 2,
+     "text": "Nevertheless, broader implementation is constrained by three challenges: (i) formation of a space-charge layer at the cathode–electrolyte interface; (ii) sluggish ion transport due to thick or poorly optimized electrolyte layers; and (iii) lithium dendrite penetration along internal grain boundaries [[15–](#page-25-1)[17]](#page-25-2).\n\nTo address these limitations, research has focused on Li-argyrodite Li6PS5X (X = Cl, Br, I), which has attracted significant attention for its satisfactory ionic conductivity and electrochemical stability [[18](#page-25-3)[–22]](#page-25-4). Among these, Li6PS5I exhibits relatively low ionic conductivity because the large radius of I<sup>−</sup> within the PS<sup>3</sup><sup>−</sup> 4 framework promotes a more ordered arrangement and reduces I<sup>−</sup>/S <sup>2</sup><sup>−</sup> site disorder [[23–](#page-25-5)[25]](#page-25-6)."
+    },
+    {
+     "id": "P55",
+     "sourceId": "S13",
+     "order": 3,
+     "text": "Even so, the larger lattice volume and structural robustness of Li6PS5I enable optimization via elemental substitution without substantially altering the lattice. Enhancing the ionic conductivity and stability of Li6PS5I typically requires improved synthesis strategies. Aliovalent substitution at the P site (Si, Sn, Ge) and chalcogenide substitution at the S site have been explored [[26–](#page-25-7)[28]](#page-25-8). Post-synthesis heat treatment can increase ionic conductivity to 3.6×10<sup>−</sup><sup>3</sup> S cm<sup>−</sup><sup>1</sup> , indicating that Si doping establishes favorable Li<sup>+</sup> transport pathways [[29,](#page-26-0) [30]](#page-26-1). Nonetheless, structural constraints in Li6PS5I limit further optimization. Consequently, research has shifted toward antimony-type Li6SbS5I, which offers a larger lattice volume and more Li<sup>+</sup> sites."
+    },
+    {
+     "id": "P56",
+     "sourceId": "S13",
+     "order": 4,
+     "text": "Compared with Li6PS5I, the expanded lattice of Li6SbS5I provides additional defect sites and facilitates more Li<sup>+</sup> transport pathways, thereby reducing the migration energy barrier without significant lattice distortion [[31–](#page-26-2)[35]](#page-26-3). A new family of iodide argyrodites, such as Li6.6Si0.6Sb0.4S5I reported by Zhou [[36]](#page-26-4), demonstrates the promise of Sidoped electrolytes due to their low cost and favorable effects on performance [[37]](#page-26-5). However, few studies have addressed their practical application in all-solid-state batteries, mainly because..."
+    },
+    {
+     "id": "P57",
+     "sourceId": "S13",
+     "order": 5,
+     "text": "### 2.4. Mechanistic insights into interfacial evolution and stability in advanced solid-state batteries\n\nTo gain deeper insights into the interfacial evolution during electrochemical cycling, we characterized the surface morphology of the cathodes before and after cycling using SEM. To ensure stable electrochemical reaction kinetics, the cells were tested at a low current rate of 0.2C. As shown in Fig. [S8,](#page-38-0) the LNO@NCM-VGCF (x = 0.2)/Li6.6Si0.6Sb0.4S5I/Li-In cell exhibited a high initial discharge capacity of 190.6 mAh·g <sup>−</sup><sup>1</sup> and maintained a capacity retention of 68.3% after 100 cycles.\n\nTransitioning from surface morphology to structural stability, structural characterization of the electrode-electrolyte interface revealed well-integrated contact between the cathode particles and the Li6.6Si0.6Sb0.4S5I electrolyte in the pristine state (Fig."
+    },
+    {
+     "id": "P58",
+     "sourceId": "S13",
+     "order": 6,
+     "text": "[5(](#page-20-0)a) and (b)). After 100 cycles at 0.2C (Fig. [5(](#page-20-0)c) and (d)), minor interfacial cracks were observed, attributed to repetitive volume changes during (de)lithiation. Despite these localized microcracks, the overall structural integrity was preserved, demonstrating robust interfacial compatibility throughout prolonged cycling. The composite cathode structure remained largely intact, with no evidence of severe degradation or particle disintegration. This structural preservation underscores the high interfacial compatibility between the optimized LNO@NCM cathode and the Li6.6Si0.6Sb0.4S5I electrolyte, highlighting the effectiveness of interface engineering in maintaining mechanical and electrochemical stability over extended cycling."
+    },
+    {
+     "id": "P59",
+     "sourceId": "S13",
+     "order": 7,
+     "text": "To complement the morphological and structural analyses, ex-situ XPS analysis was performed to further elucidate the dynamic interfacial evolution between the LNO@NCM cathode and the Li6+xSixSb1−xS5I electrolyte during cycling. The optimized cathode with 2 wt% VGCF was analyzed before and after 100 cycles, as shown in Fig. [5(](#page-20-0)e) and (f), while the high-carbon cathode with 3 wt% VGCF was further examined for comparison, as shown in Fig. [S9.](#page-39-0) In the S 2p spectra of the pristine interface, the main low-binding-energy components located at approximately 160.8–162.9 eV can be assigned to lattice S<sup>2</sup><sup>−</sup> species in the original sulfide framework, including S-(Sb/Si) coordination and Si-S environments."
+    }
+   ],
+   "foundBy": [
+    "search-1-03"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2026-07-22",
+   "authors": [
+    "Liang Ming",
+    "Qizhiran Sun",
+    "Guanping Xu",
+    "Muqing Su",
+    "Enyan Zhao",
+    "Wenzhe Gu",
+    "Weng-Fu Io",
+    "Kwun Nam Hui",
+    "Chuang Yu",
+    "Hai-Feng Li"
+   ],
+   "doi": "10.48550/arxiv.2607.19664",
+   "citation": "Liang Ming et al. (2026). Synergistic Interface Stability and High Room-Temperature Ionic Conductivity for Wide-Temperature All-Solid-State Batteries Based on Li6+xSixSb1-xS5I Electrolytes.https://doi.org/10.48550/arxiv.2607.19664",
+   "citationCount": 0,
+   "abstract": "Solid-state lithium-ion batteries (LIBs) are increasingly recognized for their exceptional energy density and safety. However, their widespread adoption is challenged by persistent issues such as thermal and electrochemical instability, dendrite formation, and limited compatibility with high-voltage cathodes. Sulfide-based solid electrolytes (SEs), particularly iodide argyrodites, offer outstanding ionic conductivity and stability; however, their practical application is constrained by the formation of space-charge layers, slow ion transport, and susceptibility to dendrite penetration. To address these challenges, we synthesized a novel Li6.6Si0.6Sb0.4S5I argyrodite electrolyte via ball milling and heat treatment, achieving a remarkable room-temperature ionic conductivity of 9.9 mS cm^-1. The electrolyte was integrated with a LiNbO3-coated LiNi0.7Co0.1Mn0.2O2 cathode to form an all-solid-state battery, which demonstrated an initial discharge capacity of 171.2 mAh g^-1, retained 84.2% of its capacity after 200 cycles at 0.5C, and maintained stable cycling across a broad temperature range from -20 degrees C to 60 degrees C. Our study shows that tailored electrolyte composition and a composite cathode configuration significantly enhance cycling stability and improve interfacial protection. These findings highlight the potential of Si-doped antimony-type iodide argyrodites for next-generation high-performance all-solid-state batteries, offering durable operation under diverse thermal conditions.",
+   "relevanceScore": 0.9068907141335358
+  },
+  {
+   "id": "S14",
+   "url": "https://arxiv.org/abs/2604.17380",
+   "title": "Modern Solid Electrolytes for All-Solid-State Batteries: Materials Chemistry, Structure, and Transport",
+   "links": [
+    {
+     "url": "https://arxiv.org/abs/2604.17380",
+     "source": "valyu/valyu-arxiv"
+    }
+   ],
+   "source": "valyu/valyu-arxiv",
+   "family": "preprints",
+   "valyuId": "2604.17380:3",
+   "metadata": {},
+   "card": {
+    "kind": "preprint",
+    "authors": [
+     "Denys Butenko",
+     "Mustafa Khan",
+     "Liusuo Wu",
+     "Jinlong Zhu"
+    ],
+    "citation": "Denys Butenko et al. (2026). Modern Solid Electrolytes for All-Solid-State Batteries: Materials Chemistry, Structure, and Transport.https://doi.org/10.48550/arxiv.2604.17380",
+    "publicationDate": "2026-04-19",
+    "doi": "10.48550/arxiv.2604.17380",
+    "citationCount": 0
+   },
+   "passages": [
+    {
+     "id": "P60",
+     "sourceId": "S14",
+     "order": 0,
+     "text": "[_page_14_Figure_3.jpeg]: Structure–property relationships in sulfide solid electrolytes.** (a) Soft, polarizable sulfur frameworks provide flexible coordination environments for ion transport. (b) Fast transport emerges from multidimensional pathways, low migration barriers, and disorder-enhanced connectivity. (c) Stability limitations, including moisture sensitivity, interfacial reactions, and narrow electrochemical windows, constrain practical performance.\n\n## **2.3 Halide-based solid electrolytes**\n\nHalide solid-state electrolytes have emerged as one of the most dynamic classes of inorganic ion conductors, occupying an attractive middle ground in the solid-electrolyte design space."
+    },
+    {
+     "id": "P61",
+     "sourceId": "S14",
+     "order": 1,
+     "text": "Compared with sulfides, they generally offer better oxidative stability and improved compatibility with layered oxide cathodes, while compared with oxides, they often retain softer lattices, lower-temperature processability, and more favorable mechanical compliance. For this reason, halides have become especially important in cathode-facing electrolyte design, where moderate deformability, high-voltage tolerance, and useful roomtemperature ionic transport must be balanced simultaneously39,79,80. More fundamentally, the halide family reveals a distinct structural strategy for fast ion transport, one that does not rely on the highly rigid oxygen frameworks typical of oxides or the strongly deformable sulfur-based networks characteristic of sulfides."
+    },
+    {
+     "id": "P62",
+     "sourceId": "S14",
+     "order": 2,
+     "text": "Instead, many halides achieve rapid migration through close-packed halogen sublattices that generate multiple weakly differentiated interstitial environments, allowing Li<sup>+</sup> transport to proceed through subtle local anion adjustments and shallow migration landscapes rather than through large-amplitude framework rearrangement. In such systems, ion migration can proceed through subtle, low-energy halide displacements without requiring large-amplitude framework rearrangement, which gives halides a combination of transport efficiency and structural coherence that is especially attractive for practical all-solid-state batteries."
+    },
+    {
+     "id": "P63",
+     "sourceId": "S14",
+     "order": 3,
+     "text": "The evolution of halide solid electrolytes from conventional close-packed frameworks to mixed-anion systems and antiperovskite derivatives, together with their distinct structure–property relationships and transport mechanisms, is schematically illustrated in Figure 4.\n\nAlthough halides are sometimes regarded as a recent breakthrough, their development has much deeper roots. During the 1980s and 1990s, simple lithium halides such as LiF, LiCl, LiBr, and LiI were already recognized as ion-conducting solids in the early twentieth century, and some were incorporated into early solid-state electrochemical devices81-83. However, these early materials generally suffered from very low room-temperature ionic conductivity and strong interfacial polarization, which prevented them from competing with later oxide and sulfide electrolytes."
+    },
+    {
+     "id": "P64",
+     "sourceId": "S14",
+     "order": 4,
+     "text": "More recently (post-2018), a broader array of halide solid-state electrolytes (SSEs), encompassing spinel-type chlorides and bromides as well as trivalent-metal halides, such as Li3InBr6, were explored84-87 . These investigations contributed to the field's structural chemistry; however, most halides remained less appealing than oxides or the rapidly evolving sulfides due to their generally low room-temperature conductivity or reliance on metastable high-temperature phases. A more meaningful transition occurred with halide-containing antiperovskites such as Li3OCl and Li3OBr, demonstrating that lithium transport in halogen-containing solids can be actively engineered through symmetry, defect chemistry, and local structural regulation88-90."
+    },
+    {
+     "id": "P65",
+     "sourceId": "S14",
+     "order": 5,
+     "text": "The decisive modern breakthrough, however, came with close-packed trivalent-metal chlorides and bromides, particularly after the report of Li3YCl<sup>6</sup> and Li3YBr6, which transformed halides from a historically interesting but underperforming class into a central modern platform for solid-state battery"
+    },
+    {
+     "id": "P66",
+     "sourceId": "S14",
+     "order": 6,
+     "text": "## **2.1 Oxides solid electrolytes**\n\nOxide solid-state electrolytes represent one of the most established classes of inorganic ion conductors and have played a foundational role in shaping the development of solid-state batteries. Their structures are typically built from strongly bonded oxygen polyhedra, which generate rigid anion frameworks with welldefined cation sublattices and relatively stable diffusion environments. This structural feature gives oxide electrolytes their characteristic chemical and thermal robustness, but it also makes ionic transport highly sensitive to the framework's detailed geometry40-43. In oxide systems, Li<sup>+</sup> or Na<sup>+</sup> migration is governed not simply by composition, but by the cooperative effects of polyhedral connectivity, bottleneck size, site topology, cation ordering, and defect distribution within the oxygen framework."
+    },
+    {
+     "id": "P67",
+     "sourceId": "S14",
+     "order": 7,
+     "text": "Subtle variations in these parameters can markedly alter the continuity of diffusion pathways, the local site-energy landscape, and the migration barrier for long-range ion transport44-46 . As a result, oxide electrolytes often exhibit a distinctive balance of properties: they generally offer strong chemical robustness and good environmental tolerance, but their rigid lattices can impose relatively high migration barriers, while dense ceramic processing and grain-boundary resistance often become major practical constraints. These structure–property relationships in oxide electrolytes, linking rigid framework geometry, migration pathways, and microstructural limitations to ionic transport behavior, are schematically illustrated in Figure 2."
+    }
+   ],
+   "foundBy": [
+    "search-1-03"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2026-04-19",
+   "authors": [
+    "Denys Butenko",
+    "Mustafa Khan",
+    "Liusuo Wu",
+    "Jinlong Zhu"
+   ],
+   "doi": "10.48550/arxiv.2604.17380",
+   "citation": "Denys Butenko et al. (2026). Modern Solid Electrolytes for All-Solid-State Batteries: Materials Chemistry, Structure, and Transport.https://doi.org/10.48550/arxiv.2604.17380",
+   "citationCount": 0,
+   "abstract": "In this review, from crystallographic symmetry to amorphous local polyhedra arrangement and combinations, we examine inorganic solid state electrolytes through the lens of structure property relationships, with oxides, sulfides, and halides representing three major framework chemistries. Halide solid electrolytes and their derivatives, including mixed anion halides and antiperovskite related materials, have expanded this landscape further by introducing new ways to regulate local coordination chemistry, defect populations, and transport active frameworks. Across these families, fast ion conduction depends not simply on composition or crystallographic diffusion pathways, but on the coupled effects of framework topology, site energy distribution, defect chemistry, bottleneck response, and local anion flexibility. Oxides illustrate transport within chemically robust but geometrically constrained frameworks. Sulfides demonstrate that a soft, easily polarizable lattice can broaden the array of low energy migration pathways. Halides occupy an intermediate state, in which the closely packed anion sublattices, an approximately degenerate lithium environment, and mixed anion coordination enable effective transport while simultaneously enhancing oxidation stability and compatibility with cathodes. Building on these comparisons, we argue that long range ion transport is increasingly understood not as motion along a single idealized pathway, but as the macroscopic outcome of statistically connected low barrier local migration events distributed across the structure. We further discuss the experimental and computational approaches required to establish such multiscale structure property relationships and outline future strategies for designing transport active frameworks in which conductivity, stability, and processability are optimized together.",
+   "relevanceScore": 0.7184777091692186
+  },
+  {
+   "id": "S15",
+   "url": "https://arxiv.org/abs/2604.10630",
+   "title": "Electrochemical stability and lithium insertion at the Li|Li3OCl solid electrolyte interface",
+   "links": [
+    {
+     "url": "https://arxiv.org/abs/2604.10630",
+     "source": "valyu/valyu-arxiv"
+    }
+   ],
+   "source": "valyu/valyu-arxiv",
+   "family": "preprints",
+   "valyuId": "2604.10630:0",
+   "metadata": {},
+   "card": {
+    "kind": "preprint",
+    "authors": [
+     "Deobrat Singh",
+     "Li-Yun Tian",
+     "Moyses Araujo",
+     "Raquel Lizarraga"
+    ],
+    "citation": "Deobrat Singh et al. (2026). Electrochemical stability and lithium insertion at the Li|Li3OCl solid electrolyte interface.https://doi.org/10.48550/arxiv.2604.10630",
+    "publicationDate": "2026-04-12",
+    "doi": "10.48550/arxiv.2604.10630",
+    "citationCount": 0
+   },
+   "passages": [
+    {
+     "id": "P68",
+     "sourceId": "S15",
+     "order": 0,
+     "text": "# **1. Introduction**\n\nThe all-solid-state lithium battery using Li metal anode is a promising next-generation battery technology with higher energy density and significant safety advantages compared to conventional Li-ion batteries with liquid electrolyte [[1,](#page-5-0) [2,](#page-5-1) [3]](#page-5-2). Li-metal solid-state batteries have three main component: the anode, cathode, and electrolyte. The most common anode materials are lithium metal [[4]](#page-5-3), lithium alloys [[5]](#page-5-4) and graphite [[6,](#page-5-5) [7]](#page-5-6). The interfacial resistance at the electrolyte/anode and electrolyte/cathode interfaces is one of the paramount issues leading to poor performance of solid-state batteries. Interest in electrochemical cells based on solid-state electrolytes (SSE) dates back about 200 years [[8]](#page-5-7), and a rapid development of SSE emerged from 1960s."
+    },
+    {
+     "id": "P69",
+     "sourceId": "S15",
+     "order": 1,
+     "text": "One of the most important problems that urgently to be overcome is how to enhance the ionic conductivity at the interfaces of the electrolyte/anode and electrolyte/electrode. Li|SSE interface has been studied by large-scale molecular dynamics which modeling Li diffusion mechanisms during Li stripping and plating and near the SSE interface [[9]](#page-5-8). Liu *et. al.* [[10]](#page-5-9) compared the interfacial energy and work of adhesion at different orientations which shows that Li(001) is the most energetically stable interfacial orientation and Li2CO<sup>3</sup> shows better interfacial mechanical stability than LiF in solid electrolyte interphase (SEI).\n\nThe Li<sup>+</sup> interstitial is the most mobile Li<sup>+</sup> charge carrier in solid-state battery due to the lower diffusion barriers (∼175 meV) [[11]](#page-5-10)."
+    },
+    {
+     "id": "P70",
+     "sourceId": "S15",
+     "order": 2,
+     "text": "The dominance of a Li<sup>+</sup> charge carrier depends not only on its diffusion barrier but also on its concentration. What remains to be understood is how the Li|SSE interface affects the electrochemical energy of lithium batteries. It is generally acknowledged that the charger at the Li|SSE interface can remarkably influence the electrochemical performance of all-solid-state batteries (ASSBs). Currently, there is a lack of understanding of the role of Li|SSE interface and their mechanical and electrochemical properties.\n\nA deeper understanding of the critical issues of SSB, especially interfacial challenges is requirement. However, there is a lack of understanding of the role of Li|SSE interfaces and their mechanical and electrochemical properties."
+    },
+    {
+     "id": "P71",
+     "sourceId": "S15",
+     "order": 3,
+     "text": "Here, we present an interface between Li metal anode and Li3OCl electrolyte to evaluate the electrochemical properties based on density functional theory (DFT). In this study, we perform first principles simulations to model the Li|SSE interface. Our work provides atomistic level understanding into the atomistic defects at the Li|SSE interface, and suggest future directions for atomistic-level interface engineering to improve the cycling stability of solid- state Li metal batteries. This knowledge is critical to understand the interface\n\n*<sup>a</sup>Department of Materials Science and Engineering, Royal Institute of Technology, Stockholm, SE-100 44, Sweden*\n\n*<sup>b</sup>Department of Engineering and Physics, Karlstad University, Karlstad, 651 88, Sweden*"
+    },
+    {
+     "id": "P72",
+     "sourceId": "S15",
+     "order": 4,
+     "text": "*<sup>c</sup>Department of Physics and Astronomy, Division of Materials Theory, Uppsala University, Uppsala, Box 516, SE-75120, Sweden*\n\n*<sup>d</sup>Wallenberg Initiative Materials Science for Sustainability, Department of Materials Science and Engineering, The Royal Institute of Technology, Stockholm, SE-10044, Sweden*\n\n<sup>∗</sup>Corresponding author\n\n<sup>∗∗</sup>Principal corresponding author\n\ndeosing@kth.se (D. Singh); raqli@kth.se (R. Lizárraga) ORCID(s):\n\ninteractions/effects in Li batteries, and the electrochemical stability of Li|Li3OCl interface with additional one Li-ion.\n\n# **2. Computational approaches**"
+    }
+   ],
+   "foundBy": [
+    "search-1-03"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2026-04-12",
+   "authors": [
+    "Deobrat Singh",
+    "Li-Yun Tian",
+    "Moyses Araujo",
+    "Raquel Lizarraga"
+   ],
+   "doi": "10.48550/arxiv.2604.10630",
+   "citation": "Deobrat Singh et al. (2026). Electrochemical stability and lithium insertion at the Li|Li3OCl solid electrolyte interface.https://doi.org/10.48550/arxiv.2604.10630",
+   "citationCount": 0,
+   "abstract": "Solid-state lithium batteries have attracted considerable attention due to their potential to provide improved safety and higher energy density compared with conventional liquid electrolyte batteries. However, the stability of the interface between Li metal anodes and solid electrolytes remains a critical issue that strongly influences battery performance. In this work, first-principles density functional theory calculations are performed to investigate the interfacial properties of a solid-state battery system composed of Li metal anode and Li3OCl solid electrolyte. The structural stability, electronic structure, and electrochemical behavior of the Li|Li3OCl interface are systematically analyzed. Several interface orientations are constructed and compared in order to identify the most energetically favorable configuration. The electronic properties and interfacial charge redistribution are further examined to understand the nature of the interaction between Li metal and the Li3OCl electrolyte. Our results indicate that the Li|Li3OCl interface exhibits stable structural and electronic characteristics, with localized charge redistribution occurring near the interface region. The electrochemical stability against the insertion of an additional Li atom is also evaluated, showing that Li incorporation is energetically unfavorable in most layers of the electrolyte. These results suggest that the Li3OCl electrolyte maintains good electrochemical stability in contact with Li metal. The present study provides atomic-scale insight into the interfacial behavior of Li|Li3OCl and highlights the potential of Li3OCl as a promising solid electrolyte for solid-state lithium batteries.",
+   "relevanceScore": 0.6503841639267568
+  },
+  {
+   "id": "S16",
+   "url": "https://arxiv.org/abs/2601.22612",
+   "title": "Turning Insulators into Accelerators: Deciphering the Interfacial Conductivity Boost in ZrO2-Li2ZrCl6 Composites through Machine Learning Molecular Dynamics Simulations",
+   "links": [
+    {
+     "url": "https://arxiv.org/abs/2601.22612",
+     "source": "valyu/valyu-arxiv"
+    }
+   ],
+   "source": "valyu/valyu-arxiv",
+   "family": "preprints",
+   "valyuId": "2601.22612:0",
+   "metadata": {},
+   "card": {
+    "kind": "preprint",
+    "authors": [
+     "Boyuan Xu",
+     "Chen Qian",
+     "Liyi Bai",
+     "Chenlu Wang",
+     "Feng Ding",
+     "Qisheng Wu"
+    ],
+    "citation": "Boyuan Xu et al. (2026). Turning Insulators into Accelerators: Deciphering the Interfacial Conductivity Boost in ZrO2-Li2ZrCl6 Composites through Machine Learning Molecular Dynamics Simulations.https://doi.org/10.48550/arxiv.2601.22612",
+    "publicationDate": "2026-01-30",
+    "doi": "10.48550/arxiv.2601.22612",
+    "citationCount": 0
+   },
+   "passages": [
+    {
+     "id": "P73",
+     "sourceId": "S16",
+     "order": 0,
+     "text": "# **1. Introduction**\n\nAll-solid-state lithium batteries (ASSLBs) have emerged as the premier successors to conventional liquid-electrolyte-based lithium-ion batteries (LIBs) in many applications such as electric vehicles, offering enhanced safety profiles, superior thermal stability, and the potential for higher energy densities[.1-3](#page-31-0) The viability of ASSLBs hinges on the solid-state electrolyte (SSE), a pivotal component that must simultaneously satisfy stringent performance requirements including high ionic conductivity (typically >1 mS/cm)[,4](#page-31-1) adequate mechanical compliance, [5](#page-32-0) and a wide electrochemical stability window (typically >4 V)[6](#page-32-1) ."
+    },
+    {
+     "id": "P74",
+     "sourceId": "S16",
+     "order": 1,
+     "text": "Within the landscape of inorganic SSEs, sulfide electrolytes demonstrate exceptional ionic conductivities comparable to liquid organic electrolytes, [3](#page-31-2) however, their practical application is impeded by the severe moisture sensitivity and poor compatibility with cathode materials[.7-10](#page-32-2) Conversely, while oxide SSEs exhibit superior chemical and electrochemical stability, their widespread deployment is constrained by inherently low ionic conductivities and poor mechanical processabilit[y.11-14](#page-32-3)"
+    },
+    {
+     "id": "P75",
+     "sourceId": "S16",
+     "order": 2,
+     "text": "Halide SSEs had been largely overlooked until 2018, when Asano *et al.* reported the Li3YCl6 and Li3YBr6 with ionic conductivity of >1 mS/cm at room temperature and wide electrochemical stability windows (~4 V), [15](#page-32-4) which has boosted a surge of research into isostructural chlorides, specifically the Li3MCl6 (M=Sc, In, Er) type SSE[s16-21.](#page-32-5) While these materials offer a compelling balance of high ionic conductivity and oxidative stability[,21,](#page-32-6) [22](#page-32-7) their commercial viability is severely constrained by the prohibitive cost and the scarcity of the requisite rare-earth or indium precursors."
+    },
+    {
+     "id": "P76",
+     "sourceId": "S16",
+     "order": 3,
+     "text": "Within this landscape, Li2ZrCl6 (LZC) stands out as a cost-effective alternative, retaining the favorable mechanical and chemical attributes of the halide family.[23](#page-32-8) However, its practical utility is currently limited by suboptimal room-temperature ionic conductivity[.24](#page-32-9) Experimental reports indicate a wide conductivity variance (0.001~1.0 mS/cm) for Li2ZrCl6, being highly sensitive to synthesis protocols[.23,](#page-32-8) [25-28](#page-33-0) While high conductivities (0.77~1.0 mS/cm, activation energy =0.33~0.38 eV) have been achieved in ideal- and Zr-deficient phases, these results necessitate intricate preparation methods, such as two-step mechanochemical synthesis[27](#page-33-1) or prolonged ball-milling with intermittent manual homogenizatio[n29.](#page-33-2) In contrast, the *α*-Li2ZrCl6 phase, prepared via straightforward one-step ball-milling, typically delivers only moderate conductivities (0.29~0.81 mS/cm, =0.35 eV)."
+    },
+    {
+     "id": "P77",
+     "sourceId": "S16",
+     "order": 4,
+     "text": "Furthermore, thermal annealing induces a phase transition to the *β*-Li2ZrCl6 polymorph, which suffers from a detrimental two-order-ofmagnitude reduction in conductivity and a significantly increased (0.50 eV)[.23,](#page-32-8) [24,](#page-32-9) [26,](#page-33-3) [28](#page-33-4)\n\nApart from the aliovalent doping strategy (e.g., the Zr site substitution with Y, Er, Sc) [30-32,](#page-33-5) the design of heterostructure systems leveraging interfacial conduction enhancement has emerged as a promising alternative. Anomalous ionic transport enhancement has been documented in various composite architectures, such as CaF2/BaF2 multilayered film,[33](#page-33-6) LiF/silica films[,34](#page-33-7) and polymer electrolytes with inorganic fillers, [35](#page-33-8) though the fundamental mechanisms governing this interfacial boost in conductivity remain incompletely understood."
+    },
+    {
+     "id": "P78",
+     "sourceId": "S16",
+     "order": 5,
+     "text": "Recently, Kwak *et al.* reported a counter-intuitive observation that the incorporation of ionically insulating ZrO2 nanoparticles into Li2ZrCl6 resulted in a 50% to 200% increase in Li+ conductivity, contingent on the ZrO2 grain sizes[...."
+    }
+   ],
+   "foundBy": [
+    "search-1-03"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2026-01-30",
+   "authors": [
+    "Boyuan Xu",
+    "Chen Qian",
+    "Liyi Bai",
+    "Chenlu Wang",
+    "Feng Ding",
+    "Qisheng Wu"
+   ],
+   "doi": "10.48550/arxiv.2601.22612",
+   "citation": "Boyuan Xu et al. (2026). Turning Insulators into Accelerators: Deciphering the Interfacial Conductivity Boost in ZrO2-Li2ZrCl6 Composites through Machine Learning Molecular Dynamics Simulations.https://doi.org/10.48550/arxiv.2601.22612",
+   "citationCount": 0,
+   "abstract": "Title: Turning Insulators into Accelerators: Deciphering the Interfacial Conductivity Boost in ZrO2-Li2ZrCl6 Composites through Machine Learning Molecular Dynamics Simulations\n\nAuthors: Boyuan Xu, Chen Qian, Liyi Bai, Chenlu Wang, Feng Ding, Qisheng Wu\n\nHalide solid-state electrolytes have emerged as promising candidates for all-solidstate lithium batteries due to their high oxidative stability and deformability, yet their moderate ionic conductivity remains a bottleneck. While incorporating ionically insulating ZrO2 nanoparticles (*Nat. Commun.* 2023, 14, 2459) has been experimentally shown to enhance the ionic conductivity of Li2ZrCl6, the atomistic origin governing this interfacial phenomenon remains unclear. Here, we bridge the spatiotemporal gap in modeling complex heterostructures by developing an accurate machine-learned force fields based on neuroevolution potential, enabling large-scale molecular dynamics simulations of ZrO2/Li2ZrCl6 heterostructures. By systematically investigating four representative low-lattice-mismatch ZrO2/Li2ZrCl6 interfaces, we identify spontaneous interfacial amorphization driven by space-charge effects upon surface cleavage, trapping Li<sup>+</sup> and leading to under-coordinated Li<sup>+</sup> polyhedrons with pronounced geometric distortion. These distorted amorphous interfacial regions exhibit markedly enhanced Li<sup>+</sup> hopping activity, significantly outperforming the bulk lattice, provided that local mobile Li<sup>+</sup> inventory is not depleted by surface charge redistribution. This work establishes a computational framework for training validated machine-learned force fields for interfaces and provides mechanistic understandings of the interfacial conductivity boost in the insulator-conductor composites, guiding the rational design of electrolytes toward next-generation solid-state batteries.",
+   "relevanceScore": 0.632102172578968
+  },
+  {
+   "id": "S17",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35196412",
+   "title": "Universal Solution Synthesis of Sulfide Solid Electrolytes Using Alkahest for All-Solid-State Batteries.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35196412",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://pubmed.ncbi.nlm.nih.gov/35196412",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "pubmed.ncbi.nlm.nih.gov",
+    "pageDate": "2022-04-01",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P79",
+     "sourceId": "S17",
+     "order": 0,
+     "text": "Title: Universal Solution Synthesis of Sulfide Solid Electrolytes Using Alkahest for All-Solid-State Batteries.\n\nAuthors: Ji Eun Lee, Kern-Ho Park, Jin Chul Kim, Tae-Ung Wi, A Reum Ha, Yong Bae Song, Dae Yang Oh, Jehoon Woo, Seong Hyeon Kweon, Su Jeong Yeom, Woosuk Cho, KyungSu Kim, Hyun-Wook Lee, Sang Kyu Kwak, Yoon Seok Jung\n\nThe wet-chemical processability of sulfide solid electrolytes (SEs) provides intriguing opportunities for all-solid-state batteries. Thus far, sulfide SEs are wet-prepared either from solid precursors suspended in solvents (suspension synthesis) or from homogeneous solutions using SEs (solution process) with restricted composition spaces."
+    },
+    {
+     "id": "P80",
+     "sourceId": "S17",
+     "order": 1,
+     "text": "Here, a universal solution synthesis method for preparing sulfide SEs from precursors, not only Li2 S, P2 S5 , LiCl, and Na2 S, but also metal sulfides (e.g., GeS2 and SnS2 ), fully dissolved in an alkahest: a mixture solvent of 1,2-ethylenediamine (EDA) and 1,2-ethanedithiol (EDT) (or ethanethiol). Raman spectroscopy and theoretical calculations reveal that the exceptional dissolving power of EDA-EDT toward GeS2 is due to the nucleophilicity of the thiolate anions that is strong enough to dissociate the GeS bonds. Solution-synthesized Li10 GeP2 S12 , Li6 PS5 Cl, and Na11 Sn2 PS12 exhibit high ionic conductivities (0.74, 1.3, and 0.10 mS cm-1 at 30 °C, respectively), and their application for all-solid-state batteries is successfully demonstrated."
+    }
+   ],
+   "foundBy": [
+    "search-1-05"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2022-04-01",
+   "relevanceScore": 0.97
+  },
+  {
+   "id": "S18",
+   "url": "https://www.nature.com/articles/s41467-026-75537-0",
+   "title": "Moisture-induced surface degradation mechanism of argyrodite Li6PS5Cl under dry-room conditions | Nature Communications",
+   "links": [
+    {
+     "url": "https://www.nature.com/articles/s41467-026-75537-0",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://www.nature.com/articles/s41467-026-75537-0",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "nature.com",
+    "pageDate": "2026-07-31",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P81",
+     "sourceId": "S18",
+     "order": 0,
+     "text": "[Download PDF](https://www.nature.com/articles/s41467-026-75537-0.pdf)\n\n- Article\n\n- [Open access](https://www.springernature.com/gp/open-science/about/the-fundamentals-of-open-access-and-open-research)\n\n- Published: 31 July 2026\n\n# Moisture-induced surface degradation mechanism of argyrodite Li6PS5Cl under dry-room conditions\n\n- [Yoon-Seong Kim](#auth-Yoon_Seong-Kim-Aff1)[1](#Aff1),\n- [Jeong-Doo Yi](#auth-Jeong_Doo-Yi-Aff2)[2](#Aff2),\n- [Sihyeon Sung](#auth-Sihyeon-Sung-Aff3)[3](#Aff3) &\n- …\n- [Dong-Hwa Seo](#auth-Dong_Hwa-Seo-Aff1)\n[ORCID: orcid.org/0000-0002-7200-7186](https://orcid.org/0000-0002-7200-7186)[1](#Aff1)\n\nShow authors\n\n[*Nature Communications*](https://www.nature.com/ncomms) **volume 17**, Article number: 9270 (2026) [Cite this article](#citeas)\n\n[View saved research](https://www.nature.com/saved-research)\n\n- 7145 Accesses"
+    },
+    {
+     "id": "P82",
+     "sourceId": "S18",
+     "order": 1,
+     "text": "- [Metrics details](https://www.nature.com/articles/s41467-026-75537-0/metrics)\n\n## Abstract\n\nArgyrodite Li₆PS₅Cl (LPSC) possesses both high Li-ion conductivity ( ~ 10 mS cm⁻¹ at room temperature) and mechanical softness, positioning it as a flagship solid electrolyte for next-generation all-solid-state batteries (ASSBs). However, even trace amounts of moisture in industrial dry rooms (dew-point –60 to –70 °C) rapidly degrade its surface, diminishing ionic transport and impeding scalable processes. Here, we elucidate the moisture-triggered surface degradation mechanism of LPSC under dry-room conditions by combining first-principles calculations with depth-profiling X-ray photoelectron spectroscopy analysis."
+    },
+    {
+     "id": "P83",
+     "sourceId": "S18",
+     "order": 2,
+     "text": "The combined analysis reveals a five-step sequence: (i) H2O adsorptions on S-rich surface, (ii) P–S bond weakening followed by thermodynamically favoured S-O substitutions, (iii) rotation of the O-substituted PS₄ tetrahedra that drives O migration into subsurface layers, (iv) formation of an O-rich Li₆PO₅Cl-like surface, and (v) volume-shrinking phase separation into LiCl, Li₃PO₄, Li₂SO₄, LiOH, and Li2CO3. The resulting porous, O-enriched layer fails to passivate the electrolyte, causing a 36% drop in ionic conductivity within three days. These mechanistic insights highlight polyhedral-rigidity tuning and moisture-blocking surface chemistries as complementary strategies for stabilizing thiophosphate electrolytes during practical cell fabrication.\n\n### Similar content being viewed by others"
+    },
+    {
+     "id": "P84",
+     "sourceId": "S18",
+     "order": 3,
+     "text": "![](https://media.springernature.com/w215h120/springer-static/image/art%3A10.1038%2Fs41467-024-55634-8/MediaObjects/41467_2024_55634_Fig1_HTML.png)\n\n### [Surface molecular engineering to enable processing of sulfide solid electrolytes in humid ambient air](https://www.nature.com/articles/s41467-024-55634-8?fromPaywallRec=false)\n\nArticle Open access 02 January 2025\n\n![](https://media.springernature.com/w215h120/springer-static/image/art%3A10.1038%2Fs41524-025-01832-x/MediaObjects/41524_2025_1832_Fig1_HTML.png)\n\n### [Unveiling Li-ions migration mechanism in Li6PS5Cl under applied constant potential: insights from classical molecular dynamics simulations](https://www.nature.com/articles/s41524-025-01832-x?fromPaywallRec=false)\n\nArticle Open access 21 November 2025"
+    },
+    {
+     "id": "P85",
+     "sourceId": "S18",
+     "order": 4,
+     "text": "![](https://media.springernature.com/w215h120/springer-static/image/art%3A10.1038%2Fs41557-024-01634-6/MediaObjects/41557_2024_1634_Figa_HTML.png)\n\n### [Tuning collective anion motion enables superionic conductivity in solid-state halide electrolytes](https://www.nature.com/articles/s41557-024-01634-6?fromPaywallRec=false)\n\nArticle 23 September 2024\n\n### Explore related subjects\n\nDiscover the latest articles and news in related subjects.\n\n- [Batteries](https://www.nature.com/subjects/batteries)\n\n- [Computational methods](https://www.nature.com/subjects/computational-methods)\n\n- [Surface chemistry](https://www.nature.com/subjects/surface-chemistry)\n\n- [Solid-State Electrolytes for Ionic Conductivity Applications](https://www.nature."
+    }
+   ],
+   "foundBy": [
+    "search-1-05"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2026-07-31",
+   "relevanceScore": 0.97
+  },
+  {
+   "id": "S19",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41557887/",
+   "title": "Synthesis of Li10GeP2S12 Electrolyte Using Aqueous Solution.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41557887/",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://pubmed.ncbi.nlm.nih.gov/41557887/",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "pubmed.ncbi.nlm.nih.gov",
+    "pageDate": "2026-01-20",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P86",
+     "sourceId": "S19",
+     "order": 0,
+     "text": "Title: Synthesis of Li10GeP2S12 Electrolyte Using Aqueous Solution.\n\nAuthors: Takashi Hashii, Hayata Tanigaki, Hina Sakashita, Hiroe Kowada, Kota Motohashi, Atsushi Sakuda, Akitoshi Hayashi\n\nThe development of a mass production process for sulfide electrolytes is crucial for the advancement of all-solid-state batteries. In this context, liquid-phase synthesis has gained attention as a practical and scalable approach for the synthesis of these materials. However, conventional liquid-phase synthesis typically employs organic solvents, which pose both environmental and safety concerns. In this study, a novel liquid-phase synthetic strategy is presented for the preparation of sulfide electrolytes using an aqueous solution, which eliminates the requirement for organic solvents."
+    },
+    {
+     "id": "P87",
+     "sourceId": "S19",
+     "order": 1,
+     "text": "Consequently, a Li10GeP2S12 electrolyte was successfully synthesized, and was demonstrated to exhibit an ionic conductivity of 1.6 × 10-3 S cm-1 at 25 °C in a powder compact. Additionally, an all-solid-state Li-In/LiNi1/3Co1/3Mn1/3O2 cell incorporating the developed electrolyte demonstrated stable and reversible cycle performances over 500 cycles. Overall, this work demonstrates the feasibility of using water as an environmentally friendly solvent for synthesizing high-performance sulfide electrolytes."
+    }
+   ],
+   "foundBy": [
+    "search-1-05"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2026-01-20",
+   "relevanceScore": 0.97
+  },
+  {
+   "id": "S20",
+   "url": "https://iopscience.iop.org/article/10.1149/2.0301903jes/pdf",
+   "title": "Application of Rod-Like Li6PS5Cl Directly Synthesized by a Liquid Phase Process to Sheet-Type Electrodes for All-Solid-State Lithium Batteries",
+   "links": [
+    {
+     "url": "https://iopscience.iop.org/article/10.1149/2.0301903jes/pdf",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://iopscience.iop.org/article/10.1149/2.0301903jes/pdf",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "iopscience.iop.org",
+    "pageDate": "2026-12-12",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P88",
+     "sourceId": "S20",
+     "order": 0,
+     "text": "[PAGE 1]\nJournal of The Electrochemical Society\nOPEN ACCESS ## Application of Rod-Like Li6PS5Cl Directly Synthesized by a Liquid Phase ## Process to Sheet-Type Electrodes for All-Solid-State Lithium Batteries\nTo cite this article: Sunho Choi et al 2019 J. Electrochem. Soc. 166 A5193\nView the [article online](https://doi.org/10.1149/2.0301903jes) for updates and enhancements."
+    },
+    {
+     "id": "P89",
+     "sourceId": "S20",
+     "order": 1,
+     "text": "This content was downloaded from IP address 54.163.118.116 on 12/12/2026 at 01:53\n[PAGE 2]\n*Journal of The Electrochemical Society, 166 (3) A5193-A5200 (2019)* A5193\n[JES F](http://jes.ecsdl.org/content/166/3.toc)[OCUS](http://jes.ecsdl.org/content/166/3.toc)[I](http://jes.ecsdl.org/content/166/3.toc)[SSUE](http://jes.ecsdl.org/content/166/3.toc) [OF](http://jes.ecsdl.org/content/166/3.toc)[S](http://jes.ecsdl.org/content/166/3.toc)[ELECTED](http://jes.ecsdl.org/content/166/3.toc)[P](http://jes.ecsdl.org/content/166/3.toc)[APERS](http://jes.ecsdl.org/content/166/3.toc) [FROM](http://jes.ecsdl.org/content/166/3.toc)[IMLB 2018](http://jes.ecsdl.org/content/166/3.toc) Application of Rod-Like Li6PS5Cl Directly Synthesized by a LiquidPhase Process to Sheet-Type Electrodes for All-Solid-State LithiumBatteriesSunho Choi, Jiu Ann, Jiyae Do, Seungwoo Lim, Chanhwi Park, and Dongwook Shinz\n*Division of Materials Science & Engineering, Hanyang University, Seongdong-gu, Seoul 04763, Korea*\nAll-solid-state lithium batteries employing sulﬁde-based solid electrolytes have emerged as promising next-generation batteries for large-scale energy storage applications because of their safety and high energy density."
+    },
+    {
+     "id": "P90",
+     "sourceId": "S20",
+     "order": 2,
+     "text": "Among them, Li6PS5X (X = Cl, Br, I) with an argyrodite structure synthesized by planetary milling exhibits a rather high lithium ion conductivity of 10−2 – 10−3 S cm−1 at room temperature. Unfortunately, the planetary milling process has the disadvantage of producing the solid electrolytes with large, round-shaped particles. Recently, the solid electrolytes have been synthesized by not the mechanical milling but the liquid-phase process, which facilitates synthesis of sub-micrometer- to nanometer-sized solid electrolyte particles. It is important to reduce the particle size of the solid electrolyte to promote intimate contact with the active material in the composite cathode. Here, rod-like Li6PS5Cl solid electrolyte with a high ionic conductivity of 1.1 × 10−3 S cm−1 at room temperature was, for the ﬁrst time, directly prepared by a liquid phase process using only a stirring method."
+    },
+    {
+     "id": "P91",
+     "sourceId": "S20",
+     "order": 3,
+     "text": "SEM images showed the electrolyte had a rod-like morphology with a length of 20–30 μm and a width of 2–3 μm. The composite cathode was prepared from a slurry and the cell performances were investigated. © The Author(s) 2018. Published by ECS. This is an open access article distributed under the terms of the Creative Commons Attribution 4.0 License (CC BY,[http://creativecommons.org/licenses/by/4.0/](http://creativecommons.org/licenses/by/4.0/)), which permits unrestricted reuse of the work in any medium, provided the original work is properly cited. [DOI:[10.1149/2.0301903jes](http://dx.doi.org/10.1149/2.0301903jes)]\n*Manuscript submitted October 16, 2018; revised manuscript received December 5, 2018."
+    },
+    {
+     "id": "P92",
+     "sourceId": "S20",
+     "order": 4,
+     "text": "Published December 19, 2018.[This paper](http://jes.ecsdl.org/content/166/3.toc)[is part of the JES Focus Issue of Selected Papers from IMLB 2018.](http://jes.ecsdl.org/content/166/3.toc)*\nLithium-ion batteries have been widely used in electronic devices and transportation, which are key devices for current and future so- ciety. However, lithium-ion batteries currently face safety concerns related to two critical challenges: the ﬂammability of the liquid elec- trolytes and their high energy density, especially for applications in electric vehicles and energy storage systems."
+    }
+   ],
+   "foundBy": [
+    "search-1-05"
+   ],
+   "sourceType": "pdf",
+   "publicationDate": "2026-12-12",
+   "relevanceScore": 0.9151352640093313
+  },
+  {
+   "id": "S21",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21804556",
+   "title": "A lithium superionic conductor.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/21804556",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "b4e8e0b5-c59f-50e4-87cb-56e974121680:21804556:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Noriaki Kamaya",
+     "Kenji Homma",
+     "Yuichiro Yamakawa",
+     "Masaaki Hirayama",
+     "Ryoji Kanno",
+     "Masao Yonemura",
+     "Takashi Kamiyama",
+     "Yuki Kato",
+     "Shigenori Hama",
+     "Koji Kawamoto",
+     "Akio Mitsui"
+    ],
+    "citation": "Noriaki Kamaya et al. (2011). A lithium superionic conductor.https://doi.org/10.1038/nmat3066",
+    "publicationDate": "2011-07-31",
+    "doi": "10.1038/nmat3066",
+    "pmid": "21804556",
+    "citationCount": 4859
+   },
+   "passages": [
+    {
+     "id": "P93",
+     "sourceId": "S21",
+     "order": 0,
+     "text": "Batteries are a key technology in modern society. They are used to power electric and hybrid electric vehicles and to store wind and solar energy in smart grids. Electrochemical devices with high energy and power densities can currently be powered only by batteries with organic liquid electrolytes. However, such batteries require relatively stringent safety precautions, making large-scale systems very complicated and expensive. The application of solid electrolytes is currently limited because they attain practically useful conductivities (10(-2) S cm(-1)) only at 50-80 °C, which is one order of magnitude lower than those of organic liquid electrolytes. Here, we report a lithium superionic conductor, Li(10)GeP(2)S(12) that has a new three-dimensional framework structure. It exhibits an extremely high lithium ionic conductivity of 12 mS cm(-1) at room temperature."
+    },
+    {
+     "id": "P94",
+     "sourceId": "S21",
+     "order": 1,
+     "text": "This represents the highest conductivity achieved in a solid electrolyte, exceeding even those of liquid organic electrolytes. This new solid-state battery electrolyte has many advantages in terms of device fabrication (facile shaping, patterning and integration), stability (non-volatile), safety (non-explosive) and excellent electrochemical properties (high conductivity and wide potential window)."
+    }
+   ],
+   "foundBy": [
+    "search-1-07"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2011-07-31",
+   "authors": [
+    "Noriaki Kamaya",
+    "Kenji Homma",
+    "Yuichiro Yamakawa",
+    "Masaaki Hirayama",
+    "Ryoji Kanno",
+    "Masao Yonemura",
+    "Takashi Kamiyama",
+    "Yuki Kato",
+    "Shigenori Hama",
+    "Koji Kawamoto",
+    "Akio Mitsui"
+   ],
+   "doi": "10.1038/nmat3066",
+   "citation": "Noriaki Kamaya et al. (2011). A lithium superionic conductor.https://doi.org/10.1038/nmat3066",
+   "citationCount": 4859,
+   "abstract": "Title: A lithium superionic conductor.\n\nAuthors: Noriaki Kamaya, Kenji Homma, Yuichiro Yamakawa, Masaaki Hirayama, Ryoji Kanno, Masao Yonemura, Takashi Kamiyama, Yuki Kato, Shigenori Hama, Koji Kawamoto, Akio Mitsui\n\nBatteries are a key technology in modern society. They are used to power electric and hybrid electric vehicles and to store wind and solar energy in smart grids. Electrochemical devices with high energy and power densities can currently be powered only by batteries with organic liquid electrolytes. However, such batteries require relatively stringent safety precautions, making large-scale systems very complicated and expensive. The application of solid electrolytes is currently limited because they attain practically useful conductivities (10(-2) S cm(-1)) only at 50-80 °C, which is one order of magnitude lower than those of organic liquid electrolytes. Here, we report a lithium superionic conductor, Li(10)GeP(2)S(12) that has a new three-dimensional framework structure. It exhibits an extremely high lithium ionic conductivity of 12 mS cm(-1) at room temperature. This represents the highest conductivity achieved in a solid electrolyte, exceeding even those of liquid organic electrolytes. This new solid-state battery electrolyte has many advantages in terms of device fabrication (facile shaping, patterning and integration), stability (non-volatile), safety (non-explosive) and excellent electrochemical properties (high conductivity and wide potential window).",
+   "relevanceScore": 0.97
+  }
+ ],
+ "sentences": [
+  {
+   "text": "A lithium superionic conductor reports 12 mS cm-1 room-temperature conductivity for Li10GeP2S12, while first-principles analyses show sulfide electrolytes are not intrinsically stable against lithium metal.",
+   "passageIds": [
+    "P93",
+    "P17"
+   ],
+   "section": 0,
+   "paragraph": 0
+  },
+  {
+   "text": "Li10GeP2S12 is reported at 12 mS cm-1 at room temperature, which the paper describes as exceeding even those of liquid organic electrolytes.",
+   "passageIds": [
+    "P93",
+    "P94"
+   ],
+   "section": 0,
+   "paragraph": 1
+  },
+  {
+   "text": "A BH4-doped Li6PS5Cl0.9(BH4)0.1 electrolyte reached 2.83 × 10-3 S cm-1 at 25 °C, and its Li/Li symmetric cell ran stably for more than 400 h at 0.2 mA cm-2.",
+   "passageIds": [
+    "P6"
+   ],
+   "section": 0,
+   "paragraph": 1
+  },
+  {
+   "text": "First-principles thermodynamic analyses put reduction of thio-phosphate sulfide electrolytes at about 1.6-1.7 V, so they are not intrinsically stable against Li metal.",
+   "passageIds": [
+    "P17"
+   ],
+   "section": 0,
+   "paragraph": 1
+  },
+  {
+   "text": "A lithium superionic conductor (LGPS), Primary result: Li10GeP2S12 ionic conductivity 12 mS cm-1 at room temperature",
+   "passageIds": [
+    "P93"
+   ],
+   "section": 1,
+   "paragraph": 0
+  },
+  {
+   "text": "A lithium superionic conductor (LGPS), Key secondary result: Described as exceeding even those of liquid organic electrolytes",
+   "passageIds": [
+    "P94"
+   ],
+   "section": 1,
+   "paragraph": 0
+  },
+  {
+   "text": "BH4-doped Li6PS5Cl, Intervention or comparison: Li6PS5Cl0.9(BH4)0.1 electrolyte; Li/SE/Li symmetric cell",
+   "passageIds": [
+    "P6"
+   ],
+   "section": 1,
+   "paragraph": 1
+  },
+  {
+   "text": "BH4-doped Li6PS5Cl, Primary result: 2.83 × 10-3 S cm-1 at 25 °C",
+   "passageIds": [
+    "P6"
+   ],
+   "section": 1,
+   "paragraph": 1
+  },
+  {
+   "text": "BH4-doped Li6PS5Cl, Key secondary result: Li/Li6PS5Cl0.9(BH4)0.1/Li symmetric cell stable for more than 400 h at 0.2 mA cm-2",
+   "passageIds": [
+    "P6"
+   ],
+   "section": 1,
+   "paragraph": 1
+  },
+  {
+   "text": "In situ X-ray CT crack study of Li/LPS cells, Design and population: In situ X-ray computed tomography plus SEM after short-circuiting",
+   "passageIds": [
+    "P24"
+   ],
+   "section": 1,
+   "paragraph": 2
+  },
+  {
+   "text": "In situ X-ray CT crack study of Li/LPS cells, Intervention or comparison: Li metal against Li3PS4 (LPS) sulfide electrolyte",
+   "passageIds": [
+    "P24"
+   ],
+   "section": 1,
+   "paragraph": 2
+  },
+  {
+   "text": "In situ X-ray CT crack study of Li/LPS cells, Primary result: LPS reduced at the Li interface; expansion formed cracks that led to short-circuiting",
+   "passageIds": [
+    "P24"
+   ],
+   "section": 1,
+   "paragraph": 2
+  },
+  {
+   "text": "In situ X-ray CT crack study of Li/LPS cells, Key secondary result: LPS-LiI electrolytes, highly stable to reduction, prevented the repeated degradation",
+   "passageIds": [
+    "P25"
+   ],
+   "section": 1,
+   "paragraph": 2
+  },
+  {
+   "text": "Lu et al. glassy-ceramic Li10GeP2S12, Design and population: Single-step high-energy ball milling; heat treatment of as-milled glassy-ceramic",
+   "passageIds": [
+    "P10",
+    "P12"
+   ],
+   "section": 1,
+   "paragraph": 3
+  },
+  {
+   "text": "Lu et al. glassy-ceramic Li10GeP2S12, Intervention or comparison: As-milled glassy-ceramic vs post-heated Li10GeP2S12",
+   "passageIds": [
+    "P12"
+   ],
+   "section": 1,
+   "paragraph": 3
+  },
+  {
+   "text": "Lu et al. glassy-ceramic Li10GeP2S12, Primary result: 3.27 × 10-3 S cm-1 at room temperature for the optimal heat-treated sample",
+   "passageIds": [
+    "P12"
+   ],
+   "section": 1,
+   "paragraph": 3
+  },
+  {
+   "text": "Lu et al. glassy-ceramic Li10GeP2S12, Key secondary result: As-milled glassy-ceramic: 1.07 × 10-3 S cm-1 at room temperature; 44.4 wt % X-ray amorphous",
+   "passageIds": [
+    "P11"
+   ],
+   "section": 1,
+   "paragraph": 3
+  },
+  {
+   "text": "Tanigaki et al. (water-solvent synthesis), Intervention or comparison: Liquid-phase synthesis with water as main solvent",
+   "passageIds": [
+    "P13"
+   ],
+   "section": 1,
+   "paragraph": 4
+  },
+  {
+   "text": "Tanigaki et al. (water-solvent synthesis), Primary result: Li10GeP2S12 ionic conductivity 7.7 × 10-3 S cm-1 at 25 °C",
+   "passageIds": [
+    "P13"
+   ],
+   "section": 1,
+   "paragraph": 4
+  },
+  {
+   "text": "Tanigaki et al. (water-solvent synthesis), Key secondary result: Battery with the prepared electrolyte showed reversible operation",
+   "passageIds": [
+    "P13"
+   ],
+   "section": 1,
+   "paragraph": 4
+  },
+  {
+   "text": "Kim et al. (moisture degradation), Design and population: First-principles calculations with depth-profiling X-ray photoelectron spectroscopy",
+   "passageIds": [
+    "P82"
+   ],
+   "section": 1,
+   "paragraph": 5
+  },
+  {
+   "text": "Kim et al. (moisture degradation), Intervention or comparison: Argyrodite Li6PS5Cl exposed to dry-room moisture, dew point −60 to −70 °C",
+   "passageIds": [
+    "P82"
+   ],
+   "section": 1,
+   "paragraph": 5
+  },
+  {
+   "text": "Kim et al. (moisture degradation), Primary result: Ionic conductivity drop of 36% within three days",
+   "passageIds": [
+    "P83"
+   ],
+   "section": 1,
+   "paragraph": 5
+  },
+  {
+   "text": "Kim et al. (moisture degradation), Key secondary result: Porous O-enriched surface layer fails to passivate the electrolyte",
+   "passageIds": [
+    "P83"
+   ],
+   "section": 1,
+   "paragraph": 5
+  },
+  {
+   "text": "A liquid-phase study made Li10GeP2S12 by suspension shaking in 1 d and by solution synthesis in 7.5 h, with 1.6 × 10-3 S cm-1.",
+   "passageIds": [
+    "P15"
+   ],
+   "section": 2,
+   "paragraph": 0
+  },
+  {
+   "text": "Solution synthesis in a mixed solvent of 1,2-ethylenediamine and 1,2-ethanedithiol gave Li10GeP2S12 at 0.74 mS cm-1 and Li6PS5Cl at 1.3 mS cm-1, both at 30 °C.",
+   "passageIds": [
+    "P80"
+   ],
+   "section": 2,
+   "paragraph": 0
+  },
+  {
+   "text": "A rod-like Li6PS5Cl made by a stirring-only liquid-phase process had 1.1 × 10-3 S cm-1 at room temperature.",
+   "passageIds": [
+    "P90"
+   ],
+   "section": 2,
+   "paragraph": 0
+  },
+  {
+   "text": "Zhang et al. reported Li5.4Al0.2PS5Br at 2.4 × 10-3 S cm-1 at room temperature, and another group reported Te-doped Li6.25PTe0.125S5.125Cl0.75 at 4.5 × 10-3 S cm-1.",
+   "passageIds": [
+    "P4"
+   ],
+   "section": 2,
+   "paragraph": 1
+  },
+  {
+   "text": "Fluorine doping to Li6PS5Cl0.3F0.7 highly improved electrochemical stability but reduced ionic conductivity dramatically to 6.63 × 10-4 S cm-1.",
+   "passageIds": [
+    "P7"
+   ],
+   "section": 2,
+   "paragraph": 1
+  },
+  {
+   "text": "Li6PS5Cl is reported at about 10-3 S cm-1, against 10-6 to 10-4 S cm-1 for Li6PS5I and Li6PS5Br.",
+   "passageIds": [
+    "P3"
+   ],
+   "section": 2,
+   "paragraph": 1
+  },
+  {
+   "text": "US 10541443 B2 provides a sulfide electrolyte (Li2S)x(MS2)y(P2S5)z, with M one of Ge, Sb, Si, Sn, B, Al, Ga, In, Zr, V, Nb and 0.53≤x≤0.74, for favorable ion conductivity.",
+   "passageIds": [
+    "P38",
+    "P37"
+   ],
+   "section": 2,
+   "paragraph": 2
+  },
+  {
+   "text": "EP3163665A1 provides a Li2y+3PS4 material (0.1 ≤ y ≤ 0.175) with an X-ray peak at 2θ = 29.86° ± 1.00°, aiming at favorable ion conductivity and resistance to reduction.",
+   "passageIds": [
+    "P42"
+   ],
+   "section": 2,
+   "paragraph": 2
+  },
+  {
+   "text": "That application states that the LiGePS-based materials of earlier patent literature have low resistance to reduction.",
+   "passageIds": [
+    "P46"
+   ],
+   "section": 2,
+   "paragraph": 2
+  },
+  {
+   "text": "US 10903517 B2 discloses a sulfide electrolyte with Li, P, S, Br, I and N, of high robustness in its production step and high lithium ion conductivity.",
+   "passageIds": [
+    "P47"
+   ],
+   "section": 2,
+   "paragraph": 2
+  },
+  {
+   "text": "Several computational and experimental studies found that LGPS, LPS and Li6PS5Cl undergo reduction at low potentials and oxidation at high potentials, despite their cyclic voltammetry windows.",
+   "passageIds": [
+    "P16"
+   ],
+   "section": 2,
+   "paragraph": 3
+  },
+  {
+   "text": "Cyclic voltammetry often suggests a wider stability window, which is now understood to arise from kinetic limitations and overpotential-driven suppression of decomposition.",
+   "passageIds": [
+    "P17"
+   ],
+   "section": 2,
+   "paragraph": 3
+  },
+  {
+   "text": "Sulfide electrolytes undergo spontaneous redox reactions on contact with Li metal, and the interfacial resistance rises rapidly and continuously.",
+   "passageIds": [
+    "P18"
+   ],
+   "section": 2,
+   "paragraph": 3
+  },
+  {
+   "text": "LGPS, LPS and argyrodite LPSX readily break down to Li2S, Li3P, S, GeS2 and LiCl upon contact with Li metal.",
+   "passageIds": [
+    "P19"
+   ],
+   "section": 2,
+   "paragraph": 3
+  },
+  {
+   "text": "Interphase formation induces void formation and contact loss during Li stripping, leading to current localization and lithium filament growth.",
+   "passageIds": [
+    "P20"
+   ],
+   "section": 2,
+   "paragraph": 3
+  },
+  {
+   "text": "Li6PS5Cl0.9(BH4)0.1 has a critical current density of 3.5 mA cm-2 from a stepwise current method.",
+   "passageIds": [
+    "P7"
+   ],
+   "section": 2,
+   "paragraph": 3
+  },
+  {
+   "text": "Trace moisture in industrial dry rooms degrades the surface of argyrodite Li6PS5Cl, which diminishes ionic transport.",
+   "passageIds": [
+    "P82"
+   ],
+   "section": 2,
+   "paragraph": 4
+  },
+  {
+   "text": "The resulting porous, O-enriched layer fails to passivate the electrolyte.",
+   "passageIds": [
+    "P83"
+   ],
+   "section": 2,
+   "paragraph": 4
+  },
+  {
+   "text": "In one in situ study, lithium short-circuited a cell after the Li3PS4 electrolyte was reduced at the lithium interface, and the expansion formed cracks.",
+   "passageIds": [
+    "P24"
+   ],
+   "section": 3,
+   "paragraph": 0
+  },
+  {
+   "text": "Estimates, newest first: 1.6 × 10-3 S cm-1 at 25 °C in a powder compact from aqueous synthesis; 7.7 × 10-3 S cm-1 at 25 °C with water as main solvent; 1.6 × 10-3 S cm-1 from liquid-phase synthesis; 3.27 × 10-3 S cm-1 for the optimal post-heated sample; 1.07 × 10-3 S cm-1 for the as-milled glassy-ceramic; 12 mS cm-1 at room temperature in the superionic conductor paper.",
+   "passageIds": [
+    "P87",
+    "P13",
+    "P15",
+    "P12",
+    "P11",
+    "P93"
+   ],
+   "section": 4,
+   "paragraph": 0
+  },
+  {
+   "text": "The authors note that a small change in heat treatment temperature could drastically affect the amounts of amorphous and crystalline phases.",
+   "passageIds": [
+    "P12"
+   ],
+   "section": 4,
+   "paragraph": 0
+  },
+  {
+   "text": "Estimates, newest first: 2.83 × 10-3 S cm-1 at 25 °C for Li6PS5Cl0.9(BH4)0.1; 1.3 mS cm-1 at 30 °C for solution-synthesized Li6PS5Cl; 1.1 × 10-3 S cm-1 at room temperature for rod-like Li6PS5Cl; 1.1 × 10-3 S cm-1 for Li6PS5Cl made by ball milling and annealing.",
+   "passageIds": [
+    "P6",
+    "P80",
+    "P90",
+    "P4"
+   ],
+   "section": 4,
+   "paragraph": 1
+  },
+  {
+   "text": "First-principles analyses give reduction at about 1.6-1.7 V and oxidation near 2.0-2.3 V for thio-phosphate sulfide electrolytes.",
+   "passageIds": [
+    "P17"
+   ],
+   "section": 4,
+   "paragraph": 2
+  },
+  {
+   "text": "Earlier cyclic voltammetry windows for these sulfides are described as derived from CV, and the same source attributes apparent stability to kinetic limitations.",
+   "passageIds": [
+    "P16",
+    "P17"
+   ],
+   "section": 4,
+   "paragraph": 2
+  }
+ ],
+ "headings": [
+  "",
+  "Key studies",
+  "The evidence",
+  "Safety",
+  "Where the studies differ, and their stated limits"
+ ],
+ "from": "C:\\rescue\\solo lebvel\\fiels\\valyu\\app\\packages\\research\\experiments\\runs\\e10\\2026-12-12T01-51-58-Q4-A-r1",
+ "promptHashes": {
+  "planner": "36e402d38d3f",
+  "plannerStudies": "85191645b0ff",
+  "plannerStudyTitles": "a6ac7aa2d664",
+  "gap": "3584440018f1",
+  "studyTitles": "6c7e8a0a7470",
+  "writer": "00ae4a87283b"
+ }
+}

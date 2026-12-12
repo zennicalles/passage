@@ -1,0 +1,1946 @@
+{
+ "outcome": "complete",
+ "report": {
+  "markdown": "**AlphaFold 3 beats classical docking in the reported comparisons, with about 81% of PoseBusters V2 blind poses within 2 Å, but its success falls to 64.9% on a wider benchmark and to median ligand errors near 20 Å on ion-channel complexes [P50](https://www.biorxiv.org/content/10.1101/2024.06.03.597219), [P44](https://www.biorxiv.org/content/10.1101/2025.05.22.655600), [P89](https://www.frontiersin.org/journals/biophysics/articles/10.3389/frbis.2026.1937302/pdf).**\n\nAcross benchmarks, AlphaFold 3 places the ligand within 2 Å in about 65 to 81 percent of cases, against about 60% for AutoDock Vina when the binding site is supplied, as reported in a 2024 preprint [P44](https://www.biorxiv.org/content/10.1101/2025.05.22.655600), [P50](https://www.biorxiv.org/content/10.1101/2024.06.03.597219). Accuracy is lower for unseen ligands and for ion-channel complexes, and most of the sources are preprints or benchmarks, so the main limit is training-set overlap and ligand novelty [P44](https://www.biorxiv.org/content/10.1101/2025.05.22.655600), [P46](https://www.biorxiv.org/content/10.1101/2025.05.22.655600), [P89](https://www.frontiersin.org/journals/biophysics/articles/10.3389/frbis.2026.1937302/pdf), [P15](https://pubmed.ncbi.nlm.nih.gov/PMC13551558).\n\n## Key studies\n\n| Study | Design and population | Intervention or comparison | Primary result | Key secondary result |\n| --- | --- | --- | --- | --- |\n| FoldBench | Benchmark preprint; 558 protein-ligand targets, 76 unseen-protein and 482 unseen-ligand [P43](https://www.biorxiv.org/content/10.1101/2025.05.22.655600), [P44](https://www.biorxiv.org/content/10.1101/2025.05.22.655600) | AlphaFold 3 vs four other co-folding models; ligand success rate [P43](https://www.biorxiv.org/content/10.1101/2025.05.22.655600) | AlphaFold 3 64.9% overall; 69.0% unseen protein; 64.3% unseen ligand [P44](https://www.biorxiv.org/content/10.1101/2025.05.22.655600) | Surpasses runner-up Boltz-1 by nearly 10 points overall [P44](https://www.biorxiv.org/content/10.1101/2025.05.22.655600) |\n| Nav/Cav/Kv co-folding benchmark (Zhu and Rahman, 2026) | Benchmark; 22 Nav and Cav complexes completed by all three methods; 301 jobs [P89](https://www.frontiersin.org/journals/biophysics/articles/10.3389/frbis.2026.1937302/pdf) | AlphaFold 3 vs Boltz-2 vs Protenix-v2, blind top-ranked pose [P89](https://www.frontiersin.org/journals/biophysics/articles/10.3389/frbis.2026.1937302/pdf) | Median top-ranked ligand heavy-atom RMSD: AlphaFold 3 19.85 Å; Boltz-2 22.12 Å; Protenix-v2 20.25 Å [P89](https://www.frontiersin.org/journals/biophysics/articles/10.3389/frbis.2026.1937302/pdf) | Best-of-25 pose within 5 Å in only two, three and three systems; same-pocket recovery below 50% [P90](https://www.frontiersin.org/journals/biophysics/articles/10.3389/frbis.2026.1937302/pdf) |\n| Cross-docking and redocking benchmark (2026) | Benchmark; 69 GSK-3β complexes, plus AChE and BACE1 sets [P13](https://pubmed.ncbi.nlm.nih.gov/PMC13551558), [P15](https://pubmed.ncbi.nlm.nih.gov/PMC13551558) | AlphaFold 3 vs GNINA 1.3 rigid cross-docking; best-pose RMSD above 2 Å [P13](https://pubmed.ncbi.nlm.nih.gov/PMC13551558) | GSK-3β best-pose HA-RMSD failure: AlphaFold 3 7.2%; GNINA 1.3 rigid cross-docking 95.23% [P13](https://pubmed.ncbi.nlm.nih.gov/PMC13551558) | AChE best-pose failure about 50% for AlphaFold 3 and Boltz-2 [P16](https://pubmed.ncbi.nlm.nih.gov/PMC13551558) |\n\n## The evidence\n\n### Benchmark success rates\n\nA 2025 FoldBench preprint, not peer reviewed, reports 64.9% for AlphaFold 3 across its full set, and a 2024 preprint cites about 81% blind-docking success on PoseBusters V2 against 38% for DiffDock [P44](https://www.biorxiv.org/content/10.1101/2025.05.22.655600), [P50](https://www.biorxiv.org/content/10.1101/2024.06.03.597219). A 2025 arXiv preprint describes AlphaFold 3 as succeeding for roughly three-quarters of PoseBusters cases, and a 2026 review reports 76.4% protein-ligand docking accuracy, a 1.8-fold improvement, and 50% greater accuracy than physics-based methods [P55](https://arxiv.org/abs/2506.00147), [P42](https://pubmed.ncbi.nlm.nih.gov/PMC13099841). Chai-1 reaches 77% success on PoseBusters against 76% for AlphaFold 3, so open co-folding models perform close to it [P56](https://arxiv.org/abs/2506.00147).\n\n### Comparison with classical docking\n\nWith the binding site given, AutoDock Vina reaches about 60% and AlphaFold 3 over 93%, as a 2024 preprint reports from other work [P50](https://www.biorxiv.org/content/10.1101/2024.06.03.597219). A 2026 review says AlphaFold 2, not AlphaFold 3, has ligand-pose accuracy comparable to traditional docking [P41](https://pubmed.ncbi.nlm.nih.gov/PMC13099841).\n\n### Dependence on training data\n\nIn FoldBench, accuracy for ligands falls as their similarity to the training set decreases, which the authors read as reliance on memorised binding modes [P81](https://www.nature.com/articles/s41467-025-67127-3_reference.pdf), [P46](https://www.biorxiv.org/content/10.1101/2025.05.22.655600). A 2025 study on the same targets finds AlphaFold 3 reached 50% or more failures for AChE despite near-complete training coverage [P16](https://pubmed.ncbi.nlm.nih.gov/PMC13551558), [P15](https://pubmed.ncbi.nlm.nih.gov/PMC13551558).\n\n## What the evidence does not establish\n\n### Unseen ligands and ion channels\n\nSuccess on unseen ligands is 64.3%, and on ion-channel complexes median top-ranked errors near 20 Å and same-pocket recovery below 50% leave the method unreliable as a stand-alone predictor [P44](https://www.biorxiv.org/content/10.1101/2025.05.22.655600), [P89](https://www.frontiersin.org/journals/biophysics/articles/10.3389/frbis.2026.1937302/pdf), [P90](https://www.frontiersin.org/journals/biophysics/articles/10.3389/frbis.2026.1937302/pdf). Ion-channel results rest on 22 complexes, and method-native confidence showed limited discrimination of pose accuracy [P89](https://www.frontiersin.org/journals/biophysics/articles/10.3389/frbis.2026.1937302/pdf), [P90](https://www.frontiersin.org/journals/biophysics/articles/10.3389/frbis.2026.1937302/pdf).\n\n### Why the estimates disagree\n\nThe 65 to 81 percent figures are 2 Å success rates on drug-like benchmarks, while the ion-channel figures are median RMSD, so they do not measure the same thing [P44](https://www.biorxiv.org/content/10.1101/2025.05.22.655600), [P50](https://www.biorxiv.org/content/10.1101/2024.06.03.597219), [P89](https://www.frontiersin.org/journals/biophysics/articles/10.3389/frbis.2026.1937302/pdf). Target class, ligand novelty, the sampling budget and the metric differ across these studies, so the high figures may not carry over to membrane proteins [P89](https://www.frontiersin.org/journals/biophysics/articles/10.3389/frbis.2026.1937302/pdf), [P90](https://www.frontiersin.org/journals/biophysics/articles/10.3389/frbis.2026.1937302/pdf), [P46](https://www.biorxiv.org/content/10.1101/2025.05.22.655600).\n\n### Training overlap\n\nAlphaFold 3 was trained on PDB entries up to September 30, 2021, covering most benchmark complexes, so benchmark success may partly reflect memorisation [P15](https://pubmed.ncbi.nlm.nih.gov/PMC13551558), [P14](https://pubmed.ncbi.nlm.nih.gov/PMC13551558).\n\n*Searched on 12 December 2026: 11 searches of PubMed, preprint servers, ClinicalTrials.gov and the web. The newest source cited is from September 2026; the newest found, October 2026.*\n\n## Sources\n\n1. [Do Deep Learning Models for Co-Folding Learn the Physics of Protein-Ligand Interactions?](https://www.biorxiv.org/content/10.1101/2024.06.03.597219). bioRxiv preprint, not peer reviewed, 2024. Cited as P50.\n2. [FoldBench: An All-atom Benchmark for Biomolecular Structure Prediction](https://www.biorxiv.org/content/10.1101/2025.05.22.655600). bioRxiv preprint, not peer reviewed, 2025. Cited as P43, P44, P46.\n3. [\\[Benchmarking protein-ligand\\](https://www.frontiersin.org/articles/10.3389/frbis.2026.1937302/full) # \\[co-folding across Nav, Cav and\\](https://www.frontiersin.org/articles/10.3389/frbis.2026.1937302/full) # \\[Kv-family channels\\](https://www.frontiersin.org/articles/10.3389/frbis.2026.1937302/full)](https://www.frontiersin.org/journals/biophysics/articles/10.3389/frbis.2026.1937302/pdf). frontiersin.org. Cited as P89, P90.\n4. [Cross-docking and redocking reveal distinct determinants of success in physics-based and AI-driven binding pose prediction in protein–ligand complexes](https://pubmed.ncbi.nlm.nih.gov/PMC13551558). PubMed, 2026. Cited as P13, P14, P15, P16.\n5. [State-aware protein-ligand complex prediction using AlphaFold3 with purified sequences](https://arxiv.org/abs/2506.00147). arXiv preprint, not peer reviewed, 2025. Cited as P55, P56.\n6. [The transformative impact of AI-enabled AlphaFold 3: evolution, current status, and future prospects in structural biology](https://pubmed.ncbi.nlm.nih.gov/PMC13099841). PubMed, 2026. Cited as P41, P42.\n7. [Benchmarking all-atom biomolecular structure prediction with FoldBench](https://www.nature.com/articles/s41467-025-67127-3_reference.pdf). nature.com. Cited as P81.\n",
+  "citationCheck": {
+   "cited": 47,
+   "resolved": 47
+  },
+  "numbersNotFound": [
+   {
+    "sentence": "AlphaFold 3 beats classical docking in the reported comparisons, with about 81% of PoseBusters V2 blind poses within 2 Å, but its success falls to 64.9% on a wider benchmark and to median ligand errors near 20 Å on ion-channel complexes.",
+    "sentenceIndex": 0,
+    "number": "20",
+    "passageIds": [
+     "P50",
+     "P44",
+     "P89"
+    ]
+   },
+   {
+    "sentence": "Across benchmarks, AlphaFold 3 places the ligand within 2 Å in about 65 to 81 percent of cases, against about 60% for AutoDock Vina when the binding site is supplied, as reported in a 2024 preprint.",
+    "sentenceIndex": 1,
+    "number": "65",
+    "passageIds": [
+     "P44",
+     "P50"
+    ]
+   },
+   {
+    "sentence": "A 2026 review says AlphaFold 2, not AlphaFold 3, has ligand-pose accuracy comparable to traditional docking.",
+    "sentenceIndex": 19,
+    "number": "2",
+    "passageIds": [
+     "P41"
+    ]
+   },
+   {
+    "sentence": "A 2025 study on the same targets finds AlphaFold 3 reached 50% or more failures for AChE despite near-complete training coverage.",
+    "sentenceIndex": 21,
+    "number": "2025",
+    "passageIds": [
+     "P16",
+     "P15"
+    ]
+   },
+   {
+    "sentence": "Success on unseen ligands is 64.3%, and on ion-channel complexes median top-ranked errors near 20 Å and same-pocket recovery below 50% leave the method unreliable as a stand-alone predictor.",
+    "sentenceIndex": 22,
+    "number": "20",
+    "passageIds": [
+     "P44",
+     "P89",
+     "P90"
+    ]
+   },
+   {
+    "sentence": "The 65 to 81 percent figures are 2 Å success rates on drug-like benchmarks, while the ion-channel figures are median RMSD, so they do not measure the same thing.",
+    "sentenceIndex": 24,
+    "number": "65",
+    "passageIds": [
+     "P44",
+     "P50",
+     "P89"
+    ]
+   },
+   {
+    "sentence": "AlphaFold 3 was trained on PDB entries up to September 30, 2021, covering most benchmark complexes, so benchmark success may partly reflect memorisation.",
+    "sentenceIndex": 26,
+    "number": "2021",
+    "passageIds": [
+     "P15",
+     "P14"
+    ]
+   },
+   {
+    "sentence": "Nav/Cav/Kv co-folding benchmark (Zhu and Rahman, 2026)",
+    "sentenceIndex": 7,
+    "number": "2026",
+    "passageIds": [
+     "P89",
+     "P90"
+    ]
+   }
+  ],
+  "asOf": {
+   "searchedAt": "2026-12-12T00:00:00.000Z",
+   "searches": 11,
+   "failedSearches": 0,
+   "datasets": [
+    "valyu/valyu-pubmed",
+    "valyu/valyu-arxiv",
+    "valyu/valyu-biorxiv",
+    "valyu/valyu-medrxiv",
+    "valyu/valyu-clinical-trials",
+    "web"
+   ],
+   "newestEvidence": "2026-10-20"
+  }
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC12851923",
+   "title": "Assessing the potential of deep learning for protein–ligand docking",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC12851923",
+     "source": "valyu/valyu-pubmed"
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC11142318",
+     "source": "valyu/valyu-pubmed"
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38827451/",
+     "source": "web"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "fdb5242b-16e4-4c6e-91a0-b646d657af75:PMC12851923:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Alex Morehead",
+     "Nabin Giri",
+     "Jian Liu",
+     "Pawan Neupane",
+     "Jianlin Cheng"
+    ],
+    "citation": "Alex Morehead et al. (2025). Assessing the potential of deep learning for protein–ligand docking.https://doi.org/10.1038/s42256-025-01160-1",
+    "publicationDate": "2025-12-31",
+    "doi": "10.1038/s42256-025-01160-1",
+    "pmid": "41624973",
+    "pmcid": "PMC12851923",
+    "citationCount": 11
+   },
+   "passages": [
+    {
+     "id": "P1",
+     "sourceId": "S1",
+     "order": 0,
+     "text": "## Main\nThe field of drug discovery has long been challenged with a critical task: determining the structure of ligand molecules in complex with proteins and other key biomolecules1. As accurately identifying such complex structures (in particular multiligand structures) can yield advanced insights into the binding dynamics and functional characteristics (and thereby, the medicinal potential) of numerous protein complexes in vivo, in recent years, substantial resources have been spent developing new experimental and computational techniques for protein-ligand structure determination2. Over the last decade, machine learning (ML) methods for structure prediction have become indispensable components of modern structure determination at scale, with AlphaFold 2 for protein structure prediction being a hallmark example3,4."
+    },
+    {
+     "id": "P2",
+     "sourceId": "S1",
+     "order": 1,
+     "text": "As the field has gradually begun to investigate whether proteins in complex with other types of molecules can faithfully be modelled with ML (and particularly deep learning (DL)) techniques5-7, several new works in this direction have suggested the promising potential of such approaches to protein-ligand structure determination8-11. Nonetheless, it remains to be shown the extent to which the latest of such (docking and cofolding-based) DL methods can adequately generalize to the context of binding new or uncommon protein-ligand interaction (PLI) pockets and multiple interacting ligand molecules (which, for example, can alter the chemical functions of various enzymes) as well as whether such methods can faithfully model amino acid-specific types of PLIs natively found in crystallized biomolecular structures."
+    },
+    {
+     "id": "P3",
+     "sourceId": "S1",
+     "order": 2,
+     "text": "To bridge this knowledge gap, we introduce a unified benchmark for protein-ligand docking and structure prediction that evaluates the performance of several recent DL-based baseline methods (DiffDock-L, DynamicBind, NeuralPLexer, RoseTTAFold-All-Atom, Chai-1, Boltz-1 and AlphaFold 3) as well as conventional algorithms (P2Rank + AutoDock Vina) for primary and multiligand docking, which suggests that DL cofolding methods generally outperform conventional algorithms but remain challenged by new or uncommon prediction targets."
+    },
+    {
+     "id": "P4",
+     "sourceId": "S1",
+     "order": 3,
+     "text": "In contrast with several recent works using crystal protein structures for protein-ligand docking12,13, the docking benchmark results that we present in this work are all within the context of standardized input multiple sequence alignments (MSAs) and high accuracy apo-like (that is, AlphaFold 3-predicted) protein structures (Supplementary Appendix [MOESM1]) without specifying known binding pockets, which notably enhances the broad applicability of this study’s findings."
+    },
+    {
+     "id": "P5",
+     "sourceId": "S1",
+     "order": 4,
+     "text": "Our newly proposed benchmark, PoseBench, enables specific insights into necessary areas of future work for accurate and generalizable biomolecular structure prediction, including that DL methods struggle to balance faithful modelling of native PLI fingerprints (PLIFs) with structural accuracy during pose prediction and that some DL cofolding methods (AlphaFold 3) are more dependent than others (Boltz-1 and Chai-1) on the availability of input MSAs.\n\nOur benchmark results also highlight the importance of including challenging (out-of-distribution) datasets when evaluating future DL methods and measuring their ability to recapitulate amino acid-specific PLIFs with an appropriate new metric that we introduce in this work.\n<FG id='Fig1'>\n**Figure 1**: Fig."
+    },
+    {
+     "id": "P6",
+     "sourceId": "S1",
+     "order": 5,
+     "text": "1\n**The PoseBench benchmark.**\n<F href='42256_2025_1160_Fig1_HTML.jpg'>\nOverview of PoseBench, our comprehensive benchmark for broadly applicable DL modelling of primary and multiligand protein complex structures. Baseline algorithms within the benchmark include a range of the latest DL docking and cofolding methods, both open-source and commercially restrictive, as well as conventional algorithms for docking. Key observations derived using PoseBench include the discontinuity between structure and interaction modelling performance for new or uncommon prediction targets and the"
+    },
+    {
+     "id": "P7",
+     "sourceId": "S1",
+     "order": 6,
+     "text": "#### Research Question 3:\nIs *lack* of protein-ligand binding pose homology to PDB training data (inversely) correlated with the prediction accuracy of each method?\n\n*→* To understand the impact of protein-ligand binding pose similarity on the performance of each baseline method, we use the PLINDER data resource [22] to identify (n=41/130) cluster representatives of the PoseBusters Benchmark dataset based on the product of each complex’s ligand (structure and feature-based) Combined Overlap Score (SuCOS) [23] and its protein binding pocket’s (structure and sequence-based) similarity [24], as none of this subset’s prediction targets are contained in any method’s training dataset."
+    },
+    {
+     "id": "P8",
+     "sourceId": "S1",
+     "order": 7,
+     "text": "For these cluster representatives, we then calculate the Pearson and Spearman correlations (and p-values) between each method’s complex prediction accuracy (i.e., ligand pose RMSD) and the complex’s maximum SuCOS-binding pocket-based similarity to any complex deposited in the PDB before AF3’s training dataset cutoff of September 30, 2021. [F9] reveals that *all* DL methods’ performance is correlated with a complex’s similarity to common PDB training data, with (MSA-based) Boltz-1, AF3, and Chai-1 exhibiting the strongest and most statistically significant (*p <* 0.05) correlations."
+    }
+   ],
+   "foundBy": [
+    "search-1-00",
+    "search-2-00"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2025-12-31",
+   "authors": [
+    "Alex Morehead",
+    "Nabin Giri",
+    "Jian Liu",
+    "Pawan Neupane",
+    "Jianlin Cheng"
+   ],
+   "doi": "10.1038/s42256-025-01160-1",
+   "citation": "Alex Morehead et al. (2025). Assessing the potential of deep learning for protein–ligand docking.https://doi.org/10.1038/s42256-025-01160-1",
+   "citationCount": 11,
+   "abstract": "Title: Assessing the potential of deep learning for protein–ligand docking\n\nAuthors: Alex Morehead, Nabin Giri, Jian Liu, Pawan Neupane, Jianlin Cheng\n\nThe effects of ligand binding on protein structures and their in vivo functions carry numerous implications for modern biomedical research and biotechnology development efforts such as drug discovery. Although several deep learning (DL) methods and benchmarks designed for protein-ligand docking have recently been introduced, so far no previous works have systematically studied the behaviour of the latest docking and structure prediction methods within the broadly applicable context of: (1) using predicted (apo) protein structures for docking (for example, for applicability to new proteins); (2) binding multiple (cofactor) ligands concurrently to a given target protein (for example, for enzyme design); and (3) having no previous knowledge of binding pockets (for example, for generalization to unknown pockets). To enable a deeper understanding of the real-world utility of docking methods, we introduce PoseBench, a comprehensive benchmark for broadly applicable protein-ligand docking. PoseBench enables researchers to rigorously and systematically evaluate DL methods for apo-to-holo protein-ligand docking and protein-ligand structure prediction using both primary ligand and multiligand benchmark datasets, the latter of which we introduce to the DL community. Empirically, using PoseBench, we find that: (1) DL cofolding methods generally outperform comparable conventional and DL docking baseline algorithms, but popular methods such as AlphaFold 3 are still challenged by prediction targets with new protein-ligand binding poses; (2) certain DL cofolding methods are highly sensitive to their input multiple sequence alignments, whereas others are not; and (3) DL methods struggle to strike a balance between structural accuracy and chemical specificity when predicting new or multiligand protein targets.",
+   "relevanceScore": 0.8962086751657988
+  },
+  {
+   "id": "S2",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC13551558",
+   "title": "Cross-docking and redocking reveal distinct determinants of success in physics-based and AI-driven binding pose prediction in protein–ligand complexes",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC13551558",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "6cb36bea-6b87-567e-a0dc-c70ffcc3b809:PMC13551558:12",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Kapali Suri",
+     "Anshul Yadav",
+     "Abhishek Tripathi",
+     "N. Arul Murugan"
+    ],
+    "citation": "Kapali Suri et al. (2026). Cross-docking and redocking reveal distinct determinants of success in physics-based and AI-driven binding pose prediction in protein–ligand complexes.https://doi.org/10.1039/d6ra05440d",
+    "publicationDate": "2026-09-08",
+    "doi": "10.1039/d6ra05440d",
+    "pmid": "42713223",
+    "pmcid": "PMC13551558",
+    "citationCount": 0
+   },
+   "passages": [
+    {
+     "id": "P9",
+     "sourceId": "S2",
+     "order": 0,
+     "text": "Collectively, these observations indicate that extensive training-set exposure alone is insufficient to achieve near-perfect pose prediction. Even under highly favourable conditions with substantial overlap between training and benchmark datasets, all DL methods continued to exhibit notable prediction failures. The most striking observation was the consistent superiority of AlphaFold 3 over Boltz-2 despite the latter having access to a larger and more recent structural corpus. This finding suggests that architecture design and confidence estimation contribute more strongly to predictive success than training-set size alone.\n\nThe difference became particularly evident when comparing minimum HA-RMSD poses with top-ranked predictions. Boltz-2 frequently sampled native-like conformations but often failed to rank them as its highest-confidence prediction."
+    },
+    {
+     "id": "P10",
+     "sourceId": "S2",
+     "order": 1,
+     "text": "AlphaFold 3, in contrast, consistently aligned prediction confidence with structural accuracy, indicating superior confidence calibration and pose-ranking capability. DiffDock displayed similar behaviour, with acceptable minimum HA-RMSD poses occasionally generated but inconsistently ranked, resulting in larger differences between best-pose and top-ranked performance. These findings emphasize that successful ligand docking requires both accurate pose generation and reliable confidence estimation.\n\nAnalysis based on ligand COM RMSD displacement further demonstrated that many prediction failures did not arise from complete loss of binding-site recognition. For both GSK-3β and BACE1, AlphaFold 3 exhibited low COM RMSD based failure rates, indicating that predicted ligands generally occupied the correct binding pocket despite exceeding HA-RMSD thresholds."
+    },
+    {
+     "id": "P11",
+     "sourceId": "S2",
+     "order": 2,
+     "text": "DiffDock showed a similar pattern for many complexes, where elevated HA-RMSD values frequently reflected orientation or conformational inaccuracies rather than complete binding-site displacement. Only a small subset of predictions exhibited large COM RMSD deviations indicative of incorrect pocket placement.\n\nOnly one GSK-3β complex (1J1B) exceeded the COM RMSD threshold of 5 Å for both AlphaFold 3 and Boltz-2, representing approximately 2% of evaluated cases. The elongated AMP-PNP ligand in this structure likely presents a particularly challenging prediction due to its extended geometry and multiple interaction regions. Although infrequent, such severe failures remain important because they may substantially affect downstream applications including virtual screening, fragment linking, and lead optimization."
+    },
+    {
+     "id": "P12",
+     "sourceId": "S2",
+     "order": 3,
+     "text": "Under redocking conditions, in which ligands are docked into their cognate crystallographic receptor conformations, both DiffDock and GNINA 1.3 can recover near-native ligand poses with substantially greater accuracy than observed under cross-docking. Redocking for all three targets in the training dataset using DiffDock yielded a 75% success rate under minimum-RMSD poses and also with the minimum-energy poses. GNINA 1.3 rigid docking also performed substantially better during redocking than cross-docking."
+    },
+    {
+     "id": "P13",
+     "sourceId": "S2",
+     "order": 4,
+     "text": "These results demonstrate that both methods are capable of recovering near-native poses when the receptor conformation closely corresponds to the experimentally observed ligand-bound state.\n<FG id='tab4'>\n**Table 4**\n<T>\n| GSK-3β (69) | Best_Pose_HA-RMSD | Best_Pose_COM_RMSD | Min_HA-RMSD_Pose | Min_COM_RMSD_Pose |\n| --- | --- | --- | --- | --- |\n| Alpha fold 3 (55) | 7.2% | 3.6% | 7.2% | 3.6% |\n| Boltz 2 (64) | 14.06% | 9.38% | 12.5% | 7.81% |\n| DiffDock (cross-docking (apo)) (6) | 16.67% | 0% | 16.67% | 0% |\n| DiffDock (re-docking) (4) | 25% | 25% | 25% | 0% |\n| GNINA 1.3 rigid (cross-docking (apo)) (42) | 95.23% | 69.04% | 83.33% | 33.33% |\n| GNINA 1.3 rigid (re-docking) (42) | 26.19% | 14.28% | 21.42% | 9.52% |\n# Number of protein-ligand complexes with RMSD > 2 Å (failure rate) among systems present in the training data across different docking and structure prediction methods for GSK-3β<REF id=\"tab4fna\""
+    },
+    {
+     "id": "P14",
+     "sourceId": "S2",
+     "order": 5,
+     "text": "### Evaluating structural memorization in deep learning models\nAmong the evaluated physics-based and deep learning (DL)-based methods, AlphaFold 3, Boltz-2, and DiffDock generally performed best under cross-docking conditions, while GNINA 1.3 and DiffDock achieved the highest accuracy in redocking. However, these results must be interpreted carefully because substantial overlap exists between the training datasets of several DL models and the benchmark complexes used for evaluation. Models trained on numerous PDB structures of frequently studied targets such as AChE, BACE1, and GSK-3β may therefore benefit from prior exposure to highly similar protein-ligand complexes. Consequently, excellent performance may partly reflect learned structural priors rather than complete generalization to previously unseen protein-ligand interactions."
+    },
+    {
+     "id": "P15",
+     "sourceId": "S2",
+     "order": 6,
+     "text": "AlphaFold 3 was trained using PDB entries released up to September 30, 2021,8 encompassing nearly all BACE1 structures and 19 of the 22 AChE complexes and 56 of the 69 GSK-3β complexes included in this study. DiffDock, trained on the PDBBind BLIND + dataset,10 and GNINA 1.3, trained using CrossDocked2020 v1.3 (ref. 11) (Table S1), likewise include substantial numbers of complexes related to these targets. Boltz-2 extends training to PDB entries released up to June 30, 2023,9 effectively covering nearly all benchmark complexes evaluated here. Such extensive overlap provides a stringent upper-bound scenario for assessing whether model performance primarily reflects memorization or genuine structural generalization.\n\nDespite this extensive training-set coverage, pose-prediction accuracy remained far from perfect across all methods and targets."
+    },
+    {
+     "id": "P16",
+     "sourceId": "S2",
+     "order": 7,
+     "text": "Failure was defined as a predicted ligand pose with HA-RMSD >2 Å from the crystallographic reference, the standard criterion for successful pose recovery. Considerable failure rates persisted even for complexes represented within the respective training datasets, demonstrating that prior exposure alone does not ensure accurate predictions.\n\nTraining-set overlap therefore does not guarantee accurate pose prediction. AChE provides a clear illustration of this limitation. Although nearly all benchmark structures were represented during training of AlphaFold 3, Boltz-2, and DiffDock, prediction failures remained common ([tab2]). AlphaFold 3 and Boltz-2 exhibited substantially poorer performance (∼50%) for best pose. DiffDock showed only 20% failure in performance depending on the evaluation metric."
+    }
+   ],
+   "foundBy": [
+    "search-1-00",
+    "search-1-03"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2026-09-08",
+   "authors": [
+    "Kapali Suri",
+    "Anshul Yadav",
+    "Abhishek Tripathi",
+    "N. Arul Murugan"
+   ],
+   "doi": "10.1039/d6ra05440d",
+   "citation": "Kapali Suri et al. (2026). Cross-docking and redocking reveal distinct determinants of success in physics-based and AI-driven binding pose prediction in protein–ligand complexes.https://doi.org/10.1039/d6ra05440d",
+   "citationCount": 0,
+   "abstract": "Title: Cross-docking and redocking reveal distinct determinants of success in physics-based and AI-driven binding pose prediction in protein–ligand complexes\n\nAuthors: Kapali Suri, Anshul Yadav, Abhishek Tripathi, N. Arul Murugan\n\nProtein-ligand pose prediction is central to structure-based drug discovery, yet the relative performance of physics-based and AI-driven methods under realistic cross-docking conditions remains insufficiently characterized. Here, we compare physics-based docking methods (AutoDock4, AutoDock Vina, and DOCK 6) with data-driven approaches, including the deep-learning model GNINA 1.3 and the diffusion-based frameworks AlphaFold 3, Boltz-2, and DiffDock. Performance was evaluated using standardised redocking and cross-docking protocols across three Alzheimer's disease targets representing distinct binding-site architectures: acetylcholinesterase (AChE; deep gorge), β-secretase 1 (BACE1; flexible flap-controlled site), and glycogen synthase kinase-3β (GSK-3β; open, solvent-exposed pocket). Physics-based methods were competitive during redocking but showed substantial performance reductions under cross-docking, whereas diffusion-based approaches generally maintained higher cross-docking accuracy. GNINA 1.3 rigid achieved an 87.7% minimum heavy-atom RMSD success rate during redocking, which decreased to 13.5% during cross-docking, whereas AlphaFold 3, Boltz-2, and DiffDock achieved cross-docking success rates of 93.1%, 89.6%, and 85.7%, respectively. AlphaFold 3 consistently outperformed Boltz-2 despite its smaller training set, suggesting that predictive performance is influenced not only by training-data volume but also by factors such as model architecture and confidence calibration. Training-overlap analysis further showed that AI-based methods retained substantial failure rates even for complexes represented in their training data, indicating that training-data overlap alone does not ensure reliable pose prediction. Under the current protocol conditions, rigid docking outperformed flexible protocols, while flexible-docking pocket volumes showed more restricted sampling relative to experimental holo structures. Among the GNINA 1.3 configurations, CNN rescoring with refinement produced the highest pose-recovery success rates, followed by CNN rescoring alone and the default Vina/empirical scoring approach in cross-docking. Receptor conformational preference was target-dependent: holo structures provided higher docking accuracy for AChE and BACE1, whose ligand-bound cavities exhibited greater structural complexity and geometric confinement that favoured pose discrimination, whereas the apo GSK-3β structure contained a larger, more solvent-exposed cavity that improved ligand accessibility and docking performance. Overall, these findings demonstrate the importance of cross-docking and training-overlap-aware evaluation for assessing docking performance under realistic conditions and provide cavity-topology-based considerations for selecting docking strategies in structure-based drug discovery.",
+   "relevanceScore": 0.8917049859700008
+  },
+  {
+   "id": "S3",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC11947795",
+   "title": "Benchmarking HelixFold3-Predicted Holo Structures for Relative Free Energy Perturbation Calculations",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC11947795",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "3be39d4d-a798-497a-8649-99e8d99350fa:PMC11947795:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Kairi Furui",
+     "Masahito Ohue"
+    ],
+    "citation": "Kairi Furui & Masahito Ohue (2025). Benchmarking HelixFold3-Predicted\nHolo Structures\nfor Relative Free Energy Perturbation Calculations.https://doi.org/10.1021/acsomega.4c11413",
+    "publicationDate": "2025-03-11",
+    "doi": "10.1021/acsomega.4c11413",
+    "pmid": "40160764",
+    "pmcid": "PMC11947795",
+    "citationCount": 4
+   },
+   "passages": [
+    {
+     "id": "P17",
+     "sourceId": "S3",
+     "order": 0,
+     "text": "Holo Structures\nfor Relative Free Energy Perturbation Calculations\n\nAuthors: Kairi Furui, Masahito Ohue\n\n## Introduction\nProtein structure prediction is vital,\nand DeepMind’s AlphaFold\nseries1−3 is a prime example of successful deep learning applications\nin science. The latest AlphaFold33 demonstrates\nstate-of-the-art prediction for the binding structures of complexes\nwith small molecule ligands, nucleic acids, ions, and modified residues.\n\nLiu et al. developed HelixFold3,4 a model\nthat aims to achieve comparable performance to AlphaFold3, and released\nits code and models, and it performs similarly in protein-ligand\ncomplex structure prediction tasks."
+    },
+    {
+     "id": "P18",
+     "sourceId": "S3",
+     "order": 1,
+     "text": "Since the emergence of AlphaFold2,\nstudies have evaluated not only\nprotein structure prediction performance but also the quality of predicted\nstructures in downstream tasks, such as free energy perturbation (FEP)\ncalculations and virtual screening.5−8 Beuming et al. performed FEP calculations\nusing FEP+5 with structures predicted by\nrestricting structural templates and sequence information to 30% identity,\nespecially when structural information is limited, and evaluated the\naccuracy.9 Their results indicated that\nthe performance of ΔΔ*G* calculations using\nthe AlphaFold2 structures was comparable to that using crystal structures.\n\nHowever, they only performed calculations for a carefully selected\nsubset of perturbations due to computational resource limitations.\n\nTherefore, the performance in real scenarios of calculating the entire\ndata set was not evaluated."
+    },
+    {
+     "id": "P19",
+     "sourceId": "S3",
+     "order": 2,
+     "text": "Additionally, the predicted apo structures\nwere refined by protein-ligand complex refinement and manual\nadjustment to resolve clashes, suggesting that using AlphaFold2’s\npredicted apo structures directly for FEP calculations was inappropriate.\n\nMoreover, Díaz-Rovira et al.7 and\nHolcomb et al.8 reported that virtual screening\nusing AlphaFold2 predicted structures resulted in lower screening\nperformance compared to using crystal structures. Therefore, although\nAlphaFold2 shows a high prediction performance for proteins overall,\nit is challenging to accurately predict more detailed structures,\nsuch as binding sites, suggesting limitations in its predicted structures\nfor downstream tasks.\n\nDue to AlphaFold2’s limitations,\naccurate prediction of\nbinding sites with AlphaFold3’s capabilities is crucial for\npractical drug discovery campaigns."
+    },
+    {
+     "id": "P20",
+     "sourceId": "S3",
+     "order": 3,
+     "text": "The ligand docking performance\nof AlphaFold3 has been evaluated using the PoseBusters10 benchmark. Based on the percentage of protein-ligand\npairs with a ligand root-mean-square deviation (RMSD) of less than\n2 Å, it achieved a higher success rate than the existing docking\nmethods such as AutoDock Vina11 and RoseTTAFold\nAll-Atom.12 However, the accuracy of binding\nsite predictions and the utility of the predicted structures in downstream\ntasks, such as free energy calculations and virtual screening, have\nnot been thoroughly evaluated. If the predicted complex structures\ncan not only predict the ligand’s binding position and pose\nbut also reflect the actual holo structure’s binding pocket,\nthey can be widely utilized in downstream tasks more than AlphaFold2."
+    },
+    {
+     "id": "P21",
+     "sourceId": "S3",
+     "order": 4,
+     "text": "In this study, we evaluated the usefulness of the predicted structures\nfor FEP calculations to verify HelixFold3’s protein-ligand\ncomplex prediction performance in practical downstream tasks. Using\nWang et al.’s FEP benchmark data set,5 we assessed the prediction accuracy of binding free energies using\nFlare FEP13,14 with HelixFold3’s predicted holo\nand apo structures. Unlike Beuming et al.,9 we performed FEP calculations on the entire data set, not just a\nsubset, to evaluate realistic scenario performance. It is also essential\nto determine whether HelixFold3 can predict protein-ligand\ncomplex structures with unknown ligands not present in the PDB data\nset and if these structures are useful. Thus, we assessed HelixFold3’s\ngeneralizability and robustness by predicting the complexes of all\nderivatives in Wang et al.’s benchmark set...."
+    }
+   ],
+   "foundBy": [
+    "search-1-00"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2025-03-11",
+   "authors": [
+    "Kairi Furui",
+    "Masahito Ohue"
+   ],
+   "doi": "10.1021/acsomega.4c11413",
+   "citation": "Kairi Furui & Masahito Ohue (2025). Benchmarking HelixFold3-Predicted\nHolo Structures\nfor Relative Free Energy Perturbation Calculations.https://doi.org/10.1021/acsomega.4c11413",
+   "citationCount": 4,
+   "abstract": "Title: Benchmarking HelixFold3-Predicted\nHolo Structures\nfor Relative Free Energy Perturbation Calculations\n\nAuthors: ['Kairi Furui' 'Masahito Ohue']\n\nFree energy perturbation (FEP) calculations are a powerful\ntool\nfor predicting binding affinities in drug discovery, but their accuracy\nheavily depends on accurate protein-ligand complex structures.\nWhile AlphaFold2 revolutionized protein structure prediction, its\ninability to predict holo structures limits its application in structure-based\ndrug design. AlphaFold3 and its reproduction HelixFold3 demonstrated\nthe ability to predict protein complexes with various binding partners,\nincluding small molecules. In this study, we evaluated HelixFold3’s\nability to predict protein-ligand complexes using eight targets\nfrom Wang et al.’s FEP benchmark set. Our analysis revealed\nthat HelixFold3 outperformed the existing methods, including AlphaFold2,\nin predicting binding site conformations. Notably, the prediction\nof holo structures yielded a higher binding site accuracy compared\nto apo structures. FEP calculations using both HelixFold3-predicted\nholo and apo structures achieved accuracy comparable to that of calculations\nusing crystal structures. Furthermore, HelixFold3 successfully predicted\ncomplex structures for novel derivatives not present in its training\ndata, and FEP calculations using these predicted structures maintained\nreliable accuracy. These results suggest that HelixFold3-predicted\nstructures can effectively substitute for crystal structures in early\nstage drug discovery.",
+   "relevanceScore": 0.7731916642554152
+  },
+  {
+   "id": "S4",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC13311257",
+   "title": "Adversarial Sequence Mutations in AlphaFold and ESMFold Reveal Nonphysical Structural Invariance, Confidence Failures, and Concerns for Protein Design",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC13311257",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "f78bf9c0-15a6-4aea-bd9a-067e7b57d3dd:PMC13311257:5",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Jonathan Feldman",
+     "Maximilian Brogi",
+     "Jeffrey Skolnick"
+    ],
+    "citation": "Jonathan Feldman et al. (2026). Adversarial Sequence Mutations in AlphaFold and ESMFold Reveal Nonphysical Structural Invariance, Confidence Failures, and Concerns for Protein Design.https://doi.org/10.34133/csbj.0142",
+    "publicationDate": "2026-06-03",
+    "doi": "10.34133/csbj.0142",
+    "pmid": "42376644",
+    "pmcid": "PMC13311257",
+    "citationCount": 0
+   },
+   "passages": [
+    {
+     "id": "P22",
+     "sourceId": "S4",
+     "order": 0,
+     "text": "### Structural template availability varies with AlphaFold 3 confidence\nHaving established that AlphaFold 3’s structural predictions are resistant to mutation, we asked a more pointed question: What do its confidence metrics measure beyond that? If the model’s uncertainty estimates reflect genuine biophysical reasoning, then they should be insensitive to factors external to the sequence itself. If instead they reflect template availability, confidence becomes a proxy for how well-covered the query is in the training set rather than a signal of prediction quality."
+    },
+    {
+     "id": "P23",
+     "sourceId": "S4",
+     "order": 1,
+     "text": "In an effort to distinguish these possibilities, we performed an exhaustive structural search of the pre-cutoff PDB using FoldSeek [63], identifying for each of the 200 proteins in our dataset the most structurally similar chain deposited before the AlphaFold 3 training cutoff, and directly quantified its relationship to model confidence.\n\nThe result is notable. AlphaFold 3’s ranking score correlates significantly with the query TM-score of the best pre-cutoff structural template (Pearson $r=0.39$, $P=7.8\\times10-5$; Spearman $ρ=0.39$, $P=8.2\\times10-5$), suggesting that the model is more confident when a structurally similar training exemplar exists. By contrast, sequence identity to that same template is a weak and nonsignificant predictor ( $r=0.033$, $P=0.744$), indicating that confidence tracks structural rather than sequential similarity to training-set exemplars."
+    },
+    {
+     "id": "P24",
+     "sourceId": "S4",
+     "order": 2,
+     "text": "A comparable, though weaker, effect holds for multimers ( $r=0.27$, $P=7.7\\times10-3$; $ρ=0.30$, $P=3.1\\times10-3$).\n\nStratifying monomers by novelty reveals that the correlation is robust regardless of whether the query sequence appears in the training distribution-novel proteins ( $r=0.51$, $P=1.9\\times10-4$) and similar proteins ( $r=0.49$, $P=3.1\\times10-4$) show comparable effect sizes despite differing substantially in their template landscapes (Table [supplementary-material-1]). For multimers, the correlation is significant among novel complexes ( $r=0.43$, $P=2.2\\times10-3$) but absent for similar complexes ( $r=0.14$, $P=0.34$), which may suggest that sequence memorization plays a larger role when the query falls within the training distribution, though the precise mechanism warrants further investigation."
+    },
+    {
+     "id": "P25",
+     "sourceId": "S4",
+     "order": 3,
+     "text": "For monomers, the single best structural template is the strongest predictor of confidence (Spearman $ρ=0.35$, $P=4.4\\times10-4$), with correlations declining for deeper neighborhoods, and neighborhood density offering no additional predictive value. Multimers exhibit the opposite trend: Correlations increase monotonically from $ρ=0.30$ at the top hit to $ρ=0.46$ at the top 100 hits ( $P=2.3\\times10-6$), consistent with the possibility that for complex prediction, breadth of structural coverage in the training set contributes more to model confidence than any single exemplar. Taken together, these findings are consistent with the interpretation that AlphaFold 3’s confidence estimates partly reflect training-set familiarity, a pattern with potential consequences for workflows that rely on ranking scores to guide downstream decisions.\n\nSee Table [supplementary-material-1] for additional details."
+    },
+    {
+     "id": "P26",
+     "sourceId": "S4",
+     "order": 4,
+     "text": "### Evaluation of confidence metrics in AlphaFold 2 versus AlphaFold 3\nTo assess how reliably AlphaFold 2 and AlphaFold 3 estimate the accuracy of their own predictions, we evaluated both systems on 100 proteins drawn from the monomer-novel and multimer-novel bins [1,11]. This restriction avoids giving AlphaFold 3 an advantage from its broader training distribution and ensures a fair comparison [8]. Predicted structures were compared against experimentally determined structures from the Protein Data Bank (PDB), rather than against the original unmutated predictions used in the adversarial analyses above.\n\nAs shown in Fig. [F4], AlphaFold 3 achieves statistically significantly higher accuracy than AlphaFold 2, particularly for multimeric complexes."
+    },
+    {
+     "id": "P27",
+     "sourceId": "S4",
+     "order": 5,
+     "text": "This improvement has been noted in prior work [8,11], but another critical question is whether either model can reliably identify which of its generated predictions is most accurate. Standard practice is to generate 5 candidate structures and select the top-ranked prediction based on internal confidence metrics.\n\nFigure [F4] reveals the limitations of both models’ confidence-based selection. AlphaFold 3 selects the most accurate structure—by TM-score or DockQ—only approximately 25% of the time, while AlphaFold 2 achieves at most 35%. Even when the definition of success is relaxed to include selecting among the top 2 or 3 most accurate structures, as shown in Fig. [F4] and H, accuracy increases but never exceeds 80% for either model.\n\nIncorrect model selection is not inconsequential."
+    },
+    {
+     "id": "P28",
+     "sourceId": "S4",
+     "order": 6,
+     "text": "On average, selecting the wrong model costs approximately 0.01 TM-score points for AlphaFold 3 and 0.02 for AlphaFold 2. DockQ loss averages approximately 0.03 for both models. However, in some instances, the losses are far more severe: up to 0.17 for TM-score and over 0.40 for DockQ. Figure [F4] and J illustrates that choosing the wrong model is not always a harmless error—substantial accuracy can be forfeited when confidence metrics fail to identify the best prediction.\n\nWe also evaluated the correlation between each model’s ranking score-a linear combination of ipTM if applicable, pTM, and clash penalties [11]-and structural accuracy against the ground truth. The Spearman correlation coefficient was higher for AlphaFold 2 on multimeric proteins but higher for AlphaFold 3 on monomeric proteins, as shown in Fig. [F4] to D."
+    },
+    {
+     "id": "P29",
+     "sourceId": "S4",
+     "order": 7,
+     "text": "The linear relationship between predicted score and accuracy, quantified by the Pearson correlation coefficient, was stronger for multimers than for monomers in both models. For multimers, the correlations were 0.72 for AlphaFold 3 and 0.83 for AlphaFold 2, indicating greater sensitivity of AlphaFold 2’s ranking score in this setting. In contrast, for monomers, the correlations were 0.59 for AlphaFold 3 and 0.44 for AlphaFold 2, suggesting superior performance of AlphaFold 3 on monomeric predictions. These results indicate that while confidence metrics provide useful signal, they remain imperfect guides for selecting the most accurate prediction—a limitation with practical implications for downstream applications that depend on model-selected structures."
+    }
+   ],
+   "foundBy": [
+    "search-1-01",
+    "search-1-03"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2026-06-03",
+   "authors": [
+    "Jonathan Feldman",
+    "Maximilian Brogi",
+    "Jeffrey Skolnick"
+   ],
+   "doi": "10.34133/csbj.0142",
+   "citation": "Jonathan Feldman et al. (2026). Adversarial Sequence Mutations in AlphaFold and ESMFold Reveal Nonphysical Structural Invariance, Confidence Failures, and Concerns for Protein Design.https://doi.org/10.34133/csbj.0142",
+   "citationCount": 0,
+   "abstract": "Title: Adversarial Sequence Mutations in AlphaFold and ESMFold Reveal Nonphysical Structural Invariance, Confidence Failures, and Concerns for Protein Design\n\nAuthors: Jonathan Feldman, Maximilian Brogi, Jeffrey Skolnick\n\nAlphaFold has transformed structural biology and spawned an ecosystem of derivative tools for protein design, binding prediction, and drug discovery. However, whether AlphaFold has learned generalizable biophysical principles as opposed to template-based pattern matching remains unclear-a distinction critical for applications beyond its training context. Here, we perform a systematic adversarial evaluation of AlphaFold 3 using point and deletion mutations across 200 proteins. Remarkably, predicted structures remain invariant to mutations of up to 40% of residues-including deliberately destabilizing substitutions-and to deletions of 10%. Notably, this invariance holds even for experimentally validated fold-switching proteins that are known to adopt alternative conformations in response to such mutations, despite the fact that these proteins are small and monomeric-precisely the category where AlphaFold is expected to perform best. Confidence metrics prove unreliable, as they select the most accurate structure at most 35% of the time and consistently correlate with the structural quality of the best available training-set template. ESMFold exhibits greater, though still imperfect, mutational sensitivity, suggesting a tighter coupling between sequence identity and predicted structure that may reflect differences in training objective rather than overall model quality. These findings indicate that AlphaFold may rely heavily on memorized templates rather than biophysical reasoning, with direct implications for mutation-effect interpretation, confidence-guided model selection, and sequence optimization workflows.",
+   "relevanceScore": 0.684860988925583
+  },
+  {
+   "id": "S5",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC12403698",
+   "title": "AlphaFold 3 accurately models natural variants of Helicobacter pylori catalase KatA",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC12403698",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "1a3bc30c-5dee-4815-aba8-0e4420723827:PMC12403698:2",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Andrea Gomez",
+     "Arden Baylink",
+     "Pablo Power"
+    ],
+    "citation": "Andrea Gomez et al. (2025). AlphaFold 3 accurately models natural variants of  <i> Helicobacter pylori </i>  catalase KatA.https://doi.org/10.1128/spectrum.00670-25",
+    "publicationDate": "2025-07-20",
+    "doi": "10.1128/spectrum.00670-25",
+    "pmid": "40792509",
+    "pmcid": "PMC12403698",
+    "citationCount": 1
+   },
+   "passages": [
+    {
+     "id": "P30",
+     "sourceId": "S5",
+     "order": 0,
+     "text": "### AlphaFold 3 accurately predicts KatASS1 variant poses\nHaving experimentally determined the positions of the four KatASS1 variant sites, for which no previous structure has been reported, and therefore are not part of the AlphaFold training model, we next utilized the AlphaFold 3 server to generate models of KatASS1 in its native tetrameric form, supplying no other information or adjustments to the modeling protocol besides the amino acid sequence. Because we had only four variant sites to use for predictions, and basic chemical knowledge heavily restricts the amount of variability in structural position that would be reasonable at these sites, we limited the number of models we generated to three, which would at least allow us to sample a few different starting seeds and understand the degree to which models might vary."
+    },
+    {
+     "id": "P31",
+     "sourceId": "S5",
+     "order": 1,
+     "text": "We assessed similarities in global protein architecture between the crystal structures and AlphaFold 3 models by performing structural overlays with ChimeraX (34) and calculating root-mean-square deviation (RMSD) across 488 Cα atoms, using Chain A of our new KatASS1 crystal structure as the reference ([F2]). As expected, the KatASS1 and KatA26696 crystal structures show high similarity with no major differences in global architecture ([F2]). Given that AlphaFold 3 presumably utilized the four previously published KatA26696 crystal structures in its training, we were unsurprised to find that the AlphaFold 3 models of KatASS1 overlay tightly with the crystal structure ([F2]). The two chains of the KatASS1 crystal structure are nearly identical, with an RMSD of 0.14 Å, whereas both the KatA26695 chains and AlphaFold 3 models are slightly higher, around 0.27-0.29 Å RMSD ([F2])."
+    },
+    {
+     "id": "P32",
+     "sourceId": "S5",
+     "order": 2,
+     "text": "Notably, all four variant positions in the AlphaFold 3 models accurately predict the poses seen in the KatASS1 crystal structure ([F2]).\n\n### Dubious user input may lower prediction quality for variant sites\nHaving confirmed that the AlphaFold 3 server accurately models both the global structure of KatASS1 and the variant positions of interest, we investigated whether small changes in user input can affect the results. We generated a new set of models with the following input modifications: (i) single amino acid substitutions at each variant site (with the remainder of the sequence identical to KatA26695), (ii) insertion of a Trp at either the N-terminus or C-terminus to test if minor inaccuracies in sequence would impact modeling of the global structure or variant positions, and (iii) intentional misassignment of the oligomerization state as monomer, dimer, or trimer."
+    },
+    {
+     "id": "P33",
+     "sourceId": "S5",
+     "order": 3,
+     "text": "Comparisons between our KatASS1 crystal structure and AlphaFold 3 models showed global RMSD similar to the four KatA26695 crystal structures, ranging from 0.27 to 0.3 Å across 488 Cα atoms ([F2]). Hence, small changes to user input, in this particular case, did not manifest into any substantial changes to the global structure.\n\nNext, we evaluated these models for their ability to accurately predict poses for Val234, Tyr237, Phe255, and Glu421. Overall, the input changes still resulted in poses similar to the KatASS1 crystal structure, but for a couple of models, the Tyr237 and Glu421 positions had deviations ([F3]). For example, of the models with the single position changes, and modeled as the biologically relevant tetramer, only the Glu421 side chain carboxyl was misplaced ([F3])."
+    },
+    {
+     "id": "P34",
+     "sourceId": "S5",
+     "order": 4,
+     "text": "In the crystal structure, the Glu421 Oε2 atom forms a hydrogen bond with the guanidinium group of Arg28 from another chain of the tetramer at a distance of 2.73 Å between the heavy atoms ([SuF1]); the shift seen in the AlphaFold 3 model is unjustified, moving it to a less favorable 3.14 Å ([F3]). Neither the N- nor C-term Trp additions resulted in any notable decrease in predictive accuracy ([F3]).\n<FG id='F2'>\n**Figure 2**: Fig 2\n<F href='spectrum.00670-25.f002.jpg'>\nComparisons of crystal structure and AlphaFold 3 models of KatASS1...."
+    }
+   ],
+   "foundBy": [
+    "search-1-01"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2025-07-20",
+   "authors": [
+    "Andrea Gomez",
+    "Arden Baylink",
+    "Pablo Power"
+   ],
+   "doi": "10.1128/spectrum.00670-25",
+   "citation": "Andrea Gomez et al. (2025). AlphaFold 3 accurately models natural variants of  <i> Helicobacter pylori </i>  catalase KatA.https://doi.org/10.1128/spectrum.00670-25",
+   "citationCount": 1,
+   "abstract": "Title: AlphaFold 3 accurately models natural variants of  <i> Helicobacter pylori </i>  catalase KatA\n\nAuthors: ['Andrea Gomez' 'Arden Baylink' 'Pablo Power']\n\nTitle: ABSTRACT\nSubtle changes in protein sequence can equate to large changes in function, such as enabling pathogens to evade the immune system, hindering antibody recognition of antigens, or conferring antibiotic resistance. Even single amino acid substitutions may alter ligand binding affinity, enzymatic activity, and protein stability. Yet, due to limitations in time and resources, proteins closely related in sequence to those already characterized often remain unexamined. AlphaFold has emerged as a promising tool for protein structure prediction, though its utility in modeling single amino acid substitutions remains uncertain. In this study, we assessed AlphaFold 3’s accuracy in modeling natural variants of the *Helicobacter pylori* catalase KatA by comparing its predictions to a novel high-resolution crystal structure of KatA from strain SS1. This variant contains key substitutions at residues 234, 237, 255, and 421 relative to the well-characterized strain 26695. AlphaFold 3 models accurately reproduced the global structure and local conformations of most variant residues, with high fidelity in conservative substitutions but variable accuracy in more flexible or interface-exposed sites. We further explored how user inputs, such as incorrect oligomeric states or sequence modifications, influence prediction quality. While AlphaFold 3 consistently produced high-quality models, deviations at variant sites occurred when incorrect oligomeric states were specified. Our findings highlight both the strengths and limitations of AlphaFold 3 in modeling natural protein variants and underscore the importance of accurate user input for reliable structural predictions.\n\n## IMPORTANCE\nExperimental structure determination is rarely performed for natural protein variants possessing only minor amino acid differences from published structures, even though small substitutions can significantly impact structure and function. Here, we present a case study showing that AlphaFold 3 can accurately model the structures of natural protein variants of catalase from *Helicobacter pylori*. However, providing an incorrect oligomeric state can reduce model accuracy-an error that non-expert users may easily make.",
+   "relevanceScore": 0.6802574851725206
+  },
+  {
+   "id": "S6",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC13099841",
+   "title": "The transformative impact of AI-enabled AlphaFold 3: evolution, current status, and future prospects in structural biology",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC13099841",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "07acbe65-467c-53a1-8227-7517f634b6a6:PMC13099841:1",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Chiranjib Chakraborty",
+     "Manojit Bhattacharya",
+     "Sang-Soo Lee"
+    ],
+    "citation": "Chiranjib Chakraborty et al. (2026). The transformative impact of AI-enabled AlphaFold 3: evolution, current status, and future prospects in structural biology.https://doi.org/10.3389/frai.2026.1739303",
+    "publicationDate": "2026-04-08",
+    "doi": "10.3389/frai.2026.1739303",
+    "pmid": "42027778",
+    "pmcid": "PMC13099841",
+    "citationCount": 8
+   },
+   "passages": [
+    {
+     "id": "P35",
+     "sourceId": "S6",
+     "order": 0,
+     "text": "2.1### AlphaFold 1 (CASP13): deep learning (DL) for contact prediction\nAlphaFold 1 (AF1) aimed to predict which parts of a protein are physically close in the CASP13 competition. The researchers used two main approaches: first, they compared many similar protein sequences to identify regions that change together, suggesting these parts likely interact in the 3D structure. Second, they used deep learning methods to study these relationships. Then, they turned this data into maps showing which parts of the protein are close together ([56]). AF1 built the final 3D shapes using these advanced algorithms. This success shows how artificial intelligence can help us understand protein structures ([10]; [56]).\n\n2.2### AlphaFold 2 (CASP14): deep learning (DL) revolution\nThe AF2 was significantly improved from the previous version."
+    },
+    {
+     "id": "P36",
+     "sourceId": "S6",
+     "order": 1,
+     "text": "It utilized a DNN to generate protein structures from amino acid (AA) sequences. At the same time, it also utilizes AF3 capabilities, multiple sequence alignments (MSA), and related proteins ([106]). The central part of the analysis was performed using Evoformer ([63]). It worked with the MSA data by assigning different weights to different areas, which helped manage complex, long-range connections within the structure. This mechanism, known as attention, allows the Evoformer to focus computational resources by assigning weights to different parts of the input data. Specifically, Evoformer uses axial or criss-cross attention, which applies row-wise gated self-attention within each sequence and column-wise gated self-attention across sequences in the MSA. This approach enables the model to prioritize relevant information when analyzing data."
+    },
+    {
+     "id": "P37",
+     "sourceId": "S6",
+     "order": 2,
+     "text": "The performance of AF2 was assessed using the TM-score, which ranges from 0 to 1. Usually, a score exceeding 0.4 signifies structural similarity ([115]; [145]; [122]; [106]). AF2 achieved a remarkable 92.4 GDT, and it can generate models nearly as precise as those derived from experimental methods ([122]). These accurate models were promptly integrated into traditional experiments. It facilitates the determination of structures in X-ray crystallography by providing a useful starting point for molecular replacement. In addition to X-ray crystallography-based structures in PDB, NMR structures in PDB were also included, which caused a complication. These structures are essential for the rapid growth of structural data."
+    },
+    {
+     "id": "P38",
+     "sourceId": "S6",
+     "order": 3,
+     "text": "However, it introduces complications primarily because NMR relies on a previously known, similar structure as a template (the search model) to determine an unknown structure ([1]; [114]).\n\nThere has been a recent protein structural revolution, driven by cryo-EM. About 40% of the new structures deposited into the PDB from 2024 to 2025 were obtained using this technique ([110]; [16]; [109]). Similarly, NMR structures and cryo-EM-based structures have also been instrumental in creating or training using AF. Therefore, the combined impact of AI-driven modeling (such as AF) and experimental techniques, including cryo-EM, X-ray crystallography, and NMR. It has led to a record-breaking number of new structures in 2025-2026.\n\nTM-score and GDT are related but distinct metrics for protein structure similarity. The TM-score ranges from 0 to 1."
+    },
+    {
+     "id": "P39",
+     "sourceId": "S6",
+     "order": 4,
+     "text": "It is widely used for pairwise structural comparison and is less sensitive to protein length ([140]). GDT, most often reported as GDT_TS (%), is the standard metric in CASP experiments for predicting structure accuracy ([92]). While TM-score often measures overall agreement, AlphaFold2’s CASP14 performance was measured using GDT_TS. AF2 achieved a median of about 92.4, indicating near-experimental accuracy ([63]). We shift from TM-score to GDT here to align with the official CASP14 evaluation, not to introduce inconsistency.\n\n2.3### AlphaFold 3: universal prediction of biomolecular interactions\nGoogle DeepMind and Isomorphic Labs released AlphaFold 3 (AF3) on May 8, 2024...."
+    },
+    {
+     "id": "P40",
+     "sourceId": "S6",
+     "order": 5,
+     "text": "5.1### AlphaFold helps in the advancements in structure-based drug discovery (SBDD)\nThe detailed shape of a protein is key to designing drugs. AlphaFold has quickly given high-quality structure predictions for many hard-to-study targets. Now, these targets can be used for structure-based drug research ([63]; [96]; [50]).\n\nRecently, researchers found that AlphaFold achieved a 60% hit rate when predicting protein structures for TAAR1 agonists, outperforming conventional methods. In this context, a hit was defined as a tested compound that showed agonist activity. AlphaFold’s virtual screen identified 30 top-ranked compounds, of which 18 displayed agonist activity, with potencies ranging from 12 to 0.03 μM. In contrast, traditional homology modeling identified 32 top compounds, but only 7 were active, yielding a 22% hit rate."
+    },
+    {
+     "id": "P41",
+     "sourceId": "S6",
+     "order": 6,
+     "text": "These results indicate AlphaFold’s clear advantage in hit identification. However, while AF2 models predict binding pockets with high accuracy, their ability to predict ligand-binding poses via computational docking is comparable to that of traditional methods and lower than that of docking to experimentally determined structures. This poses challenges for structure-activity relationship (SAR) studies and lead optimization, as accurately predicting subtle structural modifications remains difficult. Additionally, AlphaFold models are limited by their lack of structural plasticity, typically offering only one conformational state, which may not reflect ligand-bound forms. Therefore, further structure refinement is needed."
+    },
+    {
+     "id": "P42",
+     "sourceId": "S6",
+     "order": 7,
+     "text": "Despite these limitations, AlphaFold remains a valuable tool because it generates predictions even for proteins with low sequence identity to known templates, particularly for those with less than 20% sequence similarity.\n\nAlphaFold3 enriches the drug design landscape by predicting interactions among ligands, ions, and antibodies. It is used to assess variations in binding energy and evaluate the impact of mutations on protein interactions, which are helpful in developing novel therapeutic approaches such as targeted protein degradation ([52]; [126]; [147]; [88]; [141]).\n\nAF3 can predict interactions among proteins, ligands, antibodies, and other biomolecules for drug design. In benchmark datasets, AF3 reached 76.4% accuracy in protein-ligand docking-a 1.8-fold improvement over prior approaches. It also showed 50% greater accuracy than physics-based methods."
+    }
+   ],
+   "foundBy": [
+    "search-1-01",
+    "search-1-07"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2026-04-08",
+   "authors": [
+    "Chiranjib Chakraborty",
+    "Manojit Bhattacharya",
+    "Sang-Soo Lee"
+   ],
+   "doi": "10.3389/frai.2026.1739303",
+   "citation": "Chiranjib Chakraborty et al. (2026). The transformative impact of AI-enabled AlphaFold 3: evolution, current status, and future prospects in structural biology.https://doi.org/10.3389/frai.2026.1739303",
+   "citationCount": 8,
+   "abstract": "Title: The transformative impact of AI-enabled AlphaFold 3: evolution, current status, and future prospects in structural biology\n\nAuthors: Chiranjib Chakraborty, Manojit Bhattacharya, Sang-Soo Lee\n\nThe AlphaFold (AF) initiative profoundly impacted structural biology, evidenced by its 2024 Nobel Prize. AlphaFold progressed from AF1 to AF2, which achieved near-experimental accuracy in single-chain protein folding, and then to AF3, expanding predictions to protein-ligand, protein-nucleic acid, and protein-protein complexes. This evolution led to the widespread adoption of AF tools, expanded structural coverage, and greater accessibility through the AlphaFold Database (AFDB), accelerating translational research, especially in structure-based drug discovery (SBDD) and the study of complex macromolecular assemblies. AF1 uses deep neural networks (DNNs), AF2 employs the Evoformer to model evolutionarily related sequences, and AF3 applies the Pairformer for pairwise amino acid interactions. The main differences between AF versions are architectural. Remaining challenges include predicting protein dynamics and multiple conformational states. This review first outlines AlphaFold’s architectural evolution, then explores the post-AlphaFold landscape and its global impact, discusses translational research applications, and addresses limitations and future directions. Despite challenges, AlphaFold is poised to further advance structural biology, particularly in biotechnology and medicine.",
+   "relevanceScore": 0.6363773935922181
+  },
+  {
+   "id": "S7",
+   "url": "https://www.biorxiv.org/content/10.1101/2025.05.22.655600",
+   "title": "FoldBench: An All-atom Benchmark for Biomolecular Structure Prediction",
+   "links": [
+    {
+     "url": "https://www.biorxiv.org/content/10.1101/2025.05.22.655600",
+     "source": "valyu/valyu-biorxiv"
+    }
+   ],
+   "source": "valyu/valyu-biorxiv",
+   "family": "preprints",
+   "valyuId": "b4ee2113-41a6-4d1a-ade9-ae2c2ed874cf:49c9c695-7a0c-1014-9b32-f7cb9a9858ec:1",
+   "metadata": {},
+   "card": {
+    "kind": "preprint",
+    "authors": [
+     "Sheng Xu",
+     "Qiantai Feng",
+     "Lifeng Qiao",
+     "Hao Wu",
+     "Tao Shen",
+     "Yu Cheng",
+     "Shuangjia Zheng",
+     "Siqi Sun"
+    ],
+    "citation": "Sheng Xu et al. (2025). FoldBench: An All-atom Benchmark for Biomolecular Structure Prediction.https://doi.org/10.1101/2025.05.22.655600",
+    "publicationDate": "2025-05-27",
+    "doi": "10.1101/2025.05.22.655600",
+    "citationCount": 13
+   },
+   "passages": [
+    {
+     "id": "P43",
+     "sourceId": "S7",
+     "order": 0,
+     "text": "## RESULTS\n\n### BENCHMARKING PROTEIN-LIGAND CO-FOLDING PERFORMANCE\n\nProtein-ligand interactions are crucial for most pharmaceutical interventions (4, 23). Therefore, accurate prediction and characterization of these interactions are vital for modern drug discovery, facilitating the identification of small molecules that can specifically alter protein function (24). The emergence of AlphaFold 3 has been reported to be better than classical docking tools in specified tasks. (22, 25). For such co-folding methods, it is essential to assess the accuracy of both the ligand and protein structures (13). Figure 3 illustrates the ligand success rate for five models, based on the overall dataset (558 targets), the scores for the “unseen protein” subset (76 targets), and the scores for the “unseen ligand” set (482 targets)."
+    },
+    {
+     "id": "P44",
+     "sourceId": "S7",
+     "order": 1,
+     "text": "Here, “unseen protein” refers to proteins in the protein-ligand pairs that exhibit less than 40% sequence identity to any protein sequence in the training set. Meanwhile, “unseen ligand” indicates that, although the protein sequence from the interface has homologs in the training set, the ligand must have less than 0.50 Tanimoto similarity to any ligands in complexes containing the homologous protein.\n\nFor the entire protein-ligand set, AlphaFold 3 achieves a 64.9% success rate, surpassing the runner-up, Boltz-1, by nearly 10%. Surprisingly, success rates rise across most predictors when we focus on the “unseen protein” subset, where AlphaFold 3 reaches 69.0%. By contrast, for the “unseen ligands” set, AlphaFold 3’s performance (64.3% success rate) is close to the performance on the overall dataset."
+    },
+    {
+     "id": "P45",
+     "sourceId": "S7",
+     "order": 2,
+     "text": "We first look into the protein modeling quality among the two sets to further investigate the performance gap between the unseen protein and the unseen ligand subset. Figure 3 presents the lig- and pocket modeling performance for both low-homology and non-low-homology proteins, evaluated using LDDT-LP (ligand pocket LDDT). All methods perform well, with scores generally above 0.8, although low-homology proteins slightly impact the scores, which aligns with the good performance on protein monomers (Supplementary Note 1). We also showcase that protein modeling quality (LDDT-LP) has a positive correlation with ligand quality (Figure 3) for both the unseen protein subset (orange) and unseen ligand subset (blue). For targets having LDDT-LP greater than 0.8, their LRMSDs typically range below 2 Å for the unseen protein subset, as we did not impose a ligand similarity limitation on this subset."
+    },
+    {
+     "id": "P46",
+     "sourceId": "S7",
+     "order": 3,
+     "text": "The same trend has been observed in the unseen ligand subset, but overall LRMSD is higher. It suggests that protein modeling difficulty is unlikely to be the primary bottleneck in protein–ligand interface modeling; instead, ligand similarity appears to be the more decisive limiting factor.\n\nFigure 3 examines the impact of ligand similarity to the training set on the modeling accuracies. The x-axis represents different ligand similarity ranges, while the y-axis shows the success rate of ligand docking. As similarity increases, the model’s ability to accurately model ligands also improves, with AlphaFold 3 showing a slight performance advantage. This trend indicates that models rely substantially on memorized ligand binding modes encountered during training."
+    },
+    {
+     "id": "P47",
+     "sourceId": "S7",
+     "order": 4,
+     "text": "In practice, this means that current all-atom predictors are effective at recapitulating known protein–ligand complexes but exhibit limited generalization to unseen ligands.\n\nWe analyzed the proportion of targets with RMSD values below different thresholds, as shown in Figure 3, with the traditional ligand RMSD threshold of 2.0 indicated by a dashed line. It is clear that AlphaFold 3 consistently outperforms other models across various thresholds, while the performance of the other models shows no significant distinction.\n\nFigure 3 report, for each method, the fraction of targets whose lowest ligand-RMSD (LRMSD) among the 25 predictions attains the overall best value...."
+    }
+   ],
+   "foundBy": [
+    "search-1-02"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2025-05-27",
+   "authors": [
+    "Sheng Xu",
+    "Qiantai Feng",
+    "Lifeng Qiao",
+    "Hao Wu",
+    "Tao Shen",
+    "Yu Cheng",
+    "Shuangjia Zheng",
+    "Siqi Sun"
+   ],
+   "doi": "10.1101/2025.05.22.655600",
+   "citation": "Sheng Xu et al. (2025). FoldBench: An All-atom Benchmark for Biomolecular Structure Prediction.https://doi.org/10.1101/2025.05.22.655600",
+   "citationCount": 13,
+   "abstract": "Accurate prediction of biomolecular complex structures is fundamental for understanding biological processes and rational therapeutic design. Recent advances in deep learning methods, particularly all-atom structure prediction models, have significantly expanded their capabilities to include diverse biomolecular entities, such as proteins, nucleic acids, ligands, and ions. However, comprehensive benchmarks covering multiple interaction types and molecular diversity remain scarce, limiting fair and rigorous assessment of model performance and generalizability. To address this gap, we introduce FoldBench, an extensive benchmark dataset consisting of 1,522 biological assemblies categorized into nine distinct prediction tasks. Our evaluations reveal critical performance dependencies, showing that ligand docking accuracy notably diminishes as ligand similarity to the training set decreases, a pattern similarly observed in protein–protein interaction modeling. Furthermore, antibody-antigen predictions remain particularly challenging, with current methods exhibiting failure rates exceeding 50%. Among evaluated models, AlphaFold 3 consistently demonstrates superior accuracy across the majority of tasks. In summary, our results highlight significant advancements yet reveal persistent limitations within the field, providing crucial insights and benchmarks to inform future model development and refinement.",
+   "relevanceScore": 0.9115485881264435
+  },
+  {
+   "id": "S8",
+   "url": "https://www.biorxiv.org/content/10.1101/2024.06.03.597219",
+   "title": "Do Deep Learning Models for Co-Folding Learn the Physics of Protein-Ligand Interactions?",
+   "links": [
+    {
+     "url": "https://www.biorxiv.org/content/10.1101/2024.06.03.597219",
+     "source": "valyu/valyu-biorxiv"
+    }
+   ],
+   "source": "valyu/valyu-biorxiv",
+   "family": "preprints",
+   "valyuId": "3cbf126a-327e-4926-8c82-f8d0dc1da9bd:facafbad-71dd-1014-908b-cc6d81035fe5:0",
+   "metadata": {},
+   "card": {
+    "kind": "preprint",
+    "authors": [
+     "Matthew R. Masters",
+     "Amr H. Mahmoud",
+     "Markus A. Lill"
+    ],
+    "citation": "Matthew R. Masters et al. (2024). Do Deep Learning Models for Co-Folding Learn the Physics of Protein-Ligand Interactions?.https://doi.org/10.1101/2024.06.03.597219",
+    "publicationDate": "2024-06-04",
+    "doi": "10.1101/2024.06.03.597219",
+    "citationCount": 15
+   },
+   "passages": [
+    {
+     "id": "P48",
+     "sourceId": "S8",
+     "order": 0,
+     "text": "## INTRODUCTION\n\nThe release of AlphaFold 2 (AF2), RoseTTAFold (RF), and related models marked a seminal moment in computational biology and revolutionized protein structure prediction. AF2 and RF were able to leverage evolutionary sequence and structural template data to create a powerful deep learning model, capable of predicting proteins with breakthrough accuracy [1, 2]. The impact of these models has been profound, spawning hundreds of subsequent papers including high-throughput structure prediction [3, 4, 5], ensemble sampling [6, 7, 8], molecular docking [9, 10, 11, 12], stability prediction [13, 14, 15, 16], further method development [17, 18, 19, 20], and a host of other applied studies [21, 22, 23, 24]."
+    },
+    {
+     "id": "P49",
+     "sourceId": "S8",
+     "order": 1,
+     "text": "Recently, the works of AlphaFold 3 (AF3) and RoseTTAFold All-Atom (RFAA) have extended these capabilities to a broader array of biomolecular complexes, incorporating interactions with proteins, nucleic acids, and small molecules within a single predictive framework [25]. This approach, where the protein structure is predicted simultaneously with the ligand has been coined co-folding [26]. By using a diffusion-based architecture, AF3 was able to remove many of it’s complexities such as the stereochemical loss, amino-acid specific frames, and special handling of bonding patterns. The network also de-emphasises the importance of protein evolutionary data and opts for a more generalized, atomic interaction layer. These changes allowed AF3 to train on nearly all structural data which extended it’s modelling capabilities to new tasks, such as protein-ligand and protein-nucleic acid complexes."
+    },
+    {
+     "id": "P50",
+     "sourceId": "S8",
+     "order": 2,
+     "text": "When benchmarked against existing molecular docking tools, RFAA and especially AF3 showed extremely high performance. In terms of blind docking of small molecules to proteins with the PoseBusterV2 dataset [27], AF3 achieved an accuracy of around 81% for predicting the native pose within 2 Å RMSD compared to the previous highest value obtained by DiffDock with 38% [28]. When the binding site is provided, traditional physics-based docking methods such as AutoDock Vina only reach an accuracy of about 60% compared to AF3 with over 93% [29]. This extremely high accuracy is likely approaching experimental-level accuracy due to the dynamic nature of small molecules, especially in solvent exposed and variable regions [30]. These groundbreaking results highlight AF3’s potential to disrupt conventional computational biology."
+    },
+    {
+     "id": "P51",
+     "sourceId": "S8",
+     "order": 3,
+     "text": "However, they also raise questions about the physical robustness and generalization of these models in comparison to those based on physics.\n\nIn this paper, we aim to investigate the robustness of deep-learning-based co-folding models for predicting protein-ligand complexes by exposing the model to a series of adversarial examples. Our goal is to reveal the extent to which these models understand or fail to understand the underlying physical and chemical principles it is intended to simulate. By demonstrating the presence of vulnerabilities in these cutting-edge tools, we highlight the need for further improvements in the development of AI-driven structure prediction, ensuring they are not only accurate but also generalizing to unseen protein-ligand systems and reliable in their modelling of molecular physics."
+    }
+   ],
+   "foundBy": [
+    "search-1-02"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2024-06-04",
+   "authors": [
+    "Matthew R. Masters",
+    "Amr H. Mahmoud",
+    "Markus A. Lill"
+   ],
+   "doi": "10.1101/2024.06.03.597219",
+   "citation": "Matthew R. Masters et al. (2024). Do Deep Learning Models for Co-Folding Learn the Physics of Protein-Ligand Interactions?.https://doi.org/10.1101/2024.06.03.597219",
+   "citationCount": 15,
+   "abstract": "Co-folding models are the newest innovation in deep-learning-based protein-ligand structure prediction. The recent publications of RoseTTAFold All-Atom and AlphaFold 3 have shown high-quality results on predicting the structures of proteins interacting with small-molecules, other proteins and nucleic-acids. Despite these advanced capabilities and broad potential, the current study presents critical findings that question these models’ adherence to fundamental physical principles and its susceptibility to overfitting specific protein families. Through adversarial examples based on established physical, chemical, and biological principles, we demonstrate notable discrepancies in protein-ligand structural predictions when subjected to biologically plausible perturbations. These discrepancies reveal a significant divergence from expected physical behaviors, indicating potential overfitting to particular data subsets within its training corpus. Our findings underscore the models’ limitations in generalizing effectively across diverse biological structures and highlight the necessity of integrating robust physical and chemical priors in the development of such predictive tools. The results advocate a measured reliance on deep-learning-based models for critical applications in drug discovery and protein engineering, where a deep understanding of the underlying physical and chemical properties is crucial.",
+   "relevanceScore": 0.8609525701110498
+  },
+  {
+   "id": "S9",
+   "url": "https://arxiv.org/abs/2506.00147",
+   "title": "State-aware protein-ligand complex prediction using AlphaFold3 with purified sequences",
+   "links": [
+    {
+     "url": "https://arxiv.org/abs/2506.00147",
+     "source": "valyu/valyu-arxiv"
+    }
+   ],
+   "source": "valyu/valyu-arxiv",
+   "family": "preprints",
+   "valyuId": "2506.00147:0",
+   "metadata": {},
+   "card": {
+    "kind": "preprint",
+    "authors": [
+     "Enming Xing",
+     "Junjie Zhang",
+     "Shen Wang",
+     "Xiaolin Cheng"
+    ],
+    "citation": "Enming Xing et al. (2025). State-aware protein-ligand complex prediction using AlphaFold3 with purified sequences.https://doi.org/10.48550/arxiv.2506.00147",
+    "publicationDate": "2025-05-30",
+    "doi": "10.48550/arxiv.2506.00147",
+    "citationCount": 1
+   },
+   "passages": [
+    {
+     "id": "P52",
+     "sourceId": "S9",
+     "order": 0,
+     "text": "#### **Introduction:**\n\nProtein–ligand interactions underlie almost all aspects of chemical biology and drug discovery, making accurate prediction of protein–ligand complex structures a long-sought goal in computational biology1 . Classical *in silico* approaches, such as molecular docking, have been indispensable for virtual screening and pose prediction, but they face well-known limitations. Rigid-receptor docking and simplistic scoring functions often fail to capture the intricacies of binding poses and protein flexibility, and cannot distinguish the false positive entries2 . These challenges—compounded by the limited availability of high-quality protein–ligand complex structures for model training—have historically hindered reliable ligand pose prediction, especially in cases requiring induced-fit conformational changes."
+    },
+    {
+     "id": "P53",
+     "sourceId": "S9",
+     "order": 1,
+     "text": "In recent years, deep learning-based methods have revolutionized protein or protein-ligand structure prediction. AlphaFold2 (AF2) delivered unprecedented accuracy in predicting protein structures from sequence, effectively solving the 50-year protein folding problem for many targets3 . Its transformative success stems from large multiple sequence alignments (MSAs) and coevolutionary signals, which allowed a neural network (the Evoformer) to infer inter-residue pairwise contacts and orientations with atomic-level precision. Furthermore, AlphaFold-Multimer4 adapted the model to protein–protein complexes by pairing MSAs of interacting partners, enabling accurate quaternary structure predictions from sequence alone. Likewise, RoseTTAFold5 introduced a multi-track network to jointly encode protein pairs, presaging the extension of single-chain folding networks to higher-order complexes."
+    },
+    {
+     "id": "P54",
+     "sourceId": "S9",
+     "order": 2,
+     "text": "These early developments proved that prediction of intermolecular interfaces greatly benefit from coevolutionary information encoded in MSA, which also paved the way for protein-ligand complex scenario. AlphaFold 3 (AF3) exemplifies this progress: it introduced a substantially updated, diffusion-based architecture capable of predicting the *joint* 3D structure of protein complexes that include not only other proteins but also nucleic acids, small molecules, ions, and post-translational modifications1 . By unifying nearly all major interaction types within a unified deep learning framework, AlphaFold3 achieved higher accuracy on protein– ligand complexes than traditional docking methods, and likewise outperformed specialized predictors in protein–RNA/DNA and antibody–antigen modeling."
+    },
+    {
+     "id": "P55",
+     "sourceId": "S9",
+     "order": 3,
+     "text": "Notably, AF3's ligand pose predictions on challenging benchmarks (e.g. the PoseBusters set6 ) rival the best available methods: the model achieves successful pose predictions for roughly three-quarters of cases, substantially surpassing classical docking programs. Several AlphaFold3-inspired systems also emerged – notably Protenix7 , Boltz-18 , and Chai-19 – which reproduce or enhance AF3's capabilities. Protenix, for example, is an open-source reimplementation of AF3 that provides full training code and model weights, and it matches or even slightly outperforms the original AF3 on benchmarks of protein–ligand binding (validated on PoseBusters) as well as protein–protein and protein–DNA/RNA complexes. Similarly, Boltz-1 achieves AlphaFold3-level accuracy for 3D biomolecular interactions and introduces innovations like pocket-conditioned inference to better handle ligand placement."
+    },
+    {
+     "id": "P56",
+     "sourceId": "S9",
+     "order": 4,
+     "text": "Chai-1, a multimodal foundation model, attains comparable performance to AF3 (77% success on PoseBusters vs. 76% for AF3) while offering practical advantages such as an open commercial license and the ability to generate accurate structures *without* an MSA. These tools, along with AlphaFold3 itself, represent the state-of-the-art in protein– ligand complex structure prediction. They leverage deep learning architectures (from attention-based transformers to diffusion generative models) trained on the wealth of structural data in the Protein Data Bank, and they have"
+    }
+   ],
+   "foundBy": [
+    "search-1-02"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2025-05-30",
+   "authors": [
+    "Enming Xing",
+    "Junjie Zhang",
+    "Shen Wang",
+    "Xiaolin Cheng"
+   ],
+   "doi": "10.48550/arxiv.2506.00147",
+   "citation": "Enming Xing et al. (2025). State-aware protein-ligand complex prediction using AlphaFold3 with purified sequences.https://doi.org/10.48550/arxiv.2506.00147",
+   "citationCount": 1,
+   "abstract": "Deep learning–based prediction of protein–ligand complexes has advanced significantly with the development of architectures such as AlphaFold3, Boltz-1, Chai-1, Protenix, and NeuralPlexer. Multiple sequence alignment (MSA) has been a key input, providing coevolutionary information critical for structural inference. However, recent benchmarks reveal a major limitation: these models often memorize ligand poses from training data and perform poorly on novel chemotypes or dynamic binding events involving substantial conformational changes in binding pockets. To overcome this, we introduced a state-aware protein–ligand prediction strategy leveraging purified sequence subsets generated by AF-ClaSeq—a method previously developed by our group. AF-ClaSeq isolates coevolutionary signals and selects sequences that preferentially encode distinct structural states as predicted by AlphaFold2. By applying MSA-derived conformational restraints, we observed significant improvements in predicting ligand poses. In cases where AlphaFold3 previously failed—producing incorrect ligand placements and associated protein conformations—we were able to correct the predictions by using sequence subsets corresponding to the relevant functional state, such as the inactive form of an enzyme bound to a negative allosteric modulator. We believe this approach represents a powerful and generalizable strategy for improving protein–ligand complex predictions, with potential applications across a broad range of molecular modeling tasks.",
+   "relevanceScore": 0.7775609694812503
+  },
+  {
+   "id": "S10",
+   "url": "https://arxiv.org/abs/2508.18446",
+   "title": "From Prediction to Simulation: AlphaFold 3 as a Differentiable Framework for Structural Biology",
+   "links": [
+    {
+     "url": "https://arxiv.org/abs/2508.18446",
+     "source": "valyu/valyu-arxiv"
+    }
+   ],
+   "source": "valyu/valyu-arxiv",
+   "family": "preprints",
+   "valyuId": "2508.18446:1",
+   "metadata": {},
+   "card": {
+    "kind": "preprint",
+    "authors": [
+     "Abbaszadeh",
+     "Alireza",
+     "Shahlaee",
+     "Armita"
+    ],
+    "citation": "Abbaszadeh et al. (2025). From Prediction to Simulation: AlphaFold 3 as a Differentiable Framework for Structural Biology.https://doi.org/10.48550/arxiv.2508.18446",
+    "publicationDate": "2025-08-25",
+    "doi": "10.48550/arxiv.2508.18446",
+    "citationCount": 1
+   },
+   "passages": [
+    {
+     "id": "P57",
+     "sourceId": "S10",
+     "order": 0,
+     "text": "# Algorithmic Innovations\n\nThe substantial improvements achieved by AlphaFold 3 stem from targeted innovations in both its deep learning architecture and its integration of biophysical principles, enabling performance beyond the limits of previous methods1–3. The development of AlphaFold 3 not only refines protein structure prediction, but also offers new theoretical insights into the interface between deep neural networks and the physics of protein folding3–5. Here, we dissect three foundational innovations: (i) multi-scale transformer architectures, (ii) biologically-informed cross-attention mechanisms, and (iii) geometry-aware loss functions for physical realism. Each innovation introduces principled inductive biases that align the learning process with known hierarchical and physico-chemical properties of proteins, thereby improving accuracy, efficiency, and interpretability."
+    },
+    {
+     "id": "P58",
+     "sourceId": "S10",
+     "order": 1,
+     "text": "### Multi-Scale Transformer Architectures\n\nA core advance in AlphaFold 3 is the adoption of a hierarchical multiscale transformer architecture, which fundamentally enhances predictive performance and generalization capacity compared to the single-scale models of prior AlphaFold versions1,6,7. Traditional transformers employed in AlphaFold2 operated on a uniform representation scale primarily geared toward capturing global sequence-structure relationships1,7. This approach proved remarkably effective for many globular proteins, but it exhibited limitations when faced with proteins of greater structural complexity—such as multi-domain assemblies, flexible linkers, or partially disordered proteins70,93 ."
+    },
+    {
+     "id": "P59",
+     "sourceId": "S10",
+     "order": 2,
+     "text": "Single-scale models can struggle to simultaneously resolve fine-grained local motifs (like turns and loops) and long-range inter-domain contacts, especially in cases where local disorder or repetitive domains confound global structure inference7,16 .\n\nAlphaFold 3 addresses these challenges through a nested transformer design that processes information at multiple hierarchical levels in parallel1,21 . In this framework, local-scale transformers focus on short-range interactions among neighboring residues, learning features like secondary structure elements and local backbone geometry7,21,22. Mid-scale transformers operate at the level of whole domains or subdomains, integrating local features into coherent domain-wise representations and modeling intra-domain contacts and topology."
+    },
+    {
+     "id": "P60",
+     "sourceId": "S10",
+     "order": 3,
+     "text": "Finally, a global-scale transformer processes the interactions between domains or between subunits in a complex, assembling the full tertiary or quaternary structure from the lower-scale components11–14. By organizing the network into these interconnected scales, AlphaFold 3 captures both the microscopic details (bond lengths, angles, motifs) and the macroscopic arrangement of domains within a single end-to-end model11,12. This hierarchical strategy mirrors the known organization of proteins, which are built from secondary structure units into domains and multi-domain complexes40,41. It thus provides a powerful inductive bias: the network architecture itself reflects the nested, multi-scale nature of protein structure1,21 ."
+    },
+    {
+     "id": "P61",
+     "sourceId": "S10",
+     "order": 4,
+     "text": "The theoretical motivation for multi-scale modeling draws on principles of hierarchical feature learning and relational inductive biases in deep networks21,34 Hierarchical architectures inherently promote efficient representation learning by forcing the model to capture simple local patterns before tackling global ones21,34. In AlphaFold 3, this translates to learning local structural chemistry (helices, sheets, loops) as reusable building blocks for larger structural predictions. Such an approach aligns with decades of protein folding research emphasizing the stepwise assembly of local structures into global folds13,42. By imbuing the transformer with a prior knowledge of protein hierarchy, AlphaFold 3 significantly improves generalization to proteins outside the training distribution11,13. Indeed, the model demonstrates robust perfor-"
+    }
+   ],
+   "foundBy": [
+    "search-1-02"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2025-08-25",
+   "authors": [
+    "Abbaszadeh",
+    "Alireza",
+    "Shahlaee",
+    "Armita"
+   ],
+   "doi": "10.48550/arxiv.2508.18446",
+   "citation": "Abbaszadeh et al. (2025). From Prediction to Simulation: AlphaFold 3 as a Differentiable Framework for Structural Biology.https://doi.org/10.48550/arxiv.2508.18446",
+   "citationCount": 1,
+   "abstract": "AlphaFold 3 marks a transformative advancement in computational biology, enhancing protein structure prediction through novel multi-scale transformer architectures, biologically-informed cross-attention mechanisms, and geometry-aware optimization strategies. These innovations dramatically improve predictive accuracy and generalization across diverse protein families, surpassing previous methods1–3. Crucially, AlphaFold 3 embodies a paradigm shift toward differentiable simulation, bridging traditional static structural modeling with dynamic molecular simulations4–6. By reframing protein folding predictions as a differentiable process, AlphaFold 3 serves as a foundational framework for integrating deep learning with physics-based molecular",
+   "relevanceScore": 0.7329933733098518
+  },
+  {
+   "id": "S11",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC11948316",
+   "title": "Protein–Peptide Docking with ESMFold Language Model",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC11948316",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "6f7d01b7-a293-4001-9270-452dbf01ed1c:PMC11948316:2",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Mateusz Zalewski",
+     "Björn Wallner",
+     "Sebastian Kmiecik"
+    ],
+    "citation": "Mateusz Zalewski et al. (2025). Protein–Peptide Docking with ESMFold Language\nModel.https://doi.org/10.1021/acs.jctc.4c01585",
+    "publicationDate": "2025-03-07",
+    "doi": "10.1021/acs.jctc.4c01585",
+    "pmid": "40053869",
+    "pmcid": "PMC11948316",
+    "citationCount": 18
+   },
+   "passages": [
+    {
+     "id": "P62",
+     "sourceId": "S11",
+     "order": 0,
+     "text": "Model\n\nAuthors: Mateusz Zalewski, Björn Wallner, Sebastian Kmiecik\n\n### Comparison to Alpha-Fold-Based Tools\nFor comparisons\nwith AlphaFold-based protocols described in this section, we used\nthe best-performing ESMFold variant (random masking, 30-residue polyglycine\nlinker, weighted pLDDT). First, on Dataset 1, we compared ESMFold\nto AlphaFold-Multimer with enhanced sampling, which produced 75 acceptable\nor better models (out of 112), while AlphaFold-Multimer v2.1.0 generated\n66.7 ESMFold exhibited generally lower\noverall precision generating 23 acceptable or better structures, including\n6 of high quality (see [fig2], examples of high-quality models are presented in [fig3])."
+    },
+    {
+     "id": "P63",
+     "sourceId": "S11",
+     "order": 1,
+     "text": "Notably, ESMfold\nsuccessfully produced acceptable or better models in three instances\nwhere AlphaFold’s predictions were of unacceptable quality\n(DockQ scores: ESMFold 0.25, 0.63, and 0.37 versus AlphaFold’s\n0.08, 0.10, and 0.12; see [fig2]). Although primarily developed for single-sequence\npredictions and not trained on multimeric structures or short peptides,\nESMFold’s performance here is comparable to non-AI traditional\nmethods8−11 (see performance data presented in the work7). This demonstrates the potential of evolutionary-scale models to\npredict biological properties from sequence patterns, suggesting that\nESMFold could be further enhanced by including training data on multimeric\ncomplexes and short peptides."
+    },
+    {
+     "id": "P64",
+     "sourceId": "S11",
+     "order": 2,
+     "text": "Next, to compare our approach with the latest AlphaFold 3 (AF3),\nwe drew upon a recent study by Manshour et al.,14 which comprehensively evaluated AlphaFold-Multimer, ColabFold,\nand AF3 for protein-peptide structure prediction. Using the\nManshour et al. benchmark (Dataset 2), ESMFold achieved performance\nthat was comparable to, or even better than, Dataset 1, reaching 28.3%\nacceptable or better models ([fig2]) compared to 20.7% in Dataset 1 ([fig2]). Notably, Manshour et al.\nfound that AlphaFold-based tools yield similar rates of acceptable\nmodels overall, although AF3 typically generates a noticeably larger\nnumber of high-resolution structures than any other method. Consistent\nwith our findings on Dataset 1, ESMFold also outperformed AF3 in several\ncases within Dataset 2."
+    },
+    {
+     "id": "P65",
+     "sourceId": "S11",
+     "order": 3,
+     "text": "## Conclusions\nIn this study, we tested\nvarious parameters and settings of the\nESMFold tool for protein-peptide docking applications. The\noptimal approach - combining random masking, a 30-residue polyglycine\nlinker, and weighted pLDDT scoring-successfully yielded a significant\nfraction of acceptable-quality results (about 20.7% for Dataset 1\nand 28.3% for Dataset 2, respectively). Although ESMFold did not match\nthe overall accuracy of AlphaFold-based tools, its ability to produce\nacceptable models-and occasionally outperform AlphaFold-based\ntools-makes it a valuable component in a consensus-based approach.\n\nFurthermore, its speed-about 1 min per run-renders it\nparticularly useful in high-throughput settings. Nevertheless, many\nof the generated models did not dock properly, underscoring the need\nfor further improvements in ESMFold’s docking accuracy."
+    },
+    {
+     "id": "P66",
+     "sourceId": "S11",
+     "order": 4,
+     "text": "In summary, ESMFold’s ability to leverage sequence embeddings\nand identify crucial binding motifs shows significant promise for\nprotein-peptide docking. Its rapid processing capability is\nparticularly advantageous for applications requiring quick results,\nsuch as in peptide-based therapeutic development. Further development\ncould enhance its utility, making it a robust complement to existing\nmethods.\n<FG id='fig2'>\n**Figure 2**: Figure 2\n<F href='ct4c01585_0002.jpg'>\nComparison of ESMFold and AlphaFold-based docking\ntools on Dataset\n1 (A) and Dataset 2 (B)."
+    },
+    {
+     "id": "P67",
+     "sourceId": "S11",
+     "order": 5,
+     "text": "The upper panels show DockQ scatter plots,\ncomparing ESMFold with (A) AlphaFold Multimer (AFM) using enhanced\nsampling7 and (B) AlphaFold 3 (AF3).14 The lower panels present the distribution of\nhigh (DockQ ≥ 0.8), medium (0.5 ≤ DockQ < 0.8), and\nacceptable (0.23 ≤ DockQ < 0.5) quality models, comparing\nESMFold with (A) AFM with enhanced sampling and (B) AFM, AF3, and\n..."
+    }
+   ],
+   "foundBy": [
+    "search-1-03"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2025-03-07",
+   "authors": [
+    "Mateusz Zalewski",
+    "Björn Wallner",
+    "Sebastian Kmiecik"
+   ],
+   "doi": "10.1021/acs.jctc.4c01585",
+   "citation": "Mateusz Zalewski et al. (2025). Protein–Peptide Docking with ESMFold Language\nModel.https://doi.org/10.1021/acs.jctc.4c01585",
+   "citationCount": 18,
+   "abstract": "Title: Protein–Peptide Docking with ESMFold Language\nModel\n\nAuthors: ['Mateusz Zalewski' 'Björn Wallner' 'Sebastian Kmiecik']\n\nDesigning peptide\ntherapeutics requires precise peptide docking,\nwhich remains a challenge. We assessed the ESMFold language model,\noriginally designed for protein structure prediction, for its effectiveness\nin protein-peptide docking. Various docking strategies, including\npolyglycine linkers and sampling-enhancing modifications, were explored.\nThe number of acceptable-quality models among top-ranking results\nis comparable to traditional methods and generally lower than AlphaFold-Multimer\nor Alphafold 3, though ESMFold surpasses it in some cases. The combination\nof result quality and computational efficiency underscores ESMFold’s\npotential value as a component in a consensus approach for high-throughput\npeptide design.",
+   "relevanceScore": 0.7265148151700893
+  },
+  {
+   "id": "S12",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC13240595",
+   "title": "Benchmarking TCR–pMHC structure prediction: a unified evaluation and CDR3-based functional insights",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC13240595",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "0c6f6ee1-4b08-50f7-960e-d6a2a9bd52b4:PMC13240595:7",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Jiadong Lu",
+     "Xinyuan Zhu",
+     "Xinting Hu",
+     "Cheng Zhang",
+     "Fuli Feng"
+    ],
+    "citation": "Jiadong Lu et al. (2026). Benchmarking TCR–pMHC structure prediction: a unified evaluation and CDR3-based functional insights.https://doi.org/10.1093/bib/bbag289",
+    "publicationDate": "2026-06-05",
+    "doi": "10.1093/bib/bbag289",
+    "pmid": "42248582",
+    "pmcid": "PMC13240595",
+    "citationCount": 3
+   },
+   "passages": [
+    {
+     "id": "P68",
+     "sourceId": "S12",
+     "order": 0,
+     "text": "### CDR3 pLDDT: a key modeling and functional indicator for AlphaFold3\nAlphaFold3 provides well-calibrated confidence scores aligned with structural accuracy and docking quality [11], serving as valuable internal indicators of model reliability. Among these, the pLDDT score serves as a fine-grained metric of local confidence."
+    },
+    {
+     "id": "P69",
+     "sourceId": "S12",
+     "order": 1,
+     "text": "Given the central role of the CDR3 loops of TCR \\documentclass[12pt]{minimal}\n\\usepackage{amsmath}\n\\usepackage{wasysym}\n\\usepackage{amsfonts}\n\\usepackage{amssymb}\n\\usepackage{amsbsy}\n\\usepackage{upgreek}\n\\usepackage{mathrsfs}\n\\setlength{\\oddsidemargin}{-69pt}\n\\begin{document}\n$\\alpha$\\end{document} and \\documentclass[12pt]{minimal}\n\\usepackage{amsmath}\n\\usepackage{wasysym}\n\\usepackage{amsfonts}\n\\usepackage{amssymb}\n\\usepackage{amsbsy}\n\\usepackage{upgreek}\n\\usepackage{mathrsfs}\n\\setlength{\\oddsidemargin}{-69pt}\n\\begin{document}\n$\\beta$\\end{document} chains in antigen recognition and their inherent sequence variability [57, 58], we investigated whether the CDR3 pLDDT score could provide deeper insights into modeling quality and functional relevance."
+    },
+    {
+     "id": "P70",
+     "sourceId": "S12",
+     "order": 2,
+     "text": "Our analysis shows that CDR3 pLDDT is not only indicative of local modeling accuracy and global docking quality, but also useful for reranking multiple model outputs and detecting affinity-altering mutations.\n\n#### CDR3 pLDDT reflects CDR3 modeling accuracy and docking quality\nWe first analyzed the relationship between per-residue confidence (pLDDT) and structural accuracy (RMSD) for different regions of the complex. As shown in [f3], the correlation between pLDDT and RMSD for CDR3 was found to be the most significant, with a Pearson correlation coefficient of −0.673, indicating that CDR3 pLDDT precisely reflects the accuracy of CDR3 modeling. Meanwhile, we examined the relationship of CDR3 pLDDT and docking quality (DockQ)."
+    },
+    {
+     "id": "P71",
+     "sourceId": "S12",
+     "order": 3,
+     "text": "CDR3 pLDDT correlated more strongly with DockQ than pLDDT scores from other regions of the complex or ipTM/pTM scores, which assess interface/global model quality in AlphaFold ([f3]). CDR3\\documentclass[12pt]{minimal}\n\\usepackage{amsmath}\n\\usepackage{wasysym}\n\\usepackage{amsfonts}\n\\usepackage{amssymb}\n\\usepackage{amsbsy}\n\\usepackage{upgreek}\n\\usepackage{mathrsfs}\n\\setlength{\\oddsidemargin}{-69pt}\n\\begin{document}\n$\\alpha$\\end{document} pLDDT and CDR3\\documentclass[12pt]{minimal}\n\\usepackage{amsmath}\n\\usepackage{wasysym}\n\\usepackage{amsfonts}\n\\usepackage{amssymb}\n\\usepackage{amsbsy}\n\\usepackage{upgreek}\n\\usepackage{mathrsfs}\n\\setlength{\\oddsidemargin}{-69pt}\n\\begin{document}\n$\\beta$\\end{document} pLDDT exhibited similar correlations with regional RMSD (−0.637 versus −0.658 in [f3]) and DockQ (0.710 versus 0.719 in [f3]), but neither correlated as strongly as the unified CDR3 pLDDT."
+    },
+    {
+     "id": "P72",
+     "sourceId": "S12",
+     "order": 4,
+     "text": "In addition, the correlation between CDR3 pLDDT and DockQ/regional RMSD remained the strongest when considering class I and class II TCR–pMHC complexes separately ([sup1]). This highlights that CDR3 pLDDT alone provides a robust local proxy for overall docking accuracy.\n\n#### CDR3 pLDDT-based reranking enhances Top-1 structure prediction\nGiven the strong correlation between CDR3 pLDDT and docking quality, we reranked AlphaFold3’s five predictions using CDR3 pLDDT instead of the original ranking score. This reranking strategy effectively corrected errors introduced by the initial ranking. For the Top-1 predicted structure ([f3]), reranking based on CDR3 pLDDT increased the success rate of high and medium docking quality predictions by 2.9% and 4.3%, respectively, effectively preventing the omission of high-quality predicted structures."
+    },
+    {
+     "id": "P73",
+     "sourceId": "S12",
+     "order": 5,
+     "text": "Further analysis of DockQ changes after reranking showed that the effect was minimal for most samples. In contrast, two samples, 7N2O and 7DZN, which had lower structural similarity to the training set (TM-score < 0.85), exhibited DockQ gains greater than 0.3 ([sup1]). In contrast, reranking using ipTM, pTM, AlphaFold2’s ranking score, or other regional pLDDT scores yielded less improvement than CDR3 pLDDT-based reranking ([sup1])...."
+    }
+   ],
+   "foundBy": [
+    "search-1-03"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2026-06-05",
+   "authors": [
+    "Jiadong Lu",
+    "Xinyuan Zhu",
+    "Xinting Hu",
+    "Cheng Zhang",
+    "Fuli Feng"
+   ],
+   "doi": "10.1093/bib/bbag289",
+   "citation": "Jiadong Lu et al. (2026). Benchmarking TCR–pMHC structure prediction: a unified evaluation and CDR3-based functional insights.https://doi.org/10.1093/bib/bbag289",
+   "citationCount": 3,
+   "abstract": "Title: Benchmarking TCR–pMHC structure prediction: a unified evaluation and CDR3-based functional insights\n\nAuthors: Jiadong Lu, Xinyuan Zhu, Xinting Hu, Cheng Zhang, Fuli Feng\n\nTitle: Abstract\nInteractions between T cell receptors (TCRs) and peptide-major histocompatibility complexes (pMHCs) are central to adaptive immunity. Recent advances in structure prediction tools have enabled atomic-level modeling of TCR-pMHC interactions. However, the lack of systematic evaluation forces practitioners to invest substantial resources in selecting appropriate tools. Here, we present a comprehensive benchmark of TCR-pMHC structure prediction with 70 previously unseen complexes and 13 models spanning MSA-based, PLM-based, and docking-based approaches, revealing the superior modeling accuracy and docking quality of MSA-based methods, especially AlphaFold3. To further enhance the utility of AlphaFold3 predictions, we identify the pLDDT score of the TCR CDR3 region as an informative indicator of both structural correctness and functional relevance. Specifically, it enables up to 4.3% Top-1 success gain through reranking and captures mutation-induced affinity changes in 75.3% of cases. Overall, our analysis would facilitate the practical usage of immune structure prediction models and guide the advancement of these models.",
+   "relevanceScore": 0.6363773935922181
+  },
+  {
+   "id": "S13",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43001918",
+   "title": "Benchmarking Protein–Ligand Cofolding Models: Correct Ligand Placement Is Decoupled From Accurate Protein Conformation",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/43001918",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://pubmed.ncbi.nlm.nih.gov/43001918",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "pubmed.ncbi.nlm.nih.gov",
+    "pageDate": "2026-10-20",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P74",
+     "sourceId": "S13",
+     "order": 0,
+     "text": "Journal Information:\nID: 101230060, 822, J Chem Inf Model, acssd, ci\nTitle: Journal of Chemical Information and Modeling\nISSN: 1549-9596, 1549-960X\n\nTitle: Benchmarking Protein–Ligand Cofolding Models: Correct Ligand Placement Is Decoupled From Accurate Protein Conformation\n\nAuthors:\n- Leon Obendorf\n- Niklas Piet Doering\n- Petra Knaus\n- Gerhard Wolber\n\nAI-driven cofolding models have become central tools\nfor predicting\nprotein-ligand complexes, yet it remains unclear whether the\nresulting structures recover the correct protein conformation or merely\nplace the ligand plausibly within an otherwise mispredicted fold.\n\nHere, we benchmark four state-of-the-art cofolding models, AlphaFold3,\nRoseTTAFold3, Boltz-2, and Chai-1, and show that correct ligand placement\nis systematically decoupled from accurate prediction of the surrounding\nprotein conformation."
+    },
+    {
+     "id": "P75",
+     "sourceId": "S13",
+     "order": 1,
+     "text": "As test systems, we use kinases and Class A\nG protein-coupled receptors (GPCRs), families whose pharmacology depends\non well-defined conformational states. To enable a prospective assessment,\nwe evaluate complexes released after the training cutoffs of all tested\nmodels, together with one earlier nucleotide-bound structure as a\ncontrol. We find that state-defining structural features, including\nkinase activation-loop, DFG/DYG geometries, and GPCR intracellular\nconformations such as ICL3, are frequently mispredicted even when\nligand root-mean-square deviation (RMSD) is low. Cofolding adaptively\nremodels the orthosteric pocket around the bound ligand, but this\nlocal adaptation rarely propagates to the correct global conformation."
+    },
+    {
+     "id": "P76",
+     "sourceId": "S13",
+     "order": 2,
+     "text": "Incorporating state-annotated templates and filtered multiple sequence\nalignments (MSAs) improves conformational recovery in some cases but\nhas little effect in others, and model confidence metrics correlate\nwith small-molecule placement but cannot report whether the local\npocket geometry was recovered. Furthermore, while orthosteric ligand\nplacement is generally reliable, the single allosteric complex in\nour set is misplaced by all models, even under explicit guidance.\n\nThese results identify conformational decoupling as a fundamental\nlimitation of current cofolding approaches across the systems evaluated,\nwith direct implications for state-selective and structure-based drug\ndesign.\n\nPublication Dates:\n- pub: 20-10-2026\n- collection: 09-11-2026"
+    },
+    {
+     "id": "P77",
+     "sourceId": "S13",
+     "order": 3,
+     "text": "## Introduction\nProteins act as dynamic macromolecules\nthat reside in an ever changing\nconformational ensemble.[1] This ensemble\noften determines physiological outcomes and can be modified by ligand-binding\nevents. Kinases[2] and G protein-coupled\nreceptors (GPCRs)[3] are two well-known protein\nfamilies where these shifts in conformational ensembles guide activity\nand downstream signaling."
+    },
+    {
+     "id": "P78",
+     "sourceId": "S13",
+     "order": 4,
+     "text": "Although kinases share a conserved bilobal\nfold, they differ in how active and inactive states are achieved,\noften through small shifts in the activation loop, the DFG motif,\nthe αC-helix or nearby regulatory elements that affect substrate\nbinding.[4] In GPCRs, signaling arises from\nrearrangements of conserved motifs (e.g., DRY, NPxxY, PIF) and a reshaping\nof the intracellular binding pocket to open for transducer binding.[3] When aiming to work with structural data of kinases\nor GPCRs in *in silico* investigations, it is crucial\nto model the correct state for the bound ligands."
+    },
+    {
+     "id": "P79",
+     "sourceId": "S13",
+     "order": 5,
+     "text": "Although deep\nlearning models have transformed structural biology\nthrough *de novo* protein structure generation (protein\nfolding), widely used predictors such as AlphaFold2 (AF2) often default\nto the most common conformations present in their training sets.[5] For systems that adapt significantly different\nstates, this can lead to problems such as prediction in an unwanted\nstate or even prediction in mixed states that represent a nonphysiological\naverage of all states within the training set.[5]\nMethodological advances aim to address state ambiguity in\ndeep-learning\nstructure prediction by biasing protein prediction models toward user-specified\nfunctional"
+    }
+   ],
+   "foundBy": [
+    "search-1-05"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2026-10-20",
+   "relevanceScore": 0.97
+  },
+  {
+   "id": "S14",
+   "url": "https://www.nature.com/articles/s41467-025-67127-3_reference.pdf",
+   "title": "Benchmarking all-atom biomolecular structure prediction with FoldBench",
+   "links": [
+    {
+     "url": "https://www.nature.com/articles/s41467-025-67127-3_reference.pdf",
+     "source": "web"
+    },
+    {
+     "url": "https://www.nature.com/articles/s41467-025-67127-3",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://www.nature.com/articles/s41467-025-67127-3_reference.pdf",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "nature.com",
+    "pageDate": "2026-01-13",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P80",
+     "sourceId": "S14",
+     "order": 0,
+     "text": "[PAGE 1]\nArticle https://doi.org/10.1038/s41467-025-67127-3 # Benchmarking all-atom biomolecular # structure prediction with FoldBench\nSheng Xu 1,7, Qiantai Feng1,7, Lifeng Qiao2, Hao Wu1, Tao Shen1, Yu Cheng 3,4 , Shuangjia Zheng 2,5,6 & Siqi Sun 1,4\nAccurate prediction of biomolecular complex structures is fundamental for understanding biological processes and rational therapeutic design. Recent advances in deep learning methods, particularly all-atom structure prediction models, have signiﬁcantly expanded their capabilities to include diverse bio- molecular entities, such as proteins, nucleic acids, ligands, and ions. However, comprehensive benchmarks covering multiple interaction types and mole- cular diversity remain scarce, limiting fair and rigorous assessment of model performance and generalizability."
+    },
+    {
+     "id": "P81",
+     "sourceId": "S14",
+     "order": 1,
+     "text": "To address this gap, we introduce Fold- Bench, an extensive benchmark dataset consisting of 1522 biological assem- blies categorized into nine distinct prediction tasks. Our evaluations reveal critical performance dependencies, showing that ligand docking accuracy notably diminishes as ligand similarity to the training set decreases, a pattern similarly observed in protein-protein interaction modeling. Furthermore, antibody-antigen predictions remain particularly challenging, with current methods exhibiting failure rates exceeding 50%. Among evaluated models, AlphaFold 3 consistently demonstrates superior accuracy across the majority of tasks. In summary, our results highlight signiﬁcant advancements yet reveal persistent limitations within the ﬁeld, providing crucial insights and bench- marks to inform future model development and reﬁnement."
+    },
+    {
+     "id": "P82",
+     "sourceId": "S14",
+     "order": 2,
+     "text": "Accurate modeling of biomolecular complexes at atomic resolution is central to understanding molecular mechanisms and guiding rational drug discovery1–4. Advances in deep learning-based structural predic- tion methods, such as AlphaFold 25, AlphaFold-Multimer6, ESMFold7, and RoseTTAFold28, have demonstrated remarkable success in pre- dicting the structures of protein monomers and protein complexes. Building upon these achievements, AlphaFold 39 has recently been introduced to extend structural prediction capabilities beyond pro- teins alone, covering a broader range of biomolecules, including ligands, ions, nucleic acids, and chemically modiﬁed residues. Despite these advancements, the training code and datasets of AlphaFold 3 are not publicly available, limiting community efforts to\niterate on and extend the frameworks."
+    },
+    {
+     "id": "P83",
+     "sourceId": "S14",
+     "order": 3,
+     "text": "In response, several open- source reproductions such as Boltz-110, Protenix11, Chai-112 and Helix- Fold 313 have emerged. However, their accuracy across different bio- molecule classes has not been systematically compared because a cross-domain benchmark is still missing. The difﬁculty is further increased by marked diversity among target types. Antibody-antigen interfaces, protein-ligand complexes, and nucleic acids are widely considered hard cases because of their conformational ﬂexibility and the limited number of experimental structures available. Therefore, a broad evaluation that spans these diverse interactions is essential for mapping current capabilities and identifying priorities for future improvement.\n\nReceived: 21 June 2025\nAccepted: 19 November 2025\nCheck for updates\n1Research Institute of Intelligent Complex Systems, Fudan University, Shanghai, China."
+    },
+    {
+     "id": "P84",
+     "sourceId": "S14",
+     "order": 4,
+     "text": "2School of Artiﬁcial Intelligence, Shanghai Jiao Tong University, Shanghai, China. 3Computer Science and Engineering, The Chinese University of Hong Kong, Hong Kong, China. 4Shanghai Artiﬁcial Intelligence Laboratory, Shanghai, China. 5Global Institute of Future Technology, Shanghai Jiao Tong University, Shanghai, China. 6Lingang Laboratory, Shanghai, China. 7These authors contributed equally: Sheng Xu, Qiantai Feng."
+    },
+    {
+     "id": "P85",
+     "sourceId": "S14",
+     "order": 5,
+     "text": "[Download PDF](https://www.nature.com/articles/s41467-025-67127-3.pdf)\n\n- Article\n\n- [Open access](https://www.springernature.com/gp/open-science/about/the-fundamentals-of-open-access-and-open-research)\n\n- Published: 04 December 2025\n\n# Benchmarking all-atom biomolecular structure prediction with FoldBench"
+    },
+    {
+     "id": "P86",
+     "sourceId": "S14",
+     "order": 6,
+     "text": "- [Sheng Xu](#auth-Sheng-Xu-Aff1)\n[ORCID: orcid.org/0000-0002-6507-9122](https://orcid.org/0000-0002-6507-9122)[1](#Aff1)[na1](#na1),\n- [Qiantai Feng](#auth-Qiantai-Feng-Aff1)[1](#Aff1)[na1](#na1),\n- [Lifeng Qiao](#auth-Lifeng-Qiao-Aff2)[2](#Aff2),\n- [Hao Wu](#auth-Hao-Wu-Aff1)[1](#Aff1),\n- [Tao Shen](#auth-Tao-Shen-Aff1)[1](#Aff1),\n- [Yu Cheng](#auth-Yu-Cheng-Aff3-Aff4)\n[ORCID: orcid.org/0000-0002-7901-8662](https://orcid.org/0000-0002-7901-8662)[3](#Aff3),[4](#Aff4),\n- [Shuangjia Zheng](#auth-Shuangjia-Zheng-Aff2-Aff5-Aff6)\n[ORCID: orcid.org/0000-0001-9747-4285](https://orcid.org/0000-0001-9747-4285)[2](#Aff2),[5](#Aff5),[6](#Aff6) &\n- …\n- [Siqi Sun](#auth-Siqi-Sun-Aff1-Aff4)\n[ORCID: orcid.org/0000-0001-7240-8724](https://orcid.org/0000-0001-7240-8724)[1](#Aff1),[4](#Aff4)\n\nShow authors"
+    },
+    {
+     "id": "P87",
+     "sourceId": "S14",
+     "order": 7,
+     "text": "[*Nature Communications*](https://www.nature.com/ncomms) **volume 17**, Article number: 442 (2026) [Cite this article](#citeas)\n\n[View saved research](https://www.nature.com/saved-research)\n\n- 44k Accesses\n\n- 104 Citations\n\n- 25 Altmetric\n\n- [Metrics details](https://www.nature.com/articles/s41467-025-67127-3/metrics)\n\n## Abstract\n\nAccurate prediction of biomolecular complex structures is fundamental for understanding biological processes and rational therapeutic design. Recent advances in deep learning methods, particularly all-atom structure prediction models, have significantly expanded their capabilities to include diverse biomolecular entities, such as proteins, nucleic acids, ligands, and ions. However, comprehensive benchmarks covering multiple interaction types and molecular diversity remain scarce, limiting fair and rigorous assessment of model performance and generalizability."
+    }
+   ],
+   "foundBy": [
+    "search-1-05"
+   ],
+   "sourceType": "pdf",
+   "publicationDate": "2026-01-13",
+   "relevanceScore": 0.97
+  },
+  {
+   "id": "S15",
+   "url": "https://www.frontiersin.org/journals/biophysics/articles/10.3389/frbis.2026.1937302/pdf",
+   "title": "[Benchmarking protein-ligand](https://www.frontiersin.org/articles/10.3389/frbis.2026.1937302/full) # [co-folding across Nav, Cav and](https://www.frontiersin.org/articles/10.3389/frbis.2026.1937302/full) # [Kv-family channels](https://www.frontiersin.org/articles/10.3389/frbis.2026.1937302/full)",
+   "links": [
+    {
+     "url": "https://www.frontiersin.org/journals/biophysics/articles/10.3389/frbis.2026.1937302/pdf",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://www.frontiersin.org/journals/biophysics/articles/10.3389/frbis.2026.1937302/pdf",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "frontiersin.org",
+    "pageDate": "2026-08-27",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P88",
+     "sourceId": "S15",
+     "order": 0,
+     "text": "[PAGE 1]\n[TYPE](https://www.frontiersin.org/journals/biophysics#editorial-board)[Original Research](https://www.frontiersin.org/journals/biophysics#editorial-board)\nPUBLISHED 31 August 2026\nDOI [10.3389/frbis.2026.1937302](https://doi.org/10.3389/frbis.2026.1937302)\n# [Benchmarking protein-ligand](https://www.frontiersin.org/articles/10.3389/frbis.2026.1937302/full) # [co-folding across Nav, Cav and](https://www.frontiersin.org/articles/10.3389/frbis.2026.1937302/full) # [Kv-family channels](https://www.frontiersin.org/articles/10.3389/frbis.2026.1937302/full)\nYu Zhu and Taufiq Rahman*\nDepartment of Pharmacology, University of Cambridge, Cambridge, United Kingdom\nAll-atom protein-ligand co-folding offers a route to modelling biomolecular complexes without prespecifying the receptor conformation or binding site, but its reliability for large, state-dependent membrane proteins remains uncertain."
+    },
+    {
+     "id": "P89",
+     "sourceId": "S15",
+     "order": 1,
+     "text": "Here, we established a training-cut-off-aware benchmark of experimentally resolved ligand-bound complexes of voltage-gated sodium (Nav), calcium (Cav) and potassium (Kv) channels to evaluate AlphaFold 3, Boltz-2 and Protenix-v2 across multiple ligand representations. The final production set comprised 301 completed method-input jobs and 7,525 predicted structures generated from RCSB/CACTVS SMILES, Protein Data Bank Chemical Component Dictionary identifiers and matched PubChem and ChEMBL representations. Executable coverage differed markedly among methods, particularly for Kv-family systems, necessitating restriction of the balanced pose-accuracy comparison to 22 Nav and Cav complexes completed by all three methods. Median top-ranked ligand heavy-atom root- mean-square deviations were 19.85 Å for AlphaFold 3, 22.12 Å for Boltz-2 and 20.25 Å for Protenix-v2."
+    },
+    {
+     "id": "P90",
+     "sourceId": "S15",
+     "order": 2,
+     "text": "Best-of-25 selection improved pose accuracy, but recovered a ligand pose within 5 Å of the experimental reference in only two, three and three systems, respectively, indicating that insufficient sampling was the predominant limitation, with ranking errors contributing to a smaller subset. Same-pocket recovery remained below 50% for all methods, despite broad preservation of receptor architecture, and method-native confidence measures showed limited discrimination of ligand-pose accuracy. Alternative ligand representations produced small aggregate changes but substantial system-specific effects on execution, pose category and ranking. Approximate close-contact screening identified additional geometric concerns in a subset of predictions."
+    },
+    {
+     "id": "P91",
+     "sourceId": "S15",
+     "order": 3,
+     "text": "Collectively, these results show that current co-folding methods remain unreliable as stand-alone predictors of ion-channel ligand-binding modes and highlight pose sampling, pocket selection, ligand representation and independent structural validation as priorities for methodological development.\n\nKEYWORDS\nmembrane proteins, molecular modelling, protein-ligand co-folding, structure\nprediction benchmark, voltage-gated ion channels\nIntroduction\nVoltage-gated ion channels are fundamental determinants of membrane excitability that underlies electrical signalling, calcium entry, secretion and muscle contraction and many other biological processes (Lopez-Mateos et al., 2025; Catterall et al., 2020)."
+    },
+    {
+     "id": "P92",
+     "sourceId": "S15",
+     "order": 4,
+     "text": "Aberrant activities of Nav, Cav and Kv channels, due to channelopathy mutations, are already established and continue to emerge as valid therapeutic targets across neurological, cardiovascular, muscular, inflammatory and psychiatric disorders\nOPEN ACCESS\nEDITED BY Gustavo Chaves, Paracelsus Medical University, Germany\nREVIEWED BY Anna Weinzinger, University of Vienna, Austria Chitaranjan Mahapatra, SRM University Faculty of Management NCR Campus, India\n*CORRESPONDENCE Taufiq Rahman,\n[mtur2@cam.ac.uk](mailto:mtur2@cam.ac.uk)\nRECEIVED 14 July 2026 REVISED 08 August 2026 ACCEPTED 14 August 2026 PUBLISHED 31 August 2026\nCITATION Zhu Y and Rahman T (2026) Benchmarking protein-ligand co-folding across Nav, Cav and Kv-family channels. *Front. Biophys."
+    }
+   ],
+   "foundBy": [
+    "search-1-05"
+   ],
+   "sourceType": "pdf",
+   "publicationDate": "2026-08-27",
+   "relevanceScore": 0.9430373708455806
+  },
+  {
+   "id": "S16",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC11168924",
+   "title": "Accurate structure prediction of biomolecular interactions with AlphaFold 3",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC11168924",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "006a25b9-48d1-4c8b-b89e-c6a73a6da059:PMC11168924:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Josh Abramson",
+     "Jonas Adler",
+     "Jack Dunger",
+     "Richard Evans",
+     "Tim Green",
+     "Alexander Pritzel",
+     "Olaf Ronneberger",
+     "Lindsay Willmore",
+     "Andrew J. Ballard",
+     "Joshua Bambrick",
+     "Sebastian W. Bodenstein",
+     "David A. Evans",
+     "Chia-Chun Hung",
+     "Michael O’Neill",
+     "David Reiman",
+     "Kathryn Tunyasuvunakool",
+     "Zachary Wu",
+     "Akvilė Žemgulytė",
+     "Eirini Arvaniti",
+     "Charles Beattie",
+     "Ottavia Bertolli",
+     "Alex Bridgland",
+     "Alexey Cherepanov",
+     "Miles Congreve",
+     "Alexander I. Cowen-Rivers",
+     "Andrew Cowie",
+     "Michael Figurnov",
+     "Fabian B. Fuchs",
+     "Hannah Gladman",
+     "Rishub Jain",
+     "Yousuf A. Khan",
+     "Caroline M. R. Low",
+     "Kuba Perlin",
+     "Anna Potapenko",
+     "Pascal Savy",
+     "Sukhdeep Singh",
+     "Adrian Stecula",
+     "Ashok Thillaisundaram",
+     "Catherine Tong",
+     "Sergei Yakneen",
+     "Ellen D. Zhong",
+     "Michal Zielinski",
+     "Augustin Žídek",
+     "Victor Bapst",
+     "Pushmeet Kohli",
+     "Max Jaderberg",
+     "Demis Hassabis",
+     "John M. Jumper"
+    ],
+    "citation": "Josh Abramson et al. (2024). Accurate structure prediction of biomolecular interactions with AlphaFold 3.https://doi.org/10.1038/s41586-024-07487-w",
+    "publicationDate": "2024-05-08",
+    "doi": "10.1038/s41586-024-07487-w",
+    "pmid": "38718835",
+    "pmcid": "PMC11168924",
+    "citationCount": 13830
+   },
+   "passages": [
+    {
+     "id": "P93",
+     "sourceId": "S16",
+     "order": 0,
+     "text": "## Main\nAccurate models of biological complexes are critical to our understanding of cellular functions and for the rational design of therapeutics2-4,9. Enormous progress has been achieved in protein structure prediction with the development of AlphaFold1, and the field has grown tremendously with a number of later methods that build on the ideas and techniques of AlphaFold 2 (AF2)10-12. Almost immediately after AlphaFold became available, it was shown that simple input modifications would enable surprisingly accurate protein interaction predictions13-15 and that training AF2 specifically for protein interaction prediction yielded a highly accurate system7."
+    },
+    {
+     "id": "P94",
+     "sourceId": "S16",
+     "order": 1,
+     "text": "These successes lead to the question of whether it is possible to accurately predict the structure of complexes containing a much wider range of biomolecules, including ligands, ions, nucleic acids and modified residues, within a deep-learning framework. A wide range of predictors for various specific interaction types has been developed16-28, as well as one generalist method developed concurrently with the present work29, but the accuracy of such deep-learning attempts has been mixed and often below that of physics-inspired methods30,31. Almost all of these methods are also highly specialized to particular interaction types and cannot predict the structure of general biomolecular complexes containing many types of entities."
+    },
+    {
+     "id": "P95",
+     "sourceId": "S16",
+     "order": 2,
+     "text": "Here we present AlphaFold 3 (AF3)-a model that is capable of high-accuracy prediction of complexes containing nearly all molecular types present in the Protein Data Bank32 (PDB) (Fig. [Fig1]). In all but one category, it achieves a substantially higher performance than strong methods that specialize in just the given task (Fig. [Fig1] and Extended Data Table [Tab1]), including higher accuracy at protein structure and the structure of protein-protein interactions.\n\nThis is achieved by a substantial evolution of the AF2 architecture and training procedure (Fig. [Fig1]) both to accommodate more general chemical structures and to improve the data efficiency of learning. The system reduces the amount of multiple-sequence alignment (MSA) processing by replacing the AF2 evoformer with the simpler pairformer module (Fig. [Fig2])."
+    },
+    {
+     "id": "P96",
+     "sourceId": "S16",
+     "order": 3,
+     "text": "Furthermore it directly predicts the raw atom coordinates with a diffusion module, replacing the AF2 structure module that operated on amino-acid-specific frames and side-chain torsion angles (Fig. [Fig2]). The multiscale nature of the diffusion process (low noise levels induce the network to improve local structure) also enable us to eliminate stereochemical losses and most special handling of bonding patterns in the network, easily accommodating arbitrary chemical components.\n<FG id='Fig1'>\n**Figure 1**: Fig. 1\n**AF3 accurately predicts structures across biomolecular complexes.**\n<F href='41586_2024_7487_Fig1_HTML.jpg'>\n**a**,**b**, Example structures predicted using AF3. **a**, Bacterial CRP/FNR family transcriptional regulator protein bound to DNA and cGMP (PDB [7PZB](); full-complex LDDT47, 82.8; global distance test (GDT)48, 90.1)."
+    },
+    {
+     "id": "P97",
+     "sourceId": "S16",
+     "order": 4,
+     "text": "**b**, Human coronavirus OC43 spike protein, 4,665 residues, heavily glycosylated and bound by neutralizing antibodies (PDB [7PNM](); full-complex LDDT, 83.0; GDT, 83.1). **c**, AF3 performance on PoseBusters (v.1, August 2023 release), our recent PDB evaluation set and CASP15 RNA. Metrics are as follows: percentage of pocket-aligned ligand r.m.s.d. < 2 Å for ligands and covalent modifications; interface LDDT for protein-nucleic acid complexes; LDDT for nucleic acid and protein monomers; and percentage DockQ > 0.23 for protein-protein and protein-antibody interfaces. All scores are reported from the top confidence-ranked sample out of five model seeds (each with five diffusion samples), except for protein-antibody scores, which were ranked across 1,000 model seeds for both models (each AF3 seed with five diffusion samples)...."
+    },
+    {
+     "id": "P98",
+     "sourceId": "S16",
+     "order": 5,
+     "text": "## Discussion\nThe core challenge of molecular biology is to understand and ultimately regulate the complex atomic interactions of biological systems. The AF3 model takes a large step in this direction, demonstrating that it is possible to accurately predict the structure of a wide range of biomolecular systems in a unified framework. Although there are still substantial challenges to achieve highly accurate predictions across all interaction types, we demonstrate that it is possible to build a deep-learning system that shows strong coverage and generalization for all of these interactions."
+    },
+    {
+     "id": "P99",
+     "sourceId": "S16",
+     "order": 6,
+     "text": "We also demonstrate that the lack of cross-entity evolutionary information is not a substantial blocker to progress in predicting these interactions and, moreover, substantial improvement in antibody results suggests AlphaFold-derived methods are able to model the chemistry and physics of classes of molecular interactions without dependence on MSAs. Finally, the large improvement in protein-ligand structure prediction shows that it is possible to handle the wide diversity of chemical space within a general deep-learning framework and without resorting to an artificial separation between protein structure prediction and ligand docking."
+    },
+    {
+     "id": "P100",
+     "sourceId": "S16",
+     "order": 7,
+     "text": "The development of bottom-up modelling of cellular components is a key step in unravelling the complexity of molecular regulation within the cell, and the performance of AF3 shows that developing the right deep-learning frameworks can massively reduce the amount of data required to obtain biologically relevant performance on these tasks and amplify the impact of the data already collected. We expect that structural modelling will continue to improve not only due to advances in deep learning but also because continuing methodological advances in experimental structure determination, such as the substantial improvements in cryo-electron microscopy and tomography, will provide a wealth of new training data to further the improve the generalization ability of such models.\n\nThe parallel developments of experimental and computational methods promise to propel us further into an era of structurally informed biological understanding and therapeutic development."
+    }
+   ],
+   "foundBy": [
+    "search-1-07"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2024-05-08",
+   "authors": [
+    "Josh Abramson",
+    "Jonas Adler",
+    "Jack Dunger",
+    "Richard Evans",
+    "Tim Green",
+    "Alexander Pritzel",
+    "Olaf Ronneberger",
+    "Lindsay Willmore",
+    "Andrew J. Ballard",
+    "Joshua Bambrick",
+    "Sebastian W. Bodenstein",
+    "David A. Evans",
+    "Chia-Chun Hung",
+    "Michael O’Neill",
+    "David Reiman",
+    "Kathryn Tunyasuvunakool",
+    "Zachary Wu",
+    "Akvilė Žemgulytė",
+    "Eirini Arvaniti",
+    "Charles Beattie",
+    "Ottavia Bertolli",
+    "Alex Bridgland",
+    "Alexey Cherepanov",
+    "Miles Congreve",
+    "Alexander I. Cowen-Rivers",
+    "Andrew Cowie",
+    "Michael Figurnov",
+    "Fabian B. Fuchs",
+    "Hannah Gladman",
+    "Rishub Jain",
+    "Yousuf A. Khan",
+    "Caroline M. R. Low",
+    "Kuba Perlin",
+    "Anna Potapenko",
+    "Pascal Savy",
+    "Sukhdeep Singh",
+    "Adrian Stecula",
+    "Ashok Thillaisundaram",
+    "Catherine Tong",
+    "Sergei Yakneen",
+    "Ellen D. Zhong",
+    "Michal Zielinski",
+    "Augustin Žídek",
+    "Victor Bapst",
+    "Pushmeet Kohli",
+    "Max Jaderberg",
+    "Demis Hassabis",
+    "John M. Jumper"
+   ],
+   "doi": "10.1038/s41586-024-07487-w",
+   "citation": "Josh Abramson et al. (2024). Accurate structure prediction of biomolecular interactions with AlphaFold 3.https://doi.org/10.1038/s41586-024-07487-w",
+   "citationCount": 13830,
+   "abstract": "Title: Accurate structure prediction of biomolecular interactions with AlphaFold 3\n\nAuthors: ['Josh Abramson' 'Jonas Adler' 'Jack Dunger' 'Richard Evans' 'Tim Green'\n 'Alexander Pritzel' 'Olaf Ronneberger' 'Lindsay Willmore'\n 'Andrew J. Ballard' 'Joshua Bambrick' 'Sebastian W. Bodenstein'\n 'David A. Evans' 'Chia-Chun Hung' 'Michael O’Neill' 'David Reiman'\n 'Kathryn Tunyasuvunakool' 'Zachary Wu' 'Akvilė Žemgulytė'\n 'Eirini Arvaniti' 'Charles Beattie' 'Ottavia Bertolli' 'Alex Bridgland'\n 'Alexey Cherepanov' 'Miles Congreve' 'Alexander I. Cowen-Rivers'\n 'Andrew Cowie' 'Michael Figurnov' 'Fabian B. Fuchs' 'Hannah Gladman'\n 'Rishub Jain' 'Yousuf A. Khan' 'Caroline M. R. Low' 'Kuba Perlin'\n 'Anna Potapenko' 'Pascal Savy' 'Sukhdeep Singh' 'Adrian Stecula'\n 'Ashok Thillaisundaram' 'Catherine Tong' 'Sergei Yakneen'\n 'Ellen D. Zhong' 'Michal Zielinski' 'Augustin Žídek' 'Victor Bapst'\n 'Pushmeet Kohli' 'Max Jaderberg' 'Demis Hassabis' 'John M. Jumper']\n\nThe introduction of AlphaFold 21 has spurred a revolution in modelling the structure of proteins and their interactions, enabling a huge range of applications in protein modelling and design2-6. Here we describe our AlphaFold 3 model with a substantially updated diffusion-based architecture that is capable of predicting the joint structure of complexes including proteins, nucleic acids, small molecules, ions and modified residues. The new AlphaFold model demonstrates substantially improved accuracy over many previous specialized tools: far greater accuracy for protein-ligand interactions compared with state-of-the-art docking tools, much higher accuracy for protein-nucleic acid interactions compared with nucleic-acid-specific predictors and substantially higher antibody-antigen prediction accuracy compared with AlphaFold-Multimer v.2.37,8. Together, these results show that high-accuracy modelling across biomolecular space is possible within a single unified deep-learning framework.",
+   "relevanceScore": 0.97
+  },
+  {
+   "id": "S17",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41313605",
+   "title": "A comprehensive benchmarking of the AlphaFold3 for predicting biomacromolecules and their interactions.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41313605",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "09e78663-2d27-5f21-84e3-b03d441cbb2d:41313605:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Chunxiang Peng",
+     "Wentao Ni",
+     "Quancheng Liu",
+     "Gang Hu",
+     "Wei Zheng"
+    ],
+    "citation": "Chunxiang Peng et al. (2025). A comprehensive benchmarking of the AlphaFold3 for predicting biomacromolecules and their interactions.https://doi.org/10.1093/bib/bbaf616",
+    "publicationDate": "2025-11-01",
+    "doi": "10.1093/bib/bbaf616",
+    "pmid": "41313605",
+    "citationCount": 41
+   },
+   "passages": [
+    {
+     "id": "P101",
+     "sourceId": "S17",
+     "order": 0,
+     "text": "Deep learning has significantly enhanced protein structure prediction, and AlphaFold2 marked a particular milestone among these methods for predicting protein monomer and complex structures. The AlphaFold3 represents a pivotal further advancement in biomolecular structure prediction, extending beyond proteins to model diverse assemblies. Despite attracting a huge number of users, there is still an absence of third-party benchmarks to fairly demonstrate the performance of the AlphaFold3. In this work, we benchmark AlphaFold3's performance across nine datasets, protein monomers, orphan proteins, alternative conformations, protein multimers, peptide-protein complexes, antigen-antibody complexes, RNA, RNA multimers, and protein-nucleic acid complexes, compared to AlphaFold2, AlphaFold-Multimer, and RoseTTAFoldNA, RhoFold+, NuFold and trRosettaRNA."
+    },
+    {
+     "id": "P102",
+     "sourceId": "S17",
+     "order": 1,
+     "text": "For protein monomers, AlphaFold3 demonstrates improved local structural accuracy over AlphaFold2, though global accuracy gains are limited. In modeling general protein complexes, AlphaFold3 surpasses AlphaFold-Multimer in local structural prediction. For peptide-protein complexes, their performances are nearly indistinguishable, whereas on antigen-antibody complexes, AlphaFold3 is significantly superior. AlphaFold3 shows substantial superiority over RoseTTAFoldNA in protein-nucleic acid predictions, with significant gains in TM-score, local distance difference test scores, and interaction network fidelity scores, whereas for RNA multimers its advantage is limited to significant gains in local distance difference test scores. For RNA monomers, trRosettaRNA achieves higher global prediction accuracy."
+    },
+    {
+     "id": "P103",
+     "sourceId": "S17",
+     "order": 2,
+     "text": "These results highlight AlphaFold3's ability to predict both structural detail and interactions, positioning it as a versatile tool for diverse biomolecular systems and suggesting promising applications in structural biology and molecular interaction research, while at the same time highlighting areas ripe for continuing improvements in performance."
+    }
+   ],
+   "foundBy": [
+    "search-1-07"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2025-11-01",
+   "authors": [
+    "Chunxiang Peng",
+    "Wentao Ni",
+    "Quancheng Liu",
+    "Gang Hu",
+    "Wei Zheng"
+   ],
+   "doi": "10.1093/bib/bbaf616",
+   "citation": "Chunxiang Peng et al. (2025). A comprehensive benchmarking of the AlphaFold3 for predicting biomacromolecules and their interactions.https://doi.org/10.1093/bib/bbaf616",
+   "citationCount": 41,
+   "abstract": "Title: A comprehensive benchmarking of the AlphaFold3 for predicting biomacromolecules and their interactions.\n\nAuthors: Chunxiang Peng, Wentao Ni, Quancheng Liu, Gang Hu, Wei Zheng\n\nDeep learning has significantly enhanced protein structure prediction, and AlphaFold2 marked a particular milestone among these methods for predicting protein monomer and complex structures. The AlphaFold3 represents a pivotal further advancement in biomolecular structure prediction, extending beyond proteins to model diverse assemblies. Despite attracting a huge number of users, there is still an absence of third-party benchmarks to fairly demonstrate the performance of the AlphaFold3. In this work, we benchmark AlphaFold3's performance across nine datasets, protein monomers, orphan proteins, alternative conformations, protein multimers, peptide-protein complexes, antigen-antibody complexes, RNA, RNA multimers, and protein-nucleic acid complexes, compared to AlphaFold2, AlphaFold-Multimer, and RoseTTAFoldNA, RhoFold+, NuFold and trRosettaRNA. For protein monomers, AlphaFold3 demonstrates improved local structural accuracy over AlphaFold2, though global accuracy gains are limited. In modeling general protein complexes, AlphaFold3 surpasses AlphaFold-Multimer in local structural prediction. For peptide-protein complexes, their performances are nearly indistinguishable, whereas on antigen-antibody complexes, AlphaFold3 is significantly superior. AlphaFold3 shows substantial superiority over RoseTTAFoldNA in protein-nucleic acid predictions, with significant gains in TM-score, local distance difference test scores, and interaction network fidelity scores, whereas for RNA multimers its advantage is limited to significant gains in local distance difference test scores. For RNA monomers, trRosettaRNA achieves higher global prediction accuracy. These results highlight AlphaFold3's ability to predict both structural detail and interactions, positioning it as a versatile tool for diverse biomolecular systems and suggesting promising applications in structural biology and molecular interaction research, while at the same time highlighting areas ripe for continuing improvements in performance.",
+   "relevanceScore": 0.7590330961878993
+  },
+  {
+   "id": "S18",
+   "url": "https://www.orbion.life/blog/what-alphafold3-changes-for-binding-and-complex-prediction-and-what-it-doesn-t",
+   "title": "What AlphaFold3 Changes for Binding and Complex Prediction — and What It Doesn't — Orbion Blog",
+   "links": [
+    {
+     "url": "https://www.orbion.life/blog/what-alphafold3-changes-for-binding-and-complex-prediction-and-what-it-doesn-t",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://www.orbion.life/blog/what-alphafold3-changes-for-binding-and-complex-prediction-and-what-it-doesn-t",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "orbion.life",
+    "pageDate": "2026-07-13",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P104",
+     "sourceId": "S18",
+     "order": 0,
+     "text": "[Blog](https://www.orbion.life/blog)Structural BiologyAI & Computation\n\n# What AlphaFold3 Changes for Binding and Complex Prediction — and What It Doesn't\n\nJul 13, 2026 · 16 min read\n\n**You fed your kinase and a lead fragment into the AlphaFold3 server, and 90 seconds later you had an all-atom protein–ligand complex with the ligand sitting in the pocket.** No docking grid, no receptor preparation, no ensemble of scoring functions. For a structural biologist or medicinal chemist who spent the last decade wrestling with docking pipelines, this feels like the rules just changed.\n\nThey did — but not in every direction you might hope. AlphaFold3 co-folds proteins, ligands, ions, nucleic acids, and modified residues in a single pass, and it beats classical docking on the PoseBusters benchmark by a wide margin."
+    },
+    {
+     "id": "P105",
+     "sourceId": "S18",
+     "order": 1,
+     "text": "It also gives you no binding affinity, hallucinates poses for genuinely novel ligands, and occasionally hands you a structure with inverted chirality. This piece is about exactly where the line falls between the two.\n\n## Key Takeaways\n\n- **AlphaFold3 co-folds the whole assembly at once**: proteins, small molecules, ions, nucleic acids, and modified residues share one diffusion-based prediction, replacing the separate docking step entirely for many cases.\n\n- **It beats classical docking on pose accuracy**: AlphaFold3 produces significantly more pocket-aligned ligand RMSD < 2 Å poses than AutoDock Vina or RoseTTAFold All-Atom on the PoseBusters set (Fisher's exact test, *P* = 2.27 × 10⁻¹³ vs Vina).\n\n- **It does not output binding affinity**: AlphaFold3 predicts a pose and a confidence, not a *K*d, IC50, or ΔG. Confidence is geometric agreement, not thermodynamics."
+    },
+    {
+     "id": "P106",
+     "sourceId": "S18",
+     "order": 2,
+     "text": "- **Novel ligands and disordered regions are where it breaks**: the diffusion model is generative, so it can hallucinate plausible-looking but wrong order, and it still violates ligand chirality in about 4.4% of benchmark cases.\n\n- **Confidence metrics carry real caveats**: high ipTM on a full-length input does not prove a true interface — AlphaFold can report misleadingly high ipTM for non-interacting protein pairs, particularly when disorder is present in both chains [9].\n\n![](https://www.orbion.life/blog/what-alphafold3-changes-for-binding-and-complex-prediction-and-what-it-doesn-t/inline-1.webp)\n\n## What AlphaFold3 Actually Adds Over AlphaFold2 and Multimer\n\nTo see what's new, it helps to be precise about what AlphaFold2 and AlphaFold-Multimer could and couldn't do.\n\nAlphaFold2 (2021) predicts single-chain protein structures from sequence with atomic accuracy [1]."
+    },
+    {
+     "id": "P107",
+     "sourceId": "S18",
+     "order": 3,
+     "text": "AlphaFold-Multimer (2022) extends that to protein–protein complexes of known stoichiometry, predicting interfaces between polypeptide chains [2]. Both are protein-only. Neither models a small-molecule ligand, a metal ion, a nucleotide, or a phosphorylated serine as a first-class entity. If you wanted a ligand in the pocket, you docked it afterward or transplanted it from a homolog.\n\nAlphaFold3 (2024) changes the input space and the architecture at the same time [3].\n\n### Joint all-atom co-folding\n\nThe headline change: AlphaFold3 predicts the **joint structure** of a complex that can include proteins, nucleic acids (DNA and RNA), small-molecule ligands, ions, and chemically modified residues — all in one prediction [3]. You are no longer predicting a protein and then placing a ligand."
+    },
+    {
+     "id": "P108",
+     "sourceId": "S18",
+     "order": 4,
+     "text": "You are predicting the protein *and* the ligand *and* the ions *together*, with each influencing the other's coordinates.\n\nThis matters for medicinal chemistry because the receptor is not a rigid grid you dock into. Side chains in the pocket can rearrange around the ligand during co-folding, which is closer to what happens physically than docking into a fixed structure.\n\n### A diffusion architecture that works on raw atoms\n\nAlphaFold2's structure module predicted residue frames and torsions — a representation built around the protein backbone. That representation has no natural way to describe an arbitrary small molecule."
+    }
+   ],
+   "foundBy": [
+    "search-2-00"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2026-07-13",
+   "relevanceScore": 0.9284449531892687
+  },
+  {
+   "id": "S19",
+   "url": "https://www.inductive.bio/blog/strong-baseline-for-alphafold-3-docking",
+   "title": "Approaching AlphaFold 3 docking accuracy in 100 lines of code | Inductive Bio",
+   "links": [
+    {
+     "url": "https://www.inductive.bio/blog/strong-baseline-for-alphafold-3-docking",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://www.inductive.bio/blog/strong-baseline-for-alphafold-3-docking",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "inductive.bio",
+    "pageDate": "2024-06-07",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P109",
+     "sourceId": "S19",
+     "order": 0,
+     "text": "Blog\n\nJune 7, 2024\n\n# Approaching AlphaFold 3 docking accuracy in 100 lines of code\n\nAlex Rich, Ben Birnbaum, and Josh Haimson\n\n- ![Twitter Logo](https://cdn.prod.website-files.com/6a95a45a5e8c74e1fbec3bc2/6a968f1d7033ad741dc3238f_Vector.svg)\n- ![LinkedIn Logo](https://cdn.prod.website-files.com/6a95a45a5e8c74e1fbec3bc2/6a968f1df71f61ea2502b9ab_LinkedIn.svg)\n- ![Facebook icon](https://cdn.prod.website-files.com/6a95a45a5e8c74e1fbec3bc2/6a969be277b35e9ae79559da_Path.svg)\n- ![Share icon](https://cdn.prod.website-files.com/6a95a45a5e8c74e1fbec3bc2/6a969be2c8b04196accbace5_Vector%20(3).svg)\n\n*AlphaFold 3 (AF3) is an exciting leap forward for protein-ligand docking, but the baseline it was compared to (Vina) is not truly state-of-the-art."
+    },
+    {
+     "id": "P110",
+     "sourceId": "S19",
+     "order": 1,
+     "text": "We found that stronger baselines (shown in blue) can outperform the blind version of AF3, especially on more drug-like molecules, and can come much closer to the accuracy of the pocket-specified version of AF3.*\n\nThe [**publication**](https://www.nature.com/articles/s41586-024-07487-w) of AlphaFold 3 (AF3), and its ability to predict the structure of proteins, DNA, RNA, and small molecules interacting from nothing but sequences and SMILES strings, is an exciting leap forward in our ability to computationally predict the structure and properties of biomolecular systems. The work to understand the practical impact of this advance on day-to-day drug discovery is just beginning."
+    },
+    {
+     "id": "P111",
+     "sourceId": "S19",
+     "order": 2,
+     "text": "To contribute to this effort, we set out to explore how the small-molecule docking results from the paper compared to existing techniques and where it might make sense to use AlphaFold 3 or similar models in small molecule drug discovery.\n\nThe AlphaFold 3 paper states that the algorithm achieves “far greater accuracy on protein-ligand interactions than state of the art docking tools.” While this sounds compelling, the most competitive baseline used to back this statement is the open-source [**Vina**](https://autodock-vina.readthedocs.io/en/latest/index.html) docking algorithm, about which the paper claims “AlphaFold 3 greatly outperforms classical docking tools like Vina even while not using any structural inputs.\" However, out-of-the-box Vina does not accurately represent the highest accuracy that can be achieved using well-known existing techniques."
+    },
+    {
+     "id": "P112",
+     "sourceId": "S19",
+     "order": 3,
+     "text": "To better measure how AlphaFold 3 compares to existing techniques, we built a stronger baseline using open source tools and about 100 lines of code (available [**here**](https://github.com/inductive-bio/strong-docking-baseline)). This approach, like Vina, uses experimentally-determined structural information about the binding pocket. On the reported PoseBusters dataset it outperforms the blind docking version of AF3 (in which no information about the binding pocket is used) and comes much closer to the accuracy of the “pocket specified” version of AF3 (which is told which protein residues are near the ligand). We’ve made our baseline code available and hope it will be useful to the community as a comparison point."
+    },
+    {
+     "id": "P113",
+     "sourceId": "S19",
+     "order": 4,
+     "text": "This result does not diminish the usefulness of AlphaFold 3, particularly in its ability to operate with vastly less input information than traditional docking approaches that make use of experimental receptor structures. However, it suggests that in the short term, models like AlphaFold 3 may be used as a tool that complements other docking approaches, rather than wholesale replacing them. We’ll end with some more thoughts on the implications of AF3 for drug discovery — but first, let’s get into the weeds.\n\n### The Posebusters benchmark and reported results\n\nThe docking dataset and baselines used in the AlphaFold 3 analyses come from the [**PoseBusters**](https://arxiv.org/pdf/2308.05777) work of Butteschoen et al., which was curated from PDB submissions dated 2021 or later to assess the performance of ML-based docking methods.\n\nThe dataset was released along with a PoseBusters [**Python package**](https://posebusters.readthedocs."
+    }
+   ],
+   "foundBy": [
+    "search-2-00"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2024-06-07",
+   "relevanceScore": 0.9151352640093313
+  }
+ ],
+ "sentences": [
+  {
+   "text": "AlphaFold 3 beats classical docking in the reported comparisons, with about 81% of PoseBusters V2 blind poses within 2 Å, but its success falls to 64.9% on a wider benchmark and to median ligand errors near 20 Å on ion-channel complexes.",
+   "passageIds": [
+    "P50",
+    "P44",
+    "P89"
+   ],
+   "section": 0,
+   "paragraph": 0
+  },
+  {
+   "text": "Across benchmarks, AlphaFold 3 places the ligand within 2 Å in about 65 to 81 percent of cases, against about 60% for AutoDock Vina when the binding site is supplied, as reported in a 2024 preprint.",
+   "passageIds": [
+    "P44",
+    "P50"
+   ],
+   "section": 0,
+   "paragraph": 1
+  },
+  {
+   "text": "Accuracy is lower for unseen ligands and for ion-channel complexes, and most of the sources are preprints or benchmarks, so the main limit is training-set overlap and ligand novelty.",
+   "passageIds": [
+    "P44",
+    "P46",
+    "P89",
+    "P15"
+   ],
+   "section": 0,
+   "paragraph": 1
+  },
+  {
+   "text": "FoldBench, Design and population: Benchmark preprint; 558 protein-ligand targets, 76 unseen-protein and 482 unseen-ligand",
+   "passageIds": [
+    "P43",
+    "P44"
+   ],
+   "section": 1,
+   "paragraph": 0
+  },
+  {
+   "text": "FoldBench, Intervention or comparison: AlphaFold 3 vs four other co-folding models; ligand success rate",
+   "passageIds": [
+    "P43"
+   ],
+   "section": 1,
+   "paragraph": 0
+  },
+  {
+   "text": "FoldBench, Primary result: AlphaFold 3 64.9% overall; 69.0% unseen protein; 64.3% unseen ligand",
+   "passageIds": [
+    "P44"
+   ],
+   "section": 1,
+   "paragraph": 0
+  },
+  {
+   "text": "FoldBench, Key secondary result: Surpasses runner-up Boltz-1 by nearly 10 points overall",
+   "passageIds": [
+    "P44"
+   ],
+   "section": 1,
+   "paragraph": 0
+  },
+  {
+   "text": "Nav/Cav/Kv co-folding benchmark (Zhu and Rahman, 2026), Design and population: Benchmark; 22 Nav and Cav complexes completed by all three methods; 301 jobs",
+   "passageIds": [
+    "P89"
+   ],
+   "section": 1,
+   "paragraph": 1
+  },
+  {
+   "text": "Nav/Cav/Kv co-folding benchmark (Zhu and Rahman, 2026), Intervention or comparison: AlphaFold 3 vs Boltz-2 vs Protenix-v2, blind top-ranked pose",
+   "passageIds": [
+    "P89"
+   ],
+   "section": 1,
+   "paragraph": 1
+  },
+  {
+   "text": "Nav/Cav/Kv co-folding benchmark (Zhu and Rahman, 2026), Primary result: Median top-ranked ligand heavy-atom RMSD: AlphaFold 3 19.85 Å; Boltz-2 22.12 Å; Protenix-v2 20.25 Å",
+   "passageIds": [
+    "P89"
+   ],
+   "section": 1,
+   "paragraph": 1
+  },
+  {
+   "text": "Nav/Cav/Kv co-folding benchmark (Zhu and Rahman, 2026), Key secondary result: Best-of-25 pose within 5 Å in only two, three and three systems; same-pocket recovery below 50%",
+   "passageIds": [
+    "P90"
+   ],
+   "section": 1,
+   "paragraph": 1
+  },
+  {
+   "text": "Cross-docking and redocking benchmark (2026), Design and population: Benchmark; 69 GSK-3β complexes, plus AChE and BACE1 sets",
+   "passageIds": [
+    "P13",
+    "P15"
+   ],
+   "section": 1,
+   "paragraph": 2
+  },
+  {
+   "text": "Cross-docking and redocking benchmark (2026), Intervention or comparison: AlphaFold 3 vs GNINA 1.3 rigid cross-docking; best-pose RMSD above 2 Å",
+   "passageIds": [
+    "P13"
+   ],
+   "section": 1,
+   "paragraph": 2
+  },
+  {
+   "text": "Cross-docking and redocking benchmark (2026), Primary result: GSK-3β best-pose HA-RMSD failure: AlphaFold 3 7.2%; GNINA 1.3 rigid cross-docking 95.23%",
+   "passageIds": [
+    "P13"
+   ],
+   "section": 1,
+   "paragraph": 2
+  },
+  {
+   "text": "Cross-docking and redocking benchmark (2026), Key secondary result: AChE best-pose failure about 50% for AlphaFold 3 and Boltz-2",
+   "passageIds": [
+    "P16"
+   ],
+   "section": 1,
+   "paragraph": 2
+  },
+  {
+   "text": "A 2025 FoldBench preprint, not peer reviewed, reports 64.9% for AlphaFold 3 across its full set, and a 2024 preprint cites about 81% blind-docking success on PoseBusters V2 against 38% for DiffDock.",
+   "passageIds": [
+    "P44",
+    "P50"
+   ],
+   "section": 2,
+   "paragraph": 0
+  },
+  {
+   "text": "A 2025 arXiv preprint describes AlphaFold 3 as succeeding for roughly three-quarters of PoseBusters cases, and a 2026 review reports 76.4% protein-ligand docking accuracy, a 1.8-fold improvement, and 50% greater accuracy than physics-based methods.",
+   "passageIds": [
+    "P55",
+    "P42"
+   ],
+   "section": 2,
+   "paragraph": 0
+  },
+  {
+   "text": "Chai-1 reaches 77% success on PoseBusters against 76% for AlphaFold 3, so open co-folding models perform close to it.",
+   "passageIds": [
+    "P56"
+   ],
+   "section": 2,
+   "paragraph": 0
+  },
+  {
+   "text": "With the binding site given, AutoDock Vina reaches about 60% and AlphaFold 3 over 93%, as a 2024 preprint reports from other work.",
+   "passageIds": [
+    "P50"
+   ],
+   "section": 2,
+   "paragraph": 1
+  },
+  {
+   "text": "A 2026 review says AlphaFold 2, not AlphaFold 3, has ligand-pose accuracy comparable to traditional docking.",
+   "passageIds": [
+    "P41"
+   ],
+   "section": 2,
+   "paragraph": 1
+  },
+  {
+   "text": "In FoldBench, accuracy for ligands falls as their similarity to the training set decreases, which the authors read as reliance on memorised binding modes.",
+   "passageIds": [
+    "P81",
+    "P46"
+   ],
+   "section": 2,
+   "paragraph": 2
+  },
+  {
+   "text": "A 2025 study on the same targets finds AlphaFold 3 reached 50% or more failures for AChE despite near-complete training coverage.",
+   "passageIds": [
+    "P16",
+    "P15"
+   ],
+   "section": 2,
+   "paragraph": 2
+  },
+  {
+   "text": "Success on unseen ligands is 64.3%, and on ion-channel complexes median top-ranked errors near 20 Å and same-pocket recovery below 50% leave the method unreliable as a stand-alone predictor.",
+   "passageIds": [
+    "P44",
+    "P89",
+    "P90"
+   ],
+   "section": 4,
+   "paragraph": 0
+  },
+  {
+   "text": "Ion-channel results rest on 22 complexes, and method-native confidence showed limited discrimination of pose accuracy.",
+   "passageIds": [
+    "P89",
+    "P90"
+   ],
+   "section": 4,
+   "paragraph": 0
+  },
+  {
+   "text": "The 65 to 81 percent figures are 2 Å success rates on drug-like benchmarks, while the ion-channel figures are median RMSD, so they do not measure the same thing.",
+   "passageIds": [
+    "P44",
+    "P50",
+    "P89"
+   ],
+   "section": 4,
+   "paragraph": 1
+  },
+  {
+   "text": "Target class, ligand novelty, the sampling budget and the metric differ across these studies, so the high figures may not carry over to membrane proteins.",
+   "passageIds": [
+    "P89",
+    "P90",
+    "P46"
+   ],
+   "section": 4,
+   "paragraph": 1
+  },
+  {
+   "text": "AlphaFold 3 was trained on PDB entries up to September 30, 2021, covering most benchmark complexes, so benchmark success may partly reflect memorisation.",
+   "passageIds": [
+    "P15",
+    "P14"
+   ],
+   "section": 4,
+   "paragraph": 2
+  }
+ ],
+ "headings": [
+  "",
+  "Key studies",
+  "The evidence",
+  "Safety",
+  "What the evidence does not establish"
+ ],
+ "from": "C:\\rescue\\solo lebvel\\fiels\\valyu\\app\\packages\\research\\experiments\\runs\\e10\\2026-12-12T02-00-45-Q9-A-r2",
+ "promptHashes": {
+  "planner": "36e402d38d3f",
+  "plannerStudies": "85191645b0ff",
+  "plannerStudyTitles": "a6ac7aa2d664",
+  "gap": "3584440018f1",
+  "studyTitles": "6c7e8a0a7470",
+  "writer": "f2c9cb961732"
+ }
+}

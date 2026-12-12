@@ -1,0 +1,5 @@
+Q10-A-r1: 2 writer call(s), 28 sentences, numbers not found 3, 8160 chars | $0.0216 | 105 s
+Q2-A-r1: FAILED ProviderFailure: model truncated (HTTP 200 max_tokens) after 1 attempt(s)
+Q4-A-r1: 2 writer call(s), 59 sentences, numbers not found 3, 13518 chars | $0.0270 | 144 s
+Q5-A-r1: 2 writer call(s), 35 sentences, numbers not found 4, 9648 chars | $0.0105 | 140 s
+Q7-A-r1: 2 writer call(s), 50 sentences, numbers not found 0, 15611 chars | $0.0299 | 163 s

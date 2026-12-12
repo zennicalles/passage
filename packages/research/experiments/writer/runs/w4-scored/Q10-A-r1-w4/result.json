@@ -1,0 +1,1938 @@
+{
+ "outcome": "complete",
+ "report": {
+  "markdown": "**Global first-dose measles coverage has barely moved since 2019: it fell to 81% in 2020, was 84% in 2024 and 84% again in 2025, still below the 95% two-dose threshold, while measles cases rose [P20](https://www.cdc.gov/mmwr/volumes/73/wr/mm7345a4.htm), [P65](https://www.who.int/news/item/28-11-2025-measles-deaths-down-88--since-2000--but-cases-surge), [P69](https://publichealth.jhu.edu/ivac/2026/latest-global-immunization-coverage-estimates-illustrate-gaps-in-vaccine-access), [P60](https://www.paho.org/en/news/28-11-2025-measles-deaths-down-88-2000-cases-surge).**\n\nWHO-UNICEF estimates put global first-dose coverage at about 85% over 2015 to 2019, 81% in 2020, 83% in 2022 and 84% in 2024 and 2025; second-dose coverage was 76% in 2024 and 77% in 2025 [P2](https://link.springer.com/article/10.1186/s12916-020-01843-z), [P20](https://www.cdc.gov/mmwr/volumes/73/wr/mm7345a4.htm), [P21](https://www.cdc.gov/mmwr/volumes/73/wr/mm7345a4.htm), [P65](https://www.who.int/news/item/28-11-2025-measles-deaths-down-88--since-2000--but-cases-surge), [P69](https://publichealth.jhu.edu/ivac/2026/latest-global-immunization-coverage-estimates-illustrate-gaps-in-vaccine-access). The size of the change since 2019 depends on the baseline and the estimate used, and the regional picture diverges sharply [P84](https://pubmed.ncbi.nlm.nih.gov/PMC10789037), [P61](https://www.paho.org/en/news/28-11-2025-measles-deaths-down-88-2000-cases-surge), [P64](https://www.who.int/news/item/28-11-2025-measles-deaths-down-88--since-2000--but-cases-surge).\n\n## Key studies\n\n| Study | Design and population | Intervention or comparison | Primary result | Key secondary result |\n| --- | --- | --- | --- | --- |\n| Progress Toward Measles Elimination, Worldwide 2000–2023 (CDC MMWR) | Descriptive report on WHO-UNICEF coverage and surveillance; children worldwide, 2000–2023 [P18](https://www.cdc.gov/mmwr/volumes/73/wr/mm7345a4.htm), [P20](https://www.cdc.gov/mmwr/volumes/73/wr/mm7345a4.htm) | Not applicable: trend in MCV1 coverage and measles cases [P20](https://www.cdc.gov/mmwr/volumes/73/wr/mm7345a4.htm), [P21](https://www.cdc.gov/mmwr/volumes/73/wr/mm7345a4.htm) | MCV1 81% in 2020, 83% in 2022, unchanged in 2023; estimated cases up 20%, 8,645,000 to 10,341,000 [P20](https://www.cdc.gov/mmwr/volumes/73/wr/mm7345a4.htm), [P21](https://www.cdc.gov/mmwr/volumes/73/wr/mm7345a4.htm) | Estimated measles deaths fell 8%, from 116,800 in 2022 to 107,500 in 2023 [P21](https://www.cdc.gov/mmwr/volumes/73/wr/mm7345a4.htm) |\n| Mwale analysis of the WUENIC 2024 revision | Descriptive and clustering analysis; 137 LMICs, 2019–2024 [P15](https://www.sciencedirect.com/science/article/abs/pii/S0264410X26001064) | Fragile versus non-fragile LMIC states [P15](https://www.sciencedirect.com/science/article/abs/pii/S0264410X26001064) | 2024 mean MCV1 79.2% (95% CI 76.8–81.6); fragile 68.5% vs non-fragile 87.4% [P15](https://www.sciencedirect.com/science/article/abs/pii/S0264410X26001064) | MCV2 gap −26.9 percentage points; 15.6 million children unvaccinated for MCV1 in 2024 [P15](https://www.sciencedirect.com/science/article/abs/pii/S0264410X26001064) |\n| Modelling study of 2020 routine immunisation disruption | Modelling study; global and regional routine immunisation, 2020 [P78](https://pubmed.ncbi.nlm.nih.gov/PMC8285122) | Modelled 2020 coverage vs expected levels [P78](https://pubmed.ncbi.nlm.nih.gov/PMC8285122), [P79](https://pubmed.ncbi.nlm.nih.gov/PMC8285122) | Global MCV1 fell to 78.9% in 2020, levels not seen since 2006 [P78](https://pubmed.ncbi.nlm.nih.gov/PMC8285122) | 8.9 million children still missing MCV1 doses at end of 2020 [P78](https://pubmed.ncbi.nlm.nih.gov/PMC8285122) |\n| WUENIC 2024 estimates as reported by WHO | National coverage estimates reported in a WHO news release; global, 2024 [P65](https://www.who.int/news/item/28-11-2025-measles-deaths-down-88--since-2000--but-cases-surge) | Not applicable: first and second dose coverage [P65](https://www.who.int/news/item/28-11-2025-measles-deaths-down-88--since-2000--but-cases-surge) | 84% of children received MCV1 and 76% received the second dose in 2024 [P65](https://www.who.int/news/item/28-11-2025-measles-deaths-down-88--since-2000--but-cases-surge) | More than 30 million children under-protected against measles in 2024 [P65](https://www.who.int/news/item/28-11-2025-measles-deaths-down-88--since-2000--but-cases-surge) |\n\n## The evidence\n\n### Overall trend\n\nGlobal first-dose coverage was stable at about 85% from 2015 to 2019 and had stagnated at 84% to 86% since 2010 [P2](https://link.springer.com/article/10.1186/s12916-020-01843-z), [P29](https://pubmed.ncbi.nlm.nih.gov/PMC11079172). Coverage then dipped during the pandemic, to 81% in CDC-reported WHO-UNICEF data and 78.9% in a modelling study, and recovered only to 83% by 2022 [P20](https://www.cdc.gov/mmwr/volumes/73/wr/mm7345a4.htm), [P78](https://pubmed.ncbi.nlm.nih.gov/PMC8285122), [P21](https://www.cdc.gov/mmwr/volumes/73/wr/mm7345a4.htm). Second-dose coverage rose from 17% in 2000 to 76% in 2024, but it remains well below first-dose coverage and below the 95% needed [P52](https://www.thelancet.com/journals/lanmic/article/PIIS2666-5247%2826%2900002-9/fulltext), [P65](https://www.who.int/news/item/28-11-2025-measles-deaths-down-88--since-2000--but-cases-surge).\n\n### Regional divergence\n\nThe Americas recovered to 88% first-dose coverage in 2024, above the global 84%, and the Americas and South-East Asia fully recovered from pandemic disruption, while the Western Pacific remains furthest below its 2019 baseline [P61](https://www.paho.org/en/news/28-11-2025-measles-deaths-down-88-2000-cases-surge), [P72](https://publichealth.jhu.edu/ivac/2026/latest-global-immunization-coverage-estimates-illustrate-gaps-in-vaccine-access). Measles cases in 2024 rose 86% in the Eastern Mediterranean and 47% in the European Region against 2019, while African cases fell 40%, partly due to increasing coverage [P64](https://www.who.int/news/item/28-11-2025-measles-deaths-down-88--since-2000--but-cases-surge).\n\n### Population and design\n\nLow- and middle-income estimates are lower than the global figure: fragile states averaged 68.5% against 87.4% in non-fragile states in 2024 [P15](https://www.sciencedirect.com/science/article/abs/pii/S0264410X26001064). A 2026 umbrella review of 12 reviews and 79 LMICs found 2024 mean MCV1 at 79.2%, with only 17 countries (21.5%) reaching 95% [P56](https://pubmed.ncbi.nlm.nih.gov/41862080/).\n\n## What the evidence does not establish\n\n### 2019 baseline\n\nSources differ on the 2019 starting point: about 85% for 2015 to 2019 in one article, and 86% for 2019 in another that cites WHO figures, so the size of the change since 2019 depends on which is used [P2](https://link.springer.com/article/10.1186/s12916-020-01843-z), [P84](https://pubmed.ncbi.nlm.nih.gov/PMC10789037).\n\n### The 2020 dip\n\nThe 2020 figure of 81% comes from WHO-UNICEF-based reporting, while the 78.9% figure is a modelled estimate of disruption built on different assumptions, so the depth of the fall is uncertain [P20](https://www.cdc.gov/mmwr/volumes/73/wr/mm7345a4.htm), [P78](https://pubmed.ncbi.nlm.nih.gov/PMC8285122).\n\n### Second dose and recent years\n\nSecond-dose data are thinner: 76% in 2024 and 77% in 2025, with the 2025 figures reported through news summaries of WUENIC data rather than the estimates themselves [P65](https://www.who.int/news/item/28-11-2025-measles-deaths-down-88--since-2000--but-cases-surge), [P69](https://publichealth.jhu.edu/ivac/2026/latest-global-immunization-coverage-estimates-illustrate-gaps-in-vaccine-access), [P68](https://publichealth.jhu.edu/ivac/2026/latest-global-immunization-coverage-estimates-illustrate-gaps-in-vaccine-access). Post-2024 coverage rests on a single year of estimates, so no trend beyond 2025 can be judged [P68](https://publichealth.jhu.edu/ivac/2026/latest-global-immunization-coverage-estimates-illustrate-gaps-in-vaccine-access).\n\n*Searched on 12 December 2026: 6 searches of the web, PubMed and ClinicalTrials.gov. The newest source cited is from June 2026, also the newest found.*\n\n## Sources\n\n1. [Progress Toward Measles Elimination — Worldwide, 2000–2023](https://www.cdc.gov/mmwr/volumes/73/wr/mm7345a4.htm). cdc.gov. Cited as P18, P20, P21.\n2. [Measles deaths down 88% since 2000, but cases surge](https://www.who.int/news/item/28-11-2025-measles-deaths-down-88--since-2000--but-cases-surge). who.int. Cited as P64, P65.\n3. [Latest Global Immunization Coverage Estimates Illustrate Gaps in Vaccine Access](https://publichealth.jhu.edu/ivac/2026/latest-global-immunization-coverage-estimates-illustrate-gaps-in-vaccine-access). publichealth.jhu.edu. Cited as P68, P69, P72.\n4. [Measles deaths down 88% since 2000, but cases surge - PAHO/WHO](https://www.paho.org/en/news/28-11-2025-measles-deaths-down-88-2000-cases-surge). paho.org. Cited as P60, P61.\n5. [Vaccination strategies for measles control and elimination: time to strengthen local initiatives](https://link.springer.com/article/10.1186/s12916-020-01843-z). link.springer.com. Cited as P2.\n6. [Effect of Covid pandemic on immunization status of children in tertiary care Hospital of North India: reason for partial and non-immunization a cross-sectional study](https://pubmed.ncbi.nlm.nih.gov/PMC10789037). PubMed, 2024. Cited as P84.\n7. [Persistent measles immunization gaps in LMICs: Insights from the 2024 revision of the WHO/UNICEF estimates of National Immunization Coverage](https://www.sciencedirect.com/science/article/abs/pii/S0264410X26001064). sciencedirect.com. Cited as P15.\n8. [Estimating global and regional disruptions to routine childhood vaccine coverage during the COVID-19 pandemic in 2020: a modelling study](https://pubmed.ncbi.nlm.nih.gov/PMC8285122). PubMed, 2021. Cited as P78, P79.\n9. [Measles Vaccine Coverage and Disease Outbreaks: A Systematic Review of the Early Impact of COVID-19 in Low and Lower-Middle Income Countries Packham et al. Measles Vaccine Coverage and Outbreaks](https://pubmed.ncbi.nlm.nih.gov/PMC11079172). PubMed, 2024. Cited as P29.\n10. [Global resurgence in measles - The Lancet Microbe](https://www.thelancet.com/journals/lanmic/article/PIIS2666-5247%2826%2900002-9/fulltext). thelancet.com. Cited as P52.\n11. [Coverage, effectiveness, and sero-positivity of measles-containing vaccines in low- and lower middle-income countries: An umbrella review of systematic reviews and meta-analyses](https://pubmed.ncbi.nlm.nih.gov/41862080/). PubMed, 2026. Cited as P56.\n",
+  "citationCheck": {
+   "cited": 52,
+   "resolved": 52
+  },
+  "numbersNotFound": [
+   {
+    "sentence": "Global first-dose measles coverage has barely moved since 2019: it fell to 81% in 2020, was 84% in 2024 and 84% again in 2025, still below the 95% two-dose threshold, while measles cases rose.",
+    "sentenceIndex": 0,
+    "number": "2020",
+    "passageIds": [
+     "P20",
+     "P65",
+     "P69",
+     "P60"
+    ]
+   },
+   {
+    "sentence": "WHO-UNICEF estimates put global first-dose coverage at about 85% over 2015 to 2019, 81% in 2020, 83% in 2022 and 84% in 2024 and 2025; second-dose coverage was 76% in 2024 and 77% in 2025.",
+    "sentenceIndex": 1,
+    "number": "2020",
+    "passageIds": [
+     "P2",
+     "P20",
+     "P21",
+     "P65",
+     "P69"
+    ]
+   },
+   {
+    "sentence": "Progress Toward Measles Elimination, Worldwide 2000–2023 (CDC MMWR), Primary result: MCV1 81% in 2020, 83% in 2022, unchanged in 2023; estimated cases up 20%, 8,645,000 to 10,341,000",
+    "sentenceIndex": 5,
+    "number": "2020",
+    "passageIds": [
+     "P20",
+     "P21"
+    ]
+   },
+   {
+    "sentence": "Modelling study of 2020 routine immunisation disruption, Primary result: Global MCV1 fell to 78.9% in 2020, levels not seen since 2006",
+    "sentenceIndex": 13,
+    "number": "2006",
+    "passageIds": [
+     "P78"
+    ]
+   },
+   {
+    "sentence": "Post-2024 coverage rests on a single year of estimates, so no trend beyond 2025 can be judged.",
+    "sentenceIndex": 29,
+    "number": "2024",
+    "passageIds": [
+     "P68"
+    ]
+   }
+  ],
+  "asOf": {
+   "searchedAt": "2026-12-12T00:00:00.000Z",
+   "searches": 6,
+   "failedSearches": 0,
+   "datasets": [
+    "web",
+    "valyu/valyu-pubmed",
+    "valyu/valyu-clinical-trials"
+   ],
+   "newestEvidence": "2026-06-01"
+  }
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://link.springer.com/article/10.1186/s12916-020-01843-z",
+   "title": "Vaccination strategies for measles control and elimination: time to strengthen local initiatives | BMC Medicine | Springer Nature Link",
+   "links": [
+    {
+     "url": "https://link.springer.com/article/10.1186/s12916-020-01843-z",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://link.springer.com/article/10.1186/s12916-020-01843-z",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "link.springer.com",
+    "pageDate": "2021-01-05",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P1",
+     "sourceId": "S1",
+     "order": 0,
+     "text": "- [F. T. Cutts](#auth-F__T_-Cutts-Aff1)[1](#Aff1),\n- [M. J. Ferrari](#auth-M__J_-Ferrari-Aff2)[2](#Aff2),\n- [L. K. Krause](#auth-L__K_-Krause-Aff3)[3](#Aff3),\n- [A. J. Tatem](#auth-A__J_-Tatem-Aff4)[4](#Aff4) &\n- …\n- [J. F. Mosser](#auth-J__F_-Mosser-Aff5)[5](#Aff5)\n\nShow authors\n\n- 17k Accesses\n\n- 87 Citations\n\n- 25\nAltmetric\n\n- 2 Mentions\n\n- [Explore all metrics](https://link.springer.com/article/10.1186/s12916-020-01843-z/metrics)\n\n## Abstract\n\n### Background\n\nThrough a combination of strong routine immunization (RI), strategic supplemental immunization activities (SIA) and robust surveillance, numerous countries have been able to approach or achieve measles elimination. The fragility of these achievements has been shown, however, by the resurgence of measles since 2016."
+    },
+    {
+     "id": "P2",
+     "sourceId": "S1",
+     "order": 1,
+     "text": "We describe trends in routine measles vaccine coverage at national and district level, SIA performance and demographic changes in the three regions with the highest measles burden.\n\n### Findings\n\nWHO-UNICEF estimates of immunization coverage show that global coverage of the first dose of measles vaccine has stabilized at 85% from 2015 to 19. In 2000, 17 countries in the WHO African and Eastern Mediterranean regions had measles vaccine coverage below 50%, and although all increased coverage by 2019, at a median of 60%, it remained far below levels needed for elimination. Geospatial estimates show many low coverage districts across Africa and much of the Eastern Mediterranean and southeast Asian regions. A large proportion of children unvaccinated for MCV live in conflict-affected areas with remote rural areas and some urban areas also at risk."
+    },
+    {
+     "id": "P3",
+     "sourceId": "S1",
+     "order": 2,
+     "text": "Countries with low RI coverage use SIAs frequently, yet the ideal timing and target age range for SIAs vary within countries, and the impact of SIAs has often been mitigated by delays or disruptions. SIAs have not been sufficient to achieve or sustain measles elimination in the countries with weakest routine systems. Demographic changes also affect measles transmission, and their variation between and within countries should be incorporated into strategic planning.\n\n### Conclusions\n\nRebuilding services after the COVID-19 pandemic provides a need and an opportunity to increase community engagement in planning and monitoring services. A broader suite of interventions is needed beyond SIAs. Improved methods for tracking coverage at the individual and community level are needed together with enhanced surveillance."
+    },
+    {
+     "id": "P4",
+     "sourceId": "S1",
+     "order": 3,
+     "text": "Decision-making needs to be decentralized to develop locally-driven, sustainable strategies for measles control and elimination.\n\n[View this article's peer review reports](https://link.springer.com/article/10.1186/s12916-020-01843-z/peer-review)\n\n### Explore related subjects\n\nDiscover the latest articles, books and news in related subjects, suggested using machine learning.\n\n- [Immunological Surveillance](https://link.springer.com/subjects/immunological-surveillance)\n\n- [Measles virus](https://link.springer.com/subjects/measles-virus)\n\n- [Immunization](https://link.springer.com/subjects/immunization)\n\n- [Inactivated vaccines](https://link.springer.com/subjects/inactivated-vaccines)\n\n- [Global Health](https://link.springer.com/subjects/global-health)\n\n- [Vaccines](https://link.springer.com/subjects/vaccines)"
+    },
+    {
+     "id": "P5",
+     "sourceId": "S1",
+     "order": 4,
+     "text": "- [Mathematical Modeling of Infectious Disease Dynamics](https://link.springer.com/subjects/mathematical-modeling-of-infectious-disease-dynamics)\n\n## Background\n\nThe measles vaccine has prevented more child deaths than any other vaccine in use today. In 1994, building upon the momentum created by expanded routine immunization (RI) coverage and progress towards polio elimination, the region of the Americas established a goal to eliminate measles."
+    }
+   ],
+   "foundBy": [
+    "search-1-00"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2021-01-05",
+   "relevanceScore": 0.835227108416431
+  },
+  {
+   "id": "S2",
+   "url": "https://stacks.cdc.gov/view/cdc/100088/cdc_100088_DS4.xml",
+   "title": "Immunization Activities",
+   "links": [
+    {
+     "url": "https://stacks.cdc.gov/view/cdc/100088/cdc_100088_DS4.xml",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://stacks.cdc.gov/view/cdc/100088/cdc_100088_DS4.xml",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "stacks.cdc.gov",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P6",
+     "sourceId": "S2",
+     "order": 0,
+     "text": "{\n\"@attributes\": {\n\"article-type\": \"research-article\"\n},\n\"front\": {\n\"journal-meta\": {\n\"journal-id\": [\n\"MMWR Morb Mortal Wkly Rep\",\n\"MMWR Morb Mortal Wkly Rep\",\n\"WR\"\n],\n\"journal-title-group\": {\n\"journal-title\": \"Morbidity and Mortality Weekly Report\"\n},\n\"issn\": [\n\"0149-2195\",\n\"1545-861X\"\n],\n\"publisher\": {\n\"publisher-name\": \"Centers for Disease Control and Prevention\"\n}\n},\n\"article-meta\": {\n\"article-id\": [\n\"32298253\",\n\"7755054\",\n\"mm6915a2\",\n\"10.15585/mmwr.mm6915a2\"\n],\n\"article-categories\": {\n\"subj-group\": {\n\"@attributes\": {\n\"subj-group-type\": \"heading\"\n},\n\"subject\": \"Full Report\"\n}\n},\n\"title-group\": {\n\"article-title\": \"Progress Toward Measles Elimination — Eastern Mediterranean Region, 2013–2019\"\n},\n\"contrib-group\": {\n\"contrib\": [\n{\n\"@attributes\": {\n\"contrib-type\": \"author\",\n\"corresp\": \"yes\"\n},\n\"name\": {\n\"surname\": \"Goodson\",\n\"given-names\": \"James L.\"\n},\n\"degrees\": \"MPH\",\n\"xref\": {\n\"@attributes\": {\n\"ref-type\": \"aff\",\n\"rid\": \"aff1\"\n},\n\"sup\": \"1\"\n}\n},\n{\n\"@attributes\": {\n\"contrib-type\": \"author\"\n},\n\"name\": {\n\"surname\": \"Teleb\",\n\"given-names\": \"Nadia\"\n},\n\"degrees\": [\n\"MD\",\n\"PhD\"\n],\n\"xref\": {\n\"@attributes\": {\n\"ref-type\": \"aff\",\n\"rid\": \"aff2\"\n},\n\"sup\": \"2\"\n}\n},\n{\n\"@attributes\": {\n\"contrib-type\": \"author\"\n},\n\"name\": {\n\"surname\": \"Ashmony\",\n\"given-names\": \"Hossam\"\n},\n\"xref\": {\n\"@attributes\": {\n\"ref-type\": \"aff\",\n\"rid\": \"aff2\"\n},\n\"sup\": \"2\"\n}\n},\n{\n\"@attributes\": {\n\"contrib-type\": \"author\"\n},\n\"name\": {\n\"surname\": \"Musa\",\n\"given-names\": \"Nasrin\"\n},\n\"degrees\": \"MD\",\n\"xref\":"
+    },
+    {
+     "id": "P7",
+     "sourceId": "S2",
+     "order": 1,
+     "text": "{\n\"@attributes\": {\n\"ref-type\": \"aff\",\n\"rid\": \"aff2\"\n},\n\"sup\": \"2\"\n}\n},\n{\n\"@attributes\": {\n\"contrib-type\": \"author\"\n},\n\"name\": {\n\"surname\": \"Ghoniem\",\n\"given-names\": \"Amany\"\n},\n\"degrees\": \"MMSc\",\n\"xref\": {\n\"@attributes\": {\n\"ref-type\": \"aff\",\n\"rid\": \"aff2\"\n},\n\"sup\": \"2\"\n}\n},\n{\n\"@attributes\": {\n\"contrib-type\": \"author\"\n},\n\"name\": {\n\"surname\": \"Hassan\",\n\"given-names\": \"Quamrul\"\n},\n\"degrees\": [\n\"MPhil\",\n\"MBBS\"\n],\n\"xref\": {\n\"@attributes\": {\n\"ref-type\": \"aff\",\n\"rid\": \"aff2\"\n},\n\"sup\": \"2\"\n}\n},\n{\n\"@attributes\": {\n\"contrib-type\": \"author\"\n},\n\"name\": {\n\"surname\": \"Waciqi\",\n\"given-names\": \"Abdul Shakoor\"\n},\n\"degrees\": [\n\"MD\",\n\"PhD\"\n],\n\"xref\": {\n\"@attributes\": { (truncated)"
+    }
+   ],
+   "foundBy": [
+    "search-1-00"
+   ],
+   "sourceType": "xml",
+   "relevanceScore": 0.8026818666344473
+  },
+  {
+   "id": "S3",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11679470/",
+   "title": "Progress of Measles and Rubella Surveillance in the Context of Measles Elimination in the WHO Eastern Mediterranean Region, 2019–2022",
+   "links": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11679470/",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11679470/",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "pmc.ncbi.nlm.nih.gov",
+    "pageDate": "2024-11-29",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P8",
+     "sourceId": "S3",
+     "order": 0,
+     "text": "Journal Information:\nID: Vaccines (Basel), vaccines\nTitle: Vaccines\nISSN: 2076-393X\nPublisher: MDPI\n\nTitle: Progress of Measles and Rubella Surveillance in the Context of Measles Elimination in the WHO Eastern Mediterranean Region, 2019–2022\n\nAuthors:\n- Muhammad Farid\n- Kamal Fahmy\n- Amany Ghoniem\n- Md Sharifuzzaman\n- Quamrul Hasan\n- Natasha Crowcroft\n- Patrick O’Connor\n- Giuseppe La Torre\n\nIn 2015, the 62nd session of the Regional Committee [RC] of the Eastern Mediterranean Region [EMR] endorsed the Eastern Mediterranean Vaccine Action Plan 2016-2020 (EMVAP) that included postponement of the measles elimination target to before 2020. However, the EMR does not have a regional rubella control or elimination goal. We reviewed the progress of measles and rubella surveillance in context of measles elimination in the Eastern Mediterranean Region during 2019-2022."
+    },
+    {
+     "id": "P9",
+     "sourceId": "S3",
+     "order": 1,
+     "text": "We compiled data on coverage, reported cases, surveillance indicators, incidence, and genotypes. We conducted an age-cohort analysis to estimate the size of the susceptible population using coverage and SIAs coverage data. We reviewed the dossiers of countries that applied to the Regional Verification Commission [RVC] for the verification of measles and rubella elimination. Between 2019 and 2022, the regional coverage of the vaccine against measles and rubella was stable at 83% for the first dose [MCV1] and increased from 75% to 78% for the second dose [MCV2] after a dip during COVID-19. In the EMRO, eighteen countries are using MR (measles-rubella) and/or measles-mumps-rubella (MMR) vaccines and four are using measles vaccines."
+    },
+    {
+     "id": "P10",
+     "sourceId": "S3",
+     "order": 2,
+     "text": "The reported regional measles incidence per 1,000,000 was 23.3 in 2019, decreased to 7.4 in 2020, and re-increased to 50 in 2022, with two main genotypes-D8 and B3-in circulation. Both genotypes are considered to be actively circulating in eighteen countries, with different circulating variants of each genotype. There were no genotyping data available from four countries. Measles and rubella surveillance indicators deteriorated in the region. The number of susceptible individuals exceeded one birth cohort in nine of the 22 countries. In 2019-2022, Bahrain, Egypt, Iran, and Oman were verified to have eliminated measles and rubella. While four countries eliminated measles and rubella and another five progressed toward measles and rubella elimination, however, immunity gaps and reported incidence increased in eleven countries."
+    },
+    {
+     "id": "P11",
+     "sourceId": "S3",
+     "order": 3,
+     "text": "Countries approaching elimination need to prepare verification dossiers, while others need to increase their routine coverage, conduct follow-up campaigns, and improve surveillance. Submission of progress reports to the RVC will measure progress toward the goal.\n\nKeywords:\nmeasles and rubella elimination in EMR, measles and rubella surveillance, disease surveillance, epidemiology, disease incidence, immunization coverage, WHO Eastern Mediterranean region and vaccine preventable disease\n\nPublication Dates:\n- epub: 29-11-2024\n- collection: 01-12-2024\n\n## 1. Research in Context\n\n### 1.1. What Is Already Known about This Topic?\n\nThe annual reported regional measles incidence increased from 33.5 per million population in 2013 to 91.2 in 2018, primarily because of large outbreaks in Pakistan, Somalia, and Yemen, before decreasing to 23.3 in 2019.\n\n### 1.2. What Is Added by This Report?"
+    },
+    {
+     "id": "P12",
+     "sourceId": "S3",
+     "order": 4,
+     "text": "In 2015, the member states of the Eastern Mediterranean Region adopted the postponement of the measles elimination goal, setting up a new timeline for measles elimination by the year 2020. Between 2019 to 2022, four countries were verified for measles and rubella (MR) elimination, and another five have been progressing toward achieving MR elimination. Other countries had large immunity gaps for measles and rubella with surveillance deteriorating for various reasons, including the COVID-19 pandemic.\n\n### 1.3. What Are the Implications for Public Health Practice?\n\nCollaborative efforts are needed to mobilize resources to increase routine measles coverage,"
+    }
+   ],
+   "foundBy": [
+    "search-1-00"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2024-11-29",
+   "relevanceScore": 0.7926413063153428
+  },
+  {
+   "id": "S4",
+   "url": "https://www.sciencedirect.com/science/article/abs/pii/S0264410X26001064",
+   "title": "Persistent measles immunization gaps in LMICs: Insights from the 2024 revision of the WHO/UNICEF estimates of National Immunization Coverage - ScienceDirect",
+   "links": [
+    {
+     "url": "https://www.sciencedirect.com/science/article/abs/pii/S0264410X26001064",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://www.sciencedirect.com/science/article/abs/pii/S0264410X26001064",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "sciencedirect.com",
+    "pageDate": "2026-01-31",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P13",
+     "sourceId": "S4",
+     "order": 0,
+     "text": "[![Vaccine](https://ars.els-cdn.com/content/image/1-s2.0-S0264410X26X20011-cov200h.gif)](https://www.sciencedirect.com/journal/vaccine/vol/75/suppl/C)\n\n## [Vaccine](https://www.sciencedirect.com/journal/vaccine)\n\nDate: 7 March 2026Article: 128298Volume: [Volume 75](https://www.sciencedirect.com/journal/vaccine/vol/75/suppl/C)View accessibility information\n\n## Published by: Elsevier\n\n### Published by\n\n[![Elsevier](https://www.sciencedirect.com/us-east-1/prod/7a8542ec6bd156b19dd334e1845c8f58c10ead30/image/elsevier-non-solus.svg)](https://www.sciencedirect.com/journal/vaccine)\n\nShow more\n\nResearch article[Get rights and content](https://s100.copyright.com/AppDispatchServlet?publisherName=ELS&contentID=S0264410X26001064&orderBeanReset=true)\n\n# Persistent measles immunization gaps in LMICs: Insights from the 2024 revision of the WHO/UNICEF estimates of National Immunization Coverage"
+    },
+    {
+     "id": "P14",
+     "sourceId": "S4",
+     "order": 1,
+     "text": "Author links open overlay panelMoses MwaleShow more\n\nCiteAdd to MendeleyShare[10.1016/j.vaccine.2026.128298](https://doi.org/10.1016/j.vaccine.2026.128298)[Access through **your organization**](https://www.sciencedirect.com/user/institution/login?targetUrl=%2Fscience%2Farticle%2Fpii%2FS0264410X26001064)[Purchase PDF](https://www.sciencedirect.com/getaccess/pii/S0264410X26001064/purchase)[Patient Access](https://www.elsevier.com/open-science/science-and-society/access-for-healthcare-and-patients)More actions\n\n## Abstract\n\n### Background\n\nMeasles remains a leading vaccine-preventable killer in low- and middle-income countries (LMICs). Using the WHO/UNICEF Estimates of National Immunization Coverage (WUENIC) 2024 revisions, this article assesses measles-containing vaccine first-dose (MCV1) and second-dose (MCV2) coverage trends, inequities, and priority groups for targeted action."
+    },
+    {
+     "id": "P15",
+     "sourceId": "S4",
+     "order": 2,
+     "text": "### Methods\n\nData from 2019 to 2024 for 137 LMICs were analysed using descriptive statistics; Welch's *t*-tests and Wilcoxon rank-sum tests to compare fragile versus non-fragile states; Gini coefficients for inequality; k-means clustering (k = 4) on coverage, MCV1-to-MCV2 dropout, change, unvaccinated counts, and fragility; and bounded linear models to project MCV1 to 2030.\n\n### Results\n\nIn 2024, mean MCV1 coverage was 79.2% (95% CI: 76.8–81.6)—below the 95% threshold—with fragile LMICs at 68.5% versus 87.4% in non-fragile LMICs (difference − 18.1 percentage points; *p* < 0.001). MCV2 gaps were larger (−26.9 percentage points; p < 0.001). DTP1-based zero-dose prevalence was 20.8%, with 15.6 million children unvaccinated for MCV1 and 22.4 million for MCV2; West and Central Africa accounted for 7.2 million MCV1-unvaccinated (46.2%). Inequality rose (Gini 0.22 → 0.25, 2019–2024)."
+    },
+    {
+     "id": "P16",
+     "sourceId": "S4",
+     "order": 3,
+     "text": "Projections indicate MCV1 of 84.2% by 2030, with fragile LMICs off-track. Clustering identified four profiles: (1) very low coverage, high dropout, high fragility (22 countries); (2) high coverage, low dropout (44); (3) low coverage, severe dropout (31); and (4) low coverage, moderate dropout (40), each implying distinct priorities (conflict-adapted SIAs; sustaining gains; follow-up campaigns; expanding first-dose access).\n\n### Conclusions\n\nPersistent and widening measles immunization gaps—especially in fragile settings—threaten IA2030's 90% coverage targets. Pairing the 2024 WUENIC revision with fragility-sensitive clustering and bounded projections provides a practical framework to prioritize equity-focused funding and operational strategies where need is greatest.\n\n## Keywords\n\nMeasles; Immunization coverage; LMICs; WUENIC; Equity; Immunization agenda 2030; Zero-dose; Fragility"
+    },
+    {
+     "id": "P17",
+     "sourceId": "S4",
+     "order": 4,
+     "text": "## Introduction\n\nMeasles remains a highly contagious viral disease and a leading cause of vaccine-preventable childhood mortality, particularly in low- and middle-income countries (LMICs) where fragile health infrastructure and socioeconomic barriers compound outbreak risks [1]."
+    }
+   ],
+   "foundBy": [
+    "search-1-00",
+    "search-1-03"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2026-01-31",
+   "relevanceScore": 0.7868874296048668
+  },
+  {
+   "id": "S5",
+   "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7345a4.htm",
+   "title": "Progress Toward Measles Elimination — Worldwide, 2000–2023 | MMWR",
+   "links": [
+    {
+     "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7345a4.htm",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7345a4.htm",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "cdc.gov",
+    "pageDate": "2024-11-14",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P18",
+     "sourceId": "S5",
+     "order": 0,
+     "text": "# Progress Toward Measles Elimination — Worldwide, 2000–2023\n\n*Weekly* / November 14, 2024 / 73(45);1036–1042\n\n[Print](#print) [](#collapse_115033673639bcf074a) Related Pages\n\nAnna A. Minta, MD1; Matt Ferrari, PhD2; Sebastien Antoni, MPH1; Brian Lambert2; Takudzwa S. Sayi, PhD3; Christopher H. Hsu, MD, PhD3; Claudia Steulet, MPH1; Marta Gacic-Dobo, MSc1; Paul A. Rota, PhD4; Mick N. Mulders, PhD1; Alice Wimmer, MD1; Anindya Sekhar Bose, MD1; Patrick O’Connor, MD1; Natasha S. Crowcroft, MD1 ([View author affiliations](#contribAff))\n\n[View suggested citation](#suggestedcitation)\n\n### **Summary**\n\n**What is already known about this topic?**\n\nMeasles vaccination is effective at preventing measles, a highly contagious disease that can cause severe complications and death and requires high population immunity to interrupt transmission.\n\n**What is added by this report?**"
+    },
+    {
+     "id": "P19",
+     "sourceId": "S5",
+     "order": 1,
+     "text": "During 2000–2023, measles vaccination saved an estimated 60 million lives. From 2022 to 2023, coverage with the first dose of measles-containing vaccine (MCV) remained at 83%, estimated measles cases increased 20%, and the number of countries affected by large or disruptive outbreaks increased from 36 to 57. Coverage was lower and measles incidence was higher in low-income countries and countries with fragile, conflict-affected, and vulnerable settings.\n\n**What are the implications for public health practice?**\n\nProgress toward eliminating measles will require strengthened surveillance and urgent and targeted improvements in coverage to reach all children with 2 MCV doses.\n\nArticle Metrics\n\n##### Altmetric:\n\n[**Figure**](#F1_down)\n\n**Tables**\n\n[Table 1](#T1_down)\n\n[Table 2](#T2_down)\n\nRelated Materials"
+    },
+    {
+     "id": "P20",
+     "sourceId": "S5",
+     "order": 2,
+     "text": "- [Article PDF](https://www.cdc.gov/mmwr/volumes/73/wr/pdfs/mm7345a4-H.pdf)\n- [Full Issue PDF](https://www.cdc.gov/mmwr/volumes/73/wr/pdfs/mm7345-H.pdf)\n\n## []()Abstract\n\nMeasles vaccination effectively prevents measles, a highly contagious disease that can cause severe complications and death and requires high population immunity to interrupt transmission. This report describes measles elimination progress during 2000–2023. During 2000–2023, an estimated 60.3 million measles deaths were averted by vaccination. However, despite commitment from all six World Health Organization regions to eliminate measles, no region has successfully achieved and maintained measles elimination as of the end of 2023. During the COVID-19 pandemic, estimated global coverage with the first dose of measles-containing vaccine (MCV1) declined to 81%, the lowest level since 2008."
+    },
+    {
+     "id": "P21",
+     "sourceId": "S5",
+     "order": 3,
+     "text": "MCV1 coverage improved to 83% in 2022 but was unchanged in 2023. From 2022 to 2023, estimated measles cases increased 20% worldwide, from 8,645,000 to 10,341,000; the number of countries experiencing large or disruptive outbreaks increased from 36 to 57. Estimated measles deaths decreased 8%, from 116,800 in 2022 to 107,500 in 2023, primarily because an increased number of cases occurred in countries with lower risk for death. The stagnation in MCV1 coverage means millions of children remain unprotected, leading to increases in cases and outbreaks. Coverage with measles-containing vaccine (MCV) is lower, and measles incidence is higher, in low-income countries and countries experiencing fragile, conflict-affected, and vulnerable settings, which exacerbate inequities."
+    },
+    {
+     "id": "P22",
+     "sourceId": "S5",
+     "order": 4,
+     "text": "Urgent and targeted efforts are needed to ensure that all children receive 2 MCV doses and that surveillance is strengthened to hasten progress toward measles elimination.\n\nTop\n\n## []()Introduction\n\nMeasles is a highly contagious disease that can cause severe complications and death (*1*). Measles vaccination is highly effective at preventing measles and, during the past 50 years, has saved an estimated 94 million lives (*2*). Although all countries in the six World Health Organization (WHO) regions have committed to eliminating measles,* no region has both achieved and sustained measles elimination as of the end of 2023."
+    }
+   ],
+   "foundBy": [
+    "search-1-00"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2024-11-14",
+   "relevanceScore": 0.7594903390714577
+  },
+  {
+   "id": "S6",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC7908591",
+   "title": "The Impact of the COVID-19 Pandemic on Immunization Campaigns and Programs: A Systematic Review",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC7908591",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "ea005a93-406c-4c2a-acdf-52fae9df5395:PMC7908591:3",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Zohra S. Lassi",
+     "Rabia Naseem",
+     "Rehana A. Salam",
+     "Faareha Siddiqui",
+     "Jai K. Das"
+    ],
+    "citation": "Zohra S. Lassi et al. (2021). The Impact of the COVID-19 Pandemic on Immunization Campaigns and Programs: A Systematic Review.https://doi.org/10.3390/ijerph18030988",
+    "publicationDate": "2021-01-22",
+    "doi": "10.3390/ijerph18030988",
+    "pmid": "33499422",
+    "pmcid": "PMC7908591",
+    "citationCount": 256
+   },
+   "passages": [
+    {
+     "id": "P23",
+     "sourceId": "S6",
+     "order": 0,
+     "text": "#### Immunization Coverage\nA total of 12 studies analyzed the impact on immunization programs during COVID-19 [29,30,31,32,33,36,37,38,39,42,43,44]. Studies assessed immunization coverage during COVID-19 compared to the preceding years. The EPI-PHARE report from France contrasted the number of drugs delivered during the COVID-19 period (from 16 March to 10 May 2020) with the same weeks in 2018 and 2019. Over the course of the pandemic, vaccines delivered for infants fell by almost a quarter (−28.9%) and deliveries of MMR and human papilloma virus (HPV) vaccines dropped more than half (−50.8% and −78.1%, respectively) [44]. The Spanish Association of Pediatrics, similarly, recounted a decline in vaccination coverage ranging from 5% to 60%, in March 2020 compared to the monthly average for the period of January 2019 to February 2020 [38]."
+    },
+    {
+     "id": "P24",
+     "sourceId": "S6",
+     "order": 1,
+     "text": "In England, the observed change in vaccinations counts in 2020 compared to 2019 varied over the course of the COVID-19 outbreak [37]. A decline in doses administered during the first 17 weeks of 2020 compared to 2019 was observed for both MMR (3.7% lower, 95% Cl (−3.8 to −3.6)) and hexavalent (3.5% lower, 95% Cl (−3.7 to −3.4)) vaccines. The effect was largely felt the same weeks strict social distancing measures were implemented (Week 13, 20 March 2020); following which MMR doses sharply decreased to a low point of −24.2% from 14.7% in week 12). Interestingly, the decline in doses of hexavalent vaccines did not accentuate with introduction of social distancing measures (week 13: −5.1%).\n\nStudies conducted in the USA outlined a substantial impact on immunization across the country ([ijerph-18-00988-t002]). Chanchalani et al. [32] and Santoli et al."
+    },
+    {
+     "id": "P25",
+     "sourceId": "S6",
+     "order": 2,
+     "text": "[39] highlighted a notable decline (approximately 75%) in vaccines ordered by doctors since January when the first person with COVID-19 was identified. Data analyzed for this subsection was provided by the vaccines for children (VFC) program provider order data. The steep decline in vaccination rates was notable for both non-influenza childhood (42%) and measles containing vaccine (50%). Consistent with reports of decreased vaccine counts across the country, data from state registries of Michigan and New York observed declines in vaccine doses to a similar degree; Michigan reported an approximately 18.5% drop during January-April 2020 [30] while the New York registry reported an almost 50% drop during COVID-19 (1 March to 27 June 2020), compared to the pre-COVID-19 era (years 2018-2019) [36]."
+    },
+    {
+     "id": "P26",
+     "sourceId": "S6",
+     "order": 3,
+     "text": "Comparable to other countries, the largest decrease in vaccine coverage corresponded to the increase in severity of COVID-19 and the growing strictness of the lockdown, with rates of vaccination coverage improving as the course of the pandemic lightened, this impact was not just limited to HICs. Similar impact was observed in a rural area of Sierra Leone [31]. A retrospective analysis of a health facility during 1 March-26 April 2020 compared to the same period last year (1 March-26 April 2019) reported that, despite the COVID-19 pandemic, the health care center continued to function and offer their services, but the center reported a decline in children visiting the clinic for vaccinations of 57%. In an observational study based in Karachi, Pakistan, Chandir et al. underscored the inequity in vaccination coverage [33]."
+    },
+    {
+     "id": "P27",
+     "sourceId": "S6",
+     "order": 4,
+     "text": "Data of a registry employed to track vaccination status was analyzed during baseline (4 Feb 2020, to 22 Mar 2020) and compared to the COVID-19 lockdown (23 Mar 2020 to 9 May 2020) and post COVID-19 lockdown (10 May 2020 to 6 Jun 2020) period. A geographic analysis illustrated considerable spatial heterogeneity. Slum and densely-packed squatter settlements-high-risk regions with historically low immunization coverage-were the worst affected. GAVI, the vaccine alliance, in their fortnightly situation report presented a similar picture across Pakistan [43]. With outreach sessions suspended, coverage dropped by more than 50% for all vaccines...."
+    }
+   ],
+   "foundBy": [
+    "search-1-01"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2021-01-22",
+   "authors": [
+    "Zohra S. Lassi",
+    "Rabia Naseem",
+    "Rehana A. Salam",
+    "Faareha Siddiqui",
+    "Jai K. Das"
+   ],
+   "doi": "10.3390/ijerph18030988",
+   "citation": "Zohra S. Lassi et al. (2021). The Impact of the COVID-19 Pandemic on Immunization Campaigns and Programs: A Systematic Review.https://doi.org/10.3390/ijerph18030988",
+   "citationCount": 256,
+   "abstract": "Title: The Impact of the COVID-19 Pandemic on Immunization Campaigns and Programs: A Systematic Review\n\nAuthors: ['Zohra S. Lassi' 'Rabia Naseem' 'Rehana A. Salam' 'Faareha Siddiqui'\n 'Jai K. Das']\n\nThe COVID-19 pandemic has had an impact on health service delivery, including immunization programs, and this review assesses the impact on vaccine coverage across the globe and identifies the potential underlying factors. A systematic search strategy was employed on PubMed, Embase, MedRxiv, BioRxiv, and WHO COVID-19 databases from December 2019 till 15 September 2020. Two review authors independently assessed studies for inclusion, assessed quality, and extracted the data (PROSPERO registration #CRD42020182363). A total of 17 observational studies were included. The findings suggest that there was a reduction in the vaccination coverage and decline in total number of vaccines administered, which led to children missing out on their vaccine doses. An approximately fourfold increase was also observed in polio cases in polio endemic countries. Factors contributing to low vaccine coverage included fear of being exposed to the virus at health care facilities, restriction on city-wide movements, shortage of workers, and diversion of resources from child health to address the pandemic. As the world re-strategizes for the post-2020 era, we should not let a crisis go to waste as they provide an opportunity to establish guidelines and allocate resources for future instances. High-quality supplementary immunization activities and catch-up programs need to be established to address gaps during the pandemic era.",
+   "relevanceScore": 0.9097964657566951
+  },
+  {
+   "id": "S7",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC11079172",
+   "title": "Measles Vaccine Coverage and Disease Outbreaks: A Systematic Review of the Early Impact of COVID-19 in Low and Lower-Middle Income Countries Packham et al. Measles Vaccine Coverage and Outbreaks",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC11079172",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "cd4152ef-6c9a-4e40-8b22-10d7c3f4c548:PMC11079172:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Alice Packham",
+     "Alice E. Taylor",
+     "Marie-Paule Karangwa",
+     "Emma Sherry",
+     "Claude Muvunyi",
+     "Christopher A. Green"
+    ],
+    "citation": "Alice Packham et al. (2024). Measles Vaccine Coverage and Disease Outbreaks: A Systematic Review of the Early Impact of COVID-19 in Low and Lower-Middle Income Countries Packham et al. Measles Vaccine Coverage and Outbreaks.https://doi.org/10.3389/ijph.2024.1606997",
+    "publicationDate": "2024-04-25",
+    "doi": "10.3389/ijph.2024.1606997",
+    "pmid": "38725903",
+    "pmcid": "PMC11079172",
+    "citationCount": 23
+   },
+   "passages": [
+    {
+     "id": "P28",
+     "sourceId": "S7",
+     "order": 0,
+     "text": "## Introduction\nMeasles paramyxovirus is a human-restricted viral pathogen without environmental or animal reservoirs. Infection and/or vaccination induces durable immune protection from developing severe disease and can restrict onward transmission. This supports the prospect of measles eradication through public health programmes of surveillance and vaccination, and the elimination of measles in at least five WHO regions as a major priority of the United Nations Children’s Fund (UNICEF) [1]. The WHO Immunization Agenda 2021-2030 defines the threshold of 95% measles vaccination coverage to achieve herd immunity, by using measles-containing vaccines (MCV) as part of the WHO’s expanded programme on immunisation (EPI) schedule for infants since 1974. The regimen was revised to include a second MCV dose from 2009 [2, 3]."
+    },
+    {
+     "id": "P29",
+     "sourceId": "S7",
+     "order": 1,
+     "text": "Immunity gaps to measles are often rapidly apparent due to the high infectivity of the virus with large and rapid disease outbreaks (the estimated basic reproduction number R₀ is 12-18).\n\nGlobal MCV coverage has stagnated since 2010 to between 84% and 86% of the population [4]. 2019 marked the highest number of measles-related deaths in nearly two decades, with endemic transmission re-established in multiple countries which had previously sustained measles elimination targets [5]. The most challenging outbreaks occur in resource-deprived settings producing serious ramifications, as recently highlighted in the Democratic Republic of the Congo. Here, reduced measles vaccination coverage during the 2018-2020 Ebola outbreak contributed to a measles disease outbreak resulting in approximately 7,000 measles-related deaths, compared to 2,243 deaths from Ebola [6]."
+    },
+    {
+     "id": "P30",
+     "sourceId": "S7",
+     "order": 2,
+     "text": "The COVID-19 pandemic further impaired sustained childhood immunisation coverage. WHO estimated that 22.7 million children missed routine immunizations in 2020, a 19.5% increase from 2019 [7]. UNICEF reported 67 million children were under-vaccinated or fully unvaccinated between 2019 and 2021, with a 5% decline in the number of children receiving their first dose of MCV (MCV1) [8]. In 2022, Cardoso Pinto et al published a systematic review demonstrating a median decline in routine paediatric vaccination of 10.8% during the early COVID-19 pandemic [9]. Vaccination coverage is disproportionately lower in lower-income countries. A 2021 worldwide vaccination report estimated that from 18.2 million unvaccinated children, 12.8 million (70%) lived in middle-income countries followed by five million (27%) in low-income countries (LICs) [10]."
+    },
+    {
+     "id": "P31",
+     "sourceId": "S7",
+     "order": 3,
+     "text": "The WHO described the current setting as a “perfect storm” for measles outbreaks [11]. Recovering measles vaccination coverage to pre-pandemic levels is a United Nations urgent global priority and key in meeting the third sustainable development goal (SDG3: ensure health lives and promote wellbeing for all at all ages) [12]. Expanding vaccination services to reach these children and reducing vaccine inequity is a strategic priority of the 2030 Immunisation Agenda [3] alongside strengthening capacities for responsiveness to outbreaks. This aims to support the Gavi strategy (5.0) for equitable vaccination coverage, with a 25% reduction in the number of zero-dose children by 2025 through reaching missed communities [13]. The extent to which COVID-19 has de-railed such targets remains to be seen."
+    },
+    {
+     "id": "P32",
+     "sourceId": "S7",
+     "order": 4,
+     "text": "Measles can be considered the “canary in the immunological coalmine” for all childhood immunisations [14] and is useful for looking at the scale and long-term implications of disrupted childhood vaccination coverage [15]. We present the following systematic review on the impact of the COVID-19 pandemic on MCV coverage and outbreaks in LICs and lower-middle-income countries (LMICs). To our knowledge, no such systematic review has been published previously. We aim to highlight the impacts of COVID-19 disruptions on global vaccine supply chains as well as the importance of building resilience to inevitable future pandemics and evolving"
+    }
+   ],
+   "foundBy": [
+    "search-1-01"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2024-04-25",
+   "authors": [
+    "Alice Packham",
+    "Alice E. Taylor",
+    "Marie-Paule Karangwa",
+    "Emma Sherry",
+    "Claude Muvunyi",
+    "Christopher A. Green"
+   ],
+   "doi": "10.3389/ijph.2024.1606997",
+   "citation": "Alice Packham et al. (2024). Measles Vaccine Coverage and Disease Outbreaks: A Systematic Review of the Early Impact of COVID-19 in Low and Lower-Middle Income Countries Packham et al. Measles Vaccine Coverage and Outbreaks.https://doi.org/10.3389/ijph.2024.1606997",
+   "citationCount": 23,
+   "abstract": "Title: Measles Vaccine Coverage and Disease Outbreaks: A Systematic Review of the Early Impact of COVID-19 in Low and Lower-Middle Income Countries Packham et al. Measles Vaccine Coverage and Outbreaks\n\nAuthors: ['Alice Packham' 'Alice E. Taylor' 'Marie-Paule Karangwa' 'Emma Sherry'\n 'Claude Muvunyi' 'Christopher A. Green']\n\n**Objectives:** We aimed to evaluate changes to measles-containing vaccine (MCV) provision and subsequent measles disease cases in low- and lower-middle income countries (LICs, LMICs) in relation to the COVID-19 pandemic.\n**Methods:** A systematic search was conducted of MEDLINE, OVID EMBASE and PubMed records. Primary quantitative and qualitative research studies published from January 2020 were included if they reported on COVID-19 impact on MCV provision and/or measles outbreak rates within LICs and LMICs.\n**Results:** 45 studies were included. The change in MCV1 vaccination coverage in national and international regions ranged −13% to +44.4% from pre-COVID time periods. In local regions, the median MCV1 and overall EPI rate changed by −23.3% and −28.5% respectively. Median MCV2 rate was disproportionally impacted in local areas during COVID-interruption time-periods (−48.2%) with ongoing disruption in early-recovery time-periods (−17.7%). 8.9% of studies reported on vaccination status of confirmed measles cases; from these, 71%-91% had received no MCV dose.\n**Conclusion:** MCV vaccination coverage experienced ongoing disruption during the recovery periods after initial COVID-19 disruption. Vaccination in local area datasets notably experienced longer-term disruption compared to nationally reported figures.",
+   "relevanceScore": 0.8688986482493141
+  },
+  {
+   "id": "S8",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC11511252",
+   "title": "Trends of Diphtheria–Tetanus–Pertussis and Measles Vaccine Coverage Preceding and during the COVID-19 Pandemic: An Analysis of the WHO European Region from 2000 to 2022",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC11511252",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "3adbf731-61f4-420d-8ee8-556e4a1670ee:PMC11511252:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Andrea Maugeri",
+     "Martina Barchitta",
+     "Giorgia Cappuccio",
+     "Giuliana Favara",
+     "Roberta Magnano San Lio",
+     "Antonella Agodi",
+     "Pedro Plans-Rubió"
+    ],
+    "citation": "Andrea Maugeri et al. (2024). Trends of Diphtheria–Tetanus–Pertussis and Measles Vaccine Coverage Preceding and during the COVID-19 Pandemic: An Analysis of the WHO European Region from 2000 to 2022.https://doi.org/10.3390/vaccines12101145",
+    "publicationDate": "2024-10-06",
+    "doi": "10.3390/vaccines12101145",
+    "pmid": "39460312",
+    "pmcid": "PMC11511252",
+    "citationCount": 6
+   },
+   "passages": [
+    {
+     "id": "P33",
+     "sourceId": "S8",
+     "order": 0,
+     "text": "## 1. Introduction\nThe consequences of the COVID-19 pandemic have been profound, leading to direct losses of millions of lives due to the virus. The resulting global impact in terms of morbidity, mortality, and societal disruption prompted governments worldwide to implement drastic measures such as population-wide lockdowns, border closures, the suspension of mass gatherings, and the World Health Organization (WHO) guidelines recommending a temporary halt to mass immunization programs globally [1]. While these measures aimed to control the outbreak, they have seriously threatened previous achievements in immunization services, significantly impacting global endeavors in eradicating and eliminating vaccine-preventable diseases (VPDs). In May 2020, the WHO reported that at least 80 million infants under one year of age were at risk of missing essential vaccinations [2]."
+    },
+    {
+     "id": "P34",
+     "sourceId": "S8",
+     "order": 1,
+     "text": "With a sustained decline in vaccine coverage rates, there has been a noticeable increase in outbreaks of measles, diphtheria, pertussis, and other VPDs [3]. In EU/EEA countries, measles cases have sharply increased since 2023, with nearly 6000 cases and at least five deaths reported between March 2023 and February 2024 [4]. Pertussis cases have also spiked, showing a more than tenfold increase during the same period compared to previous years [4]. To address these outbreaks, it is crucial to close immunity gaps by identifying those who missed or delayed vaccinations. Routine immunizations and booster doses, recommended at different life stages, are essential, and individuals should regularly consult healthcare providers to ensure they are up to date with vaccinations.\n\nThe available data underscores the profound impact of the COVID-19 pandemic on vaccination trends worldwide."
+    },
+    {
+     "id": "P35",
+     "sourceId": "S8",
+     "order": 2,
+     "text": "A study has revealed a significant global reduction in the administration of DTP3 (diphtheria, tetanus, and pertussis third dose) and MCV1 (measles-containing vaccine first dose) across various WHO regions during the initial half of 2020 as compared to the preceding year [5]. The majority of countries experienced their lowest vaccination numbers in the months of April and May 2020. However, the study also highlights proactive measures taken by many countries in the form of catch-up vaccination plans [5]. Furthermore, the study underscores the significance of *Immunisation Agenda 2030*, a pivotal document outlining strategies and challenges geared toward achieving optimal vaccination coverage [5]. Reports from the WHO and UNICEF highlight a significant decline in childhood vaccinations globally [2,6]."
+    },
+    {
+     "id": "P36",
+     "sourceId": "S8",
+     "order": 3,
+     "text": "Between 2019 and 2021, there was a substantial 5% reduction in the proportion of children globally receiving DTP3, marking the most significant decline in the past three decades. The repercussions of this decline are substantial, with more than 25 million children worldwide missing one or more doses of DTP in 2021-this is an alarming increase of over 6 million compared to 2019 [2,6].\n\nThe accurate and systematic evaluation of these changes at both regional and global levels presents some challenges. More specifically, most studies have been conducted amid the ongoing COVID-19 pandemic, providing only a partial snapshot of the situation but revealing discernible trends [3,7,8,9,10,11,12]. Additionally, these studies have been predominantly carried out in African [9,13] or American countries [10,11,12]."
+    },
+    {
+     "id": "P37",
+     "sourceId": "S8",
+     "order": 4,
+     "text": "The number of studies in Europe remains limited, with indications of reduced vaccine demand, decreased availability of healthcare workers, and challenges reported by specific countries regarding vaccine supply [3,7,8]. Nevertheless, the WHO European Region, consisting of 53 diverse countries, presents a unique setting to investigate the impact of the COVID-19 pandemic on vaccine coverage. This region encompasses various healthcare systems, socioeconomic conditions, and cultural factors that can influence immunization programs differently...."
+    }
+   ],
+   "foundBy": [
+    "search-1-01"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2024-10-06",
+   "authors": [
+    "Andrea Maugeri",
+    "Martina Barchitta",
+    "Giorgia Cappuccio",
+    "Giuliana Favara",
+    "Roberta Magnano San Lio",
+    "Antonella Agodi",
+    "Pedro Plans-Rubió"
+   ],
+   "doi": "10.3390/vaccines12101145",
+   "citation": "Andrea Maugeri et al. (2024). Trends of Diphtheria–Tetanus–Pertussis and Measles Vaccine Coverage Preceding and during the COVID-19 Pandemic: An Analysis of the WHO European Region from 2000 to 2022.https://doi.org/10.3390/vaccines12101145",
+   "citationCount": 6,
+   "abstract": "Title: Trends of Diphtheria–Tetanus–Pertussis and Measles Vaccine Coverage Preceding and during the COVID-19 Pandemic: An Analysis of the WHO European Region from 2000 to 2022\n\nAuthors: Andrea Maugeri, Martina Barchitta, Giorgia Cappuccio, Giuliana Favara, Roberta Magnano San Lio, Antonella Agodi, Pedro Plans-Rubió\n\nAvailable data highlights the significant impact of the COVID-19 pandemic on global vaccination trends. Despite this, comprehensive evaluations of these changes at the European level are still scarce. This study examines coverage for diphtheria, tetanus, and pertussis (DTP) and measles-containing vaccines (MCV) in the WHO European Region from 2000 to 2022. Vaccination coverage data, defined as the percentage of surviving infants who received the first and third doses of DTP (DTP1 and DTP3) and the first and second doses of MCV (MCV1 and MCV2), were extracted from UNICEF databases. Joinpoint regression analysis was employed to identify joinpoints in the time series and to estimate Annual Percent Changes (APCs) and Average Annual Percent Changes (AAPCs) over predefined timeframes. The coverages for DTP1 and MCV1 exhibit a similar trend, overall characterized by four joinpoints, one of which is in 2019. In contrast, the coverage for DTP3 does not show a significant temporal trend and lacks joinpoints, while the vaccination coverage for MCV2 shows a steadily increasing trend, with three identified joinpoints. A comparative analysis with the pre-pandemic period reveals a significant increase in the number of countries characterized by a decreasing trend during the pandemic period for all considered vaccination coverages, as indicated by the negative AAPC values. These results highlight the effect of the pandemic on childhood vaccination coverage. Compared to a mere descriptive analysis, the temporal analysis of trends using joinpoint regression provides significant opportunities to identify variations in vaccination coverages and pinpoint areas for intervention in future vaccination strategies.",
+   "relevanceScore": 0.8519355187032563
+  },
+  {
+   "id": "S9",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34028088",
+   "title": "Impact that the COVID-19 pandemic on routine childhood vaccinations and challenges ahead: A narrative review.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34028088",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "44bff533-2d77-59a8-bee5-f4c3ef5f93b0:34028088:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Elena Chiappini",
+     "Sara Parigi",
+     "Luisa Galli",
+     "Amelia Licari",
+     "Ilaria Brambilla",
+     "Maria Angela Tosca",
+     "Giorgio Ciprandi",
+     "Gianluigi Marseglia"
+    ],
+    "citation": "Elena Chiappini et al. (2021). Impact that the COVID-19 pandemic on routine childhood vaccinations and challenges ahead: A narrative review.https://doi.org/10.1111/apa.15949",
+    "publicationDate": "2021-09-01",
+    "doi": "10.1111/apa.15949",
+    "pmid": "34028088",
+    "pmcid": "PMC8222862",
+    "citationCount": 91
+   },
+   "passages": [
+    {
+     "id": "P38",
+     "sourceId": "S9",
+     "order": 0,
+     "text": "AIM: To document the decline in vaccination coverage in the first months of 2020 as an indirect effect of the COVID-19 pandemic.\n\nMETHODS: We performed a literature review in medical databases. Overall, 143 articles were initially retrieved, out of which 48 were selected and included in the review.\n\nRESULTS: Our review retrieved similar data in many countries worldwide, and, globally, preliminary data from the first 4 months of 2020 indicate a decline in diphtheria-tetanus-pertussis coverage, generally considered the marker of vaccination coverage across countries."
+    },
+    {
+     "id": "P39",
+     "sourceId": "S9",
+     "order": 1,
+     "text": "World Health Organization recommends maintaining vaccination services, prioritising primary series vaccinations especially for measles-rubella or poliomyelitis, but it also lets each country decide whether to maintain the immunisation services evaluating the current epidemiology of vaccine-preventable diseases and the COVID-19 local transmission scenario. Successively, recovering of vaccinations should be planned. Moreover, during the pandemic, influenza vaccination should be promoted as a central public health measure.\n\nCONCLUSION: Future challenges will be to maintain the vaccination programmes, especially in children younger than 2 years old and adolescents, to plan the recovery of vaccinations for subjects who postponed them during the lockdown, and to early identify any vaccine-preventable disease outbreak."
+    }
+   ],
+   "foundBy": [
+    "search-1-01"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2021-09-01",
+   "authors": [
+    "Elena Chiappini",
+    "Sara Parigi",
+    "Luisa Galli",
+    "Amelia Licari",
+    "Ilaria Brambilla",
+    "Maria Angela Tosca",
+    "Giorgio Ciprandi",
+    "Gianluigi Marseglia"
+   ],
+   "doi": "10.1111/apa.15949",
+   "citation": "Elena Chiappini et al. (2021). Impact that the COVID-19 pandemic on routine childhood vaccinations and challenges ahead: A narrative review.https://doi.org/10.1111/apa.15949",
+   "citationCount": 91,
+   "abstract": "Title: Impact that the COVID-19 pandemic on routine childhood vaccinations and challenges ahead: A narrative review.\n\nAuthors: Elena Chiappini, Sara Parigi, Luisa Galli, Amelia Licari, Ilaria Brambilla, Maria Angela Tosca, Giorgio Ciprandi, Gianluigi Marseglia\n\nAIM: To document the decline in vaccination coverage in the first months of 2020 as an indirect effect of the COVID-19 pandemic.\n\nMETHODS: We performed a literature review in medical databases. Overall, 143 articles were initially retrieved, out of which 48 were selected and included in the review.\n\nRESULTS: Our review retrieved similar data in many countries worldwide, and, globally, preliminary data from the first 4 months of 2020 indicate a decline in diphtheria-tetanus-pertussis coverage, generally considered the marker of vaccination coverage across countries. World Health Organization recommends maintaining vaccination services, prioritising primary series vaccinations especially for measles-rubella or poliomyelitis, but it also lets each country decide whether to maintain the immunisation services evaluating the current epidemiology of vaccine-preventable diseases and the COVID-19 local transmission scenario. Successively, recovering of vaccinations should be planned. Moreover, during the pandemic, influenza vaccination should be promoted as a central public health measure.\n\nCONCLUSION: Future challenges will be to maintain the vaccination programmes, especially in children younger than 2 years old and adolescents, to plan the recovery of vaccinations for subjects who postponed them during the lockdown, and to early identify any vaccine-preventable disease outbreak.",
+   "relevanceScore": 0.8122094966683235
+  },
+  {
+   "id": "S10",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33942340",
+   "title": "The mystery of plummeting cases of measles during COVID-19 pandemic in Pakistan: Hidden impact of collateral damage.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33942340",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "d4fd0a9a-2574-584d-ba28-d79432e63e73:33942340:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Maria Tanveer",
+     "Ali Ahmed",
+     "Adeel Siddiqui",
+     "Sai Krishna Gudi"
+    ],
+    "citation": "Maria Tanveer et al. (2021). The mystery of plummeting cases of measles during COVID-19 pandemic in Pakistan: Hidden impact of collateral damage.https://doi.org/10.1002/jmv.27045",
+    "publicationDate": "2021-09-01",
+    "doi": "10.1002/jmv.27045",
+    "pmid": "33942340",
+    "pmcid": "PMC8242366",
+    "citationCount": 1
+   },
+   "passages": [
+    {
+     "id": "P40",
+     "sourceId": "S10",
+     "order": 0,
+     "text": "The war against the Coronavirus disease-2019 (COVID-19) is merely a year and a half old; however, it has jostled healthcare systems and disrupted practices that health authorities have been trying to build for decades. Routine immunization against communicable diseases is one such practice that has been affected to the core by the surging pandemic. Accordingly, around 117 million children from 37 countries are at risk of not receiving measles vaccines alone,1 as collateral damage due to the shift of national priority towards handling the current pandemic. Besides, measles immunization campaigns have either been disrupted or delayed in over 24 countries1 and put off in another 41 countries,2 which is expected to leave millions of children unarmed during this already challenging period."
+    },
+    {
+     "id": "P41",
+     "sourceId": "S10",
+     "order": 1,
+     "text": "Through this editorial, the authors sought to compare the current measles cases with pre-covid time and explore the possible reasons for the observed decrease in measles case counts in Pakistan."
+    },
+    {
+     "id": "P42",
+     "sourceId": "S10",
+     "order": 2,
+     "text": "Before the COVID-19 pandemic, the world was facing a surge in measles cases, which claimed 207 500 lives in 2019,3 the highest number of deaths since 1996.3 The World Health Organization (WHO) recognizes failure to timely vaccinate children with two doses of measles vaccine as the primary driver of the increased incidence and mortality rate.3 Despite the availability of a safe and effective vaccine, measles in Pakistan remains a significant cause of morbidity and mortality, especially in the younger population.4 In Pakistan, measles cases have shown a downward trajectory since the onset of the COVID-19 pandemic, where 6781 cases were reported in 2019 with a drastic fall of 1986 cases in 2020.5, 6 With a similar sporadic trend, as of March 31, 2021, 1239 confirmed cases have been reported in 2021."
+    },
+    {
+     "id": "P43",
+     "sourceId": "S10",
+     "order": 3,
+     "text": "The Sub-regional Reference Measles Surveillance Laboratory and the National Institute of Health (NIH)- Islamabad have reported 3253 measles cases during January and August 2020, which are in stark contrast to 6536 cases reported during the same period in 2019. During the initial quarter of the year, the cases were higher than reported in 2019 (January—459), (February—652), and (March—846) compared to case counts in 2019 (January—245), (February—326), and (March—663), respectively.7 Since the arrival of the COVID-19 pandemic, a downward trend in measles cases is observed in Pakistan. The COVID-19 pandemic peak observed between April to August 2020 notices a marked decrease in measles cases with 230, 124, 236, 347, 359 cases, respectively, compared to cases from the same time period in 2019 (1448, 1618, 1052, 810, and 374 cases)."
+    },
+    {
+     "id": "P44",
+     "sourceId": "S10",
+     "order": 4,
+     "text": "Interestingly, the highest number of COVID-19 cases in 2020 were reported during the same time period (April–August) in Pakistan (14 778, 55 643, 141 010, 65 676, and 17 003 cases). From September to December 2020, the downward trajectory trend in measles cases has continued with 44, 101, 98, and 184 cases, respectively, compared to cases in 2019 during the same time period (i.e., 151, 150, 247, and 210 cases). Similarly, from January to April 2021, there is a markable decrease in measles cases compared to the same time period in 2020. However, a whopping increase of 151 cases was reported from March 21–27, 2021 alone."
+    },
+    {
+     "id": "P45",
+     "sourceId": "S10",
+     "order": 5,
+     "text": "A point to ascertain is that vaccination to achieve herd immunity may not be responsible for this downfall of Pakistan's measles cases because for that measles vaccination coverage has to reach 95%.3 The WHO states that to prevent an outbreak, immunization rates must reach a coverage of 95%,3 which in Pakistan has fallen short to approximately 66% by 20188 and was declined further in 20209 as well as 2021.9 This decrease might be due to the surge in COVID-19 cases which has shifted the attention of health authorities leading to lack of its immunization strategy to avoid this collateral damage. Another possible consideration for such a decrease in measles cases might be the social distancing, personal hygiene, and lockdown"
+    }
+   ],
+   "foundBy": [
+    "search-1-01"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2021-09-01",
+   "authors": [
+    "Maria Tanveer",
+    "Ali Ahmed",
+    "Adeel Siddiqui",
+    "Sai Krishna Gudi"
+   ],
+   "doi": "10.1002/jmv.27045",
+   "citation": "Maria Tanveer et al. (2021). The mystery of plummeting cases of measles during COVID-19 pandemic in Pakistan: Hidden impact of collateral damage.https://doi.org/10.1002/jmv.27045",
+   "citationCount": 1,
+   "abstract": "Title: The mystery of plummeting cases of measles during COVID-19 pandemic in Pakistan: Hidden impact of collateral damage.\n\nAuthors: Maria Tanveer, Ali Ahmed, Adeel Siddiqui, Sai Krishna Gudi\n\nThe war against the Coronavirus disease-2019 (COVID-19) is merely a year and a half old; however, it has jostled healthcare systems and disrupted practices that health authorities have been trying to build for decades. Routine immunization against communicable diseases is one such practice that has been affected to the core by the surging pandemic. Accordingly, around 117 million children from 37 countries are at risk of not receiving measles vaccines alone,1 as collateral damage due to the shift of national priority towards handling the current pandemic. Besides, measles immunization campaigns have either been disrupted or delayed in over 24 countries1 and put off in another 41 countries,2 which is expected to leave millions of children unarmed during this already challenging period. Through this editorial, the authors sought to compare the current measles cases with pre-covid time and explore the possible reasons for the observed decrease in measles case counts in Pakistan. Before the COVID-19 pandemic, the world was facing a surge in measles cases, which claimed 207 500 lives in 2019,3 the highest number of deaths since 1996.3 The World Health Organization (WHO) recognizes failure to timely vaccinate children with two doses of measles vaccine as the primary driver of the increased incidence and mortality rate.3 Despite the availability of a safe and effective vaccine, measles in Pakistan remains a significant cause of morbidity and mortality, especially in the younger population.4 In Pakistan, measles cases have shown a downward trajectory since the onset of the COVID-19 pandemic, where 6781 cases were reported in 2019 with a drastic fall of 1986 cases in 2020.5, 6 With a similar sporadic trend, as of March 31, 2021, 1239 confirmed cases have been reported in 2021. The Sub-regional Reference Measles Surveillance Laboratory and the National Institute of Health (NIH)- Islamabad have reported 3253 measles cases during January and August 2020, which are in stark contrast to 6536 cases reported during the same period in 2019. During the initial quarter of the year, the cases were higher than reported in 2019 (January—459), (February—652), and (March—846) compared to case counts in 2019 (January—245), (February—326), and (March—663), respectively.7 Since the arrival of the COVID-19 pandemic, a downward trend in measles cases is observed in Pakistan. The COVID-19 pandemic peak observed between April to August 2020 notices a marked decrease in measles cases with 230, 124, 236, 347, 359 cases, respectively, compared to cases from the same time period in 2019 (1448, 1618, 1052, 810, and 374 cases). Interestingly, the highest number of COVID-19 cases in 2020 were reported during the same time period (April–August) in Pakistan (14 778, 55 643, 141 010, 65 676, and 17 003 cases). From September to December 2020, the downward trajectory trend in measles cases has continued with 44, 101, 98, and 184 cases, respectively, compared to cases in 2019 during the same time period (i.e., 151, 150, 247, and 210 cases). Similarly, from January to April 2021, there is a markable decrease in measles cases compared to the same time period in 2020. However, a whopping increase of 151 cases was reported from March 21–27, 2021 alone. A point to ascertain is that vaccination to achieve herd immunity may not be responsible for this downfall of Pakistan's measles cases because for that measles vaccination coverage has to reach 95%.3 The WHO states that to prevent an outbreak, immunization rates must reach a coverage of 95%,3 which in Pakistan has fallen short to approximately 66% by 20188 and was declined further in 20209 as well as 2021.9 This decrease might be due to the surge in COVID-19 cases which has shifted the attention of health authorities leading to lack of its immunization strategy to avoid this collateral damage. Another possible consideration for such a decrease in measles cases might be the social distancing, personal hygiene, and lockdown measures being implemented during the pandemic. Since measles is also a respiratory disease and the similar preventive measures apply to COVID-19 may partially responsible for such decline in measles cases. However, Pakistan is a limited-resourced country, and the sweeping pandemic has burdened the country's already over-stretched healthcare infrastructure, which has led the authorities to divert all its scarce resources in controlling and preventing COVID-19. This attention shift has been responsible for shunting disease surveillance programs that may consequently be responsible for a decline in the number of measles cases that may or may not represent the actual situation. Another plausible explanation would be that more people switched to home remedies to combat diseases due to the panic caused by COVID-19, where people might avoid reaching out to hospitals and healthcare facilities altogether. Consequently, this may partially be responsible for the under-reporting of measles cases, translating to a decline in the country's cases (Figure 1). The decline in transmission of airborne diseases has been reported due to the precautionary measures from COVID-19.10 In Taiwan, the decline in lung infections was up to 50%,10 while in a study conducted in Guangzhou city, China, there has been a dramatic decline in reported cases of measles, rubella and varicella.11 In contrast to respiratory viruses, another virus with a different vector for its transmission, that is, mosquitoes, is dengue, which has had mixed results. There are countries in a subcontinent, such as Pakistan, where the reported cases are above the national average, while other countries like Srilanka and Bhutan have cases reported below the national average.12 The lesson to take away from this is that under-reporting can be counter-productive; where the precautionary measures are as good as the continuity of actions by the government and the public. In a nutshell, the current pandemic will have a long-lasting impact on measles outbreaks in Pakistan; however, the exact magnitude of the effect remains unclear. The past Ebola epidemic of 2014–2015 taught that preventable diseases surge uncontrollably and cause more deaths than the epidemic causing disease itself whenever the healthcare systems are overwhelmed. The upheaval of ebola caused a severe panic, however, the resulting deaths from Tuberculosis, Polio, Dengue, and Malaria far outnumbered the deaths caused by Ebola itself. Such may not be the case in the unprecedented scenario of COVID-19. However, once the pandemic subsides, we don′t want a vast measles crisis to cripple the already debilitated healthcare infrastructure further. The government has to reinitiate vaccination campaigns to overcome gaps in coverage of outbreaks and reinstigate surveillance centers to understand the effect of the COVID-19 pandemic on measles epidemiology in Pakistan. Last, the health authorities must devise and implement ways to control preventable diseases once lockdown measures are lifted. The authors declare that there are no conflict of interests.",
+   "relevanceScore": 0.7754578824482736
+  },
+  {
+   "id": "S11",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41621116",
+   "title": "Persistent measles immunization gaps in LMICs: Insights from the 2024 revision of the WHO/UNICEF estimates of National Immunization Coverage.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41621116",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://pubmed.ncbi.nlm.nih.gov/41621116",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "pubmed.ncbi.nlm.nih.gov",
+    "pageDate": "2026-03-07",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P46",
+     "sourceId": "S11",
+     "order": 0,
+     "text": "Title: Persistent measles immunization gaps in LMICs: Insights from the 2024 revision of the WHO/UNICEF estimates of National Immunization Coverage.\n\nAuthors: Moses Mwale\n\nBACKGROUND: Measles remains a leading vaccine-preventable killer in low- and middle-income countries (LMICs). Using the WHO/UNICEF Estimates of National Immunization Coverage (WUENIC) 2024 revisions, this article assesses measles-containing vaccine first-dose (MCV1) and second-dose (MCV2) coverage trends, inequities, and priority groups for targeted action."
+    },
+    {
+     "id": "P47",
+     "sourceId": "S11",
+     "order": 1,
+     "text": "METHODS: Data from 2019 to 2024 for 137 LMICs were analysed using descriptive statistics; Welch's t-tests and Wilcoxon rank-sum tests to compare fragile versus non-fragile states; Gini coefficients for inequality; k-means clustering (k = 4) on coverage, MCV1-to-MCV2 dropout, change, unvaccinated counts, and fragility; and bounded linear models to project MCV1 to 2030.\n\nRESULTS: In 2024, mean MCV1 coverage was 79.2% (95% CI: 76.8-81.6)-below the 95% threshold-with fragile LMICs at 68.5% versus 87.4% in non-fragile LMICs (difference - 18.1 percentage points; p < 0.001). MCV2 gaps were larger (-26.9 percentage points; p < 0.001). DTP1-based zero-dose prevalence was 20.8%, with 15.6 million children unvaccinated for MCV1 and 22.4 million for MCV2; West and Central Africa accounted for 7.2 million MCV1-unvaccinated (46.2%). Inequality rose (Gini 0.22 → 0.25, 2019-2024)."
+    },
+    {
+     "id": "P48",
+     "sourceId": "S11",
+     "order": 2,
+     "text": "Projections indicate MCV1 of 84.2% by 2030, with fragile LMICs off-track. Clustering identified four profiles: (1) very low coverage, high dropout, high fragility (22 countries); (2) high coverage, low dropout (44); (3) low coverage, severe dropout (31); and (4) low coverage, moderate dropout (40), each implying distinct priorities (conflict-adapted SIAs; sustaining gains; follow-up campaigns; expanding first-dose access).\n\nCONCLUSIONS: Persistent and widening measles immunization gaps-especially in fragile settings-threaten IA2030's 90% coverage targets. Pairing the 2024 WUENIC revision with fragility-sensitive clustering and bounded projections provides a practical framework to prioritize equity-focused funding and operational strategies where need is greatest."
+    }
+   ],
+   "foundBy": [
+    "search-1-02",
+    "search-1-03"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2026-03-07",
+   "relevanceScore": 0.97
+  },
+  {
+   "id": "S12",
+   "url": "https://www.thelancet.com/journals/lanmic/article/PIIS2666-5247(26)00002-9/fulltext",
+   "title": "Global resurgence in measles - The Lancet Microbe",
+   "links": [
+    {
+     "url": "https://www.thelancet.com/journals/lanmic/article/PIIS2666-5247(26)00002-9/fulltext",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://www.thelancet.com/journals/lanmic/article/PIIS2666-5247(26)00002-9/fulltext",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "thelancet.com",
+    "pageDate": "2026-01-29",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P49",
+     "sourceId": "S12",
+     "order": 0,
+     "text": "News[Volume 7, Issue 3](https://www.thelancet.com/journals/lanmic/issue/vol7no3/PIIS2666-5247(26)X2002-X)101347March 2026Open access\n\nDownload Full Issue\n\nDownload started.\n\nOk\n\n# Global resurgence in measles\n\nPriya VenkatesanPriya Venkatesan[Search for articles by this author](https://www.thelancet.com/authored-by/Venkatesan/Priya)\n\n**Article Info**\n\nPublication History:Published January 29, 2026\n\nDOI: [10.1016/j.lanmic.2026.101347 External Link](https://doi.org/10.1016/j.lanmic.2026.101347)Also available on [ScienceDirect External Link](https://www.sciencedirect.com/science/article/pii/S2666524726000029)\n\nCopyright: © 2026 The Author(s). Published by Elsevier Ltd.\n\nUser License: [Creative Commons Attribution (CC BY 4.0)](http://creativecommons.org/licenses/by/4.0/) | [Elsevier's open access license policy](https://www.elsevier.com/open-access)\n\n**Accessibility**"
+    },
+    {
+     "id": "P50",
+     "sourceId": "S12",
+     "order": 1,
+     "text": "Need an accessible version of this article?\n\n[Request accessible article', opens in a new tab'](https://elsevier.support/journals-afr/contact)\n\nThe accessibility metadata for this title is currently unknown; either it has not yet been determined by Elsevier or has not yet been provided to Elsevier by the original publisher.\n\nPlease refer to our [accessibility statement', opens in a new tab'](https://www.elsevier.com/about/accessibility) for further information on JBS accessibility.\n\n**Linked Articles (0)**\n\n[![Cover Image - The Lancet Microbe, Volume 7, Issue 3](https://www.thelancet.com/cms/asset/d7634d82-c963-4747-8b90-54a1fe18575f/cov200h.gif)](https://www.thelancet.com/journals/lanmic/issue/vol7no3/PIIS2666-5247(26)X2002-X)\n\nShow Outline"
+    },
+    {
+     "id": "P51",
+     "sourceId": "S12",
+     "order": 2,
+     "text": "Despite substantial decreases in measles cases and deaths between years 2000 and 2024, recent global outbreaks threaten to reverse progress made towards measles elimination.A [report](https://iris.who.int/server/api/core/bitstreams/8c65dd54-ee98-4438-938c-e7114851f870/content) published by WHO on Nov 28, 2025, shows that between years 2000 and 2024, the estimated number of measles cases worldwide decreased by 71%, from 38 million to 11 million, while measles-related deaths decreased by 88%, from 777 000 to 95 000."
+    },
+    {
+     "id": "P52",
+     "sourceId": "S12",
+     "order": 3,
+     "text": "The decreases correlate with a steady increase in two-dose measles vaccinations: global coverage with the first dose of measles-containing vaccine increased from 71% in 2000 to 84% in 2024, and coverage with the equally important second dose of the vaccine increased from 17% in 2000 to 76% in 2024.However, these figures indicate that measles immunisation coverage with two doses remains below the 95% threshold required to interrupt measles virus transmission. Additionally, disruptions to immunisation programmes during the COVID-19 pandemic resulted in decreased measles vaccine coverage. The decreased coverage, coupled with a return to normal social interaction in 2024 and 2025, resulted in the highest number of global measles outbreaks seen since 2003."
+    },
+    {
+     "id": "P53",
+     "sourceId": "S12",
+     "order": 4,
+     "text": "Some low-income and middle-income countries (LMICs) with endemic transmission, particularly those undergoing conflict and displacement (eg, [Sudan](https://www.radiotamazuj.org/en/news/article/measles-outbreak-hits-sudanese-refugees-in-abyei)), are currently battling [measles outbreaks](https://www.facebook.com/africacdc/videos/twenty-african-countries-are-battling-measles-outbreaks-a-disease-we-can-prevent/854629187245707/). [Countries in the Region of the Americas](https://www.paho.org/en/news/15-8-2025-ten-countries-americas-report-measles-outbreaks-2025) also noted a rise in cases in 2025, with over 12 000 cases reported across Canada, Mexico, the USA, Bolivia, Paraguay, and Belize — representing a 30-fold increase compared with 2024."
+    },
+    {
+     "id": "P54",
+     "sourceId": "S12",
+     "order": 5,
+     "text": "Even high-income countries (HICs) once considered measles-free have noted unprecedented recent increases in measles cases, with 1958 cases and three deaths confirmed in the [USA](https://www.cdc.gov/measles/data-research/index.html) as of Dec 17, 2025, threatening the country’s elimination status achieved in 2000."
+    }
+   ],
+   "foundBy": [
+    "search-1-02"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2026-01-29",
+   "relevanceScore": 0.9282011127679591
+  },
+  {
+   "id": "S13",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41862080/",
+   "title": "Coverage, effectiveness, and sero-positivity of measles-containing vaccines in low- and lower middle-income countries: An umbrella review of systematic reviews and meta-analyses.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41862080/",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://pubmed.ncbi.nlm.nih.gov/41862080/",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "pubmed.ncbi.nlm.nih.gov",
+    "pageDate": "2026-06-01",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P55",
+     "sourceId": "S13",
+     "order": 0,
+     "text": "Title: Coverage, effectiveness, and sero-positivity of measles-containing vaccines in low- and lower middle-income countries: An umbrella review of systematic reviews and meta-analyses.\n\nAuthors: Yahaya Mohammed, Ahmed Olowo-Okere, Samuel Bawa, Joseph Oihoma Onah, Abdulmumin Saad, Avuwa Oteri, Yusuf Alhaji Yusufari, Chizoba Wonodi, Zaiyanatu Abubakar Umar, Adejoke F Kolawole, Shehu Hassan, Ahmed Rufai Garba\n\nBACKGROUND: Despite global investments, achieving measles elimination targets remain elusive in low- and middle-income countries (LMICs). This study provides a comprehensive synthesis of measles-containing vaccine (MCV) coverage trends, effectiveness, and uptake determinants to inform strategic realignment.\n\nMETHODS: We conducted an umbrella review of systematic reviews (2010-2025) and analyzed World Health Organization/UNICEF coverage data (2000-2024) for 79 LMICs."
+    },
+    {
+     "id": "P56",
+     "sourceId": "S13",
+     "order": 1,
+     "text": "Determinants were synthesized via meta-meta-analysis.\n\nRESULTS: Twelve reviews and longitudinal data for 79 countries were analyzed. In 2024, mean MCV1 coverage was 79.2% (SD = 16.0%), with only 17 countries (21.5%) achieving the ≥95% elimination threshold. MCV2 coverage averaged 69.4% (SD = 19.9%) and a mean dropout gap (difference between MCV1 and MCV2) of 10.9 percentage points. Regional disparities were profound: the regions of Americas and Africa recorded the lowest mean MCV1 coverage (74.3% and 76.8%, respectively), while the African Region faced critical gaps in MCV2 (64.9%). Meta-meta-analysis identified positive maternal perception (pooled odds ratio [OR] = 4.05; 95% confidence interval: 2.89-5.66) and awareness of benefits (pooled OR = 2.99) as the strongest predictors of uptake.\n\nCONCLUSION: Fewer than one-quarter of LMICs currently meet measles elimination targets.\n\nThe stagnation in coverage and significant dropout rates necessitate a strategic shift to prevent measles resurgence and protect vulnerable children."
+    }
+   ],
+   "foundBy": [
+    "search-1-02",
+    "search-1-03"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2026-06-01",
+   "relevanceScore": 0.9047182288501845
+  },
+  {
+   "id": "S14",
+   "url": "https://www.paho.org/en/news/28-11-2025-measles-deaths-down-88-2000-cases-surge",
+   "title": "Measles deaths down 88% since 2000, but cases surge - PAHO/WHO | Pan American Health Organization",
+   "links": [
+    {
+     "url": "https://www.paho.org/en/news/28-11-2025-measles-deaths-down-88-2000-cases-surge",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://www.paho.org/en/news/28-11-2025-measles-deaths-down-88-2000-cases-surge",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "paho.org",
+    "pageDate": "2025-11-28",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P57",
+     "sourceId": "S14",
+     "order": 0,
+     "text": "1. [Home](https://www.paho.org/en)\n\n2. [News](https://www.paho.org/en/news)\n\n3. Measles deaths down 88% since 2000, but cases surge\n\n# Measles deaths down 88% since 2000, but cases surge"
+    },
+    {
+     "id": "P58",
+     "sourceId": "S14",
+     "order": 1,
+     "text": "[Opens in a new window](https://www.facebook.com/sharer/sharer.php?u=https://www.paho.org/en/news/28-11-2025-measles-deaths-down-88-2000-cases-surge&title=Measles%20deaths%20down%2088%25%20since%202000%2C%20but%20cases%20surge) [Opens in a new window](https://twitter.com/intent/tweet?text=Measles%20deaths%20down%2088%25%20since%202000%2C%20but%20cases%20surge+https://www.paho.org/en/news/28-11-2025-measles-deaths-down-88-2000-cases-surge) [Opens in a new window](https://wa.me/?text=https://www.paho.org/en/news/28-11-2025-measles-deaths-down-88-2000-cases-surge) [Opens in a new window](https://www.linkedin.com/sharing/share-offsite/?url=https://www.paho.org/en/news/28-11-2025-measles-deaths-down-88-2000-cases-surge)\n\n![Vaccination against measles](https://www.paho.org/sites/default/files/styles/max_1500x1500/public/2025-12/measles-vaccination.jpg?itok=hJEKuokD)\n\niStock/Ed Maynard Credit"
+    },
+    {
+     "id": "P59",
+     "sourceId": "S14",
+     "order": 2,
+     "text": "*After achieving a historic return to measles elimination and a 98% drop in cases in 2024, the Region of the Americas now faces renewed transmission in 2025.*\n\n28 November 2025 | Geneva / Washington, D.C. – Global immunization efforts have led to an 88% drop in measles deaths between 2000 and 2024, according to a [new report](https://iris.who.int/items/67dbaffa-8d6e-4f22-a2fc-5efd51b62cea) from the World Health Organization (WHO). Nearly 59 million lives have been saved by the measles vaccine since 2000.\n\nHowever, an estimated 95 000 people, mostly children younger than 5 years of age, died due to measles in 2024. While this is among the lowest annual tolls recorded since 2000, every death from a disease that could be prevented with a highly effective and low-cost vaccine is unacceptable."
+    },
+    {
+     "id": "P60",
+     "sourceId": "S14",
+     "order": 3,
+     "text": "Despite fewer deaths, measles cases are surging worldwide, with an estimated 11 million infections in 2024 – nearly 800 000 more than pre-pandemic levels in 2019.\n\n“Measles is the world's most contagious virus, and these data show once again how it will exploit any gap in our collective defenses against it,” said Dr Tedros Adhanom Ghebreyesus, WHO Director-General. “Measles does not respect borders, but when every child in every community is vaccinated against it, costly outbreaks can be avoided, lives can be saved, and this disease can be eliminated from entire nations.”\n\nMeasles cases in 2024 increased by 86% in the WHO Eastern Mediterranean Region, 47% in the European Region, and 42% in South-East Asian Region compared with 2019. Notably, the African Region experienced a 40% decline in cases and 50% decline in deaths over this period, partly due to increasing immunization coverage."
+    },
+    {
+     "id": "P61",
+     "sourceId": "S14",
+     "order": 4,
+     "text": "The Region of the Americas, by contrast, achieved a 98% reduction in estimated cases (from 116 365 in 2019 to just 2 320 in 2024) and saw measles deaths fall to essentially zero. No country in the Americas experienced a large or disruptive outbreak in 2024 – the only WHO region to record none. This progress allowed the region to be reverified for measles elimination in 2024, a historic milestone as the only WHO region ever to have achieved regional elimination (first in 2016, regained in 2024 after Venezuela’s re-verification in 2023 and Brazil’s in 2024).\n\nYet this hard-won success proved fragile. Although first-dose measles vaccination coverage in the Americas recovered to 88% in 2024 –above the global average of 84%– it remained below the 95% or more required at national and subnational levels to prevent outbreaks and sustain elimination."
+    },
+    {
+     "id": "P62",
+     "sourceId": "S14",
+     "order": 5,
+     "text": "Pockets of under-vaccinated communities, combined with imported cases, resulted in outbreaks in several countries in 2025, leading to sustained transmission in Canada and the [loss of measles elimination status for both Canada and the Region of the Americas](https://www.paho."
+    }
+   ],
+   "foundBy": [
+    "search-1-02"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2025-11-28",
+   "relevanceScore": 0.8894357313009348
+  },
+  {
+   "id": "S15",
+   "url": "https://www.who.int/news/item/28-11-2025-measles-deaths-down-88--since-2000--but-cases-surge",
+   "title": "Measles deaths down 88% since 2000, but cases surge",
+   "links": [
+    {
+     "url": "https://www.who.int/news/item/28-11-2025-measles-deaths-down-88--since-2000--but-cases-surge",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://www.who.int/news/item/28-11-2025-measles-deaths-down-88--since-2000--but-cases-surge",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "who.int",
+    "pageDate": "2025-11-28",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P63",
+     "sourceId": "S15",
+     "order": 0,
+     "text": "Global immunization efforts have led to an 88% drop in measles deaths between 2000 and 2024, according to a [new report](https://iris.who.int/items/67dbaffa-8d6e-4f22-a2fc-5efd51b62cea) from the World Health Organization (WHO). Nearly 59 million lives have been saved by the measles vaccine since 2000.\n\nHowever, an estimated 95 000 people, mostly children younger than 5 years of age, died due to measles in 2024. While this is among the lowest annual tolls recorded since 2000, every death from a disease that could be prevented with a highly effective and low-cost vaccine is unacceptable.\n\nDespite fewer deaths, measles cases are surging worldwide, with an estimated 11 million infections in 2024 – nearly 800 000 more than pre-pandemic levels in 2019."
+    },
+    {
+     "id": "P64",
+     "sourceId": "S15",
+     "order": 1,
+     "text": "“Measles is the world's most contagious virus, and these data show once again how it will exploit any gap in our collective defences against it,” said Dr Tedros Adhanom Ghebreyesus, WHO Director-General. “Measles does not respect borders, but when every child in every community is vaccinated against it, costly outbreaks can be avoided, lives can be saved, and this disease can be eliminated from entire nations.”\n\nMeasles cases in 2024 increased by 86% in the WHO Eastern Mediterranean Region, 47% in the European Region, and 42% in South-East Asian Region compared with 2019. Notably, the African Region experienced a 40% decline in cases and 50% decline in deaths over this period, partly due to increasing immunization coverage."
+    },
+    {
+     "id": "P65",
+     "sourceId": "S15",
+     "order": 2,
+     "text": "While recent measles surges are occurring in countries and regions where children are less likely to die due to better nutrition and access to health care, those infected remain at risk of serious, lifelong complications such as blindness, pneumonia, and encephalitis (an infection causing brain swelling and potentially brain damage).\n\n## Immunization coverage insufficient to protect all communities\n\nIn 2024, an estimated 84% of children received their first dose of the measles vaccine, and only 76% received the second, according to WHO/UNICEF estimates. This is a slight improvement from the previous year, with 2 million more children immunized. According to WHO guidance, at least 95% coverage with two measles vaccine doses is required to stop transmission and protect communities from outbreaks.\n\nMore than 30 million children remained under-protected against measles in 2024."
+    },
+    {
+     "id": "P66",
+     "sourceId": "S15",
+     "order": 3,
+     "text": "Three-quarters of them live in the African and Eastern Mediterranean regions, often in fragile, conflict-affected or vulnerable settings.\n\nThe Immunization Agenda 2030 (IA2030) Mid-Term Review, also released today, stresses that measles is often the first disease to resurge when vaccination coverage drops. Growing measles outbreaks are exposing weaknesses in immunization programmes and health systems globally, and threatening progress towards IA2030 targets, including measles elimination.\n\n## Rising number of outbreaks\n\nIn 2024, 59 countries reported large or disruptive measles outbreaks – nearly triple the number reported in 2021 and the highest since the onset of the COVID-19 pandemic. All regions except the Americas had at least one country experiencing a large outbreak in 2024. The situation changed in 2025 with numerous countries in the Americas battling outbreaks."
+    },
+    {
+     "id": "P67",
+     "sourceId": "S15",
+     "order": 4,
+     "text": "Efforts to scale up measles surveillance have improved WHO and countries' abilities to identify and respond to outbreaks, and for some countries to achieve elimination. In 2024, more than 760 laboratories participating in the Global Measles and Rubella Laboratory Network (GMRLN) tested over 500 000 samples, an increase of 27% from the previous year.\n\nHowever, deep funding cuts affecting GMRLN and country immunization programmes are feared to widen immunity gaps and drive further outbreaks in the coming year. Securing sustainable domestic financing and new partners is now a critical challenge to advancing efforts toward a world free of measles."
+    }
+   ],
+   "foundBy": [
+    "search-1-02"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2025-11-28",
+   "relevanceScore": 0.879554292315063
+  },
+  {
+   "id": "S16",
+   "url": "https://publichealth.jhu.edu/ivac/2026/latest-global-immunization-coverage-estimates-illustrate-gaps-in-vaccine-access",
+   "title": "Latest Global Immunization Coverage Estimates Illustrate Gaps in Vaccine Access | International Vaccine Access Center",
+   "links": [
+    {
+     "url": "https://publichealth.jhu.edu/ivac/2026/latest-global-immunization-coverage-estimates-illustrate-gaps-in-vaccine-access",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://publichealth.jhu.edu/ivac/2026/latest-global-immunization-coverage-estimates-illustrate-gaps-in-vaccine-access",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "publichealth.jhu.edu",
+    "pageDate": "2026-07-27",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P68",
+     "sourceId": "S16",
+     "order": 0,
+     "text": "# Latest Global Immunization Coverage Estimates Illustrate Gaps in Vaccine Access\n\nPublished\n\nJuly 27, 2026\n\nBy Victoria Willens\n\n[Vaccines](https://publichealth.jhu.edu/topics/vaccines-and-public-health) [Child and Adolescent Health](https://publichealth.jhu.edu/topics/child-and-adolescent-health-and-public-health)\n\n![Photo of mother holding baby's hand](https://publichealth.jhu.edu/sites/default/files/styles/article_feature/public/2026-07/AdobeStock_162770358.jpeg?h=8701edb6&itok=Si9SR_zN)\n\nAccording to recently released [WHO-UNICEF Estimates of National Immunization Coverage (WUENIC)](https://www.who.int/news/item/15-07-2026-global-childhood-immunization-coverage-inches-forward-despite-conflict-and-hesitancy---unicef--who), global vaccination coverage remained largely unchanged in 2025, leaving millions of children vulnerable to vaccine-preventable diseases."
+    },
+    {
+     "id": "P69",
+     "sourceId": "S16",
+     "order": 1,
+     "text": "Nearly 116 million infants (90%) received at least one dose of a diphtheria, tetanus, and pertussis (DTP) vaccine, with 110 million (85%) completing the full three-dose series. An estimated 13.5 million zero-dose children did not receive their first dose of DTP vaccine in 2025, approximately 750,000 fewer children than 2024, but far too many children continue to miss out on life-saving vaccines.\n\nMeasles vaccine coverage has also stalled, with only 84% of children receiving their first dose of measles-containing vaccine (MCV1) and just 77% receiving their second dose. These numbers are far below the recommended 95% coverage with two doses of MCV required to prevent measles outbreaks. As a result, 57 countries reported large measles outbreaks in 2025."
+    },
+    {
+     "id": "P70",
+     "sourceId": "S16",
+     "order": 2,
+     "text": "In 2025, [MCV1](https://view-hub.org/vaccine/mcv/access?set=mcv-1-wuenic-coverage&group=mcv-1-coverage&category=mcv-2) coverage was estimated to be very high (at or above 90%) in 96 countries, compared to 98 countries in 2024. Over the same time period, the number of countries with very low estimated MCV1 coverage (<60%) decreased slightly from 15 to 14.\n\n[![Map displaying MCV1 coverage at the country level](https://publichealth.jhu.edu/sites/default/files/2026-07/MCV-2-MCV1-Coverage-MCV-1-WUENIC-coverage-1.jpg)](https://view-hub.org/vaccine/mcv/access?set=mcv-1-wuenic-coverage&group=mcv-1-coverage&category=mcv-2&year=2025)\n\nAlthough national introduction of human papillomavirus (HPV) vaccination continues to ramp up, only one-third of 9–14-year-old girls globally received at least one dose of HPV vaccine in 2025."
+    },
+    {
+     "id": "P71",
+     "sourceId": "S16",
+     "order": 3,
+     "text": "However, 15 countries [introduced HPV vaccines](https://view-hub.org/vaccine/hpv) into their nationwide immunization programs in 2025, [including China](https://www.who.int/hongkongchina/news/detail/31-10-2025-china-takes-historic-step-to-protect-women-s-health--hpv-vaccine-joins-national-immunization-programme), greatly increasing access. Still, 35% of eligible children live in countries that have not yet introduced HPV vaccines, which are a critical part of cancer prevention strategies. In spite of these 15 introductions, the number of girls reached with HPV vaccines did not increase as significantly as expected due to fewer girls reached in countries that had previously introduced HPV vaccines. As advocates continue to push for new introductions, efforts are still needed to maintain and strengthen existing HPV vaccination programs."
+    },
+    {
+     "id": "P72",
+     "sourceId": "S16",
+     "order": 4,
+     "text": "[![Map displaying HPV vaccine introduction at the country level](https://publichealth.jhu.edu/sites/default/files/2026-07/HPV-Vaccine-Introduction-Vaccine-introduction-over-time.jpg)](https://view-hub.org/vaccine/hpv?set=vaccine-introduction-over-time&group=vaccine-introduction&category=hpv&year=2025)\n\nOther notable trends in the latest WUENIC data include regional differences in performance, with the Americas and South-East Asia regions fully recovered from pandemic-related disruptions and the Western Pacific region furthest below its 2019 baseline."
+    }
+   ],
+   "foundBy": [
+    "search-1-03"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2026-07-27",
+   "relevanceScore": 0.9548965513331434
+  },
+  {
+   "id": "S17",
+   "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5625104",
+   "title": "Persistent Measles Immunisation Gaps in LMICs: Insights from the 2024 Revision of the WHO/UNICEF Estimates of National Immunization Coverage by Moses Mwale :: SSRN",
+   "links": [
+    {
+     "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5625104",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5625104",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "papers.ssrn.com",
+    "pageDate": "2025-10-20",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P73",
+     "sourceId": "S17",
+     "order": 0,
+     "text": "Skip to main content\nThis is a preprint article. **A final peer reviewed article has now been published. Click here to view.**\nPDF icon Download This Paper PDF icon Download This Paper\nOpen PDF in Browser Open PDF in Browser\nAdd Paper to My Library\nShare:\nPermalink\nUsing these links will ensure access to this page indefinitely\nCopy URL\nCopy DOI\n19 Pages Posted: 20 Oct 2025\nSee all articles by Moses Mwale\n## Moses Mwale\nWorld Health Organization (WHO) - World Health Organization Country Office for Zambia\nAbstractBackground: Measles remains a leading vaccine-preventable killer in low- and middle-income countries (LMICs).\n\nUsing the WHO/UNICEF Estimates of National Immunization Coverage (WUENIC) 2024 revisions, this article assesses measles-containing vaccine first-dose (MCV1) and second-dose (MCV2) coverage trends, inequities, and priority groups for targeted action."
+    },
+    {
+     "id": "P74",
+     "sourceId": "S17",
+     "order": 1,
+     "text": "Methods: Data from 2019–2024 for 137 LMICs were analysed using descriptive statistics; Welch’s t-tests and Wilcoxon rank-sum tests to compare fragile versus non-fragile states; Gini coefficients for inequality; k-means clustering (k=4) on coverage, MCV1-to-MCV2 dropout, change, unvaccinated\ncounts, and fragility; and bounded linear models to project MCV1 to 2030.Results: In 2024, mean MCV1 coverage was 79.2% (95% CI: 76.8–81.6), below the 95% threshold, with fragile LMICs at 68.5% versus\n87.4% in non-fragile LMICs (difference −18.1 percentage points; p < 0.001).\n\nMCV2 gaps were larger (−26.9 percentage points; p < 0.001). 81\n\nDTP1-based zero-dose prevalence was 20.8%, with 15.6 million children unvaccinated for MCV1 and 22.4 million for MCV2; West and Central Africa accounted for 7.2 million MCV1-unvaccinated (46.2%).\n\nInequality rose (Gini 0.22→0.25, 2019–2024)."
+    },
+    {
+     "id": "P75",
+     "sourceId": "S17",
+     "order": 2,
+     "text": "Projections indicate MCV1 of 84.2% by 2030, with fragile LMICs off-track.\n\nClustering identified four profiles: (1) very low coverage, high dropout, high fragility (22 countries); (2) high coverage, low dropout (44); (3) low coverage, severe dropout (31); and (4) low coverage, moderate dropout (40), each implying distinct priorities (conflict-adapted SIAs; sustaining gains; follow-up campaigns; expanding\nfirst-dose access).Conclusions: Persistent and widening measles immunization gaps, especially in fragile settings, threaten IA2030’s 90% coverage targets.\n\nPairing the 2024 WUENIC revision with fragility-sensitive clustering and bounded projections provides a practical framework to prioritize equity-focused funding and operational strategies where need is greatest."
+    },
+    {
+     "id": "P76",
+     "sourceId": "S17",
+     "order": 3,
+     "text": "**Note:** Funding declaration: This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors. Conflict of Interests: The authors declare no conflicts of interest.\n\n**Keywords:** measles, immunisation coverage, LMICs, WUENIC, equity, Immunization Agenda 2030, zero-dose, fragility\n**Suggested Citation:** Suggested Citation\nMwale, Moses, Persistent Measles Immunisation Gaps in LMICs: Insights from the 2024 Revision of the WHO/UNICEF Estimates of National Immunization Coverage.\n\nAvailable at SSRN: https://ssrn.com/abstract=5625104 or http://dx.doi.org/10.2139/ssrn.5625104\nPlot 4609 UN Annex Building CNR Andrew Mwenya & Be Lusaka, 10101 Zambia\nHOME PAGE: http://https://www.afro.who.int/countries/zambia\n\n### 0 References\n### 0 Citations\nPlace Job Opening\nDownloads"
+    },
+    {
+     "id": "P77",
+     "sourceId": "S17",
+     "order": 4,
+     "text": "Abstract Views\n519\nRank\n778,885\nPlumX Metrics\nplumX logo plumX logo\n- Usage - Usage\n- Abstract Views: 517 - Abstract Views: 517\n- Downloads: 72 - Downloads: 72\nsee details see details\n\n- Infectious Diseases eJournal Follow Infectious Diseases eJournal Subscribe to this fee journal for more curated articles on this topic FOLLOWERS 65 PAPERS 8,644\n- Political Economy - Development: Health eJournal Follow Political Economy - Development: Health eJournal Subscribe to this fee journal for more curated articles on this topic FOLLOWERS 46 PAPERS 15,288\n- Public Health Policy eJournal Follow Public Health Policy eJournal Subscribe to this fee jo"
+    }
+   ],
+   "foundBy": [
+    "search-1-03"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2025-10-20",
+   "relevanceScore": 0.9483158283080513
+  },
+  {
+   "id": "S18",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC8285122",
+   "title": "Estimating global and regional disruptions to routine childhood vaccine coverage during the COVID-19 pandemic in 2020: a modelling study",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC8285122",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "f96d0617-a70f-499d-bcca-51b7ae05d8db:PMC8285122:5",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Kate Causey",
+     "Nancy Fullman",
+     "Reed J D Sorensen",
+     "Natalie C Galles",
+     "Peng Zheng",
+     "Aleksandr Aravkin",
+     "M Carolina Danovaro-Holliday",
+     "Ramon Martinez-Piedra",
+     "Samir V Sodha",
+     "Martha Patricia Velandia-González",
+     "Marta Gacic-Dobo",
+     "Emma Castro",
+     "Jiawei He",
+     "Megan Schipp",
+     "Amanda Deen",
+     "Simon I Hay",
+     "Stephen S Lim",
+     "Jonathan F Mosser"
+    ],
+    "citation": "Kate Causey et al. (2021). Estimating global and regional disruptions to routine childhood vaccine coverage during the COVID-19 pandemic in 2020: a modelling study.https://doi.org/10.1016/S0140-6736(21)01337-4",
+    "publicationDate": "2021-08-07",
+    "doi": "10.1016/S0140-6736(21)01337-4",
+    "pmid": "34273292",
+    "pmcid": "PMC8285122",
+    "citationCount": 460
+   },
+   "passages": [
+    {
+     "id": "P78",
+     "sourceId": "S18",
+     "order": 0,
+     "text": "## Discussion\nIn this study, we provide the first modelled quantitative assessment of global and regional disruptions to routine immunisation in 2020. Globally, estimated coverage in 2020 fell to 76·7% for DTP3, levels not seen since 2008, while MCV1 dropped to 78·9%, levels not seen since 2006.8 These COVID-19-related disruptions were most severe in the earlier months of the pandemic, reaching a nadir in April, 2020. The second half of 2020 showed signs of recovery, as global monthly doses administered began nearing expected estimates by December, 2020. Nevertheless, recovery efforts were far from complete, with an additional 8·5 million children still missing DTP3 doses and 8·9 million children still missing MCV1 doses, at the end of 2020."
+    },
+    {
+     "id": "P79",
+     "sourceId": "S18",
+     "order": 1,
+     "text": "COVID-19 remains a formidable threat in 2021, with new variants emerging40 and SARS-CoV-2 transmission continuing even as countries are rapidly rolling out COVID-19 vaccines.41 In the absence of concerted routine immunisation catch-up and expansion efforts, especially as populations return to pre-pandemic interactions, the world will face heightened risks of vaccine-preventable diseases in 2021 and beyond.\n\nAs SARS-CoV-2 rapidly spread in March-April, 2020, disruptions to routine immunisation programmes were large and pervasive,42 exacerbating stalled global progress in childhood vaccination.8, 43, 44 In April, 2020, global routine doses of DTP3 and MCV1 fell by an estimated 30% compared to expected levels, with several GBD super-regions experiencing sharper declines."
+    },
+    {
+     "id": "P80",
+     "sourceId": "S18",
+     "order": 2,
+     "text": "Despite disruptions to vaccination, in the short term the transmission risk of vaccine-preventable diseases might have been temporarily mitigated by mask use, physical distancing, and other types of preventive behaviours practised during the pandemic. As evidenced by past epidemics and modelling exercises,45, 46 substantive gaps in vaccine coverage increase the risk of vaccine-preventable disease outbreaks once COVID-19 prevention measures subside and individuals resume pre-pandemic social contact patterns."
+    },
+    {
+     "id": "P81",
+     "sourceId": "S18",
+     "order": 3,
+     "text": "A recent study suggests a potential 10% increase in mortality from vaccine-preventable diseases as a result of pandemic-related disruptions to routine immunisation and other planned vaccination campaigns,45 while other work has associated declines in doses with increases in polio cases in endemic countries.6 Previous infectious disease outbreaks, such as the 2014 Ebola virus epidemic in west Africa, also led to large disruptions to routine immunisation and subsequent measles outbreaks.47, 48, 49 Declines in MCV1 coverage suggest growing immunity gaps and underscore the crucial need for rapid recovery of vaccination services, planned vaccination campaigns, and other catch-up activities to prevent measles outbreaks."
+    },
+    {
+     "id": "P82",
+     "sourceId": "S18",
+     "order": 4,
+     "text": "Vaccination services, whether at fixed sites or via outreach, might have been particularly prone to disruptions given the nature of vaccine administration-close contact between recipients and vaccinators-and the multifaceted ways in which COVID-19 affected vaccine programmes.50, 51 These compounding factors, ranging from supply and facility constraints to fear of SARS-CoV-2 exposure in health-care settings,4, 5, 12, 52 might explain why routine immunisation was among the most affected health services during earlier phases of the pandemic in 2020.7 The precise causes of pandemic-related disruptions to routine immunisation services-and the responses of programmes to those disruptions-have varied across and within countries."
+    },
+    {
+     "id": "P83",
+     "sourceId": "S18",
+     "order": 5,
+     "text": "For instance, some countries sought to maintain routine immunisation services amid lockdown measures but demand nonetheless fell, while others had to temporarily reduce services as programmes faced staff re-deployment for the COVID-19 response, PPE shortages, and new safety requirements.4, 51, 53\nAs is increasingly documented in country reports4 and highlighted in the present analysis, recovery of vaccine delivery is underway in much of the world...."
+    }
+   ],
+   "foundBy": [
+    "search-1-04"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2021-08-07",
+   "authors": [
+    "Kate Causey",
+    "Nancy Fullman",
+    "Reed J D Sorensen",
+    "Natalie C Galles",
+    "Peng Zheng",
+    "Aleksandr Aravkin",
+    "M Carolina Danovaro-Holliday",
+    "Ramon Martinez-Piedra",
+    "Samir V Sodha",
+    "Martha Patricia Velandia-González",
+    "Marta Gacic-Dobo",
+    "Emma Castro",
+    "Jiawei He",
+    "Megan Schipp",
+    "Amanda Deen",
+    "Simon I Hay",
+    "Stephen S Lim",
+    "Jonathan F Mosser"
+   ],
+   "doi": "10.1016/S0140-6736(21)01337-4",
+   "citation": "Kate Causey et al. (2021). Estimating global and regional disruptions to routine childhood vaccine coverage during the COVID-19 pandemic in 2020: a modelling study.https://doi.org/10.1016/S0140-6736(21)01337-4",
+   "citationCount": 460,
+   "abstract": "Title: Estimating global and regional disruptions to routine childhood vaccine coverage during the COVID-19 pandemic in 2020: a modelling study\n\nAuthors: Kate Causey, Nancy Fullman, Reed J D Sorensen, Natalie C Galles, Peng Zheng, Aleksandr Aravkin, M Carolina Danovaro-Holliday, Ramon Martinez-Piedra, Samir V Sodha, Martha Patricia Velandia-González, Marta Gacic-Dobo, Emma Castro, Jiawei He, Megan Schipp, Amanda Deen, Simon I Hay, Stephen S Lim, Jonathan F Mosser\n\nTitle: Summary\n\n## Background\nThe COVID-19 pandemic and efforts to reduce SARS-CoV-2 transmission substantially affected health services worldwide. To better understand the impact of the pandemic on childhood routine immunisation, we estimated disruptions in vaccine coverage associated with the pandemic in 2020, globally and by Global Burden of Disease (GBD) super-region.\n\n## Methods\nFor this analysis we used a two-step hierarchical random spline modelling approach to estimate global and regional disruptions to routine immunisation using administrative data and reports from electronic immunisation systems, with mobility data as a model input. Paired with estimates of vaccine coverage expected in the absence of COVID-19, which were derived from vaccine coverage models from GBD 2020, Release 1 (GBD 2020 R1), we estimated the number of children who missed routinely delivered doses of the third-dose diphtheria-tetanus-pertussis (DTP3) vaccine and first-dose measles-containing vaccine (MCV1) in 2020.\n\n## Findings\nGlobally, in 2020, estimated vaccine coverage was 76·7% (95% uncertainty interval 74·3-78·6) for DTP3 and 78·9% (74·8-81·9) for MCV1, representing relative reductions of 7·7% (6·0-10·1) for DTP3 and 7·9% (5·2-11·7) for MCV1, compared to expected doses delivered in the absence of the COVID-19 pandemic. From January to December, 2020, we estimated that 30·0 million (27·6-33·1) children missed doses of DTP3 and 27·2 million (23·4-32·5) children missed MCV1 doses. Compared to expected gaps in coverage for eligible children in 2020, these estimates represented an additional 8·5 million (6·5-11·6) children not routinely vaccinated with DTP3 and an additional 8·9 million (5·7-13·7) children not routinely vaccinated with MCV1 attributable to the COVID-19 pandemic. Globally, monthly disruptions were highest in April, 2020, across all GBD super-regions, with 4·6 million (4·0-5·4) children missing doses of DTP3 and 4·4 million (3·7-5·2) children missing doses of MCV1. Every GBD super-region saw reductions in vaccine coverage in March and April, with the most severe annual impacts in north Africa and the Middle East, south Asia, and Latin America and the Caribbean. We estimated the lowest annual reductions in vaccine delivery in sub-Saharan Africa, where disruptions remained minimal throughout the year. For some super-regions, including southeast Asia, east Asia, and Oceania for both DTP3 and MCV1, the high-income super-region for DTP3, and south Asia for MCV1, estimates suggest that monthly doses were delivered at or above expected levels during the second half of 2020.\n\n## Interpretation\nRoutine immunisation services faced stark challenges in 2020, with the COVID-19 pandemic causing the most widespread and largest global disruption in recent history. Although the latest coverage trajectories point towards recovery in some regions, a combination of lagging catch-up immunisation services, continued SARS-CoV-2 transmission, and persistent gaps in vaccine coverage before the pandemic still left millions of children under-vaccinated or unvaccinated against preventable diseases at the end of 2020, and these gaps are likely to extend throughout 2021. Strengthening routine immunisation data systems and efforts to target resources and outreach will be essential to minimise the risk of vaccine-preventable disease outbreaks, reach children who missed routine vaccine doses during the pandemic, and accelerate progress towards higher and more equitable vaccination coverage over the next decade.\n\n## Funding\nBill & Melinda Gates Foundation.",
+   "relevanceScore": 0.97
+  },
+  {
+   "id": "S19",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC10789037",
+   "title": "Effect of Covid pandemic on immunization status of children in tertiary care Hospital of North India: reason for partial and non-immunization a cross-sectional study",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC10789037",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "c46ad929-ac8a-490d-8f82-658c560abd2a:PMC10789037:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Narender Kumar",
+     "Pinki Allyhan",
+     "Anju Aggarwal"
+    ],
+    "citation": "Narender Kumar et al. (2024). Effect of Covid pandemic on immunization status of children in tertiary care Hospital of North India: reason for partial and non-immunization a cross-sectional study.https://doi.org/10.1186/s41043-023-00494-z",
+    "publicationDate": "2024-01-15",
+    "doi": "10.1186/s41043-023-00494-z",
+    "pmid": "38221618",
+    "pmcid": "PMC10789037",
+    "citationCount": 2
+   },
+   "passages": [
+    {
+     "id": "P84",
+     "sourceId": "S19",
+     "order": 0,
+     "text": "## Introduction\nCOVID-19 disease was officially declared as pandemic in March 2020 and lasted for about 2 years. Control measures included restriction on movements (lockdown) resulting in disruption of health care services including routine immunization. In May 2020, WHO reported nearly 90% disruptions to essential health services, immunization services being most frequently affected [1, 2]. Coverage of DPT-3 and first dose of measles containing vaccine (MCV-1) dropped from 86% in 2019 to 81% in 2021, leaving around 5 million more children unvaccinated in 2021 as compared to 2019 [3]. According to UNICEF, 67 million children missed out entirely or partially on routine immunization between 2019 and 2021 [4]."
+    },
+    {
+     "id": "P85",
+     "sourceId": "S19",
+     "order": 1,
+     "text": "Zero-dose children (unvaccinated) increased from 13 million in 2019 to 18 million in 2021 and the partially vaccinated children increased from 6 million in 2019 to 25 million in 2021 [4]. Due to sharp decline in vaccinated children, one in five children worldwide were not fully protected against vaccine-preventable diseases (VPDs). This can lead to secondary outbreaks of VPDs and higher childhood morbidity and mortality. The number of measles cases doubled in 2022 compared with the previous year [5].\n\nPrior to COVID-19 pandemic, inequity in routine immunization has been reported, particularly in low- and middle-income countries (LMICs), with children in low socioeconomic strata and remote rural areas less likely to be fully vaccinated due to inadequate health infrastructure and poor supply chain [6]."
+    },
+    {
+     "id": "P86",
+     "sourceId": "S19",
+     "order": 2,
+     "text": "Although immunization coverage in India increased from 62% (NFHS 2015-16) to 76.4% (NFHS 2019-21) in children of age 12-23 months by special immunization drives like Mission Indradhanush, there is evidence of existing inequalities in routine immunization coverage in India prior to COVID-19 pandemic [7-10]. Several barriers during the pandemic including parental and health care worker’s concerns regarding exposure to COVID infection, transport restrictions due to lockdown, economic hardships, reallocation of resources, disruptions in supply chains acted as an add-on to the existing inequities in routine immunization [1, 11]. Studies from India have reported major decline in vaccination coverage during the pandemic period [12, 13]. However, no study has been conducted in the post-COVID period to assess the extent of recovery from the impact of the pandemic."
+    },
+    {
+     "id": "P87",
+     "sourceId": "S19",
+     "order": 3,
+     "text": "We conducted this study to determine the impact of COVID-19 pandemic on routine immunization and assess the immunization status of children in the post-COVID era.\n\n## Materials and methods\nWe conducted this cross-sectional survey in a tertiary care hospital of Delhi from February 2023 to May 2023 after approval from the institutional ethical committee (IECHR-2023-58-1-R1). According to Kumar et al*.*, 17.8% children admitted in hospital were completely immunized [14]. Sample size was calculated for a power of 80%, and alpha error of 0.05 was 225. Written informed consent were obtained from the parents. Parents of 225 consecutive children 1-6 years in the pediatric ward were interviewed by semi-structured open-ended questionnaire at the time discharge from hospital. Demographic and socioeconomic data were recorded when the children were well enough to be discharged."
+    },
+    {
+     "id": "P88",
+     "sourceId": "S19",
+     "order": 4,
+     "text": "Children who had received BCG, three doses each of oral polio vaccine (OPV)/pentavalent vaccine/rotavirus vaccine and one dose of measles vaccine within first year of life were classified as completely immunized(14). Those who had missed any dose of a mentioned vaccines were labeled as partially immunized, and those who had not received any vaccine within first year of life were classified as non-immunized(14). Immunization status confirmed with immunization card or hospital prescriptions. Reasons for partial and non-immunization were recorded. If there was delay in routine immunization due to COVID-19 pandemic, reasons were recorded for the same.\n\nStatistical analysis was done using SPSS v29...."
+    }
+   ],
+   "foundBy": [
+    "search-1-04"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2024-01-15",
+   "authors": [
+    "Narender Kumar",
+    "Pinki Allyhan",
+    "Anju Aggarwal"
+   ],
+   "doi": "10.1186/s41043-023-00494-z",
+   "citation": "Narender Kumar et al. (2024). Effect of Covid pandemic on immunization status of children in tertiary care Hospital of North India: reason for partial and non-immunization a cross-sectional study.https://doi.org/10.1186/s41043-023-00494-z",
+   "citationCount": 2,
+   "abstract": "Title: Effect of Covid pandemic on immunization status of children in tertiary care Hospital of North India: reason for partial and non-immunization a cross-sectional study\n\nAuthors: ['Narender Kumar' 'Pinki Allyhan' 'Anju Aggarwal']\n\n## Background\nLow immunization coverage in India attributes to many factors including sociodemographic factors and people’s behavior. COVID-19 pandemic resulted in disruptions in achieving optimum availability and utilization of immunization services. This study was carried out to find out the immunization status of children in the post COVID era and various factors responsible for non-immunization during the pandemic.\n\n## Methods\nThis cross-sectional study included parents of 225 admitted children aged 1-6 years were interviewed using a semi-structured open-ended questionnaire. Children were classified as completely immunized, partially immunized and unimmunized on the basis of vaccines missed given under first year of life. Reasons for non-immunization and delay/missed vaccination during COVID-19 pandemic were recorded.\n\n## Results\nOf the 225 children, 162 (72%; 95% CI 66-78%) were completely immunized, 55 (24.4%; 95% CI 19-30%) were partially immunized and 8 (3.6%; 95% CI 1-6%) were unimmunized. Parents with hospital deliveries, higher education level and lesser birth order were more likely to have children with better immunization status (*p* < 0.05). First dose of measles scheduled at 9 months and 3rd dose of pentavalent vaccine/OPV/Rotavirus vaccine scheduled at 14 weeks were most commonly missed vaccines among partially immunized. Lack of awareness (*n* = 36, 57.1%; 95% CI 45-70%) was the common reason for partial and non-immunization followed by illness of child (*n* = 21, 33.3%; 95% CI 21-45%) and COVID-19 pandemic (*n* = 11, 17.4%; 95% CI 8-27%). Pandemic was reason for delay in 50 (22.2%; 95% CI 17-28%) children. Restrictions of movement (64%; 95% CI 50-78%), fear of being exposed to COVID-19 (52%; 95% CI 38-66%) were the most common reasons for delay during the pandemic. Of the 50 children who had delay due to pandemic, 39 children (17.3%; 95% CI 12-22%) received their catch-up immunization after the pandemic. No child remained completely unimmunized due to COVID-19 pandemic.\n\n## Conclusions\nAlthough COVID-19 pandemic resulted in disruptions in routine immunization services, sociodemographic factors such as awareness for immunization, parental education and various beliefs for immunization were responsible for the children remaining unimmunized or partially immunized after the pandemic.",
+   "relevanceScore": 0.8718281791664514
+  },
+  {
+   "id": "S20",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC10951961",
+   "title": "Estimating the health effects of COVID-19-related immunisation disruptions in 112 countries during 2020–30: a modelling study",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC10951961",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "b5bf3aaa-caaf-4975-9323-10858067c6d7:PMC10951961:1",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Anna-Maria Hartner",
+     "Xiang Li",
+     "Susy Echeverria-Londono",
+     "Jeremy Roth",
+     "Kaja Abbas",
+     "Megan Auzenbergs",
+     "Margaret J de Villiers",
+     "Matthew J Ferrari",
+     "Keith Fraser",
+     "Han Fu",
+     "Timothy Hallett",
+     "Wes Hinsley",
+     "Mark Jit",
+     "Andromachi Karachaliou",
+     "Sean M Moore",
+     "Shevanthi Nayagam",
+     "Timos Papadopoulos",
+     "T Alex Perkins",
+     "Allison Portnoy",
+     "Quan Tran Minh",
+     "Emilia Vynnycky",
+     "Amy K Winter",
+     "Holly Burrows",
+     "Cynthia Chen",
+     "Hannah E Clapham",
+     "Aniruddha Deshpande",
+     "Sarah Hauryski",
+     "John Huber",
+     "Kevin Jean",
+     "Chaelin Kim",
+     "Jong-Hoon Kim",
+     "Jemima Koh",
+     "Benjamin A Lopman",
+     "Virginia E Pitzer",
+     "Yvonne Tam",
+     "Philipp Lambach",
+     "So Yoon Sim",
+     "Kim Woodruff",
+     "Neil M Ferguson",
+     "Caroline L Trotter",
+     "Katy A M Gaythorpe"
+    ],
+    "citation": "Anna-Maria Hartner et al. (2024). Estimating the health effects of COVID-19-related immunisation disruptions in 112 countries during 2020–30: a modelling study.https://doi.org/10.1016/S2214-109X(23)00603-4",
+    "publicationDate": "2024-03-12",
+    "doi": "10.1016/S2214-109X(23)00603-4",
+    "pmid": "38485425",
+    "pmcid": "PMC10951961",
+    "citationCount": 24
+   },
+   "passages": [
+    {
+     "id": "P89",
+     "sourceId": "S20",
+     "order": 0,
+     "text": "</TB>\nThe effects of COVID-19 on routine-immunisation delivery lingered in 2021; globally, routine-immunisation coverage declined in every region, with 25 million infants missing out on one or more doses of DTP vaccine, an additional 6 million compared with 2019.4 During the fourth quarter of 2021, disruptions to immunisation services were reported by 53% of countries subsequently included in this study, representing an 11% increase from the third quarter. Furthermore, many SIAs, which are crucial in achieving vaccine-coverage goals and reaching people missed by routine immunisation, were postponed."
+    },
+    {
+     "id": "P90",
+     "sourceId": "S20",
+     "order": 1,
+     "text": "For example, 18 measles campaigns that had been postponed since 2020 still had not been conducted by 2021.5 The COVID-19 pandemic led to the largest sustained drop in immunisation in the past three decades, exacerbated by resource diversion and supply chain disruptions.4, 6 Additionally, social, political, and economic disruptions after the pandemic have the potential to result in continued low vaccine coverage and under-immunised cohorts in the future if there is no concerted global effort to reverse this decline.7 Although partial recovery was observed in some countries beginning in 2021, it was variable by geography, demographic, and vaccine.8\nBefore 2020, immunisation efforts, including progress on the Global Vaccine Action Plan 2011-20,9 plateaued in terms of coverage of the third dose of DTP and the first dose of measles-containing vaccine.9 More than 19 million children in 2019 still did not have a full course of DTP vaccine; these children often lived in low-income households in which families had little access to formal education, highlighting the persistent inequities in immunisation access.2, 9, 10 Furthermore, increasing vaccine hesitancy, especially after the start of the COVID-19 pandemic, has contributed to declines in childhood-vaccine demand."
+    },
+    {
+     "id": "P91",
+     "sourceId": "S20",
+     "order": 2,
+     "text": "There was a measurable drop in confidence in 46 of 55 countries.11, 12 Addressing these existing immunity and coverage gaps will require a change in vaccination strategies, an increase in further immunisation catch-ups through campaigns or intensified routine-immunisation activities, and strong political commitment to the WHO Immunization Agenda 2030."
+    },
+    {
+     "id": "P92",
+     "sourceId": "S20",
+     "order": 3,
+     "text": "Future efforts by global partners to restore coverage losses were announced in April, 2023.13\nThis study is the first large-scale evaluation of the effect of disruptions in vaccine coverage, in terms of morbidity and mortality averted, since the WHO-UNICEF Estimates of National Immunization Coverage (WUENIC), capturing the effects of coverage disruption, were published in July, 2022.6 We included projections for 14 antigens: typhoid, measles, meningitis A, hepatitis B, human papillomavirus (HPV), *Streptococcus pneumoniae* (prevented by the pneumococcal conjugate vaccine), *Haemophilus influenzae* type b (HIB), rotavirus, Japanese encephalitis, yellow fever, rubella, diphtheria, tetanus, and pertussis, with further analysis on outbreak-prone or priority diseases."
+    },
+    {
+     "id": "P93",
+     "sourceId": "S20",
+     "order": 4,
+     "text": "We aimed to quantify the effects of vaccine-coverage disruption on routine and campaign immunisation services, identify cohorts and regions that could particularly benefit from catch-up activities,14 and establish the extent to which losses in effect could be recovered.\n<FG id='tbl1'>\n**Table 1**\n<T>\n| | **African region** | **Eastern Mediterranean region** | **European region** | **Region of the Americas** | **South-East Asia region** | **Western Pacific region** | **Total** |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| HPV | 96 (86 to 106) | 0 (0 to 0) | 1 (1 to 1) | 13 (12 to 15) | −86 (−123 to −53) | 3 (2 to 4) | 26 (−12 to 61) |\n| Hepatitis B | 315 (279 to 354) | 15 (9 to 22) | 0 (0 to 0) | 0 (0 to 0) | 122 (95 to 143) | 67 (48 to 82) | 518 (456 to 572) |\n| Measles | 26 498 (4884 to 79 034) | 2918 (927 to 13 999) | 642 (283 to 1360) | 1389 (74 to 3849) | 12 899 (5529 to 35 276) | 199 (−221 to 1565) | 44 544 (13 794 to 130 657) |\n..."
+    }
+   ],
+   "foundBy": [
+    "search-1-04"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2024-03-12",
+   "authors": [
+    "Anna-Maria Hartner",
+    "Xiang Li",
+    "Susy Echeverria-Londono",
+    "Jeremy Roth",
+    "Kaja Abbas",
+    "Megan Auzenbergs",
+    "Margaret J de Villiers",
+    "Matthew J Ferrari",
+    "Keith Fraser",
+    "Han Fu",
+    "Timothy Hallett",
+    "Wes Hinsley",
+    "Mark Jit",
+    "Andromachi Karachaliou",
+    "Sean M Moore",
+    "Shevanthi Nayagam",
+    "Timos Papadopoulos",
+    "T Alex Perkins",
+    "Allison Portnoy",
+    "Quan Tran Minh",
+    "Emilia Vynnycky",
+    "Amy K Winter",
+    "Holly Burrows",
+    "Cynthia Chen",
+    "Hannah E Clapham",
+    "Aniruddha Deshpande",
+    "Sarah Hauryski",
+    "John Huber",
+    "Kevin Jean",
+    "Chaelin Kim",
+    "Jong-Hoon Kim",
+    "Jemima Koh",
+    "Benjamin A Lopman",
+    "Virginia E Pitzer",
+    "Yvonne Tam",
+    "Philipp Lambach",
+    "So Yoon Sim",
+    "Kim Woodruff",
+    "Neil M Ferguson",
+    "Caroline L Trotter",
+    "Katy A M Gaythorpe"
+   ],
+   "doi": "10.1016/S2214-109X(23)00603-4",
+   "citation": "Anna-Maria Hartner et al. (2024). Estimating the health effects of COVID-19-related immunisation disruptions in 112 countries during 2020–30: a modelling study.https://doi.org/10.1016/S2214-109X(23)00603-4",
+   "citationCount": 24,
+   "abstract": "Title: Estimating the health effects of COVID-19-related immunisation disruptions in 112 countries during 2020–30: a modelling study\n\nAuthors: Anna-Maria Hartner, Xiang Li, Susy Echeverria-Londono, Jeremy Roth, Kaja Abbas, Megan Auzenbergs, Margaret J de Villiers, Matthew J Ferrari, Keith Fraser, Han Fu, Timothy Hallett, Wes Hinsley, Mark Jit, Andromachi Karachaliou, Sean M Moore, Shevanthi Nayagam, Timos Papadopoulos, T Alex Perkins, Allison Portnoy, Quan Tran Minh, Emilia Vynnycky, Amy K Winter, Holly Burrows, Cynthia Chen, Hannah E Clapham, Aniruddha Deshpande, Sarah Hauryski, John Huber, Kevin Jean, Chaelin Kim, Jong-Hoon Kim, Jemima Koh, Benjamin A Lopman, Virginia E Pitzer, Yvonne Tam, Philipp Lambach, So Yoon Sim, Kim Woodruff, Neil M Ferguson, Caroline L Trotter, Katy A M Gaythorpe\n\nTitle: Summary\n\n## Background\nThere have been declines in global immunisation coverage due to the COVID-19 pandemic. Recovery has begun but is geographically variable. This disruption has led to under-immunised cohorts and interrupted progress in reducing vaccine-preventable disease burden. There have, so far, been few studies of the effects of coverage disruption on vaccine effects. We aimed to quantify the effects of vaccine-coverage disruption on routine and campaign immunisation services, identify cohorts and regions that could particularly benefit from catch-up activities, and establish if losses in effect could be recovered.\n\n## Methods\nFor this modelling study, we used modelling groups from the Vaccine Impact Modelling Consortium from 112 low-income and middle-income countries to estimate vaccine effect for 14 pathogens. One set of modelling estimates used vaccine-coverage data from 1937 to 2021 for a subset of vaccine-preventable, outbreak-prone or priority diseases (ie, measles, rubella, hepatitis B, human papillomavirus [HPV], meningitis A, and yellow fever) to examine mitigation measures, hereafter referred to as recovery runs. The second set of estimates were conducted with vaccine-coverage data from 1937 to 2020, used to calculate effect ratios (ie, the burden averted per dose) for all 14 included vaccines and diseases, hereafter referred to as full runs. Both runs were modelled from Jan 1, 2000, to Dec 31, 2100. Countries were included if they were in the Gavi, the Vaccine Alliance portfolio; had notable burden; or had notable strategic vaccination activities. These countries represented the majority of global vaccine-preventable disease burden. Vaccine coverage was informed by historical estimates from WHO-UNICEF Estimates of National Immunization Coverage and the immunisation repository of WHO for data up to and including 2021. From 2022 onwards, we estimated coverage on the basis of guidance about campaign frequency, non-linear assumptions about the recovery of routine immunisation to pre-disruption magnitude, and 2030 endpoints informed by the WHO Immunization Agenda 2030 aims and expert consultation. We examined three main scenarios: no disruption, baseline recovery, and baseline recovery and catch-up.\n\n## Findings\nWe estimated that disruption to measles, rubella, HPV, hepatitis B, meningitis A, and yellow fever vaccination could lead to 49 119 additional deaths (95% credible interval [CrI] 17 248-134 941) during calendar years 2020-30, largely due to measles. For years of vaccination 2020-30 for all 14 pathogens, disruption could lead to a 2·66% (95% CrI 2·52-2·81) reduction in long-term effect from 37 378 194 deaths averted (34 450 249-40 241 202) to 36 410 559 deaths averted (33 515 397-39 241 799). We estimated that catch-up activities could avert 78·9% (40·4-151·4) of excess deaths between calendar years 2023 and 2030 (ie, 18 900 [7037-60 223] of 25 356 [9859-75 073]).\n\n## Interpretation\nOur results highlight the importance of the timing of catch-up activities, considering estimated burden to improve vaccine coverage in affected cohorts. We estimated that mitigation measures for measles and yellow fever were particularly effective at reducing excess burden in the short term. Additionally, the high long-term effect of HPV vaccine as an important cervical-cancer prevention tool warrants continued immunisation efforts after disruption.\n\n## Funding\nThe Vaccine Impact Modelling Consortium, funded by Gavi, the Vaccine Alliance and the Bill & Melinda Gates Foundation.\n\n## Translations\nFor the Arabic, Chinese, French, Portguese and Spanish translations of the abstract see Supplementary Materials section.",
+   "relevanceScore": 0.8691328662492795
+  },
+  {
+   "id": "S21",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC10153718",
+   "title": "An evaluation of the early impact of the COVID-19 pandemic on Zambia’s routine immunization program Early impact of the COVID-19 pandemic on Zambia’s routine immunization program",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC10153718",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "ca2303a4-49dc-4498-8bc7-fc84b1b85c8d:PMC10153718:6",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Amy K. Winter",
+     "Saki Takahashi",
+     "Andrea C. Carcelen",
+     "Kyla Hayford",
+     "Wilbroad Mutale",
+     "Francis D. Mwansa",
+     "Nyambe Sinyange",
+     "David Ngula",
+     "William J. Moss",
+     "Simon Mutembo",
+     "Jong-Hoon Kim"
+    ],
+    "citation": "Amy K. Winter et al. (2023). An evaluation of the early impact of the COVID-19 pandemic on Zambia’s routine immunization program Early impact of the COVID-19 pandemic on Zambia’s routine immunization program.https://doi.org/10.1371/journal.pgph.0000554",
+    "publicationDate": "2023-05-02",
+    "doi": "10.1371/journal.pgph.0000554",
+    "pmid": "37130089",
+    "pmcid": "PMC10153718",
+    "citationCount": 8
+   },
+   "passages": [
+    {
+     "id": "P94",
+     "sourceId": "S21",
+     "order": 0,
+     "text": "## Discussion\nWe performed a detailed analysis to estimate changes in the national routine immunization program in Zambia during the pandemic year 2020, and its impact on the number of missed children (and risk of measles outbreak) at the district level (administrative level 2). The methodological framework developed for this analysis can be used to estimate COVID-19 pandemic disruptions and its impact at the subnational scale in other countries or for other vaccines. Compared to pre-pandemic years 2018/2019, this study estimated minimal pandemic-related disruptions to childhood MR1, Penta1, and Penta3 vaccination in Zambia in 2020.\n\nWe estimated that the average percent reduction in proportion vaccinated between January and October 2022 was 6.29%, 3.73%, and 2.65% for MR1, Penta1, and Penta3 respectively."
+    },
+    {
+     "id": "P95",
+     "sourceId": "S21",
+     "order": 1,
+     "text": "This is equivalent to an absolute reduction in the monthly proportion vaccinated by 0.005, 0.003, and 0.002. This translation to absolute reduction is in line with estimates generated by Causey et al. 2021, who estimated 0.5% (95% uncertainty intervals 0.3-0.6) and 0.2% (95% uncertainty intervals 0.1-0.5) reduction for MR1 and Penta3 respectively in Zambia in 2020 [2]. Among the 94 countries for which 2020 changes in routine vaccination were estimated by Causey et al. 2021, Zambia is in the top 10% of countries with minimal disruption (i.e., <0.5% decrease in 2020 MR1 coverage) [2].\n\nContinued routine and catch-up immunization services during the pandemic have shown to be a net benefit in modelling studies [3]."
+    },
+    {
+     "id": "P96",
+     "sourceId": "S21",
+     "order": 2,
+     "text": "Regardless, there remain concerns about the potential for SARS-CoV-2 transmission during routine or campaign vaccination activities because of interactions with healthcare workers or other individuals seeking services. Zambia’s Child Health Weeks conducted in June and November of 2020 took place despite the pandemic. The purpose of Zambia’s Child Health Week, held biannually, is to reach eligible children who had not yet received their routine vaccines. This purpose was critically fulfilled during the pandemic year 2020 when the June Child Health Week resulted in a greater increase in the number of vaccinated children from the pre-pandemic years 2018/2019 for MR1 and Penta3. The MR vaccination campaign that was delayed two months was instituted during Zambia’s second yearly Child Health Week in November 2020."
+    },
+    {
+     "id": "P97",
+     "sourceId": "S21",
+     "order": 3,
+     "text": "This analysis demonstrates the benefits of continuing with routine immunization services during the pandemic and using catch-up vaccination activities to vaccinate those children who may have missed due to COVID-19 pandemic disruptions.\n\nOngoing collaborations and established research programs on measles and rubella in Zambia allowed a timely assessment of the impact of COVID-19 disruptions on routine immunization services and the impact of delaying a MR vaccination campaign for two months. For example, rich measles serological data collected in 2016 from a national serosurvey was used to set a baseline R effective for assessing changes in measles outbreak risk over months of disruption [20]. We identified minimal increases in risk of a measles outbreak due to postponing the MR vaccination campaign by two months; over 10 months measles Re increased by 0.05% on average across districts."
+    },
+    {
+     "id": "P98",
+     "sourceId": "S21",
+     "order": 4,
+     "text": "R effective is the average number of people a typical with disease will go onto infect. It is an imprecise summary measure that hides variation and tends to have large uncertainty bounds [24, 25]. Assuming R effective is 1.00, a 0.05% increase means R effective is now 1.005; this is a minimal change relative to the variation in these estimates. In the end, the MR campaign was indeed delayed with no outbreaks reported over the course of those two months.\n\nThis study is subject to several limitations. The first is our assumption that differences in routine vaccination rates in 2020, compared to 2018/2019, is attributable to COVID-19 related disruptions...."
+    }
+   ],
+   "foundBy": [
+    "search-1-04"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2023-05-02",
+   "authors": [
+    "Amy K. Winter",
+    "Saki Takahashi",
+    "Andrea C. Carcelen",
+    "Kyla Hayford",
+    "Wilbroad Mutale",
+    "Francis D. Mwansa",
+    "Nyambe Sinyange",
+    "David Ngula",
+    "William J. Moss",
+    "Simon Mutembo",
+    "Jong-Hoon Kim"
+   ],
+   "doi": "10.1371/journal.pgph.0000554",
+   "citation": "Amy K. Winter et al. (2023). An evaluation of the early impact of the COVID-19 pandemic on Zambia’s routine immunization program Early impact of the COVID-19 pandemic on Zambia’s routine immunization program.https://doi.org/10.1371/journal.pgph.0000554",
+   "citationCount": 8,
+   "abstract": "Title: An evaluation of the early impact of the COVID-19 pandemic on Zambia’s routine immunization program Early impact of the COVID-19 pandemic on Zambia’s routine immunization program\n\nAuthors: ['Amy K. Winter' 'Saki Takahashi' 'Andrea C. Carcelen' 'Kyla Hayford'\n 'Wilbroad Mutale' 'Francis D. Mwansa' 'Nyambe Sinyange' 'David Ngula'\n 'William J. Moss' 'Simon Mutembo' 'Jong-Hoon Kim']\n\nImplications of the COVID-19 pandemic for both populations and healthcare systems are vast. In addition to morbidity and mortality from COVID-19, the pandemic also disrupted local health systems, including reductions or delays in routine vaccination services and catch-up vaccination campaigns. These disruptions could lead to outbreaks of other infectious diseases that result in an additional burden of disease and strain on the healthcare system. We evaluated the impact of the COVID-19 pandemic on Zambia’s routine childhood immunization program in 2020 using multiple sources of data. We relied on administrative vaccination data and Zambia’s 2018 Demographic and Health Survey to project national disruptions to district-specific routine childhood vaccination coverage within the pandemic year 2020. Next, we leveraged a 2016 population-based serological survey to predict age-specific measles seroprevalence and assessed the impact of changes in vaccination coverage on measles outbreak risk in each district. We found minor disruptions to routine administration of measles-rubella and pentavalent vaccines in 2020. This was in part due to Zambia’s Child Health Week held in June of 2020 which helped to reach children missed during the first six months of the year. We estimated that the two-month delay in a measles-rubella vaccination campaign, originally planned for September of 2020 but conducted in November of 2020 as a result of the pandemic, had little impact on modeled district-specific measles outbreak risks. This study estimated minimal increases in the number of children missed by vaccination services in Zambia during 2020. However, the ongoing SARS-CoV-2 transmission since our analysis concluded means efforts to maintain routine immunization services and minimize the risk of measles outbreaks will continue to be critical. The methodological framework developed in this analysis relied on routinely collected data to estimate disruptions of the COVID-19 pandemic to national routine vaccination program performance and its impact on children missed at the subnational level can be deployed in other countries or for other vaccines.",
+   "relevanceScore": 0.8024116214425189
+  },
+  {
+   "id": "S22",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36799851",
+   "title": "The re-emergence of measles is posing an imminent global threat owing to decline in its vaccination rates amid COVID-19 pandemic: a special focus on recent outbreak in India - a call for massive vaccination drive to be enhanced at global level.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36799851",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "65fd56fa-af28-5b42-b510-e28e12e25e80:36799851:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Tarun K Suvvari",
+     "Venkataramana Kandi",
+     "Ranjan K Mohapatra",
+     "Hitesh Chopra",
+     "Md Aminul Islam",
+     "Kuldeep Dhama"
+    ],
+    "citation": "Tarun K Suvvari et al. (2023). The re-emergence of measles is posing an imminent global threat owing to decline in its vaccination rates amid COVID-19 pandemic: a special focus on recent outbreak in India - a call for massive vaccination drive to be enhanced at global level.https://doi.org/10.1097/JS9.0000000000000228",
+    "publicationDate": "2023-02-01",
+    "doi": "10.1097/JS9.0000000000000228",
+    "pmid": "36799851",
+    "pmcid": "PMC10389501",
+    "citationCount": 15
+   },
+   "passages": [
+    {
+     "id": "P99",
+     "sourceId": "S22",
+     "order": 0,
+     "text": "Dear Editor, The ongoing coronavirus disease 2019 (COVID-19) pandemic has severely impacted the quality of life on Earth. Another important challenge that the pandemic brought to the public’s health is the disruption of with reference to routine vaccination procedures that were in place for the elimination of other microbial infectious diseases. Among these vaccine-preventable diseases (VPDs), measles, caused by the Measles virus (MeV), belonging to the Morbillivirus genus of the Paramyxoviridae family, is currently responsible for sporadic outbreaks among children. This is majorly attributed to the lag in the distribution of vaccine caused by lockdowns and restricted movements during COVID-19 pandemic."
+    },
+    {
+     "id": "P100",
+     "sourceId": "S22",
+     "order": 1,
+     "text": "According to the WHO and United Nations International Children Education Fund data, more than 23 million children missed their routine vaccination doses (https://www.who.int/news/item/15-07-2021-covid-19-pandemic-leads-to-major-backsliding-on-childhood-vaccinations-new-who-unicef-data-shows). Disruption in the routine immunizations for other diseases, including diphtheria, pertussis, and tetani (DPT), polio, and others, was confirmed to be prevalent in most countries throughout the world1. Vaccine doses administered in pandemic times were significantly reduced as compared to the prepandemic era2. Notably, MeV is one of the most contagious viruses, having a basic reproduction number R0 of 12–18 are being transmitted via direct contact and through the air."
+    },
+    {
+     "id": "P101",
+     "sourceId": "S22",
+     "order": 2,
+     "text": "MeV remains an important re-emerging virus revealing continuous increase in prevalence globally during last decade with more than 200 000 deaths per year, and the slow-down of ample vaccination campaigns facilitated aggravation of MeV infections during the COVID-19 times (https://www.who.int/news/item/22-05-2020-at-least-80-million-children-under-one-at-risk-of-diseases-such-as-diphtheria-measles-and-polio-as-covid-19-disrupts-routine-vaccination-efforts-warn-gavi-who-and-unicef). A prepandemic analysis revealed that globally more than one million children die due to measles. The measles vaccine, the measles–rubella vaccine, and the measles–mumps–rubella triple vaccine are used throughout the world and may potentially contribute to the elimination of these microbes. In the late COVID-19 pandemic, there has been rise of several infectious viral disease outbreaks across the globe."
+    },
+    {
+     "id": "P102",
+     "sourceId": "S22",
+     "order": 3,
+     "text": "Recently, Mumbai (a metropolitan city in Maharashtra, India) reported several outbreaks of measles across the city. As of 25 November 2022, a total of 233 confirmed cases and 13 deaths have been reported in Mumbai due to measles, with thousands of suspected cases (https://economictimes.indiatimes.com/news/mumbai-news/mumbai-struggles-with-measles-outbreak-lack-of-vaccination-poor-living-conditions-to-blame-say-health-officials/articleshow/95635875.cms). After tomato flu and acute hepatitis, it is the third culprit affecting children in the COVID-19 era. The etiology of both of the former is unknown and still debatable. Measles is commonly seen in children and can be life-threatening for children and infants. It spreads through the airborne respiratory droplets released during coughing or sneezing."
+    },
+    {
+     "id": "P103",
+     "sourceId": "S22",
+     "order": 4,
+     "text": "The incubation period of MeV is 10–14 days, and common symptoms include mild fever, cough, skin rashes, sore throat, coryza, diarrhea and conjunctivitis to severe pneumonia and encephalitis3. MeV infection causes transient immunosuppression and weakens immunity in children, which predisposes them to opportunistic infections and lowers the efficacy of previous vaccination-induced immunity against other pathogens and thus ultimately makes them susceptible to pneumonia, malnutrition, and other complications3. Measles could also predispose people to acute encephalitis and other neurological complications. Moreover, long-term sequalae, including subacute sclerosing panencephalitis, may be noticed among people infected with MeV4...."
+    }
+   ],
+   "foundBy": [
+    "search-1-04"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2023-02-01",
+   "authors": [
+    "Tarun K Suvvari",
+    "Venkataramana Kandi",
+    "Ranjan K Mohapatra",
+    "Hitesh Chopra",
+    "Md Aminul Islam",
+    "Kuldeep Dhama"
+   ],
+   "doi": "10.1097/JS9.0000000000000228",
+   "citation": "Tarun K Suvvari et al. (2023). The re-emergence of measles is posing an imminent global threat owing to decline in its vaccination rates amid COVID-19 pandemic: a special focus on recent outbreak in India - a call for massive vaccination drive to be enhanced at global level.https://doi.org/10.1097/JS9.0000000000000228",
+   "citationCount": 15,
+   "abstract": "Title: The re-emergence of measles is posing an imminent global threat owing to decline in its vaccination rates amid COVID-19 pandemic: a special focus on recent outbreak in India - a call for massive vaccination drive to be enhanced at global level.\n\nAuthors: Tarun K Suvvari, Venkataramana Kandi, Ranjan K Mohapatra, Hitesh Chopra, Md Aminul Islam, Kuldeep Dhama\n\nDear Editor, The ongoing coronavirus disease 2019 (COVID-19) pandemic has severely impacted the quality of life on Earth. Another important challenge that the pandemic brought to the public’s health is the disruption of with reference to routine vaccination procedures that were in place for the elimination of other microbial infectious diseases. Among these vaccine-preventable diseases (VPDs), measles, caused by the Measles virus (MeV), belonging to the Morbillivirus genus of the Paramyxoviridae family, is currently responsible for sporadic outbreaks among children. This is majorly attributed to the lag in the distribution of vaccine caused by lockdowns and restricted movements during COVID-19 pandemic. According to the WHO and United Nations International Children Education Fund data, more than 23 million children missed their routine vaccination doses (https://www.who.int/news/item/15-07-2021-covid-19-pandemic-leads-to-major-backsliding-on-childhood-vaccinations-new-who-unicef-data-shows). Disruption in the routine immunizations for other diseases, including diphtheria, pertussis, and tetani (DPT), polio, and others, was confirmed to be prevalent in most countries throughout the world1. Vaccine doses administered in pandemic times were significantly reduced as compared to the prepandemic era2. Notably, MeV is one of the most contagious viruses, having a basic reproduction number R0 of 12–18 are being transmitted via direct contact and through the air. MeV remains an important re-emerging virus revealing continuous increase in prevalence globally during last decade with more than 200 000 deaths per year, and the slow-down of ample vaccination campaigns facilitated aggravation of MeV infections during the COVID-19 times (https://www.who.int/news/item/22-05-2020-at-least-80-million-children-under-one-at-risk-of-diseases-such-as-diphtheria-measles-and-polio-as-covid-19-disrupts-routine-vaccination-efforts-warn-gavi-who-and-unicef). A prepandemic analysis revealed that globally more than one million children die due to measles. The measles vaccine, the measles–rubella vaccine, and the measles–mumps–rubella triple vaccine are used throughout the world and may potentially contribute to the elimination of these microbes. In the late COVID-19 pandemic, there has been rise of several infectious viral disease outbreaks across the globe. Recently, Mumbai (a metropolitan city in Maharashtra, India) reported several outbreaks of measles across the city. As of 25 November 2022, a total of 233 confirmed cases and 13 deaths have been reported in Mumbai due to measles, with thousands of suspected cases (https://economictimes.indiatimes.com/news/mumbai-news/mumbai-struggles-with-measles-outbreak-lack-of-vaccination-poor-living-conditions-to-blame-say-health-officials/articleshow/95635875.cms). After tomato flu and acute hepatitis, it is the third culprit affecting children in the COVID-19 era. The etiology of both of the former is unknown and still debatable. Measles is commonly seen in children and can be life-threatening for children and infants. It spreads through the airborne respiratory droplets released during coughing or sneezing. The incubation period of MeV is 10–14 days, and common symptoms include mild fever, cough, skin rashes, sore throat, coryza, diarrhea and conjunctivitis to severe pneumonia and encephalitis3. MeV infection causes transient immunosuppression and weakens immunity in children, which predisposes them to opportunistic infections and lowers the efficacy of previous vaccination-induced immunity against other pathogens and thus ultimately makes them susceptible to pneumonia, malnutrition, and other complications3. Measles could also predispose people to acute encephalitis and other neurological complications. Moreover, long-term sequalae, including subacute sclerosing panencephalitis, may be noticed among people infected with MeV4. The major reasons for the MeV outbreak are vaccine hesitancy, poor living conditions, inadequate health services, poor nutrition, and missed vaccine doses due to the COVID-19 pandemic. Since the beginning of 2022, Mumbai has recorded over 20 outbreaks of measles, with the D8 strain of virus found to be associated with the most recent outbreak. However, there are no structural changes found in the virus strain, and the recent outbreak is primarily due to immunization gaps (https://timesofindia.indiatimes.com/city/mumbai/mumbai-d8-strain-of-measles-behind-outbreak-1-suspected-death/articleshow/95613685.cms). India, along with many other South Asian countries, has resolved to eliminate measles and control rubella by 2020. Many countries across the globe have already put off or given less priority to measles campaigns during the COVID-19 pandemic, and this has increased the risk of bigger measles outbreaks around the world. According to the United Nations International Children Education Fund, 2020, 23 million children will have missed out on a basic childhood vaccine, which is the highest number seen since 2009 and 3.7 million more than the cases recorded in 2019. BMC (Mumbai) revealed that 19 894 children had missed their Measles–Rubella vaccine doses and measles–mumps–rubella doses, which were supposed to be taken at 9 and 15 months after birth, respectively (https://timesofindia.indiatimes.com/city/mumbai/over-20-measles-outbreaks-in-mumbai-this-year-cases-rise-to-142-suspected-deaths-7/articleshow/95542546.cms). During 2022, 29 large or troublesome outbreaks of measles have been reported from Africa, Nigeria, Liberia, the Eastern Mediterranean, and Europe5. Around 13 000 cases of measles were recorded in India, considered the largest outbreak in 2022, and such a massive measles outbreak has threatened the country’s goal to eliminate this disease by its 2023 deadline6. A recent article published in the JAMA journal has also emphasized that a decreased global vaccination drive amid the COVID-19 pandemic is leading to measles outbreaks5. Ohio measles outbreak in central Ohio, wherein 73 known cases and 26 hospitalizations have been recorded since late October 2022, while Columbus-area outbreak revealed an unrelated cluster of 22 cases in Minnesota5. Recently, WHO and CDC have warned that measles is now an imminent threat worldwide due to a decline in global vaccination rates and weakened surveillance of MeV during the COVID-19 pandemic7. Measles is an endemic disease in India, leading to noteworthy morbidity and mortality. Apart from India, the re-emergence of diseases such as polio and measles has been reported from Pakistan and other countries8, which necessitates the importance of enhancing vaccination coverage for VPDs. Considering the recent measles outbreaks in India, it is the high time for urgent and intensified efforts to be made for enhancing measles vaccination campaigns such as Intensified Mission Indradhanush 3.0, targeting unvaccinated children, so as to overcome the current challenges to vaccinate children in a country populated with more than 1.4 billion people and achieve measles and rubella elimination6. A three-point program has been initiated to control the measles outbreak. It includes identifying the suspected measles cases, immunizing children who missed the vaccination, and finally, spreading awareness about the importance and need for MeV vaccination. Even though pandemics like COVID-19 may happen or not in the future, the public health administration should consider the lessons learned from experiences during this pandemic and utilize them to improve preparedness and ensure readiness for any such instances in the future. It is essential that the public health administration ensure adequate immunization against the VPDs in order to prevent their re-emergences and potential outbreaks, as evidenced in the case of measles. This could be addressed by a coordinated approach wherein the patient’s immunization records are carefully identified using mobile applications and vaccinations are delivered at home. The COVID-19 pandemic is posing eminent threats due to the recently emerged severe acute respiratory syndrome coronavirus 2 Omicron subvariants, which might lead to an increase in cases again as recently faced by China and other countries, but, the re-emergence of measles and other infectious diseases during the pandemic urges that the vaccination drives for important pathogens other than severe acute respiratory syndrome coronavirus 2 should not be slowed down. Hence, measles routine vaccination campaigns need to be enhanced on a massive scale at the Indian and global levels to safeguard the health and lives of children. Ethical approval Not applicable. Sources of funding No funding received. Author contribution R.K.M. and K.D.: designed the study, reviewed the final draft. T.K.S. and V.K.: made the first draft. H.C., A.I.: updated the manuscript. All authors have critically reviewed and approved the final draft and are responsible for the content and similarity index of the manuscript. Conflicts of interest disclosure No conflicts to declare. Research registration unique identifying number (UIN) Name of the registry: NA. Unique identifying number or registration ID: NA. Hyperlink to your specific registration (must be publicly accessible and will be checked): NA. Guarantor Md. Aminul Islam, COVID-19 Diagnostic Lab, Department of Microbiology, Noakhali Science and Technology University, Noakhali 3814, Bangladesh Data statement Data not available/not applicable.",
+   "relevanceScore": 0.7633990395148474
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Global first-dose measles coverage has barely moved since 2019: it fell to 81% in 2020, was 84% in 2024 and 84% again in 2025, still below the 95% two-dose threshold, while measles cases rose.",
+   "passageIds": [
+    "P20",
+    "P65",
+    "P69",
+    "P60"
+   ],
+   "section": 0,
+   "paragraph": 0
+  },
+  {
+   "text": "WHO-UNICEF estimates put global first-dose coverage at about 85% over 2015 to 2019, 81% in 2020, 83% in 2022 and 84% in 2024 and 2025; second-dose coverage was 76% in 2024 and 77% in 2025.",
+   "passageIds": [
+    "P2",
+    "P20",
+    "P21",
+    "P65",
+    "P69"
+   ],
+   "section": 0,
+   "paragraph": 1
+  },
+  {
+   "text": "The size of the change since 2019 depends on the baseline and the estimate used, and the regional picture diverges sharply.",
+   "passageIds": [
+    "P84",
+    "P61",
+    "P64"
+   ],
+   "section": 0,
+   "paragraph": 1
+  },
+  {
+   "text": "Progress Toward Measles Elimination, Worldwide 2000–2023 (CDC MMWR), Design and population: Descriptive report on WHO-UNICEF coverage and surveillance; children worldwide, 2000–2023",
+   "passageIds": [
+    "P18",
+    "P20"
+   ],
+   "section": 1,
+   "paragraph": 0
+  },
+  {
+   "text": "Progress Toward Measles Elimination, Worldwide 2000–2023 (CDC MMWR), Intervention or comparison: Not applicable: trend in MCV1 coverage and measles cases",
+   "passageIds": [
+    "P20",
+    "P21"
+   ],
+   "section": 1,
+   "paragraph": 0
+  },
+  {
+   "text": "Progress Toward Measles Elimination, Worldwide 2000–2023 (CDC MMWR), Primary result: MCV1 81% in 2020, 83% in 2022, unchanged in 2023; estimated cases up 20%, 8,645,000 to 10,341,000",
+   "passageIds": [
+    "P20",
+    "P21"
+   ],
+   "section": 1,
+   "paragraph": 0
+  },
+  {
+   "text": "Progress Toward Measles Elimination, Worldwide 2000–2023 (CDC MMWR), Key secondary result: Estimated measles deaths fell 8%, from 116,800 in 2022 to 107,500 in 2023",
+   "passageIds": [
+    "P21"
+   ],
+   "section": 1,
+   "paragraph": 0
+  },
+  {
+   "text": "Mwale analysis of the WUENIC 2024 revision, Design and population: Descriptive and clustering analysis; 137 LMICs, 2019–2024",
+   "passageIds": [
+    "P15"
+   ],
+   "section": 1,
+   "paragraph": 1
+  },
+  {
+   "text": "Mwale analysis of the WUENIC 2024 revision, Intervention or comparison: Fragile versus non-fragile LMIC states",
+   "passageIds": [
+    "P15"
+   ],
+   "section": 1,
+   "paragraph": 1
+  },
+  {
+   "text": "Mwale analysis of the WUENIC 2024 revision, Primary result: 2024 mean MCV1 79.2% (95% CI 76.8–81.6); fragile 68.5% vs non-fragile 87.4%",
+   "passageIds": [
+    "P15"
+   ],
+   "section": 1,
+   "paragraph": 1
+  },
+  {
+   "text": "Mwale analysis of the WUENIC 2024 revision, Key secondary result: MCV2 gap −26.9 percentage points; 15.6 million children unvaccinated for MCV1 in 2024",
+   "passageIds": [
+    "P15"
+   ],
+   "section": 1,
+   "paragraph": 1
+  },
+  {
+   "text": "Modelling study of 2020 routine immunisation disruption, Design and population: Modelling study; global and regional routine immunisation, 2020",
+   "passageIds": [
+    "P78"
+   ],
+   "section": 1,
+   "paragraph": 2
+  },
+  {
+   "text": "Modelling study of 2020 routine immunisation disruption, Intervention or comparison: Modelled 2020 coverage vs expected levels",
+   "passageIds": [
+    "P78",
+    "P79"
+   ],
+   "section": 1,
+   "paragraph": 2
+  },
+  {
+   "text": "Modelling study of 2020 routine immunisation disruption, Primary result: Global MCV1 fell to 78.9% in 2020, levels not seen since 2006",
+   "passageIds": [
+    "P78"
+   ],
+   "section": 1,
+   "paragraph": 2
+  },
+  {
+   "text": "Modelling study of 2020 routine immunisation disruption, Key secondary result: 8.9 million children still missing MCV1 doses at end of 2020",
+   "passageIds": [
+    "P78"
+   ],
+   "section": 1,
+   "paragraph": 2
+  },
+  {
+   "text": "WUENIC 2024 estimates as reported by WHO, Design and population: National coverage estimates reported in a WHO news release; global, 2024",
+   "passageIds": [
+    "P65"
+   ],
+   "section": 1,
+   "paragraph": 3
+  },
+  {
+   "text": "WUENIC 2024 estimates as reported by WHO, Intervention or comparison: Not applicable: first and second dose coverage",
+   "passageIds": [
+    "P65"
+   ],
+   "section": 1,
+   "paragraph": 3
+  },
+  {
+   "text": "WUENIC 2024 estimates as reported by WHO, Primary result: 84% of children received MCV1 and 76% received the second dose in 2024",
+   "passageIds": [
+    "P65"
+   ],
+   "section": 1,
+   "paragraph": 3
+  },
+  {
+   "text": "WUENIC 2024 estimates as reported by WHO, Key secondary result: More than 30 million children under-protected against measles in 2024",
+   "passageIds": [
+    "P65"
+   ],
+   "section": 1,
+   "paragraph": 3
+  },
+  {
+   "text": "Global first-dose coverage was stable at about 85% from 2015 to 2019 and had stagnated at 84% to 86% since 2010.",
+   "passageIds": [
+    "P2",
+    "P29"
+   ],
+   "section": 2,
+   "paragraph": 0
+  },
+  {
+   "text": "Coverage then dipped during the pandemic, to 81% in CDC-reported WHO-UNICEF data and 78.9% in a modelling study, and recovered only to 83% by 2022.",
+   "passageIds": [
+    "P20",
+    "P78",
+    "P21"
+   ],
+   "section": 2,
+   "paragraph": 0
+  },
+  {
+   "text": "Second-dose coverage rose from 17% in 2000 to 76% in 2024, but it remains well below first-dose coverage and below the 95% needed.",
+   "passageIds": [
+    "P52",
+    "P65"
+   ],
+   "section": 2,
+   "paragraph": 0
+  },
+  {
+   "text": "The Americas recovered to 88% first-dose coverage in 2024, above the global 84%, and the Americas and South-East Asia fully recovered from pandemic disruption, while the Western Pacific remains furthest below its 2019 baseline.",
+   "passageIds": [
+    "P61",
+    "P72"
+   ],
+   "section": 2,
+   "paragraph": 1
+  },
+  {
+   "text": "Measles cases in 2024 rose 86% in the Eastern Mediterranean and 47% in the European Region against 2019, while African cases fell 40%, partly due to increasing coverage.",
+   "passageIds": [
+    "P64"
+   ],
+   "section": 2,
+   "paragraph": 1
+  },
+  {
+   "text": "Low- and middle-income estimates are lower than the global figure: fragile states averaged 68.5% against 87.4% in non-fragile states in 2024.",
+   "passageIds": [
+    "P15"
+   ],
+   "section": 2,
+   "paragraph": 2
+  },
+  {
+   "text": "A 2026 umbrella review of 12 reviews and 79 LMICs found 2024 mean MCV1 at 79.2%, with only 17 countries (21.5%) reaching 95%.",
+   "passageIds": [
+    "P56"
+   ],
+   "section": 2,
+   "paragraph": 2
+  },
+  {
+   "text": "Sources differ on the 2019 starting point: about 85% for 2015 to 2019 in one article, and 86% for 2019 in another that cites WHO figures, so the size of the change since 2019 depends on which is used.",
+   "passageIds": [
+    "P2",
+    "P84"
+   ],
+   "section": 4,
+   "paragraph": 0
+  },
+  {
+   "text": "The 2020 figure of 81% comes from WHO-UNICEF-based reporting, while the 78.9% figure is a modelled estimate of disruption built on different assumptions, so the depth of the fall is uncertain.",
+   "passageIds": [
+    "P20",
+    "P78"
+   ],
+   "section": 4,
+   "paragraph": 1
+  },
+  {
+   "text": "Second-dose data are thinner: 76% in 2024 and 77% in 2025, with the 2025 figures reported through news summaries of WUENIC data rather than the estimates themselves.",
+   "passageIds": [
+    "P65",
+    "P69",
+    "P68"
+   ],
+   "section": 4,
+   "paragraph": 2
+  },
+  {
+   "text": "Post-2024 coverage rests on a single year of estimates, so no trend beyond 2025 can be judged.",
+   "passageIds": [
+    "P68"
+   ],
+   "section": 4,
+   "paragraph": 2
+  }
+ ],
+ "headings": [
+  "",
+  "Key studies",
+  "The evidence",
+  "Safety",
+  "What the evidence does not establish"
+ ],
+ "from": "C:\\rescue\\solo lebvel\\fiels\\valyu\\app\\packages\\research\\experiments\\runs\\e10\\2026-12-12T01-51-58-Q10-A-r1",
+ "promptHashes": {
+  "planner": "36e402d38d3f",
+  "plannerStudies": "85191645b0ff",
+  "plannerStudyTitles": "a6ac7aa2d664",
+  "gap": "3584440018f1",
+  "studyTitles": "6c7e8a0a7470",
+  "writer": "f2c9cb961732"
+ }
+}

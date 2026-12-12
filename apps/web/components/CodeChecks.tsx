@@ -30,6 +30,11 @@ export function CodeChecks({ report, onPassage }: { report: NonNullable<TaskView
           </ul>
         </div>
       )}
+      {report.writerFallback === 'effort_low' && (
+        <p data-writer-fallback className="text-muted">
+          The first draft ran past the length limit, so this report is a shorter rewrite written with less reasoning time. Its sentences go through the same citation and number checks.
+        </p>
+      )}
       {report.trialFlags && report.trialFlags.length > 0 && (
         <div className="space-y-1" data-trial-flags>
           <p className="text-warn">⚠ {report.trialFlags.length} sentence{report.trialFlags.length === 1 ? ' names a trial but cites' : 's name a trial but cite'} neither its registry record nor a paper linked to it:</p>

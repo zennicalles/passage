@@ -1,0 +1,274 @@
+{
+ "question": "q05",
+ "arms": {
+  "baseline": {
+   "found": [
+    "CLEAR Outcomes"
+   ],
+   "missed": [],
+   "total": 1,
+   "recall": 1,
+   "costUsd": 0.0150625,
+   "secs": 9.493
+  },
+  "off": {
+   "found": [
+    "CLEAR Outcomes"
+   ],
+   "missed": [],
+   "total": 1,
+   "recall": 1,
+   "costUsd": 0.0280597,
+   "secs": 23.371,
+   "requests": [
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    }
+   ]
+  },
+  "on": {
+   "found": [
+    "CLEAR Outcomes"
+   ],
+   "missed": [],
+   "total": 1,
+   "recall": 1,
+   "costUsd": 0.04504680000000001,
+   "secs": 44.451,
+   "requests": [
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 2,
+     "named": true,
+     "extra": true
+    }
+   ]
+  },
+  "control": {
+   "found": [
+    "CLEAR Outcomes"
+   ],
+   "missed": [],
+   "total": 1,
+   "recall": 1,
+   "costUsd": 0.05057830000000001,
+   "secs": 19.569,
+   "requests": [
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 2,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 2,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 2,
+     "named": false,
+     "extra": true
+    }
+   ]
+  },
+  "loop": {
+   "found": [
+    "CLEAR Outcomes"
+   ],
+   "missed": [],
+   "total": 1,
+   "recall": 1,
+   "costUsd": 0.044067999999999996,
+   "secs": 35.647,
+   "requests": [
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    }
+   ]
+  }
+ },
+ "foundOnlyByFollowUp": [],
+ "errors": {},
+ "promptHashes": {
+  "planner": "36e402d38d3f",
+  "plannerStudies": "85191645b0ff",
+  "plannerStudyTitles": "a6ac7aa2d664",
+  "gap": "3584440018f1",
+  "studyTitles": "6c7e8a0a7470",
+  "writer": "e7bf480b9140"
+ },
+ "onOrigins": [
+  {
+   "study": "CLEAR Outcomes",
+   "origins": [
+    "plan",
+    "ordinary"
+   ]
+  }
+ ]
+}

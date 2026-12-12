@@ -30,7 +30,7 @@ describe('noEvidenceReport (contract item 22)', () => {
 
   it('lists the named studies searched for and not found, in the section the web skips', () => {
     const r = noEvidenceReport({ ...base, namedStudies: [{ name: 'ZEPHYR-3', origin: 'plan', namedIn: [], status: 'not_found', searchIds: ['search-1-02'], sourceIds: [] }] });
-    expect(r.report.markdown).toContain('## Looked for, not found\n\nNamed studies searched for and not found:\n\n- ZEPHYR-3: not returned by 1 search.');
+    expect(r.report.markdown).toContain('## Gaps in the evidence\n\n### Named studies searched for and not found\n\n- ZEPHYR-3: not returned by 1 search.');
     expect(r.report.namedStudies?.[0]?.status).toBe('not_found');
   });
 

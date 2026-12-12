@@ -1,0 +1,35 @@
+[
+ {
+  "taskId": "aj3q3m2hvqy5hnlx4zqg",
+  "viewValid": true,
+  "simulateFailure": "worker_crash",
+  "status": "completed",
+  "outcome": "complete",
+  "generations": 2,
+  "paidStepsWithoutReceipt": 0,
+  "possiblyChargedUsd": 0.00208,
+  "checkPassed": true
+ },
+ {
+  "taskId": "nnscc7b66zouq4y7xtm7",
+  "viewValid": true,
+  "simulateFailure": "worker_crash",
+  "status": "completed",
+  "outcome": "complete",
+  "generations": 2,
+  "paidStepsWithoutReceipt": 10,
+  "possiblyChargedUsd": 0.02125,
+  "checkPassed": true
+ },
+ {
+  "taskId": "t72tg676jhgx6aplf2oy",
+  "viewValid": true,
+  "simulateFailure": "worker_crash",
+  "status": "completed",
+  "outcome": "complete",
+  "generations": 2,
+  "paidStepsWithoutReceipt": 0,
+  "possiblyChargedUsd": 0.00208,
+  "checkPassed": true
+ }
+]

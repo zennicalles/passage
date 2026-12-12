@@ -1,0 +1,55 @@
+**The sources found show that perovskite solar cell operational lifetime is limited mainly by moisture, heat, light and ion migration, and that encapsulation and interface engineering extend it to about 1,000 to 3,200 hours in tests, still far short of silicon's 20 to 25 years [P1](https://pubmed.ncbi.nlm.nih.gov/32909584), [P4](https://pubmed.ncbi.nlm.nih.gov/PMC10811515), [P5](https://pubmed.ncbi.nlm.nih.gov/PMC10811515), [P81](https://pubmed.ncbi.nlm.nih.gov/PMC12565889), [P84](https://pubmed.ncbi.nlm.nih.gov/PMC12565889), [P18](https://pubmed.ncbi.nlm.nih.gov/43133770/), [P25](https://www.nature.com/articles/s41467-023-36918-x), [P78](https://pubmed.ncbi.nlm.nih.gov/40974588).**
+
+Damp-heat stability of encapsulated cells reaches 98% of normalised efficiency after 1000 h and 94.4% after 3200 h in two studies, with thermal and outdoor stability reported over shorter spans [P25](https://www.nature.com/articles/s41467-023-36918-x), [P18](https://pubmed.ncbi.nlm.nih.gov/43133770/). Reported lifetimes of most perovskite devices sit in the range of 1000 to 2000 h, against more than 20 years (>175,000 h) for crystalline silicon, so the gap remains large [P84](https://pubmed.ncbi.nlm.nih.gov/PMC12565889). The main limit is that these figures come from accelerated or laboratory tests on small cells, and the sources do not show that the stability holds under field conditions beyond about ten months [P16](https://pubmed.ncbi.nlm.nih.gov/35108814/), [P85](https://pubmed.ncbi.nlm.nih.gov/PMC12565889).
+
+## Key studies
+
+| Study | Design and population | Intervention or comparison | Primary result | Key secondary result |
+| --- | --- | --- | --- | --- |
+| Glass-glass lamination encapsulation (COM) vs glue-based (LAB) | Comparative encapsulation study; perovskite cells, outdoor test over 10 months in Berlin [P14](https://pubmed.ncbi.nlm.nih.gov/35108814/), [P16](https://pubmed.ncbi.nlm.nih.gov/35108814/) | Lamination glass-glass (COM) vs glue and cover glass (LAB) [P14](https://pubmed.ncbi.nlm.nih.gov/35108814/) | COM retained over 95% of initial efficiency after 1566 h damp heat; LAB retained over 93% after 1566 h ambient storage [P15](https://pubmed.ncbi.nlm.nih.gov/35108814/) | COM passed IEC 61215 damp heat; LAB did not [P15](https://pubmed.ncbi.nlm.nih.gov/35108814/) |
+| Fluorosilicone polymer gel encapsulation | Encapsulation study of lead-based perovskite cells; damp heat and thermal cycling [P24](https://www.nature.com/articles/s41467-023-36918-x), [P25](https://www.nature.com/articles/s41467-023-36918-x) | Room-temperature self-crosslinked fluorosilicone encapsulation vs unencapsulated [P24](https://www.nature.com/articles/s41467-023-36918-x) | 98% of normalised efficiency retained after 1000 h damp heat [P25](https://www.nature.com/articles/s41467-023-36918-x) | 95% after 220 thermal cycles; 99% lead leakage inhibition in rain test [P25](https://www.nature.com/articles/s41467-023-36918-x) |
+| Peptide encapsulation with lead sequestration | Encapsulation study of perovskite photovoltaics; preprint-style web record, 2026 [P17](https://pubmed.ncbi.nlm.nih.gov/43133770/) | Water-mediated supramolecular peptide encapsulation [P17](https://pubmed.ncbi.nlm.nih.gov/43133770/) | 94.4% of initial efficiency retained after 3200 h damp heat (ISOS-D-3) [P18](https://pubmed.ncbi.nlm.nih.gov/43133770/) | 95.9% after 500 thermal cycles (ISOS-T-3) [P18](https://pubmed.ncbi.nlm.nih.gov/43133770/) |
+| Low-temperature strain-free encapsulation (Mariani et al.) | Encapsulation of cells and modules; multifaceted accelerated ageing tests [P30](https://www.nature.com/articles/s41467-024-48877-y) | Viscoelastic adhesive lamination with hBN filler, no edge sealant [P30](https://www.nature.com/articles/s41467-024-48877-y) | Encapsulated devices retained more than 80% of initial efficiency under accelerated ageing [P30](https://www.nature.com/articles/s41467-024-48877-y) | not reported in the sources |
+| Polyisobutylene (PIB) encapsulation | Laboratory cells (8% average efficiency) with FAPbI3; accelerated testing [P20](https://pubmed.ncbi.nlm.nih.gov/28700216/), [P21](https://pubmed.ncbi.nlm.nih.gov/28700216/) | PIB edge seal or blanket layer vs unencapsulated [P19](https://pubmed.ncbi.nlm.nih.gov/28700216/) | Initial efficiency maintained after 540 h damp heat and 200 thermal cycles [P20](https://pubmed.ncbi.nlm.nih.gov/28700216/) | PIB-sealed cell stable for at least 200 days shelf life [P20](https://pubmed.ncbi.nlm.nih.gov/28700216/) |
+| Perovskite/CIGS tandem with interconnection stress relief | Monolithic perovskite/CIGS tandem cells; journal paper, 2025 [P77](https://pubmed.ncbi.nlm.nih.gov/40974588) | Rough versus smooth CIGS substrate under photothermal stress [P77](https://pubmed.ncbi.nlm.nih.gov/40974588) | T80 lifetime of 1123 h under maximum power point tracking, certified stabilised efficiency above 28% [P78](https://pubmed.ncbi.nlm.nih.gov/40974588) | not reported in the sources |
+
+## The evidence
+
+### What limits operational stability
+
+A 2020 review of perovskite stability summarises that moisture, heat, light and electric field trigger either charge-driven chemical degradation in oxygen and water or reversible ion migration [P4](https://pubmed.ncbi.nlm.nih.gov/PMC10811515), [P5](https://pubmed.ncbi.nlm.nih.gov/PMC10811515). A 2025 review reports that the lifetime of most devices lies between 1000 and 2000 h, regardless of architecture, and attributes the shortfall to degradation of charge transport, photoactive and electrode materials [P84](https://pubmed.ncbi.nlm.nih.gov/PMC12565889), [P85](https://pubmed.ncbi.nlm.nih.gov/PMC12565889). Light-induced halide segregation in mixed-halide perovskites is reported as reversible, with an activation energy of 0.27 ± 0.06 eV in a 2014 study, which the authors compare to halide migration in other materials [P91](https://pubmed.ncbi.nlm.nih.gov/PMC5491962), [P92](https://pubmed.ncbi.nlm.nih.gov/PMC5491962).
+
+### How far strategies extend lifetime
+
+A 2023 Nature Communications paper reports that the fluorosilicone encapsulation keeps 98% of normalised efficiency after 1000 h damp heat, and its authors note the polymer improves heat transfer [P25](https://www.nature.com/articles/s41467-023-36918-x), [P24](https://www.nature.com/articles/s41467-023-36918-x). A 2024 study reports that the viscoelastic lamination encapsulant retained more than 80% of initial efficiency in multifaceted ageing tests without an edge sealant [P30](https://www.nature.com/articles/s41467-024-48877-y). A 2025 journal paper reports a T80 of 1123 h for monolithic perovskite/CIGS tandems, with the gain attributed to tensile-stress relief at the interconnection [P78](https://pubmed.ncbi.nlm.nih.gov/40974588), [P77](https://pubmed.ncbi.nlm.nih.gov/40974588). A 2026 journal paper on NbOX interlayers reports over 91% retention after 650 h of maximum power point tracking, against 80% for the control after 170 h [P73](https://pubmed.ncbi.nlm.nih.gov/PMC13045422).
+
+## Safety
+
+Lead leakage from damaged cells is raised as a safety concern; one encapsulation reports 99% lead leakage inhibition in a rain test and 98% in an immersion test [P25](https://www.nature.com/articles/s41467-023-36918-x), [P17](https://pubmed.ncbi.nlm.nih.gov/43133770/).
+
+## What the evidence does not establish
+
+### Comparability of lifetime figures
+
+Lifetime figures are not comparable across studies because protocols differ: T80 under maximum power point tracking, damp heat at 85 °C and 85% RH, and thermal cycling are measured under different conditions, and one source warns against relying on T80 alone [P63](https://www.fluxim.com/research-blogs/isos-protocols-stability-perovskite-solar-cells), [P62](https://www.fluxim.com/research-blogs/isos-protocols-stability-perovskite-solar-cells). The 1123 h tandem figure and the 1000 h LED-style and encapsulation figures are not directly comparable, since they use different devices and stress tests [P78](https://pubmed.ncbi.nlm.nih.gov/40974588), [P25](https://www.nature.com/articles/s41467-023-36918-x).
+
+### Outdoor and long-term performance
+
+The longest outdoor demonstration cited runs for ten months on a rooftop, and the sources do not report outdoor data beyond that span [P16](https://pubmed.ncbi.nlm.nih.gov/35108814/).
+
+*Searched on 12 December 2026: 8 searches of PubMed, the web, preprint servers and ClinicalTrials.gov. The newest source cited is from December 2026, also the newest found.*
+
+## Sources
+
+1. [Towards commercialization: the operational stability of perovskite solar cells](https://pubmed.ncbi.nlm.nih.gov/32909584). PubMed, 2020. Cited as P1.
+2. [Towards Long‐Term Stable Perovskite Solar Cells: Degradation Mechanisms and Stabilization Techniques](https://pubmed.ncbi.nlm.nih.gov/PMC10811515). PubMed, 2023. Cited as P4, P5.
+3. [A Review of the Intrinsic Chemical Stability Challenge in Operational Perovskite Photovoltaics](https://pubmed.ncbi.nlm.nih.gov/PMC12565889). PubMed, 2025. Cited as P81, P84, P85.
+4. [Water-Mediated Supramolecular Peptide Encapsulation Enables Thermal Management and Lead Sequestration in Perovskite Photovoltaics](https://pubmed.ncbi.nlm.nih.gov/43133770/). PubMed, 2026. Cited as P17, P18.
+5. [Room temperature nondestructive encapsulation via self-crosslinked fluorosilicone polymer enables damp heat-stable sustainable perovskite solar cells](https://www.nature.com/articles/s41467-023-36918-x). nature.com. Cited as P24, P25.
+6. [Perovskite/CIGS Tandem Solar Cells with over 1000 h Operational Stability through Interconnection Stress Relief](https://pubmed.ncbi.nlm.nih.gov/40974588). PubMed, 2025. Cited as P77, P78.
+7. [Encapsulation and Outdoor Testing of Perovskite Solar Cells: Comparing Industrially Relevant Process with a Simplified Lab Procedure](https://pubmed.ncbi.nlm.nih.gov/35108814/). PubMed, 2022. Cited as P14, P15, P16.
+8. [Low-temperature strain-free encapsulation for perovskite solar cells and modules passing multifaceted accelerated ageing tests](https://www.nature.com/articles/s41467-024-48877-y). nature.com. Cited as P30.
+9. [Accelerated Lifetime Testing of Organic-Inorganic Perovskite Solar Cells Encapsulated by Polyisobutylene](https://pubmed.ncbi.nlm.nih.gov/28700216/). PubMed, 2017. Cited as P19, P20, P21.
+10. [Reversible photo-induced trap formation in mixed-halide hybrid perovskites for photovoltaics † †Electronic supplementary information (ESI) available: Experimental details, PL, PDS spectra and XRD patterns. See DOI: 10.1039/c4sc03141e Click here for additional data file](https://pubmed.ncbi.nlm.nih.gov/PMC5491962). PubMed, 2014. Cited as P91, P92.
+11. [Extending Carrier Diffusion via Interfacial Dielectric Shielding for Operationally Stable Perovskite/TOPCon Tandem Solar Cells](https://pubmed.ncbi.nlm.nih.gov/PMC13045422). PubMed, 2026. Cited as P73.
+12. [ISOS Protocols for Perovskite Solar Cell Stability Testing](https://www.fluxim.com/research-blogs/isos-protocols-stability-perovskite-solar-cells). fluxim.com. Cited as P62, P63.

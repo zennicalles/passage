@@ -1,0 +1,1911 @@
+{
+ "outcome": "complete",
+ "report": {
+  "markdown": "**Encapsulation has kept cells at 94.4% to 98% of initial efficiency through 1000 to 3200 h of damp heat in single studies, but the sources found give no operational (light and bias) lifetime beyond about a year, so operational stability remains the unresolved limit [P4](https://pubmed.ncbi.nlm.nih.gov/PMC10811515), [P20](https://www.nature.com/articles/s41467-023-36918-x), [P27](https://pubmed.ncbi.nlm.nih.gov/43133770/), [P24](https://pubmed.ncbi.nlm.nih.gov/35108814/).**\n\nEncapsulated cells kept 94.4% to 98% of normalised efficiency after 1000 to 3200 h of damp heat in single lab studies, and one encapsulated set kept its initial efficiency through more than 10 months of outdoor testing [P20](https://www.nature.com/articles/s41467-023-36918-x), [P27](https://pubmed.ncbi.nlm.nih.gov/43133770/), [P25](https://pubmed.ncbi.nlm.nih.gov/35108814/). These results come from small lab studies with different protocols and do not show a measured operational lifetime; operational stability under the ISOS-L protocol has been limited to about one year [P4](https://pubmed.ncbi.nlm.nih.gov/PMC10811515), [P22](https://pubmed.ncbi.nlm.nih.gov/35108814/). The main limit is that damp-heat and outdoor tests cannot yet be taken as a reliable prediction of operational lifetime under light and bias [P78](https://pubs.aip.org/aip/ape/article/1/2/020903/2911462/Outdoor-stability-testing-of-perovskite-solar), [P79](https://pubs.aip.org/aip/ape/article/1/2/020903/2911462/Outdoor-stability-testing-of-perovskite-solar).\n\n## Key studies\n\n| Study | Design and population | Intervention or comparison | Primary result | Key secondary result |\n| --- | --- | --- | --- | --- |\n| Mariani 2024 | Lab study; perovskite cells and modules under multifaceted accelerated ageing [P31](https://www.nature.com/articles/s41467-024-48877-y) | Lamination adhesive with hexagonal boron nitride; no edge sealant [P31](https://www.nature.com/articles/s41467-024-48877-y) | >80% of initial efficiency retained under multifaceted accelerated ageing [P31](https://www.nature.com/articles/s41467-024-48877-y) | not reported in the sources |\n| Emery 2022 | Comparative lab study; perovskite solar cells; outdoor test over 10 months [P23](https://pubmed.ncbi.nlm.nih.gov/35108814/), [P25](https://pubmed.ncbi.nlm.nih.gov/35108814/) | Glass-glass lamination (COM) vs glue and cover glass (LAB); damp heat and outdoor MPP tests [P23](https://pubmed.ncbi.nlm.nih.gov/35108814/) | COM passed IEC 61215 damp heat, retaining over 95% after 1566 h; LAB retained over 93% after 1566 h ambient storage [P24](https://pubmed.ncbi.nlm.nih.gov/35108814/) | COM cells fully retained initial efficiency for over 10 months outdoors [P25](https://pubmed.ncbi.nlm.nih.gov/35108814/) |\n| Wang 2026 | Lab study; perovskite photovoltaics with supramolecular peptide encapsulation [P26](https://pubmed.ncbi.nlm.nih.gov/43133770/), [P27](https://pubmed.ncbi.nlm.nih.gov/43133770/) | Water-mediated supramolecular peptide encapsulation; ISOS-D-3 and ISOS-T-3 tests [P27](https://pubmed.ncbi.nlm.nih.gov/43133770/) | 94.4% of initial efficiency retained over 3200 h damp-heat ageing [P27](https://pubmed.ncbi.nlm.nih.gov/43133770/) | 95.9% of initial efficiency retained after 500 thermal cycles [P27](https://pubmed.ncbi.nlm.nih.gov/43133770/) |\n| Wang 2023 | Lab study; perovskite solar cells with room-temperature encapsulation [P19](https://www.nature.com/articles/s41467-023-36918-x), [P20](https://www.nature.com/articles/s41467-023-36918-x) | Self-crosslinked fluorosilicone polymer gel encapsulation; damp heat and thermal cycling [P20](https://www.nature.com/articles/s41467-023-36918-x) | 98% of normalised efficiency retained after 1000 h damp heat [P20](https://www.nature.com/articles/s41467-023-36918-x) | 95% retained after 220 thermal cycles; 99% lead leakage inhibition in rain test [P20](https://www.nature.com/articles/s41467-023-36918-x) |\n\n## The evidence\n\n### What degrades the cell\n\nMoisture and oxygen trigger irreversible degradation: charge trapped at grain boundaries forms lead halide and lead hydroxide species, while ion migration is largely reversible [P5](https://pubmed.ncbi.nlm.nih.gov/PMC10811515), [P7](https://pubmed.ncbi.nlm.nih.gov/PMC10811515). Under light and forward bias degradation is rapid, and a TiO2 electron-transport layer under UV or metal ions from the top electrode add further pathways [P6](https://pubmed.ncbi.nlm.nih.gov/PMC10811515). A 2021 study found dissociated iodide is consumed at a metal electrode, accelerating degradation, and that using indium tin oxide instead lets ions restore in the dark [P91](https://pubmed.ncbi.nlm.nih.gov/33300231), [P92](https://pubmed.ncbi.nlm.nih.gov/33300231). Mixed-halide perovskites show halide segregation under light soaking, which was fully recovered by re-mixing in one reported case [P9](https://pubmed.ncbi.nlm.nih.gov/PMC10811515), [P10](https://pubmed.ncbi.nlm.nih.gov/PMC10811515).\n\n### How far encapsulation extends life\n\nEncapsulation blocks water and oxygen but cannot fully stop their penetration, so grain-boundary defects must also be reduced [P5](https://pubmed.ncbi.nlm.nih.gov/PMC10811515). A glue-based lab encapsulation retained over 93% after 1566 h in ambient air but failed the IEC 61215 damp-heat test [P24](https://pubmed.ncbi.nlm.nih.gov/35108814/). Thin-film encapsulation has shown a one-year lifetime, but such films are easily punctured, and epoxy edge seals crack under temperature cycling [P36](https://www.colorado.edu/lab/mcgehee/sites/default/files/attached-files/encapsulating.pdf). Glass-glass packages with edge seals and compliant encapsulants can pass damp heat and thermal cycling, and the cell composition must withstand the 150 °C process [P33](https://www.colorado.edu/lab/mcgehee/sites/default/files/attached-files/encapsulating.pdf), [P34](https://www.colorado.edu/lab/mcgehee/sites/default/files/attached-files/encapsulating.pdf).\n\n### Other strategies in lab cells\n\nA 2016 review summarised strategies including composition engineering, substituted hole transporters, carbon electrodes, interfacial modification and novel device structures [P12](https://pubmed.ncbi.nlm.nih.gov/27722297). A 2024 preprint found T80 of one hour for reference NiOx cells and 80 hours with PbI2-treated NiOx, with losses from current density in the MAPbI3 film [P39](https://arxiv.org/abs/2402.10286), [P40](https://arxiv.org/abs/2402.10286). A 2024 preprint found methylammonium in a triple-cation triple-halide composition greatly improved phase and device stability, and a passivation layer raised VOC by about 0.1 V [P47](https://arxiv.org/abs/2403.16988), [P50](https://arxiv.org/abs/2403.16988).\n\n### Standards and reviews\n\nA 2020 consensus statement based on ISOS protocols was proposed to unify stability assessment across labs [P63](https://www.nature.com/articles/s41560-019-0529-5), [P70](https://www.nature.com/articles/s41560-019-0529-5). A 2023 review states operational stability under ISOS-L has been limited to up to a year [P4](https://pubmed.ncbi.nlm.nih.gov/PMC10811515). A 2025 review covers degradation under illumination, ambient atmosphere and thermal stress, and suggests crystallisation, composition and surface strategies [P13](https://pubmed.ncbi.nlm.nih.gov/40241647).\n\n## Safety\n\nLead leakage is a concern: a peptide encapsulation reduced lead leakage, and a 2023 fluorosilicone encapsulation showed 99% inhibition in the rain test and 98% in the immersion test [P20](https://www.nature.com/articles/s41467-023-36918-x), [P26](https://pubmed.ncbi.nlm.nih.gov/43133770/), [P27](https://pubmed.ncbi.nlm.nih.gov/43133770/). Heat or moisture can cause volatile organic species to evolve and leave lead iodide behind [P35](https://www.colorado.edu/lab/mcgehee/sites/default/files/attached-files/encapsulating.pdf).\n\n## What the evidence does not establish\n\n### Operational lifetime\n\nOperational lifetimes under light and bias have not been shown beyond about a year, and the sources found give no measured operational lifetime for encapsulated cells [P4](https://pubmed.ncbi.nlm.nih.gov/PMC10811515), [P22](https://pubmed.ncbi.nlm.nih.gov/35108814/). Most encapsulation results are damp-heat or thermal-cycling tests, which do not address illumination; unencapsulated outdoor-like tests were run in nitrogen [P77](https://pubs.aip.org/aip/ape/article/1/2/020903/2911462/Outdoor-stability-testing-of-perovskite-solar), [P80](https://pubs.aip.org/aip/ape/article/1/2/020903/2911462/Outdoor-stability-testing-of-perovskite-solar).\n\n### Outdoor and lifetime prediction\n\nClaims of 20 years of operational stability were based on a T90 of 3260 h under damp heat, and on a 3.5% reduction after 1100 h under ISOS-L-1 [P79](https://pubs.aip.org/aip/ape/article/1/2/020903/2911462/Outdoor-stability-testing-of-perovskite-solar). Accelerated tests cannot be taken as an acceptable substitute for predicting outdoor lifetime, and no accurate model of combined stressors exists yet [P78](https://pubs.aip.org/aip/ape/article/1/2/020903/2911462/Outdoor-stability-testing-of-perovskite-solar), [P79](https://pubs.aip.org/aip/ape/article/1/2/020903/2911462/Outdoor-stability-testing-of-perovskite-solar). Acceleration factors from ISOS-L-3 testing used cells with polymer, epoxy and cover-glass encapsulation that is not generally compatible with damp heat [P81](https://pubs.aip.org/aip/ape/article/1/2/020903/2911462/Outdoor-stability-testing-of-perovskite-solar).\n\n### Role of ion migration\n\nSources disagree on ion migration: a 2016 study attributes photocurrent degradation to light-activated trap states that accumulate into space charge, which self-heals in the dark [P88](https://pubmed.ncbi.nlm.nih.gov/PMC4873646), [P89](https://pubmed.ncbi.nlm.nih.gov/PMC4873646). A 2017 study reports light soaking owes to ion migration forming a boosted P-i-N junction, which improves charge separation [P93](https://pubmed.ncbi.nlm.nih.gov/28967248). A review notes ion migration can also fill vacancies and so improve defects in some studies [P8](https://pubmed.ncbi.nlm.nih.gov/PMC10811515).\n\n*Searched on 12 December 2026: 6 searches of PubMed, the web, preprint servers and ClinicalTrials.gov. The newest source cited is from December 2026, also the newest found.*\n\n## Sources\n\n1. [Towards Long‐Term Stable Perovskite Solar Cells: Degradation Mechanisms and Stabilization Techniques](https://pubmed.ncbi.nlm.nih.gov/PMC10811515). PubMed, 2023. Cited as P4, P5, P6, P7, P8, P9, P10.\n2. [Room temperature nondestructive encapsulation via self-crosslinked fluorosilicone polymer enables damp heat-stable sustainable perovskite solar cells](https://www.nature.com/articles/s41467-023-36918-x). nature.com. Cited as P19, P20.\n3. [Water-Mediated Supramolecular Peptide Encapsulation Enables Thermal Management and Lead Sequestration in Perovskite Photovoltaics](https://pubmed.ncbi.nlm.nih.gov/43133770/). PubMed, 2026. Cited as P26, P27.\n4. [Encapsulation and Outdoor Testing of Perovskite Solar Cells: Comparing Industrially Relevant Process with a Simplified Lab Procedure](https://pubmed.ncbi.nlm.nih.gov/35108814/). PubMed, 2022. Cited as P22, P23, P24, P25.\n5. [Outdoor stability testing of perovskite solar cells: Necessary step toward real-life applications](https://pubs.aip.org/aip/ape/article/1/2/020903/2911462/Outdoor-stability-testing-of-perovskite-solar). pubs.aip.org. Cited as P77, P78, P79, P80, P81.\n6. [Low-temperature strain-free encapsulation for perovskite solar cells and modules passing multifaceted accelerated ageing tests](https://www.nature.com/articles/s41467-024-48877-y). nature.com. Cited as P31.\n7. [Revealing the Degradation and Self-Healing Mechanisms in Perovskite Solar Cells by Sub-Bandgap External Quantum Efficiency Spectroscopy](https://pubmed.ncbi.nlm.nih.gov/33300231). PubMed, 2021. Cited as P91, P92.\n8. [Encapsulating perovskite solar cells to withstand damp heat and thermal cycling](https://www.colorado.edu/lab/mcgehee/sites/default/files/attached-files/encapsulating.pdf). colorado.edu. Cited as P33, P34, P35, P36.\n9. [Strategic improvement of the long-term stability of perovskite materials and perovskite solar cells](https://pubmed.ncbi.nlm.nih.gov/27722297). PubMed, 2016. Cited as P12.\n10. [NiOx passivation in perovskite solar cells: from surface reactivity to device performance](https://arxiv.org/abs/2402.10286). arXiv preprint, not peer reviewed, 2024. Cited as P39, P40.\n11. [Multimodal operando microscopy reveals that interfacial chemistry and nanoscale performance disorder dictate perovskite solar cell stability](https://arxiv.org/abs/2403.16988). arXiv preprint, not peer reviewed, 2024. Cited as P47, P50.\n12. [Consensus statement for stability assessment and reporting for perovskite photovoltaics based on ISOS procedures](https://www.nature.com/articles/s41560-019-0529-5). nature.com. Cited as P63, P70.\n13. [Protocols for degradation assessment and stability enhancement in perovskite solar cells](https://pubmed.ncbi.nlm.nih.gov/40241647). PubMed, 2025. Cited as P13.\n14. [Light-activated photocurrent degradation and self-healing in perovskite solar cells](https://pubmed.ncbi.nlm.nih.gov/PMC4873646). PubMed, 2016. Cited as P88, P89.\n15. [Pinning Down the Anomalous Light Soaking Effect toward High-Performance and Fast-Response Perovskite Solar Cells: The Ion-Migration-Induced Charge Accumulation](https://pubmed.ncbi.nlm.nih.gov/28967248). PubMed, 2017. Cited as P93.\n",
+  "citationCheck": {
+   "cited": 66,
+   "resolved": 66
+  },
+  "numbersNotFound": [
+   {
+    "sentence": "Lead leakage is a concern: a peptide encapsulation reduced lead leakage, and a 2023 fluorosilicone encapsulation showed 99% inhibition in the rain test and 98% in the immersion test.",
+    "sentenceIndex": 33,
+    "number": "2023",
+    "passageIds": [
+     "P20",
+     "P26",
+     "P27"
+    ]
+   },
+   {
+    "sentence": "Mariani 2024",
+    "sentenceIndex": 4,
+    "number": "2024",
+    "passageIds": [
+     "P31"
+    ]
+   }
+  ],
+  "asOf": {
+   "searchedAt": "2026-12-12T00:00:00.000Z",
+   "searches": 6,
+   "failedSearches": 0,
+   "datasets": [
+    "valyu/valyu-pubmed",
+    "web",
+    "valyu/valyu-arxiv",
+    "valyu/valyu-biorxiv",
+    "valyu/valyu-medrxiv",
+    "valyu/valyu-clinical-trials"
+   ],
+   "newestEvidence": "2026-12-03"
+  }
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32909584",
+   "title": "Towards commercialization: the operational stability of perovskite solar cells.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32909584",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "a5adefb8-a273-54a0-8449-c6776a0f11f7:32909584:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Nengxu Li",
+     "Xiuxiu Niu",
+     "Qi Chen",
+     "Huanping Zhou"
+    ],
+    "citation": "Nengxu Li et al. (2020). Towards commercialization: the operational stability of perovskite solar cells.https://doi.org/10.1039/d0cs00573h",
+    "publicationDate": "2020-11-21",
+    "doi": "10.1039/d0cs00573h",
+    "pmid": "32909584",
+    "citationCount": 617
+   },
+   "passages": [
+    {
+     "id": "P1",
+     "sourceId": "S1",
+     "order": 0,
+     "text": "Recently, perovskite solar cells (PSCs) have attracted much attention owing to their high power conversion efficiency (25.2%) and low fabrication cost. However, the short lifetime under operation is the major obstacle for their commercialization. With efforts from the entire PSC research community, significant advances have been witnessed to improve the device operational stability, and a timely summary on the progress is urgently needed. In this review, we first clarify the definition of operational stability and its significance in the context of practical use. By analyzing the mechanisms in established approaches for operational stability improvement, we summarize several effective strategies to extend device lifetime in a layer-by-layer sequence across the entire PSC."
+    },
+    {
+     "id": "P2",
+     "sourceId": "S1",
+     "order": 1,
+     "text": "These mechanisms are discussed in the contexts of chemical reactions, photo-physical management, technological modification, etc., which may inspire future R&D for stable PSCs. Finally, emerging operational stability standards with respect to testing and reporting device operational stability are summarized and discussed, which may help reliable device stability data circulate in the research community. The main target of this review is gaining insight into the operational stability of PSCs, as well as providing useful guidance to further improve their operational lifetime by rational materials processing and device fabrication, which would finally promote the commercialization of perovskite solar cells."
+    }
+   ],
+   "foundBy": [
+    "search-1-00"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2020-11-21",
+   "authors": [
+    "Nengxu Li",
+    "Xiuxiu Niu",
+    "Qi Chen",
+    "Huanping Zhou"
+   ],
+   "doi": "10.1039/d0cs00573h",
+   "citation": "Nengxu Li et al. (2020). Towards commercialization: the operational stability of perovskite solar cells.https://doi.org/10.1039/d0cs00573h",
+   "citationCount": 617,
+   "abstract": "Title: Towards commercialization: the operational stability of perovskite solar cells.\n\nAuthors: Nengxu Li, Xiuxiu Niu, Qi Chen, Huanping Zhou\n\nRecently, perovskite solar cells (PSCs) have attracted much attention owing to their high power conversion efficiency (25.2%) and low fabrication cost. However, the short lifetime under operation is the major obstacle for their commercialization. With efforts from the entire PSC research community, significant advances have been witnessed to improve the device operational stability, and a timely summary on the progress is urgently needed. In this review, we first clarify the definition of operational stability and its significance in the context of practical use. By analyzing the mechanisms in established approaches for operational stability improvement, we summarize several effective strategies to extend device lifetime in a layer-by-layer sequence across the entire PSC. These mechanisms are discussed in the contexts of chemical reactions, photo-physical management, technological modification, etc., which may inspire future R&D for stable PSCs. Finally, emerging operational stability standards with respect to testing and reporting device operational stability are summarized and discussed, which may help reliable device stability data circulate in the research community. The main target of this review is gaining insight into the operational stability of PSCs, as well as providing useful guidance to further improve their operational lifetime by rational materials processing and device fabrication, which would finally promote the commercialization of perovskite solar cells.",
+   "relevanceScore": 0.97
+  },
+  {
+   "id": "S2",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC10811515",
+   "title": "Towards Long‐Term Stable Perovskite Solar Cells: Degradation Mechanisms and Stabilization Techniques",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC10811515",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "7ac44ca1-1729-47fb-9230-b9c0a9c3e4a1:PMC10811515:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Namyoung Ahn",
+     "Mansoo Choi"
+    ],
+    "citation": "Namyoung Ahn & Mansoo Choi (2023). Towards Long‐Term Stable Perovskite Solar Cells: Degradation Mechanisms and Stabilization Techniques.https://doi.org/10.1002/advs.202306110",
+    "publicationDate": "2023-11-23",
+    "doi": "10.1002/advs.202306110",
+    "pmid": "37997198",
+    "pmcid": "PMC10811515",
+    "citationCount": 159
+   },
+   "passages": [
+    {
+     "id": "P3",
+     "sourceId": "S2",
+     "order": 0,
+     "text": "1## Introduction\nOrganic-inorganic hybrid perovskite has been mainstream among next-generation solar materials thanks to the excellent certified power conversion efficiency (PCE) exceeding 25%.[[1]] The record-breaking has not been discontinued since the official certification started in 2013, indicating that it may be just a matter of time to outcompete the world best PCE (26.8%, Silicon heterostructures) of conventional crystalline Si cells.[[2]] Very recently, Shockley-Queisser limit for silicon has been overcome via perovskite/Si tandem cells exhibiting over 33%.[[2], [3]] Above its incredible performance skyrocketing, these technologies bring many of new applications, which include flexible,[[4]] wearable,[[5]] lightweight,[[6]] and portable energy harvesting devices,[[7]] as well as building-integrated photovoltaics (BIPVs).[[8]] Indeed, solar industry will be poised to replace conventional light absorbers with emerging perovskite materials for the bull markets growing in the context of the global corporate renewable energy initiative (RE100).[[9]]\nTo realize the commercialization of perovskite-based solar devices in any forms of applications, the most critical hurdle will arise from the low stability of perovskite,[[10]] especially in cases where the devices operate in energy-harvesting modes because these perovskites show much faster degradation under light illumination and electrical bias.[[11]] In that sense, consensus statements for the stability test of"
+    },
+    {
+     "id": "P4",
+     "sourceId": "S2",
+     "order": 1,
+     "text": "perovskite devices were established in 2020 based on the International Summit on Organic PV Stability (ISOS) protocols which included test procedures for light soaking and electrical bias conditions (ISOS-L).[[12]] When tested based on the ISOS-L protocol, the operational stability of perovskite devices reported so far has been limited up to a year[[13]] indicating that lifetimes of these solar cells still need to be improved for practical implementation.[[11]]\nIt has been observed that breakdown of perovskite crystals occurs due to various external stresses including humid air,[[14]] heat,[[15]] light,[[16]] and electric field.[[10], [17]] These factors synergistically trigger either trapped-charge driven degradation via chemical reaction in the presence of oxygen (O2) and water (H2O),[[18]] or ion migration and segregation[[19]] easily occurring through defect sites."
+    },
+    {
+     "id": "P5",
+     "sourceId": "S2",
+     "order": 2,
+     "text": "While it turned out that material transformation due to the latter effect could be recovered spontaneously by taking advantage of reversible characteristics of ion movements,[[20]] the former mechanism was confirmed to cause irreversible degradation due to charge carriers trapped along grain boundaries by producing stable lead halide (PbX2) and even lead hydroxide (PbOH) species.[[18], [21]] To suppress charge-driven degradation under H2O and O2, encapsulation technique was developed to block those molecules[[22]] However, since it is not possible to perfectly remove the penetration of these molecules, effective mitigation ways of charge accumulation such as reducing defects of grain boundaries in perovskite crystals should be developed to prevent the irreversible degradation and improve the material stability."
+    },
+    {
+     "id": "P6",
+     "sourceId": "S2",
+     "order": 3,
+     "text": "When it comes to perovskite solar cells employing charge-transporting layers (CTLs) and electrodes, causes and pathways of perovskite degradation become more diverse as the whole system is more complicated. For example, a widely used TiO2 electron-transporting layer (ETL) can be excited with UV irradiation, which may possibly cause severe degradation at the interface of TiO2/perovskite.[[23]] Additionally, metal ions from a top metal electrode can readily penetrate into the perovskite layer in the presence of electric field, which also leads to a quick performance decay.[[24]] Even if these external causes on degradation are excluded, it has been commonly witnessed that performance degradation is quite rapid under light illumination especially when a forward bias is applied so as to convert"
+    },
+    {
+     "id": "P7",
+     "sourceId": "S2",
+     "order": 4,
+     "text": "Since ion migration leads to non-uniform optoelectronic properties across the perovskite layer as a consequence of migrated vacancies and ions, *I*-*V* characteristics in a perovskite device can experience dramatic changes with the ion migration effect.[[52], [54], [55]] In general, this results in significant decreases of photovoltaic performance for quite a short time (minute-scale) by forming ion barriers at the interfaces, by which ion migration has been regarded as a main culprit of fast degradation.[[56]] However, ion migration is reversible as a reverse bias induces opposite direction of ion migration and it was also revealed that performance decay due to ion migration could be restored after dark recovery.[[20], [57]] In contrast, the studies described in refs."
+    },
+    {
+     "id": "P8",
+     "sourceId": "S2",
+     "order": 5,
+     "text": "[58] observed positive effects of ion migration because it can possibly lead to defect annihilation by filling vacancies with interstitial defects."
+    },
+    {
+     "id": "P9",
+     "sourceId": "S2",
+     "order": 6,
+     "text": "The perovskite crystal lattice is tolerant to structural distortion even if different cations and anions are mixed together, which allows for the unconstrained stoichiometric engineering.[[59]] This simple approach has made the huge success in terms of both device performance and stability.[[18], [59]] However, the mixed perovskites are not free from halide segregation, another type of the ion-related behavior.[[60]] The mechanism underlying the segregation is still debated, but either photon absorption or current injection seem to be mainly responsible for spatial separation of iodide-rich and bromide-rich regions.[[60]] Unfortunately, the effect was associated with the significant decrease in photovoltaic performance as discussed below.[[60]]\nHalide segregation has been experimentally observed using various photoluminescence (PL) setups."
+    },
+    {
+     "id": "P10",
+     "sourceId": "S2",
+     "order": 7,
+     "text": "The clear signature of this effect is the appearance of two-band PL spectra due to the formation of I-rich low bandgap phase and Br-rich high bandgap.[[60], [61]] (Figure [advs6852-fig-0002]) These studies presented exhibited that the peak of the PL emission was dramatically shifted with light soaking for a few minutes, indicating that halide segregation occurred very quickly. (Figure [advs6852-fig-0002]) It was experimentally verified that the segregation led to charge funneling into the low-bandgap region (Figure [advs6852-fig-0002], lowering the charge extraction efficiency and the open-circuit voltage.[[61]] Although this directly caused the performance drop in the mixed halide perovskite devices, the segregation-induced degradation was able to be fully recovered by the re-mixing process spontaneously forced by entropy."
+    }
+   ],
+   "foundBy": [
+    "search-1-00",
+    "search-1-04"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2023-11-23",
+   "authors": [
+    "Namyoung Ahn",
+    "Mansoo Choi"
+   ],
+   "doi": "10.1002/advs.202306110",
+   "citation": "Namyoung Ahn & Mansoo Choi (2023). Towards Long‐Term Stable Perovskite Solar Cells: Degradation Mechanisms and Stabilization Techniques.https://doi.org/10.1002/advs.202306110",
+   "citationCount": 159,
+   "abstract": "Title: Towards Long‐Term Stable Perovskite Solar Cells: Degradation Mechanisms and Stabilization Techniques\n\nAuthors: Namyoung Ahn, Mansoo Choi\n\nTitle: Abstract\nIt is certain that perovskite materials must be a game-changer in the solar industry as long as their stability reaches a level comparable with the lifetime of a commercialized Si photovoltaic. However, the operational stability of perovskite solar cells and modules still remains unresolved, especially when devices operate in practical energy-harvesting modes represented by maximum power point tracking under 1 sun illumination at ambient conditions. This review article covers from fundamental aspects of perovskite instability including chemical decomposition pathways under light soaking and electrical bias, to recent advances and techniques that effectively prevent such degradation of perovskite solar cells and modules. In particular, fundamental causes for permanent degradation due to ion migration and trapped charges are overviewed and explain their interplay between ions and charges. Based on the degradation mechanism, recent advances on the strategies are discussed to slow down the degradation during operation for a practical use of perovskite-based solar devices.",
+   "relevanceScore": 0.9677326089452544
+  },
+  {
+   "id": "S3",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27722297",
+   "title": "Strategic improvement of the long-term stability of perovskite materials and perovskite solar cells.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27722297",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "2f5047f5-b984-56e0-bc40-a1d716366fa3:27722297:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Tingting Xu",
+     "Lixin Chen",
+     "Zhanhu Guo",
+     "Tingli Ma"
+    ],
+    "citation": "Tingting Xu et al. (2016). Strategic improvement of the long-term stability of perovskite materials and perovskite solar cells.https://doi.org/10.1039/c6cp04553g",
+    "publicationDate": "2016-10-05",
+    "doi": "10.1039/c6cp04553g",
+    "pmid": "27722297",
+    "citationCount": 165
+   },
+   "passages": [
+    {
+     "id": "P11",
+     "sourceId": "S3",
+     "order": 0,
+     "text": "Perovskite solar cells (PSCs) have gained tremendous research interest in recent several years. To date the power conversion efficiency (PCE) of PSCs has been increased from 3.8% to over 22.1%, showing that they have a promising future as a renewable energy resource to compete with conventional silicon solar cells. However, a crucial challenge of PSCs currently is that perovskite materials and PSCs have limitations of easy degradation and inferior long-term stabilities, thus hampering their future commercial applications. In this review, the degradation mechanisms for instable perovskite materials and their corresponding solar cells are discussed. The stability study of perovskite materials and PSCs from the aspect of experimental tests and theoretical calculations is reviewed."
+    },
+    {
+     "id": "P12",
+     "sourceId": "S3",
+     "order": 1,
+     "text": "The strategies for enhancing the stability of perovskite materials and PSCs are summarized from the viewpoints of perovskite material engineering, substituted organic and inorganic materials for hole transportation, alternative electrodes comprising mainly carbon and its relevant composites, interfacial modification, novel device structure construction and encapsulation, etc. Various approaches and outlooks on the future direction of perovskite materials and PSCs are highlighted. This review is expected to provide helpful insights for further enhancing the stability of perovskite materials and PSCs in this exciting field."
+    }
+   ],
+   "foundBy": [
+    "search-1-00"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2016-10-05",
+   "authors": [
+    "Tingting Xu",
+    "Lixin Chen",
+    "Zhanhu Guo",
+    "Tingli Ma"
+   ],
+   "doi": "10.1039/c6cp04553g",
+   "citation": "Tingting Xu et al. (2016). Strategic improvement of the long-term stability of perovskite materials and perovskite solar cells.https://doi.org/10.1039/c6cp04553g",
+   "citationCount": 165,
+   "abstract": "Title: Strategic improvement of the long-term stability of perovskite materials and perovskite solar cells.\n\nAuthors: Tingting Xu, Lixin Chen, Zhanhu Guo, Tingli Ma\n\nPerovskite solar cells (PSCs) have gained tremendous research interest in recent several years. To date the power conversion efficiency (PCE) of PSCs has been increased from 3.8% to over 22.1%, showing that they have a promising future as a renewable energy resource to compete with conventional silicon solar cells. However, a crucial challenge of PSCs currently is that perovskite materials and PSCs have limitations of easy degradation and inferior long-term stabilities, thus hampering their future commercial applications. In this review, the degradation mechanisms for instable perovskite materials and their corresponding solar cells are discussed. The stability study of perovskite materials and PSCs from the aspect of experimental tests and theoretical calculations is reviewed. The strategies for enhancing the stability of perovskite materials and PSCs are summarized from the viewpoints of perovskite material engineering, substituted organic and inorganic materials for hole transportation, alternative electrodes comprising mainly carbon and its relevant composites, interfacial modification, novel device structure construction and encapsulation, etc. Various approaches and outlooks on the future direction of perovskite materials and PSCs are highlighted. This review is expected to provide helpful insights for further enhancing the stability of perovskite materials and PSCs in this exciting field.",
+   "relevanceScore": 0.9187190243094162
+  },
+  {
+   "id": "S4",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40241647",
+   "title": "Protocols for degradation assessment and stability enhancement in perovskite solar cells.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40241647",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "001209a8-7809-5476-bea6-ebff022ae5f2:40241647:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Seok Joo Yang",
+     "Sungwon Song",
+     "Chanui Park",
+     "Jinhyeok Choi",
+     "Eunho Lee",
+     "Min Kim"
+    ],
+    "citation": "Seok Joo Yang et al. (2025). Protocols for degradation assessment and stability enhancement in perovskite solar cells.https://doi.org/10.1039/d5cc01404b",
+    "publicationDate": "2025-05-01",
+    "doi": "10.1039/d5cc01404b",
+    "pmid": "40241647",
+    "citationCount": 4
+   },
+   "passages": [
+    {
+     "id": "P13",
+     "sourceId": "S4",
+     "order": 0,
+     "text": "Metal-halide perovskite solar cells (PeSCs) have shown extraordinary progress in power conversion efficiency, but their operational long-term stability is still far behind for successful industrialization. There are various environmental factors impacting the degradation of perovskite materials, which should be studied and understood within harsh measuring protocols. In addition, the relating degradation mechanisms under device operation must be correlated and comprehended. Here, we summarize and review various mechanisms of how perovskite degrades during measurement protocols that use combinations of illumination, ambient atmosphere, and thermal stress. We suggest effective strategies to improve long-term stability of perovskite materials based on crystallization modification, compositions, and surface engineering strategies."
+    },
+    {
+     "id": "P14",
+     "sourceId": "S4",
+     "order": 1,
+     "text": "We believe that the proper utilization of the understanding on the degradation of perovskite crystals and methodologies that we review in this article to improve the operational stability of PeSCs may facilitate commercialization of PeSCs."
+    }
+   ],
+   "foundBy": [
+    "search-1-00"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2025-05-01",
+   "authors": [
+    "Seok Joo Yang",
+    "Sungwon Song",
+    "Chanui Park",
+    "Jinhyeok Choi",
+    "Eunho Lee",
+    "Min Kim"
+   ],
+   "doi": "10.1039/d5cc01404b",
+   "citation": "Seok Joo Yang et al. (2025). Protocols for degradation assessment and stability enhancement in perovskite solar cells.https://doi.org/10.1039/d5cc01404b",
+   "citationCount": 4,
+   "abstract": "Title: Protocols for degradation assessment and stability enhancement in perovskite solar cells.\n\nAuthors: Seok Joo Yang, Sungwon Song, Chanui Park, Jinhyeok Choi, Eunho Lee, Min Kim\n\nMetal-halide perovskite solar cells (PeSCs) have shown extraordinary progress in power conversion efficiency, but their operational long-term stability is still far behind for successful industrialization. There are various environmental factors impacting the degradation of perovskite materials, which should be studied and understood within harsh measuring protocols. In addition, the relating degradation mechanisms under device operation must be correlated and comprehended. Here, we summarize and review various mechanisms of how perovskite degrades during measurement protocols that use combinations of illumination, ambient atmosphere, and thermal stress. We suggest effective strategies to improve long-term stability of perovskite materials based on crystallization modification, compositions, and surface engineering strategies. We believe that the proper utilization of the understanding on the degradation of perovskite crystals and methodologies that we review in this article to improve the operational stability of PeSCs may facilitate commercialization of PeSCs.",
+   "relevanceScore": 0.8966963391108972
+  },
+  {
+   "id": "S5",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35700966",
+   "title": "Key Factors Affecting the Stability of CsPbI3 Perovskite Quantum Dot Solar Cells: A Comprehensive Review.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35700966",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "4e3c40a8-441a-5f19-ae55-091991aae645:35700966:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Seyeong Lim",
+     "Sanghun Han",
+     "Dohyun Kim",
+     "Jihyun Min",
+     "Jongmin Choi",
+     "Taiho Park"
+    ],
+    "citation": "Seyeong Lim et al. (2023). Key Factors Affecting the Stability of CsPbI3 Perovskite Quantum Dot Solar Cells: A Comprehensive Review.https://doi.org/10.1002/adma.202203430",
+    "publicationDate": "2023-01-01",
+    "doi": "10.1002/adma.202203430",
+    "pmid": "35700966",
+    "citationCount": 80
+   },
+   "passages": [
+    {
+     "id": "P15",
+     "sourceId": "S5",
+     "order": 0,
+     "text": "The power conversion efficiency of CsPbI3 perovskite quantum dot (PQD) solar cells shows increase from 10.77% to 16.2% in a short period owing to advances in material and device design for solar cells. However, the device stability of CsPbI3 PQD solar cells remains poor in ambient conditions, which requires an in-depth understanding of the degradation mechanisms of CsPbI3 PQDs solar cells in terms of both inherent material properties and device characteristics. Along with this analysis, advanced strategies to overcome poor device stability must be conceived. In this review, fundamental mechanisms that cause the degradation of CsPbI3 PQD solar cells are discussed from the material property and device viewpoints."
+    },
+    {
+     "id": "P16",
+     "sourceId": "S5",
+     "order": 1,
+     "text": "In addition, based on detailed insights into degradation mechanisms in CsPbI3 PQD solar cells, various strategies are introduced to improve the stability of CsPbI3 PQD solar cells. Finally, future perspectives and challenges are presented to achieve highly durable CsPbI3 PQD solar cells. The investigation of the degradation mechanisms and the stability enhancement strategies can pave the way for the commercialization of CsPbI3 PQD solar cells."
+    }
+   ],
+   "foundBy": [
+    "search-1-00"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2023-01-01",
+   "authors": [
+    "Seyeong Lim",
+    "Sanghun Han",
+    "Dohyun Kim",
+    "Jihyun Min",
+    "Jongmin Choi",
+    "Taiho Park"
+   ],
+   "doi": "10.1002/adma.202203430",
+   "citation": "Seyeong Lim et al. (2023). Key Factors Affecting the Stability of CsPbI3 Perovskite Quantum Dot Solar Cells: A Comprehensive Review.https://doi.org/10.1002/adma.202203430",
+   "citationCount": 80,
+   "abstract": "Title: Key Factors Affecting the Stability of CsPbI3 Perovskite Quantum Dot Solar Cells: A Comprehensive Review.\n\nAuthors: Seyeong Lim, Sanghun Han, Dohyun Kim, Jihyun Min, Jongmin Choi, Taiho Park\n\nThe power conversion efficiency of CsPbI3 perovskite quantum dot (PQD) solar cells shows increase from 10.77% to 16.2% in a short period owing to advances in material and device design for solar cells. However, the device stability of CsPbI3 PQD solar cells remains poor in ambient conditions, which requires an in-depth understanding of the degradation mechanisms of CsPbI3 PQDs solar cells in terms of both inherent material properties and device characteristics. Along with this analysis, advanced strategies to overcome poor device stability must be conceived. In this review, fundamental mechanisms that cause the degradation of CsPbI3 PQD solar cells are discussed from the material property and device viewpoints. In addition, based on detailed insights into degradation mechanisms in CsPbI3 PQD solar cells, various strategies are introduced to improve the stability of CsPbI3 PQD solar cells. Finally, future perspectives and challenges are presented to achieve highly durable CsPbI3 PQD solar cells. The investigation of the degradation mechanisms and the stability enhancement strategies can pave the way for the commercialization of CsPbI3 PQD solar cells.",
+   "relevanceScore": 0.8251282150207987
+  },
+  {
+   "id": "S6",
+   "url": "https://www.nature.com/articles/s41467-023-36918-x",
+   "title": "Room temperature nondestructive encapsulation via self-crosslinked fluorosilicone polymer enables damp heat-stable sustainable perovskite solar cells | Nature Communications",
+   "links": [
+    {
+     "url": "https://www.nature.com/articles/s41467-023-36918-x",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://www.nature.com/articles/s41467-023-36918-x",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "nature.com",
+    "pageDate": "2023-03-11",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P17",
+     "sourceId": "S6",
+     "order": 0,
+     "text": "[Download PDF](https://www.nature.com/articles/s41467-023-36918-x.pdf)\n\n- Article\n\n- [Open access](https://www.springernature.com/gp/open-science/about/the-fundamentals-of-open-access-and-open-research)\n\n- Published: 11 March 2023\n\n# Room temperature nondestructive encapsulation via self-crosslinked fluorosilicone polymer enables damp heat-stable sustainable perovskite solar cells"
+    },
+    {
+     "id": "P18",
+     "sourceId": "S6",
+     "order": 1,
+     "text": "- [Tong Wang](#auth-Tong-Wang-Aff1)\n[ORCID: orcid.org/0000-0001-7003-0561](https://orcid.org/0000-0001-7003-0561)[1](#Aff1),\n- [Jiabao Yang](#auth-Jiabao-Yang-Aff1)\n[ORCID: orcid.org/0000-0001-8840-6694](https://orcid.org/0000-0001-8840-6694)[1](#Aff1),\n- [Qi Cao](#auth-Qi-Cao-Aff1)\n[ORCID: orcid.org/0000-0002-0411-8247](https://orcid.org/0000-0002-0411-8247)[1](#Aff1),\n- [Xingyu Pu](#auth-Xingyu-Pu-Aff1)\n[ORCID: orcid.org/0000-0002-0273-4791](https://orcid.org/0000-0002-0273-4791)[1](#Aff1),\n- [Yuke Li](#auth-Yuke-Li-Aff2)\n[ORCID: orcid.org/0000-0003-0162-5072](https://orcid.org/0000-0003-0162-5072)[2](#Aff2),\n- [Hui Chen](#auth-Hui-Chen-Aff1)\n[ORCID: orcid.org/0000-0002-4448-732X](https://orcid.org/0000-0002-4448-732X)[1](#Aff1),\n- [Junsong Zhao](#auth-Junsong-Zhao-Aff1)\n[ORCID: orcid.org/0000-0001-6204-4779](https://orcid.org/0000-0001-6204-4779)[1](#Aff1),\n- [Yixin Zhang](#auth-Yixin-Zhang-Aff1)\n[ORCID: orcid.org/0000-0003-4899-1328](https://orcid.org/0000-0003-4899-1328)[1](#Aff1),\n- [Xingyuan Chen](#auth-Xingyuan-Chen-Aff1)\n[ORCID: orcid.org/0000-0002-6503-5939](https://orcid.org/0000-0002-6503-5939)[1](#Aff1) &\n- …\n- [Xuanhua Li](#auth-Xuanhua-Li-Aff1)\n[ORCID: orcid.org/0000-0003-3243-3567](https://orcid.org/0000-0003-3243-3567)[1](#Aff1)"
+    },
+    {
+     "id": "P19",
+     "sourceId": "S6",
+     "order": 2,
+     "text": "Show authors\n\n[*Nature Communications*](https://www.nature.com/ncomms) **volume 14**, Article number: 1342 (2023) [Cite this article](#citeas)\n\n[View saved research](https://www.nature.com/saved-research)\n\n- 23k Accesses\n\n- 167 Citations\n\n- 18 Altmetric\n\n- [Metrics details](https://www.nature.com/articles/s41467-023-36918-x/metrics)\n\n## Abstract\n\nEncapsulation engineering is an effective strategy to improve the stability of perovskite solar cells. However, current encapsulation materials are not suitable for lead-based devices because of their complex encapsulation processes, poor thermal management, and inefficient lead leakage suppression. In this work, we design a self-crosslinked fluorosilicone polymer gel, achieving nondestructive encapsulation at room temperature."
+    },
+    {
+     "id": "P20",
+     "sourceId": "S6",
+     "order": 3,
+     "text": "Moreover, the proposed encapsulation strategy effectively promotes heat transfer and mitigates the potential impact of heat accumulation. As a result, the encapsulated devices maintain 98% of the normalized power conversion efficiency after 1000 h in the damp heat test and retain 95% of the normalized efficiency after 220 cycles in the thermal cycling test, satisfying the requirements of the International Electrotechnical Commission 61215 standard. The encapsulated devices also exhibit excellent lead leakage inhibition rates, 99% in the rain test and 98% in the immersion test, owing to excellent glass protection and strong coordination interaction. Our strategy provides a universal and integrated solution for achieving efficient, stable, and sustainable perovskite photovoltaics.\n\n### Similar content being viewed by others"
+    },
+    {
+     "id": "P21",
+     "sourceId": "S6",
+     "order": 4,
+     "text": "![](https://media.springernature.com/w215h120/springer-static/image/art%3A10.1038%2Fs41467-024-48877-y/MediaObjects/41467_2024_48877_Fig1_HTML.png)\n\n### [Low-temperature strain-free encapsulation for perovskite solar cells and modules passing multifaceted accelerated ageing tests](https://www.nature.com/articles/s41467-024-48877-y?fromPaywallRec=false)\n\nArticle Open access 29 May 2024\n\n![](https://media.springernature.com/w215h120/springer-static/image/art%3A10.1038%2Fs41467-026-74285-5/MediaObjects/41467_2026_74285_Fig1_HTML.png)\n\n### [Misplaced-dipole engineered repairable fluoropolymer elastomer for flexible perovskite solar cell with excellent thermal-mechanical cycling resistance](https://www."
+    }
+   ],
+   "foundBy": [
+    "search-1-01"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2023-03-11",
+   "relevanceScore": 0.97
+  },
+  {
+   "id": "S7",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35108814/",
+   "title": "Encapsulation and Outdoor Testing of Perovskite Solar Cells: Comparing Industrially Relevant Process with a Simplified Lab Procedure.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35108814/",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://pubmed.ncbi.nlm.nih.gov/35108814/",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "pubmed.ncbi.nlm.nih.gov",
+    "pageDate": "2022-02-02",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P22",
+     "sourceId": "S7",
+     "order": 0,
+     "text": "Title: Encapsulation and Outdoor Testing of Perovskite Solar Cells: Comparing Industrially Relevant Process with a Simplified Lab Procedure.\n\nAuthors: Quiterie Emery, Marko Remec, Gopinath Paramasivam, Stefan Janke, Janardan Dagar, Carolin Ulbrich, Rutger Schlatmann, Bernd Stannowski, Eva Unger, Mark Khenkin\n\nPerovskite solar cells (PSCs) have shown great potential for next-generation photovoltaics. One of the main barriers to their commercial use is their poor long-term stability under ambient conditions and, in particular, their sensitivity to moisture and oxygen. Therefore, several encapsulation strategies are being developed in an attempt to improve the stability of PSCs in a humid environment. The lack of common testing procedures makes the comparison of encapsulation strategies challenging."
+    },
+    {
+     "id": "P23",
+     "sourceId": "S7",
+     "order": 1,
+     "text": "In this paper, we optimized and investigated two common encapsulation strategies: lamination-based glass-glass encapsulation for outdoor operation and commercial use (COM) and a simple glue-based encapsulation mostly utilized for laboratory research purposes (LAB). We compare both approaches and evaluate their effectiveness to impede humidity ingress under three different testing conditions: on-shelf storage at 21 °C and 30% relative humidity (RH) (ISOS-D1), damp heat exposure at 85 °C and 85% RH (ISOS-D3), and outdoor operational stability continuously monitoring device performance for 10 months under maximum power point tracking on a roof-top test site in Berlin, Germany (ISOS-O3). LAB encapsulation of perovskite devices consists of glue and a cover glass and can be performed at ambient temperature, in an inert environment without the need for complex equipment."
+    },
+    {
+     "id": "P24",
+     "sourceId": "S7",
+     "order": 2,
+     "text": "This glue-based encapsulation procedure allowed PSCs to retain more than 93% of their conversion efficiency after 1566 h of storage in ambient atmosphere and, therefore, is sufficient and suitable as an interim encapsulation for cell transport or short-term experiments outside an inert atmosphere. However, this simple encapsulation does not pass the IEC 61215 damp heat test and hence results in a high probability of fast degradation of the cells under outdoor conditions. The COM encapsulation procedure requires the use of a vacuum laminator and the cells to be able to withstand a short period of air exposure and at least 20 min at elevated temperatures (in our case, 150 °C). This encapsulation method enabled the cells to pass the IEC 61215 damp heat test and even to retain over 95% of their initial efficiency after 1566 h in a damp heat chamber."
+    },
+    {
+     "id": "P25",
+     "sourceId": "S7",
+     "order": 3,
+     "text": "Above all, passing the damp heat test for COM-encapsulated devices translates to devices fully retaining their initial efficiency for the full duration of the outdoor test (>10 months). To the best of the authors' knowledge, this is one of the longest outdoor stability demonstrations for PSCs published to date. We stress that both encapsulation approaches described in this work are useful for the scientific community as they fulfill different purposes: the COM for the realization of prototypes for long-term real-condition validation and, ultimately, commercialization of perovskite solar cells and the LAB procedure to enable testing and carrying out experiments on perovskite solar cells under noninert conditions."
+    }
+   ],
+   "foundBy": [
+    "search-1-01"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2022-02-02",
+   "relevanceScore": 0.97
+  },
+  {
+   "id": "S8",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43133770/",
+   "title": "Water-Mediated Supramolecular Peptide Encapsulation Enables Thermal Management and Lead Sequestration in Perovskite Photovoltaics.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/43133770/",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://pubmed.ncbi.nlm.nih.gov/43133770/",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "pubmed.ncbi.nlm.nih.gov",
+    "pageDate": "2026-12-03",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P26",
+     "sourceId": "S8",
+     "order": 0,
+     "text": "Title: Water-Mediated Supramolecular Peptide Encapsulation Enables Thermal Management and Lead Sequestration in Perovskite Photovoltaics.\n\nAuthors: Xueying Wang, Siqi Yu, Yang Zhong, Xiao Luo, Binlou Gao, Licheng Tan, Yiwang Chen\n\nPractical deployment of perovskite solar cells (PVSCs) is hindered by operational instability under prolonged thermal stress and concerns over lead release after device damage. Existing encapsulation strategies mainly act as passive barriers and rarely address heat dissipation and post-failure environmental safety simultaneously. Here, we report a water-mediated supramolecular peptide (SP) encapsulation strategy that integrates active thermal management with highly affiliative lead sequestration."
+    },
+    {
+     "id": "P27",
+     "sourceId": "S8",
+     "order": 1,
+     "text": "Assembled at room temperature through hydrogen bonding, the SP network reversibly interacts with environmental water, dissipating heat while preserving barrier integrity and interfacial robustness. SP-encapsulated PVSCs retain 94.4% of initial efficiency over 3200 h of damp-heat aging (ISOS-D-3) and 95.9% after 500 thermal cycles (ISOS-T-3). Beyond thermal regulation, the dynamic SP network combines self-healing capability with strong lead coordination, markedly suppressing lead leakage from damaged devices. This multifunctional encapsulation platform establishes a route toward perovskite photovoltaics that are both thermally reliable and environmentally safe."
+    }
+   ],
+   "foundBy": [
+    "search-1-01"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2026-12-03",
+   "relevanceScore": 0.97
+  },
+  {
+   "id": "S9",
+   "url": "https://www.nature.com/articles/s41467-024-48877-y",
+   "title": "Low-temperature strain-free encapsulation for perovskite solar cells and modules passing multifaceted accelerated ageing tests | Nature Communications",
+   "links": [
+    {
+     "url": "https://www.nature.com/articles/s41467-024-48877-y",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://www.nature.com/articles/s41467-024-48877-y",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "nature.com",
+    "pageDate": "2024-05-29",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P28",
+     "sourceId": "S9",
+     "order": 0,
+     "text": "[Download PDF](https://www.nature.com/articles/s41467-024-48877-y.pdf)\n\n- Article\n\n- [Open access](https://www.springernature.com/gp/open-science/about/the-fundamentals-of-open-access-and-open-research)\n\n- Published: 29 May 2024\n\n# Low-temperature strain-free encapsulation for perovskite solar cells and modules passing multifaceted accelerated ageing tests"
+    },
+    {
+     "id": "P29",
+     "sourceId": "S9",
+     "order": 1,
+     "text": "- [Paolo Mariani](#auth-Paolo-Mariani-Aff1)[1](#Aff1)[na1](#na1),\n- [Miguel Ángel Molina-García](#auth-Miguel__ngel-Molina_Garc_a-Aff2)[2](#Aff2)[na1](#na1),\n- [Jessica Barichello](#auth-Jessica-Barichello-Aff1)[1](#Aff1),\n- [Marilena Isabella Zappia](#auth-Marilena_Isabella-Zappia-Aff2)[2](#Aff2),\n- [Erica Magliano](#auth-Erica-Magliano-Aff1)\n[ORCID: orcid.org/0000-0001-9494-515X](https://orcid.org/0000-0001-9494-515X)[1](#Aff1),\n- [Luigi Angelo Castriotta](#auth-Luigi_Angelo-Castriotta-Aff1)\n[ORCID: orcid.org/0000-0003-2525-8852](https://orcid.org/0000-0003-2525-8852)[1](#Aff1),\n- [Luca Gabatel](#auth-Luca-Gabatel-Aff2-Aff3)\n[ORCID: orcid.org/0000-0001-6314-7614](https://orcid.org/0000-0001-6314-7614)[2](#Aff2),[3](#Aff3),\n- [Sanjay Balkrishna Thorat](#auth-Sanjay_Balkrishna-Thorat-Aff2)[2](#Aff2),\n- [Antonio Esaú Del Rio Castillo](#auth-Antonio_Esa_-Rio_Castillo-Aff2)[2](#Aff2),\n- [Filippo Drago](#auth-Filippo-Drago-Aff4)\n[ORCID: orcid.org/0009-0008-6578-341X](https://orcid.org/0009-0008-6578-341X)[4](#Aff4),\n- [Enrico Leonardi](#auth-Enrico-Leonardi-Aff5)[5](#Aff5),\n- [Sara Pescetelli](#auth-Sara-Pescetelli-Aff1)\n[ORCID: orcid.org/0000-0002-3336-2425](https://orcid.org/0000-0002-3336-2425)[1](#Aff1),\n- [Luigi Vesce](#auth-Luigi-Vesce-Aff1)[1](#Aff1),\n- [Francesco Di Giacomo](#auth-Francesco-Giacomo-Aff1)[1](#Aff1),\n- [Fabio Matteocci](#auth-Fabio-Matteocci-Aff1)\n[ORCID: orcid.org/0000-0001-7893-1356](https://orcid.org/0000-0001-7893-1356)[1](#Aff1),\n- [Antonio"
+    },
+    {
+     "id": "P30",
+     "sourceId": "S9",
+     "order": 2,
+     "text": "Agresti](#auth-Antonio-Agresti-Aff1)\n[ORCID: orcid.org/0000-0001-6581-0387](https://orcid.org/0000-0001-6581-0387)[1](#Aff1),\n- [Nicole De Giorgi](#auth-Nicole-Giorgi-Aff2)[2](#Aff2),\n- [Sebastiano Bellani](#auth-Sebastiano-Bellani-Aff2)[2](#Aff2)[na1](#na1),\n- [Aldo Di Carlo](#auth-Aldo-Carlo-Aff1-Aff6)[1](#Aff1),[6](#Aff6) &\n- …\n- [Francesco Bonaccorso](#auth-Francesco-Bonaccorso-Aff2-Aff7)\n[ORCID: orcid.org/0000-0001-7238-9420](https://orcid.org/0000-0001-7238-9420)[2](#Aff2),[7](#Aff7)\n\nShow authors\n\n[*Nature Communications*](https://www.nature.com/ncomms) **volume 15**, Article number: 4552 (2024) [Cite this article](#citeas)\n\n[View saved research](https://www.nature.com/saved-research)\n\n- 28k Accesses\n\n- 129 Citations\n\n- 12 Altmetric\n\n- [Metrics details](https://www.nature.com/articles/s41467-024-48877-y/metrics)\n\n## Abstract"
+    },
+    {
+     "id": "P31",
+     "sourceId": "S9",
+     "order": 3,
+     "text": "Perovskite solar cells promise to be part of the future portfolio of photovoltaic technologies, but their instability is slow down their commercialization. Major stability assessments have been recently achieved but reliable accelerated ageing tests on *beyond small-area cells* are still poor. Here, we report an industrial encapsulation process based on the lamination of highly viscoelastic semi-solid/highly viscous liquid adhesive atop the perovskite solar cells and modules. Our encapsulant reduces the thermomechanical stresses at the encapsulant/rear electrode interface. The addition of thermally conductive two-dimensional hexagonal boron nitride into the polymeric matrix improves the barrier and thermal management properties of the encapsulant. Without any edge sealant, encapsulated devices withstood multifaceted accelerated ageing tests, retaining >80% of their initial efficiency."
+    },
+    {
+     "id": "P32",
+     "sourceId": "S9",
+     "order": 4,
+     "text": "Our encapsulation is applicable to the most established cell configurations (direct/inverted, mesoscopic/planar), even with temperature-sensitive materials, and extended to semi-transparent cells for building-integrated photovoltaics and Internet of Things systems.\n\n### Similar content being viewed by others\n\n![](https://media.springernature.com/w215h120/springer-static/image/art%3A10."
+    }
+   ],
+   "foundBy": [
+    "search-1-01"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2024-05-29",
+   "relevanceScore": 0.9305876813614156
+  },
+  {
+   "id": "S10",
+   "url": "https://www.colorado.edu/lab/mcgehee/sites/default/files/attached-files/encapsulating.pdf",
+   "title": "Encapsulating perovskite solar cells to withstand damp heat and thermal cycling",
+   "links": [
+    {
+     "url": "https://www.colorado.edu/lab/mcgehee/sites/default/files/attached-files/encapsulating.pdf",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://www.colorado.edu/lab/mcgehee/sites/default/files/attached-files/encapsulating.pdf",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "colorado.edu",
+    "pageDate": "2018-08-13",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P33",
+     "sourceId": "S10",
+     "order": 0,
+     "text": "[PAGE 1]\n## Encapsulating perovskite solar cells to withstand ## damp heat and thermal cycling†\nRongrong Cheacharoen, a Caleb C. Boyd, a George F. Burkhard,a\nTomas Leijtens, a James A. Raiford, b Kevin A. Bush, a Stacey F. Bentb\nand Michael D. McGehee *ac\nPerovskite solar cells (PSCs) are highly promising, but they are\nmechanically fragile, composed of layers with mismatches in thermal\nexpansion coeﬃcients, and known to decompose in the presence of\nheat and moisture. Here we show the development of a glass–glass\nencapsulation methodology for PSCs that enables them to pass the\nindustry standard IEC 61646 damp heat and thermal cycling tests. It is\nimportant to select a thermally stable perovskite composition to\nwithstand the encapsulation process at 150 \u0001C and design a cell that minimizes metal diﬀusion."
+    },
+    {
+     "id": "P34",
+     "sourceId": "S10",
+     "order": 1,
+     "text": "Moreover, the package needs an edge seal\nto eﬀectively prevent moisture ingress and an inert encapsulant with\nan appropriate elastic modulus to hold the package together while\nallowing for compliance during temperature ﬂuctuations. Our work\ndemonstrates that industrially relevant encapsulation techniques have\nthe potential to enable the commercial viability of PSCs.\n\n1 Introduction\nPerovskite solar cells (PSC) are rapidly emerging, with power conversion eﬃciencies (PCE) above 22% 1 for a single junction and 23.6% in monolithic tandems with silicon.2However, various environmental and mechanical instabilities inhibit commerciali- zation of PSCs."
+    },
+    {
+     "id": "P35",
+     "sourceId": "S10",
+     "order": 2,
+     "text": "Heat or moisture can catalyze the evolution of volatile organic species and leave behind lead iodide.3–6Replacing methylammonium with less volatile cations and using a barrier can enhance thermal and moisture stability.3,7,8In addition, PSCs have low fracture energy9 and multiple layers with mismatched coeﬃcients of thermal expansion (CTE),10 making them vulner- able to delamination. We recently demonstrated that PSCs pack- aged in compliant encapsulant survived temperature cycling between \u000340 \u0001C and 85 \u0001C.10\nEncapsulation for PSCs needs to provide resilience against temperature and humidity extremes at a low cost for PSCs to be competitive with other commercial technologies."
+    },
+    {
+     "id": "P36",
+     "sourceId": "S10",
+     "order": 3,
+     "text": "Some notable previous eﬀorts utilized single-layer hydrophobic thin lms8,11\nor multi-layer thin lm encapsulation from other organic elec- tronic technologies.12 While the best result of thin lm encap- sulation has demonstrated a one year lifetime,13 these lms are easily punctured and the ones with high barrier qualities are still cost-prohibitive for commercialization. Another encapsu- lation method uses a UV-cured epoxy edge seal due to ease of processing at room temperature;14,15 however, most epoxies are rigid and crack easily with temperature cycling.16 A more holistic approach must be taken when designing PSC pack- aging: it must resist ingress of moisture at elevated tempera- tures, withstand temperature cycling without delamination, and enable eﬃcient and stable operation."
+    },
+    {
+     "id": "P37",
+     "sourceId": "S10",
+     "order": 4,
+     "text": "Glass–glass encapsulation has enabled silicon solar cells to retain 95% PCE aer 20 years in the eld17 and is a promising route for PSCs. Two critical components of a glass–glass package are the edge seal and encapsulant. The main function of an edge seal is to delay moisture ingress. An encapsulant, which lls in excess volume in the package, holds the package tightly together and ensures that the edge seal remains compressed throughout prolonged eld exposure."
+    }
+   ],
+   "foundBy": [
+    "search-1-01"
+   ],
+   "sourceType": "pdf",
+   "publicationDate": "2018-08-13",
+   "relevanceScore": 0.857134536941634
+  },
+  {
+   "id": "S11",
+   "url": "https://arxiv.org/abs/2402.10286",
+   "title": "NiOx passivation in perovskite solar cells: from surface reactivity to device performance",
+   "links": [
+    {
+     "url": "https://arxiv.org/abs/2402.10286",
+     "source": "valyu/valyu-arxiv"
+    }
+   ],
+   "source": "valyu/valyu-arxiv",
+   "family": "preprints",
+   "valyuId": "fafcc2c2-3efb-475d-b9b2-1144efd704d5:2402.10286:8",
+   "metadata": {},
+   "card": {
+    "kind": "preprint",
+    "authors": [
+     "John Mohanraj",
+     "Bipasa Samanta",
+     "Osbel Almora",
+     "Renán Escalante",
+     "Lluı́s F. Marsal",
+     "Sandra Jenatsch",
+     "A. Gadola",
+     "Beat Ruhstaller",
+     "Juan A. Anta",
+     "Maytal Caspary Toroker",
+     "Selina Olthof"
+    ],
+    "citation": "John Mohanraj et al. (2024). NiOx passivation in perovskite solar cells: from surface reactivity to\n  device performance.https://doi.org/10.48550/arxiv.2402.10286",
+    "publicationDate": "2024-02-15",
+    "doi": "10.48550/arxiv.2402.10286",
+    "citationCount": 2
+   },
+   "passages": [
+    {
+     "id": "P38",
+     "sourceId": "S11",
+     "order": 0,
+     "text": "device performance\n\nAuthors: John Mohanraj, Bipasa Samanta, Osbel Almora, Renán Escalante, Lluı́s F. Marsal, Sandra Jenatsch, A. Gadola, Beat Ruhstaller, Juan A. Anta, Maytal Caspary Toroker, Selina Olthof\n\nTitle: NiOx passivation in perovskite solar cells: from surface reactivity to\ndevice performance\n\nAuthors: John Mohanraj, Bipasa Samanta, Osbel Almora, Renán Escalante, Lluı́s F. Marsal, Sandra Jenatsch, A. Gadola, Beat Ruhstaller, Juan A. Anta, Maytal Caspary Toroker, Selina Olthof\n\nContent: Further, the influence of NiOx surface treatment on solar cells operational stability was investigated by tracking the maximum power point (MPP) using the *Litos* system (Fluxim) under continuous white light illumination at 0.8 suns equivalent. For establishing the reliability of the measurements, at least 3 solar cells for each category of devices were measured."
+    },
+    {
+     "id": "P39",
+     "sourceId": "S11",
+     "order": 1,
+     "text": "Figure 6 shows the power, voltage, and current output over time for the best-performing PSCs for each type of NiOx surface modification. Due to the low efficiency of the cells with MAI and HI, no stability tests were performed with Litos.\n\nFor the remaining solar cells, significant differences are found in device operational lifetime depending on the surface passivation. The device operational lifetime is characterized by the T80 value, which is the time taken by a solar cell to reach 80% of their initial power output. Here, the reference NiOx and the Li-TFSI treated devices exhibit the shortest T80 value of only one and three hours, respectively. The best operational stability is found for PSCs with 1-phenylethylamine and PbI2 treated NiOx, which displayed the T80 value of 11 h and 80 h respectively."
+    },
+    {
+     "id": "P40",
+     "sourceId": "S11",
+     "order": 2,
+     "text": "In all these devices, the performance drop is caused by a loss in current density as shown in Figure 6, while the MPP voltage remains rather stable. This clearly indicates the degradation of the MAPbI3 film over time. See Table 3 for lifetime spans of the extended datasets.\n\n**Table 3**: List of the range of T80 lifetimes for at least 3 solar cells employing the different surface treatments. Note that the solar cells with MAI and HI treated NiOx could not be measured due to their low efficiency. Relative losses in solar cell parameters between fresh and T80 device IV-scans are included in Table S1 in the Supplementary Information.\n\n#### *2.2.2. Characterization of ionic properties and recombination mechanisms*\n\nIt is clear that NiOx surface treatment influences the MAPbI3 stability."
+    },
+    {
+     "id": "P41",
+     "sourceId": "S11",
+     "order": 3,
+     "text": "However, it is puzzling that the improved thin film stability, introduced e.g. by the hydrogen donors, did not translate into more efficient or more stable solar cells. To gain a better understanding, we investigated the charge carrier dynamics within the devices in the microsecond time scale using the impedance spectroscopy (IS) and open-circuit voltage decay (OCVD) measurements. Here again, we compared bare NiOx HTLs with NiOx treated with one of the cation donors (PbI2) and one of the neutral bases (1-phenylethylamine), while for the hydrogen donors we chose both HI and MAI since we wanted to get a better grasp on the extreme effect these surface treatments had on the solar cell performance.\n\nNotably, in PSCs a method for the calculation of ion concentration has been introduced by Fisher et al."
+    },
+    {
+     "id": "P42",
+     "sourceId": "S11",
+     "order": 4,
+     "text": "52,53 combining the measurement of OCVD and photocurrent versus photo-voltage ( − ) curves under different illumination intensities. 54 To follow this approach, the − curves were measured under varied illumination intensities and after long-term stabilization of the direct current (DC) mode signals for all devices, as shown in Figure S10 in the Supplementary Information. The OCVD data is presented in Figure 7a and was obtained by first stabilizing the initial value *Voc*( = 0) under 0.2 sun equivalent white LED illumination. Then, the time dependent signal () was measured in the dark at open-circuit condition after switching off the light source...."
+    },
+    {
+     "id": "P43",
+     "sourceId": "S11",
+     "order": 5,
+     "text": "Notably, as predicted above, such a deprotonation reaction initiated by the undercoordinated O atoms is the likely reason for MAPbI3 degradation on NiOx surface. This suggests that the reactive undercoordinated O atoms as the origin of perovskite degradation interactions on NiO. This fact is further supported by the adsorption energy on pristine NiO surface for HI (-1.35 eV), which is lower compared to the case of a Ni vacancy (-1.98 eV). When this reactive O site is passivated by HI, the charge on the oxygen atom increases to -1.2e, which is equal to oxygen in the lattice, thus preventing further deprotonation by the same atom.\n\n**Table 3**: Adsorption energies of MAI and its degradation products as well as reaction energies for deprotonation and dissociation on top of NiO, defective NiO, and passivated (Ni defective) NiO surfaces."
+    },
+    {
+     "id": "P44",
+     "sourceId": "S11",
+     "order": 6,
+     "text": "NiOvac_O and NiOvac_Ni refers to NiO with nickel and oxygen vacancy, NiOvac_Ni X indicates the addition of a surface passivation \"X\" on a Ni defective NiO.\n\n## **2.2. Perovskite device characterization**\n\n### *2.2.1. Surface treated NiOx as HTL in PSCs and their operational assessment*\n\nAfter investigating the stability of MAPbI3 films on surface treated NiOx and unravelling the atomistic origin of the degradation, it is of interest to check the impact of these treatments on the performance of solar cell devices as well as their operational stability. A set of inverted p-i-n type PSCs were fabricated incorporating surface treated NiOx as HTL along with a reference device containing the bare NiOx. For NiOx surface treatment, PbI2, Li-TFSI, 1-phenylethylamine, HI, and MAI were selected as representative materials from each category of passivating compounds listed in Scheme 1."
+    },
+    {
+     "id": "P45",
+     "sourceId": "S11",
+     "order": 7,
+     "text": "Apart from the change in NiOx surface treatment, all other constituting layers such as MAPbI3 active layer, C60 electron transport layer (ETL), bathocuproine (BCP) hole blocking layer, and Ag anode were kept the same for the entire series of devices. For each type of surface treatment, 14 devices were prepared, and their photovoltaic characteristics were extracted from the current density-voltage (*J-V*)\n\nmeasurements. The statistics on short-circuit current density (*Jsc*), open-circuit voltage (*Voc*), fill factor (FF), and photon-to-current conversion efficiency (PCE) values of various surface treated NiOx containing working devices are compiled in Figure 5. The *J-V*-curves of champion devices and a more detailed listing of the device parameters are included in the Supplementary Information, Figure S9."
+    }
+   ],
+   "foundBy": [
+    "search-1-02"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2024-02-15",
+   "authors": [
+    "John Mohanraj",
+    "Bipasa Samanta",
+    "Osbel Almora",
+    "Renán Escalante",
+    "Lluı́s F. Marsal",
+    "Sandra Jenatsch",
+    "A. Gadola",
+    "Beat Ruhstaller",
+    "Juan A. Anta",
+    "Maytal Caspary Toroker",
+    "Selina Olthof"
+   ],
+   "doi": "10.48550/arxiv.2402.10286",
+   "citation": "John Mohanraj et al. (2024). NiOx passivation in perovskite solar cells: from surface reactivity to\n  device performance.https://doi.org/10.48550/arxiv.2402.10286",
+   "citationCount": 2,
+   "abstract": "Title: NiOx passivation in perovskite solar cells: from surface reactivity to\n  device performance\n\nAuthors: ['John Mohanraj' 'Bipasa Samanta' 'Osbel Almora' 'Renán Escalante'\n 'Lluı́s F. Marsal' 'Sandra Jenatsch' 'A. Gadola' 'Beat Ruhstaller'\n 'Juan A. Anta' 'Maytal Caspary Toroker' 'Selina Olthof']\n\nNon-stoichiometric nickel oxide (NiOx) is the only metal oxide successfully used as hole transport material in p-i-n type perovskite solar cells (PSCs). Its favorable opto-electronic properties and facile large-scale preparation methods are potentially relevant for future commercialization of PSCs, though currently low operational stability of PSCs containing NiOx hole transport layers are reported. Poorly understood degradation reactions at the interface to the perovskite are seen as cause for the inferior stability and a variety of interface passivation approaches have been shown to be effective in improving the overall solar cell performance. To gain a better understanding of the processes happening at this interface, we systematically passivated possible specific defects on NiOx with three different categories of organic/inorganic compounds. The effects on the NiOx and the perovskite (MAPbI3) were investigated using x-ray photoelectron spectroscopy (XPS), X-ray diffraction (XRD), and scanning electron microscopy (SEM) where we find that the structural stability and film formation can be significantly affected. In combination with Density Functional Theory (DFT) calculations, a likely origin of NiOx-perovskite degradation interactions is proposed. The surface passivated NiOx was incorporated into MAPbI3 based PSCs and itsinfluence on overall performance, particularly operational stability, was investigated by current-voltage (*J-V*), impedance spectroscopy (IS), and open circuit voltage decay (OCVD) measurements. Interestingly, we find that a superior structural stability due to an interface passivation must not relate to high operational stability. The discrepancy comes from the formation of excess ions at the interface which negatively impacts all solar cell parameters.",
+   "relevanceScore": 0.8870935491445283
+  },
+  {
+   "id": "S12",
+   "url": "https://arxiv.org/abs/2403.16988",
+   "title": "Multimodal operando microscopy reveals that interfacial chemistry and nanoscale performance disorder dictate perovskite solar cell stability",
+   "links": [
+    {
+     "url": "https://arxiv.org/abs/2403.16988",
+     "source": "valyu/valyu-arxiv"
+    }
+   ],
+   "source": "valyu/valyu-arxiv",
+   "family": "preprints",
+   "valyuId": "4a2497ee-66ad-4437-9f05-1b69e95b753d:2403.16988:4",
+   "metadata": {},
+   "card": {
+    "kind": "preprint",
+    "authors": [
+     "Kyle Frohna",
+     "Cullen Chosy",
+     "Amran Al‐Ashouri",
+     "Florian Scheler",
+     "Yu‐Hsien Chiang",
+     "Miloš Dubajić",
+     "Julia E. Parker",
+     "Jessica M. Walker",
+     "Lea Zimmermann",
+     "Thomas A. Selby",
+     "Lu Yang",
+     "Bart Roose",
+     "Steve Albrecht",
+     "Miguel Anaya",
+     "Samuel D. Stranks"
+    ],
+    "citation": "Kyle Frohna et al. (2024). Multimodal operando microscopy reveals that interfacial chemistry and\n  nanoscale performance disorder dictate perovskite solar cell stability.https://doi.org/10.48550/arxiv.2403.16988",
+    "publicationDate": "2024-03-25",
+    "doi": "10.48550/arxiv.2403.16988",
+    "citationCount": 1
+   },
+   "passages": [
+    {
+     "id": "P46",
+     "sourceId": "S12",
+     "order": 0,
+     "text": "nanoscale performance disorder dictate perovskite solar cell stability\n\nAuthors: Kyle Frohna, Cullen Chosy, Amran Al‐Ashouri, Florian Scheler, Yu‐Hsien Chiang, Miloš Dubajić, Julia E. Parker, Jessica M. Walker, Lea Zimmermann, Thomas A. Selby, Lu Yang, Bart Roose, Steve Albrecht, Miguel Anaya, Samuel D. Stranks\n\nTitle: Multimodal operando microscopy reveals that interfacial chemistry and\nnanoscale performance disorder dictate perovskite solar cell stability\n\nAuthors: Kyle Frohna, Cullen Chosy, Amran Al‐Ashouri, Florian Scheler, Yu‐Hsien Chiang, Miloš Dubajić, Julia E. Parker, Jessica M. Walker, Lea Zimmermann, Thomas A. Selby, Lu Yang, Bart Roose, Steve Albrecht, Miguel Anaya, Samuel D. Stranks"
+    },
+    {
+     "id": "P47",
+     "sourceId": "S12",
+     "order": 1,
+     "text": "Content: As a further compositional tuning step, we added MACl to the DCTH solution to produce triple-cation triple-halide (TCTH, MA0.03FA0.81Cs0.16Pb(I0.81Br0.16Cl0.03)3) solar cells – the composition used in many of the highest performing perovskite tandems including our own18,32,48 . The additional compositional disorder in the precursor solution corresponds to slightly increased spatial disorder in the device (Supplementary Figure 56) and a corresponding slight reduction in initial device performance (Supplementary Figure 31). However, surprisingly, the incorporation of MA results in a large increase in both phase and device stability."
+    },
+    {
+     "id": "P48",
+     "sourceId": "S12",
+     "order": 2,
+     "text": "After operational stress, there is little to no loss in either open circuit PL intensity or JSC, and phase segregation is effectively suppressed (very minor effect on Δµ) although not eliminated entirely (Supplementary Figure 57-59) – a marked improvement over the DCTH in all aspects. Overall, we have revealed that even minor compositional variations can have substantial impact on the microscopic and thus macroscopic behaviour of wide bandgap perovskite solar cells under operational stress.\n\n# *Interfacial Engineering and Passivation: A Double-Edged Sword for Microscopic Performance and Stability*\n\nTo further understand performance issues and instabilities in high efficiency devices, we now explore contact engineering and surface passivation."
+    },
+    {
+     "id": "P49",
+     "sourceId": "S12",
+     "order": 3,
+     "text": "Here we fix the TCTH perovskite composition due to its stability and utility in tandems and study the impacts of modulating both surfaces independently. We vary the HTL from 2PACz to MeO-2PACz and Me-4PACz, two other SAM HTLs that have been used in high efficiency solar cells18,31 and shown to affect charge extraction, interfacial recombination, energetic alignment and substrate hydrophobicity3,8,16,31. We additionally fix the 2PACz HTL while passivating the perovskite/C60 interface with either a thin LiF interlayer, or the ionic liquid piperazinium iodide (PI), both of which have been shown to substantially boost VOC, adjust surface charge and modulate charge extraction18,31,51-53 . We show optical PCE maps of the 2PACz control, Me-4PACz and 2PACz+PI passivation TCTH devices in Figure 4 a-c (Supplementary Figure 60- 66 for MeO-2PACz, Me-4PACz and 2PACz+LiF passivation)."
+    },
+    {
+     "id": "P50",
+     "sourceId": "S12",
+     "order": 4,
+     "text": "While the samples display similar morphology, the optical PCE maps of the Me-4PACz and 2PACz+PI/LiF passivated devices show higher mean values than the 2PACz control and exhibit lower spatial variation in performance (see Supplementary Figures 67-69 for comparisons). This is reflected in the electrical JV curves of the devices (Figure 4d) where both passivation strategies produce a VOC of ~1.25 V, a boost of 0.1 V over the control and the Me-4PACz device shows a more modest spatial homogenisation of optical PCE and boost in VOC. We note that the optical PCE of the PI-passivated devices is partially overestimated due to shunting (Supplementary Note 2), while this is not the case for the LiF devices."
+    },
+    {
+     "id": "P51",
+     "sourceId": "S12",
+     "order": 5,
+     "text": "To quantify the spatial heterogeneity in the optical PCE distributions for each sample, we fit optical PCE histograms with a Gaussian function and define the 'Initial PCE Disorder' as the full width at half maximum (FWHM) of the fitted Gaussian peak...."
+    }
+   ],
+   "foundBy": [
+    "search-1-02"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2024-03-25",
+   "authors": [
+    "Kyle Frohna",
+    "Cullen Chosy",
+    "Amran Al‐Ashouri",
+    "Florian Scheler",
+    "Yu‐Hsien Chiang",
+    "Miloš Dubajić",
+    "Julia E. Parker",
+    "Jessica M. Walker",
+    "Lea Zimmermann",
+    "Thomas A. Selby",
+    "Lu Yang",
+    "Bart Roose",
+    "Steve Albrecht",
+    "Miguel Anaya",
+    "Samuel D. Stranks"
+   ],
+   "doi": "10.48550/arxiv.2403.16988",
+   "citation": "Kyle Frohna et al. (2024). Multimodal operando microscopy reveals that interfacial chemistry and\n  nanoscale performance disorder dictate perovskite solar cell stability.https://doi.org/10.48550/arxiv.2403.16988",
+   "citationCount": 1,
+   "abstract": "Title: Multimodal operando microscopy reveals that interfacial chemistry and\n  nanoscale performance disorder dictate perovskite solar cell stability\n\nAuthors: ['Kyle Frohna' 'Cullen Chosy' 'Amran Al‐Ashouri' 'Florian Scheler'\n 'Yu‐Hsien Chiang' 'Miloš Dubajić' 'Julia E. Parker' 'Jessica M. Walker'\n 'Lea Zimmermann' 'Thomas A. Selby' 'Lu Yang' 'Bart Roose'\n 'Steve Albrecht' 'Miguel Anaya' 'Samuel D. Stranks']\n\nNext-generation low-cost semiconductors such as halide perovskites exhibit optoelectronic properties dominated by nanoscale variations in their structure1,2, composition3,4 and photophysics5,6. While microscopy provides a proxy for ultimate device function, past works have focused on neat thin-films on insulating substrates, missing crucial information about charge extraction losses and recombination losses introduced by transport layers7-9 . Here we use a multimodal *operando* microscopy toolkit to measure nanoscale current-voltage curves, recombination losses and chemical composition in an array of state-of-the-art perovskite solar cells before and after extended operational stress. We apply this toolkit to the same scan areas before and after extended operation to reveal that devices with the highest performance have the lowest initial performance spatial heterogeneity – a crucial link that is missed in conventional microscopy. We find that subtle compositional engineering of the perovskite has",
+   "relevanceScore": 0.7535312260845863
+  },
+  {
+   "id": "S13",
+   "url": "https://www.biorxiv.org/content/10.1101/2020.08.03.233783",
+   "title": "Bio-Inspired Molecular Bridging in a Hybrid Perovskite Leads to Enhanced Stability and Tunable Properties",
+   "links": [
+    {
+     "url": "https://www.biorxiv.org/content/10.1101/2020.08.03.233783",
+     "source": "valyu/valyu-biorxiv"
+    }
+   ],
+   "source": "valyu/valyu-biorxiv",
+   "family": "preprints",
+   "valyuId": "0981945b-fe25-410e-85ca-0b612abeedc4:f2fad0f2-701a-1014-89ff-de7757b30053:0",
+   "metadata": {},
+   "card": {
+    "kind": "preprint",
+    "authors": [
+     "Arad Lang",
+     "Iryna Polishchuk",
+     "Eva Seknazi",
+     "Jochen Feldmann",
+     "Alexander Katsman",
+     "Boaz Pokroy"
+    ],
+    "citation": "Arad Lang et al. (2020). Bio-Inspired Molecular Bridging in a Hybrid Perovskite Leads to Enhanced Stability and Tunable Properties.https://doi.org/10.1101/2020.08.03.233783",
+    "publicationDate": "2020-08-04",
+    "doi": "10.1101/2020.08.03.233783",
+    "citationCount": 1
+   },
+   "passages": [
+    {
+     "id": "P52",
+     "sourceId": "S13",
+     "order": 0,
+     "text": "## INTRODUCTION\n\nIn recent years, hybrid organic-inorganic perovskites (HOIPs)^[1–3]^ have attracted widespread attention due to their utility in various applications, such as photovoltaics,^[4–8]^ light emitting diodes (LEDs),^[9–11]^ and photodetectors.^[12–14]^ These HOIPs have been widely studied considering their exceptional conversion efficiency,^[8,15,16]^ together with easy bulk synthesis,^[17–19]^ device fabrication,^[4,20]^ and band gap engineering techniques.^[21]^"
+    },
+    {
+     "id": "P53",
+     "sourceId": "S13",
+     "order": 1,
+     "text": "One major setback which hinders HOIPs from being commercially used is their low stability.^[22,23]^ This family of materials is chemically active and thermally unstable.^[24,25]^ They tend to degrade and decompose while reacting with water (humidity),^[26,27]^ oxygen^[28]^ and even light itself.^[29]^ In order to overcome this difficulty, many attempts have been done, among them adding organic^[30–32]^ or oxide^[33]^ protective layers, ion substitutions^[34,35]^ and morphology control.^[36–39]^ Given the remarkable potential of these systems and the importance of novel pathways to tune the physical properties of HOIPs, as well as improve their stability, we were interested in the possibility of a Nature-inspired tuning strategy: via the incorporation of amino acids into HOIPs’ crystal lattice and its effects on the crystal structure and properties."
+    },
+    {
+     "id": "P54",
+     "sourceId": "S13",
+     "order": 2,
+     "text": "Biominerals, owing to their superior mechanical properties, have been a source of inspiration to scientists for many years.^[40–48]^ Common examples are mollusk shells, which are remarkably hard and tough,^[49,50]^ although they are composed of calcium carbonate (CaCO_3_), a brittle ceramic. Such enhancement of mechanical properties originates from several factors, which include both intra- and inter-crystalline organics along with unique hierarchical structures.^[49,51–53]^"
+    },
+    {
+     "id": "P55",
+     "sourceId": "S13",
+     "order": 3,
+     "text": "Interaction between the inorganic matrix and the organic inclusions (usually peptides or polysaccharides) in biominerals is complex and is not yet fully understood.^[54,55]^ Calcite, the most thermodynamically stable polymorph of CaCO_3_^[56]^ was nevertheless shown to be capable of incorporating proteins,^[55,57]^ polymer nanoparticles,^[58,59]^ dyes,^[60]^ inorganic nanoparticles,^[61–63]^ graphene oxide,^[64]^ anticancer drugs,^[65]^ gels^[66,67]^ and individual amino acids.^[68,69]^ Incorporation of amino acids induces expansion of the unit cell (*i.e.*, an increase in the lattice parameters, both *a* and *c*), and is accompanied by significant changes in the crystal morphology.^[68,69]^ Furthermore, the incorporated amino acids enhance the hardness of the synthetic calcite single crystals, as they create internal stresses and act as precipitates in a second phase-hardening mechanism.^[69]^"
+    },
+    {
+     "id": "P56",
+     "sourceId": "S13",
+     "order": 4,
+     "text": "The ability to incorporate amino acids does not belong exclusively to calcite. Zinc oxide (ZnO, wurtzite) and copper oxide (Cu_2_O, cuprite) were also shown to be capable of hosting individual amino acids.^[70,71]^ For ZnO the effect of the incorporation is similar to that of calcite; in both cases the unit cell expands, and there are changes in crystal morphology.^[70]^ In contrast, incorporation of amino acids into Cu_2_O causes shrinkage of its unit cell, owing to substitution of the Cu^+2^ by the amine moiety of the amino acid.^[71]^ Interestingly, this incorporation induces an increase in the optical band gaps of both of the inorganic semiconductors.^[70–72]^ This increase results from a quantum-size-like effect, in which localization of charge carriers is induced by dispersion of the insulating amino acids within the semiconducting matrix.^[72]^"
+    },
+    {
+     "id": "P57",
+     "sourceId": "S13",
+     "order": 5,
+     "text": "In this study, our material of choice from the HOIP family is methylammonium lead bromide (MAPbBr_3_).^[10,11,73–76]^ It possesses the classic cubic perovskite ABX_3_ structure, with CH_3_NH_3_^+^ (MA+) cations in its A-sites, which are asymmetric and randomly aligned.^[77,78]^ Incorporation of amino acids into the lattice structure of HOIPs has never before been performed...."
+    }
+   ],
+   "foundBy": [
+    "search-1-02"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2020-08-04",
+   "authors": [
+    "Arad Lang",
+    "Iryna Polishchuk",
+    "Eva Seknazi",
+    "Jochen Feldmann",
+    "Alexander Katsman",
+    "Boaz Pokroy"
+   ],
+   "doi": "10.1101/2020.08.03.233783",
+   "citation": "Arad Lang et al. (2020). Bio-Inspired Molecular Bridging in a Hybrid Perovskite Leads to Enhanced Stability and Tunable Properties.https://doi.org/10.1101/2020.08.03.233783",
+   "citationCount": 1,
+   "abstract": "Hybrid organic-inorganic halide perovskites demonstrate high potential in several applications such as solar cells, field-effect transistors, light-emitting diodes and more. However, the main drawback which limits their use in such applications is their low stability in humid conditions. In this paper we implement one of Nature’s strategies found in bio-crystals in order to improve the stability of the hybrid perovskite methylammonium lead bromide (MAPbBr_3_) in water, as well as to tune its structure, optical and thermal properties. This was achieved, for the first time, by the incorporation of amino acids into the lattice of MAPbBr_3_. The amino acid lysine, which possesses two NH^3+^ groups, is incorporated into the hybrid unit cell, by substituting two methylammonium ions and serves as a “molecular bridge”. This incorporation induces a decrease in the lattice parameter of the host, accompanied with an increase in the band gap and noticeable changes in its morphology. Furthermore, we observed an increase in thermal expansion coefficient and a shift of the phase transformation temperature of the hybrid crystal. The level of amino acid incorporation depends on the conditions of crystallization, which also influence the extent of MAPbBr_3_ band gap changes. Notably, lysine incorporation strongly increases the perovskite stability in water. This study demonstrates the unique and promising approach to tune the properties and stability of hybrid perovskites via this novel bio-inspired route.",
+   "relevanceScore": 0.7297686878288884
+  },
+  {
+   "id": "S14",
+   "url": "https://www.medrxiv.org/content/10.1101/2021.08.28.21262765",
+   "title": "Explant analysis of Utah electrode arrays implanted in human cortex for brain-computer-interfaces",
+   "links": [
+    {
+     "url": "https://www.medrxiv.org/content/10.1101/2021.08.28.21262765",
+     "source": "valyu/valyu-medrxiv"
+    }
+   ],
+   "source": "valyu/valyu-medrxiv",
+   "family": "preprints",
+   "valyuId": "4a7aedae-819f-4047-85c3-9e0172f36c9c:8a25efe0-6c51-1014-97ee-944e0e615603:5",
+   "metadata": {},
+   "card": {
+    "kind": "preprint",
+    "authors": [
+     "Kevin Woeppel",
+     "Christopher Hughes",
+     "Angelica J. Herrera",
+     "James Eles",
+     "Elizabeth C. Tyler-Kabara",
+     "Robert A. Gaunt",
+     "Jennifer L. Collinger",
+     "Xinyan Tracy Cui"
+    ],
+    "citation": "Kevin Woeppel et al. (2021). Explant analysis of Utah electrode arrays implanted in human cortex for brain-computer-interfaces.https://doi.org/10.1101/2021.08.28.21262765",
+    "publicationDate": "2021-08-31",
+    "doi": "10.1101/2021.08.28.21262765",
+    "citationCount": 3
+   },
+   "passages": [
+    {
+     "id": "P58",
+     "sourceId": "S14",
+     "order": 0,
+     "text": "## DISCUSSION\n\nIn order for BCIs to become a viable therapy, the longevity of the devices and mechanisms of failure must be well understood. Effective electrode design requires knowledge of the stability of the materials in the harsh *in vivo* environment and the effects of gradually accumulating damage to the device. However, the relationships between chronic material degradation and device performance are poorly understood. The effects of material degradation on performance in human subjects is further complicated by the limited number of human subjects and the even smaller amount of explanted human BCI arrays. In this work, the *in vivo* performance of human neural electrode arrays was compared to the material integrity after explant."
+    },
+    {
+     "id": "P59",
+     "sourceId": "S14",
+     "order": 1,
+     "text": "We have found signs of material degradation on all electrode arrays, with longer implantation times correlating with an increased number of degraded electrodes (Figure 2). Additionally, biological tissue encapsulation on the explanted device was also documented as another potential factor to influence recording quality. The biological encapsulation tissues were highly collagenous and also highly cellularized, and appear to form in a time dependent manner, increasing with the length of implantation. A similar form of tissue response has been observed in a post mortem analysis of tissue surrounding a MEA implanted for seven months.(39) Further, the nature of the encapsulation at the periphery of the array and the center is different. Together, these results suggest that the encapsulation originated from the meninges, as opposed to the CNS."
+    },
+    {
+     "id": "P60",
+     "sourceId": "S14",
+     "order": 2,
+     "text": "### ENCAPSULATION AND MATERIAL DEGRADATION WERE BOTH RELATED TO THE LENGTH OF IMPLANTATION\n\nMaterial and biological failure modes are most common on longer time scales (23), and it was expected that material degradation and collagenous encapsulation would increase with longer implant times. Indeed, we observed that the arrays implanted in P1 exhibited greater degrees of material degradation and encapsulation than those in P2 which were implanted for a much shorter length. We also observed a characteristic decline in recording performance and impedances with longer implantation times.\n\nImpedance measurements are often used to determine the integrity of electrodes, while also serving as a method of investigating the interface between the electrode and the host tissues (26; 40)."
+    },
+    {
+     "id": "P61",
+     "sourceId": "S14",
+     "order": 3,
+     "text": "Previously, we have reported that in rats, complete fibrous encapsulation of the electrode resulted in lower 1kHz impedance compared to partial encapsulation (10). Complex impedance spectra analysis performed in the aforementioned study revealed unique features in the Nyquist plot that corresponds to an extracellular resistance component, which is smaller in the fully encapsulated device than the partially encapsulated device. This may be counterintuitive initially, but can be explained by a few mechanisms. First, the composition of the encapsulation tissue is high in collagen and less resistive than highly cellular and myelin rich brain tissue. Secondly, if the fibrotic growth at the base pushes the array up, a liquid filled gap will be formed between cone shaped shanks and the tract, creating a less resistive current path."
+    },
+    {
+     "id": "P62",
+     "sourceId": "S14",
+     "order": 4,
+     "text": "Due to the limitation in our instrumentation in this study, impedance data were only obtained at 1 kHz preventing us from measuring complex impedances, but it is plausible that a similar effect may have occurred here. Full spectrum impedance recording in future studies could dissect the contributions from tissue encapsulation and material changes and determine whether the same factors are relevant here. However, such measurement needs to meet the regulatory requirements associated with clinical studies.\n\nThe decreases in impedance over time could also be a result of degradation of the electrode tips and shank insulation which leads to increased electrochemical surface area...."
+    }
+   ],
+   "foundBy": [
+    "search-1-02"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2021-08-31",
+   "authors": [
+    "Kevin Woeppel",
+    "Christopher Hughes",
+    "Angelica J. Herrera",
+    "James Eles",
+    "Elizabeth C. Tyler-Kabara",
+    "Robert A. Gaunt",
+    "Jennifer L. Collinger",
+    "Xinyan Tracy Cui"
+   ],
+   "doi": "10.1101/2021.08.28.21262765",
+   "citation": "Kevin Woeppel et al. (2021). Explant analysis of Utah electrode arrays implanted in human cortex for brain-computer-interfaces.https://doi.org/10.1101/2021.08.28.21262765",
+   "citationCount": 3,
+   "abstract": "Brain-computer interfaces are being developed to restore movement for people living with paralysis due to injury or disease. Although the therapeutic potential is great, long-term stability of the interface is critical for widespread clinical implementation. While many factors can affect recording and stimulation performance including electrode material stability and host tissue reaction, these factors have not been investigated in human implants. In this clinical study, we sought to characterize the material integrity and biological tissue encapsulation via explant analysis in an effort to identify factors that influence electrophysiological performance. We examined a total of six Utah arrays explanted from two human participants involved in intracortical BCI studies. Two Pt arrays were implanted for 980 days in one participant (P1) and two Pt and two iridium oxide (IrOx) arrays were implanted for 182 days in the second participant (P2). We observed that the recording quality followed a similar trend in all 6 arrays with an initial increase in peak-to-peak voltage during the first 30-40 days and gradual decline thereafter in P1. Using optical and two-photon microscopy (TPM) we observed a higher degree of tissue encapsulation on both arrays implanted for longer durations in participant P1. We then used scanning electron microscopy and energy dispersive X-ray spectroscopy to assess material degradation. All measures of material degradation for the Pt arrays were found to be more prominent in the participant with a longer implantation time. Two IrOx arrays were subjected to brief survey stimulations, and one of these arrays showed loss of iridium from majority of the stimulated sites. Recording performance appeared to be unaffected by this loss of iridium, suggesting that the adhesion of IrOx coating may have been compromised by the stimulation, but the metal layer did not detach until or after array removal. In summary, both tissue encapsulation and material degradation were more pronounced in the arrays that were implanted for a longer duration. Additionally, these arrays also had lower signal amplitude and impedance. New biomaterial strategies that minimize fibrotic encapsulation and enhance material stability should be developed to achieve high quality recording and stimulation for longer implantation periods.",
+   "relevanceScore": 0.525
+  },
+  {
+   "id": "S15",
+   "url": "https://www.nature.com/articles/s41560-019-0529-5",
+   "title": "Consensus statement for stability assessment and reporting for perovskite photovoltaics based on ISOS procedures | Nature Energy",
+   "links": [
+    {
+     "url": "https://www.nature.com/articles/s41560-019-0529-5",
+     "source": "web"
+    },
+    {
+     "url": "https://dspace.mit.edu/entities/publication/04cbf7ca-c561-4342-b7e5-3b788d55ae9c",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://www.nature.com/articles/s41560-019-0529-5",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "nature.com",
+    "pageDate": "2020-01-22",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P63",
+     "sourceId": "S15",
+     "order": 0,
+     "text": "[Download PDF](https://www.nature.com/articles/s41560-019-0529-5.pdf)\n\n- Consensus Statement\n\n- [Open access](https://www.springernature.com/gp/open-science/about/the-fundamentals-of-open-access-and-open-research)\n\n- Published: 22 January 2020\n\n# Consensus statement for stability assessment and reporting for perovskite photovoltaics based on ISOS procedures\n\n- [Mark V. Khenkin](#auth-Mark_V_-Khenkin-Aff1-Aff2)\n[ORCID: orcid.org/0000-0001-9201-0238](https://orcid.org/0000-0001-9201-0238)[1](#Aff1),[2](#Aff2),\n- [Eugene A. Katz](#auth-Eugene_A_-Katz-Aff1-Aff3)\n[ORCID: orcid.org/0000-0001-6151-1603](https://orcid.org/0000-0001-6151-1603)[1](#Aff1),[3](#Aff3),\n- [Antonio Abate](#auth-Antonio-Abate-Aff4)[4](#Aff4),\n- [Giorgio Bardizza](#auth-Giorgio-Bardizza-Aff5)[5](#Aff5),\n- [Joseph J."
+    },
+    {
+     "id": "P64",
+     "sourceId": "S15",
+     "order": 1,
+     "text": "Berry](#auth-Joseph_J_-Berry-Aff6)\n[ORCID: orcid.org/0000-0003-3874-3582](https://orcid.org/0000-0003-3874-3582)[6](#Aff6),\n- [Christoph Brabec](#auth-Christoph-Brabec-Aff7-Aff8)[7](#Aff7),[8](#Aff8),\n- [Francesca Brunetti](#auth-Francesca-Brunetti-Aff9)[9](#Aff9),\n- [Vladimir Bulović](#auth-Vladimir-Bulovi_-Aff10)[10](#Aff10),\n- [Quinn Burlingame](#auth-Quinn-Burlingame-Aff11)[11](#Aff11),\n- [Aldo Di Carlo](#auth-Aldo-Di_Carlo-Aff9)\n[ORCID: orcid.org/0000-0001-6828-2380](https://orcid.org/0000-0001-6828-2380)[9](#Aff9),\n- [Rongrong Cheacharoen](#auth-Rongrong-Cheacharoen-Aff12)[12](#Aff12),\n- [Yi-Bing Cheng](#auth-Yi_Bing-Cheng-Aff13)[13](#Aff13),\n- [Alexander Colsmann](#auth-Alexander-Colsmann-Aff14)\n[ORCID: orcid.org/0000-0001-9221-9357](https://orcid.org/0000-0001-9221-9357)[14](#Aff14),\n- [Stephane Cros](#auth-Stephane-Cros-Aff15)[15](#Aff15),\n- [Konrad Domanski](#auth-Konrad-Domanski-Aff16)\n[ORCID: orcid.org/0000-0002-8115-7696](https://orcid.org/0000-0002-8115-7696)[16](#Aff16),\n- [Michał Dusza](#auth-Micha_-Dusza-Aff17)[17](#Aff17),\n- [Christopher J."
+    },
+    {
+     "id": "P65",
+     "sourceId": "S15",
+     "order": 2,
+     "text": "Fell](#auth-Christopher_J_-Fell-Aff18)\n[ORCID: orcid.org/0000-0003-2517-3445](https://orcid.org/0000-0003-2517-3445)[18](#Aff18),\n- [Stephen R."
+    },
+    {
+     "id": "P66",
+     "sourceId": "S15",
+     "order": 3,
+     "text": "Forrest](#auth-Stephen_R_-Forrest-Aff19-Aff20-Aff21)[19](#Aff19),[20](#Aff20),[21](#Aff21),\n- [Yulia Galagan](#auth-Yulia-Galagan-Aff22)\n[ORCID: orcid.org/0000-0002-3637-5459](https://orcid.org/0000-0002-3637-5459)[22](#Aff22),\n- [Diego Di Girolamo](#auth-Diego-Di_Girolamo-Aff9-Aff23)[9](#Aff9),[23](#Aff23),\n- [Michael Grätzel](#auth-Michael-Gr_tzel-Aff24)[24](#Aff24),\n- [Anders Hagfeldt](#auth-Anders-Hagfeldt-Aff25)\n[ORCID: orcid.org/0000-0001-6725-8856](https://orcid.org/0000-0001-6725-8856)[25](#Aff25),\n- [Elizabeth von Hauff](#auth-Elizabeth-Hauff-Aff26)[26](#Aff26),\n- [Harald Hoppe](#auth-Harald-Hoppe-Aff27)[27](#Aff27),\n- [Jeff Kettle](#auth-Jeff-Kettle-Aff28)[28](#Aff28),\n- [Hans Köbler](#auth-Hans-K_bler-Aff4)\n[ORCID: orcid.org/0000-0003-0230-6938](https://orcid.org/0000-0003-0230-6938)[4](#Aff4),\n- [Marina S."
+    },
+    {
+     "id": "P67",
+     "sourceId": "S15",
+     "order": 4,
+     "text": "Leite](#auth-Marina_S_-Leite-Aff29-Aff30)\n[ORCID: orcid.org/0000-0003-4888-8195](https://orcid.org/0000-0003-4888-8195)[29](#Aff29),[30](#Aff30),\n- [Shengzhong (Frank) Liu](#auth-Shengzhong__Frank_-Liu-Aff31-Aff32)[31](#Aff31),[32](#Aff32),\n- [Yueh-Lin Loo](#auth-Yueh_Lin-Loo-Aff11-Aff33)\n[ORCID: orcid.org/0000-0002-4284-0847](https://orcid.org/0000-0002-4284-0847)[11](#Aff11),[33](#Aff33),\n- [Joseph M."
+    },
+    {
+     "id": "P68",
+     "sourceId": "S15",
+     "order": 5,
+     "text": "Luther](#auth-Joseph_M_-Luther-Aff6)\n[ORCID: orcid.org/0000-0002-4054-8244](https://orcid.org/0000-0002-4054-8244)[6](#Aff6),\n- [Chang-Qi Ma](#auth-Chang_Qi-Ma-Aff34)\n[ORCID: orcid.org/0000-0002-9293-5027](https://orcid.org/0000-0002-9293-5027)[34](#Aff34),\n- [Morten Madsen](#auth-Morten-Madsen-Aff35)\n[ORCID: orcid.org/0000-0001-6503-0479](https://orcid.org/0000-0001-6503-0479)[35](#Aff35),\n- [Matthieu Manceau](#auth-Matthieu-Manceau-Aff15)[15](#Aff15),\n- [Muriel Matheron](#auth-Muriel-Matheron-Aff15)\n[ORCID: orcid.org/0000-0002-4100-808X](https://orcid.org/0000-0002-4100-808X)[15](#Aff15),\n- [Michael McGehee](#auth-Michael-McGehee-Aff6-Aff36)\n[ORCID: orcid.org/0000-0001-9609-9030](https://orcid."
+    },
+    {
+     "id": "P69",
+     "sourceId": "S15",
+     "order": 6,
+     "text": "# Consensus statement for stability assessment and reporting for perovskite photovoltaics based on ISOS procedures\n\n[Image: Thumbnail Image][Download](https://dspace.mit.edu/bitstreams/181149ce-ca2d-4626-82c0-6a798b780933/download)\n\n**Name**\n\ns41560-019-0529-5.pdf\n\n**Description** Published version **Show more\n\n**Size**\n\n2.13 MB\n\n**Format**\n\nUnknown\n\n**Checksum** (MD5) **\n\nbf5183d0b9d64ddd321f3003dd9d09cb\n\n**Show more[**sword-2020-12-04T15:07:42.original.xml (130 B)](https://dspace.mit.edu/bitstreams/1db8b1a3-870e-4fab-8e37-ca49db8c66f7/download)Original SWORD entry document**Show more\n\nAuthor(s)Bulovic, Vladimir•Osherov-Beizerov, AnnaDate Issued 2020 JournalNature EnergyPublisherSpringer Science and Business Media LLCVersionFinal published versionAbstract© 2020, The Author(s). Improving the long-term stability of perovskite solar cells is critical to the deployment of this technology."
+    },
+    {
+     "id": "P70",
+     "sourceId": "S15",
+     "order": 7,
+     "text": "Despite the great emphasis laid on stability-related investigations, publications lack consistency in experimental procedures and parameters reported. It is therefore challenging to reproduce and compare results and thereby develop a deep understanding of degradation mechanisms. Here, we report a consensus between researchers in the field on procedures for testing perovskite solar cell stability, which are based on the International Summit on Organic Photovoltaic Stability (ISOS) protocols. We propose additional procedures to account for properties specific to PSCs such as ion redistribution under electric fields, reversible degradation and to distinguish ambient-induced degradation from other stress factors. These protocols are not intended as a replacement of the existing qualification standards, but rather they aim to unify the stability assessment and to understand failure modes."
+    }
+   ],
+   "foundBy": [
+    "search-1-03"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2020-01-22",
+   "relevanceScore": 0.97
+  },
+  {
+   "id": "S16",
+   "url": "https://www.fluxim.com/research-blogs/isos-protocols-stability-perovskite-solar-cells",
+   "title": "ISOS Protocols for Perovskite Solar Cell Stability Testing | Fluxim — Fluxim",
+   "links": [
+    {
+     "url": "https://www.fluxim.com/research-blogs/isos-protocols-stability-perovskite-solar-cells",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://www.fluxim.com/research-blogs/isos-protocols-stability-perovskite-solar-cells",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "fluxim.com",
+    "pageDate": "2026-11-27",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P71",
+     "sourceId": "S16",
+     "order": 0,
+     "text": "# How ISOS Protocols Are Used to Assess Perovskite Solar Cell Stability\n\n[Perovskite Solar Cells](https://www.fluxim.com/research-blogs/category/Perovskite%20Solar%20Cells)[Stability & Degradation](https://www.fluxim.com/research-blogs/category/Stability%20%26%20Degradation)[Tutorials & Explainers](https://www.fluxim.com/research-blogs/category/Tutorials%20%26%20Explainers)[Most popular](https://www.fluxim.com/research-blogs/category/Most%20popular)\n\nMar 11 Written by [Fluxim AG](https://www.fluxim.com/research-blogs?author=674ec9c54e002e07ab19ce6a)\n\nISOS protocols offer modular, research-driven guidelines for testing the stability of perovskite solar cells under realistic stress conditions like light, temperature, and electrical bias. Unlike rigid IEC tests, ISOS enables comparative studies across labs."
+    },
+    {
+     "id": "P72",
+     "sourceId": "S16",
+     "order": 1,
+     "text": "For deeper accuracy and reproducibility, intrinsic and extrinsic stability must be tested separately using tools like LITOS or LITOS Lite. Key takeaways: don’t rely only on T80, document all conditions, and use parallel testing setups when possible.\n\n**Table of Contents** [Why ISOS Protocols Matter](#why-isos-protocols-matter) [Standard ISOS Stability Protocols](#standard-isos-stability-protocols) [Purpose of Each ISOS Protocol](#purpose-of-each-isos-protocol) [Additional Protocols for Perovskites](#additional-protocols-for-perovskites) [Dos and Don’ts in Stability Testing](#dos-and-donts-in-stability-testing) [T80 and Other Figures of Merit](#t80-and-other-figures-of-merit) [Accelerated Aging & Arrhenius Models](#accelerated-aging--arrhenius-models) [Conclusion: Tools and Best Practices](#conclusion-tools-and-best-practices) [References](#references)\n\n## Why ISOS Protocols Matter"
+    },
+    {
+     "id": "P73",
+     "sourceId": "S16",
+     "order": 2,
+     "text": "[![Triangle diagram showing the three key pillars of perovskite solar cell development: efficiency, stability, and processing.](https://images.squarespace-cdn.com/content/v1/6679cd2df099450d2239eee2/cd34810b-5d75-4e4f-837c-c7864b468c7a/Picture1.jpg)](https://www.fluxim.com/litos-lite)\n\nPerovskite solar cells (PSCs) show immense promise, with rapid efficiency gains and low-cost manufacturing. However, their long-term stability under real-world conditions remains a major challenge—often overlooked in headlines focused on [power conversion efficiency (PCE) records.](https://www.fluxim.com/research-blogs/perovskite-silicon-tandem-pv-record-updates)\n\nTo address this, researchers developed the **ISOS (International Summit on Organic Solar Cells Stability)** protocols: a flexible framework designed to test stability under controlled stressors like heat, light, humidity, and electrical bias."
+    },
+    {
+     "id": "P74",
+     "sourceId": "S16",
+     "order": 3,
+     "text": "Unlike IEC standards (which are geared toward silicon panels and industrial qualification), ISOS protocols are modular, open, and tailored to emerging thin-film technologies like perovskites.\n\nThis article breaks down:\n\n- What the ISOS protocols are\n- How they apply to perovskites\n- How to interpret T80 and other figures of merit\n- Best practices for reproducible aging tests\n\nWhether you’re developing next-gen photovoltaics or validating long-term performance, this guide will help you align your stability tests with community standards.\n\nThe existing qualification tests of the **International Electrotechnical Commission**(IEC) were developed to address the field performance of silicon panels. Emerging PV technologies, like PSCs, require tests tailored to their characteristics."
+    },
+    {
+     "id": "P75",
+     "sourceId": "S16",
+     "order": 4,
+     "text": "To standardize the stability analyses for [Organic Solar Cells (OSCs)](https://fluxim.squarespace.com/mpp-large-area-organic-solar-cells), a series of stressing protocols were grouped into the **International Summit on Organic PV stability (ISOS)**. [Ree11] Likewise, it has been proposed to address the mechanisms that affect the operational stability of PSCs with protocols adapted to this specific technology."
+    }
+   ],
+   "foundBy": [
+    "search-1-03"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2026-11-27",
+   "relevanceScore": 0.8656673602617809
+  },
+  {
+   "id": "S17",
+   "url": "https://pubs.aip.org/aip/ape/article/1/2/020903/2911462/Outdoor-stability-testing-of-perovskite-solar",
+   "title": "Outdoor stability testing of perovskite solar cells: Necessary step toward real-life applications | APL Energy | AIP Publishing",
+   "links": [
+    {
+     "url": "https://pubs.aip.org/aip/ape/article/1/2/020903/2911462/Outdoor-stability-testing-of-perovskite-solar",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://pubs.aip.org/aip/ape/article/1/2/020903/2911462/Outdoor-stability-testing-of-perovskite-solar",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "pubs.aip.org",
+    "pageDate": "2023-09-15",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P76",
+     "sourceId": "S17",
+     "order": 0,
+     "text": "While the consensus on stability testing of the PSCs using updated International Summit on Organic Photovoltaic Stability (ISOS) protocols with the stated goal of improving comparability between test in different laboratories has been reported recently,^2 further work is definitely needed to address the problem of stability.\n\nThis includes not only further understanding of various degradation processes and the development of methods to counter them and extend device lifetime but also the implementation of more rigorous stability testing."
+    },
+    {
+     "id": "P77",
+     "sourceId": "S17",
+     "order": 1,
+     "text": "ISOS protocols are primarily intended for testing of small, laboratory-based cells and they are not a replacement for industry testing standards.^2 In fact, these tests are insufficient to satisfy the module stability testing standards according to International Electronic Commission (IEC) 61215 standard.^1 One very significant difference is that the IEC standardized testing involves performing tests in sequence, which necessarily imposes considerably more strict demands on the device stability compared to passing single tests independently.^1\nWhile many stability testing protocols subject the devices to only one or at most two stressors, such as damp heat test that tests stability at elevated temperature and humidity but does not address stability under illumination, outdoor testing by its nature combines all the relevant stressors that can cause device degradation."
+    },
+    {
+     "id": "P78",
+     "sourceId": "S17",
+     "order": 2,
+     "text": "Stability under combined stressors is recognized to be the harshest testing for PSC stability,^3 which is highly relevant for stable outdoor operation.\n\nThe outdoor stability testing is further complicated by the fact that operating temperature, ambient humidity, sunlight intensity and spectrum constantly vary. While there exist different accelerated aging protocols, both those established in IEC 61215 standard and ISOS protocols, the outcome of these tests cannot be considered as acceptable substitute for a prediction of actual lifetime under outdoor operation,^1,4 despite claims from literature on lifetime predictions based on accelerated aging tests."
+    },
+    {
+     "id": "P79",
+     "sourceId": "S17",
+     "order": 3,
+     "text": "For example, 20 years of operational stability was claimed on the basis of T_90 value of 3260 h under damp heat test.^5 Similar claims (operational stability exceeding 20 years outdoors) have also been made on the basis of observing 3.5% reduction after 1100 h of stability testing following ISOS-L-1 protocol.^6\nSuch predictions would require accurate modeling of the perovskite degradation under different test scenarios, which is currently lacking as complex effects of multiple stressors are commonly not taken into account. For example, there have been models predicting lifetime and energy yields under outdoor conditions based on degradation kinetics at elevated temperature.^7 However, since multiple factors contribute to device degradation, it is unlikely that a simple model would yield an accurate outdoor lifetime prediction."
+    },
+    {
+     "id": "P80",
+     "sourceId": "S17",
+     "order": 4,
+     "text": "In addition, laboratory aging under maximum power point (MPP) was performed emulating weather data (illumination, temperature) to investigate device behavior under conditions resembling outdoor tests, and devices were found to exhibit both reversible and irreversible degradation.^8 However, while illumination and temperature corresponded to actual weather data, the stability tests were performed on unencapsulated devices in nitrogen.\n\nIn addition, as the processes involved in both reversible and irreversible degradation can be quite complex and different dynamic behaviors are observed in different degradation stages,^9 it is expected that adequate modeling of the phenomena involved will likely be complicated."
+    },
+    {
+     "id": "P81",
+     "sourceId": "S17",
+     "order": 5,
+     "text": "Finally, degradation acceleration factors have been reported for some types of PSCs.^10 The acceleration factors have been derived from Arrhenius temperature dependence of the degradation following ISOS-L-3 testing protocol,^10 but the devices used encapsulation protocol (polymer films + epoxy + cover glass) that is generally not compatible with damp heat a"
+    }
+   ],
+   "foundBy": [
+    "search-1-03"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2023-09-15",
+   "relevanceScore": 0.8464241025144909
+  },
+  {
+   "id": "S18",
+   "url": "https://www.ossila.com/pages/perovskite-stability-measurement",
+   "title": "Perovskite Solar Cell Stability Measurements | Ossila",
+   "links": [
+    {
+     "url": "https://www.ossila.com/pages/perovskite-stability-measurement",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://www.ossila.com/pages/perovskite-stability-measurement",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "ossila.com",
+    "pageDate": "2026-12-12",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P82",
+     "sourceId": "S18",
+     "order": 0,
+     "text": "# Perovskite Solar Cell Stability Measurements\n\n![Perovskite Solar Cell Stability Measurements](https://www.ossila.com/cdn/shop/files/solar-cell-in-solar-cell-testing-kit.jpg?crop=center&width=1340&height=280)\n\nPerovskite solar cells have significant stability challenges that must be addressed before they can be considered suitable for large-scale manufacturing. In the early stages of perovskite solar cell production, stability issues were rarely reported or addressed in scientific papers. However, extensive research has been conducted since then, with ongoing efforts to improve the stability of these solar cells.\n\nStarting with a standard I-V curve (or J-V curve) measurement is essential. However, perovskite solar cells are susceptible to an effect known as hysteresis."
+    },
+    {
+     "id": "P83",
+     "sourceId": "S18",
+     "order": 1,
+     "text": "This means that the device's efficiency, as measured through a forward voltage sweep, may differ from that obtained through a backward voltage sweep. As of 2023, the most credible explanation for this effect is the migration of ions through the device once the voltage is applied. Consequently, relying solely on a J-V curve may sometimes make it challenging to accurately measure operational efficiencies. Therefore, you should aim to [take some stability measurements](#taking-stability-measurements) in your PSC research to show how your device will work in real life conditions.\n\n![perovskite J-V sweep showing hysteresis](https://www.ossila.com/cdn/shop/files/solar_cell_testing_graphs_Perovskite-JV-sweep-hysteresis.svg?v=1684495571) *Perovskite solar cell J-V sweep exhibiting hysteresis*\n\nSo how should you measure perovskite solar cell to show both stability **and** efficiency?"
+    },
+    {
+     "id": "P84",
+     "sourceId": "S18",
+     "order": 2,
+     "text": "The current stability standards for silicon PV dictates industrial PV solar panels must last for 20-25 years in real world conditions to be fit for market. Perovskite solar cells, being an emerging technology, are still in the developmental stage and cannot yet meet these industry standards. However, this does not mean that stability issues should be overlooked or disregarded. It remains an active topic of discussion in research communities, where scientists are striving to [define accurate assessment methods](#define-stability-standards) for both perovskite solar cell efficiency and stability.\n\nIn this article, we will outline some of the suggested protocols for measuring perovskite solar cells, as proposed by the International Summit on Organic Photovoltaic Stability (ISOS)."
+    },
+    {
+     "id": "P85",
+     "sourceId": "S18",
+     "order": 3,
+     "text": "Additionally, we will demonstrate how the Ossila IV testing software can be utilized to measure solar cell efficiency.\n\n## Guide to Measuring Stability of Perovskite Solar Cells\n\nA 2020 paper published in Nature Energy titled \"Consensus statement for stability assessment and reporting for perovskite photovoltaics based on ISOS procedures\" (Citation: M. V. Khenkin et al., Nature Energy, 2020, 5, 35-49) addresses various challenges faced by perovskite solar cells. The paper suggests a checklist of measurements that researchers should consider to assess their devices more accurately and comprehensively. Implementing these protocols will enable researchers to test perovskite devices uniformly, thereby advancing research at an accelerated pace.\n\n![Review paper icon](https://www.ossila.com/cdn/shop/files/review-paper-icon.png?width=100&height=112)"
+    },
+    {
+     "id": "P86",
+     "sourceId": "S18",
+     "order": 4,
+     "text": "**Title:***Consensus statement for stability assessment and reporting for perovskite photovoltaics based on ISOS procedures*\n\n**Citation:**M. V. Khenkin *et al.*, *Nature Energy*, 2020, **5** 35-49.\n\n**DOI:**[10.1038/s41560-019-0529-5](https://www.nature.com/articles/s41560-019-0529-5)\n\nFrom this paper, we have summarized some of the suggested measurements, including some of the details about these experiments that you should report. These are listed in the table below."
+    }
+   ],
+   "foundBy": [
+    "search-1-03"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2026-12-12",
+   "relevanceScore": 0.8409725325986604
+  },
+  {
+   "id": "S19",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC4873646",
+   "title": "Light-activated photocurrent degradation and self-healing in perovskite solar cells",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC4873646",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "818c0b83-f4cc-4437-8fda-896ca195f3c1:PMC4873646:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Wanyi Nie",
+     "Jean-Christophe Blancon",
+     "Amanda J. Neukirch",
+     "Kannatassen Appavoo",
+     "Hsinhan Tsai",
+     "Manish Chhowalla",
+     "Muhammad A. Alam",
+     "Matthew Y. Sfeir",
+     "Claudine Katan",
+     "Jacky Even",
+     "Sergei Tretiak",
+     "Jared J. Crochet",
+     "Gautam Gupta",
+     "Aditya D. Mohite"
+    ],
+    "citation": "Wanyi Nie et al. (2016). Light-activated photocurrent degradation and self-healing in perovskite solar cells.https://doi.org/10.1038/ncomms11574",
+    "publicationDate": "2016-05-16",
+    "doi": "10.1038/ncomms11574",
+    "pmid": "27181192",
+    "pmcid": "PMC4873646",
+    "citationCount": 730
+   },
+   "passages": [
+    {
+     "id": "P87",
+     "sourceId": "S19",
+     "order": 0,
+     "text": "Organometallic halide perovskite solar cells are promising because of their high power conversion efficiency (PCE) up to 15-20% achieved for methyl ammonium lead iodine (MAPbI3, MA=CH3NH3) materials1234. While achieving high PCE is important, the successful translation of proof-of-concept devices into low-cost high efficiency photovoltaic technology requires stable operation under solar illumination and in air. The problem of stability against moisture can be circumvented through encapsulation schemes,5678910 but photo-stability of perovskite devices remains an open question1112. There have been just a handful of reports on understanding the photo-stability in perovskite solar cell devices have attributed the degradation in the device performances to either ultraviolet-assisted damage to the active layer13141516 or ion migration131617181920212223."
+    },
+    {
+     "id": "P88",
+     "sourceId": "S19",
+     "order": 1,
+     "text": "Such degradation over time with solar illumination has the potential to seriously undermine the commercialization of perovskite-based solar cells.\n\nHere we demonstrate that the degradation of hybrid perovskite solar cell performance with constant solar illumination in crystalline large-grain-size perovskite solar cells is due to the degradation of the photocurrent, which, importantly, can rapidly (<1 min) recover (self-heal) in the dark to its original value. Capacitance measurements on devices and time-resolved photoluminescence (PL) spectroscopy on thin films attribute the observed photocurrent degradation to the formation of light-activated meta-stable trap states, which over prolonged illumination (light soaking) leads to the accumulation of space charges."
+    },
+    {
+     "id": "P89",
+     "sourceId": "S19",
+     "order": 2,
+     "text": "Near-infrared absorption and low-frequency dielectric constant directly probe these light-activated meta-stable trap states after light soaking as mid-gap states. Using extensive device characterization and optical spectroscopy measurements, we evaluate the possible role of intrinsic traps, ion migration, ferroelectric effect or small polaronic states as physical origins for the formation of these light-activated trap states. Our overall analysis of the photo-degradation process, including both experimental data and density functional theory (DFT), suggests accumulation of these light-activated meta-stable trap states into the formation of macroscopic charged regions can result in non-homogeneous electric fields in the perovskite layer resulting in slow degradation of the photocurrent."
+    },
+    {
+     "id": "P90",
+     "sourceId": "S19",
+     "order": 3,
+     "text": "We further demonstrate that the PCE degradation can be dramatically slowed down by simply lowering the device temperature from 25 to 0 °C. From a practical perspective, the observed fast self-healing (<1-min at 70 °C) or stabilization of the PCE is an important step towards the realization of photo-stable perovskite solar cells.\n\n## Results"
+    }
+   ],
+   "foundBy": [
+    "search-1-04"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2016-05-16",
+   "authors": [
+    "Wanyi Nie",
+    "Jean-Christophe Blancon",
+    "Amanda J. Neukirch",
+    "Kannatassen Appavoo",
+    "Hsinhan Tsai",
+    "Manish Chhowalla",
+    "Muhammad A. Alam",
+    "Matthew Y. Sfeir",
+    "Claudine Katan",
+    "Jacky Even",
+    "Sergei Tretiak",
+    "Jared J. Crochet",
+    "Gautam Gupta",
+    "Aditya D. Mohite"
+   ],
+   "doi": "10.1038/ncomms11574",
+   "citation": "Wanyi Nie et al. (2016). Light-activated photocurrent degradation and self-healing in perovskite solar cells.https://doi.org/10.1038/ncomms11574",
+   "citationCount": 730,
+   "abstract": "Title: Light-activated photocurrent degradation and self-healing in perovskite solar cells\n\nAuthors: ['Wanyi Nie' 'Jean-Christophe Blancon' 'Amanda J. Neukirch'\n 'Kannatassen Appavoo' 'Hsinhan Tsai' 'Manish Chhowalla'\n 'Muhammad A. Alam' 'Matthew Y. Sfeir' 'Claudine Katan' 'Jacky Even'\n 'Sergei Tretiak' 'Jared J. Crochet' 'Gautam Gupta' 'Aditya D. Mohite']\n\nSolution-processed organometallic perovskite solar cells have emerged as one of the most promising thin-film photovoltaic technology. However, a key challenge is their lack of stability over prolonged solar irradiation. Few studies have investigated the effect of light soaking on hybrid perovskites and have attributed the degradation in the optoelectronic properties to photochemical or field-assisted ion migration. Here we show that the slow photocurrent degradation in thin-film photovoltaic devices is due to the formation of light-activated meta-stable deep-level trap states. However, the devices can self-heal completely by resting them in the dark for <1 min or the degradation can be completely prevented by operating the devices at 0 °C. We investigate several physical mechanisms to explain the microscopic origin for the formation of these trap states, among which the creation of small polaronic states involving localized cooperative lattice strain and molecular orientations emerges as a credible microscopic mechanism requiring further detailed studies.",
+   "relevanceScore": 0.97
+  },
+  {
+   "id": "S20",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33300231",
+   "title": "Revealing the Degradation and Self-Healing Mechanisms in Perovskite Solar Cells by Sub-Bandgap External Quantum Efficiency Spectroscopy.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33300231",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "f166384c-d74c-53b6-9576-2f920959d9fc:33300231:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Yuanhang Cheng",
+     "Xixia Liu",
+     "Zhiqiang Guan",
+     "Menglin Li",
+     "Zixin Zeng",
+     "Ho-Wa Li",
+     "Sai-Wing Tsang",
+     "Armin Gerhard Aberle",
+     "Fen Lin"
+    ],
+    "citation": "Yuanhang Cheng et al. (2021). Revealing the Degradation and Self-Healing Mechanisms in Perovskite Solar Cells by Sub-Bandgap External Quantum Efficiency Spectroscopy.https://doi.org/10.1002/adma.202006170",
+    "publicationDate": "2021-01-01",
+    "doi": "10.1002/adma.202006170",
+    "pmid": "33300231",
+    "citationCount": 103
+   },
+   "passages": [
+    {
+     "id": "P91",
+     "sourceId": "S20",
+     "order": 0,
+     "text": "Ion dissociation has been identified to determine the intrinsic stability of perovskite solar cells (PVSCs), but the underlying degradation mechanism is still elusive. Herein, by combining highly sensitive sub-bandgap external quantum efficiency (s-EQE) spectroscopy, impedance analysis, and theoretical calculations, the evolution of defect states in PVSCs during the degradation can be monitored. It is found that the degradation of PVSCs can be divided into three steps: 1) dissociation of ions from perovskite lattices, 2) migration of dissociated ions, and 3) consumption of I- by reacting with metal electrode. Importantly, step (3) is found to be crucial as it will accelerate the first two steps and lead to continuous degradation."
+    },
+    {
+     "id": "P92",
+     "sourceId": "S20",
+     "order": 1,
+     "text": "By replacing the metal with more chemically robust indium tin oxide (ITO), it is found that the dissociated ions under light soaking will only saturate at the perovskite/ITO interface. Importantly, the dissociated ions will subsequently restore to the corresponding vacancies under dark condition to heal the perovskite and photovoltaic performance. Such shuttling of mobile ions without consumption in the ITO-contact PVSCs results in harvesting-rest-recovery cycles in natural day/night operation. It is envisioned that the mechanism of the intrinsic perovskite material degradation reported here will lead to clearer research directions toward highly stable PVSCs."
+    }
+   ],
+   "foundBy": [
+    "search-1-04"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2021-01-01",
+   "authors": [
+    "Yuanhang Cheng",
+    "Xixia Liu",
+    "Zhiqiang Guan",
+    "Menglin Li",
+    "Zixin Zeng",
+    "Ho-Wa Li",
+    "Sai-Wing Tsang",
+    "Armin Gerhard Aberle",
+    "Fen Lin"
+   ],
+   "doi": "10.1002/adma.202006170",
+   "citation": "Yuanhang Cheng et al. (2021). Revealing the Degradation and Self-Healing Mechanisms in Perovskite Solar Cells by Sub-Bandgap External Quantum Efficiency Spectroscopy.https://doi.org/10.1002/adma.202006170",
+   "citationCount": 103,
+   "abstract": "Title: Revealing the Degradation and Self-Healing Mechanisms in Perovskite Solar Cells by Sub-Bandgap External Quantum Efficiency Spectroscopy.\n\nAuthors: Yuanhang Cheng, Xixia Liu, Zhiqiang Guan, Menglin Li, Zixin Zeng, Ho-Wa Li, Sai-Wing Tsang, Armin Gerhard Aberle, Fen Lin\n\nIon dissociation has been identified to determine the intrinsic stability of perovskite solar cells (PVSCs), but the underlying degradation mechanism is still elusive. Herein, by combining highly sensitive sub-bandgap external quantum efficiency (s-EQE) spectroscopy, impedance analysis, and theoretical calculations, the evolution of defect states in PVSCs during the degradation can be monitored. It is found that the degradation of PVSCs can be divided into three steps: 1) dissociation of ions from perovskite lattices, 2) migration of dissociated ions, and 3) consumption of I- by reacting with metal electrode. Importantly, step (3) is found to be crucial as it will accelerate the first two steps and lead to continuous degradation. By replacing the metal with more chemically robust indium tin oxide (ITO), it is found that the dissociated ions under light soaking will only saturate at the perovskite/ITO interface. Importantly, the dissociated ions will subsequently restore to the corresponding vacancies under dark condition to heal the perovskite and photovoltaic performance. Such shuttling of mobile ions without consumption in the ITO-contact PVSCs results in harvesting-rest-recovery cycles in natural day/night operation. It is envisioned that the mechanism of the intrinsic perovskite material degradation reported here will lead to clearer research directions toward highly stable PVSCs.",
+   "relevanceScore": 0.8867177347882279
+  },
+  {
+   "id": "S21",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28967248",
+   "title": "Pinning Down the Anomalous Light Soaking Effect toward High-Performance and Fast-Response Perovskite Solar Cells: The Ion-Migration-Induced Charge Accumulation.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/28967248",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "4baf5070-c746-5ad2-94b9-f23401efe993:28967248:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Teng Zhang",
+     "Sin Hang Cheung",
+     "Xiangyue Meng",
+     "Lei Zhu",
+     "Yang Bai",
+     "Carr Hoi Yi Ho",
+     "Shuang Xiao",
+     "Qingzhong Xue",
+     "Shu Kong So",
+     "Shihe Yang"
+    ],
+    "citation": "Teng Zhang et al. (2017). Pinning Down the Anomalous Light Soaking Effect toward High-Performance and Fast-Response Perovskite Solar Cells: The Ion-Migration-Induced Charge Accumulation.https://doi.org/10.1021/acs.jpclett.7b02160",
+    "publicationDate": "2017-10-19",
+    "doi": "10.1021/acs.jpclett.7b02160",
+    "pmid": "28967248",
+    "citationCount": 72
+   },
+   "passages": [
+    {
+     "id": "P93",
+     "sourceId": "S21",
+     "order": 0,
+     "text": "The light soaking effect (LSE) is widely known in perovskite solar cells (PVSCs), but its origin is still elusive. In this study, we show that in common with hysteresis, the LSE is owed to the ion migration in PVSCs. Driven by the photovoltage, the mobile ions in the perovskite materials (MA+/I-) migrate to the selective contacts, forming a boosted P-i-N junction resulting in enhanced charge separation. Besides, the mobile ions (MA+) can soften and suture the PCBM/perovskite interface and thus reduce the trap density, in keeping with a higher open-circuit voltage. Finally, almost LSE-free PVSCs can be prepared by using 0.1 wt % MAI-doped PCBM as the electron transport material, whereas overdoping (1 wt % MAI doping) makes the LSE even more pronounced due to excess mobile ions that need time to migrate to reach a new quasi-static state."
+    }
+   ],
+   "foundBy": [
+    "search-1-04"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2017-10-19",
+   "authors": [
+    "Teng Zhang",
+    "Sin Hang Cheung",
+    "Xiangyue Meng",
+    "Lei Zhu",
+    "Yang Bai",
+    "Carr Hoi Yi Ho",
+    "Shuang Xiao",
+    "Qingzhong Xue",
+    "Shu Kong So",
+    "Shihe Yang"
+   ],
+   "doi": "10.1021/acs.jpclett.7b02160",
+   "citation": "Teng Zhang et al. (2017). Pinning Down the Anomalous Light Soaking Effect toward High-Performance and Fast-Response Perovskite Solar Cells: The Ion-Migration-Induced Charge Accumulation.https://doi.org/10.1021/acs.jpclett.7b02160",
+   "citationCount": 72,
+   "abstract": "Title: Pinning Down the Anomalous Light Soaking Effect toward High-Performance and Fast-Response Perovskite Solar Cells: The Ion-Migration-Induced Charge Accumulation.\n\nAuthors: Teng Zhang, Sin Hang Cheung, Xiangyue Meng, Lei Zhu, Yang Bai, Carr Hoi Yi Ho, Shuang Xiao, Qingzhong Xue, Shu Kong So, Shihe Yang\n\nThe light soaking effect (LSE) is widely known in perovskite solar cells (PVSCs), but its origin is still elusive. In this study, we show that in common with hysteresis, the LSE is owed to the ion migration in PVSCs. Driven by the photovoltage, the mobile ions in the perovskite materials (MA+/I-) migrate to the selective contacts, forming a boosted P-i-N junction resulting in enhanced charge separation. Besides, the mobile ions (MA+) can soften and suture the PCBM/perovskite interface and thus reduce the trap density, in keeping with a higher open-circuit voltage. Finally, almost LSE-free PVSCs can be prepared by using 0.1 wt % MAI-doped PCBM as the electron transport material, whereas overdoping (1 wt % MAI doping) makes the LSE even more pronounced due to excess mobile ions that need time to migrate to reach a new quasi-static state.",
+   "relevanceScore": 0.8274679038430462
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Encapsulation has kept cells at 94.4% to 98% of initial efficiency through 1000 to 3200 h of damp heat in single studies, but the sources found give no operational (light and bias) lifetime beyond about a year, so operational stability remains the unresolved limit.",
+   "passageIds": [
+    "P4",
+    "P20",
+    "P27",
+    "P24"
+   ],
+   "section": 0,
+   "paragraph": 0
+  },
+  {
+   "text": "Encapsulated cells kept 94.4% to 98% of normalised efficiency after 1000 to 3200 h of damp heat in single lab studies, and one encapsulated set kept its initial efficiency through more than 10 months of outdoor testing.",
+   "passageIds": [
+    "P20",
+    "P27",
+    "P25"
+   ],
+   "section": 0,
+   "paragraph": 1
+  },
+  {
+   "text": "These results come from small lab studies with different protocols and do not show a measured operational lifetime; operational stability under the ISOS-L protocol has been limited to about one year.",
+   "passageIds": [
+    "P4",
+    "P22"
+   ],
+   "section": 0,
+   "paragraph": 1
+  },
+  {
+   "text": "The main limit is that damp-heat and outdoor tests cannot yet be taken as a reliable prediction of operational lifetime under light and bias.",
+   "passageIds": [
+    "P78",
+    "P79"
+   ],
+   "section": 0,
+   "paragraph": 1
+  },
+  {
+   "text": "Mariani 2024, Design and population: Lab study; perovskite cells and modules under multifaceted accelerated ageing",
+   "passageIds": [
+    "P31"
+   ],
+   "section": 1,
+   "paragraph": 0
+  },
+  {
+   "text": "Mariani 2024, Intervention or comparison: Lamination adhesive with hexagonal boron nitride; no edge sealant",
+   "passageIds": [
+    "P31"
+   ],
+   "section": 1,
+   "paragraph": 0
+  },
+  {
+   "text": "Mariani 2024, Primary result: >80% of initial efficiency retained under multifaceted accelerated ageing",
+   "passageIds": [
+    "P31"
+   ],
+   "section": 1,
+   "paragraph": 0
+  },
+  {
+   "text": "Emery 2022, Design and population: Comparative lab study; perovskite solar cells; outdoor test over 10 months",
+   "passageIds": [
+    "P23",
+    "P25"
+   ],
+   "section": 1,
+   "paragraph": 1
+  },
+  {
+   "text": "Emery 2022, Intervention or comparison: Glass-glass lamination (COM) vs glue and cover glass (LAB); damp heat and outdoor MPP tests",
+   "passageIds": [
+    "P23"
+   ],
+   "section": 1,
+   "paragraph": 1
+  },
+  {
+   "text": "Emery 2022, Primary result: COM passed IEC 61215 damp heat, retaining over 95% after 1566 h; LAB retained over 93% after 1566 h ambient storage",
+   "passageIds": [
+    "P24"
+   ],
+   "section": 1,
+   "paragraph": 1
+  },
+  {
+   "text": "Emery 2022, Key secondary result: COM cells fully retained initial efficiency for over 10 months outdoors",
+   "passageIds": [
+    "P25"
+   ],
+   "section": 1,
+   "paragraph": 1
+  },
+  {
+   "text": "Wang 2026, Design and population: Lab study; perovskite photovoltaics with supramolecular peptide encapsulation",
+   "passageIds": [
+    "P26",
+    "P27"
+   ],
+   "section": 1,
+   "paragraph": 2
+  },
+  {
+   "text": "Wang 2026, Intervention or comparison: Water-mediated supramolecular peptide encapsulation; ISOS-D-3 and ISOS-T-3 tests",
+   "passageIds": [
+    "P27"
+   ],
+   "section": 1,
+   "paragraph": 2
+  },
+  {
+   "text": "Wang 2026, Primary result: 94.4% of initial efficiency retained over 3200 h damp-heat ageing",
+   "passageIds": [
+    "P27"
+   ],
+   "section": 1,
+   "paragraph": 2
+  },
+  {
+   "text": "Wang 2026, Key secondary result: 95.9% of initial efficiency retained after 500 thermal cycles",
+   "passageIds": [
+    "P27"
+   ],
+   "section": 1,
+   "paragraph": 2
+  },
+  {
+   "text": "Wang 2023, Design and population: Lab study; perovskite solar cells with room-temperature encapsulation",
+   "passageIds": [
+    "P19",
+    "P20"
+   ],
+   "section": 1,
+   "paragraph": 3
+  },
+  {
+   "text": "Wang 2023, Intervention or comparison: Self-crosslinked fluorosilicone polymer gel encapsulation; damp heat and thermal cycling",
+   "passageIds": [
+    "P20"
+   ],
+   "section": 1,
+   "paragraph": 3
+  },
+  {
+   "text": "Wang 2023, Primary result: 98% of normalised efficiency retained after 1000 h damp heat",
+   "passageIds": [
+    "P20"
+   ],
+   "section": 1,
+   "paragraph": 3
+  },
+  {
+   "text": "Wang 2023, Key secondary result: 95% retained after 220 thermal cycles; 99% lead leakage inhibition in rain test",
+   "passageIds": [
+    "P20"
+   ],
+   "section": 1,
+   "paragraph": 3
+  },
+  {
+   "text": "Moisture and oxygen trigger irreversible degradation: charge trapped at grain boundaries forms lead halide and lead hydroxide species, while ion migration is largely reversible.",
+   "passageIds": [
+    "P5",
+    "P7"
+   ],
+   "section": 2,
+   "paragraph": 0
+  },
+  {
+   "text": "Under light and forward bias degradation is rapid, and a TiO2 electron-transport layer under UV or metal ions from the top electrode add further pathways.",
+   "passageIds": [
+    "P6"
+   ],
+   "section": 2,
+   "paragraph": 0
+  },
+  {
+   "text": "A 2021 study found dissociated iodide is consumed at a metal electrode, accelerating degradation, and that using indium tin oxide instead lets ions restore in the dark.",
+   "passageIds": [
+    "P91",
+    "P92"
+   ],
+   "section": 2,
+   "paragraph": 0
+  },
+  {
+   "text": "Mixed-halide perovskites show halide segregation under light soaking, which was fully recovered by re-mixing in one reported case.",
+   "passageIds": [
+    "P9",
+    "P10"
+   ],
+   "section": 2,
+   "paragraph": 0
+  },
+  {
+   "text": "Encapsulation blocks water and oxygen but cannot fully stop their penetration, so grain-boundary defects must also be reduced.",
+   "passageIds": [
+    "P5"
+   ],
+   "section": 2,
+   "paragraph": 1
+  },
+  {
+   "text": "A glue-based lab encapsulation retained over 93% after 1566 h in ambient air but failed the IEC 61215 damp-heat test.",
+   "passageIds": [
+    "P24"
+   ],
+   "section": 2,
+   "paragraph": 1
+  },
+  {
+   "text": "Thin-film encapsulation has shown a one-year lifetime, but such films are easily punctured, and epoxy edge seals crack under temperature cycling.",
+   "passageIds": [
+    "P36"
+   ],
+   "section": 2,
+   "paragraph": 1
+  },
+  {
+   "text": "Glass-glass packages with edge seals and compliant encapsulants can pass damp heat and thermal cycling, and the cell composition must withstand the 150 °C process.",
+   "passageIds": [
+    "P33",
+    "P34"
+   ],
+   "section": 2,
+   "paragraph": 1
+  },
+  {
+   "text": "A 2016 review summarised strategies including composition engineering, substituted hole transporters, carbon electrodes, interfacial modification and novel device structures.",
+   "passageIds": [
+    "P12"
+   ],
+   "section": 2,
+   "paragraph": 2
+  },
+  {
+   "text": "A 2024 preprint found T80 of one hour for reference NiOx cells and 80 hours with PbI2-treated NiOx, with losses from current density in the MAPbI3 film.",
+   "passageIds": [
+    "P39",
+    "P40"
+   ],
+   "section": 2,
+   "paragraph": 2
+  },
+  {
+   "text": "A 2024 preprint found methylammonium in a triple-cation triple-halide composition greatly improved phase and device stability, and a passivation layer raised VOC by about 0.1 V.",
+   "passageIds": [
+    "P47",
+    "P50"
+   ],
+   "section": 2,
+   "paragraph": 2
+  },
+  {
+   "text": "A 2020 consensus statement based on ISOS protocols was proposed to unify stability assessment across labs.",
+   "passageIds": [
+    "P63",
+    "P70"
+   ],
+   "section": 2,
+   "paragraph": 3
+  },
+  {
+   "text": "A 2023 review states operational stability under ISOS-L has been limited to up to a year.",
+   "passageIds": [
+    "P4"
+   ],
+   "section": 2,
+   "paragraph": 3
+  },
+  {
+   "text": "A 2025 review covers degradation under illumination, ambient atmosphere and thermal stress, and suggests crystallisation, composition and surface strategies.",
+   "passageIds": [
+    "P13"
+   ],
+   "section": 2,
+   "paragraph": 3
+  },
+  {
+   "text": "Lead leakage is a concern: a peptide encapsulation reduced lead leakage, and a 2023 fluorosilicone encapsulation showed 99% inhibition in the rain test and 98% in the immersion test.",
+   "passageIds": [
+    "P20",
+    "P26",
+    "P27"
+   ],
+   "section": 3,
+   "paragraph": 0
+  },
+  {
+   "text": "Heat or moisture can cause volatile organic species to evolve and leave lead iodide behind.",
+   "passageIds": [
+    "P35"
+   ],
+   "section": 3,
+   "paragraph": 0
+  },
+  {
+   "text": "Operational lifetimes under light and bias have not been shown beyond about a year, and the sources found give no measured operational lifetime for encapsulated cells.",
+   "passageIds": [
+    "P4",
+    "P22"
+   ],
+   "section": 4,
+   "paragraph": 0
+  },
+  {
+   "text": "Most encapsulation results are damp-heat or thermal-cycling tests, which do not address illumination; unencapsulated outdoor-like tests were run in nitrogen.",
+   "passageIds": [
+    "P77",
+    "P80"
+   ],
+   "section": 4,
+   "paragraph": 0
+  },
+  {
+   "text": "Claims of 20 years of operational stability were based on a T90 of 3260 h under damp heat, and on a 3.5% reduction after 1100 h under ISOS-L-1.",
+   "passageIds": [
+    "P79"
+   ],
+   "section": 4,
+   "paragraph": 1
+  },
+  {
+   "text": "Accelerated tests cannot be taken as an acceptable substitute for predicting outdoor lifetime, and no accurate model of combined stressors exists yet.",
+   "passageIds": [
+    "P78",
+    "P79"
+   ],
+   "section": 4,
+   "paragraph": 1
+  },
+  {
+   "text": "Acceleration factors from ISOS-L-3 testing used cells with polymer, epoxy and cover-glass encapsulation that is not generally compatible with damp heat.",
+   "passageIds": [
+    "P81"
+   ],
+   "section": 4,
+   "paragraph": 1
+  },
+  {
+   "text": "Sources disagree on ion migration: a 2016 study attributes photocurrent degradation to light-activated trap states that accumulate into space charge, which self-heals in the dark.",
+   "passageIds": [
+    "P88",
+    "P89"
+   ],
+   "section": 4,
+   "paragraph": 2
+  },
+  {
+   "text": "A 2017 study reports light soaking owes to ion migration forming a boosted P-i-N junction, which improves charge separation.",
+   "passageIds": [
+    "P93"
+   ],
+   "section": 4,
+   "paragraph": 2
+  },
+  {
+   "text": "A review notes ion migration can also fill vacancies and so improve defects in some studies.",
+   "passageIds": [
+    "P8"
+   ],
+   "section": 4,
+   "paragraph": 2
+  }
+ ],
+ "headings": [
+  "",
+  "Key studies",
+  "The evidence",
+  "Safety",
+  "What the evidence does not establish"
+ ],
+ "from": "C:\\rescue\\solo lebvel\\fiels\\valyu\\app\\packages\\research\\experiments\\runs\\e10\\2026-12-12T02-00-45-Q3-A-r2",
+ "promptHashes": {
+  "planner": "36e402d38d3f",
+  "plannerStudies": "85191645b0ff",
+  "plannerStudyTitles": "a6ac7aa2d664",
+  "gap": "3584440018f1",
+  "studyTitles": "6c7e8a0a7470",
+  "writer": "f2c9cb961732"
+ }
+}

@@ -91,3 +91,25 @@ describe('Valyu placeholder values ("N/A")', () => {
     expect(row!.phase).toBeUndefined();
   });
 });
+
+describe('real-run details (20-task run, 13 Dec)', () => {
+  const src = (id: string, card: Record<string, unknown>, title = 't') => ({
+    id, url: 'https://x.org', source: 's', title, passages: [{ id: `P${id.slice(1)}`, sourceId: id, order: 0, text: 'x' }], card,
+  });
+  it('orders trials by how much the report leans on them, then by phase', () => {
+    const task = { ...real,
+      sources: [src('S1', { kind: 'trial', nctId: 'NCT00000001', phase: 'PHASE4', acronym: 'SMALL' }),
+        src('S2', { kind: 'trial', nctId: 'NCT00000002', phase: 'PHASE3', acronym: 'BIG' })],
+      report: { ...real.report!, markdown: 'One [P1](https://x.org). Two [P2](https://x.org). Three [P2](https://x.org).\n\n## Sources\n' },
+    } as unknown as TaskView;
+    expect(evidenceRows(task).map((r) => r.name)).toEqual(['BIG', 'SMALL']);
+  });
+  it('names a group author whole and never shows an email address as an author', () => {
+    const task = { ...real,
+      sources: [src('S1', { kind: 'paper', authors: ['RECOVERY Collaborative Group', 'P. Horby'] }),
+        src('S2', { kind: 'paper', authors: ['recoverytrial@ndph.ox.ac.uk', 'Wei Shen Lim'] })],
+      report: { ...real.report!, markdown: 'One [P1](https://x.org). Two [P2](https://x.org).\n\n## Sources\n' },
+    } as unknown as TaskView;
+    expect(evidenceRows(task).map((r) => r.detail)).toEqual(['RECOVERY Collaborative Group et al.', 'Lim']);
+  });
+});

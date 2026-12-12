@@ -32,6 +32,8 @@ const familyOf = (c: SavedCall): SourceFamily =>
 const rows: string[] = [];
 let before = 0;
 let after = 0;
+let flagged = 0;
+const flagLines: string[] = [];
 for (const dir of readdirSync(runsDir).sort()) {
   const resultPath = join(runsDir, dir, 'result.json');
   if (!existsSync(resultPath)) continue;
@@ -60,11 +62,14 @@ for (const dir of readdirSync(runsDir).sort()) {
   before += result.report.numbersNotFound.length;
   after += report.numbersNotFound.length;
   const label = dir.replace(/^[\dT-]+-(?=Q)/, '');
-  rows.push(`${label}\t${result.report.numbersNotFound.length}\t${report.numbersNotFound.length}`);
+  rows.push(`${label}\t${result.report.numbersNotFound.length}\t${report.numbersNotFound.length}\t${report.trialFlags?.length ?? 0}`);
+  flagged += report.trialFlags?.length ?? 0;
+  for (const f of report.trialFlags ?? []) flagLines.push(`${label} ${f.nctId} | ${f.sentence}`);
   if (show.has(label)) {
     writeFileSync(join(outDir, `${label}.old.md`), result.report.markdown);
     writeFileSync(join(outDir, `${label}.new.md`), report.markdown);
   }
   writeFileSync(join(outDir, `${label}.flags.json`), JSON.stringify({ before: result.report.numbersNotFound, after: report.numbersNotFound }, null, 1));
 }
-process.stdout.write(`${['run\tflags before\tflags after', ...rows, `total\t${before}\t${after}`].join('\n')}\n`);
+process.stdout.write(`${['run\tnumbers before\tnumbers after\ttrial flags', ...rows, `total\t${before}\t${after}\t${flagged}`].join('\n')}\n`);
+writeFileSync(join(outDir, 'trial-flags.txt'), `${flagLines.join('\n')}\n`);

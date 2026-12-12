@@ -6,6 +6,7 @@ import { LOOP_LIMITS, loopTools, TOOL_MESSAGES, type ConverseClient, type Conver
 import { WRITER_SYSTEM } from './write-prompts.ts';
 import { runPipelineInMemory, runRetrieval } from './retrieval.ts';
 import { fakeValyu } from './test-support/fake-valyu.ts';
+import { scriptedWriterAnswer } from './test-support/writer-reply.ts';
 
 const noWait = { now: () => Date.now(), sleep: async () => {} };
 const QUESTION = 'What did the phase 3 trials of SGLT2 inhibitors in heart failure show?';
@@ -40,9 +41,7 @@ function scriptedConverse(turns: Call[][]): ConverseClient & { requests: Convers
 function writer() {
   return createScriptedModel((request: ModelRequest) => {
     if (request.system !== WRITER_SYSTEM) throw new Error('only the writer is called in a loop arm');
-    const body = JSON.parse(request.prompt) as { sources: { id: string; passages: { id: string }[] }[] };
-    const sentences = body.sources.slice(0, 3).map((s) => ({ text: `Source ${s.id} reports on the question.`, passageIds: [s.passages[0]!.id], section: 0, paragraph: 0 }));
-    return { json: { headings: ['Answer'], sentences } };
+    return { json: scriptedWriterAnswer(request) };
   });
 }
 

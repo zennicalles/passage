@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SOURCES } from '../fake-backend/fixtures.ts';
-import { formatPhase, formatRegistryValue, identifierLinks, indexPassages, neighbours, patentKind, shortAuthors } from './evidence';
+import { formatPhase, formatRegistryValue, identifierLinks, indexPassages, neighbours, passageForReading, patentKind, shortAuthors } from './evidence';
 
 describe('evidence helpers', () => {
   it('finds every passage and its source, and the passages around it', () => {
@@ -30,5 +30,18 @@ describe('evidence helpers', () => {
     expect(patentKind('B2')).toBe('Granted (B2)');
     expect(patentKind('A1')).toBe('Application (A1)');
     expect(shortAuthors(['A', 'B', 'C', 'D'])).toBe('A, B, C et al.');
+  });
+});
+
+describe('passage text for reading', () => {
+  it('drops crawled images and link targets, keeping every word', () => {
+    // From the LK-99 run: a news page's photo credit, as Valyu's crawl keeps it.
+    const raw = '![](https://media.springernature.com/w300/fig.png) Credit: [Rokas Tenys](https://www.alamy.com/search?q=1) / Alamy Stock Photo In the weeks since';
+    expect(passageForReading(raw)).toBe('Credit: Rokas Tenys / Alamy Stock Photo In the weeks since');
+    expect(passageForReading('two preprints ([https://arxiv.org/abs/2307.12008](https://arxiv.org/abs/2307.12008); 2023')).toBe('two preprints (https://arxiv.org/abs/2307.12008; 2023');
+    expect(passageForReading('Plain text stays as it is.')).toBe('Plain text stays as it is.');
+  });
+  it('leaves email addresses out of author lists', () => {
+    expect(shortAuthors(['recoverytrial@ndph.ox.ac.uk', 'Wei Shen Lim'])).toBe('Wei Shen Lim');
   });
 });

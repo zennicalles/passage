@@ -1,0 +1,64 @@
+**Pooled randomised trials find no significant rise in acute pancreatitis with GLP-1 receptor agonists (MH-OR 1.24, 95% CI 0.94 to 1.64, in 43 trials), but a 2025 veteran cohort comparing against DPP-4 inhibitors reports a small excess (OR 1.28, 1.07 to 1.53) [P8](https://pubmed.ncbi.nlm.nih.gov/32720500), [P14](https://pubmed.ncbi.nlm.nih.gov/41473903).**
+
+Across randomised trials and cardiovascular outcome trials, pooled estimates of acute pancreatitis range from a Peto OR of 0.745 (0.47 to 1.17) to an MH-OR of 1.24 (0.94 to 1.64), all with intervals including 1, so no increase is established [P4](https://pubmed.ncbi.nlm.nih.gov/28105738), [P8](https://pubmed.ncbi.nlm.nih.gov/32720500), [P6](https://pubmed.ncbi.nlm.nih.gov/30109766). The main contrary observational result is a 2025 active-comparator cohort, and the trials are too few in events to rule out a small increase of roughly 20 to 30% in relative odds [P14](https://pubmed.ncbi.nlm.nih.gov/41473903), [P8](https://pubmed.ncbi.nlm.nih.gov/32720500). The main limit is that trials and pooled analyses have few pancreatitis events, while observational studies are open to confounding by obesity, diabetes duration and co-medication [P130](https://pubmed.ncbi.nlm.nih.gov/PMC8294388), [P113](https://pubmed.ncbi.nlm.nih.gov/28476871).
+
+## Key studies
+
+| Study | Design and population | Intervention or comparison | Primary result | Key secondary result |
+| --- | --- | --- | --- | --- |
+| Veterans Health Administration cohort | Retrospective propensity-matched new-user cohort; 88,972 matched pairs of veterans, FY2006 to 2021 [P13](https://pubmed.ncbi.nlm.nih.gov/41473903), [P14](https://pubmed.ncbi.nlm.nih.gov/41473903) | GLP-1RA initiators vs DPP-4 inhibitor initiators (active comparator) [P13](https://pubmed.ncbi.nlm.nih.gov/41473903) | Acute pancreatitis 273 (0.31%) GLP-1RA vs 214 (0.24%) DPP-4i; OR 1.28 (95% CI 1.07 to 1.53) [P14](https://pubmed.ncbi.nlm.nih.gov/41473903) | Pancreatic cancer 211 (0.24%) GLP-1RA vs 154 (0.17%) DPP-4i; OR 1.37 (1.11 to 1.69) [P14](https://pubmed.ncbi.nlm.nih.gov/41473903) |
+| Valencia propensity-weighted cohort | Population-based propensity-weighted new-user cohort; adults with diabetes and obesity, Valencia, 2015 to 2021 [P16](https://pubmed.ncbi.nlm.nih.gov/39818039) | GLP-1 RA vs SGLT-2 inhibitor initiators (active comparator) [P16](https://pubmed.ncbi.nlm.nih.gov/39818039) | Acute pancreatitis HR 0.56 (95% CI 0.17 to 1.91), adjusted per-protocol analysis [P16](https://pubmed.ncbi.nlm.nih.gov/39818039) | Biliary disease HR 1.12 (95% CI 0.79 to 1.58) [P16](https://pubmed.ncbi.nlm.nih.gov/39818039) |
+| Eldesouki et al. (TriNetX cohort) | Propensity-matched US TriNetX cohort of patients with type 2 diabetes; three-year follow-up [P19](https://pubmed.ncbi.nlm.nih.gov/PMC13608214), [P20](https://pubmed.ncbi.nlm.nih.gov/PMC13608214) | GLP-1 RA users vs broad non-GLP-1 RA oral antidiabetic comparator [P20](https://pubmed.ncbi.nlm.nih.gov/PMC13608214) | At three years, acute pancreatitis aOR 0.82 (95% CI 0.63 to 1.04) [P20](https://pubmed.ncbi.nlm.nih.gov/PMC13608214) | Cholelithiasis or choledocholithiasis aOR 1.43 (95% CI 1.24 to 1.63) [P20](https://pubmed.ncbi.nlm.nih.gov/PMC13608214) |
+| LEADER amylase and lipase substudy | Phase 3, 9,341 enrolled; Diabetes, Diabetes Mellitus, Type 2 [P87](https://clinicaltrials.gov/study/NCT01179048) | liraglutide vs placebo [P88](https://clinicaltrials.gov/study/NCT01179048) | Acute pancreatitis 18 (0.4%) liraglutide vs 23 (0.5%) placebo; 1.1 vs 1.7 events per 1,000 patient-years † [P113](https://pubmed.ncbi.nlm.nih.gov/28476871) | Serum lipase rose 28.0% and amylase 7.0% with liraglutide vs placebo; levels did not predict pancreatitis † [P112](https://pubmed.ncbi.nlm.nih.gov/28476871), [P113](https://pubmed.ncbi.nlm.nih.gov/28476871) |
+
+† The cited source is not this trial's registry record and does not state its registration number, so it may not be the trial's own paper.
+
+## The evidence
+
+### Randomised trials and trial meta-analyses
+
+A 2014 meta-analysis of 41 randomised trials pooling 14,972 patients found no difference in pancreatitis risk (MH-OR 1.01, 0.37 to 2.76), though its confidence intervals were wide [P81](https://pubmed.ncbi.nlm.nih.gov/24485345). A 2017 meta-analysis of 113 trials found no significant difference for pancreatitis (MH-OR 0.93, 0.65 to 1.34) or pancreatic cancer (MH-OR 0.94, 0.52 to 1.70), but a significant excess of cholelithiasis (MH-OR 1.30, 1.01 to 1.68) [P2](https://pubmed.ncbi.nlm.nih.gov/28244632). A 2017 meta-analysis of three long-term placebo-controlled trials, with blinded adjudication of pancreatitis, found a Peto OR of 0.745 (0.47 to 1.17) across 18,700 patients [P4](https://pubmed.ncbi.nlm.nih.gov/28105738). A 2018 pooled analysis of four cardiovascular outcome trials in 33,457 patients found acute pancreatitis Peto OR 0.89 (0.63 to 1.27) and pancreatic cancer Peto OR 0.84 (0.53 to 1.35) [P6](https://pubmed.ncbi.nlm.nih.gov/30109766). A 2023 meta-analysis of 43 randomised trials found no association with pancreatitis (MH-OR 1.24, 0.94 to 1.64; P=0.13), and its authors judged the data scarce for pancreatic cancer [P8](https://pubmed.ncbi.nlm.nih.gov/32720500).
+
+### Observational cohorts
+
+The 2025 veteran cohort, which compared GLP-1 RA with DPP-4 inhibitor initiators, found a modest increase in acute pancreatitis and pancreatic cancer [P14](https://pubmed.ncbi.nlm.nih.gov/41473903), [P15](https://pubmed.ncbi.nlm.nih.gov/41473903). A 2025 Valencia cohort using SGLT-2 inhibitors as comparator found no increased risk of acute pancreatitis [P16](https://pubmed.ncbi.nlm.nih.gov/39818039). A 2026 TriNetX cohort found no association with acute pancreatitis at three years, while reporting higher odds of biliary disease [P20](https://pubmed.ncbi.nlm.nih.gov/PMC13608214). A 2024 real-world study found no higher frequency of acute pancreatitis with GLP-1 RA in adults with type 2 diabetes and prior pancreatitis [P79](https://pubmed.ncbi.nlm.nih.gov/39111552). A 2026 commentary, as reported there, describes a transient increase in risk during the first six months of treatment (HR 1.340, 1.239 to 1.449) and attributes the signal to biliary mechanisms [P48](https://pubmed.ncbi.nlm.nih.gov/41786617/).
+
+## Safety
+
+In SUSTAIN 6, acute pancreatitis occurred in 9 semaglutide-treated and 12 placebo-treated patients, and in PIONEER 6 in one semaglutide-treated and three placebo-treated patients [P130](https://pubmed.ncbi.nlm.nih.gov/PMC8294388), [P131](https://pubmed.ncbi.nlm.nih.gov/PMC8294388). Acute pancreatitis, including fatal and necrotising cases, is a labelled warning for GLP-1 receptor agonists in the US and UK [P57](https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/209637s035,209637s037lbl.pdf), [P61](https://www.gov.uk/drug-safety-update/glp-1-receptor-agonists-and-dual-glp-1-slash-gip-receptor-agonists-strengthened-warnings-on-acute-pancreatitis-including-necrotising-and-fatal-cases). Wegovy label rates of adjudicated acute pancreatitis were 0.2 cases per 100 patient-years on Wegovy vs less than 0.1 on placebo, as reported by a consumer web page [P51](https://glpforwomen.com/learn/glp-1-pancreatitis).
+
+## What the evidence does not establish
+
+### Conflicting estimates for acute pancreatitis
+
+Trials and trial pools show no excess, with estimates near 1, but the veteran cohort reports OR 1.28 (1.07 to 1.53) against DPP-4 inhibitors and the 2026 commentary reports an early HR of 1.340 (1.239 to 1.449) [P14](https://pubmed.ncbi.nlm.nih.gov/41473903), [P8](https://pubmed.ncbi.nlm.nih.gov/32720500), [P48](https://pubmed.ncbi.nlm.nih.gov/41786617/). The disagreement likely reflects comparator choice: the veteran cohort used DPP-4 inhibitors, while the trial pools used placebo and the TriNetX cohort a broad oral comparator (aOR 0.82, 0.63 to 1.04) [P13](https://pubmed.ncbi.nlm.nih.gov/41473903), [P20](https://pubmed.ncbi.nlm.nih.gov/PMC13608214), [P2](https://pubmed.ncbi.nlm.nih.gov/28244632). Few trial pancreatitis events and short cohort follow-up leave a small increase unexcluded [P130](https://pubmed.ncbi.nlm.nih.gov/PMC8294388), [P20](https://pubmed.ncbi.nlm.nih.gov/PMC13608214).
+
+### Pancreatic cancer
+
+Pooled trials show no excess (MH-OR 0.94, 0.52 to 1.70 in 2017), but the 2025 veteran cohort reports OR 1.37 (1.11 to 1.69), and the 2023 authors called the data too scarce to conclude [P2](https://pubmed.ncbi.nlm.nih.gov/28244632), [P14](https://pubmed.ncbi.nlm.nih.gov/41473903), [P8](https://pubmed.ncbi.nlm.nih.gov/32720500).
+
+### Patients with prior pancreatitis
+
+No cohort or trial subgroup here shows higher risk in people with prior pancreatitis; LEADER's subgroup and a 2024 real-world study found no excess, but both are small [P113](https://pubmed.ncbi.nlm.nih.gov/28476871), [P79](https://pubmed.ncbi.nlm.nih.gov/39111552). A registered randomised trial of semaglutide in recurrent hypertriglyceridaemic pancreatitis has not yet started recruiting and has no results [P31](https://clinicaltrials.gov/study/NCT07617155), [P33](https://clinicaltrials.gov/study/NCT07617155).
+
+*Searched on 12 December 2026: 12 searches of PubMed, ClinicalTrials.gov and the web. The newest source cited is from December 2026, also the newest found.*
+
+## Sources
+
+1. [Pancreatitis and pancreatic cancer in patients with type 2 diabetes treated with glucagon-like peptide-1 receptor agonists: an updated meta-analysis of randomized controlled trials](https://pubmed.ncbi.nlm.nih.gov/32720500). PubMed, 2023. Cited as P8.
+2. [GLP-1 Receptor Agonists Initiation and Risk of Acute Pancreatitis and Pancreatic Cancer: A Real-World Comparative Study](https://pubmed.ncbi.nlm.nih.gov/41473903). PubMed, 2025. Cited as P13, P14, P15.
+3. [Glucagon-like peptide-1 receptor agonists and risk of acute pancreatitis in patients with type 2 diabetes](https://pubmed.ncbi.nlm.nih.gov/28105738). PubMed, 2017. Cited as P4.
+4. [No pancreatic safety concern following glucagon-like peptide-1 receptor agonist therapies: A pooled analysis of cardiovascular outcome trials](https://pubmed.ncbi.nlm.nih.gov/30109766). PubMed, 2018. Cited as P6.
+5. [Safety of Semaglutide](https://pubmed.ncbi.nlm.nih.gov/PMC8294388). PubMed, 2021. Cited as P130, P131.
+6. [Amylase, Lipase, and Acute Pancreatitis in People With Type 2 Diabetes Treated With Liraglutide: Results From the LEADER Randomized Trial](https://pubmed.ncbi.nlm.nih.gov/28476871). PubMed, 2017. Cited as P112, P113.
+7. [Association of glucagon-like peptide-1 receptor agonists with acute pancreatitis and biliary disease in individuals with diabetes and obesity: a propensity-weighted, population-based cohort study](https://pubmed.ncbi.nlm.nih.gov/39818039). PubMed, 2025. Cited as P16.
+8. [Glucagon-like Peptide-1 Receptor Agonists Are Not Associated with Increased Risk of Acute Pancreatitis or Pancreatic Complications, Including Pancreatic Cancer, in Type 2 Diabetes: A Global Propensity-Matched Cohort Study](https://pubmed.ncbi.nlm.nih.gov/PMC13608214). PubMed, 2026. Cited as P19, P20.
+9. [LEADER®: Liraglutide Effect and Action in Diabetes: Evaluation of Cardiovascular Outcome Results](https://clinicaltrials.gov/study/NCT01179048). ClinicalTrials.gov NCT01179048, 2010. Cited as P87, P88.
+10. [Glucagon-like peptide-1 receptor agonists and pancreatitis: a meta-analysis of randomized clinical trials](https://pubmed.ncbi.nlm.nih.gov/24485345). PubMed, 2014. Cited as P81.
+11. [Safety issues with glucagon-like peptide-1 receptor agonists (pancreatitis, pancreatic cancer and cholelithiasis): Data from randomized controlled trials](https://pubmed.ncbi.nlm.nih.gov/28244632). PubMed, 2017. Cited as P2.
+12. [The incidence of acute pancreatitis with GLP-1 receptor agonist therapy in individuals with a known history of pancreatitis](https://pubmed.ncbi.nlm.nih.gov/39111552). PubMed, 2024. Cited as P79.
+13. [The pancreatic signal of GLP-1 receptor agonists: A biliary phenomenon rather than direct toxicity](https://pubmed.ncbi.nlm.nih.gov/41786617/). PubMed, 2026. Cited as P48.
+14. [label](https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/209637s035,209637s037lbl.pdf). accessdata.fda.gov. Cited as P57.
+15. [GLP-1 receptor agonists and dual GLP-1/GIP receptor agonists: strengthened warnings on acute pancreatitis, including necrotising and fatal cases - GOV.UK](https://www.gov.uk/drug-safety-update/glp-1-receptor-agonists-and-dual-glp-1-slash-gip-receptor-agonists-strengthened-warnings-on-acute-pancreatitis-including-necrotising-and-fatal-cases). gov.uk. Cited as P61.
+16. [GLP-1 medicines and pancreatitis: risk, symptoms and label warnings](https://glpforwomen.com/learn/glp-1-pancreatitis). glpforwomen.com. Cited as P51.
+17. [RECAP-GLP1: GLP-1 Agonists for Prevention of Recurrent Hypertriglyceridemic Acute Pancreatitis](https://clinicaltrials.gov/study/NCT07617155). ClinicalTrials.gov NCT07617155, 2026. Cited as P31, P33.

@@ -1,0 +1,1792 @@
+{
+ "outcome": "complete",
+ "report": {
+  "markdown": "**Imatinib is a small molecule with molecular formula C29H31N7O (free base, MW about 493.6, calculated XLogP 3.5 to 4.59), and the sources found show it inhibits BCR-ABL, ABL, KIT and PDGFR alpha and beta receptor tyrosine kinases [P1](https://pubchem.ncbi.nlm.nih.gov/compound/5291), [P19](https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL941/), [P37](https://altox.com.br/substances/imatinib-a089553b7c520/), [P7](https://pubmed.ncbi.nlm.nih.gov/PMC2395307), [P12](https://pubmed.ncbi.nlm.nih.gov/15175998), [P56](https://www.caymanchem.com/pdfs/13139.pdf).**\n\nImatinib's free base has molecular weight 493.6 and a computed LogP of 3.5 (PubChem) or 4.59 (ChEMBL and a calculated descriptor set), with polar surface area 86.28 Å² and zero Rule-of-Five violations; these are computed values, not measured [P1](https://pubchem.ncbi.nlm.nih.gov/compound/5291), [P19](https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL941/), [P39](https://altox.com.br/substances/imatinib-a089553b7c520/). Its targets are BCR-ABL, ABL, KIT and PDGFR, and a vendor description adds IC50 values (about 0.3 µM for PDGFR and 0.1 µM for KIT autophosphorylation) for the receptor tyrosine kinases [P7](https://pubmed.ncbi.nlm.nih.gov/PMC2395307), [P12](https://pubmed.ncbi.nlm.nih.gov/15175998), [P56](https://www.caymanchem.com/pdfs/13139.pdf). The sources found say nothing about imatinib's measured solubility-independent physicochemical data beyond vendor descriptions, and they give no measured partition coefficient [P39](https://altox.com.br/substances/imatinib-a089553b7c520/), [P55](https://www.caymanchem.com/pdfs/13139.pdf).\n\n## The evidence\n\n### Physicochemical properties\n\nThe free base has formula C29H31N7O and molecular weight 493.6 in PubChem and 493.62 in ChEMBL; the mesylate salt (C30H35N7O4S, 589.7) is a separate PubChem record [P1](https://pubchem.ncbi.nlm.nih.gov/compound/5291), [P17](https://pubchem.ncbi.nlm.nih.gov/compound/123596), [P19](https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL941/). ChEMBL reports 2 hydrogen-bond donors, 7 acceptors, 7 rotatable bonds, 4 aromatic rings and 37 heavy atoms, with zero Rule-of-Five violations [P19](https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL941/). A vendor calculation reports Wildman–Crippen LogP 4.5903, topological polar surface area 86.28 Å² and fraction of sp³ carbon atoms 0.2414, and states that the LogP is not a measured partition coefficient [P39](https://altox.com.br/substances/imatinib-a089553b7c520/), [P41](https://altox.com.br/substances/imatinib-a089553b7c520/). The mesylate salt is a crystalline solid, soluble in DMSO at about 14 mg/ml and dimethyl formamide at about 10 mg/ml, and about 2 mg/ml in PBS at pH 7.2; the vendor advises against storing aqueous solutions for more than one day [P54](https://www.caymanchem.com/pdfs/13139.pdf), [P55](https://www.caymanchem.com/pdfs/13139.pdf).\n\n### Molecular targets\n\nImatinib inhibits the ABL tyrosine kinase and the BCR-ABL fusion kinase, which is constitutively activated in Philadelphia-positive chronic myeloid leukaemia [P7](https://pubmed.ncbi.nlm.nih.gov/PMC2395307), [P79](https://pubmed.ncbi.nlm.nih.gov/16689455). It also inhibits KIT, the receptor for stem cell factor, and both PDGF receptors (PDGFRα and PDGFRβ), which differ in their affinity for PDGF isotypes [P7](https://pubmed.ncbi.nlm.nih.gov/PMC2395307), [P8](https://pubmed.ncbi.nlm.nih.gov/PMC2395307), [P12](https://pubmed.ncbi.nlm.nih.gov/15175998). A 2002 review states that inhibition of c-kit explains its effect in gastrointestinal stromal tumours, and that the drug treats hypereosinophilic syndrome via a PDGFRA fusion protein [P13](https://pubmed.ncbi.nlm.nih.gov/15532894). A vendor page with no primary citation lists imatinib as inhibiting coronavirus replication in vitro at 25 and 50 µM, a finding the sources found do not establish clinically [P56](https://www.caymanchem.com/pdfs/13139.pdf).\n\n## What the evidence does not establish\n\n### Computed versus measured properties\n\nEvery LogP and polar surface area value found is calculated: the vendor states its LogP is not a measured partition coefficient, and the PubChem XLogP and ChEMBL ALogP values (3.5 and 4.59) differ by method [P1](https://pubchem.ncbi.nlm.nih.gov/compound/5291), [P19](https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL941/), [P39](https://altox.com.br/substances/imatinib-a089553b7c520/). No source reports measured pKa, measured LogD or aqueous solubility at a defined pH for the free base, so these remain unestablished [P55](https://www.caymanchem.com/pdfs/13139.pdf).\n\n### Target selectivity\n\nThe sources do not give quantitative selectivity across the kinome, and the vendor listing that cites IC50 values is a commercial page, not a primary study [P56](https://www.caymanchem.com/pdfs/13139.pdf), [P51](https://www.nutrabiotechchem.com/product/imatinib-cas-152459-95-5/).\n\n*Searched on 12 December 2026: 10 searches of ChEMBL and PubChem, PubMed, ClinicalTrials.gov and the web. The newest source cited is from April 2006; the newest found, January 2018.*\n\n## Gaps in the evidence\n\n### Completed trials with no results posted\n\n- Imatinib (NCT01270984): phase 1, 30 enrolled, completed December 2010, no results posted 192 months later [P20](https://clinicaltrials.gov/study/NCT01270984).\n- STI571 in Treating Patients With Chronic Myelogenous Leukemia in Blast Crisis (NCT00006475): phase 2, completed December 2002, no results posted 288 months later [P58](https://clinicaltrials.gov/study/NCT00006475).\n\n1 other registered study found has no results posted either: not yet completed, observational, or of unstated type.\n\n## Sources\n\n1. [Imatinib (CID 5291)](https://pubchem.ncbi.nlm.nih.gov/compound/5291). PubChem. Cited as P1.\n2. [Imatinib (CHEMBL941)](https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL941/). ChEMBL. Cited as P19.\n3. [Imatinib | CAS 152459-95-5](https://altox.com.br/substances/imatinib-a089553b7c520/). altox.com.br. Cited as P37, P39, P41.\n4. [Cancer treatment with kinase inhibitors: what have we learnt from imatinib? Cancer treatment with kinase inhibitors](https://pubmed.ncbi.nlm.nih.gov/PMC2395307). PubMed, 2004. Cited as P7, P8.\n5. [Role of KIT and platelet-derived growth factor receptors as oncoproteins](https://pubmed.ncbi.nlm.nih.gov/15175998). PubMed, 2004. Cited as P12.\n6. [Imatinib (mesylate) *Item No. 13139*CAS Registry No.: 220127-57-1Formal Name: 4-\\[(4-methyl-1-piperazinyl)methyl\\]- N-\\[4-methyl-3-\\[\\[4-(3-pyridinyl)-2- pyrimidinyl\\]amino\\]phenyl\\]-benzamide, monomethanesulfonate Synonyms: CGP57148B, STI-571 MF: C29H31N7O • CH4SO3 FW: 589.7 Purity: ≥98% UV/Vis.: λmax: 238, 271 nm Supplied as: A crystalline solid Storage: -20°C Stability: ≥4 years *Information represents the product specifications. Batch specific analytical results are provided on each certificate of analysis.*Laboratory Procedures](https://www.caymanchem.com/pdfs/13139.pdf). caymanchem.com. Cited as P54, P55, P56.\n7. [Imatinib mesylate (CID 123596)](https://pubchem.ncbi.nlm.nih.gov/compound/123596). PubChem. Cited as P17.\n8. [\\[Tyrosine kinase inhibitors for the treatment of CML\\]](https://pubmed.ncbi.nlm.nih.gov/16689455). PubMed, 2006. Cited as P79.\n9. [\\[Imatinib--a new perspective in the treatment of tumors\\]](https://pubmed.ncbi.nlm.nih.gov/15532894). PubMed, 2004. Cited as P13.\n10. [Imatinib free base CAS 152459-95-5 Powder](https://www.nutrabiotechchem.com/product/imatinib-cas-152459-95-5/). nutrabiotechchem.com. Cited as P51.\n",
+  "citationCheck": {
+   "cited": 35,
+   "resolved": 35
+  },
+  "numbersNotFound": [
+   {
+    "sentence": "A 2002 review states that inhibition of c-kit explains its effect in gastrointestinal stromal tumours, and that the drug treats hypereosinophilic syndrome via a PDGFRA fusion protein.",
+    "sentenceIndex": 10,
+    "number": "2002",
+    "passageIds": [
+     "P13"
+    ]
+   }
+  ],
+  "asOf": {
+   "searchedAt": "2026-12-12T00:00:00.000Z",
+   "searches": 10,
+   "failedSearches": 0,
+   "datasets": [
+    "valyu/valyu-chembl",
+    "valyu/valyu-pubchem",
+    "valyu/valyu-pubmed",
+    "valyu/valyu-clinical-trials",
+    "web"
+   ],
+   "newestEvidence": "2018-01-01"
+  }
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5291",
+   "title": "Imatinib (CID 5291)",
+   "links": [
+    {
+     "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5291",
+     "source": "valyu/valyu-pubchem"
+    }
+   ],
+   "source": "valyu/valyu-pubchem",
+   "family": "compounds",
+   "valyuId": "CID5291",
+   "metadata": {},
+   "card": {
+    "kind": "other",
+    "valyuId": "CID5291",
+    "reason": "no_card"
+   },
+   "passages": [
+    {
+     "id": "P1",
+     "sourceId": "S1",
+     "order": 0,
+     "text": "cid: 5291\niupac name: 4-[(4-methylpiperazino)methyl]-N-[4-methyl-3-[[4-(3-pyridyl)pyrimidin-2-yl]amino]phenyl]benzamide\nmolecular formula: C29H31N7O\nmolecular weight: 493.6\nsynonyms: Imatinib, 152459-95-5, Glamox, N-(4-Methyl-3-((4-(pyridin-3-yl)pyrimidin-2-yl)amino)phenyl)-4-((4-methylpiperazin-1-yl)methyl)benzamide, Imatinibum, BKJ8M8G5HI, 4-[(4-methyl-1-piperazinyl)methyl]-N-[4-methyl-3-[[4-(3-pyridinyl)-2-pyrimidinyl]amino]phenyl]benzamide, NSC-743414, NSC-759854, N-(4-methyl-3-{[4-(pyridin-3-yl)pyrimidin-2-yl]amino}phenyl)-4-[(4-methylpiperazin-1-yl)methyl]benzamide\ncanonical smiles: CC1=C(C=C(C=C1)NC(=O)C2=CC=C(C=C2)CN3CCN(CC3)C)NC4=NC=CC(=N4)C5=CN=CC=C5\nisomeric smiles: N/A\ninchi: InChI=1S/C29H31N7O/c1-21-5-10-25(18-27(21)34-29-31-13-11-26(33-29)24-4-3-12-30-19-24)32-28(37)23-8-6-22(7-9-23)20-36-16-14-35(2)15-17-36/h3-13,18-19H,14-17,20H2,1-2H3,(H,32,37)(H,31,33,34)\ninchikey: KTUFNOKKBVMGRW-UHFFFAOYSA-N\nxlogp: 3.5\ntpsa: N/A\ncomplexity: N/A\nh bond donor count: N/A\nh bond acceptor count: N/A\nrotatable bond count: N/A\nexact mass: N/A\nmonoisotopic mass: N/A\nheavy atom count: N/A\nformal charge: N/A\nall properties: {\"Compound\":1,\"Compound Complexity\":706,\"Count\":7,\"IUPAC Name\":\"4-[(4-methylpiperazino)methyl]-N-[4-methyl-3-[[4-(3-pyridyl)pyrimidin-2-yl]amino]phenyl]benzamide\",\"InChI\":\"InChI=1S/C29H31N7O/c1-21-5-10-25(18-27(21)34-29-31-13-11-26(33-29)24-4-3-12-30-19-24)32-28(37)23-8-6-22(7-9-23)20-36-16-14-35(2)15-17-36/h3-13,18-19H,14-17,20H2,1-2H3,(H,32,37)(H,31,33,34)\",\"InC"
+    },
+    {
+     "id": "P2",
+     "sourceId": "S1",
+     "order": 1,
+     "text": "hIKey\":\"KTUFNOKKBVMGRW-UHFFFAOYSA-N\",\"Log P\":3.5,\"Mass\":\"493.25900864\",\"Molecular Formula\":\"C29H31N7O\",\"Molecular Weight\":\"493.6\",\"SMILES\":\"CC1=C(C=C(C=C1)NC(=O)C2=CC=C(C=C2)CN3CCN(CC3)C)NC4=NC=CC(=N4)C5=CN=CC=C5\",\"Topological\":86.3,\"Weight\":\"493.25900864\"}"
+    },
+    {
+     "id": "P3",
+     "sourceId": "S1",
+     "order": 2,
+     "text": "hIKey\":\"KTUFNOKKBVMGRW-UHFFFAOYSA-N\",\"Log P\":3.5,\"Mass\":\"493.25900864\",\"Molecular Formula\":\"C29H31N7O\",\"Molecular Weight\":\"493.6\",\"SMILES\":\"CC1=C(C=C(C=C1)NC(=O)C2=CC=C(C=C2)CN3CCN(CC3)C)NC4=NC=CC(=N4)C5=CN=CC=C5\",\"Topological\":86.3,\"Weight\":\"493.25900864\"}\nbioactivity: {\"Table\":{\"Columns\":{\"Column\":[\"AID\",\"Panel Member ID\",\"SID\",\"CID\",\"Activity Outcome\",\"Target Accession\",\"Target GeneID\",\"Activity Value [uM]\",\"Activity Name\",\"Assay Name\",\"Assay Type\",\"PubMed ID\",\"RNAi\"]},\"Row\":[{\"Cell\":[\"1\",\"\",\"91146949\",\"5291\",\"Inactive\",\"\",\"\",\"\",\"\",\"NCI human tumor cell line growth inhibition assay. Data for the NCI-H23 Non-Small Cell Lung cell line\",\"Confirmatory\",\"\",\"\"]},{\"Cell\":[\"3\",\"\",\"91146949\",\"5291\",\"Inactive\",\"\",\"\",\"\",\"\",\"NCI human tumor cell line growth inhibition assay."
+    },
+    {
+     "id": "P4",
+     "sourceId": "S1",
+     "order": 3,
+     "text": "Data for the NCI-H226 Non-Small Cell Lung cell line\",\"Confirmatory\",\"\",\"\"]},{\"Cell\":[\"5\",\"\",\"91146949\",\"5291\",\"Inactive\",\"\",\"\",\"\",\"\",\"NCI human tumor cell line growth inhibition assay. Data for the NCI-H322M Non-Small Cell Lung cell line\",\"Confirmatory\",\"\",\"\"]},{\"Cell\":[\"7\",\"\",\"91146949\",\"5291\",\"Inactive\",\"\",\"\",\"\",\"\",\"NCI human tumor cell line growth inhibition assay. Data for the NCI-H460 Non-Small Cell Lung cell line\",\"Confirmatory\",\"\",\"\"]},{\"Cell\":[\"9\",\"\",\"91146949\",\"5291\",\"Inactive\",\"\",\"\",\"\",\"\",\"NCI human tumor cell line growth inhibition assay. Data for the HOP-62 Non-Small Cell Lung cell line\",\"Confirmatory\",\"\",\"\"]},{\"Cell\":[\"13\",\"\",\"91146949\",\"5291\",\"Inactive\",\"\",\"\",\"\",\"\",\"NCI human tumor cell line growth inhibition assay."
+    },
+    {
+     "id": "P5",
+     "sourceId": "S1",
+     "order": 4,
+     "text": "Data for the HOP-92 Non-Small Cell Lung cell line\",\"Confirmatory\",\"\",\"\"]},{\"Cell\":[\"15\",\"\",\"91146949\",\"5291\",\"Inactive\",\"\",\"\",\"\",\"\",\"NCI human tumor cell line growth inhibition assay. Data for the NCI-H522 Non-Small Cell Lung cell line\",\"Confirmatory\",\"\",\"\"]},{\"Cell\":[\"19\",\"\",\"91146949\",\"5291\",\"Inactive\",\"\",\"\",\"\",\"\",\"NCI human tumor cell line growth inhibition assay. Data for the A549/ATCC Non-Small Cell Lung cell line\",\"Confirmatory\",\"\",\"\"]},{\"Cell\":[\"21\",\"\",\"91146949\",\"5291\",\"Inactive\",\"\",\"\",\"\",\"\",\"NCI human tumor cell line growth inhibition assay. Data for the EKVX Non-Small Cell Lung cell line\",\"Confirmatory\",\"\",\"\"]},{\"Cell\":[\"23\",\"\",\"91146949\",\"5291\",\"Inactive\",\"\",\"\",\"\",\"\",\"NCI human tumor cell line growth inhibition assay."
+    },
+    {
+     "id": "P6",
+     "sourceId": "S1",
+     "order": 5,
+     "text": "Data for the LOX IMVI Melanoma cell line\",\"Confirmatory\",\"\",\"\"]},{\"Cell\":[\"25\",\"\",\"91146949\",\"5291\",\"Inactive\",\"\",\"\",\"\",\"\",\"NCI human tumor cell line growth inhibition assay. Data for the M14 Melanoma cell"
+    }
+   ],
+   "foundBy": [
+    "search-1-00",
+    "search-1-01"
+   ],
+   "relevanceScore": 0.97
+  },
+  {
+   "id": "S2",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC2395307",
+   "title": "Cancer treatment with kinase inhibitors: what have we learnt from imatinib? Cancer treatment with kinase inhibitors",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC2395307",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "413fd62a-af9a-45d5-832d-556fea6bd0de:PMC2395307:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "D M Ross",
+     "T P Hughes"
+    ],
+    "citation": "D M Ross & T P Hughes (2004). Cancer treatment with kinase inhibitors: what have we learnt from imatinib? Cancer treatment with kinase inhibitors.https://doi.org/10.1038/sj.bjc.6601507",
+    "publicationDate": "2004-01-06",
+    "doi": "10.1038/sj.bjc.6601507",
+    "pmid": "14710199",
+    "pmcid": "PMC2395307",
+    "citationCount": 40
+   },
+   "passages": [
+    {
+     "id": "P7",
+     "sourceId": "S2",
+     "order": 0,
+     "text": "Kinases play a fundamental role in many cancers. Kinase inhibition represents a promising new anticancer strategy. The first kinase inhibitor to be developed for clinical use is imatinib mesylate (Glivec, Novartis), which was designed for use in chronic myeloid leukaemia (CML). In CML, the Philadelphia chromosome (Ph) and variants result in a translocation that codes for the chimaeric fusion protein, BCR-ABL, which is a constitutively activated kinase. Imatinib inhibits the normal Abelson tyrosine kinase (ABL) as well as BCR-ABL.\n\nImatinib inhibits other tyrosine kinases broadening the potential therapeutic utility to a range of neoplastic disorders ([8]). The proto-oncogene *C-KIT* encodes the KIT tyrosine kinase, which serves as a receptor for stem cell factor. KIT is important in cell cycle regulation and critically important in haematopoiesis."
+    },
+    {
+     "id": "P8",
+     "sourceId": "S2",
+     "order": 1,
+     "text": "Two receptors for platelet-derived growth factor (PDGF) are sensitive to imatinib. PDGF is involved in cell cycle regulation, angiogenesis, and fibroblast proliferation ([9]). Despite similarities in structure and function, PDGFR *α* and *β* are encoded on different chromosomes and differ in their affinity for individual isotypes of PDGF.\n\nWe review the current evidence regarding efficacy and safety of imatinib in Philadelphia-positive (Ph+) haematological disorders and in other disorders with evidence for imatinib sensitivity. We also review the available data on imatinib resistance. We then consider the broader implications for anticancer treatment based on kinase inhibitors.\n\n## EFFICACY\n\n### Chronic myeloid leukaemia\nCML is a disorder of the haematopoietic stem cell consistently associated with the *BCR-ABL* fusion gene."
+    },
+    {
+     "id": "P9",
+     "sourceId": "S2",
+     "order": 2,
+     "text": "It is characterised by the proliferation of the myeloid series, although lymphoid cells may also arise from the malignant clone. Three phases of the disease are recognised. In the chronic phase, there is indolent leukocytosis with infiltration of the liver and spleen. In the accelerated phase, there may also be acquisition of additional cytogenetic abnormalities and an increase in the proportion of immature cells in the blood or marrow. In blast crisis, which may be of lymphoid or myeloid lineage, the clinical picture resembles *de novo* acute leukaemia and carries a very poor prognosis.\n\n### Imatinib in newly diagnosed chronic phase\nPrior to the introduction of imatinib, the accepted standard therapy for newly diagnosed CML in the chronic phase was interferon *α* and cytarabine."
+    },
+    {
+     "id": "P10",
+     "sourceId": "S2",
+     "order": 3,
+     "text": "A recently published study ([48]) randomised 1106 patients to interferon-cytarabine combination therapy or imatinib at a dose of 400 mg daily. With a median follow-up of 19 months, no difference in the overall survival could be demonstrated. However, crossover to imatinib therapy occurred in 318 out of 553 patients (58%) in the interferon-cytarabine group, largely due to intolerance of interferon-related side effects. The rates of complete haematologic response (CHR) (95 *vs* 56%), complete cytogenetic response (CCR: 76 *vs* 15%) and freedom from progression to accelerated phase or blast crisis (97 *vs* 92%), all showed a statistically significant improvement in the imatinib group.\n\n### Imatinib in chronic phase after interferon failure\nPatients with prior exposure to interferon are mostly in the late chronic phase (⩾12 months from diagnosis)."
+    },
+    {
+     "id": "P11",
+     "sourceId": "S2",
+     "order": 4,
+     "text": "Of 454 late chronic phase patients started on imatinib at 400 mg daily, 95% achieved CHR and 41% CCR with freedom from progression in 89% at 18 months ([38]). These results for imatinib therapy are inferior to those observed in patients treated at diagnosis.\n\nTwo studies have looked at dose escalation in order to improve the response rates in this group. With imatinib treatment at 800 mg daily in interferon-failed chronic phase ([15]), CHR was achieved in 100% and major cytogenetic response (MCR) in 90%. After 3 months, dose reduction due to toxicity had occurred in 42%, with the most common grade III-IV toxicities being haematological...."
+    }
+   ],
+   "foundBy": [
+    "search-1-02"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2004-01-06",
+   "authors": [
+    "D M Ross",
+    "T P Hughes"
+   ],
+   "doi": "10.1038/sj.bjc.6601507",
+   "citation": "D M Ross & T P Hughes (2004). Cancer treatment with kinase inhibitors: what have we learnt from imatinib? Cancer treatment with kinase inhibitors.https://doi.org/10.1038/sj.bjc.6601507",
+   "citationCount": 40,
+   "abstract": "Title: Cancer treatment with kinase inhibitors: what have we learnt from imatinib? Cancer treatment with kinase inhibitors\n\nAuthors: ['D M Ross' 'T P Hughes']\n\nOver the past few years, a number of anticancer drugs have been developed that specifically target kinases known to be oncogenic. The leading drug in this area is imatinib mesylate, which targets *ABL*, *KIT* and *PDGFR*. It has been remarkably effective in the treatment of chronic myeloid leukaemia, although resistance remains a significant problem. From the imatinib experience in this setting, we present some principles of kinase inhibition that may have more general applicability in targeted anticancer therapy. It is clear that the identification of appropriate targets (activated kinases) and monitoring levels of response (to recognise emerging resistance) are essential to optimise clinical management.",
+   "relevanceScore": 0.7695804616547933
+  },
+  {
+   "id": "S3",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15175998",
+   "title": "Role of KIT and platelet-derived growth factor receptors as oncoproteins.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/15175998",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "1a02d3ee-3de0-5d76-847a-895561b97f56:15175998:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Jonathan A Fletcher"
+    ],
+    "citation": "Jonathan A Fletcher (2004). Role of KIT and platelet-derived growth factor receptors as oncoproteins.https://doi.org/10.1053/j.seminoncol.2004.03.034",
+    "publicationDate": "2004-04-01",
+    "doi": "10.1053/j.seminoncol.2004.03.034",
+    "pmid": "15175998",
+    "citationCount": 87
+   },
+   "passages": [
+    {
+     "id": "P12",
+     "sourceId": "S3",
+     "order": 0,
+     "text": "KIT and platelet-derived growth factor receptors (PDGFRs) play critical oncogenic roles in a broad spectrum of hematologic and solid tumors. These receptor tyrosine kinases, as well as ABL and BCR-ABL, are inhibited by imatinib. Tumors caused by chromosomal translocations that lead to overexpression of PDGFR ligand, resulting in continuous activation of wild-type PDGFRs, are likely to respond to imatinib, as are malignancies caused by gene amplification and overexpression of wild-type PDGFR or KIT receptors. Malignancies linked to chromosomal translocations that express PDGFR or KIT fusion protein-tyrosine kinases are also likely to respond to imatinib. Malignant cell responses to imatinib depend on whether any of these tyrosine kinase activities play essential roles in the oncogenesis of a given tumor, as well as the precise molecular mechanism underlying oncogenesis.\n\nFor example, imatinib efficacy for malignancies arising from constitutively activating point mutations in tyrosine kinases depends on the exact location of the mutation in the kinase molecule."
+    }
+   ],
+   "foundBy": [
+    "search-1-02"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2004-04-01",
+   "authors": [
+    "Jonathan A Fletcher"
+   ],
+   "doi": "10.1053/j.seminoncol.2004.03.034",
+   "citation": "Jonathan A Fletcher (2004). Role of KIT and platelet-derived growth factor receptors as oncoproteins.https://doi.org/10.1053/j.seminoncol.2004.03.034",
+   "citationCount": 87,
+   "abstract": "Title: Role of KIT and platelet-derived growth factor receptors as oncoproteins.\n\nAuthors: Jonathan A Fletcher\n\nKIT and platelet-derived growth factor receptors (PDGFRs) play critical oncogenic roles in a broad spectrum of hematologic and solid tumors. These receptor tyrosine kinases, as well as ABL and BCR-ABL, are inhibited by imatinib. Tumors caused by chromosomal translocations that lead to overexpression of PDGFR ligand, resulting in continuous activation of wild-type PDGFRs, are likely to respond to imatinib, as are malignancies caused by gene amplification and overexpression of wild-type PDGFR or KIT receptors. Malignancies linked to chromosomal translocations that express PDGFR or KIT fusion protein-tyrosine kinases are also likely to respond to imatinib. Malignant cell responses to imatinib depend on whether any of these tyrosine kinase activities play essential roles in the oncogenesis of a given tumor, as well as the precise molecular mechanism underlying oncogenesis. For example, imatinib efficacy for malignancies arising from constitutively activating point mutations in tyrosine kinases depends on the exact location of the mutation in the kinase molecule.",
+   "relevanceScore": 0.762359112316973
+  },
+  {
+   "id": "S4",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15532894",
+   "title": "[Imatinib--a new perspective in the treatment of tumors].",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/15532894",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "20dd51cc-74ef-58d4-bc73-8a745c3abada:15532894:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "P Klener",
+     "H Klamová"
+    ],
+    "citation": "P Klener & H Klamová (2004). [Imatinib--a new perspective in the treatment of tumors].https://pubmed.ncbi.nlm.nih.gov/15532894",
+    "publicationDate": "2004-01-01",
+    "pmid": "15532894",
+    "citationCount": 0
+   },
+   "passages": [
+    {
+     "id": "P13",
+     "sourceId": "S4",
+     "order": 0,
+     "text": "Among novel promising approaches to anticancer therapy belongs the targeting inhibition of signal transduction. This review outlines present-day experiences with imatinib (Glivec), a potent inhibitor of the tyrosine kinases bcr-abl, c-kit and platelet-derived growth factor receptor kinase. Due to inhibition of bcr-abl tyroxine kinase, imatinib has rapidly become the standard therapy for chronic myelocytic leukemia; inhibition of c-kit receptor explains its effectivity in the treatment of patients with gastrointestinal stromal tumors. Another known target of imatinib is tyrosine kinase of PDGFR, which is activated in numerous malignancies, particularly in dermatofibrosarcoma protuberans. Discovery of the novel fusion gene in hypereosinophilic syndrome (FIPILI-PFGFRA, whose product is an imatinib sensitive protein kinase) permitted to treat successfully this event.\n\nPossible combination of imatinib with conventional chemotherapeutic drugs and other key signal transduction inhibitors are mentioned."
+    }
+   ],
+   "foundBy": [
+    "search-1-02"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2004-01-01",
+   "authors": [
+    "P Klener",
+    "H Klamová"
+   ],
+   "citation": "P Klener & H Klamová (2004). [Imatinib--a new perspective in the treatment of tumors].https://pubmed.ncbi.nlm.nih.gov/15532894",
+   "citationCount": 0,
+   "abstract": "Title: [Imatinib--a new perspective in the treatment of tumors].\n\nAuthors: P Klener, H Klamová\n\nAmong novel promising approaches to anticancer therapy belongs the targeting inhibition of signal transduction. This review outlines present-day experiences with imatinib (Glivec), a potent inhibitor of the tyrosine kinases bcr-abl, c-kit and platelet-derived growth factor receptor kinase. Due to inhibition of bcr-abl tyroxine kinase, imatinib has rapidly become the standard therapy for chronic myelocytic leukemia; inhibition of c-kit receptor explains its effectivity in the treatment of patients with gastrointestinal stromal tumors. Another known target of imatinib is tyrosine kinase of PDGFR, which is activated in numerous malignancies, particularly in dermatofibrosarcoma protuberans. Discovery of the novel fusion gene in hypereosinophilic syndrome (FIPILI-PFGFRA, whose product is an imatinib sensitive protein kinase) permitted to treat successfully this event. Possible combination of imatinib with conventional chemotherapeutic drugs and other key signal transduction inhibitors are mentioned.",
+   "relevanceScore": 0.7440421836232968
+  },
+  {
+   "id": "S5",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29956623",
+   "title": "Genetic Polymorphism on the Pharmacokinetics and Pharmacodynamics of Platelet-derived Growth Factor Receptor (PDGFR) Kinase Inhibitors.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29956623",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "c4cad45c-e170-504f-b812-7a9f4a1e1b0c:29956623:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Yi Qian",
+     "Lei Yu",
+     "Xue-Hui Zhang",
+     "Zi-Qing-Yun Yuan",
+     "Ping Zhao",
+     "Lu-Ning Sun",
+     "Yong-Qing Wang"
+    ],
+    "citation": "Yi Qian et al. (2018). Genetic Polymorphism on the Pharmacokinetics and Pharmacodynamics of Platelet-derived Growth Factor Receptor (PDGFR) Kinase Inhibitors.https://doi.org/10.2174/1389200219666180629112943",
+    "publicationDate": "2018-01-01",
+    "doi": "10.2174/1389200219666180629112943",
+    "pmid": "29956623",
+    "citationCount": 11
+   },
+   "passages": [
+    {
+     "id": "P14",
+     "sourceId": "S5",
+     "order": 0,
+     "text": "BACKGROUND: Platelet-derived Growth Factor Receptor (PDGFR) is a kind of Receptor Tyrosine Kinases (RTKs). PDGFR Tyrosine Kinase Inhibitors (TKIs) which are small molecule inhibitors targeting PDGFR prevent and block cell proliferation signal transduction pathways. Recently, there have been 11 TKIs (including imatinib, sunitinib, regorafenib, sorafenib, pazopanib, axitinib, dasatinib, nilotinib, lenvatinib, cabozantinib and ponatinib) targeting PDGFR approved by FDA for the treatment of chronic myelogenous leukemia, gastrointestinal stromal tumors, renal cell carcinoma et al. Pharmacokinetics (PK) reflects the processes of drugs in body, while pharmacodynamics (PD) reflects the efficacy. Genetic polymorphisms of metabolizers and transporters contribute to highly inter-individual variability in PK and PD."
+    },
+    {
+     "id": "P15",
+     "sourceId": "S5",
+     "order": 1,
+     "text": "This review aims to introduce the clinical applications, instruction and usage, PK, PD and pharmacogenetics of these PDGFR TKIs.\n\nMETHODS: In vivo and in vitro studies about PDGFR TKIs were searched from PubMed. Data and information were analyzed and summarized.\n\nRESULTS: The overview of (1) general information on PDGFR kinase inhibitors; (2) PK parameters of PDGFR kinase inhibitors; (3) metabolic enzymes and transporters of PDGFR kinase inhibitors; (4) main drug interactions of PDGFR kinase inhibitors; (5) adverse events of PDGFR kinase inhibitors; and (6) genetic polymorphism on PK and PD of PDGFR kinase inhibitors, was exhibited and discussed in this review.\n\nCONCLUSION: This review summarized the general information, PK, metabolic enzymes and transporters, main drug interactions, adverse events and pharmacogenetics of FDA approved PDGFR TKIs.\n\nStudies showed that Single nucleotide polymorphisms of metabolic enzymes and transporters had influence on the PK and PD of PDGFR TKIs."
+    }
+   ],
+   "foundBy": [
+    "search-1-02"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2018-01-01",
+   "authors": [
+    "Yi Qian",
+    "Lei Yu",
+    "Xue-Hui Zhang",
+    "Zi-Qing-Yun Yuan",
+    "Ping Zhao",
+    "Lu-Ning Sun",
+    "Yong-Qing Wang"
+   ],
+   "doi": "10.2174/1389200219666180629112943",
+   "citation": "Yi Qian et al. (2018). Genetic Polymorphism on the Pharmacokinetics and Pharmacodynamics of Platelet-derived Growth Factor Receptor (PDGFR) Kinase Inhibitors.https://doi.org/10.2174/1389200219666180629112943",
+   "citationCount": 11,
+   "abstract": "Title: Genetic Polymorphism on the Pharmacokinetics and Pharmacodynamics of Platelet-derived Growth Factor Receptor (PDGFR) Kinase Inhibitors.\n\nAuthors: Yi Qian, Lei Yu, Xue-Hui Zhang, Zi-Qing-Yun Yuan, Ping Zhao, Lu-Ning Sun, Yong-Qing Wang\n\nBACKGROUND: Platelet-derived Growth Factor Receptor (PDGFR) is a kind of Receptor Tyrosine Kinases (RTKs). PDGFR Tyrosine Kinase Inhibitors (TKIs) which are small molecule inhibitors targeting PDGFR prevent and block cell proliferation signal transduction pathways. Recently, there have been 11 TKIs (including imatinib, sunitinib, regorafenib, sorafenib, pazopanib, axitinib, dasatinib, nilotinib, lenvatinib, cabozantinib and ponatinib) targeting PDGFR approved by FDA for the treatment of chronic myelogenous leukemia, gastrointestinal stromal tumors, renal cell carcinoma et al. Pharmacokinetics (PK) reflects the processes of drugs in body, while pharmacodynamics (PD) reflects the efficacy. Genetic polymorphisms of metabolizers and transporters contribute to highly inter-individual variability in PK and PD. This review aims to introduce the clinical applications, instruction and usage, PK, PD and pharmacogenetics of these PDGFR TKIs.\n\nMETHODS: In vivo and in vitro studies about PDGFR TKIs were searched from PubMed. Data and information were analyzed and summarized.\n\nRESULTS: The overview of (1) general information on PDGFR kinase inhibitors; (2) PK parameters of PDGFR kinase inhibitors; (3) metabolic enzymes and transporters of PDGFR kinase inhibitors; (4) main drug interactions of PDGFR kinase inhibitors; (5) adverse events of PDGFR kinase inhibitors; and (6) genetic polymorphism on PK and PD of PDGFR kinase inhibitors, was exhibited and discussed in this review.\n\nCONCLUSION: This review summarized the general information, PK, metabolic enzymes and transporters, main drug interactions, adverse events and pharmacogenetics of FDA approved PDGFR TKIs. Studies showed that Single nucleotide polymorphisms of metabolic enzymes and transporters had influence on the PK and PD of PDGFR TKIs.",
+   "relevanceScore": 0.684860988925583
+  },
+  {
+   "id": "S6",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/18191450",
+   "title": "Comparison of imatinib, dasatinib, nilotinib and INNO-406 in imatinib-resistant cell lines.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/18191450",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "09f2d29b-d313-5d00-8680-7a44b202955c:18191450:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Yasuyuki Deguchi",
+     "Shinya Kimura",
+     "Eishi Ashihara",
+     "Tomoko Niwa",
+     "Keiko Hodohara",
+     "Yoshihide Fujiyama",
+     "Taira Maekawa"
+    ],
+    "citation": "Yasuyuki Deguchi et al. (2008). Comparison of imatinib, dasatinib, nilotinib and INNO-406 in imatinib-resistant cell lines.https://doi.org/10.1016/j.leukres.2007.11.008",
+    "publicationDate": "2008-06-01",
+    "doi": "10.1016/j.leukres.2007.11.008",
+    "pmid": "18191450",
+    "citationCount": 84
+   },
+   "passages": [
+    {
+     "id": "P16",
+     "sourceId": "S6",
+     "order": 0,
+     "text": "We compared the growth-inhibitory effects and inhibition profile of the SRC family kinases (SFKs) of imatinib, dasatinib, nilotinib and INNO-406. Dasatinib exhibited the strongest potency against BCR-ABL with little selectivity over SFKs. Nilotinib exhibited a weaker affinity than the other inhibitors, but was highly specific for ABL and may be useful for the treatment of P-glycoprotein overexpressing leukemic cells. INNO-406 had an intermediate affinity for BCR-ABL between that of dasatinib and nilotinib, and inhibited only SFKs LCK and LYN among SFKs. Both nilotinib and INNO-406 were potent inhibitors of the dasatinib-resistant T315A, F317L and F317V BCR-ABL mutations."
+    }
+   ],
+   "foundBy": [
+    "search-1-02"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2008-06-01",
+   "authors": [
+    "Yasuyuki Deguchi",
+    "Shinya Kimura",
+    "Eishi Ashihara",
+    "Tomoko Niwa",
+    "Keiko Hodohara",
+    "Yoshihide Fujiyama",
+    "Taira Maekawa"
+   ],
+   "doi": "10.1016/j.leukres.2007.11.008",
+   "citation": "Yasuyuki Deguchi et al. (2008). Comparison of imatinib, dasatinib, nilotinib and INNO-406 in imatinib-resistant cell lines.https://doi.org/10.1016/j.leukres.2007.11.008",
+   "citationCount": 84,
+   "abstract": "Title: Comparison of imatinib, dasatinib, nilotinib and INNO-406 in imatinib-resistant cell lines.\n\nAuthors: Yasuyuki Deguchi, Shinya Kimura, Eishi Ashihara, Tomoko Niwa, Keiko Hodohara, Yoshihide Fujiyama, Taira Maekawa\n\nWe compared the growth-inhibitory effects and inhibition profile of the SRC family kinases (SFKs) of imatinib, dasatinib, nilotinib and INNO-406. Dasatinib exhibited the strongest potency against BCR-ABL with little selectivity over SFKs. Nilotinib exhibited a weaker affinity than the other inhibitors, but was highly specific for ABL and may be useful for the treatment of P-glycoprotein overexpressing leukemic cells. INNO-406 had an intermediate affinity for BCR-ABL between that of dasatinib and nilotinib, and inhibited only SFKs LCK and LYN among SFKs. Both nilotinib and INNO-406 were potent inhibitors of the dasatinib-resistant T315A, F317L and F317V BCR-ABL mutations.",
+   "relevanceScore": 0.6782421310868745
+  },
+  {
+   "id": "S7",
+   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/123596",
+   "title": "Imatinib mesylate (CID 123596)",
+   "links": [
+    {
+     "url": "https://pubchem.ncbi.nlm.nih.gov/compound/123596",
+     "source": "valyu/valyu-pubchem"
+    }
+   ],
+   "source": "valyu/valyu-pubchem",
+   "family": "compounds",
+   "valyuId": "CID123596",
+   "metadata": {},
+   "card": {
+    "kind": "other",
+    "valyuId": "CID123596",
+    "reason": "no_card"
+   },
+   "passages": [
+    {
+     "id": "P17",
+     "sourceId": "S7",
+     "order": 0,
+     "text": "cid: 123596\niupac name: mesylic acid;4-[(4-methylpiperazino)methyl]-N-[4-methyl-3-[[4-(3-pyridyl)pyrimidin-2-yl]amino]phenyl]benzamide\nmolecular formula: C30H35N7O4S\nmolecular weight: 589.7\nsynonyms: Imatinib mesylate, 220127-57-1, Gleevec, Glivec, Imatinib mesilate, imatinib methanesulfonate, sti-571, Imatinib accord, Imatinib medac, Imatinib (as mesilate)\ncanonical smiles: CC1=C(C=C(C=C1)NC(=O)C2=CC=C(C=C2)CN3CCN(CC3)C)NC4=NC=CC(=N4)C5=CN=CC=C5.CS(=O)(=O)O\nisomeric smiles: N/A\ninchi: InChI=1S/C29H31N7O.CH4O3S/c1-21-5-10-25(18-27(21)34-29-31-13-11-26(33-29)24-4-3-12-30-19-24)32-28(37)23-8-6-22(7-9-23)20-36-16-14-35(2)15-17-36;1-5(2,3)4/h3-13,18-19H,14-17,20H2,1-2H3,(H,32,37)(H,31,33,34);1H3,(H,2,3,4)\ninchikey: YLMAHDNUQAMNNX-UHFFFAOYSA-N\nxlogp: N/A\ntpsa: N/A\ncomplexity: N/A\nh bond donor count: N/A\nh bond acceptor count: N/A\nrotatable bond count: N/A\nexact mass: N/A\nmonoisotopic mass: N/A\nheavy atom count: N/A\nformal charge: N/A\nall properties: {\"Compound\":1,\"Compound Complexity\":799,\"Count\":7,\"IUPAC Name\":\"mesylic acid;4-[(4-methylpiperazino)methyl]-N-[4-methyl-3-[[4-(3-pyridyl)pyrimidin-2-yl]amino]phenyl]benzamide\",\"InChI\":\"InChI=1S/C29H31N7O.CH4O3S/c1-21-5-10-25(18-27(21)34-29-31-13-11-26(33-29)24-4-3-12-30-19-24)32-28(37)23-8-6-22(7-9-23)20-36-16-14-35(2)15-17-36;1-5(2,3)4/h3-13,18-19H,14-17,20H2,1-2H3,(H,32,37)(H,31,33,34);1H3,(H,2,3,4)\",\"InChIKey\":\"YLMAHDNUQAMNNX-UHFFFAOYSA-N\",\"Mass\":\"589.24712380\",\"Molecular Formula\":\"C30H35N7O4S\",\"Molecular"
+    },
+    {
+     "id": "P18",
+     "sourceId": "S7",
+     "order": 1,
+     "text": "Weight\":\"589.7\",\"SMILES\":\"CC1=C(C=C(C=C1)NC(=O)C2=CC=C(C=C2)CN3CCN(CC3)C)NC4=NC=CC(=N4)C5=CN=CC=C5.CS(=O)(=O)O\",\"Topological\":149,\"Weight\":\"589.24712380\"}"
+    }
+   ],
+   "foundBy": [
+    "search-1-03"
+   ],
+   "relevanceScore": 0.8360714891937414
+  },
+  {
+   "id": "S8",
+   "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL941/",
+   "title": "Imatinib (CHEMBL941)",
+   "links": [
+    {
+     "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL941/",
+     "source": "valyu/valyu-chembl"
+    }
+   ],
+   "source": "valyu/valyu-chembl",
+   "family": "compounds",
+   "valyuId": "CHEMBL941",
+   "metadata": {},
+   "card": {
+    "kind": "other",
+    "valyuId": "CHEMBL941",
+    "reason": "no_card"
+   },
+   "passages": [
+    {
+     "id": "P19",
+     "sourceId": "S8",
+     "order": 0,
+     "text": "molecule chembl id: CHEMBL941\npref name: IMATINIB\nmolecule type: Small molecule\nmax phase: 4.0\nfirst approval: 2001\ncanonical smiles: Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1\nstandard inchi: InChI=1S/C29H31N7O/c1-21-5-10-25(18-27(21)34-29-31-13-11-26(33-29)24-4-3-12-30-19-24)32-28(37)23-8-6-22(7-9-23)20-36-16-14-35(2)15-17-36/h3-13,18-19H,14-17,20H2,1-2H3,(H,32,37)(H,31,33,34)\nstandard inchi key: KTUFNOKKBVMGRW-UHFFFAOYSA-N\nmolecular weight: 493.62\nalogp: 4.59\nhba: 7\nhbd: 2\npsa: 86.28\nrtb: 7\naromatic rings: 4\nheavy atoms: 37\nnum ro5 violations: 0\nqed weighted: 0.39\nmolecular formula: C29H31N7O\ntherapeutic flag: true\nnatural product: 1\noral: true\nparenteral: false\ntopical: false\nblack box warning: 0\nwithdrawn flag: false\nprodrug: 0\nfirst in class: 0\natc classifications: L01EA01\nsynonyms: [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object]\nchirality: 2\ndosed ingredient: false\navailability type: 1\nusan stem: -tinib"
+    }
+   ],
+   "foundBy": [
+    "search-1-03"
+   ],
+   "relevanceScore": 0.6921570792070922
+  },
+  {
+   "id": "S9",
+   "url": "https://clinicaltrials.gov/study/NCT01270984",
+   "title": "Imatinib: Study to Evaluate the Pharmacokinetic Characteristics of Luckyvec 400mg Tablet, in Healthy Subjects",
+   "links": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT01270984",
+     "source": "valyu/valyu-clinical-trials"
+    }
+   ],
+   "source": "valyu/valyu-clinical-trials",
+   "family": "trials",
+   "valyuId": "NCT01270984",
+   "metadata": {
+    "index_version": "20261211T150606Z",
+    "index_decided": true,
+    "match_type": "related",
+    "match_score": 0.93,
+    "data_processed_at": "2026-12-11T15:30:23Z",
+    "modification_note": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "card": {
+    "kind": "trial",
+    "nctId": "NCT01270984",
+    "acronym": "Imatinib",
+    "phase": "PHASE1",
+    "overallStatus": "COMPLETED",
+    "enrollmentCount": 30,
+    "enrollmentType": "actual",
+    "startDate": "2010-11",
+    "completionDate": "2010-12",
+    "resultsFirstPosted": "N/A",
+    "conditions": "Chronic Myeloid Leukemia, Gastrointestinal Stromal Tumors",
+    "interventions": [
+     {
+      "type": "DRUG",
+      "name": "Luckyvec 400mg film coated tablet",
+      "description": "•400mg/tablet, PO, 1 tablet once daily for Period I \\& II D1(crossover)",
+      "armGroupLabels": "Luckyvec 400mg film coated tablet"
+     },
+     {
+      "type": "DRUG",
+      "name": "Glivec 100mg film coated tablet",
+      "description": "•100mg/tablet, PO, 4 tablets once daily for Period I \\& II D1(crossover)",
+      "armGroupLabels": "Glivec 100mg film coated tablet"
+     }
+    ],
+    "primaryOutcomes": [
+     {
+      "measure": "To evaluate the pharmacokinetics of Luckyvec 400mg tablet and Glivec 100mg tablet in healthy subjects",
+      "timeFrame": "0-72hr",
+      "description": "N/A"
+     }
+    ],
+    "leadSponsor": "Chong Kun Dang Pharmaceutical",
+    "registryNote": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "passages": [
+    {
+     "id": "P20",
+     "sourceId": "S9",
+     "order": 0,
+     "text": "Title: Open Label, Randomized, Single-dose, Crossover Study to Evaluate the Pharmacokinetic Characteristics of Luckyvec 400mg Tablet, in Healthy Subjects\nShort title: Study to Evaluate the Pharmacokinetic Characteristics of Luckyvec 400mg Tablet, in Healthy Subjects\nAcronym: Imatinib\nRegistry ID: NCT01270984\nStatus: COMPLETED\nPhase: PHASE1\nStudy type: INTERVENTIONAL\nDesign: RANDOMIZED, CROSSOVER, NONE, TREATMENT\nEnrollment: 30 actual\nStart date: 2010-11\nCompletion date: 2010-12\nResults first posted: N/A\nConditions: Chronic Myeloid Leukemia, Gastrointestinal Stromal Tumors\n\nSummary: The purpose of this study is to evaluate safety and tolerance by comparing pharmacokinetic characteristics between the Luckyvec 400mg tablet(x 1T) and Glivec 100mg(x 4T) when administered a single-dose to healthy volunteers."
+    },
+    {
+     "id": "P21",
+     "sourceId": "S9",
+     "order": 1,
+     "text": "Description: Healthy volunteers are administrated single-dose over the period I and II (Crossover) of Luckyvec 400mg tablet(x 1T) and Glivec 100mg(x 4T)as of Imatinib 400mg.\n\nEvery time before and after each medication, PK parameters and safety of Luckyvec 400mg tablet and Glivec 100mg is performed using a blood sample and conducting some tests(Laboratory test, V/S, Physical Examination, etc) respectively.\n\nInterventions:\n- DRUG Luckyvec 400mg film coated tablet (arms: Luckyvec 400mg film coated tablet) •400mg/tablet, PO, 1 tablet once daily for Period I \\& II D1(crossover)\n- DRUG Glivec 100mg film coated tablet (arms: Glivec 100mg film coated tablet) •100mg/tablet, PO, 4 tablets once daily for Period I \\& II D1(crossover)\n\nPrimary outcomes:\n- To evaluate the pharmacokinetics of Luckyvec 400mg tablet and Glivec 100mg tablet in healthy subjects (time frame: 0-72hr) N/A"
+    },
+    {
+     "id": "P22",
+     "sourceId": "S9",
+     "order": 2,
+     "text": "Secondary outcomes:\n- To evaluate the safety of Luckyvec 400mg tablet and Glivec 100mg tablet from vital signs, physical exam, ECG, laboratory test, adverse event and so on. (time frame: 0-72hr) N/A\n\nEligibility: Inclusion Criteria:\n\n* Between 20 aged and 45 aged in healthy males\n* BMI: 18~29.9 kg/m2, (BMI = (체중 [kg])/(height [m])2)\n* Agreement with written informed consent\n\nExclusion Criteria:\n\n* Clinically significant cardiovascular system, pulmonary system, liver system, renal system, blood system, gastrointestinal system, immune system, skin system, nervous system or mental disease(Past history or present)\n* Subject with symptoms of acute disease within 28 days of starting administration of investigational drug\n* Subject with known for history which affect on the ADME of drug\n* Clinically significant active chronic disease\n* Inadequate result of laboratory test"
+    },
+    {
+     "id": "P23",
+     "sourceId": "S9",
+     "order": 3,
+     "text": "* AST/ALT > 1.5 x UNL\n* Total bilirubin > 1.5 x UNL\n* Positive reaction in the HBs Ag, anti-HCV Ab, anti-HIV Ab, VDRL test\n* Taking ETC(ethical the counter)medicine within 14 days\n* Taking OTC(Over the counter)medicine including oriental medicine within 7 days\n* Clinically significant allergic disease(Except for mild allergic rhinitis and dermatits seems to be not need for medication)\n* Subject with known for hypersensitivity reaction to imatinib analog\n* Not able to taking the institutional standard meal\n* Previously make whole blood donation within 60 days or component blood donation within 20 days\n* Previously have blood transfusion within 30 days\n* Previously participated in other trial within 30 days\n* Continued to be taking caffeine (caffeine > 5 cup/day), drinking(alcohol > 30 g/day) and severe heavy smoker (cigarette > 1/2 pack per day)\n* An impossible one who participates in clinical trial by investigator's decision including for reason of laboratory test result\n\nLead sponsor: Chong Kun Dang Pharmaceutical"
+    }
+   ],
+   "foundBy": [
+    "search-1-04"
+   ],
+   "publicationDate": "2011-01-06",
+   "relevanceScore": 0.561461718394804
+  },
+  {
+   "id": "S10",
+   "url": "https://clinicaltrials.gov/study/NCT00760877",
+   "title": "Nilotinib Versus Standard Imatinib (400/600 mg Every Day (QD)) Comparing the Kinetics of Complete Molecular Response for Chronic Myelogenous Leukemia in Chronic Phase (CML-CP) Pts With Evidence of Persistent Leukemia by Real-time Quantitative Polymerase Chain Reaction (RQ-PCR)",
+   "links": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT00760877",
+     "source": "valyu/valyu-clinical-trials"
+    }
+   ],
+   "source": "valyu/valyu-clinical-trials",
+   "family": "trials",
+   "valyuId": "NCT00760877",
+   "metadata": {
+    "index_version": "20261211T150606Z",
+    "index_decided": true,
+    "match_type": "related",
+    "match_score": 0.85,
+    "data_processed_at": "2026-12-11T15:30:23Z",
+    "modification_note": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "card": {
+    "kind": "trial",
+    "nctId": "NCT00760877",
+    "phase": "PHASE3",
+    "overallStatus": "COMPLETED",
+    "enrollmentCount": 207,
+    "enrollmentType": "actual",
+    "startDate": "2009-06",
+    "completionDate": "2015-07",
+    "resultsFirstPosted": "2016-08-16",
+    "conditions": "CHRONIC MYELOGENOUS LEUKEMIA",
+    "interventions": [
+     {
+      "type": "DRUG",
+      "name": "Nilotinib",
+      "description": "Supplied in 200 mg capsules",
+      "armGroupLabels": "Nilotinib"
+     },
+     {
+      "type": "DRUG",
+      "name": "Imatinib",
+      "description": "Supplied in 100 mg and 400 mg capsules",
+      "armGroupLabels": "Imatinib"
+     }
+    ],
+    "primaryOutcomes": [
+     {
+      "measure": "Rate of Confirmed Best Cumulative Complete Molecular Response (CMR)",
+      "timeFrame": "12 months",
+      "description": "The rate of confirmed best cumulative CMR was defined as the number of participants who had confirmed CMR during the first 12 months of treatment after the randomization date. Participants who achieved confirmed best cumulative CMR during the first 12 months were considered responders. Participants who dropped out early or who did not provide sufficient data for any reason were considered to be non-responders. The definition of CMR is undetectable BCR-ABL (fusion gene formed between bcr gene from chromosome 22 and abl gene from chromosome 9) where BCR-ABL ratio in % international scale (IS) ≤ 0.00001 by real-time quantitative polymerase chain reaction (RQ-PCR) where there was no detectable BCR-ABL and 1) the test had a sensitivity of at least 4.5 logs below the standardized baseline; 2) RQ-PCR negativity was confirmed on the next RQ-PCR sample (usually 3 months later); and 3) the date of confirmed CMR was the date of the first of two negative results with sensitivity \\>4.5 logs."
+     }
+    ],
+    "leadSponsor": "Novartis Pharmaceuticals",
+    "registryNote": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "passages": [
+    {
+     "id": "P24",
+     "sourceId": "S10",
+     "order": 0,
+     "text": "Title: An Open Label, Randomized Study of Nilotinib vs. Standard Imatinib (400/600 mg QD) Comparing the Kinetics of Complete Molecular Response for CML-CP Patients With Evidence of Persistent Leukemia by RQ-PCR.\n\nShort title: Nilotinib Versus Standard Imatinib (400/600 mg Every Day (QD)) Comparing the Kinetics of Complete Molecular Response for Chronic Myelogenous Leukemia in Chronic Phase (CML-CP) Pts With Evidence of Persistent Leukemia by Real-time Quantitative Polymerase Chain Reaction (RQ-PCR)\nRegistry ID: NCT00760877\nStatus: COMPLETED\nPhase: PHASE3\nStudy type: INTERVENTIONAL\nDesign: RANDOMIZED, PARALLEL, NONE, TREATMENT\nEnrollment: 207 actual\nStart date: 2009-06\nCompletion date: 2015-07\nResults first posted: 2016-08-16\nConditions: CHRONIC MYELOGENOUS LEUKEMIA"
+    },
+    {
+     "id": "P25",
+     "sourceId": "S10",
+     "order": 1,
+     "text": "Summary: The primary goal of this study was to determine the rate of confirmed best cumulative complete molecular response (CMR) within the first year of study therapy with imatinib or nilotinib. The study also explored the impact and significance of the achieved CMR on patient outcomes (progression free survival (PFS), event free survival (EFS) and overall survival (OS), characterized the kinetics of CMR achieved in both treatment arms and after the cross-over.\n\nInterventions:\n- DRUG Nilotinib (arms: Nilotinib) Supplied in 200 mg capsules\n- DRUG Imatinib (arms: Imatinib) Supplied in 100 mg and 400 mg capsules"
+    },
+    {
+     "id": "P26",
+     "sourceId": "S10",
+     "order": 2,
+     "text": "Primary outcomes:\n- Rate of Confirmed Best Cumulative Complete Molecular Response (CMR) (time frame: 12 months) The rate of confirmed best cumulative CMR was defined as the number of participants who had confirmed CMR during the first 12 months of treatment after the randomization date. Participants who achieved confirmed best cumulative CMR during the first 12 months were considered responders. Participants who dropped out early or who did not provide sufficient data for any reason were considered to be non-responders."
+    },
+    {
+     "id": "P27",
+     "sourceId": "S10",
+     "order": 3,
+     "text": "The definition of CMR is undetectable BCR-ABL (fusion gene formed between bcr gene from chromosome 22 and abl gene from chromosome 9) where BCR-ABL ratio in % international scale (IS) ≤ 0.00001 by real-time quantitative polymerase chain reaction (RQ-PCR) where there was no detectable BCR-ABL and 1) the test had a sensitivity of at least 4.5 logs below the standardized baseline; 2) RQ-PCR negativity was confirmed on the next RQ-PCR sample (usually 3 months later); and 3) the date of confirmed CMR was the date of the first of two negative results with sensitivity >4.5 logs.\n\nSecondary outcomes:\n- Rate of Confirmed Best Cumulative CMR (time frame: 24 months, 36 month, 48 months) The rate of confirmed best cumulative CMR was defined as the number of participants who had confirmed CMR during the 24, 36 and 48 months post treatment after the randomization date."
+    },
+    {
+     "id": "P28",
+     "sourceId": "S10",
+     "order": 4,
+     "text": "Participants who achieved confirmed best cumulative CMR during the first 12 months were considered responders. Participants who dropped out early or who did not provide sufficient data for any reason were considered to be non-responders."
+    },
+    {
+     "id": "P29",
+     "sourceId": "S10",
+     "order": 5,
+     "text": "The definition of CMR is undetectable BCR-ABL (fusion gene formed between bcr gene from chromosome 22 and abl gene from chromosome 9) where BCR-ABL ratio in % international scale (IS) ≤ 0.00001 by RQ-PCR where there was no detectable BCR-ABL and 1) the test had a sensitivity of at least 4.5 logs below the standardized baseline; 2) RQ-PCR negativity was confirmed on the next RQ-PCR sample (usually 3 months later); and 3) the date of confirmed CMR was the date of the first of two negative results with sensitivity >4.5 logs.\n- Number of Cross-over Participants With CMR (time frame: 24 months, 36 months, 48 months) The definition of CMR is undetectable BCR-ABL (fusion gene formed between bcr gene from chromosome 22 and abl gene from chromosome 9) where BCR-ABL ratio in % international scale (IS) ≤ 0.00001 by RQ-PCR where there was no detectable BCR-ABL and 1) the test had a sensitivity of at least 4.5 logs below the standardized baseline; 2) RQ-PCR negativity was confirmed on the next RQ-PCR sample (usually 3 months later); and 3) the date of confirmed CMR was the date of the first of two negative results with sensitivity >4.5 logs.\n- Progression Free Survival (PFS) (time frame: 48 months) PFS was defined as the time from the date of randomization to the date of the earliest documented progression-defining event as follows: transformation to blast crisis or accelerated phase disease, or death from any cause.\n- Event-free Survival (time frame: 48 months) Event-free survival was"
+    },
+    {
+     "id": "P30",
+     "sourceId": "S10",
+     "order": 6,
+     "text": "defined as the time from the date of randomization to the date of first occurrence of any of the following events on study treatment: loss of complete hematological response, confirmed loss of complete cytogenetic response (CCyR), confirmed loss of major molecular response (MMR), death from any cause during treatment, progression to the accelerated phase or blast crisis of chronic myelogenous leukemia (CML) per European Leukemia Network (ELN) criteria, whichever was earliest.\n- Overall Survival (time frame: 48 months) Overall survival was defined as the time from the date of randomization to the date of death due to any cause at any time during the study, including the follow-up period after discontinuation of treatment.\n\nEligibility: Inclusion Criteria:"
+    },
+    {
+     "id": "P31",
+     "sourceId": "S10",
+     "order": 7,
+     "text": "Diagnosis of chronic myeloid leukemia associated with BCR-ABL quantifiable by RQ-PCR Documented CCyR by bone marrow or BCR-ABL<1% IS in the past 12 months Persistent disease demonstrated by two PCR positive tests 3 months apart both during the past 6 months.\n\nTreatment with imatinib for at least 2 years with 400 mg or 600 mg and a stable dose No other current or planned anti-leukemia therapies\n\nExclusion Criteria:\n\nPatient has evidence of rising PCR (a confirmed >1 log increase in previous 6 months) Patient has received another investigational agent within last 6 months or tyrosine kinase inhibitors (TKIs) other than imatinib Prior allogeneic stem cell transplantation\n\nImpaired cardiac function including any one of the following:\n\nInability to monitor the QT interval on electrocardiogram (ECG) Long QT syndrome or a known family history of long QT syndrome."
+    }
+   ],
+   "foundBy": [
+    "search-1-04"
+   ],
+   "publicationDate": "2008-09-26",
+   "relevanceScore": 0.561461718394804
+  },
+  {
+   "id": "S11",
+   "url": "https://clinicaltrials.gov/study/NCT00124748",
+   "title": "Efficacy of 400 Mg Versus 800 Mg Imatinib in Chronic Myeloid Leukemia in Chronic Phase Patients - TOPS (Tyrosine Kinase Inhibitor Optimization and Selectivity)",
+   "links": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT00124748",
+     "source": "valyu/valyu-clinical-trials"
+    }
+   ],
+   "source": "valyu/valyu-clinical-trials",
+   "family": "trials",
+   "valyuId": "NCT00124748",
+   "metadata": {
+    "index_version": "20261211T150606Z",
+    "index_decided": true,
+    "match_type": "related",
+    "match_score": 0.88,
+    "data_processed_at": "2026-12-11T15:30:23Z",
+    "modification_note": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "card": {
+    "kind": "trial",
+    "nctId": "NCT00124748",
+    "acronym": "TOPS",
+    "phase": "PHASE3",
+    "overallStatus": "TERMINATED",
+    "enrollmentCount": 476,
+    "enrollmentType": "actual",
+    "startDate": "2005-06",
+    "completionDate": "2010-11",
+    "resultsFirstPosted": "2012-02-03",
+    "conditions": "Leukemia, Myeloid, Chronic Phase",
+    "interventions": [
+     {
+      "type": "DRUG",
+      "name": "Imatinib mesylate",
+      "description": "Imatinib is packaged in bottles as 100mg and 400mg tablets",
+      "armGroupLabels": "Imatinib 400 mg, imatinib 800 mg"
+     }
+    ],
+    "primaryOutcomes": [
+     {
+      "measure": "Percentage of Participants With Major Molecular Response (MMR) Rates at 12 Months",
+      "timeFrame": "12 months",
+      "description": "MMR is defined as Bcr-Abl (A fusion gene of the breakpoint cluster region \\[Bcr\\] gene and Abelson proto-oncogene \\[Abl\\] genes) transcript ratio ≤0.1% (≥ 3 log reduction of BCR-ABL transcripts from a standardized baseline), as detected by reverse transcriptase polymerase chain reaction \\[RT-PCR\\] (performed centrally)."
+     }
+    ],
+    "registryNote": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record.",
+    "incomplete": true
+   },
+   "passages": [
+    {
+     "id": "P32",
+     "sourceId": "S11",
+     "order": 0,
+     "text": "Title: A Randomized Open-label Study of 400 mg Versus 800 mg of Imatinib Mesylate in Patients With Newly Diagnosed, Previously Untreated Chronic Myeloid Leukemia in Chronic Phase (CML-CP) Using Molecular Endpoints.\n\nShort title: Efficacy of 400 Mg Versus 800 Mg Imatinib in Chronic Myeloid Leukemia in Chronic Phase Patients - TOPS (Tyrosine Kinase Inhibitor Optimization and Selectivity)\nAcronym: TOPS\nRegistry ID: NCT00124748\nStatus: TERMINATED\nPhase: PHASE3\nStudy type: INTERVENTIONAL\nDesign: RANDOMIZED, PARALLEL, NONE, TREATMENT\nEnrollment: 476 actual\nStart date: 2005-06\nCompletion date: 2010-11\nResults first posted: 2012-02-03\nConditions: Leukemia, Myeloid, Chronic Phase"
+    },
+    {
+     "id": "P33",
+     "sourceId": "S11",
+     "order": 1,
+     "text": "Summary: This study investigated the safety and efficacy of 400mg Versus 800mg imatinib in patients with newly diagnosed, previously untreated chronic myeloid leukemia in chronic phase (CML-CP) using molecular endpoints.\n\nInterventions:\n- DRUG Imatinib mesylate (arms: Imatinib 400 mg, imatinib 800 mg) Imatinib is packaged in bottles as 100mg and 400mg tablets\n\nPrimary outcomes:\n- Percentage of Participants With Major Molecular Response (MMR) Rates at 12 Months (time frame: 12 months) MMR is defined as Bcr-Abl (A fusion gene of the breakpoint cluster region [Bcr] gene and Abelson proto-oncogene [Abl] genes) transcript ratio ≤0.1% (≥ 3 log reduction of BCR-ABL transcripts from a standardized baseline), as detected by reverse transcriptase polymerase chain reaction [RT-PCR] (performed centrally).\n\nEligibility: Inclusion Criteria:"
+    },
+    {
+     "id": "P34",
+     "sourceId": "S11",
+     "order": 2,
+     "text": "* Patients within 6 months of diagnosis (date of initial diagnosis is the date of first cytogenetic analysis)\n* Diagnosis of chronic myelogenous leukemia (CML) in chronic phase with cytogenetic confirmation of Philadelphia chromosome of (9;22) translocations and presence of Breakpoint cluster region gene-abelson proto-oncogene (Bcr-Abl)\n* Documented chronic phase CML\n* Adequate end organ function as defined by:\n\n* total bilirubin < 1.5 x Upper Limit of Normal (ULN)\n* Serum glutamic oxaloacetic transaminase (SGOT) and serum glutamate pyruvate transaminase (SGPT) < 2.5 x ULN\n* creatinine < 1.5 x ULN\n\nExclusion Criteria:"
+    },
+    {
+     "id": "P35",
+     "sourceId": "S11",
+     "order": 3,
+     "text": "* Patients in late chronic phase, accelerated phase, or blastic phase are excluded\n* Patients who have received other investigational agents\n* Patients who received Gleevec/Glivec for any duration prior to study entry, with the exception of those patients successfully completing [CSTI571A2107 (NCT00428909)] study immediately prior to the participation in this study\n* Patient received any treatment for CML prior to study entry for longer than 2 weeks with the exception of hydroxyurea and/or anagrelide\n* Patients with another primary malignancy except if the other primary malignancy is neither currently clinically significant or requiring active intervention\n* Patients who are: (a) pregnant, (b) breast feeding, (c) of childbearing potential without a negative pregnancy test prior to baseline and (d) male or female of childbearing potential unwilling to use barrier contraceptive precautions throughout the trial (post-menopausal women must be amenorrheic for at least 12 months to be considered of non-childbearing potential)."
+    },
+    {
+     "id": "P36",
+     "sourceId": "S11",
+     "order": 4,
+     "text": "* Patient with a severe or uncontrolled medical condition (i.e., uncontrolled diabetes,chronic renal disease)\n* Patient previously received radiotherapy to ≥ 25% of the bone marrow\n* Patient had major surgery within 4 weeks prior to study entry, or who have not recovered from prior major surgery\n* Patients with an Eastern Cooperative Oncology Group (ECOG) Performance Status Score ≥ 3\n* Patients with International normalized ratio (INR) or partial thromboplastin time (PTT) > 1.5 x ULN, with the exception of patients on treatment with oral anticoagulants\n* Patients with known positivity for human immunodeficiency virus (HIV); baseline testing for HIV is not required\n* Patients with identified sibling donors where allogeneic bone marrow transplant is elected as first line treatment\n\nOther protocol-defined inclusion/exclusion criteria applied."
+    }
+   ],
+   "foundBy": [
+    "search-1-04"
+   ],
+   "publicationDate": "2005-07-28",
+   "relevanceScore": 0.561461718394804
+  },
+  {
+   "id": "S12",
+   "url": "https://altox.com.br/substances/imatinib-a089553b7c520/",
+   "title": "Imatinib | CAS 152459-95-5 | Altox",
+   "links": [
+    {
+     "url": "https://altox.com.br/substances/imatinib-a089553b7c520/",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://altox.com.br/substances/imatinib-a089553b7c520/",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "altox.com.br",
+    "pageDate": "2026-10-13",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P37",
+     "sourceId": "S12",
+     "order": 0,
+     "text": "[Database](https://altox.com.br/substance-database/) / [API & reference standards](https://altox.com.br/substances/)\n\nAPI & reference standards\n\n# Imatinib\n\nImatinib is listed in the API and reference-standard collection under CAS 152459-95-5. Its represented structure has formula C29H31N7O and a calculated molecular weight of 493.62 g/mol.\n\n## 2D chemical structure\n\n## Chemical identity"
+    },
+    {
+     "id": "P38",
+     "sourceId": "S12",
+     "order": 1,
+     "text": "Catalog nameImatinibCommon nameImatinibChemical name4-[(4-methylpiperazin-1-yl)methyl]-N-[4-methyl-3-[(4-pyridin-3-ylpyrimidin-2-yl)amino]phenyl]benzamideCAS152459-95-5SMILESCc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1InChIInChI=1S/C29H31N7O/c1-21-5-10-25(18-27(21)34-29-31-13-11-26(33-29)24-4-3-12-30-19-24)32-28(37)23-8-6-22(7-9-23)20-36-16-14-35(2)15-17-36/h3-13,18-19H,14-17,20H2,1-2H3,(H,32,37)(H,31,33,34)InChIKeyKTUFNOKKBVMGRW-UHFFFAOYSA-NAssociated APIImatinib | Imatinib Mesilate | Imatinib Mesilate; Imatinib | Imatinib; Imatinib Mesilate\n\nRecord ID: A089553b7c520\n\n## Computed properties"
+    },
+    {
+     "id": "P39",
+     "sourceId": "S12",
+     "order": 2,
+     "text": "**C29H31N7O**Molecular formula**493.615 g/mol**Molecular weight**493.259 Da**Monoisotopic exact mass**86.28 Å²**Topological polar surface area**4.5903**Calculated LogP (Wildman–Crippen)**146.8939 cm³/mol**Molar refractivity (Wildman–Crippen)**7 count**Hydrogen-bond acceptors**2 count**Hydrogen-bond donors\n\nDescriptors are calculated from the displayed SMILES. Calculated LogP is not a measured partition coefficient or a pH-specific LogD.\n\n## Molecular descriptor profile\n\n### Descriptor radar\n\n### Structural feature counts\n\n### Element composition\n\nRadar scale: 0–100 percentile within 25,771 distinct represented structures in this release, using the midpoint rank for ties. Larger values indicate a higher descriptor rank, not greater safety or toxicity. Element counts include hydrogen and combine isotopes under each element.\n\n**Radar values and percentile reference**"
+    },
+    {
+     "id": "P40",
+     "sourceId": "S12",
+     "order": 3,
+     "text": "DescriptorValuePercentileMolecular weight493.61584.42Calculated LogP (Wildman–Crippen)4.590385.66Topological polar surface area86.2862.61Hydrogen-bond acceptors783.12Hydrogen-bond donors264.87Rotatable bonds (strict)776.94\n\n## Complete molecular descriptors"
+    },
+    {
+     "id": "P41",
+     "sourceId": "S12",
+     "order": 4,
+     "text": "| Property | Calculated value | Unit / type |\n| --- | --- | --- |\n| Molecular formula | C29H31N7O | dimensionless |\n| Molecular weight | 493.615 | g/mol |\n| Monoisotopic exact mass | 493.259 | Da |\n| Topological polar surface area | 86.28 | Å² |\n| Calculated LogP (Wildman–Crippen) | 4.5903 | dimensionless |\n| Molar refractivity (Wildman–Crippen) | 146.8939 | cm³/mol |\n| Hydrogen-bond acceptors | 7 | count |\n| Hydrogen-bond donors | 2 | count |\n| Rotatable bonds (strict) | 7 | count |\n| Heavy atoms | 37 | count |\n| Heteroatoms | 8 | count |\n| Rings | 5 | count |\n| Aromatic rings | 4 | count |\n| Aliphatic rings | 1 | count |\n| Saturated rings | 1 | count |\n| Aromatic heterocycles | 2 | count |\n| Aliphatic heterocycles | 1 | count |\n| Saturated heterocycles | 1 | count |\n| Aromatic carbocycles | 2 | count |\n| Aliphatic carbocycles | 0 | count |\n| Fraction of sp³ carbon atoms | 0.2414 | fraction |\n| Formal charge | 0 | e |\n| Disconnected components | 1 | count |\n| Isotopically specified atoms | 0 | count |\n| Potential atom stereocenters | 0 | count |\n| Unspecified atom stereocenters | 0 | count |\n| Spiro atoms | 0 | count |\n| Bridgehead atoms | 0 | count |\n| Labute approximate surface area | 216.9562 | Å² |\n| Valence electrons | 188 | count |\n| Radical electrons | 0 | count |\n| Bertz complexity | 1,350.5563 | index |\n| Balaban J | 1.2353 | index |"
+    },
+    {
+     "id": "P42",
+     "sourceId": "S12",
+     "order": 5,
+     "text": "Ring categories overlap and should not be summed. No toxicity result, PDE, HBEL or acceptable intake is inferred from these descriptors.\n\n## Toxicological services and resources for Imatinib\n\n### PDE, HBEL and impurity assessment for Imatinib\n\nFor a substance-specific assessment, request a [PDE report for Imatinib](https://hub.altox.com.br/softwares/) or explore [HBEL derivation for Imatinib](https://altox.com.br/critical-effects-point-of-departure-hbel/)."
+    }
+   ],
+   "foundBy": [
+    "search-1-05"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2026-10-13",
+   "relevanceScore": 0.9430373708455806
+  },
+  {
+   "id": "S13",
+   "url": "https://altox.com.br/impurities/imatinib-d3-a18caf57a245e/",
+   "title": "Imatinib-D3 | CAS 1134803-18-1 | Altox",
+   "links": [
+    {
+     "url": "https://altox.com.br/impurities/imatinib-d3-a18caf57a245e/",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://altox.com.br/impurities/imatinib-d3-a18caf57a245e/",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "altox.com.br",
+    "pageDate": "2026-10-13",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P43",
+     "sourceId": "S13",
+     "order": 0,
+     "text": "[Database](https://altox.com.br/substance-database/) / [Pharmaceutical impurity](https://altox.com.br/impurities/)\n\nPharmaceutical impurity\n\n# Imatinib-D3\n\nImatinib-D3 is listed in the pharmaceutical impurity collection under CAS 1134803-18-1. Its represented structure has formula C29H31N7O and a calculated molecular weight of 496.63 g/mol.\n\n## 2D chemical structure\n\n## Chemical identity\n\nCatalog nameImatinib-D3Common nameImatinib-D3Chemical nameN-[4-methyl-3-[(4-pyridin-3-ylpyrimidin-2-yl)amino]phenyl]-4-[[4-(trideuteriomethyl)piperazin-1-yl]methyl]benzamideCAS1134803-18-1SMILES[2H]C([2H])([2H])N1CCN(Cc2ccc(C(=O)Nc3ccc(C)c(Nc4nccc(-c5cccnc5)n4)c3)cc2)CC1InChIInChI=1S/C29H31N7O/c1-21-5-10-25(18-27(21)34-29-31-13-11-26(33-29)24-4-3-12-30-19-24)32-28(37)23-8-6-22(7-9-23)20-36-16-14-35(2)15-17-36/h3-13,18-19H,14-17,20H2,1-2H3,(H,32,37)(H,31,33,34)/i2D3InChIKeyKTUFNOKKBVMGRW-BMSJAHLVSA-N"
+    },
+    {
+     "id": "P44",
+     "sourceId": "S13",
+     "order": 1,
+     "text": "Record ID: A18caf57a245e\n\n## Computed properties\n\n**C29H31N7O**Molecular formula**496.6333 g/mol**Molecular weight**496.2778 Da**Monoisotopic exact mass**86.28 Å²**Topological polar surface area**4.5903**Calculated LogP (Wildman–Crippen)**146.8939 cm³/mol**Molar refractivity (Wildman–Crippen)**7 count**Hydrogen-bond acceptors**2 count**Hydrogen-bond donors\n\nDescriptors are calculated from the displayed SMILES. Calculated LogP is not a measured partition coefficient or a pH-specific LogD. The structure contains 3 isotopically specified atoms.\n\n## Molecular descriptor profile\n\n### Descriptor radar\n\n### Structural feature counts\n\n### Element composition\n\nRadar scale: 0–100 percentile within 25,771 distinct represented structures in this release, using the midpoint rank for ties. Larger values indicate a higher descriptor rank, not greater safety or toxicity."
+    },
+    {
+     "id": "P45",
+     "sourceId": "S13",
+     "order": 2,
+     "text": "Element counts include hydrogen and combine isotopes under each element.\n\n**Radar values and percentile reference**\n\nDescriptorValuePercentileMolecular weight496.633384.79Calculated LogP (Wildman–Crippen)4.590385.66Topological polar surface area86.2862.61Hydrogen-bond acceptors783.12Hydrogen-bond donors264.87Rotatable bonds (strict)776.94\n\n## Complete molecular descriptors"
+    },
+    {
+     "id": "P46",
+     "sourceId": "S13",
+     "order": 3,
+     "text": "| Property | Calculated value | Unit / type |\n| --- | --- | --- |\n| Molecular formula | C29H31N7O | dimensionless |\n| Molecular weight | 496.6333 | g/mol |\n| Monoisotopic exact mass | 496.2778 | Da |\n| Topological polar surface area | 86.28 | Å² |\n| Calculated LogP (Wildman–Crippen) | 4.5903 | dimensionless |\n| Molar refractivity (Wildman–Crippen) | 146.8939 | cm³/mol |\n| Hydrogen-bond acceptors | 7 | count |\n| Hydrogen-bond donors | 2 | count |\n| Rotatable bonds (strict) | 7 | count |\n| Heavy atoms | 37 | count |\n| Heteroatoms | 8 | count |\n| Rings | 5 | count |\n| Aromatic rings | 4 | count |\n| Aliphatic rings | 1 | count |\n| Saturated rings | 1 | count |\n| Aromatic heterocycles | 2 | count |\n| Aliphatic heterocycles | 1 | count |\n| Saturated heterocycles | 1 | count |\n| Aromatic carbocycles | 2 | count |\n| Aliphatic carbocycles | 0 | count |\n| Fraction of sp³ carbon atoms | 0.2414 | fraction |\n| Formal charge | 0 | e |\n| Disconnected components | 1 | count |\n| Isotopically specified atoms | 3 | count |\n| Potential atom stereocenters | 0 | count |\n| Unspecified atom stereocenters | 0 | count |\n| Spiro atoms | 0 | count |\n| Bridgehead atoms | 0 | count |\n| Labute approximate surface area | 221.1712 | Å² |\n| Valence electrons | 188 | count |\n| Radical electrons | 0 | count |\n| Bertz complexity | 1,454.9473 | index |\n| Balaban J | 1.1974 | index |"
+    },
+    {
+     "id": "P47",
+     "sourceId": "S13",
+     "order": 4,
+     "text": "Ring categories overlap and should not be summed. No toxicity result, PDE, HBEL or acceptable intake is inferred from these descriptors.\n\n## Toxicological services and resources for Imatinib-D3\n\n### Qualification and safety assessment of Imatinib-D3\n\nExplore [toxicological qualification of Imatinib-D3](https://hub-api.altox.com.br/public/data/soft_info/toxlens/Flyer%20-%20EMA's%20New%20Requirements%20for%20NMI%20Are%20Here%20%E2%80%94%20Meet%20ToxLens%20report."
+    }
+   ],
+   "foundBy": [
+    "search-1-05"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2026-10-13",
+   "relevanceScore": 0.8924623556512494
+  },
+  {
+   "id": "S14",
+   "url": "https://www.nutrabiotechchem.com/product/imatinib-cas-152459-95-5/",
+   "title": "Imatinib free base CAS 152459-95-5 Powder | NutraBiotech",
+   "links": [
+    {
+     "url": "https://www.nutrabiotechchem.com/product/imatinib-cas-152459-95-5/",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://www.nutrabiotechchem.com/product/imatinib-cas-152459-95-5/",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "nutrabiotechchem.com",
+    "pageDate": "2026-12-01",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P48",
+     "sourceId": "S14",
+     "order": 0,
+     "text": "[![Nutrabiotech Imatinib 99% Powder 1G, 99% high purity Imatinib powder, selective tyrosine kinase inhibitor, BCR-ABL pathway regulator, cell proliferation inhibition research raw material](https://nutrabiotechchem.com/wp-content/uploads/2021/05/imatinib-600x600.jpg)](https://nutrabiotechchem.com/wp-content/uploads/2021/05/imatinib.jpg)\n\n# Imatinib STI‑571 CAS 152459‑95‑5 High‑Purity Powder First‑Generation BCR‑ABL Tyrosine Kinase Inhibitor Oncological Biochemical Reagent\n\nHigh‑purity Imatinib powder CAS 152459‑95‑5, also well‑known as STI‑571 and CGP‑57148B, is a classic first‑generation ATP‑competitive tyrosine kinase‑inhibitor small‑molecule compound. This off‑white crystalline reagent potently suppresses BCR‑ABL fusion‑kinase, c‑Kit and PDGFR‑α/β receptor‑kinase activity, blocks Ras‑MAPK and PI3K‑AKT tumour‑survival signalling pathways and induces cancer‑cell apoptosis."
+    },
+    {
+     "id": "P49",
+     "sourceId": "S14",
+     "order": 1,
+     "text": "It is widely used for laboratory‑scale research on chronic myeloid leukemia (CML), gastrointestinal stromal tumour(GIST), mast‑cell disorder, hypereosinophilic‑syndrome and targeted‑anti‑cancer drug‑screening projects. Every‑batch completes strict HPLC purity inspection, bulk‑order service and customizable‑packaging are available for global oncology‑pharmacology research‑oriented purchasers."
+    },
+    {
+     "id": "P50",
+     "sourceId": "S14",
+     "order": 2,
+     "text": "Category: [Research Chemical](https://nutrabiotechchem.com/product-category/research-chemical/) Tags: [CAS 152459‑95‑5](https://nutrabiotechchem.com/product-tag/cas-152459-95-5/), [CGP‑57148B](https://nutrabiotechchem.com/product-tag/cgp-57148b/), [Gleevec](https://nutrabiotechchem.com/product-tag/gleevec/), [Imatinib](https://nutrabiotechchem.com/product-tag/imatinib/), [Imatinib pharmaceutical intermediate](https://nutrabiotechchem.com/product-tag/imatinib-pharmaceutical-intermediate/), [Imatinib powder](https://nutrabiotechchem.com/product-tag/imatinib-powder/), [Imatinib raw‑material](https://nutrabiotechchem.com/product-tag/imatinib-raw-material/), [STI‑571](https://nutrabiotechchem.com/product-tag/sti-571/), [STI571](https://nutrabiotechchem.com/product-tag/sti571/)\n\n- [Description](#tab-description)"
+    },
+    {
+     "id": "P51",
+     "sourceId": "S14",
+     "order": 3,
+     "text": "Imatinib Free Base (CAS 152459-95-5) BCR-ABL Tyrosine Kinase Inhibitor | STI571, c-KIT & PDGFR Inhibitor =98% HPLC white to off-white powder. Reference compound for CML, GIST, TKI resistance and T315I gatekeeper mutation research. Research-grade supply with COA, 1g to 1KG.\">\n\n# Imatinib Free Base CAS 152459-95-5 BCR-ABL, c-KIT & PDGFR Tyrosine Kinase Inhibitor\n\nImatinib (STI571; the mesylate salt is marketed as Gleevec / Glivec) is the first rationally designed targeted cancer therapy and the compound that defined the modern kinase-inhibitor era. This 2-phenylaminopyrimidine binds the ATP pocket of BCR-ABL only in its inactive DFG-out conformation, and also potently inhibits c-KIT (CD117) and PDGFR-α/β — the molecular basis of its activity in Philadelphia-chromosome-positive leukaemia and in KIT-driven gastrointestinal stromal tumours."
+    },
+    {
+     "id": "P52",
+     "sourceId": "S14",
+     "order": 4,
+     "text": "BCR-ABL Inhibitor c-KIT / CD117 PDGFRA / PDGFRB ATP-Competitive DFG-Out Binder First-in-Class TKI CML & GIST Research [Request a Quote](https://nutrabiotechchem.com/contact/) [Technical Specs](#specs) 493.60MW (C29H31N7O) 3 TargetsBCR-ABL / c-KIT / PDGFR ≥98%Purity (HPLC)\n\n### Molecular Information\n\n**Name:** Imatinib (free base)\n\n**CAS:** 152459-95-5\n\n**Formula:** C29H31N7O\n\n**MW:** 493.60 g/mol\n\n**Purity:** ≥98% (HPLC)\n\n**SMILES:** Cc1ccc(cc1Nc1nccc   (n1)c1cccnc1)NC(=O)   c1ccc(cc1)CN1CCN(C)CC1\n\n**InChIKey:** KTUFNOKKBVMGRW   -UHFFFAOYSA-N\n\n**MP:** 208-210°C (dec.)\n\n**Appearance:** White to off-white powder\n\n**Solubility:** DMSO; methanol;   water (pH-dependent)\n\n**Synonyms:** STI571 / CGP 57148\n\n**Storage:** -20°C, sealed, desiccated\n\n🧪CAS Number152459-95-5 ⚖️Molecular Weight493."
+    }
+   ],
+   "foundBy": [
+    "search-1-05"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2026-12-01",
+   "relevanceScore": 0.8542937165597405
+  },
+  {
+   "id": "S15",
+   "url": "https://www.caymanchem.com/pdfs/13139.pdf",
+   "title": "Imatinib (mesylate) *Item No. 13139*CAS Registry No.: 220127-57-1Formal Name: 4-[(4-methyl-1-piperazinyl)methyl]- N-[4-methyl-3-[[4-(3-pyridinyl)-2- pyrimidinyl]amino]phenyl]-benzamide, monomethanesulfonate Synonyms: CGP57148B, STI-571 MF: C29H31N7O • CH4SO3 FW: 589.7 Purity: ≥98% UV/Vis.: λmax: 238, 271 nm Supplied as: A crystalline solid Storage: -20°C Stability: ≥4 years *Information represents the product specifications. Batch specific analytical results are provided on each certificate of analysis.*Laboratory Procedures",
+   "links": [
+    {
+     "url": "https://www.caymanchem.com/pdfs/13139.pdf",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://www.caymanchem.com/pdfs/13139.pdf",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "caymanchem.com",
+    "pageDate": "2022-09-29",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P53",
+     "sourceId": "S15",
+     "order": 0,
+     "text": "CAYMAN CHEMICAL 1180 EAST ELLSWORTH RD ANN ARBOR, MI 48108 · USA PHONE: [800] 364-9897 [734] 971-3335 FAX: [734] 971-3640\nCUSTSERV@CAYMANCHEM.COM WWW.CAYMANCHEM.COM\nWARNING THIS PRODUCT IS FOR RESEARCH ONLY - NOT FOR HUMAN OR VETERINARY DIAGNOSTIC OR THERAPEUTIC USE.\n\nSAFETY DATA This material should be considered hazardous until further information becomes available. Do not ingest, inhale, get in eyes, on skin, or on clothing. Wash thoroughly after *handling. Before use, the user must review the complete Safety Data Sheet, which has been sent via email to your institution.*\nWARRANTY AND LIMITATION OF REMEDY Buyer agrees to purchase the material subject to Cayman’s Terms and Conditions. Complete Terms and Conditions including Warranty and Limitation of Liability information can be found on our website.\n\nCopyright Cayman Chemical Company, 09/29/2022\n## Imatinib (mesylate) *Item No."
+    },
+    {
+     "id": "P54",
+     "sourceId": "S15",
+     "order": 1,
+     "text": "13139*CAS Registry No.: 220127-57-1Formal Name: 4-[(4-methyl-1-piperazinyl)methyl]- N-[4-methyl-3-[[4-(3-pyridinyl)-2- pyrimidinyl]amino]phenyl]-benzamide, monomethanesulfonate Synonyms: CGP57148B, STI-571 MF: C29H31N7O • CH4SO3 FW: 589.7 Purity: ≥98% UV/Vis.: λmax: 238, 271 nm Supplied as: A crystalline solid Storage: -20°C Stability: ≥4 years *Information represents the product specifications. Batch specific analytical results are provided on each certificate of analysis.*Laboratory Procedures\nImatinib mesylate is supplied as a crystalline solid. A stock solution may be made by dissolving the imatinib mesylate in an organic solvent purged with an inert gas. Imatinib mesylate is soluble in organic solvents such as ethanol, DMSO, and dimethyl formamide. The solubility of imatinib mesylate in these solvents is approximately 0.2, 14, and 10 mg/ml, respectively."
+    },
+    {
+     "id": "P55",
+     "sourceId": "S15",
+     "order": 2,
+     "text": "Further dilutions of the stock solution into aqueous buffers or isotonic saline should be made prior to performing biological experiments. Ensure that the residual amount of organic solvent is insignificant, since organic solvents may have physiological effects at low concentrations. Organic solvent-free aqueous solutions of imatinib mesylate can be prepared by directly dissolving the crystalline compound in aqueous buffers. The solubility of imatinib mesylate in PBS, pH 7.2, is approximately 2 mg/ml. We do not recommend storing the aqueous solution for more than one day."
+    },
+    {
+     "id": "P56",
+     "sourceId": "S15",
+     "order": 3,
+     "text": "Description\nImatinib is an inhibitor of the receptor tyrosine kinases c-Abl, Bcr-Abl, PDGFR, and c-Kit.1 It inhibits ligand-stimulated autophosphorylation of PDGFR and c-Kit (IC50s = ~0.3 and ~0.1 μM, respectively).1,2 Imatinib inhibits the proliferation of Bcr-Abl-dependent R10(–) cells (IC50s = ~35-40 nM) and HMC-1 cells expressing constitutively active c-Kit in a concentration-dependent manner.1,3 It prolongs survival in a mouse model of chronic myeloid leukemia when administered at a dose of 100 mg/kg twice per day.4 Imatinib (25 and 50 µM) also inhibits the replication of Middle East respiratory syndrome coronavirus (MERS-CoV) and severe acute respiratory syndrome CoV (SARS-CoV) in Vero E6 cells.4 It reduces viral titers in Vero cells infected with infectious bronchitis virus (IBV), a coronavirus, when used at a concentration of *10 µM via inhibition of IBV surface glycoprotein protein-induced syncytia formation and virus-cell fusion.5* Formulations containing imatinib have been used in the treatment of various cancers."
+    },
+    {
+     "id": "P57",
+     "sourceId": "S15",
+     "order": 4,
+     "text": "References\n*1. Heinrich, M.C., Griffith, D.J., Druker, B.J., et al. Blood 96(3), 925-932 (2000).2. Buchdunger, E., Zimmermann, J., Mett, H., et al. Cancer Res. 56(1), 100-104 (1996).3. Wisniewski, D., Lambek, C.L., Liu, C., et al. Cancer Res. 62(15), 4244-4255 (2002).4. Wolff, N.C., Veach, D.R., Tong, W.P., et al. Blood 105(10), 3995-4003 (2005).4. Coleman, C.M., Sisk, J.M., Mingo, R.M., et al. J. Virol. 90(19), 8924-8933 (2016).5. Sisk, J.M., Frieman, M.B., and Machamer, C.E. J. Gen. Virol. 99(5), 619-630 (2018).*\nN\nN\nO\nH\nN\nH\nN\nN\nN N\n• CH3SO3H\n# PRODUCT INFORMATION"
+    }
+   ],
+   "foundBy": [
+    "search-1-05"
+   ],
+   "sourceType": "pdf",
+   "publicationDate": "2022-09-29",
+   "relevanceScore": 0.8033208376195352
+  },
+  {
+   "id": "S16",
+   "url": "https://clinicaltrials.gov/study/NCT00006475",
+   "title": "N/A: STI571 in Treating Patients With Chronic Myelogenous Leukemia in Blast Crisis",
+   "links": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT00006475",
+     "source": "valyu/valyu-clinical-trials"
+    }
+   ],
+   "source": "valyu/valyu-clinical-trials",
+   "family": "trials",
+   "valyuId": "NCT00006475",
+   "metadata": {
+    "index_version": "20261211T150606Z",
+    "index_decided": true,
+    "match_type": "exact",
+    "match_score": 0.67,
+    "data_processed_at": "2026-12-11T15:30:23Z",
+    "modification_note": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "card": {
+    "kind": "trial",
+    "nctId": "NCT00006475",
+    "acronym": "N/A",
+    "phase": "PHASE2",
+    "overallStatus": "COMPLETED",
+    "startDate": "2000-09",
+    "completionDate": "2002-12",
+    "resultsFirstPosted": "N/A",
+    "conditions": "Leukemia",
+    "interventions": [
+     {
+      "type": "DRUG",
+      "name": "imatinib mesylate",
+      "description": "N/A"
+     }
+    ],
+    "leadSponsor": "Novartis",
+    "registryNote": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "passages": [
+    {
+     "id": "P58",
+     "sourceId": "S16",
+     "order": 0,
+     "text": "Title: An Open-Label Study to Determine the Efficacy and Safety of STI571 in Patients With Chronic Myeloid Leukemia in Blast Crisis\nShort title: STI571 in Treating Patients With Chronic Myelogenous Leukemia in Blast Crisis\nAcronym: N/A\nRegistry ID: NCT00006475\nStatus: COMPLETED\nPhase: PHASE2\nStudy type: INTERVENTIONAL\nDesign: N/A, N/A, N/A, TREATMENT\nEnrollment: N/A n/a\nStart date: 2000-09\nCompletion date: 2002-12\nResults first posted: N/A\nConditions: Leukemia\n\nSummary: RATIONALE: STI571 may interfere with the growth of cancer cells and may be an effective treatment for leukemia.\n\nPURPOSE: Phase II trial to study the effectiveness of STI571 in treating patients who have chronic myelogenous leukemia in blast crisis.\n\nDescription: OBJECTIVES: I. Determine the safety profile of STI571 in patients with chronic myelogenous leukemia in blast crisis. II."
+    },
+    {
+     "id": "P59",
+     "sourceId": "S16",
+     "order": 1,
+     "text": "Provide expanded access of this treatment to these patients. III. Determine the rate of hematological response and duration of response in patients treated with this regimen. IV. Determine the improvements in symptomatic parameters in patients treated with this regimen. V. Determine the cytogenetic response in patients treated with this regimen. VI. Determine the overall survival in patients treated with this regimen.\n\nOUTLINE: This is an expanded-access, multicenter study. Patients receive oral STI571 daily. Treatment continues for 1 year in the absence of disease progression or unacceptable toxicity. Patients who are considered to have benefited may continue treatment beyond 1 year.\n\nPROJECTED ACCRUAL: Not determined\n\nInterventions:\n- DRUG imatinib mesylate N/A"
+    },
+    {
+     "id": "P60",
+     "sourceId": "S16",
+     "order": 2,
+     "text": "Eligibility: DISEASE CHARACTERISTICS: Diagnosis of chronic myelogenous leukemia (CML) in blast crisis, defined by at least one of the following: 30% blasts in peripheral blood and/or bone marrow Flow cytometry criteria Extramedullary disease other than spleen, lymph node, and/or liver involvement Newly diagnosed CML in blast crisis OR CML in blast crisis with prior therapy for accelerated or blastic phases Philadelphia (Ph) chromosome positive OR Ph chromosome negative and Bcr/Abl positive"
+    },
+    {
+     "id": "P61",
+     "sourceId": "S16",
+     "order": 3,
+     "text": "PATIENT CHARACTERISTICS: Age: 18 and over Performance status: ECOG 0-2 Life expectancy: Not specified Hematopoietic: See Disease Characteristics Hepatic: SGOT and SGPT no greater than 3 times upper limit of normal (ULN) (no greater than 5 times ULN if liver involvement) Bilirubin no greater than 3 times ULN Renal: Creatinine no greater than 2 times ULN Cardiovascular: No grade 3 or 4 cardiac disease Other: Not pregnant or nursing Negative pregnancy test Fertile patients must use effective barrier contraception during and for at least 2 weeks after study for women and for at least 3 months after study for men No history of noncompliance with medical regimens No serious concurrent medical condition"
+    },
+    {
+     "id": "P62",
+     "sourceId": "S16",
+     "order": 4,
+     "text": "PRIOR CONCURRENT THERAPY: Biologic therapy: At least 48 hours since prior interferon alfa At least 6 weeks since prior hematopoietic stem cell transplantation No concurrent anticancer biologic therapy Chemotherapy: At least 6 weeks since prior busulfan At least 24 hours since prior hydroxyurea At least 2 weeks since prior homoharringtonine At least 1 week since prior low-dose cytarabine (less than 30 mg/m2 every 12-24 hours daily) At least 2 weeks since prior moderate-dose cytarabine (100-200 mg/m2 for 5-7 days) At least 4 weeks since prior high-dose cytarabine (1-3 g/m2 every 12-24 hours for 6-12 doses) At least 3 weeks since prior anthracyclines, mitoxantrone, or etoposide No concurrent anticancer chemotherapy Endocrine therapy: Not specified Radiotherapy: Not specified Surgery: Not specified Other: At least 4 weeks since other prior investigational agents No other concurrent anticancer investigational agents\n\nLead sponsor: Novartis"
+    }
+   ],
+   "foundBy": [
+    "search-1-08"
+   ],
+   "publicationDate": "2004-04-26",
+   "relevanceScore": 0.97
+  },
+  {
+   "id": "S17",
+   "url": "https://clinicaltrials.gov/study/NCT00171158",
+   "title": "An Extension Study of the Safety and Anti-leukemic Effects of Imatinib Mesylate in Participants With Philadelphia Chromosome-positive Chronic Myeloid Leukemia in Blast Crisis",
+   "links": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT00171158",
+     "source": "valyu/valyu-clinical-trials"
+    }
+   ],
+   "source": "valyu/valyu-clinical-trials",
+   "family": "trials",
+   "valyuId": "NCT00171158",
+   "metadata": {
+    "index_version": "20261211T150606Z",
+    "index_decided": true,
+    "match_type": "related",
+    "match_score": 0.95,
+    "data_processed_at": "2026-12-11T15:30:23Z",
+    "modification_note": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "card": {
+    "kind": "trial",
+    "nctId": "NCT00171158",
+    "phase": "PHASE2",
+    "overallStatus": "COMPLETED",
+    "enrollmentCount": 260,
+    "enrollmentType": "actual",
+    "startDate": "1999-07-26",
+    "completionDate": "2013-04",
+    "resultsFirstPosted": "2021-06-25",
+    "conditions": "Philadelphia Chromosome Positive CML",
+    "interventions": [
+     {
+      "type": "DRUG",
+      "name": "imatinib mesylate",
+      "description": "N/A",
+      "armGroupLabels": "Imatinib Mesylate (STI571)"
+     }
+    ],
+    "primaryOutcomes": [
+     {
+      "measure": "Overall Survival",
+      "timeFrame": "From first dose until death of the patient, up to 14 years.",
+      "description": "Overall survival was defined as the number of events of death, expressed as a percentage, from the start of treatment to death, due to any reason."
+     },
+     {
+      "measure": "Overall Survival (by Month)",
+      "timeFrame": "From first dose until death of the patient, up to 14 years.",
+      "description": "Overall survival was defined as the time between start of treatment and death due to any reason. Overall survival for the participants was calculated by Kaplan-Meier estimates per month. The time was censored at the date of last contact for participants who discontinued treatment and were in survival follow-up."
+     }
+    ],
+    "leadSponsor": "Novartis Pharmaceuticals",
+    "registryNote": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "passages": [
+    {
+     "id": "P63",
+     "sourceId": "S17",
+     "order": 0,
+     "text": "Title: An Extension to a Phase II Open-label Study to Determine the Safety and Anti-leukemic Effects of STI571 in Patients With Philadelphia Chromosome-positive Chronic Myeloid Leukemia in Myeloid Blast Crisis\nShort title: An Extension Study of the Safety and Anti-leukemic Effects of Imatinib Mesylate in Participants With Philadelphia Chromosome-positive Chronic Myeloid Leukemia in Blast Crisis\nRegistry ID: NCT00171158\nStatus: COMPLETED\nPhase: PHASE2\nStudy type: INTERVENTIONAL\nDesign: NA, SINGLE_GROUP, NONE, TREATMENT\nEnrollment: 260 actual\nStart date: 1999-07-26\nCompletion date: 2013-04\nResults first posted: 2021-06-25\nConditions: Philadelphia Chromosome Positive CML\n\nSummary: This extension II study allowed for further follow-up of the disease under treatment with imatinib mesylate and allow the participants to continue to receive imatinib mesylate."
+    },
+    {
+     "id": "P64",
+     "sourceId": "S17",
+     "order": 1,
+     "text": "Interventions:\n- DRUG imatinib mesylate (arms: Imatinib Mesylate (STI571)) N/A\n\nPrimary outcomes:\n- Overall Survival (time frame: From first dose until death of the patient, up to 14 years.) Overall survival was defined as the number of events of death, expressed as a percentage, from the start of treatment to death, due to any reason.\n- Overall Survival (by Month) (time frame: From first dose until death of the patient, up to 14 years.) Overall survival was defined as the time between start of treatment and death due to any reason. Overall survival for the participants was calculated by Kaplan-Meier estimates per month. The time was censored at the date of last contact for participants who discontinued treatment and were in survival follow-up.\n\nEligibility: Inclusion Criteria:\n\n1."
+    },
+    {
+     "id": "P65",
+     "sourceId": "S17",
+     "order": 2,
+     "text": "Participants with Philadelphia chromosome positive chronic myelogenous leukemia (CML) in myeloid blast crisis (including both newly diagnosed and the participants who received prior therapy for accelerated or blastic phases), defined as either:\n\n1. ≥ 30% blast in peripheral blood and /or bone marrow\n2. by flow cytometry criteria\n\n2. To be categorized as \"newly diagnosed\", participants with CML in blast crisis were not to have received specific therapy for CML accelerated or blast phases, with the exception of interferon-alpha or hydroxyurea."
+    },
+    {
+     "id": "P66",
+     "sourceId": "S17",
+     "order": 3,
+     "text": "3. serum glutamic-oxaloacetic transaminase (SGOT) and serum glutamic-pyruvic transaminase (SGPT) not more than 3 times the upper limit of the normal range (ULN) (or not more than 5 times the ULN if clinically suspected leukemic involvement of the liver), serum creatinine concentration not more than 2 times the ULN, and total serum bilirubin level not more than 3 times the ULN at the laboratory where the analyses were performed.\n\n4. A negative pregnancy test in participants of childbearing potential.\n\nExclusion Criteria:\n\n1. Participants with an eastern cooperative oncology group (ECOG) performance status score ≥ 3.\n\n2."
+    },
+    {
+     "id": "P67",
+     "sourceId": "S17",
+     "order": 4,
+     "text": "Participants previously treated for blast crisis were not to have received any of the following with respect to Day 1 of the study: busulfan within six weeks, interferon-alpha within 48-hours, hydroxyurea within 24-hours, homoharringtonine within 14 days, low-dose, moderate dose or high dose cytosine arabinoside within 7, 14 and 28 days respectively, anthracyclines, mitoxantrone, or etoposide within 21 days.\n\n3. Participants receiving any hematopoietic stem cell transplantation within six weeks of Day 1.\n\n4. Participants receiving any other investigational agents within 28 days of Day 1.\n\n5. Participants with Grade 3/4 cardiac disease or any other serious concurrent medical conditions.\n\nOther protocol-defined inclusion/exclusion criteria may apply.\n\nLead sponsor: Novartis Pharmaceuticals"
+    }
+   ],
+   "foundBy": [
+    "search-1-08"
+   ],
+   "publicationDate": "2005-09-15",
+   "relevanceScore": 0.9367295840188796
+  },
+  {
+   "id": "S18",
+   "url": "https://clinicaltrials.gov/study/NCT00594555",
+   "title": "N/A: A Study Evaluating the Effects of CLAG With Gleevec in Refractory or Relapsed Acute Myeloid Leukemia",
+   "links": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT00594555",
+     "source": "valyu/valyu-clinical-trials"
+    }
+   ],
+   "source": "valyu/valyu-clinical-trials",
+   "family": "trials",
+   "valyuId": "NCT00594555",
+   "metadata": {
+    "index_version": "20261211T150606Z",
+    "index_decided": true,
+    "match_type": "related",
+    "match_score": 0.8,
+    "data_processed_at": "2026-12-11T15:30:23Z",
+    "modification_note": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "card": {
+    "kind": "trial",
+    "nctId": "NCT00594555",
+    "acronym": "N/A",
+    "phase": "PHASE2",
+    "overallStatus": "WITHDRAWN",
+    "enrollmentCount": 20,
+    "enrollmentType": "estimated",
+    "startDate": "2007-11",
+    "completionDate": "2008-11",
+    "resultsFirstPosted": "N/A",
+    "conditions": "Chronic Myeloid Leukemia, Blast Crisis, Acute Myeloid Leukemia",
+    "interventions": [
+     {
+      "type": "DRUG",
+      "name": "Imatinib Mesylate",
+      "description": "Imatinib Mesylate: 400mg po BID every day. Imatinib Mesylate will be administered Day 2 to Day 15",
+      "armGroupLabels": "Single Arm - treatment period"
+     },
+     {
+      "type": "DRUG",
+      "name": "CLAG",
+      "description": "Cladribine: 5mg/m2 administered through a 2 hour intravenous infusion daily for 5 consecutive days starting on Day 2\n\nCytarabine: 2gm/m2 administered through a 4 hour intravenous infusion starting 2 hours after the ignition of Cladribine for 5 days starting on Day 2\n\nG-CSF: 300mcg sc for 6 days starting at 24 hours (Day 1) before the first dose of Cladribine; administration starting on Day 1 for 6 days",
+      "armGroupLabels": "Single Arm - treatment period"
+     }
+    ],
+    "primaryOutcomes": [
+     {
+      "measure": "Establishing the overall response rate and the safety of combining imatinib mesylate with CLAG regimen",
+      "timeFrame": "The amount of time it takes to enroll 20 pts. About 1 year",
+      "description": "N/A"
+     }
+    ],
+    "leadSponsor": "University of Cincinnati",
+    "registryNote": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "passages": [
+    {
+     "id": "P68",
+     "sourceId": "S18",
+     "order": 0,
+     "text": "Title: A Phase II Study of CLAG Regimen in Combination With Imatinib Mesylate (Gleevec) in Refractory or Relapsed Acute Myeloid Leukemia\nShort title: A Study Evaluating the Effects of CLAG With Gleevec in Refractory or Relapsed Acute Myeloid Leukemia\nAcronym: N/A\nRegistry ID: NCT00594555\nStatus: WITHDRAWN\nPhase: PHASE2\nStudy type: INTERVENTIONAL\nDesign: NON_RANDOMIZED, SINGLE_GROUP, NONE, TREATMENT\nEnrollment: 20 estimated\nStart date: 2007-11\nCompletion date: 2008-11\nResults first posted: N/A\nConditions: Chronic Myeloid Leukemia, Blast Crisis, Acute Myeloid Leukemia\n\nSummary: The purpose of this study is to evaluate the safety of combined chemotherapy treatment (CLAG regimen) with Imatinib Mesylate (Gleevec) in patients with AML."
+    },
+    {
+     "id": "P69",
+     "sourceId": "S18",
+     "order": 1,
+     "text": "Description: In relapsed or resistant acute myeloid leukemia (type of blood cancer where immature blood cells are increased, blocking normal blood cells production) no standard therapy exits. Response rates are similar for different chemotherapy treatments. Allogenic stem cell transplant remains the only curative option\n\nThe purpose of this study is to evaluate the safety of combined chemotherapy treatment (CLAG regimen) with Imatinib Mesylate (Gleevec). The CLAG regimen is a combination of the chemotherapy drugs cladribine and cytarabine, as well as, neupogen which increases the white blood counts.\n\nImatinib Mesylate is believed to work by interfering with the abnormal protein by blocking it from telling the body to keep making more and more abnormal white blood cells."
+    },
+    {
+     "id": "P70",
+     "sourceId": "S18",
+     "order": 2,
+     "text": "Imatinib Mesylate is approved by the FDA for the treatment of chronic myeloid leukemia (CML) and some types of acute lymphoblastic leukemia (ALL). Its use in combination with CLAG regimen is considered experimental for the treatment of Acute Myeloid Leukemia / CML blast crisis\n\nThe goal of the study is to find out what effects (good and bad) Imatinib Mesylate (Gleevec)combined with chemotherapy (CLAG regimen) on acute myeloid leukemia.\n\nInterventions:\n- DRUG Imatinib Mesylate (arms: Single Arm - treatment period) Imatinib Mesylate: 400mg po BID every day. Imatinib Mesylate will be administered Day 2 to Day 15\n- DRUG CLAG (arms: Single Arm - treatment period) Cladribine: 5mg/m2 administered through a 2 hour intravenous infusion daily for 5 consecutive days starting on Day 2"
+    },
+    {
+     "id": "P71",
+     "sourceId": "S18",
+     "order": 3,
+     "text": "Cytarabine: 2gm/m2 administered through a 4 hour intravenous infusion starting 2 hours after the ignition of Cladribine for 5 days starting on Day 2\n\nG-CSF: 300mcg sc for 6 days starting at 24 hours (Day 1) before the first dose of Cladribine; administration starting on Day 1 for 6 days\n\nPrimary outcomes:\n- Establishing the overall response rate and the safety of combining imatinib mesylate with CLAG regimen (time frame: The amount of time it takes to enroll 20 pts. About 1 year) N/A\n\nSecondary outcomes:\n- The sample size is calculated based on two stage Phase II clinical design. Ten patients will be accrued during stage 1 and 10 during stage 2). (time frame: 1 year) N/A\n\nEligibility: Inclusion Criteria\n\n* Men and Women of all ethnic groups whose age is ≥ 18 years old."
+    },
+    {
+     "id": "P72",
+     "sourceId": "S18",
+     "order": 4,
+     "text": "* Diagnosis of AML or CML blast crisis, according to WHO criteria, except acute promyelocytic leukemia AML-M3 FAB subgroup.\n\n* Refractory or Relapsed AML.\n\n* Refractory AML is defined as failure to achieve CR after 2 cycles of induction chemotherapy or persistent (>40%) bone marrow blasts after one cycle of chemotherapy induction.\n\n* Relapsed AML is defined as any evidence of disease recurrence after achieving CR. Early relapse is defined as that occurring within 12 months and late relapse is defines as that occurring after 12 months.\n\n* ECOG performance status of 0 or 1.\n\n* Patients must sign a written informed consent.\n\n* Females of childbearing potential must not be pregnant or actively nursing a child. They must have a negative pregnancy test 7 days before initiation of study drug administration."
+    },
+    {
+     "id": "P73",
+     "sourceId": "S18",
+     "order": 5,
+     "text": "* Postmenopausal women must be amenorrheic for at least 12 months to be considered of non-childbearing potential.\n\n* Male and females of reproductive potential must agree to employ an effective barrier method of birth control throughout the duration of the trial and for 3 months following study medication discontinuation.\n\nExclusion Criteria\n\n* Abnormal Kidney Functions: creatinine ≥2.5mg/dL; if creatinine is between 2.0-2.5, patient should have GFR measured and the dose of Cytarabine may be adjusted accordingly.\n\n* Abnormal Liver Functions: Bilirubin .2mg/dL, transaminases (AST/ALT) more that 2.5 times the institutional upper limits of normal (IULN)\n* Systemic active infection, unless controlled on active therapy."
+    },
+    {
+     "id": "P74",
+     "sourceId": "S18",
+     "order": 6,
+     "text": "* Patients with Grade III/IV cardiac problems as defined by the New York Heart Association Criteria ( i.e., congestive heart failure, myocardial infarction within 6 months of the study), EF 30%.\n\n* Patient has known chronic liver disease (i.e., chronic active hepatitis and cirrhosis).\n\n* Patient has known diagnosis of human immunodeficiency virus (HIV) infection.\n\n* History of other curatively untreated malignancy, except non-melanotic skin cancers.\n\n* Patients that have received investigational agents within 1 month of study entry.\n\n* History of allergic reaction attributed to compounds of similar chemical or biologic composition to Gleevec or any component of the CLAG regimen.\n\nLead sponsor: University of Cincinnati"
+    }
+   ],
+   "foundBy": [
+    "search-1-08"
+   ],
+   "publicationDate": "2008-01-15",
+   "relevanceScore": 0.7520614098730695
+  },
+  {
+   "id": "S19",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/11986204",
+   "title": "Imatinib induces hematologic and cytogenetic responses in patients with chronic myelogenous leukemia in myeloid blast crisis: results of a phase II study.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/11986204",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "0bae74ad-c3fe-57b9-a9ce-ae2804ac7ce3:11986204:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Charles L Sawyers",
+     "Andreas Hochhaus",
+     "Eric Feldman",
+     "John M Goldman",
+     "Carole B Miller",
+     "Oliver G Ottmann",
+     "Charles A Schiffer",
+     "Moshe Talpaz",
+     "Francois Guilhot",
+     "Michael W N Deininger",
+     "Thomas Fischer",
+     "Steve G O'Brien",
+     "Richard M Stone",
+     "Carlo B Gambacorti-Passerini",
+     "Nigel H Russell",
+     "Jose J Reiffers",
+     "Thomas C Shea",
+     "Bernard Chapuis",
+     "Steven Coutre",
+     "Sante Tura",
+     "Enrica Morra",
+     "Richard A Larson",
+     "Alan Saven",
+     "Christian Peschel",
+     "Alois Gratwohl",
+     "Franco Mandelli",
+     "Monique Ben-Am",
+     "Insa Gathmann",
+     "Renaud Capdeville",
+     "Ronald L Paquette",
+     "Brian J Druker"
+    ],
+    "citation": "Charles L Sawyers et al. (2002). Imatinib induces hematologic and cytogenetic responses in patients with chronic myelogenous leukemia in myeloid blast crisis: results of a phase II study.https://doi.org/10.1182/blood.v99.10.3530",
+    "publicationDate": "2002-05-15",
+    "doi": "10.1182/blood.v99.10.3530",
+    "pmid": "11986204",
+    "citationCount": 1153
+   },
+   "passages": [
+    {
+     "id": "P75",
+     "sourceId": "S19",
+     "order": 0,
+     "text": "Blast crisis is the most advanced stage of chronic myelogenous leukemia (CML) and is highly refractory to therapy. CML is caused by expression of the chimeric BCR-ABL tyrosine kinase oncogene, the product of the t(9;22) Philadelphia translocation. Imatinib (Glivec, formerly STI571) is a rationally developed, orally administered inhibitor of the Bcr-Abl tyrosine kinase. A total of 260 patients with CML were enrolled in a phase II trial, of whom 229 had a confirmed diagnosis of CML in blast crisis. Patients were treated with imatinib in daily oral doses of 400 mg or 600 mg. Imatinib induced hematologic responses in 52% of patients and sustained hematologic responses lasting at least 4 weeks in 31% of patients, including complete hematologic responses in 8%. For patients with a sustained response, the estimated median response duration was 10 months."
+    },
+    {
+     "id": "P76",
+     "sourceId": "S19",
+     "order": 1,
+     "text": "Imatinib induced major cytogenetic responses in 16% of patients, with 7% of the responses being complete. Median survival time was 6.9 months. Nonhematologic adverse reactions were frequent but generally mild or moderate. Episodes of severe cytopenia were also frequent and were attributable to the underlying condition and treatment with imatinib. Drug-related adverse events led to discontinuation of therapy in 5% of patients, most often because of cytopenia, skin disorders, or gastrointestinal reactions. These results demonstrate that imatinib has substantial activity and a favorable safety profile when used as a single agent in patients with CML in blast crisis. Additional clinical studies are warranted to explore the efficacy and feasibility of imatinib used in combination with other antileukemic drugs."
+    }
+   ],
+   "foundBy": [
+    "search-1-09"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2002-05-15",
+   "authors": [
+    "Charles L Sawyers",
+    "Andreas Hochhaus",
+    "Eric Feldman",
+    "John M Goldman",
+    "Carole B Miller",
+    "Oliver G Ottmann",
+    "Charles A Schiffer",
+    "Moshe Talpaz",
+    "Francois Guilhot",
+    "Michael W N Deininger",
+    "Thomas Fischer",
+    "Steve G O'Brien",
+    "Richard M Stone",
+    "Carlo B Gambacorti-Passerini",
+    "Nigel H Russell",
+    "Jose J Reiffers",
+    "Thomas C Shea",
+    "Bernard Chapuis",
+    "Steven Coutre",
+    "Sante Tura",
+    "Enrica Morra",
+    "Richard A Larson",
+    "Alan Saven",
+    "Christian Peschel",
+    "Alois Gratwohl",
+    "Franco Mandelli",
+    "Monique Ben-Am",
+    "Insa Gathmann",
+    "Renaud Capdeville",
+    "Ronald L Paquette",
+    "Brian J Druker"
+   ],
+   "doi": "10.1182/blood.v99.10.3530",
+   "citation": "Charles L Sawyers et al. (2002). Imatinib induces hematologic and cytogenetic responses in patients with chronic myelogenous leukemia in myeloid blast crisis: results of a phase II study.https://doi.org/10.1182/blood.v99.10.3530",
+   "citationCount": 1153,
+   "abstract": "Title: Imatinib induces hematologic and cytogenetic responses in patients with chronic myelogenous leukemia in myeloid blast crisis: results of a phase II study.\n\nAuthors: Charles L Sawyers, Andreas Hochhaus, Eric Feldman, John M Goldman, Carole B Miller, Oliver G Ottmann, Charles A Schiffer, Moshe Talpaz, Francois Guilhot, Michael W N Deininger, Thomas Fischer, Steve G O'Brien, Richard M Stone, Carlo B Gambacorti-Passerini, Nigel H Russell, Jose J Reiffers, Thomas C Shea, Bernard Chapuis, Steven Coutre, Sante Tura, Enrica Morra, Richard A Larson, Alan Saven, Christian Peschel, Alois Gratwohl, Franco Mandelli, Monique Ben-Am, Insa Gathmann, Renaud Capdeville, Ronald L Paquette, Brian J Druker\n\nBlast crisis is the most advanced stage of chronic myelogenous leukemia (CML) and is highly refractory to therapy. CML is caused by expression of the chimeric BCR-ABL tyrosine kinase oncogene, the product of the t(9;22) Philadelphia translocation. Imatinib (Glivec, formerly STI571) is a rationally developed, orally administered inhibitor of the Bcr-Abl tyrosine kinase. A total of 260 patients with CML were enrolled in a phase II trial, of whom 229 had a confirmed diagnosis of CML in blast crisis. Patients were treated with imatinib in daily oral doses of 400 mg or 600 mg. Imatinib induced hematologic responses in 52% of patients and sustained hematologic responses lasting at least 4 weeks in 31% of patients, including complete hematologic responses in 8%. For patients with a sustained response, the estimated median response duration was 10 months. Imatinib induced major cytogenetic responses in 16% of patients, with 7% of the responses being complete. Median survival time was 6.9 months. Nonhematologic adverse reactions were frequent but generally mild or moderate. Episodes of severe cytopenia were also frequent and were attributable to the underlying condition and treatment with imatinib. Drug-related adverse events led to discontinuation of therapy in 5% of patients, most often because of cytopenia, skin disorders, or gastrointestinal reactions. These results demonstrate that imatinib has substantial activity and a favorable safety profile when used as a single agent in patients with CML in blast crisis. Additional clinical studies are warranted to explore the efficacy and feasibility of imatinib used in combination with other antileukemic drugs.",
+   "relevanceScore": 0.97
+  },
+  {
+   "id": "S20",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/12200353",
+   "title": "A phase 2 study of imatinib in patients with relapsed or refractory Philadelphia chromosome-positive acute lymphoid leukemias.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/12200353",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "fe3efa28-9338-539c-8942-5ac8369cb5e3:12200353:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Oliver G Ottmann",
+     "Brian J Druker",
+     "Charles L Sawyers",
+     "John M Goldman",
+     "Jose Reiffers",
+     "Richard T Silver",
+     "Sante Tura",
+     "Thomas Fischer",
+     "Michael W Deininger",
+     "Charles A Schiffer",
+     "Michele Baccarani",
+     "Alois Gratwohl",
+     "Andreas Hochhaus",
+     "Dieter Hoelzer",
+     "Sofia Fernandes-Reese",
+     "Insa Gathmann",
+     "Renaud Capdeville",
+     "Stephen G O'Brien"
+    ],
+    "citation": "Oliver G Ottmann et al. (2002). A phase 2 study of imatinib in patients with relapsed or refractory Philadelphia chromosome-positive acute lymphoid leukemias.https://doi.org/10.1182/blood-2001-12-0181",
+    "publicationDate": "2002-09-15",
+    "doi": "10.1182/blood-2001-12-0181",
+    "pmid": "12200353",
+    "citationCount": 554
+   },
+   "passages": [
+    {
+     "id": "P77",
+     "sourceId": "S20",
+     "order": 0,
+     "text": "The translocation (9;22) gives rise to the p190(Bcr-Abl) and p210(Bcr-Abl) tyrosine kinase proteins, considered sufficient for leukemic transformation. Philadelphia-positive (Ph(+)) acute leukemia patients failing to respond to initial induction therapy have a poor prognosis with few effective treatment options. Imatinib is an orally administered, potent inhibitor of the Bcr-Abl tyrosine kinase. We conducted a clinical trial in 56 patients with relapsed or refractory Ph(+) acute lymphoblastic leukemia (ALL; 48 patients) or chronic myelogenous leukemia in lymphoid blast crisis (LyBC; 8 patients). Imatinib was given once daily at 400 mg or 600 mg. Imatinib induced complete hematologic responses (CHRs) and complete marrow responses (marrow-CRs) in 29% of ALL patients (CHR, 19%; marrow-CR, 10%), which were sustained for at least 4 weeks in 6% of patients."
+    },
+    {
+     "id": "P78",
+     "sourceId": "S20",
+     "order": 1,
+     "text": "Median estimated time to progression and overall survival for ALL patients were 2.2 and 4.9 months, respectively. CHRs were reported for 3 (38%) of the patients with LyBC (one sustained CHR). Grade 3 or 4 treatment-related nonhematologic toxicity was reported for 9% of patients; none of the patients discontinued therapy because of nonhematologic adverse reactions. Grade 4 neutropenia and thrombocytopenia occurred in 54% and 27% of patients, respectively. Imatinib therapy resulted in a clinically relevant hematologic response rate in relapsed or refractory Ph(+) acute lymphoid leukemia patients, but development of resistance and subsequent disease progression were rapid. Further studies are warranted to test the effects of imatinib in combination with other agents and to define the mechanisms of resistance to imatinib."
+    }
+   ],
+   "foundBy": [
+    "search-1-09"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2002-09-15",
+   "authors": [
+    "Oliver G Ottmann",
+    "Brian J Druker",
+    "Charles L Sawyers",
+    "John M Goldman",
+    "Jose Reiffers",
+    "Richard T Silver",
+    "Sante Tura",
+    "Thomas Fischer",
+    "Michael W Deininger",
+    "Charles A Schiffer",
+    "Michele Baccarani",
+    "Alois Gratwohl",
+    "Andreas Hochhaus",
+    "Dieter Hoelzer",
+    "Sofia Fernandes-Reese",
+    "Insa Gathmann",
+    "Renaud Capdeville",
+    "Stephen G O'Brien"
+   ],
+   "doi": "10.1182/blood-2001-12-0181",
+   "citation": "Oliver G Ottmann et al. (2002). A phase 2 study of imatinib in patients with relapsed or refractory Philadelphia chromosome-positive acute lymphoid leukemias.https://doi.org/10.1182/blood-2001-12-0181",
+   "citationCount": 554,
+   "abstract": "Title: A phase 2 study of imatinib in patients with relapsed or refractory Philadelphia chromosome-positive acute lymphoid leukemias.\n\nAuthors: Oliver G Ottmann, Brian J Druker, Charles L Sawyers, John M Goldman, Jose Reiffers, Richard T Silver, Sante Tura, Thomas Fischer, Michael W Deininger, Charles A Schiffer, Michele Baccarani, Alois Gratwohl, Andreas Hochhaus, Dieter Hoelzer, Sofia Fernandes-Reese, Insa Gathmann, Renaud Capdeville, Stephen G O'Brien\n\nThe translocation (9;22) gives rise to the p190(Bcr-Abl) and p210(Bcr-Abl) tyrosine kinase proteins, considered sufficient for leukemic transformation. Philadelphia-positive (Ph(+)) acute leukemia patients failing to respond to initial induction therapy have a poor prognosis with few effective treatment options. Imatinib is an orally administered, potent inhibitor of the Bcr-Abl tyrosine kinase. We conducted a clinical trial in 56 patients with relapsed or refractory Ph(+) acute lymphoblastic leukemia (ALL; 48 patients) or chronic myelogenous leukemia in lymphoid blast crisis (LyBC; 8 patients). Imatinib was given once daily at 400 mg or 600 mg. Imatinib induced complete hematologic responses (CHRs) and complete marrow responses (marrow-CRs) in 29% of ALL patients (CHR, 19%; marrow-CR, 10%), which were sustained for at least 4 weeks in 6% of patients. Median estimated time to progression and overall survival for ALL patients were 2.2 and 4.9 months, respectively. CHRs were reported for 3 (38%) of the patients with LyBC (one sustained CHR). Grade 3 or 4 treatment-related nonhematologic toxicity was reported for 9% of patients; none of the patients discontinued therapy because of nonhematologic adverse reactions. Grade 4 neutropenia and thrombocytopenia occurred in 54% and 27% of patients, respectively. Imatinib therapy resulted in a clinically relevant hematologic response rate in relapsed or refractory Ph(+) acute lymphoid leukemia patients, but development of resistance and subsequent disease progression were rapid. Further studies are warranted to test the effects of imatinib in combination with other agents and to define the mechanisms of resistance to imatinib.",
+   "relevanceScore": 0.9262265430382602
+  },
+  {
+   "id": "S21",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16689455",
+   "title": "[Tyrosine kinase inhibitors for the treatment of CML].",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16689455",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "467a8e5b-68df-583f-b008-674a3c54a2d3:16689455:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "D Heim"
+    ],
+    "citation": "D Heim (2006). [Tyrosine kinase inhibitors for the treatment of CML].https://doi.org/10.1024/0040-5930.63.4.249",
+    "publicationDate": "2006-04-01",
+    "doi": "10.1024/0040-5930.63.4.249",
+    "pmid": "16689455",
+    "citationCount": 2
+   },
+   "passages": [
+    {
+     "id": "P79",
+     "sourceId": "S21",
+     "order": 0,
+     "text": "Chronic myelogenous leukemia is characterized by the Philadelphia-chromosome, a shortened chromosome 22 which is the result of a reciprocal translocation between chromosome 9 and 22. The fusion gene is called BCR-ABL. After transcription and translation the constitutively activated p210 BCR-ABL oncoprotein is formed. This leads to uncontrolled activation of the ABL tyrosin kinase. Deregulated cellular proliferation and diminished apoptosis of BCR-ABL transformed cells is the result. Expression of the BCR-ABL oncoprotein is sufficient and necessary for the development of a CML phenotype. Imatinib mesylate (Glivec) is a small molecule that binds to the ATP pocket of ABL and blocks downstream signalling events. Imatinib is very effective in the treatment of CML in all stages of the disease."
+    },
+    {
+     "id": "P80",
+     "sourceId": "S21",
+     "order": 1,
+     "text": "Patients with newly diagnosed chronic phase CML were randomized to imatinib or to interferon plus cytarabine in the IRIS trial. Imatinib showed significantly superior tolerability, hematologic and cytogenetic resposes and increased time to progression. In patients with advanced phase CML, imatinib is less effective and response duration is short. Median overall survival of blast crisis patients is 6.9 months only. Additional BCR-ABL independent chromosomal abnormalities are common in advanced phase CML and result in resistance to imatinib. BCR-ABL kinase-domaine mutations are frequently found in imatinib resistant patients and confer diminished sensitivity to imatinib. Second generation, more powerful ABL kinase inhibitors, which are effective against most of the known mutations are currently tested in clinical trials."
+    }
+   ],
+   "foundBy": [
+    "search-1-09"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2006-04-01",
+   "authors": [
+    "D Heim"
+   ],
+   "doi": "10.1024/0040-5930.63.4.249",
+   "citation": "D Heim (2006). [Tyrosine kinase inhibitors for the treatment of CML].https://doi.org/10.1024/0040-5930.63.4.249",
+   "citationCount": 2,
+   "abstract": "Title: [Tyrosine kinase inhibitors for the treatment of CML].\n\nAuthors: D Heim\n\nChronic myelogenous leukemia is characterized by the Philadelphia-chromosome, a shortened chromosome 22 which is the result of a reciprocal translocation between chromosome 9 and 22. The fusion gene is called BCR-ABL. After transcription and translation the constitutively activated p210 BCR-ABL oncoprotein is formed. This leads to uncontrolled activation of the ABL tyrosin kinase. Deregulated cellular proliferation and diminished apoptosis of BCR-ABL transformed cells is the result. Expression of the BCR-ABL oncoprotein is sufficient and necessary for the development of a CML phenotype. Imatinib mesylate (Glivec) is a small molecule that binds to the ATP pocket of ABL and blocks downstream signalling events. Imatinib is very effective in the treatment of CML in all stages of the disease. Patients with newly diagnosed chronic phase CML were randomized to imatinib or to interferon plus cytarabine in the IRIS trial. Imatinib showed significantly superior tolerability, hematologic and cytogenetic resposes and increased time to progression. In patients with advanced phase CML, imatinib is less effective and response duration is short. Median overall survival of blast crisis patients is 6.9 months only. Additional BCR-ABL independent chromosomal abnormalities are common in advanced phase CML and result in resistance to imatinib. BCR-ABL kinase-domaine mutations are frequently found in imatinib resistant patients and confer diminished sensitivity to imatinib. Second generation, more powerful ABL kinase inhibitors, which are effective against most of the known mutations are currently tested in clinical trials.",
+   "relevanceScore": 0.6938160774252522
+  },
+  {
+   "id": "S22",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16304379",
+   "title": "Pathobiology of lymphoid and myeloid blast crisis and management issues.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16304379",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "cbf57916-804f-5073-887d-97f45fd89d33:16304379:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Robert L Ilaria Jr"
+    ],
+    "citation": "Robert L Ilaria Jr (2005). Pathobiology of lymphoid and myeloid blast crisis and management issues.https://doi.org/10.1182/asheducation-2005.1.188",
+    "publicationDate": "2005-01-01",
+    "doi": "10.1182/asheducation-2005.1.188",
+    "pmid": "16304379",
+    "citationCount": 43
+   },
+   "passages": [
+    {
+     "id": "P81",
+     "sourceId": "S22",
+     "order": 0,
+     "text": "Despite recent improvements in the treatment of early-stage disease, the blastic phase of chronic myeloid leukemia (CML) remains a therapeutic challenge. For imatinib-naïve patients, imatinib provided encouraging hematologic and cytogenetic benefits; however, the vast majority of CML blast crisis cases today arise in patients already on imatinib-based therapy. Clonal evolution and duplication of the Philadelphia chromosome continue to be associated with blastic phase transformation, but recent studies have identified BCR/ABL kinase domain mutations in 30%-40% of blast crisis patients. This implies that BCR-ABL-targeted therapy might have influenced the molecular road map to blastic transformation. In this review, we will examine the effect of imatinib on primitive CML progenitors and how this might influence the pathophysiology of blast crisis."
+    },
+    {
+     "id": "P82",
+     "sourceId": "S22",
+     "order": 1,
+     "text": "A rational framework for deciding how best to integrate stem cell transplantation, traditional chemotherapy, imatinib, and other BCR-ABL kinase inhibitors in the care of blast crisis patients will also be discussed."
+    }
+   ],
+   "foundBy": [
+    "search-1-09"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2005-01-01",
+   "authors": [
+    "Robert L Ilaria Jr"
+   ],
+   "doi": "10.1182/asheducation-2005.1.188",
+   "citation": "Robert L Ilaria Jr (2005). Pathobiology of lymphoid and myeloid blast crisis and management issues.https://doi.org/10.1182/asheducation-2005.1.188",
+   "citationCount": 43,
+   "abstract": "Title: Pathobiology of lymphoid and myeloid blast crisis and management issues.\n\nAuthors: Robert L Ilaria Jr\n\nDespite recent improvements in the treatment of early-stage disease, the blastic phase of chronic myeloid leukemia (CML) remains a therapeutic challenge. For imatinib-naïve patients, imatinib provided encouraging hematologic and cytogenetic benefits; however, the vast majority of CML blast crisis cases today arise in patients already on imatinib-based therapy. Clonal evolution and duplication of the Philadelphia chromosome continue to be associated with blastic phase transformation, but recent studies have identified BCR/ABL kinase domain mutations in 30%-40% of blast crisis patients. This implies that BCR-ABL-targeted therapy might have influenced the molecular road map to blastic transformation. In this review, we will examine the effect of imatinib on primitive CML progenitors and how this might influence the pathophysiology of blast crisis. A rational framework for deciding how best to integrate stem cell transplantation, traditional chemotherapy, imatinib, and other BCR-ABL kinase inhibitors in the care of blast crisis patients will also be discussed.",
+   "relevanceScore": 0.6611820809824189
+  },
+  {
+   "id": "S23",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/12054102",
+   "title": "Imatinib. Novartis.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/12054102",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "1266a143-a438-597b-8786-86f67729850c:12054102:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Ian R Radford"
+    ],
+    "citation": "Ian R Radford (2002). Imatinib. Novartis.https://pubmed.ncbi.nlm.nih.gov/12054102",
+    "publicationDate": "2002-03-01",
+    "pmid": "12054102",
+    "citationCount": 16
+   },
+   "passages": [
+    {
+     "id": "P83",
+     "sourceId": "S23",
+     "order": 0,
+     "text": "Novartis has launched imatinib, an inhibitor of tyrosine kinases, including Bcr-Abl, for the treatment of chronic myeloid leukemia (CML). Imatinib selectively inhibits activation of target proteins involved in cellular proliferation. It also inhibits c-KIT tyrosine kinase activity and is equally effective against both wild-type and constitutively active enzyme. Close correlation between in vitro responses to IFNalpha and imatinib suggested that it may be an alternative to IFNalpha therapy for chronic-phase CML, and the compound has the advantage that it can be administered orally. Futhermore, Bcr-Abl-expressing cells treated with imatinib undergo apoptosis. Imatinib also has potential for the treatment of other cancers that express these kinases, including acute lymphocytic leukemia and certain solid tumors."
+    },
+    {
+     "id": "P84",
+     "sourceId": "S23",
+     "order": 1,
+     "text": "In February 2002, the FDA approved imatinib for the treatment of inoperable and/or metastatic malignant gastrointestinal stromal tumors (GIST); in September 2001, launch for the indication was expected in 2002. In November 2000, imatinib was granted Orphan Drug status in Japan for the target indication of Philadelphia chromosome-positive leukemia. By May 2001, imatinib had entered phase II trials for small cell lung cancer, prostate cancer and glioma. Imatinib has been launched in more than 35 countries, including the US, Brazil, Switzerland, Australia and the UK. By December 2001, the drug had also been launched in Japan. The drug is marketed as Gleevec (imatinib mesilate) in the US, and Glivec (imatinib) outside the US."
+    },
+    {
+     "id": "P85",
+     "sourceId": "S23",
+     "order": 2,
+     "text": "In August 2001, Deutsche Bank estimated sales of SFr 233 million in 2001, rising to SFr 850 million in 2005; while Bear Stearns & Co predicted sales of SFr 250 million in 2001, rising to SFr 800 million in 2005."
+    }
+   ],
+   "foundBy": [
+    "search-1-09"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2002-03-01",
+   "authors": [
+    "Ian R Radford"
+   ],
+   "citation": "Ian R Radford (2002). Imatinib. Novartis.https://pubmed.ncbi.nlm.nih.gov/12054102",
+   "citationCount": 16,
+   "abstract": "Title: Imatinib. Novartis.\n\nAuthors: Ian R Radford\n\nNovartis has launched imatinib, an inhibitor of tyrosine kinases, including Bcr-Abl, for the treatment of chronic myeloid leukemia (CML). Imatinib selectively inhibits activation of target proteins involved in cellular proliferation. It also inhibits c-KIT tyrosine kinase activity and is equally effective against both wild-type and constitutively active enzyme. Close correlation between in vitro responses to IFNalpha and imatinib suggested that it may be an alternative to IFNalpha therapy for chronic-phase CML, and the compound has the advantage that it can be administered orally. Futhermore, Bcr-Abl-expressing cells treated with imatinib undergo apoptosis. Imatinib also has potential for the treatment of other cancers that express these kinases, including acute lymphocytic leukemia and certain solid tumors. In February 2002, the FDA approved imatinib for the treatment of inoperable and/or metastatic malignant gastrointestinal stromal tumors (GIST); in September 2001, launch for the indication was expected in 2002. In November 2000, imatinib was granted Orphan Drug status in Japan for the target indication of Philadelphia chromosome-positive leukemia. By May 2001, imatinib had entered phase II trials for small cell lung cancer, prostate cancer and glioma. Imatinib has been launched in more than 35 countries, including the US, Brazil, Switzerland, Australia and the UK. By December 2001, the drug had also been launched in Japan. The drug is marketed as Gleevec (imatinib mesilate) in the US, and Glivec (imatinib) outside the US. In August 2001, Deutsche Bank estimated sales of SFr 233 million in 2001, rising to SFr 850 million in 2005; while Bear Stearns & Co predicted sales of SFr 250 million in 2001, rising to SFr 800 million in 2005.",
+   "relevanceScore": 0.6443334367387993
+  }
+ ],
+ "sentences": [
+  {
+   "text": "Imatinib is a small molecule with molecular formula C29H31N7O (free base, MW about 493.6, calculated XLogP 3.5 to 4.59), and the sources found show it inhibits BCR-ABL, ABL, KIT and PDGFR alpha and beta receptor tyrosine kinases.",
+   "passageIds": [
+    "P1",
+    "P19",
+    "P37",
+    "P7",
+    "P12",
+    "P56"
+   ],
+   "section": 0,
+   "paragraph": 0
+  },
+  {
+   "text": "Imatinib's free base has molecular weight 493.6 and a computed LogP of 3.5 (PubChem) or 4.59 (ChEMBL and a calculated descriptor set), with polar surface area 86.28 Å² and zero Rule-of-Five violations; these are computed values, not measured.",
+   "passageIds": [
+    "P1",
+    "P19",
+    "P39"
+   ],
+   "section": 0,
+   "paragraph": 1
+  },
+  {
+   "text": "Its targets are BCR-ABL, ABL, KIT and PDGFR, and a vendor description adds IC50 values (about 0.3 µM for PDGFR and 0.1 µM for KIT autophosphorylation) for the receptor tyrosine kinases.",
+   "passageIds": [
+    "P7",
+    "P12",
+    "P56"
+   ],
+   "section": 0,
+   "paragraph": 1
+  },
+  {
+   "text": "The sources found say nothing about imatinib's measured solubility-independent physicochemical data beyond vendor descriptions, and they give no measured partition coefficient.",
+   "passageIds": [
+    "P39",
+    "P55"
+   ],
+   "section": 0,
+   "paragraph": 1
+  },
+  {
+   "text": "The free base has formula C29H31N7O and molecular weight 493.6 in PubChem and 493.62 in ChEMBL; the mesylate salt (C30H35N7O4S, 589.7) is a separate PubChem record.",
+   "passageIds": [
+    "P1",
+    "P17",
+    "P19"
+   ],
+   "section": 2,
+   "paragraph": 0
+  },
+  {
+   "text": "ChEMBL reports 2 hydrogen-bond donors, 7 acceptors, 7 rotatable bonds, 4 aromatic rings and 37 heavy atoms, with zero Rule-of-Five violations.",
+   "passageIds": [
+    "P19"
+   ],
+   "section": 2,
+   "paragraph": 0
+  },
+  {
+   "text": "A vendor calculation reports Wildman–Crippen LogP 4.5903, topological polar surface area 86.28 Å² and fraction of sp³ carbon atoms 0.2414, and states that the LogP is not a measured partition coefficient.",
+   "passageIds": [
+    "P39",
+    "P41"
+   ],
+   "section": 2,
+   "paragraph": 0
+  },
+  {
+   "text": "The mesylate salt is a crystalline solid, soluble in DMSO at about 14 mg/ml and dimethyl formamide at about 10 mg/ml, and about 2 mg/ml in PBS at pH 7.2; the vendor advises against storing aqueous solutions for more than one day.",
+   "passageIds": [
+    "P54",
+    "P55"
+   ],
+   "section": 2,
+   "paragraph": 0
+  },
+  {
+   "text": "Imatinib inhibits the ABL tyrosine kinase and the BCR-ABL fusion kinase, which is constitutively activated in Philadelphia-positive chronic myeloid leukaemia.",
+   "passageIds": [
+    "P7",
+    "P79"
+   ],
+   "section": 2,
+   "paragraph": 1
+  },
+  {
+   "text": "It also inhibits KIT, the receptor for stem cell factor, and both PDGF receptors (PDGFRα and PDGFRβ), which differ in their affinity for PDGF isotypes.",
+   "passageIds": [
+    "P7",
+    "P8",
+    "P12"
+   ],
+   "section": 2,
+   "paragraph": 1
+  },
+  {
+   "text": "A 2002 review states that inhibition of c-kit explains its effect in gastrointestinal stromal tumours, and that the drug treats hypereosinophilic syndrome via a PDGFRA fusion protein.",
+   "passageIds": [
+    "P13"
+   ],
+   "section": 2,
+   "paragraph": 1
+  },
+  {
+   "text": "A vendor page with no primary citation lists imatinib as inhibiting coronavirus replication in vitro at 25 and 50 µM, a finding the sources found do not establish clinically.",
+   "passageIds": [
+    "P56"
+   ],
+   "section": 2,
+   "paragraph": 1
+  },
+  {
+   "text": "Every LogP and polar surface area value found is calculated: the vendor states its LogP is not a measured partition coefficient, and the PubChem XLogP and ChEMBL ALogP values (3.5 and 4.59) differ by method.",
+   "passageIds": [
+    "P1",
+    "P19",
+    "P39"
+   ],
+   "section": 4,
+   "paragraph": 0
+  },
+  {
+   "text": "No source reports measured pKa, measured LogD or aqueous solubility at a defined pH for the free base, so these remain unestablished.",
+   "passageIds": [
+    "P55"
+   ],
+   "section": 4,
+   "paragraph": 0
+  },
+  {
+   "text": "The sources do not give quantitative selectivity across the kinome, and the vendor listing that cites IC50 values is a commercial page, not a primary study.",
+   "passageIds": [
+    "P56",
+    "P51"
+   ],
+   "section": 4,
+   "paragraph": 1
+  }
+ ],
+ "headings": [
+  "",
+  "Key studies",
+  "The evidence",
+  "Safety",
+  "What the evidence does not establish"
+ ],
+ "from": "C:\\rescue\\solo lebvel\\fiels\\valyu\\app\\packages\\research\\experiments\\runs\\e10\\2026-12-12T01-51-58-Q8-A-r1",
+ "promptHashes": {
+  "planner": "36e402d38d3f",
+  "plannerStudies": "85191645b0ff",
+  "plannerStudyTitles": "a6ac7aa2d664",
+  "gap": "3584440018f1",
+  "studyTitles": "6c7e8a0a7470",
+  "writer": "f2c9cb961732"
+ }
+}

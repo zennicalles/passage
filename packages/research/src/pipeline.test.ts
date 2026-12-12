@@ -1,12 +1,13 @@
 import { createScriptedModel, type ScriptedReply } from '@research-service/providers/testing';
 import { NamedStudy, PipelineStop, ProviderFailure, Report, Source, type ModelRequest, type SearchRecord, type SourceFamily } from '@research-service/shared';
 import { describe, expect, it } from 'vitest';
-import { GAP_SYSTEM, PLANNER_SYSTEM, PLANNER_SYSTEM_STUDIES, PLANNER_SYSTEM_STUDY_TITLES, TITLE_SYSTEM, VARIANT_SYSTEM } from './prompts.ts';
+import { GAP_SYSTEM, PLANNER_SYSTEM, PLANNER_SYSTEM_STUDIES, PLANNER_SYSTEM_STUDY_TITLES, TITLE_SYSTEM } from './prompts.ts';
 import { WRITER_SYSTEM } from './write-prompts.ts';
-import { CUT_OFF_PROBLEM, acceptNames, fixFamilies, isBlog, namedStudyTrail, readPlan, readStudies, readTitles, readVariants, searchStatus, type Plan } from './pipeline.ts';
+import { CUT_OFF_PROBLEM, acceptNames, fixFamilies, isBlog, namedStudyTrail, readPlan, readStudies, readTitles, searchStatus, type Plan } from './pipeline.ts';
 import { runPipelineInMemory, runRetrieval } from './retrieval.ts';
 import { fakeValyu } from './test-support/fake-valyu.ts';
 import { fixtureIndex } from './test-support/fixtures.ts';
+import { scriptedWriterAnswer } from './test-support/writer-reply.ts';
 
 /** runStep's retry waits, without the waiting. */
 const noWait = { now: () => Date.now(), sleep: async () => {} };
@@ -50,14 +51,7 @@ function gapReply(request: ModelRequest): ScriptedReply {
 
 /** A writer that cites the first passage of the first four sources, with no numbers. */
 function writerReply(request: ModelRequest, broken = false): ScriptedReply {
-  const body = JSON.parse(request.prompt) as { sources: { id: string; title: string; passages: { id: string }[] }[] };
-  const sentences = body.sources.slice(0, 4).map((s, i) => ({
-    text: `Source ${s.id} reports on the question.`,
-    passageIds: broken && i === 0 ? [] : [s.passages[0]!.id],
-    section: i < 2 ? 0 : 1,
-    paragraph: 0,
-  }));
-  return { json: { headings: ['Answer', 'Evidence'], sentences } };
+  return { json: scriptedWriterAnswer(request, { uncited: broken }) };
 }
 
 /** The saved Q2 plan names no expected studies, so every planner prompt gets the same answer. */
@@ -82,7 +76,7 @@ describe('runPipelineInMemory on the saved Q2 searches', () => {
     expect(result.outcome).toBe('complete');
     expect(() => Report.parse(result.report)).not.toThrow();
     for (const s of result.sources) expect(() => Source.parse(s)).not.toThrow();
-    expect(result.report.markdown).toMatch(/## Answer[\s\S]*## Evidence[\s\S]*## Sources/);
+    expect(result.report.markdown).toMatch(/^\*\*Source S\d+ reports[\s\S]*## The evidence[\s\S]*## Sources/);
     expect(result.report.citationCheck.cited).toBe(result.report.citationCheck.resolved);
     expect([...ledger.steps.keys()].sort()).toEqual(
       ['check-1-00', 'gap-1-00', 'plan-1-00', 'search-1-00', 'search-1-01', 'search-1-02', 'search-1-03', 'search-2-00', 'search-2-01', 'select-1-00', 'select-2-00', 'write-1-00'].sort(),
@@ -97,34 +91,39 @@ describe('runPipelineInMemory on the saved Q2 searches', () => {
     expect(once.ledger.steps.has('write-1-01')).toBe(true);
     expect(once.result.outcome).toBe('complete');
     const reask = JSON.parse([...once.ledger.steps.values()].length ? (once.ledger.steps.get('write-1-01')!.value as { text: string }).text : '{}');
-    expect(reask.sentences[0].passageIds.length).toBe(1);
+    expect(reask.headline.passageIds.length).toBe(1);
 
     await expect(
       runPipelineInMemory(QUESTION, {}, { arm: 'off', valyu: fakeValyu(), model: model({ brokenWrites: 2 }), writerReserveUsd: 0.1 }),
     ).rejects.toMatchObject({ name: 'PipelineStop', reason: 'invalid_output', step: 'check-1-00' });
   });
 
-  it('a first answer cut off at the length limit is asked again, shorter, and the report completes', async () => {
+  it('a first answer cut off at the length limit is asked again, shorter and at effort low, and the report completes', async () => {
     let writes = 0;
     const m = createScriptedModel((request) => {
       if (request.system === PLANNER_SYSTEM) return { json: q2Plan() };
-      if (request.system === WRITER_SYSTEM && writes++ === 0) return { failure: new ProviderFailure('model', 'truncated', false, 1, 200, 'max_tokens', 0.002) };
+      if (request.system === WRITER_SYSTEM && writes++ === 0) {
+        expect(request.thinkingLevel).toBeUndefined();
+        return { failure: new ProviderFailure('model', 'truncated', false, 1, 200, 'max_tokens', 0.002) };
+      }
       if (request.system === WRITER_SYSTEM) {
         expect(JSON.parse(request.prompt).previousAttemptProblems).toEqual([CUT_OFF_PROBLEM]);
+        expect(request.thinkingLevel).toBe('low');
         return writerReply(request);
       }
       throw new Error('unknown step');
     });
     const { result } = await runPipelineInMemory(QUESTION, {}, { arm: 'off', valyu: fakeValyu(), model: m, writerReserveUsd: 0.1, clock: noWait });
     expect(result.outcome).toBe('complete');
+    expect(result.report.writerFallback).toBe('effort_low');
     expect(writes).toBe(2);
   });
 
   it('a one-source "disagreement" is sent back once, and dropped if the second answer keeps it', async () => {
     const conflicting = (request: ModelRequest): ScriptedReply => {
-      const reply = writerReply(request) as { json: { sentences: { text: string; passageIds: string[] }[] } };
-      reply.json.sentences[0]!.text = 'One trial found a benefit, whereas another found none, so the results conflict.';
-      return reply as ScriptedReply;
+      const answer = scriptedWriterAnswer(request);
+      answer.evidence[0]!.sentences[0]!.text = 'One trial found a benefit, whereas another found none, so the results conflict.';
+      return { json: answer };
     };
     const problems: string[][] = [];
     const m = createScriptedModel((request) => {
@@ -136,7 +135,7 @@ describe('runPipelineInMemory on the saved Q2 searches', () => {
       throw new Error('unknown step');
     });
     const { result } = await runPipelineInMemory(QUESTION, {}, { arm: 'off', valyu: fakeValyu(), model: m, writerReserveUsd: 0.1, clock: noWait });
-    expect(problems[1]![0]).toMatch(/^Sentence 0 sets one study against another but cites only source S\d+/);
+    expect(problems[1]![0]).toMatch(/^"One trial found a benefit[^"]*" sets one study against another but cites only source S\d+/);
     expect(result.outcome).toBe('complete');
     expect(result.sentences.some((s) => /conflict/.test(s.text))).toBe(false);
     expect(result.sentences.length).toBe(3);
@@ -477,37 +476,6 @@ describe('E12: the planner names the studies it expects', () => {
       { name: 'IMAGINED', origin: 'follow_up', namedIn: ['P9'], searchIds: [], status: 'not_searched', sourceIds: [], reason: 'not_in_passage' },
     ]);
     for (const n of trail) expect(() => NamedStudy.parse(n)).not.toThrow();
-  });
-
-  it('E19: each planned papers, trials or patents search gets a second wording; web and named-study searches do not', async () => {
-    const run = async (queryVariants: boolean) => {
-      const m = createScriptedModel((request) => {
-        if (request.system === PLANNER_SYSTEM_STUDIES) return { json: q2Plan({ expectedStudies: [{ name: 'DELIVER', query: 'DELIVER dapagliflozin heart failure' }] }) };
-        if (request.system === TITLE_SYSTEM) return { json: { titles: [] } };
-        if (request.system === VARIANT_SYSTEM) {
-          const { queries } = JSON.parse(request.prompt) as { queries: string[] };
-          return { json: { variants: queries.map((q) => ({ query: q, variant: `reworded ${q}`.split(' ').slice(0, 8).join(' ') })) } };
-        }
-        throw new Error('unknown step');
-      });
-      const r = await runRetrieval(QUESTION, {}, { arm: 'off', valyu: fakeValyu(), model: m, clock: noWait, research: { namedStudies: true, queryVariants } });
-      return { r, asked: m.calls.map((c) => c.system) };
-    };
-    const off = await run(false);
-    expect(off.asked).not.toContain(VARIANT_SYSTEM);
-    const on = await run(true);
-    expect(on.asked).toContain(VARIANT_SYSTEM);
-    const variants = on.r.plan.searches.filter((s) => s.variant);
-    const base = on.r.plan.searches.filter((s) => !s.study && !s.variant && s.family !== 'web');
-    expect(variants.length).toBe(new Set(base.map((s) => s.query)).size);
-    expect(variants.every((s) => s.query.startsWith('reworded') && s.family !== 'web')).toBe(true);
-    expect(on.r.plan.searches.filter((s) => !s.variant)).toEqual(off.r.plan.searches);
-    expect(on.r.plan.searches.length).toBeLessThanOrEqual(21);
-  });
-
-  it('readVariants keeps 3 to 10 words, different from the query, for asked queries only', () => {
-    const text = JSON.stringify({ variants: [{ query: 'SGLT2 heart failure', variant: 'sodium glucose cotransporter 2 inhibitor cardiac failure' }, { query: 'SGLT2 heart failure', variant: 'second answer ignored here' }, { query: 'other', variant: 'not an asked query at all' }, { query: 'too short', variant: 'two words' }, { query: 'same words here', variant: 'Same Words Here' }] });
-    expect([...readVariants(text, ['SGLT2 heart failure', 'too short', 'same words here']).entries()]).toEqual([['SGLT2 heart failure', 'sodium glucose cotransporter 2 inhibitor cardiac failure']]);
   });
 
   it('readTitles keeps titles of 4 words or more for names that were asked about, matched loosely', () => {

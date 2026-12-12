@@ -1,0 +1,7 @@
+
+tasks 20 | steps 365 | paid steps 317, with receipts 317 | attempts with no receipt (killed or lost) 0
+receipts: Valyu $0.97650 | Anthropic $0.24382 | other $0.00000 | Valyu tx ids 224 (unique)
+reserved/charged valyu: p50 1.0x  p90 3.0x  min 1.00x  max 5.0x  (n=222)
+reserved/charged anthropic: p50 3.0x  p90 8.2x  min 1.19x  max 16.6x  (n=77)
+
+no problems

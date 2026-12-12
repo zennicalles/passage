@@ -1,0 +1,1817 @@
+{
+ "outcome": "complete",
+ "report": {
+  "markdown": "**In SELECT, semaglutide 2.4 mg weekly reduced major adverse cardiovascular events by 20% (HR 0.80, 95% CI 0.72 to 0.90) in adults with overweight or obesity and established cardiovascular disease but no diabetes; the sources found do not show this benefit in people with obesity who lack established cardiovascular disease [P54](https://pubmed.ncbi.nlm.nih.gov/37952131), [P55](https://pubmed.ncbi.nlm.nih.gov/37952131), [P56](https://pubmed.ncbi.nlm.nih.gov/37952131), [P2](https://pubmed.ncbi.nlm.nih.gov/38066700), [P40](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b).**\n\nIn that population the composite event occurred in 6.5% on semaglutide versus 8.0% on placebo over a mean follow-up of 39.8 months, a benefit the trial's sponsor, Novo Nordisk, funded [P55](https://pubmed.ncbi.nlm.nih.gov/37952131), [P56](https://pubmed.ncbi.nlm.nih.gov/37952131), [P2](https://pubmed.ncbi.nlm.nih.gov/38066700), [P4](https://pubmed.ncbi.nlm.nih.gov/38066700). The eligible group was people with prior myocardial infarction, stroke or symptomatic peripheral arterial disease, so the sources do not establish benefit in people with obesity alone [P19](https://clinicaltrials.gov/study/NCT03574597), [P78](https://pubmed.ncbi.nlm.nih.gov/36502289). The main limits are a single pivotal trial, a mean follow-up under four years, and a Japanese subgroup estimate that is exploratory and wide [P8](https://pubmed.ncbi.nlm.nih.gov/43072760), [P7](https://pubmed.ncbi.nlm.nih.gov/43072760), [P55](https://pubmed.ncbi.nlm.nih.gov/37952131).\n\n## Key studies\n\n| Study | Design and population | Intervention or comparison | Primary result | Key secondary result |\n| --- | --- | --- | --- | --- |\n| SELECT | Phase 3, 17,604 enrolled; Overweight, Obesity [P15](https://clinicaltrials.gov/study/NCT03574597) | Semaglutide 2.4 mg weekly vs placebo [P54](https://pubmed.ncbi.nlm.nih.gov/37952131) | MACE 569/8803 (6.5%) vs 701/8801 (8.0%); HR 0.80 (95% CI 0.72 to 0.90; P<0.001) [P55](https://pubmed.ncbi.nlm.nih.gov/37952131), [P56](https://pubmed.ncbi.nlm.nih.gov/37952131) | Permanent discontinuation for adverse events 1461 (16.6%) vs 718 (8.2%); P<0.001 [P55](https://pubmed.ncbi.nlm.nih.gov/37952131) |\n| SELECT Japanese population subgroup | Phase 3, 17,604 enrolled; Overweight, Obesity [P15](https://clinicaltrials.gov/study/NCT03574597) | Semaglutide 2.4 mg weekly vs placebo [P6](https://pubmed.ncbi.nlm.nih.gov/43072760) | MACE 10 vs 16 participants; HR 0.61 (95% CI 0.27 to 1.32) [P7](https://pubmed.ncbi.nlm.nih.gov/43072760) | not reported in the sources |\n| SELECT real-world cardiovascular burden cohort | Phase 3, 17,604 enrolled; Overweight, Obesity [P15](https://clinicaltrials.gov/study/NCT03574597) | No treatment comparison; event proportions in eligible adults [P13](https://pubmed.ncbi.nlm.nih.gov/43161142), [P14](https://pubmed.ncbi.nlm.nih.gov/43161142) | Composite of acute MI and stroke 19.4%; all-cause mortality 10.2% † [P14](https://pubmed.ncbi.nlm.nih.gov/43161142) | Trial hazard ratios applied in modelling: about 40,000 cardiovascular events avoided (illustrative) † [P14](https://pubmed.ncbi.nlm.nih.gov/43161142) |\n\n† The cited source is not this trial's registry record and does not state its registration number, so it may not be the trial's own paper.\n\n## The evidence\n\n### Main trial result\n\nSELECT is the only randomised evidence cited for cardiovascular benefit, and it was reported in a 2023 New England Journal of Medicine paper. Its primary composite was cardiovascular death, non-fatal myocardial infarction or non-fatal stroke [P54](https://pubmed.ncbi.nlm.nih.gov/37952131), [P55](https://pubmed.ncbi.nlm.nih.gov/37952131), [P56](https://pubmed.ncbi.nlm.nih.gov/37952131). A 2024 review describes the benefit as appearing very early after treatment start and as concordant across endpoints and patient subgroups [P3](https://pubmed.ncbi.nlm.nih.gov/38066700).\n\n### Consistency across subgroups\n\nIn a 2024 prespecified analysis, the benefit did not differ by baseline HbA1c and was consistent across HbA1c change categories, except for all-cause mortality [P74](https://pubmed.ncbi.nlm.nih.gov/38907684), [P73](https://pubmed.ncbi.nlm.nih.gov/38907684). Baseline participants were mostly prediabetic: two-thirds had HbA1c 5.7% to 6.4%, and 76.3% had prior myocardial infarction [P79](https://pubmed.ncbi.nlm.nih.gov/36502289).\n\n### Other populations\n\nA 2025 real-world cohort of SELECT-like adults found a high cardiovascular event burden, and its trial-based scenario modelling is illustrative rather than observed [P13](https://pubmed.ncbi.nlm.nih.gov/43161142), [P14](https://pubmed.ncbi.nlm.nih.gov/43161142). The Japanese subgroup point estimate is directionally consistent with SELECT but is exploratory and imprecise [P8](https://pubmed.ncbi.nlm.nih.gov/43072760), [P7](https://pubmed.ncbi.nlm.nih.gov/43072760). The US label now lists reduced major adverse cardiovascular events in adults with established cardiovascular disease and obesity or overweight as an indication [P40](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b), [P45](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f5e548d0-cc79-4c34-a3f5-e20a5b8b6564).\n\n## Safety\n\nAdverse events leading to permanent discontinuation were about twice as common with semaglutide (16.6% vs 8.2%) in SELECT [P55](https://pubmed.ncbi.nlm.nih.gov/37952131). Serious adverse event rates per 100 years of observation were lower with semaglutide in each BMI class, as reported in a 2024 Nature Medicine analysis [P71](https://www.nature.com/articles/s41591-024-02996-7). The label carries a boxed warning for thyroid C-cell tumours seen in rodents; it is contraindicated with a personal or family history of medullary thyroid carcinoma or MEN 2 [P38](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b).\n\n## What the evidence does not establish\n\n### Population\n\nSELECT excluded people with diabetes, HbA1c of 6.5% or more, recent myocardial infarction or stroke, end-stage renal disease, pancreatitis and cancer within five years, so the findings do not extend to those groups [P20](https://clinicaltrials.gov/study/NCT03574597), [P21](https://clinicaltrials.gov/study/NCT03574597). No source reports a trial in people with obesity without established cardiovascular disease; a registered observational protocol for that group has no results posted [P32](https://clinicaltrials.gov/study/NCT07141914), [P34](https://clinicaltrials.gov/study/NCT07141914).\n\n### Follow-up and mortality\n\nFollow-up averaged 39.8 months, so longer-term effects are not established [P55](https://pubmed.ncbi.nlm.nih.gov/37952131). A real-world analysis reports an all-cause mortality point estimate of HR 0.81 (95% CI 0.71 to 0.93), but the sources do not show a significant all-cause mortality reduction in the trial [P14](https://pubmed.ncbi.nlm.nih.gov/43161142), [P74](https://pubmed.ncbi.nlm.nih.gov/38907684).\n\n### Endpoint and subgroup strength\n\nThe Japanese subgroup had 26 events in total, so its interval spans harm and benefit [P7](https://pubmed.ncbi.nlm.nih.gov/43072760).\n\n*Searched on 12 December 2026: 7 searches of PubMed, ClinicalTrials.gov, DailyMed drug labels and the web. The newest source cited is from December 2026, also the newest found.*\n\n## Sources\n\n1. [Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes](https://pubmed.ncbi.nlm.nih.gov/37952131). PubMed, 2023. Cited as P54, P55, P56.\n2. [The SELECT trial of semaglutide in patients with overweight or obesity without diabetes: establishing a new pathway to secondary prevention of cardiovascular disease](https://pubmed.ncbi.nlm.nih.gov/38066700). PubMed, 2024. Cited as P2, P3, P4.\n3. [WEGOVY (SEMAGLUTIDE) INJECTION, SOLUTION WEGOVY (SEMAGLUTIDE) TABLET \\[NOVO NORDISK PHARMACEUTICAL INDUSTRIES, LP\\]](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b). DailyMed drug label, 2026. Cited as P38, P40.\n4. [SELECT: Semaglutide Effects on Heart Disease and Stroke in Patients With Overweight or Obesity](https://clinicaltrials.gov/study/NCT03574597). ClinicalTrials.gov NCT03574597, 2018. Cited as P15, P19, P20, P21.\n5. [Semaglutide for cardiovascular event reduction in people with overweight or obesity: SELECT study baseline characteristics](https://pubmed.ncbi.nlm.nih.gov/36502289). PubMed, 2023. Cited as P78, P79.\n6. [Impact of Semaglutide on Cardiovascular Risk - Investigation of the Japanese Population in the SELECT Trial](https://pubmed.ncbi.nlm.nih.gov/43072760). PubMed, 2026. Cited as P6, P7, P8.\n7. [Cardiovascular event burden among adults with overweight or obesity meeting SELECT eligibility criteria: A global real-world registry analysis](https://pubmed.ncbi.nlm.nih.gov/43161142). PubMed, 2026. Cited as P13, P14.\n8. [Semaglutide and Cardiovascular Outcomes by Baseline HbA1c and Change in HbA1c in People With Overweight or Obesity but Without Diabetes in SELECT](https://pubmed.ncbi.nlm.nih.gov/38907684). PubMed, 2024. Cited as P73, P74.\n9. [WEGOVY (SEMAGLUTIDE) INJECTION, SOLUTION \\[A-S MEDICATION SOLUTIONS\\]](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f5e548d0-cc79-4c34-a3f5-e20a5b8b6564). DailyMed drug label, 2024. Cited as P45.\n10. [Long-term weight loss effects of semaglutide in obesity without diabetes in the SELECT trial](https://www.nature.com/articles/s41591-024-02996-7). nature.com. Cited as P71.\n11. [A Master Protocol for Semaglutide Effects on Cardiovascular and Obesity-related Outcomes in People With Overweight or Obesity in the Real World](https://clinicaltrials.gov/study/NCT07141914). ClinicalTrials.gov NCT07141914, 2025. Cited as P32, P34.\n",
+  "citationCheck": {
+   "cited": 51,
+   "resolved": 51
+  },
+  "numbersNotFound": [
+   {
+    "sentence": "A 2025 real-world cohort of SELECT-like adults found a high cardiovascular event burden, and its trial-based scenario modelling is illustrative rather than observed.",
+    "sentenceIndex": 19,
+    "number": "2025",
+    "passageIds": [
+     "P13",
+     "P14"
+    ]
+   },
+   {
+    "sentence": "Serious adverse event rates per 100 years of observation were lower with semaglutide in each BMI class, as reported in a 2024 Nature Medicine analysis.",
+    "sentenceIndex": 23,
+    "number": "2024",
+    "passageIds": [
+     "P71"
+    ]
+   },
+   {
+    "sentence": "The Japanese subgroup had 26 events in total, so its interval spans harm and benefit.",
+    "sentenceIndex": 29,
+    "number": "26",
+    "passageIds": [
+     "P7"
+    ]
+   }
+  ],
+  "asOf": {
+   "searchedAt": "2026-12-12T00:00:00.000Z",
+   "searches": 7,
+   "failedSearches": 0,
+   "datasets": [
+    "valyu/valyu-pubmed",
+    "valyu/valyu-clinical-trials",
+    "valyu/valyu-drug-labels",
+    "web"
+   ],
+   "newestEvidence": "2026-12-09"
+  },
+  "trialFlags": [
+   {
+    "sentence": "SELECT real-world cardiovascular burden cohort, Intervention or comparison: No treatment comparison; event proportions in eligible adults",
+    "sentenceIndex": 12,
+    "nctId": "NCT03574597",
+    "passageIds": [
+     "P13",
+     "P14"
+    ]
+   },
+   {
+    "sentence": "SELECT real-world cardiovascular burden cohort, Primary result: Composite of acute MI and stroke 19.4%; all-cause mortality 10.2%",
+    "sentenceIndex": 13,
+    "nctId": "NCT03574597",
+    "passageIds": [
+     "P14"
+    ]
+   },
+   {
+    "sentence": "SELECT real-world cardiovascular burden cohort, Key secondary result: Trial hazard ratios applied in modelling: about 40,000 cardiovascular events avoided (illustrative)",
+    "sentenceIndex": 14,
+    "nctId": "NCT03574597",
+    "passageIds": [
+     "P14"
+    ]
+   }
+  ]
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38066700",
+   "title": "The SELECT trial of semaglutide in patients with overweight or obesity without diabetes: establishing a new pathway to secondary prevention of cardiovascular disease.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38066700",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "abad6afb-9391-5929-b6cc-a53b39e34194:38066700:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "A Michael Lincoff",
+     "Donna H Ryan"
+    ],
+    "citation": "A Michael Lincoff & Donna H Ryan (2024). The SELECT trial of semaglutide in patients with overweight or obesity without diabetes: establishing a new pathway to secondary prevention of cardiovascular disease.https://doi.org/10.1093/ehjcvp/pvad097",
+    "publicationDate": "2024-02-23",
+    "doi": "10.1093/ehjcvp/pvad097",
+    "pmid": "38066700",
+    "citationCount": 4
+   },
+   "passages": [
+    {
+     "id": "P1",
+     "sourceId": "S1",
+     "order": 0,
+     "text": "Overweight or obesity has been independently associated with increased cardiovascular risk, yet interventional trials of lifestyle or pharmacologic management strategies for overweight or obesity have uniformly failed to demonstrate a reduction in cardiovascular events.1 Agonists of the glucagon-like peptide-1 receptor (GLP-1RAs) affect a broad range of metabolic pathways associated with glucose metabolism, energy homeostasis, and inflammation2 and have shown efficacy in improving glycaemic control and reducing the incidence of major cardiovascular events among patients with type 2 diabetes.3 While these agents reduce bodyweight in people with or without diabetes, it was unknown whether they would improve cardiovascular outcomes outside the type 2 diabetes setting."
+    },
+    {
+     "id": "P2",
+     "sourceId": "S1",
+     "order": 1,
+     "text": "The large-scale multicentre SELECT trial evaluated whether treatment with semaglutide, a potent long-acting GLP-1RA, would reduce the risk of major cardiovascular events among patients with overweight or obesity who did not have diabetes.4 A total of 17 604 patients with pre-existing cardiovascular disease and body mass index (BMI) of 27 kg/m2 or greater, but without diabetes, were randomized to once-weekly subcutaneous semaglutide 2.4 mg or matching placebo superimposed upon the evidence-based standard of care for underlying cardiovascular disease and associated risk factors. Over a mean of 39.8 months, semaglutide reduced the risk of a first event of the composite cardiovascular endpoint of cardiovascular death, non-fatal myocardial infarction, or non-fatal stroke by 20% (hazard ratio, 0.80; 95% confidence interval, 0.72–0.90; P < 0.001)."
+    },
+    {
+     "id": "P3",
+     "sourceId": "S1",
+     "order": 2,
+     "text": "The difference in cardiovascular disease incidence between semaglutide and placebo arms emerged very early after initiation of treatment, and the effects of semaglutide were concordant across cardiovascular endpoints and patient subgroups. There was no increase in rates of serious safety events with semaglutide. Mechanisms of cardiovascular benefit with semaglutide remain speculative but likely involve multiple pathways relating to physiologic effects of reduction in metabolically dysfunctional body fat, improvements in glycaemia and other cardiovascular risk factors, reductions in inflammation, and perhaps direct pharmacologic effects on vascular and platelet function.2 Irrespective of the mediators of benefit, the SELECT trial establishes overweight or obesity as a modifiable risk factor for cardiovascular disease."
+    },
+    {
+     "id": "P4",
+     "sourceId": "S1",
+     "order": 3,
+     "text": "With a growing global epidemic of overweight and obesity affecting the cardiovascular disease burden, SELECT brings good news. SELECT suggests that the use of semaglutide in those with overweight or obesity should take its place alongside other standard evidence-based practices such as pharmacologic treatment of hypertension, diabetes, and dyslipidaemia for secondary atherosclerotic cardiovascular disease prevention. The SELECT trial was funded by Novo Nordisk. Conflict of interest: A.M.L. declares having received honoraria from Novo Nordisk, Eli Lilly, Akebia, Ardelyx, Becton Dickson, Endologix, Fibrogen, GlaxoSmithkline, Medtronic, Neovasc, Provention Bio, ReCor, Brainstorm Cell, Alnylam, and Intarcia for consulting activities and research funding to his institution from AbbVie, Esperion, Astra Zeneca, CSL Behring, Novartis, and Eli Lilly."
+    },
+    {
+     "id": "P5",
+     "sourceId": "S1",
+     "order": 4,
+     "text": "D.H.R. declares having received consulting honoraria from Altimmune, Amgen, Biohaven, Boeringer Intelheim, Calibrate, Carmot Therapeutics, CinRx, Eli Lilly, Epitomee, Gila Therapeutics, Ifa Celtic, Novo Nordisk, Pfizer, Rhythm, Scientific Intake, Wondr Health, and Zealand; she declares she received stock options from Calibrate, Epitomee, Scientific Intake, and Xeno Bioscience. As this is a PharmaPulse article, no new data were generated or analysed in support of this research."
+    }
+   ],
+   "foundBy": [
+    "search-1-00",
+    "search-1-04",
+    "search-1-06"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2024-02-23",
+   "authors": [
+    "A Michael Lincoff",
+    "Donna H Ryan"
+   ],
+   "doi": "10.1093/ehjcvp/pvad097",
+   "citation": "A Michael Lincoff & Donna H Ryan (2024). The SELECT trial of semaglutide in patients with overweight or obesity without diabetes: establishing a new pathway to secondary prevention of cardiovascular disease.https://doi.org/10.1093/ehjcvp/pvad097",
+   "citationCount": 4,
+   "abstract": "Title: The SELECT trial of semaglutide in patients with overweight or obesity without diabetes: establishing a new pathway to secondary prevention of cardiovascular disease.\n\nAuthors: A Michael Lincoff, Donna H Ryan\n\nOverweight or obesity has been independently associated with increased cardiovascular risk, yet interventional trials of lifestyle or pharmacologic management strategies for overweight or obesity have uniformly failed to demonstrate a reduction in cardiovascular events.1 Agonists of the glucagon-like peptide-1 receptor (GLP-1RAs) affect a broad range of metabolic pathways associated with glucose metabolism, energy homeostasis, and inflammation2 and have shown efficacy in improving glycaemic control and reducing the incidence of major cardiovascular events among patients with type 2 diabetes.3 While these agents reduce bodyweight in people with or without diabetes, it was unknown whether they would improve cardiovascular outcomes outside the type 2 diabetes setting. The large-scale multicentre SELECT trial evaluated whether treatment with semaglutide, a potent long-acting GLP-1RA, would reduce the risk of major cardiovascular events among patients with overweight or obesity who did not have diabetes.4 A total of 17 604 patients with pre-existing cardiovascular disease and body mass index (BMI) of 27 kg/m2 or greater, but without diabetes, were randomized to once-weekly subcutaneous semaglutide 2.4 mg or matching placebo superimposed upon the evidence-based standard of care for underlying cardiovascular disease and associated risk factors. Over a mean of 39.8 months, semaglutide reduced the risk of a first event of the composite cardiovascular endpoint of cardiovascular death, non-fatal myocardial infarction, or non-fatal stroke by 20% (hazard ratio, 0.80; 95% confidence interval, 0.72–0.90; P < 0.001). The difference in cardiovascular disease incidence between semaglutide and placebo arms emerged very early after initiation of treatment, and the effects of semaglutide were concordant across cardiovascular endpoints and patient subgroups. There was no increase in rates of serious safety events with semaglutide. Mechanisms of cardiovascular benefit with semaglutide remain speculative but likely involve multiple pathways relating to physiologic effects of reduction in metabolically dysfunctional body fat, improvements in glycaemia and other cardiovascular risk factors, reductions in inflammation, and perhaps direct pharmacologic effects on vascular and platelet function.2 Irrespective of the mediators of benefit, the SELECT trial establishes overweight or obesity as a modifiable risk factor for cardiovascular disease. With a growing global epidemic of overweight and obesity affecting the cardiovascular disease burden, SELECT brings good news. SELECT suggests that the use of semaglutide in those with overweight or obesity should take its place alongside other standard evidence-based practices such as pharmacologic treatment of hypertension, diabetes, and dyslipidaemia for secondary atherosclerotic cardiovascular disease prevention. The SELECT trial was funded by Novo Nordisk. Conflict of interest: A.M.L. declares having received honoraria from Novo Nordisk, Eli Lilly, Akebia, Ardelyx, Becton Dickson, Endologix, Fibrogen, GlaxoSmithkline, Medtronic, Neovasc, Provention Bio, ReCor, Brainstorm Cell, Alnylam, and Intarcia for consulting activities and research funding to his institution from AbbVie, Esperion, Astra Zeneca, CSL Behring, Novartis, and Eli Lilly. D.H.R. declares having received consulting honoraria from Altimmune, Amgen, Biohaven, Boeringer Intelheim, Calibrate, Carmot Therapeutics, CinRx, Eli Lilly, Epitomee, Gila Therapeutics, Ifa Celtic, Novo Nordisk, Pfizer, Rhythm, Scientific Intake, Wondr Health, and Zealand; she declares she received stock options from Calibrate, Epitomee, Scientific Intake, and Xeno Bioscience. As this is a PharmaPulse article, no new data were generated or analysed in support of this research.",
+   "relevanceScore": 0.917003911370111
+  },
+  {
+   "id": "S2",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43072760",
+   "title": "Impact of Semaglutide on Cardiovascular Risk - Investigation of the Japanese Population in the SELECT Trial.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/43072760",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "9a5ae95e-a837-5a9c-98b5-5a7dace363fd:43072760:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Issei Komuro",
+     "Tomoyuki Nishida",
+     "Tomoko Takano",
+     "Kohjiro Ueki",
+     "Shogo Wada",
+     "Koichi Node"
+    ],
+    "citation": "Issei Komuro et al. (2026). Impact of Semaglutide on Cardiovascular Risk - Investigation of the Japanese Population in the SELECT Trial.https://doi.org/10.1253/circj.cj-26-0448",
+    "publicationDate": "2026-11-21",
+    "doi": "10.1253/circj.cj-26-0448",
+    "pmid": "43072760",
+    "citationCount": 0
+   },
+   "passages": [
+    {
+     "id": "P6",
+     "sourceId": "S2",
+     "order": 0,
+     "text": "BACKGROUND: In the international SELECT trial (NCT03574597), the glucagon-like peptide-1 receptor agonist semaglutide reduced the risk of major adverse cardiovascular events (MACE) by 20% vs. placebo in individuals with overweight/obesity (body mass index ≥27 kg/m2) without diabetes. This exploratory subgroup analysis of the SELECT dataset investigated the effect of semaglutide on cardiovascular outcomes in Japanese individuals (Japanese population) and an indication population meeting Japanese criteria for subcutaneous semaglutide 2.4 mg for the treatment of obesity.\n\nMETHODS AND RESULTS: Participants were randomly allocated to once-weekly subcutaneous semaglutide 2.4 mg or placebo, alongside standard of care. The primary cardiovascular endpoint was time to first event adjudication committee-confirmed MACE."
+    },
+    {
+     "id": "P7",
+     "sourceId": "S2",
+     "order": 1,
+     "text": "There were 357 participants (semaglutide, n=177; placebo, n=180) in the Japanese population and 15,903 (semaglutide, n=7,963; placebo, n=7,940) in the indication population. In the Japanese population, MACE were observed in 10 and 16 participants in the semaglutide and placebo groups, respectively (hazard ratio 0.61; 95% confidence interval 0.27-1.32), directionally consistent with the SELECT population. MACE risk reduction in the indication population followed a similar trend. Changes in secondary cardiovascular and metabolic outcomes favored semaglutide over placebo in both populations. Safety outcomes were consistent with the SELECT population."
+    },
+    {
+     "id": "P8",
+     "sourceId": "S2",
+     "order": 2,
+     "text": "CONCLUSIONS: In this exploratory, hypothesis-generating analysis of Japanese individuals and those meeting Japanese criteria for semaglutide administration, semaglutide's effects on cardiovascular outcomes were directionally consistent with those reported in the overall SELECT population."
+    }
+   ],
+   "foundBy": [
+    "search-1-00"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2026-11-21",
+   "authors": [
+    "Issei Komuro",
+    "Tomoyuki Nishida",
+    "Tomoko Takano",
+    "Kohjiro Ueki",
+    "Shogo Wada",
+    "Koichi Node"
+   ],
+   "doi": "10.1253/circj.cj-26-0448",
+   "citation": "Issei Komuro et al. (2026). Impact of Semaglutide on Cardiovascular Risk - Investigation of the Japanese Population in the SELECT Trial.https://doi.org/10.1253/circj.cj-26-0448",
+   "citationCount": 0,
+   "abstract": "Title: Impact of Semaglutide on Cardiovascular Risk - Investigation of the Japanese Population in the SELECT Trial.\n\nAuthors: Issei Komuro, Tomoyuki Nishida, Tomoko Takano, Kohjiro Ueki, Shogo Wada, Koichi Node\n\nBACKGROUND: In the international SELECT trial (NCT03574597), the glucagon-like peptide-1 receptor agonist semaglutide reduced the risk of major adverse cardiovascular events (MACE) by 20% vs. placebo in individuals with overweight/obesity (body mass index ≥27 kg/m2) without diabetes. This exploratory subgroup analysis of the SELECT dataset investigated the effect of semaglutide on cardiovascular outcomes in Japanese individuals (Japanese population) and an indication population meeting Japanese criteria for subcutaneous semaglutide 2.4 mg for the treatment of obesity.\n\nMETHODS AND RESULTS: Participants were randomly allocated to once-weekly subcutaneous semaglutide 2.4 mg or placebo, alongside standard of care. The primary cardiovascular endpoint was time to first event adjudication committee-confirmed MACE. There were 357 participants (semaglutide, n=177; placebo, n=180) in the Japanese population and 15,903 (semaglutide, n=7,963; placebo, n=7,940) in the indication population. In the Japanese population, MACE were observed in 10 and 16 participants in the semaglutide and placebo groups, respectively (hazard ratio 0.61; 95% confidence interval 0.27-1.32), directionally consistent with the SELECT population. MACE risk reduction in the indication population followed a similar trend. Changes in secondary cardiovascular and metabolic outcomes favored semaglutide over placebo in both populations. Safety outcomes were consistent with the SELECT population.\n\nCONCLUSIONS: In this exploratory, hypothesis-generating analysis of Japanese individuals and those meeting Japanese criteria for semaglutide administration, semaglutide's effects on cardiovascular outcomes were directionally consistent with those reported in the overall SELECT population.",
+   "relevanceScore": 0.883495092431805,
+   "trialNctId": "NCT03574597"
+  },
+  {
+   "id": "S3",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32916609",
+   "title": "Semaglutide Effects on Cardiovascular Outcomes in People With Overweight or Obesity (SELECT) rationale and design.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32916609",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "1db3c04c-0822-5019-8894-317fea68681c:32916609:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Donna H Ryan",
+     "Ildiko Lingvay",
+     "Helen M Colhoun",
+     "John Deanfield",
+     "Scott S Emerson",
+     "Steven E Kahn",
+     "Robert F Kushner",
+     "Steve Marso",
+     "Jorge Plutzky",
+     "Kirstine Brown-Frandsen",
+     "Marianne O L Gronning",
+     "G Kees Hovingh",
+     "Anders Gaarsdal Holst",
+     "Henrik Ravn",
+     "A Michael Lincoff"
+    ],
+    "citation": "Donna H Ryan et al. (2020). Semaglutide Effects on Cardiovascular Outcomes in People With Overweight or Obesity (SELECT) rationale and design.https://doi.org/10.1016/j.ahj.2020.07.008",
+    "publicationDate": "2020-11-01",
+    "doi": "10.1016/j.ahj.2020.07.008",
+    "pmid": "32916609",
+    "citationCount": 239
+   },
+   "passages": [
+    {
+     "id": "P9",
+     "sourceId": "S3",
+     "order": 0,
+     "text": "Cardiovascular disease (CVD) is a major cause of morbidity and mortality. Although it has been widely appreciated that obesity is a major risk factor for CVD, treatments that produce effective, durable weight loss and the impact of weight reduction in reducing cardiovascular risk have been elusive. Instead, progress in CVD risk reduction has been achieved through medications indicated for controlling lipids, hyperglycemia, blood pressure, heart failure, inflammation, and/or thrombosis. Obesity has been implicated as promoting all these issues, suggesting that sustained, effective weight loss may have independent cardiovascular benefit. GLP-1 receptor agonists (RAs) reduce weight, improve glycemia, decrease cardiovascular events in those with diabetes, and may have additional cardioprotective effects."
+    },
+    {
+     "id": "P10",
+     "sourceId": "S3",
+     "order": 1,
+     "text": "The GLP-1 RA semaglutide is in phase 3 studies as a medication for obesity treatment at a dose of 2.4 mg subcutaneously (s.c.) once weekly. Semaglutide Effects on Heart Disease and Stroke in Patients with Overweight or Obesity (SELECT) is a randomized, double-blind, parallel-group trial testing if semaglutide 2.4 mg subcutaneously once weekly is superior to placebo when added to standard of care for preventing major adverse cardiovascular events in patients with established CVD and overweight or obesity but without diabetes. SELECT is the first cardiovascular outcomes trial to evaluate superiority in major adverse cardiovascular events reduction for an antiobesity medication in such a population. As such, SELECT has the potential for advancing new approaches to CVD risk reduction while targeting obesity."
+    }
+   ],
+   "foundBy": [
+    "search-1-00",
+    "search-1-04",
+    "search-1-06"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2020-11-01",
+   "authors": [
+    "Donna H Ryan",
+    "Ildiko Lingvay",
+    "Helen M Colhoun",
+    "John Deanfield",
+    "Scott S Emerson",
+    "Steven E Kahn",
+    "Robert F Kushner",
+    "Steve Marso",
+    "Jorge Plutzky",
+    "Kirstine Brown-Frandsen",
+    "Marianne O L Gronning",
+    "G Kees Hovingh",
+    "Anders Gaarsdal Holst",
+    "Henrik Ravn",
+    "A Michael Lincoff"
+   ],
+   "doi": "10.1016/j.ahj.2020.07.008",
+   "citation": "Donna H Ryan et al. (2020). Semaglutide Effects on Cardiovascular Outcomes in People With Overweight or Obesity (SELECT) rationale and design.https://doi.org/10.1016/j.ahj.2020.07.008",
+   "citationCount": 239,
+   "abstract": "Title: Semaglutide Effects on Cardiovascular Outcomes in People With Overweight or Obesity (SELECT) rationale and design.\n\nAuthors: Donna H Ryan, Ildiko Lingvay, Helen M Colhoun, John Deanfield, Scott S Emerson, Steven E Kahn, Robert F Kushner, Steve Marso, Jorge Plutzky, Kirstine Brown-Frandsen, Marianne O L Gronning, G Kees Hovingh, Anders Gaarsdal Holst, Henrik Ravn, A Michael Lincoff\n\nCardiovascular disease (CVD) is a major cause of morbidity and mortality. Although it has been widely appreciated that obesity is a major risk factor for CVD, treatments that produce effective, durable weight loss and the impact of weight reduction in reducing cardiovascular risk have been elusive. Instead, progress in CVD risk reduction has been achieved through medications indicated for controlling lipids, hyperglycemia, blood pressure, heart failure, inflammation, and/or thrombosis. Obesity has been implicated as promoting all these issues, suggesting that sustained, effective weight loss may have independent cardiovascular benefit. GLP-1 receptor agonists (RAs) reduce weight, improve glycemia, decrease cardiovascular events in those with diabetes, and may have additional cardioprotective effects. The GLP-1 RA semaglutide is in phase 3 studies as a medication for obesity treatment at a dose of 2.4 mg subcutaneously (s.c.) once weekly. Semaglutide Effects on Heart Disease and Stroke in Patients with Overweight or Obesity (SELECT) is a randomized, double-blind, parallel-group trial testing if semaglutide 2.4 mg subcutaneously once weekly is superior to placebo when added to standard of care for preventing major adverse cardiovascular events in patients with established CVD and overweight or obesity but without diabetes. SELECT is the first cardiovascular outcomes trial to evaluate superiority in major adverse cardiovascular events reduction for an antiobesity medication in such a population. As such, SELECT has the potential for advancing new approaches to CVD risk reduction while targeting obesity.",
+   "relevanceScore": 0.8831917002772666
+  },
+  {
+   "id": "S4",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39021164",
+   "title": "Forecasting cardiovascular risk reduction with semaglutide in overweight and obese with heart disease: a nationwide cohort study.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39021164",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "61ba2f31-cd3b-505c-891e-3364e0d3622c:39021164:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Mats C Højbjerg Lassen",
+     "Kristoffer Grundtvig Skaarup",
+     "Muthiah Vaduganathan",
+     "John W Ostrominski",
+     "Jens Ulrik Stæhr Jensen",
+     "Tor Biering-Sørensen",
+     "Niklas Dyrby Johansen"
+    ],
+    "citation": "Mats C Højbjerg Lassen et al. (2025). Forecasting cardiovascular risk reduction with semaglutide in overweight and obese with heart disease: a nationwide cohort study.https://doi.org/10.1093/eurjpc/zwae224",
+    "publicationDate": "2025-02-18",
+    "doi": "10.1093/eurjpc/zwae224",
+    "pmid": "39021164",
+    "citationCount": 1
+   },
+   "passages": [
+    {
+     "id": "P11",
+     "sourceId": "S4",
+     "order": 0,
+     "text": "The Semaglutide Effects on Heart Disease and Stroke in Patients with Overweight or Obesity (SELECT) trial,1 which enrolled 17 604 participants aged ≥45 years with overweight or obesity and established cardiovascular disease (CVD) and without diabetes, recently met its primary endpoint: once-weekly semaglutide (2.4 mg) resulted in a 20% relative risk reduction (RRR) in major adverse cardiovascular events (MACEs) defined as the first occurrence of cardiovascular (CV) death, non-fatal myocardial infarction (MI), or non-fatal stroke.2 Based on the results of SELECT, the U.S. Food and Drug Administration has since approved an expanded label indication for semaglutide (2.4 mg) to include CV risk reduction. However, the potential effect of semaglutide on population-level CV risk is unknown."
+    },
+    {
+     "id": "P12",
+     "sourceId": "S4",
+     "order": 1,
+     "text": "Using the Danish nationwide health registries, we sought to quantify the size of the SELECT-eligible population and to forecast the effects of nationwide semaglutide implementation on the risk of MACE in this population."
+    }
+   ],
+   "foundBy": [
+    "search-1-00"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2025-02-18",
+   "authors": [
+    "Mats C Højbjerg Lassen",
+    "Kristoffer Grundtvig Skaarup",
+    "Muthiah Vaduganathan",
+    "John W Ostrominski",
+    "Jens Ulrik Stæhr Jensen",
+    "Tor Biering-Sørensen",
+    "Niklas Dyrby Johansen"
+   ],
+   "doi": "10.1093/eurjpc/zwae224",
+   "citation": "Mats C Højbjerg Lassen et al. (2025). Forecasting cardiovascular risk reduction with semaglutide in overweight and obese with heart disease: a nationwide cohort study.https://doi.org/10.1093/eurjpc/zwae224",
+   "citationCount": 1,
+   "abstract": "Title: Forecasting cardiovascular risk reduction with semaglutide in overweight and obese with heart disease: a nationwide cohort study.\n\nAuthors: Mats C Højbjerg Lassen, Kristoffer Grundtvig Skaarup, Muthiah Vaduganathan, John W Ostrominski, Jens Ulrik Stæhr Jensen, Tor Biering-Sørensen, Niklas Dyrby Johansen\n\nThe Semaglutide Effects on Heart Disease and Stroke in Patients with Overweight or Obesity (SELECT) trial,1 which enrolled 17 604 participants aged ≥45 years with overweight or obesity and established cardiovascular disease (CVD) and without diabetes, recently met its primary endpoint: once-weekly semaglutide (2.4 mg) resulted in a 20% relative risk reduction (RRR) in major adverse cardiovascular events (MACEs) defined as the first occurrence of cardiovascular (CV) death, non-fatal myocardial infarction (MI), or non-fatal stroke.2 Based on the results of SELECT, the U.S. Food and Drug Administration has since approved an expanded label indication for semaglutide (2.4 mg) to include CV risk reduction. However, the potential effect of semaglutide on population-level CV risk is unknown. Using the Danish nationwide health registries, we sought to quantify the size of the SELECT-eligible population and to forecast the effects of nationwide semaglutide implementation on the risk of MACE in this population.",
+   "relevanceScore": 0.8636305522152029
+  },
+  {
+   "id": "S5",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43161142",
+   "title": "Cardiovascular event burden among adults with overweight or obesity meeting SELECT eligibility criteria: A global real-world registry analysis.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/43161142",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "d075db15-2c73-52e2-a90b-ad90ed935d6e:43161142:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Andrew Cole",
+     "Nicholas Weight",
+     "Ramzi Ibrahim",
+     "Stefano Figliozzi",
+     "Pietro Ameri",
+     "Mamas A Mamas"
+    ],
+    "citation": "Andrew Cole et al. (2026). Cardiovascular event burden among adults with overweight or obesity meeting SELECT eligibility criteria: A global real-world registry analysis.https://doi.org/10.1016/j.orcp.2026.12.001",
+    "publicationDate": "2026-12-09",
+    "doi": "10.1016/j.orcp.2026.12.001",
+    "pmid": "43161142",
+    "citationCount": 0
+   },
+   "passages": [
+    {
+     "id": "P13",
+     "sourceId": "S5",
+     "order": 0,
+     "text": "BACKGROUND: Overweight and obesity are major drivers of cardiovascular disease (CVD). The SELECT trial demonstrated that semaglutide 2.4 mg weekly reduces major adverse cardiovascular events (MACE) in individuals with overweight or obesity and established CVD without diabetes. The cardiovascular burden among SELECT-eligible patients in routine clinical practice remains uncertain.\n\nMETHODS: We performed a retrospective cohort study using the TriNetX Global Collaborative Network. Adults aged ≥ 45 years with BMI ≥ 27 kg/m², established CVD and without diabetes were identified using operational SELECT-like criteria. The primary cardiovascular outcome was a composite of acute myocardial infarction and stroke, a pragmatic approximation of the SELECT cardiovascular endpoint because cause-specific mortality was unavailable. All-cause mortality was evaluated separately."
+    },
+    {
+     "id": "P14",
+     "sourceId": "S5",
+     "order": 1,
+     "text": "Follow-up was harmonised to SELECT (mean 39.2 vs 39.8 months). Trial-derived hazard ratios were applied in exploratory scenario-based modelling.\n\nRESULTS: Among 5575,550 adults aged ≥ 45 years with a recorded BMI ≥ 27 kg/m², 1042,628 (18.7 %) met the remaining operational SELECT-like criteria. Event proportions were 19.4 % for the cardiovascular composite and 10.2 % for all-cause mortality. Corresponding SELECT proportions were 8.0 % and 6.5 % for MACE and 5.2 % and 4.3 % for all-cause mortality in placebo and semaglutide groups, respectively. Exploratory application of the SELECT cardiovascular HR (0.80, 95 % CI 0.72-0.90) and reported all-cause mortality point estimate (HR 0.81, 95 % CI 0.71-0.93) yielded illustrative differences of approximately 40,000 cardiovascular events and 20,000 deaths, respectively.\n\nCONCLUSION: Adults without diabetes meeting operational SELECT-like criteria experienced a high cardiovascular event burden, highlighting substantial residual cardiovascular risk."
+    }
+   ],
+   "foundBy": [
+    "search-1-00",
+    "search-1-06"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2026-12-09",
+   "authors": [
+    "Andrew Cole",
+    "Nicholas Weight",
+    "Ramzi Ibrahim",
+    "Stefano Figliozzi",
+    "Pietro Ameri",
+    "Mamas A Mamas"
+   ],
+   "doi": "10.1016/j.orcp.2026.12.001",
+   "citation": "Andrew Cole et al. (2026). Cardiovascular event burden among adults with overweight or obesity meeting SELECT eligibility criteria: A global real-world registry analysis.https://doi.org/10.1016/j.orcp.2026.12.001",
+   "citationCount": 0,
+   "abstract": "Title: Cardiovascular event burden among adults with overweight or obesity meeting SELECT eligibility criteria: A global real-world registry analysis.\n\nAuthors: Andrew Cole, Nicholas Weight, Ramzi Ibrahim, Stefano Figliozzi, Pietro Ameri, Mamas A Mamas\n\nBACKGROUND: Overweight and obesity are major drivers of cardiovascular disease (CVD). The SELECT trial demonstrated that semaglutide 2.4 mg weekly reduces major adverse cardiovascular events (MACE) in individuals with overweight or obesity and established CVD without diabetes. The cardiovascular burden among SELECT-eligible patients in routine clinical practice remains uncertain.\n\nMETHODS: We performed a retrospective cohort study using the TriNetX Global Collaborative Network. Adults aged ≥ 45 years with BMI ≥ 27 kg/m², established CVD and without diabetes were identified using operational SELECT-like criteria. The primary cardiovascular outcome was a composite of acute myocardial infarction and stroke, a pragmatic approximation of the SELECT cardiovascular endpoint because cause-specific mortality was unavailable. All-cause mortality was evaluated separately. Follow-up was harmonised to SELECT (mean 39.2 vs 39.8 months). Trial-derived hazard ratios were applied in exploratory scenario-based modelling.\n\nRESULTS: Among 5575,550 adults aged ≥ 45 years with a recorded BMI ≥ 27 kg/m², 1042,628 (18.7 %) met the remaining operational SELECT-like criteria. Event proportions were 19.4 % for the cardiovascular composite and 10.2 % for all-cause mortality. Corresponding SELECT proportions were 8.0 % and 6.5 % for MACE and 5.2 % and 4.3 % for all-cause mortality in placebo and semaglutide groups, respectively. Exploratory application of the SELECT cardiovascular HR (0.80, 95 % CI 0.72-0.90) and reported all-cause mortality point estimate (HR 0.81, 95 % CI 0.71-0.93) yielded illustrative differences of approximately 40,000 cardiovascular events and 20,000 deaths, respectively.\n\nCONCLUSION: Adults without diabetes meeting operational SELECT-like criteria experienced a high cardiovascular event burden, highlighting substantial residual cardiovascular risk.",
+   "relevanceScore": 0.8405441095254648
+  },
+  {
+   "id": "S6",
+   "url": "https://clinicaltrials.gov/study/NCT03574597",
+   "title": "SELECT: Semaglutide Effects on Heart Disease and Stroke in Patients With Overweight or Obesity",
+   "links": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT03574597",
+     "source": "valyu/valyu-clinical-trials"
+    }
+   ],
+   "source": "valyu/valyu-clinical-trials",
+   "family": "trials",
+   "valyuId": "NCT03574597",
+   "metadata": {
+    "index_version": "20261211T150606Z",
+    "index_decided": true,
+    "match_type": "exact",
+    "match_score": 0.95,
+    "data_processed_at": "2026-12-11T15:30:23Z",
+    "modification_note": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "card": {
+    "kind": "trial",
+    "nctId": "NCT03574597",
+    "acronym": "SELECT",
+    "phase": "PHASE3",
+    "overallStatus": "COMPLETED",
+    "enrollmentCount": 17604,
+    "enrollmentType": "actual",
+    "startDate": "2018-10-24",
+    "completionDate": "2023-06-21",
+    "resultsFirstPosted": "2024-08-30",
+    "conditions": "Overweight, Obesity",
+    "interventions": [
+     {
+      "type": "DRUG",
+      "name": "Semaglutide",
+      "description": "Semaglutide will be injected into a skin fold, in the stomach, thigh or upper arm once a week at the same day of the week (to the extent possible) throughout the trial. Subjects will start semaglutide treatment at 0.24 mg; dose will gradually be increased every 4 weeks up to 2.4 mg.",
+      "armGroupLabels": "Semaglutide"
+     },
+     {
+      "type": "DRUG",
+      "name": "Placebo (semaglutide)",
+      "description": "Placebo will be injected into a skin fold, in the stomach, thigh or upper arm once a week at the same day of the week (to the extent possible) throughout the trial. Participants will receive placebo at an equivalent dose to semaglutide.",
+      "armGroupLabels": "Placebo (semaglutide)"
+     }
+    ],
+    "primaryOutcomes": [
+     {
+      "measure": "Participants From Time of Randomization to First Occurrence of a Composite Outcome Measure Consisting of: Cardiovascular (CV) Death, Non-fatal Myocardial Infarction (MI), or Non-fatal Stroke",
+      "timeFrame": "From randomisation (week 0) up to 240 weeks",
+      "description": "Number of participants with first occurrence of composite outcome measure consisted of CV death (undetermined cause of death presumed CV death), non-fatal MI, or non-fatal stroke are presented. The outcome measure was evaluated based on data from in-trial observation period. In-trial observation period defined as the period from date of randomisation to one of the following dates, whichever comes first: date of follow-up visit, date when participant withdrew consent, date of last contact with participant for participants who were lost to follow-up (participant did not complete the trial and did not withdraw consent), date of death."
+     }
+    ],
+    "registryNote": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record.",
+    "incomplete": true
+   },
+   "passages": [
+    {
+     "id": "P15",
+     "sourceId": "S6",
+     "order": 0,
+     "text": "Title: SELECT - Semaglutide Effects on Cardiovascular Outcomes in People With Overweight or Obesity\nShort title: Semaglutide Effects on Heart Disease and Stroke in Patients With Overweight or Obesity\nAcronym: SELECT\nRegistry ID: NCT03574597\nStatus: COMPLETED\nPhase: PHASE3\nStudy type: INTERVENTIONAL\nDesign: RANDOMIZED, PARALLEL, QUADRUPLE, TREATMENT\nEnrollment: 17604 actual\nStart date: 2018-10-24\nCompletion date: 2023-06-21\nResults first posted: 2024-08-30\nConditions: Overweight, Obesity\n\nSummary: The researchers are doing the study to see if semaglutide may reduce the risk of having cardiovascular events in patients with overweight or obesity and with prior cardiovascular disease. The participant will either get semaglutide (active medicine) or placebo (\"dummy\" medicine). Which treatment the participants get is decided by chance."
+    },
+    {
+     "id": "P16",
+     "sourceId": "S6",
+     "order": 1,
+     "text": "The participant's chance of getting semaglutide or placebo is the same. The participant will get the study medicine in a pen. The participants will need to use the pen to inject the study medicine in a skinfold once a week. The study will last for about 2.5 to 5 years. Participants will have up to 25 clinic visits with the study doctor.\n\nInterventions:\n- DRUG Semaglutide (arms: Semaglutide) Semaglutide will be injected into a skin fold, in the stomach, thigh or upper arm once a week at the same day of the week (to the extent possible) throughout the trial."
+    },
+    {
+     "id": "P17",
+     "sourceId": "S6",
+     "order": 2,
+     "text": "Subjects will start semaglutide treatment at 0.24 mg; dose will gradually be increased every 4 weeks up to 2.4 mg.\n- DRUG Placebo (semaglutide) (arms: Placebo (semaglutide)) Placebo will be injected into a skin fold, in the stomach, thigh or upper arm once a week at the same day of the week (to the extent possible) throughout the trial. Participants will receive placebo at an equivalent dose to semaglutide.\n\nPrimary outcomes:\n- Participants From Time of Randomization to First Occurrence of a Composite Outcome Measure Consisting of: Cardiovascular (CV) Death, Non-fatal Myocardial Infarction (MI), or Non-fatal Stroke (time frame: From randomisation (week 0) up to 240 weeks) Number of participants with first occurrence of composite outcome measure consisted of CV death (undetermined cause of death presumed CV death), non-fatal MI, or non-fatal stroke are presented."
+    },
+    {
+     "id": "P18",
+     "sourceId": "S6",
+     "order": 3,
+     "text": "The outcome measure was evaluated based on data from in-trial observation period. In-trial observation period defined as the period from date of randomisation to one of the following dates, whichever comes first: date of follow-up visit, date when participant withdrew consent, date of last contact with participant for participants who were lost to follow-up (participant did not complete the trial and did not withdraw consent), date of death.\n\nEligibility: Inclusion Criteria:\n\n* Informed consent obtained before any trial-related activities."
+    },
+    {
+     "id": "P19",
+     "sourceId": "S6",
+     "order": 4,
+     "text": "Trial-related activities are any procedures that are carried out as part of the trial, including activities to determine suitability for the trial\n* Male or female, age greater than or equal to 45 years at the time of signing informed consent\n* Body mass index (BMI) greater than or equal to 27 kg/m\\^2\n* Have established cardiovascular (CV) disease as evidenced by at least one of the following: prior myocardial infarction; prior stroke (ischemic or haemorrhagic stroke); or symptomatic peripheral arterial disease (PAD), as evidenced by intermittent claudication with ankle-brachial index (ABI) less than 0.85 (at rest), or peripheral arterial revascularization procedure, or amputation due to atherosclerotic disease\n\nExclusion Criteria:\n\nCardiovascular-related:"
+    },
+    {
+     "id": "P20",
+     "sourceId": "S6",
+     "order": 5,
+     "text": "* Any of the following: myocardial infarction, stroke, hospitalisation for unstable angina pectoris or transient ischaemic attack within the past 60 days prior to the day of screening\n* Planned coronary, carotid or peripheral artery revascularisation known on the day of screening\n* Presently classified as being in New York Heart Association (NYHA) Class IV heart failure\n\nGlycaemia-related:\n\n* HbA1c greater than or equal to 48 mmol/mol (6.5 %) as measured by the central laboratory at screening\n* History of type 1 or type 2 diabetes (history of gestational diabetes is allowed)\n* Treatment with glucose-lowering agents within 90 days before screening\n* Treatment with any glucagon-like-peptide-1 receptor agonist (GLP-1 RA) within 90 days before screening\n\nGeneral safety:"
+    },
+    {
+     "id": "P21",
+     "sourceId": "S6",
+     "order": 6,
+     "text": "* History or presence of chronic pancreatitis\n* Presence of acute pancreatitis within the past 180 days prior to the day of screening\n* Personal or first degree relative(s) history of multiple endocrine neoplasia type 2 or medullary thyroid carcinoma\n* End stage renal disease or chronic or intermittent haemodialysis or peritoneal dialysis\n* Presence or history of malignant neoplasms within the past 5 years prior to the day of screening. Basal and squamous cell skin cancer and any carcinoma in-situ are allowed\n* Severe psychiatric disorder which in the investigator's opinion could compromise compliance with the protocol\n* Known or suspected hypersensitivity to trial products or related products\n* Previous participation in this trial."
+    },
+    {
+     "id": "P22",
+     "sourceId": "S6",
+     "order": 7,
+     "text": "Participation is defined as randomisation\n* Receipt of any investigational medicinal product within 30 days before screening\n* Female who is pregnant, breast-feeding or intends to become pregnant or is of child-bearing potential and not using a highly effective contraceptive method\n* Any disorder, unwillingness or inability, which in the investigator's opinion, might jeopardise the participant's safety or compliance with the protocol"
+    }
+   ],
+   "foundBy": [
+    "search-1-01",
+    "search-1-05"
+   ],
+   "publicationDate": "2018-07-02",
+   "relevanceScore": 0.97
+  },
+  {
+   "id": "S7",
+   "url": "https://clinicaltrials.gov/study/NCT06874751",
+   "title": "SCORE: Semaglutide Effects on Cardiovascular Outcomes in People With Overweight or Obesity in the Real World",
+   "links": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT06874751",
+     "source": "valyu/valyu-clinical-trials"
+    }
+   ],
+   "source": "valyu/valyu-clinical-trials",
+   "family": "trials",
+   "valyuId": "NCT06874751",
+   "metadata": {
+    "index_version": "20261211T150606Z",
+    "index_decided": true,
+    "match_type": "exact",
+    "match_score": 0.87,
+    "data_processed_at": "2026-12-11T15:30:23Z",
+    "modification_note": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "card": {
+    "kind": "trial",
+    "nctId": "NCT06874751",
+    "acronym": "SCORE",
+    "overallStatus": "COMPLETED",
+    "enrollmentCount": 45456,
+    "enrollmentType": "actual",
+    "startDate": "2024-12-06",
+    "completionDate": "2025-03-28",
+    "resultsFirstPosted": "N/A",
+    "conditions": "Overweight, Obesity, Atherosclerotic Cardiovascular Disease (ASCVD)",
+    "interventions": [
+     {
+      "type": "OTHER",
+      "name": "No treatment given",
+      "description": "No treatment given",
+      "armGroupLabels": "Cohort: Semaglutide Users"
+     },
+     {
+      "type": "OTHER",
+      "name": "No treatment given",
+      "description": "No treatment given",
+      "armGroupLabels": "Cohort: Semaglutide Non-users"
+     }
+    ],
+    "primaryOutcomes": [
+     {
+      "measure": "Revised 5-Point Major Adverse Cardiovascular Events (MACE-5) (time-to-event)",
+      "timeFrame": "Index date, earliest of revised MACE-5 and end of follow-up, up to 30 months",
+      "description": "Measured as months\n\nOccurrence of any of the following individual component events:\n\n1. Myocardial Infarction (MI)\n2. Stroke\n3. Hospitalization for Heart Failure (HF)\n4. Coronary revascularization\n5. All-cause mortality The event date will be the earliest occurrence of one of the individual components."
+     },
+     {
+      "measure": "Revised 3-Point Major Adverse Cardiovascular Events (MACE-3) (time-to-event)",
+      "timeFrame": "Index date, earliest of revised MACE-3 and end of follow-up, up to 30 months",
+      "description": "Measured as months\n\nOccurrence of any of the following individual component events:\n\n1. MI\n2. Stroke\n3. All-cause mortality The event date will be the earliest occurrence of one of the individual components."
+     }
+    ],
+    "leadSponsor": "Novo Nordisk A/S",
+    "registryNote": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "passages": [
+    {
+     "id": "P23",
+     "sourceId": "S7",
+     "order": 0,
+     "text": "Title: Semaglutide Effects on Cardiovascular Outcomes in People With Overweight or Obesity in the Real World\nShort title: Semaglutide Effects on Cardiovascular Outcomes in People With Overweight or Obesity in the Real World\nAcronym: SCORE\nRegistry ID: NCT06874751\nStatus: COMPLETED\nStudy type: OBSERVATIONAL\nDesign: N/A, N/A, N/A, N/A\nEnrollment: 45456 actual\nStart date: 2024-12-06\nCompletion date: 2025-03-28\nResults first posted: N/A\nConditions: Overweight, Obesity, Atherosclerotic Cardiovascular Disease (ASCVD)\n\nSummary: This is a retrospective database study which includes administrative medical and pharmacy claims linked with clinical and laboratory measurements for patients in the US, to evaluate the effectiveness of once-weekly semaglutide 2.4 mg in reducing the risk of CV and other obesity-related clinical outcomes.\n\nDescription: N/A"
+    },
+    {
+     "id": "P24",
+     "sourceId": "S7",
+     "order": 1,
+     "text": "Interventions:\n- OTHER No treatment given (arms: Cohort: Semaglutide Users) No treatment given\n- OTHER No treatment given (arms: Cohort: Semaglutide Non-users) No treatment given\n\nPrimary outcomes:\n- Revised 5-Point Major Adverse Cardiovascular Events (MACE-5) (time-to-event) (time frame: Index date, earliest of revised MACE-5 and end of follow-up, up to 30 months) Measured as months\n\nOccurrence of any of the following individual component events:\n\n1. Myocardial Infarction (MI)\n2. Stroke\n3. Hospitalization for Heart Failure (HF)\n4. Coronary revascularization\n5. All-cause mortality The event date will be the earliest occurrence of one of the individual components.\n- Revised 3-Point Major Adverse Cardiovascular Events (MACE-3) (time-to-event) (time frame: Index date, earliest of revised MACE-3 and end of follow-up, up to 30 months) Measured as months"
+    },
+    {
+     "id": "P25",
+     "sourceId": "S7",
+     "order": 2,
+     "text": "Occurrence of any of the following individual component events:\n\n1. MI\n2. Stroke\n3. All-cause mortality The event date will be the earliest occurrence of one of the individual components.\n\nSecondary outcomes:\n- MI (time-to-event) (time frame: Index date, earliest of MI and end of follow-up, up to 30 months) Measured as months\n\nParticipants who were diagnosed of MI (identified using International Classification of Disease, 10th Edition, Clinical Modification [ICD-10-CM] diagnosis codes) observed during an inpatient (IP) visit. The event date will be admission date of the IP visit.\n- Stroke (time-to-event) (time frame: Index date, earliest of stroke and end of follow-up, up to 30 months) Measured as months\n\nParticipants who were diagnosed of stroke, including both ischemic and hemorrhagic, (identified using ICD-10- CM diagnosis codes) which was observed during an IP visit."
+    },
+    {
+     "id": "P26",
+     "sourceId": "S7",
+     "order": 3,
+     "text": "The event date will be the admission date of the IP visit.\n- Hospitalization for HF (time-to-event) (time frame: Index date, earliest of hospitalization for HF and end of follow up, up to 30 months) Measured as months\n\nParticipants who were diagnosed of HF (identified using ICD-10-CM diagnosis codes) observed during an IP visit. The event date will be the first observed admission date of the IP visit.\n- Coronary revascularization (time-to-event) (time frame: Index date, earliest of hospitalization for Coronary revascularization and end of follow up, up to 30 months) Measured as months\n\nParticipants with evidence of coronary revascularization in any claim (identified using ICD-10-PCS, Current Procedural Terminology [CPT], or Healthcare Common Procedure Coding System [HCPCS] procedure codes)."
+    },
+    {
+     "id": "P27",
+     "sourceId": "S7",
+     "order": 4,
+     "text": "The event date will be the first observed date of coronary revascularization.\n- All-cause mortality (time-to-event) (time frame: Index date, end of follow up, up to 30 months) Measured as months\n\nParticipants with evidence of death as recorded at the month and year level in KRD and defined as a death record observed within the last month of follow-up. The event date will be the earliest of the end of follow-up (e.g., bariatric surgery within the month of death and last month of follow-up) or the last day of the recorded month of death.\n- MACE-5 (time frame: Index date, earliest of MACE-5 and end of follow-up, up to 30 months) Measured as months\n\nOccurrence of any of the following individual component events:\n\n1. MI\n2. Stroke\n3. Hospitalization for HF\n4. Coronary revascularization\n5."
+    },
+    {
+     "id": "P28",
+     "sourceId": "S7",
+     "order": 5,
+     "text": "CV-related mortality The event date will be the earliest occurrence of one of the individual components.\n- MACE-3 (time frame: Index date, earliest of MACE-3 and end of follow-up, up to 30 months) Measured as months\n\nOccurrence of any of the following individual component events:\n\n1. MI\n2. Stroke\n3. CV-related mortality The event date will be the earliest occurrence of one of the individual components.\n- CV-related mortality (time-to-event) (time frame: Index date, earliest of MACE-3 and end of follow-up, up to 30 months) Measured as months"
+    },
+    {
+     "id": "P29",
+     "sourceId": "S7",
+     "order": 6,
+     "text": "Partcipants with any claim within ≤30 days before the date of death (i.e., the last day of the recorded month of death, where death is observed in the last month of follow-up) of the following operational definition to indicate a CV-related mortality (identified using ICD-10-CM diagnosis codes): (1) A primary diagnosis of MI (2) A primary diagnosis of ischemic or hemorrhagic stroke (3) A primary diagnosis of HF (4) Evidence of peripheral arterial revascularization, coronary revascularization, CABG, PCI, or carotid intervention in any claim (identified using ICD-10-PCS, CPT, or HCPCS procedure codes).\n\n(5) A primary diagnosis of CV hemorrhage (excluding hemorrhagic stroke) (6) A primary diagnosis of other CV conditions including unstable angina, sudden cardiac arrest, cardiogenic shock, and other cerebrovascular and CV events."
+    },
+    {
+     "id": "P30",
+     "sourceId": "S7",
+     "order": 7,
+     "text": "The event date will be the earliest of the end of follow-up (e.g., bariatric surgery within the month of death) or the date of death.\n\nEligibility: Inclusion Criteria:\n\n1. Participants with overweight or obesity defined as at least one overweight/obesity indication of a specified body mass index (BMI) above or equal to (≥) 27.0 kilogram per meter square (kg/m\\^2) and undefined obesity/overweight indications, defined by diagnoses and laboratory values\n2. Participants with established ASCVD defined as a diagnosis of MI, diagnosis of ischemic stroke, and/or evidence of peripheral arterial disease\n3. Participants who are above or equal to (≥) 45 years old by the end of data availability\n4."
+    }
+   ],
+   "foundBy": [
+    "search-1-01",
+    "search-1-05"
+   ],
+   "publicationDate": "2025-03-13",
+   "relevanceScore": 0.9470281586942939
+  },
+  {
+   "id": "S8",
+   "url": "https://clinicaltrials.gov/study/NCT07141914",
+   "title": "A Master Protocol for Semaglutide Effects on Cardiovascular and Obesity-related Outcomes in People With Overweight or Obesity in the Real World",
+   "links": [
+    {
+     "url": "https://clinicaltrials.gov/study/NCT07141914",
+     "source": "valyu/valyu-clinical-trials"
+    }
+   ],
+   "source": "valyu/valyu-clinical-trials",
+   "family": "trials",
+   "valyuId": "NCT07141914",
+   "metadata": {
+    "index_version": "20261211T150606Z",
+    "index_decided": true,
+    "match_type": "exact",
+    "match_score": 0.82,
+    "data_processed_at": "2026-12-11T15:30:23Z",
+    "modification_note": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "card": {
+    "kind": "trial",
+    "nctId": "NCT07141914",
+    "overallStatus": "COMPLETED",
+    "enrollmentCount": 285327,
+    "enrollmentType": "actual",
+    "startDate": "2025-08-29",
+    "completionDate": "2025-12-19",
+    "conditions": "Overweight, Obesity, Heart Failure (HF), Atherosclerotic Cardiovascular Disease (ASCVD), Primary Prevention",
+    "interventions": [
+     {
+      "type": "OTHER",
+      "name": "No treatment given",
+      "description": "No treatment given",
+      "armGroupLabels": "Cohort: Semaglutide users"
+     },
+     {
+      "type": "OTHER",
+      "name": "No treatment given",
+      "description": "No treatment given",
+      "armGroupLabels": "Cohort: Semaglutide Non-users"
+     }
+    ],
+    "primaryOutcomes": [
+     {
+      "measure": "Revised 5-Point Major Adverse Cardiovascular Events (MACE-5) (time-to-event)",
+      "timeFrame": "Index date, earliest of revised MACE-5 and end of follow-up; up to 42 months",
+      "description": "Measured as Months\n\nOccurrence of any of the following individual component events:\n\n1. Myocardial infarction (MI)\n2. Stroke\n3. Hospitalization for HF\n4. Coronary revascularization (including coronary artery bypass grafting and percutaneous coronary intervention)\n5. All-cause mortality\n\nThe event date will be the earliest occurrence of one of the individual components."
+     },
+     {
+      "measure": "Revised 3-point Major Adverse Cardiovascular Events MACE-3 (time-to-event)",
+      "timeFrame": "Index date, earliest of revised MACE-3 and end of follow-up; up to 42 months",
+      "description": "Measured in Months\n\nOccurrence of any of the following individual component events:\n\n1. MI\n2. Stroke\n3. All-cause mortality\n\nThe event date will be the earliest occurrence of one of the individual components."
+     }
+    ],
+    "registryNote": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record.",
+    "incomplete": true
+   },
+   "passages": [
+    {
+     "id": "P31",
+     "sourceId": "S8",
+     "order": 0,
+     "text": "Title: A Master Protocol for Semaglutide Effects on Cardiovascular and Obesity-related Outcomes in People With Overweight or Obesity in the Real World\nShort title: A Master Protocol for Semaglutide Effects on Cardiovascular and Obesity-related Outcomes in People With Overweight or Obesity in the Real World\nRegistry ID: NCT07141914\nStatus: COMPLETED\nStudy type: OBSERVATIONAL\nEnrollment: 285327 actual\nStart date: 2025-08-29\nCompletion date: 2025-12-19\nConditions: Overweight, Obesity, Heart Failure (HF), Atherosclerotic Cardiovascular Disease (ASCVD), Primary Prevention\n\nSummary: This study aims to evaluate the association of once-weekly semaglutide with the risk of cardiovascular (CV) and other obesity-related clinical outcomes in three study populations (Heart failure (HF), clinical Atherosclerotic Cardiovascular Disease (ASCVD), primary prevention)."
+    },
+    {
+     "id": "P32",
+     "sourceId": "S8",
+     "order": 1,
+     "text": "This is a retrospective cohort study which includes administrative medical and pharmacy claims linked with clinical and laboratory measurements for participants in the US during January 1, 2016 - December 31, 2024.\n\nInterventions:\n- OTHER No treatment given (arms: Cohort: Semaglutide users) No treatment given\n- OTHER No treatment given (arms: Cohort: Semaglutide Non-users) No treatment given\n\nPrimary outcomes:\n- Revised 5-Point Major Adverse Cardiovascular Events (MACE-5) (time-to-event) (time frame: Index date, earliest of revised MACE-5 and end of follow-up; up to 42 months) Measured as Months\n\nOccurrence of any of the following individual component events:\n\n1. Myocardial infarction (MI)\n2. Stroke\n3. Hospitalization for HF\n4. Coronary revascularization (including coronary artery bypass grafting and percutaneous coronary intervention)\n5. All-cause mortality"
+    },
+    {
+     "id": "P33",
+     "sourceId": "S8",
+     "order": 2,
+     "text": "The event date will be the earliest occurrence of one of the individual components.\n- Revised 3-point Major Adverse Cardiovascular Events MACE-3 (time-to-event) (time frame: Index date, earliest of revised MACE-3 and end of follow-up; up to 42 months) Measured in Months\n\nOccurrence of any of the following individual component events:\n\n1. MI\n2. Stroke\n3. All-cause mortality\n\nThe event date will be the earliest occurrence of one of the individual components.\n\nEligibility: Inclusion Criteria:\n\n1. Participants with overweight or obesity defined as at least one overweight/obesity indication of a specified body mass index (BMI) more than or equal to (≥) 27.0 kilogram per meter square (kg/m2) and undefined obesity indications, defined by diagnoses and laboratory values, during January 1, 2016 to December 31, 2024\n2."
+    },
+    {
+     "id": "P34",
+     "sourceId": "S8",
+     "order": 3,
+     "text": "Participants with a record indicating the study population of interest during January 1, 2016 to December 31, 2024\n\n1. HF: Diagnosis of HF 2. Clinical ASCVD: Diagnosis or procedure codes indicating:Coronary artery disease (CAD) including acute coronary syndrome (ACS; i.e., myocardial infarction [MI] or unstable angina), stable angina, coronary or other arterial revascularization or intervention, ischemic stroke, transient ischemic attack (TIA), carotid or other arterial stenosis, peripheral arterial disease (PAD) including aortic aneurysm 3. Primary Prevention: Patients at risk for developing ASCVD defined as the presence of more than or equal to (≥) 3 of the following risk factors\n\n1. Smoking history\n2. Dyslipidaemia\n3. Hypertension\n4. Prediabetes\n5. Chronic kidney disease (CKD) or evidence of kidney function decline/kidney damage\n6."
+    },
+    {
+     "id": "P35",
+     "sourceId": "S8",
+     "order": 4,
+     "text": "High-sensitivity C-reactive protein (hs-CRP) more than or equal to (≥) 2 milligram per litre (mg/L)\n\n3. Participants who are more than or equal to (≥) 45 years old by December 31, 2024\n\n4. Participants will be divided into the following groups: those who initiate semaglutide on or after the eligibility date and June 4, 2021 (semaglutide users; date of initiation termed the index date) or participants with no evidence of semaglutide usage during January 1, 2016 to December 31, 2024 (non-users; a randomly selected date with ≥ 1 pharmacy claim on or after the eligibility date and June 4, 2021 will be termed the index date)\n\n5. Participant with continuous insurance enrolment eligibility more than or equal to (≥) 12 months prior to the index date (the baseline period)\n\n6. Participants with re-confirmed overweight/obesity indication during the baseline period\n\nExclusion Criteria:\n\n1."
+    },
+    {
+     "id": "P36",
+     "sourceId": "S8",
+     "order": 5,
+     "text": "Population specific exclusion criteria:\n\n1. HF and Clinical ASCVD Populations: Diagnosis of end-stage HF\n2. Primary Prevention Population: Diagnosis of HF or haemorrhagic stroke, or evidence of clinical ASCVD\n\n2. Participants with a diagnosis of chronic or acute pancreatitis\n\n3. Participants with a diagnosis of multiple endocrine neoplasia type 2 or medullary thyroid carcinoma\n\n4. Participants with end-stage kidney disease (ESKD) including chronic or intermittent haemodialysis or peritoneal dialysis and/or kidney transplant\n\n5. More than or equal to (≥ 2) diagnoses of cancer (excluding non-melanoma skin cancer)\n\n6. Pregnancy in female participants\n\n7."
+    },
+    {
+     "id": "P37",
+     "sourceId": "S8",
+     "order": 6,
+     "text": "Evidence of diabetes including more than or equal to (≥) 2 diagnoses of type 1 diabetes or more than or equal to (≥) 2 diagnoses of type 2 diabetes on distinct dates, use of a glucose-lowering agent, and/or glycated haemoglobin (HbA1c) laboratory result more than or equal to ≥ 6.5 percent (%)\n\n8. Use of a glucagon-like peptide-1 (GLP-1) or GLP-1/gastric inhibitory polypeptide (GIP) receptor agonist approved for weight management during the baseline period\n\n9. Participants with evidence of bariatric surgery"
+    }
+   ],
+   "foundBy": [
+    "search-1-01",
+    "search-1-05"
+   ],
+   "publicationDate": "2025-08-26",
+   "relevanceScore": 0.9367295840188796
+  },
+  {
+   "id": "S9",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b",
+   "title": "WEGOVY (SEMAGLUTIDE) INJECTION, SOLUTION WEGOVY (SEMAGLUTIDE) TABLET [NOVO NORDISK PHARMACEUTICAL INDUSTRIES, LP]",
+   "links": [
+    {
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee06186f-2aa3-4990-a760-757579d8f77b",
+     "source": "valyu/valyu-drug-labels"
+    }
+   ],
+   "source": "valyu/valyu-drug-labels",
+   "family": "drug_labels",
+   "valyuId": "dailymed-ee06186f-2aa3-4990-a760-757579d8f77b",
+   "metadata": {},
+   "card": {
+    "kind": "drug_label",
+    "dailymedId": "ee06186f-2aa3-4990-a760-757579d8f77b",
+    "drug": "WEGOVY (SEMAGLUTIDE) INJECTION, SOLUTION WEGOVY (SEMAGLUTIDE) TABLET [NOVO NORDISK PHARMACEUTICAL INDUSTRIES, LP]",
+    "labelDate": "2026-06-30"
+   },
+   "passages": [
+    {
+     "id": "P38",
+     "sourceId": "S9",
+     "order": 0,
+     "text": "# WEGOVY (SEMAGLUTIDE) INJECTION, SOLUTION WEGOVY (SEMAGLUTIDE) TABLET [NOVO NORDISK PHARMACEUTICAL INDUSTRIES, LP]\n**SetId:** ee06186f-2aa3-4990-a760-757579d8f77b\n\n## WARNING: RISK OF THYROID C-CELL TUMORS\n- In rodents, semaglutide causes dose-dependent and treatment-duration-dependent thyroid C-cell tumors at clinically relevant exposures. It is unknown whether WEGOVY causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as human relevance of semaglutide-induced rodent thyroid C-cell tumors has not been determined [see Warnings and Precautions ( 5.1 ), Nonclinical Toxicology ( 13.1 )] .\n- WEGOVY is contraindicated in patients with a personal or family history of MTC or in patients with Multiple Endocrine Neoplasia syndrome type 2 (MEN 2) [see Contraindications ( 4 )] ."
+    },
+    {
+     "id": "P39",
+     "sourceId": "S9",
+     "order": 1,
+     "text": "Counsel patients regarding the potential risk for MTC with the use of WEGOVY and inform them of symptoms of thyroid tumors (e.g., a mass in the neck, dysphagia, dyspnea, persistent hoarseness). Routine monitoring of serum calcitonin or using thyroid ultrasound is of uncertain value for early detection of MTC in patients treated with WEGOVY [see Contraindications ( 4 ), Warnings and Precautions ( 5.1 )] .\n\n## 1 INDICATIONS AND USAGE\nWEGOVY injection is indicated in combination with a reduced calorie diet and increased physical activity:\n\nWEGOVY tablets are indicated in combination with a reduced calorie diet and increased physical activity:\n\nLimitations of Use\n\nConcomitant use of WEGOVY (semaglutide) tablets or WEGOVY (semaglutide) injection with other semaglutide-containing products or with any other GLP-1 receptor agonist is not recommended."
+    },
+    {
+     "id": "P40",
+     "sourceId": "S9",
+     "order": 2,
+     "text": "- to reduce the risk of major adverse cardiovascular (CV) events (CV death, non-fatal myocardial infarction, or non-fatal stroke) in adults with established CV disease and either obesity or overweight.\n- to reduce excess body weight and maintain weight reduction long term in: o adults and pediatric patients aged 12 years and older with obesity. o adults with overweight in the presence of at least one weight-related comorbid condition.\n- o adults and pediatric patients aged 12 years and older with obesity.\n- o adults with overweight in the presence of at least one weight-related comorbid condition.\n- for the treatment of noncirrhotic metabolic dysfunction-associated steatohepatitis (MASH), formerly known as nonalcoholic steatohepatitis (NASH), with moderate to advanced liver fibrosis (consistent with stages F2 to F3 fibrosis) in adults."
+    },
+    {
+     "id": "P41",
+     "sourceId": "S9",
+     "order": 3,
+     "text": "This indication is approved under accelerated approval based on improvement of MASH and fibrosis [see Clinical Studies ( 14.4 )] . Continued approval for this indication may be contingent upon the verification and description of clinical benefit in a confirmatory trial.\n\n- o adults and pediatric patients aged 12 years and older with obesity.\n- o adults with overweight in the presence of at least one weight-related comorbid condition.\n\n- to reduce the risk of major adverse CV events (CV death, non-fatal myocardial infarction, or non-fatal stroke) in adults with established CV disease and either obesity or overweight.\n- to reduce excess body weight and maintain weight reduction long term in adults with obesity, or in adults with overweight in the presence of at least one weight-related comorbid condition."
+    },
+    {
+     "id": "P42",
+     "sourceId": "S9",
+     "order": 4,
+     "text": "## 2 DOSAGE AND ADMINISTRATION\nIn patients with diabetes, monitor blood glucose prior to starting and during WEGOVY treatment. ( 2.1 )\n\nWEGOVY Injection\n\nWEGOVY Tablets\n\n- Administer WEGOVY injection once weekly as an adjunct to diet and increased physical activity, on the same day each week, at any time of day, with or without meals. ( 2.1 )\n- Inject subcutaneously in the abdomen, thigh, or upper arm. ( 2.1 )\n- Initiate at 0.25 mg once weekly for 4 weeks. Then follow the dosage escalation schedule in Table 1, titrating every 4 weeks to achieve the maintenance dosage. ( 2.2 )\n- The usual recommended maintenance dosage of WEGOVY injection is 2.4 mg once week"
+    }
+   ],
+   "foundBy": [
+    "search-1-02"
+   ],
+   "publicationDate": "2026-06-30",
+   "relevanceScore": 0.97
+  },
+  {
+   "id": "S10",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f5e548d0-cc79-4c34-a3f5-e20a5b8b6564",
+   "title": "WEGOVY (SEMAGLUTIDE) INJECTION, SOLUTION [A-S MEDICATION SOLUTIONS]",
+   "links": [
+    {
+     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f5e548d0-cc79-4c34-a3f5-e20a5b8b6564",
+     "source": "valyu/valyu-drug-labels"
+    }
+   ],
+   "source": "valyu/valyu-drug-labels",
+   "family": "drug_labels",
+   "valyuId": "dailymed-f5e548d0-cc79-4c34-a3f5-e20a5b8b6564",
+   "metadata": {},
+   "card": {
+    "kind": "drug_label",
+    "dailymedId": "f5e548d0-cc79-4c34-a3f5-e20a5b8b6564",
+    "drug": "WEGOVY (SEMAGLUTIDE) INJECTION, SOLUTION [A-S MEDICATION SOLUTIONS]",
+    "labelDate": "2024-04-25"
+   },
+   "passages": [
+    {
+     "id": "P43",
+     "sourceId": "S10",
+     "order": 0,
+     "text": "# WEGOVY (SEMAGLUTIDE) INJECTION, SOLUTION [A-S MEDICATION SOLUTIONS]\n**SetId:** f5e548d0-cc79-4c34-a3f5-e20a5b8b6564\n\n## WARNING: RISK OF THYROID C-CELL TUMORS\n- In rodents, semaglutide causes dose-dependent and treatment-duration-dependent thyroid C-cell tumors at clinically relevant exposures. It is unknown whether WEGOVY causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as human relevance of semaglutide-induced rodent thyroid C-cell tumors has not been determined [see Warnings and Precautions ( 5.1 ) and Nonclinical Toxicology ( 13.1 )] .\n- WEGOVY is contraindicated in patients with a personal or family history of MTC or in patients with Multiple Endocrine Neoplasia syndrome type 2 (MEN 2) [see Contraindications ( 4 )] ."
+    },
+    {
+     "id": "P44",
+     "sourceId": "S10",
+     "order": 1,
+     "text": "Counsel patients regarding the potential risk for MTC with the use of WEGOVY and inform them of symptoms of thyroid tumors (e.g. a mass in the neck, dysphagia, dyspnea, persistent hoarseness). Routine monitoring of serum calcitonin or using thyroid ultrasound is of uncertain value for early detection of MTC in patients treated with WEGOVY [see Contraindications ( 4 ) and Warnings and Precautions ( 5.1 )] .\n\n## 1 INDICATIONS AND USAGE\nWEGOVY is indicated in combination with a reduced calorie diet and increased physical activity:\n\nLimitations of Use"
+    },
+    {
+     "id": "P45",
+     "sourceId": "S10",
+     "order": 2,
+     "text": "- to reduce the risk of major adverse cardiovascular events (cardiovascular death, non-fatal myocardial infarction, or non-fatal stroke) in adults with established cardiovascular disease and either obesity or overweight.\n- to reduce excess body weight and maintain weight reduction long term in: o Adults and pediatric patients aged 12 years and older with obesity\n- o Adults and pediatric patients aged 12 years and older with obesity\n- o Adults with overweight in the presence of at least one weight-related comorbid condition.\n\n- o Adults and pediatric patients aged 12 years and older with obesity\n\n- WEGOVY contains semaglutide. Coadministration with other semaglutide-containing products or with any other GLP-1 receptor agonist is not recommended."
+    },
+    {
+     "id": "P46",
+     "sourceId": "S10",
+     "order": 3,
+     "text": "## 2 DOSAGE AND ADMINISTRATION\n- Administer WEGOVY once weekly as an adjunct to diet and increased physical activity, on the same day each week, at any time of day, with or without meals (2.1). • Inject subcutaneously in the abdomen, thigh or upper arm (2.1).\n- Inject subcutaneously in the abdomen, thigh or upper arm (2.1).\n- In patients with type 2 diabetes, monitor blood glucose prior to starting and during WEGOVY treatment (2.1).\n- Initiate at 0.25 mg once weekly for 4 weeks. Then follow the dosage escalation schedule, titrating every 4 weeks to achieve the maintenance dosage (2.2 , 2.3).\n- The maintenance dosage of WEGOVY in adults is either 2.4 mg (recommended) or 1.7 mg once weekly (2.2) .\n- The maintenance dosage of WEGOVY in pediatric patients aged 12 years and older is 2.4 mg once weekly (2.3).\n\n- Inject subcutaneously in the abdomen, thigh or upper arm (2.1)."
+    },
+    {
+     "id": "P47",
+     "sourceId": "S10",
+     "order": 4,
+     "text": "## 2.1 Important Monitoring and Administration Instructions\n- In patients with type 2 diabetes, monitor blood glucose prior to starting WEGOVY and during WEGOVY treatment [see Warnings and Precautions (5.4 )].\n- Prior to initiation of WEGOVY, train patients on proper injection technique. Refer to the accompanying Instructions for Use for complete administration instructions with illustrations.\n- Inspect WEGOVY visually prior to each injection. Only use if solution is clear, colorless, and contains no particles.\n- Administer WEGOVY in combination with a reduced-calorie diet and increased physical activity.\n- Administer WEGOVY once weekly, on the same day each week, at any time of day, with or without meals.\n- Inject WEGOVY subcutaneously in the abdomen, thigh, or upper arm. The time of day and the injection site can be changed without dose adjustment.\n\n## 3 DOSAGE FORMS AND STRENGTHS\nInjection: clear, colorless solution available in 5 pre-filled, disposable, single-dose pens:\n\n- 0.25 mg/0.5 mL\n- 0.5 mg/0.5 mL\n- 1 mg/0.5"
+    }
+   ],
+   "foundBy": [
+    "search-1-02"
+   ],
+   "publicationDate": "2024-04-25",
+   "relevanceScore": 0.97
+  },
+  {
+   "id": "S11",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42495454/",
+   "title": "Evaluating the Cardiovascular Benefits of Innovator Semaglutide 2.4 mg (Recombinant DNA (r-DNA)) in Patients With Overweight or Obesity: A Critical Review of Current Evidence",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42495454/",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://pubmed.ncbi.nlm.nih.gov/42495454/",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "pubmed.ncbi.nlm.nih.gov",
+    "pageDate": "2026-06-22",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P48",
+     "sourceId": "S11",
+     "order": 0,
+     "text": "Journal Information:\nID: 2168-8184, Cureus\nTitle: Cureus\nISSN: 2168-8184\nPublisher: Cureus\nLocation: Palo Alto (CA)\n\nTitle: Evaluating the Cardiovascular Benefits of Innovator Semaglutide 2.4 mg (Recombinant DNA (r-DNA)) in Patients With Overweight or Obesity: A Critical Review of Current Evidence"
+    },
+    {
+     "id": "P49",
+     "sourceId": "S11",
+     "order": 1,
+     "text": "Authors:\n- Alexander Muacevic\n- John R Adler\n- Brij Teli\n- Sunil Sathe\n- Ravi Kalra\n- Vivek Mahajan\n- Ajit Mehta\n- Rituprana Shinde\n- Brijesh Kunwar\n- Pravin R Kahale\n- Amit Sinkar\n- Priya Palimkar\n- Mohan Magdum\n- Vaishali Deshmukh\n- Varun Nivargi\n- Jignesh Parikh\n- Suraj Patil\n- Ranjeet Patil\n- Akshay Kashid\n- Amit Thopte\n- Rahul Sawant\n- Sachin Lakade\n- Jagjeet Deshmukh\n- Krishna Dhoot\n- Bhushan Bari\n- Anesh Jain\n- Naresh Munot\n- Vishnu Mane\n- Rahul Patil\n- Kaushik Sheth\n- Omkar Thopte\n- Vikrant Khese\n- Vivek Arya\n- Shrikant Somani\n- DB Gaware\n- Vivek Patel\n- Vahid Bharmal\n- Abhijit Khadtare\n- Anand Ahuja\n- Satish Sawant\n- Abhishek Bhargava\n- Prashant Rajput\n\nObesity and cardiovascular (CV) disease (CVD) are tightly intertwined global epidemics, with excess adiposity now recognized as a major, modifiable driver of atherosclerotic events, heart failure, and mortality."
+    },
+    {
+     "id": "P50",
+     "sourceId": "S11",
+     "order": 2,
+     "text": "Despite advances in cardiometabolic care, residual CV risk remains high in people with obesity, underscoring the need for therapies that both reduce body weight and directly modify CV risk. Semaglutide, a long-acting glucagon-like peptide-1 receptor agonist (GLP-1RA), has emerged as a pivotal agent across the cardiometabolic spectrum, culminating in the SELECT trial, which demonstrated a reduction in three-point major adverse CV events (3P-MACE) in people with obesity and established CVD but without diabetes. Complementary evidence from heart failure with preserved ejection fraction (HFpEF) trials and real-world studies further supports a broad CV and functional benefit profile."
+    },
+    {
+     "id": "P51",
+     "sourceId": "S11",
+     "order": 3,
+     "text": "This narrative review synthesizes data from randomized controlled trials (RCTs) and real-world evidence (RWE) on Wegovy® (semaglutide 2.4 mg, a recombinant DNA-derived GLP-1RA) in obesity with CVD, with a focus on SELECT, mediation analyses suggesting weight-independent CV effects, and outcomes in obesity-related HFpEF. We also discuss guideline positioning, regulatory milestones-including the 2025 Central Drugs Standard Control Organization (CDSCO) approval in India-and the evolving competitive landscape. Overall, semaglutide 2.4 mg represents the first and only anti-obesity medication with proven CV benefit in people with obesity without type 2 diabetes (T2D), with important implications for clinical practice and health policy.\n\nKeywords:\ncardiovascular risk reduction, hfpef, obesity without diabetes, select trial, semaglutide 2.4 mg"
+    },
+    {
+     "id": "P52",
+     "sourceId": "S11",
+     "order": 4,
+     "text": "Publication Dates:\n- pub: 22-06-2026\n- collection: 01-06-2026\n\n## Introduction and background\nThe global burden of obesity and cardiovascular disease\nObesity has transitioned from a predominantly high-income country problem to a truly global health crisis, with rising prevalence across all regions and age groups. Excess adiposity is now a leading contributor to cardiovascular (CV) disease (CVD), which remains the foremost cause of death worldwide. Recent estimates indicate that 1.95 million CVD deaths were attributable to elevated BMI in 2021, highlighting the scale of the problem [1]. Parallel analyses show that while age-standardized CV mortality has declined over recent decades, the burden specifically attributable to overweight and obesity has increased substantially [2]."
+    },
+    {
+     "id": "P53",
+     "sourceId": "S11",
+     "order": 5,
+     "text": "In fact, while CV mortality has decreased over the past two decades, overweight- and obesity-related CV deaths have increased threefold [3,4]. The World Obesity Federation further reports that approximately 16% of global ischemic heart disease (IHD) deaths are due to high BMI [5]. These data underscore that obesity is not merely a cosmetic or lifestyle issue but a central driver of global CV morbidity and mortality, demanding targeted therapeutic strategies.\n\nObesity clusters with a wide"
+    }
+   ],
+   "foundBy": [
+    "search-1-03"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2026-06-22",
+   "relevanceScore": 0.97
+  },
+  {
+   "id": "S12",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37952131",
+   "title": "Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37952131",
+     "source": "valyu/valyu-pubmed"
+    },
+    {
+     "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2307563",
+     "source": "web"
+    },
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37952131/",
+     "source": "web"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "a3e0c886-40f5-5903-8f4a-98d37153256f:37952131:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "A Michael Lincoff",
+     "Kirstine Brown-Frandsen",
+     "Helen M Colhoun",
+     "John Deanfield",
+     "Scott S Emerson",
+     "Sille Esbjerg",
+     "Søren Hardt-Lindberg",
+     "G Kees Hovingh",
+     "Steven E Kahn",
+     "Robert F Kushner",
+     "Ildiko Lingvay",
+     "Tugce K Oral",
+     "Marie M Michelsen",
+     "Jorge Plutzky",
+     "Christoffer W Tornøe",
+     "Donna H Ryan",
+     "SELECT Trial Investigators"
+    ],
+    "citation": "A Michael Lincoff et al. (2023). Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes.https://doi.org/10.1056/NEJMoa2307563",
+    "publicationDate": "2023-12-14",
+    "doi": "10.1056/NEJMoa2307563",
+    "pmid": "37952131",
+    "citationCount": 2629
+   },
+   "passages": [
+    {
+     "id": "P54",
+     "sourceId": "S12",
+     "order": 0,
+     "text": "BACKGROUND: Semaglutide, a glucagon-like peptide-1 receptor agonist, has been shown to reduce the risk of adverse cardiovascular events in patients with diabetes. Whether semaglutide can reduce cardiovascular risk associated with overweight and obesity in the absence of diabetes is unknown.\n\nMETHODS: In a multicenter, double-blind, randomized, placebo-controlled, event-driven superiority trial, we enrolled patients 45 years of age or older who had preexisting cardiovascular disease and a body-mass index (the weight in kilograms divided by the square of the height in meters) of 27 or greater but no history of diabetes. Patients were randomly assigned in a 1:1 ratio to receive once-weekly subcutaneous semaglutide at a dose of 2.4 mg or placebo."
+    },
+    {
+     "id": "P55",
+     "sourceId": "S12",
+     "order": 1,
+     "text": "The primary cardiovascular end point was a composite of death from cardiovascular causes, nonfatal myocardial infarction, or nonfatal stroke in a time-to-first-event analysis. Safety was also assessed.\n\nRESULTS: A total of 17,604 patients were enrolled; 8803 were assigned to receive semaglutide and 8801 to receive placebo. The mean (±SD) duration of exposure to semaglutide or placebo was 34.2±13.7 months, and the mean duration of follow-up was 39.8±9.4 months. A primary cardiovascular end-point event occurred in 569 of the 8803 patients (6.5%) in the semaglutide group and in 701 of the 8801 patients (8.0%) in the placebo group (hazard ratio, 0.80; 95% confidence interval, 0.72 to 0.90; P<0.001). Adverse events leading to permanent discontinuation of the trial product occurred in 1461 patients (16.6%) in the semaglutide group and 718 patients (8.2%) in the placebo group (P<0.001)."
+    },
+    {
+     "id": "P56",
+     "sourceId": "S12",
+     "order": 2,
+     "text": "CONCLUSIONS: In patients with preexisting cardiovascular disease and overweight or obesity but without diabetes, weekly subcutaneous semaglutide at a dose of 2.4 mg was superior to placebo in reducing the incidence of death from cardiovascular causes, nonfatal myocardial infarction, or nonfatal stroke at a mean follow-up of 39.8 months. (Funded by Novo Nordisk; SELECT ClinicalTrials.gov number, NCT03574597.)."
+    },
+    {
+     "id": "P57",
+     "sourceId": "S12",
+     "order": 3,
+     "text": "[Original Article](https://www.nejm.org/browse/nejm-article-type/original-article)\n\nShare on\n\n- [](https://www.nejm.org/#facebook)\n- [](https://www.nejm.org/#x)\n- [](https://www.nejm.org/#linkedin)\n- [](https://www.nejm.org/#email)\n- [](https://www.nejm.org/#bluesky)\n- [](https://www.nejm.org/#threads)\n- [![Roon](https://embeds.roon.com/nejm/roon-icon.svg)](https://www.nejm.org/#digg)\n\n# Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes\n\nAuthors: A. Michael Lincoff, M.D. [https://orcid.org/0000-0001-8175-2121](https://orcid.org/0000-0001-8175-2121), Kirstine Brown-Frandsen, M.D., Helen M. Colhoun, M.D., John Deanfield, M.D., Scott S. Emerson, M.D., Ph.D., Sille Esbjerg, M.Sc., Søren Hardt-Lindberg, M.D., Ph.D., +9 , G. Kees Hovingh, M.D., Ph.D., Steven E. Kahn, M.B., Ch.B., Robert F. Kushner, M.D., Ildiko Lingvay, M.D., M.P.H."
+    },
+    {
+     "id": "P58",
+     "sourceId": "S12",
+     "order": 4,
+     "text": "[https://orcid.org/0000-0001-7006-7401](https://orcid.org/0000-0001-7006-7401), Tugce K. Oral, M.D., Marie M. Michelsen, M.D., Ph.D., Jorge Plutzky, M.D., Christoffer W. Tornøe, Ph.D., and Donna H. Ryan, M.D., for the SELECT Trial Investigators[*](#fn1)[Author Info & Affiliations](#tab-contributors)Published November 11, 2023N Engl J Med 2023;389:2221-2232DOI: 10.1056/NEJMoa2307563[VOL. 389 NO. 24](https://www.nejm.org/toc/nejm/389/24)[Copyright © 2023](#tab-information)"
+    },
+    {
+     "id": "P59",
+     "sourceId": "S12",
+     "order": 5,
+     "text": "[](https://www.nejm.org/servlet/linkout?type=rightslink&url=publisherName%3Dmassmed%26author%3DA.%2BMichael%2BLincoff%252C%2BKirstine%2BBrown-Frandsen%252C%2BHelen%2BM.%2BColhoun%252C%2Bet%2Bal%26publication%3Dnejm%26orderBeanReset%3Dtrue%26volumeNum%3D389%26issueNum%3D24%26contentID%3D10.1056%252FNEJMoa2307563%26title%3DSemaglutide%2Band%2BCardiovascular%2BOutcomes%2Bin%2BObesity%2Bwithout%2BDiabetes%26publicationDate%3D12%252F14%252F2023)[](https://www.nejm.org/about-nejm/reprints)[](https://www.nejm.org/cms/asset/4eac8818-d769-47ab-bd0a-b1252a50167f/nejmoa2307563.pptx) [](#tab-citations)[](https://www.nejm.org/doi/pdf/10.1056/NEJMoa2307563)\n\n## Abstract\n\n### Background\n\nSemaglutide, a glucagon-like peptide-1 receptor agonist, has been shown to reduce the risk of adverse cardiovascular events in patients with diabetes."
+    },
+    {
+     "id": "P60",
+     "sourceId": "S12",
+     "order": 6,
+     "text": "Whether semaglutide can reduce cardiovascular risk associated with overweight and obesity in the absence of diabetes is unknown.\n\n### Methods\n\nIn a multicenter, double-blind, randomized, placebo-controlled, event-driven superiority trial, we enrolled patients 45 years of age or older who had preexisting cardiovascular disease and a body-mass index (the weight in kilograms divided by the square of the height in meters) of 27 or greater but no history of diabetes. Patients were randomly assigned in a 1:1 ratio to receive once-weekly subcutaneous semaglutide at a dose of 2.4 mg or placebo. The primary cardiovascular end point was a composite of death from cardiovascular causes, nonfatal myocardial infarction, or nonfatal stroke in a time-to-first-event analysis. Safety was also assessed."
+    },
+    {
+     "id": "P61",
+     "sourceId": "S12",
+     "order": 7,
+     "text": "[![](https://www.nejm.org/cms/asset/d755b36a-4a27-4d9a-86e0-b334e2a58026/nejmdo007319_thumb.jpg)](https://www.nejm.org/do/10.1056/NEJMdo007319/full/)\n\n[Research Summary](https://www.nejm.org/browse/nejm-media-type/research-summary)\n\n###### [Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes](https://www.nejm.org/do/10.1056/NEJMdo007319/full/)\n\n### Results\n\nA total of 17,604 patients were enrolled; 8803 were assigned to receive semaglutide and 8801 to receive placebo. The mean (±SD) duration of exposure to semaglutide or placebo was 34.2±13.7 months, and the mean duration of follow-up was 39.8±9.4 months. A primary cardiovascular end-point event occurred in 569 of the 8803 patients (6.5%) in the semaglutide group and in 701 of the 8801 patients (8.0%) in the placebo group (hazard ratio, 0.80; 95% confidence interval, 0.72 to 0.90; P<0.001).\n\nAdverse events leading to permanent discontinuation of the trial product occurred in 1461 patients (16.6%) in the semaglutide group and 718 patients (8."
+    }
+   ],
+   "foundBy": [
+    "search-1-04",
+    "search-1-03"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2023-12-14",
+   "authors": [
+    "A Michael Lincoff",
+    "Kirstine Brown-Frandsen",
+    "Helen M Colhoun",
+    "John Deanfield",
+    "Scott S Emerson",
+    "Sille Esbjerg",
+    "Søren Hardt-Lindberg",
+    "G Kees Hovingh",
+    "Steven E Kahn",
+    "Robert F Kushner",
+    "Ildiko Lingvay",
+    "Tugce K Oral",
+    "Marie M Michelsen",
+    "Jorge Plutzky",
+    "Christoffer W Tornøe",
+    "Donna H Ryan",
+    "SELECT Trial Investigators"
+   ],
+   "doi": "10.1056/NEJMoa2307563",
+   "citation": "A Michael Lincoff et al. (2023). Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes.https://doi.org/10.1056/NEJMoa2307563",
+   "citationCount": 2629,
+   "abstract": "Title: Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes.\n\nAuthors: A Michael Lincoff, Kirstine Brown-Frandsen, Helen M Colhoun, John Deanfield, Scott S Emerson, Sille Esbjerg, Søren Hardt-Lindberg, G Kees Hovingh, Steven E Kahn, Robert F Kushner, Ildiko Lingvay, Tugce K Oral, Marie M Michelsen, Jorge Plutzky, Christoffer W Tornøe, Donna H Ryan, SELECT Trial Investigators\n\nBACKGROUND: Semaglutide, a glucagon-like peptide-1 receptor agonist, has been shown to reduce the risk of adverse cardiovascular events in patients with diabetes. Whether semaglutide can reduce cardiovascular risk associated with overweight and obesity in the absence of diabetes is unknown.\n\nMETHODS: In a multicenter, double-blind, randomized, placebo-controlled, event-driven superiority trial, we enrolled patients 45 years of age or older who had preexisting cardiovascular disease and a body-mass index (the weight in kilograms divided by the square of the height in meters) of 27 or greater but no history of diabetes. Patients were randomly assigned in a 1:1 ratio to receive once-weekly subcutaneous semaglutide at a dose of 2.4 mg or placebo. The primary cardiovascular end point was a composite of death from cardiovascular causes, nonfatal myocardial infarction, or nonfatal stroke in a time-to-first-event analysis. Safety was also assessed.\n\nRESULTS: A total of 17,604 patients were enrolled; 8803 were assigned to receive semaglutide and 8801 to receive placebo. The mean (±SD) duration of exposure to semaglutide or placebo was 34.2±13.7 months, and the mean duration of follow-up was 39.8±9.4 months. A primary cardiovascular end-point event occurred in 569 of the 8803 patients (6.5%) in the semaglutide group and in 701 of the 8801 patients (8.0%) in the placebo group (hazard ratio, 0.80; 95% confidence interval, 0.72 to 0.90; P<0.001). Adverse events leading to permanent discontinuation of the trial product occurred in 1461 patients (16.6%) in the semaglutide group and 718 patients (8.2%) in the placebo group (P<0.001).\n\nCONCLUSIONS: In patients with preexisting cardiovascular disease and overweight or obesity but without diabetes, weekly subcutaneous semaglutide at a dose of 2.4 mg was superior to placebo in reducing the incidence of death from cardiovascular causes, nonfatal myocardial infarction, or nonfatal stroke at a mean follow-up of 39.8 months. (Funded by Novo Nordisk; SELECT ClinicalTrials.gov number, NCT03574597.).",
+   "relevanceScore": 0.97,
+   "trialNctId": "NCT03574597"
+  },
+  {
+   "id": "S13",
+   "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(25)01375-3/fulltext",
+   "title": "Semaglutide and cardiovascular outcomes by baseline and changes in adiposity measurements: a prespecified analysis of the SELECT trial - The Lancet",
+   "links": [
+    {
+     "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(25)01375-3/fulltext",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(25)01375-3/fulltext",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "thelancet.com",
+    "pageDate": "2025-10-22",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P62",
+     "sourceId": "S13",
+     "order": 0,
+     "text": "Articles[Volume 406, Issue 10516](https://www.thelancet.com/journals/lancet/issue/vol406no10516/PIIS0140-6736(25)X0045-3)p2257-2268November 08, 2025Open access\n\nDownload Full Issue\n\nDownload started.\n\nOk\n\n# Semaglutide and cardiovascular outcomes by baseline and changes in adiposity measurements: a prespecified analysis of the SELECT trial"
+    },
+    {
+     "id": "P63",
+     "sourceId": "S13",
+     "order": 1,
+     "text": "[Prof John Deanfield, MB BChir](#au10)[a](#aff1) [Send email to j.deanfield@ucl.ac.uk](mailto:j.deanfield@ucl.ac.uk) ∙ [Prof A Michael Lincoff, MD](#au20)[b](#aff2) ∙ [Prof Steven E Kahn, MB ChB](#au30)[c](#aff3) ∙ [Prof Scott S Emerson, MD PhD](#au40)[d](#aff4) ∙ [Prof Ildiko Lingvay, MD](#au50)[e](#aff5) ∙ [Benjamin M Scirica, MD MPH](#au60)[f](#aff6) ∙ [Jorge Plutzky, MD](#au70)[g](#aff7) ∙ [Prof Robert F Kushner, MD](#au80)[h](#aff8) ∙ [Prof Helen M Colhoun, MD](#au90)[i](#aff9) ∙ [G Kees Hovingh, MD PhD](#au100)[j](#aff10) ∙ [Signe Stensen, MD PhD](#au110)[j](#aff10) ∙ [Peter E Weeke, MD PhD](#au120)[j](#aff10) ∙ [Ole Kleist Jeppesen, MSc](#au130)[j](#aff10) ∙ [Rafael Bravo, MD](#au140)[j](#aff10) ∙ [Prof Chau-Chung Wu, MD PhD](#au150)[k](#aff11) ∙ [Issei Komuro, MD PhD](#au160)[l](#aff12) ∙ [Prof Ferruccio Santini, MD PhD](#au170)[m](#aff13) ∙ [Prof Jøran Hjelmesæth, MD PhD](#au180)[n](#aff14),[o](#aff15) ∙ [Prof Miguel Urina-Triana, MD PhD](#au190)[p](#aff16) ∙ [Prof Silvio Buscemi, MD PhD](#au200)[q](#aff17) ∙ [Prof Donna H Ryan, MD](#au210)[r](#aff18) ∙ et al."
+    },
+    {
+     "id": "P64",
+     "sourceId": "S13",
+     "order": 2,
+     "text": "Show more\n\n**Affiliations & Notes**"
+    },
+    {
+     "id": "P65",
+     "sourceId": "S13",
+     "order": 3,
+     "text": "aInstitute of Cardiovascular Sciences, University College London, London, UKbDepartment of Cardiovascular Medicine, Cleveland Clinic, Cleveland Clinic Lerner College of Medicine of Case Western Reserve University, Cleveland, OH, USAcDepartment of Medicine, VA Puget Sound Health Care System, University of Washington, Seattle, WA, USAdDepartment of Biostatistics, University of Washington, WA, USAeDepartment of Internal Medicine and Endocrinology and Peter O'Donnell Jr School of Public Health, UT Southwestern Medical Center, Dallas, TX, USAfTIMI Study Group, Division of Cardiovascular Medicine, Brigham and Women's Hospital, Harvard Medical School, Boston, MA, USAgDepartment of Cardiovascular Medicine, Brigham and Women's Hospital, Harvard Medical School, Boston, MA, USAhDepartment of Medicine, Feinberg School of Medicine, Northwestern University, Chicago, IL, USAiInstitute of Genetics and Molecular Medicine, University of Edinburgh, Edinburgh, UKjNovo Nordisk, Søborg, DenmarkkDepartment of Internal Medicine, National Taiwan University Hospital, Taipei, TaiwanlInternational University of Health and Welfare, Tokyo, JapanmObesity and Lipodystrophy Centre, Endocrinology Unit, University Hospital of Pisa, Pisa, ItalynDepartment of Endocrinology, Obesity and Nutrition, Vestfold Hospital Trust, NorwayoDepartment of Endocrinology, Morbid Obesity and Preventive Medicine, Institute of Clinical Medicine, University of Oslo, NorwaypFaculty of Health Sciences, Simón Bolívar University,"
+    },
+    {
+     "id": "P66",
+     "sourceId": "S13",
+     "order": 4,
+     "text": "Barranquilla, ColombiaqDepartment of Promozione della Salute, Materno-Infantile, Medicina Interna e Specialistica di Eccellenza (PROMISE), University of Palermo, Palermo, Italy, Unit of Clinical Nutrition, Obesity and Metabolic Diseases, University Hospital Policlinico P Giaccone, Palermo, ItalyrPennington Biomedical Research Center, Baton Rouge, LA, USA\n\n**Article Info**\n\nPublication History:Published October 22, 2025\n\nDOI: [10.1016/S0140-6736(25)01375-3 External Link](https://doi.org/10.1016/S0140-6736(25)01375-3)Also available on [ScienceDirect External Link](https://www.sciencedirect.com/science/article/pii/S0140673625013753)\n\nCopyright: © 2025 The Author(s). Published by Elsevier Ltd.\n\nUser License: [Creative Commons Attribution (CC BY 4.0)](http://creativecommons.org/licenses/by/4.0/) | [Elsevier's open access license policy](https://www.elsevier.com/open-access)\n\n**Accessibility**\n\nNeed an accessible version of this article?\n\n[Request accessible article', opens in a new tab'](https://elsevier."
+    }
+   ],
+   "foundBy": [
+    "search-1-03"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2025-10-22",
+   "relevanceScore": 0.97
+  },
+  {
+   "id": "S14",
+   "url": "https://www.nature.com/articles/s41591-024-02996-7",
+   "title": "Long-term weight loss effects of semaglutide in obesity without diabetes in the SELECT trial | Nature Medicine",
+   "links": [
+    {
+     "url": "https://www.nature.com/articles/s41591-024-02996-7",
+     "source": "web"
+    }
+   ],
+   "source": "web",
+   "family": "web",
+   "valyuId": "https://www.nature.com/articles/s41591-024-02996-7",
+   "metadata": {},
+   "card": {
+    "kind": "web",
+    "domain": "nature.com",
+    "pageDate": "2024-05-13",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P67",
+     "sourceId": "S14",
+     "order": 0,
+     "text": "[Download PDF](https://www.nature.com/articles/s41591-024-02996-7.pdf)\n\n- Article\n\n- [Open access](https://www.springernature.com/gp/open-science/about/the-fundamentals-of-open-access-and-open-research)\n\n- Published: 13 May 2024\n\n# Long-term weight loss effects of semaglutide in obesity without diabetes in the SELECT trial\n\n- [Donna H. Ryan](#auth-Donna_H_-Ryan-Aff1)[1](#Aff1),\n- [Ildiko Lingvay](#auth-Ildiko-Lingvay-Aff2)\n[ORCID: orcid.org/0000-0001-7006-7401](https://orcid.org/0000-0001-7006-7401)[2](#Aff2),\n- [John Deanfield](#auth-John-Deanfield-Aff3)[3](#Aff3),\n- [Steven E. Kahn](#auth-Steven_E_-Kahn-Aff4)[4](#Aff4),\n- [Eric Barros](#auth-Eric-Barros-Aff5)\n[ORCID: orcid.org/0000-0001-6613-4181](https://orcid.org/0000-0001-6613-4181)[5](#Aff5),\n- [Bartolome Burguera](#auth-Bartolome-Burguera-Aff6)[6](#Aff6),\n- [Helen M."
+    },
+    {
+     "id": "P68",
+     "sourceId": "S14",
+     "order": 1,
+     "text": "Colhoun](#auth-Helen_M_-Colhoun-Aff7)\n[ORCID: orcid.org/0000-0002-8345-3288](https://orcid.org/0000-0002-8345-3288)[7](#Aff7),\n- [Cintia Cercato](#auth-Cintia-Cercato-Aff8)\n[ORCID: orcid.org/0000-0002-6181-4951](https://orcid.org/0000-0002-6181-4951)[8](#Aff8),\n- [Dror Dicker](#auth-Dror-Dicker-Aff9)[9](#Aff9),\n- [Deborah B. Horn](#auth-Deborah_B_-Horn-Aff10)[10](#Aff10),\n- [G. Kees Hovingh](#auth-G__Kees-Hovingh-Aff5)[5](#Aff5),\n- [Ole Kleist Jeppesen](#auth-Ole_Kleist-Jeppesen-Aff5)[5](#Aff5),\n- [Alexander Kokkinos](#auth-Alexander-Kokkinos-Aff11)[11](#Aff11),\n- [A. Michael Lincoff](#auth-A__Michael-Lincoff-Aff12)\n[ORCID: orcid.org/0000-0001-8175-2121](https://orcid.org/0000-0001-8175-2121)[12](#Aff12),\n- [Sebastian M."
+    },
+    {
+     "id": "P69",
+     "sourceId": "S14",
+     "order": 2,
+     "text": "Meyhöfer](#auth-Sebastian_M_-Meyh_fer-Aff13)[13](#Aff13),\n- [Tugce Kalayci Oral](#auth-Tugce_Kalayci-Oral-Aff5)[5](#Aff5),\n- [Jorge Plutzky](#auth-Jorge-Plutzky-Aff14)\n[ORCID: orcid.org/0000-0002-7194-9876](https://orcid.org/0000-0002-7194-9876)[14](#Aff14),\n- [André P. van Beek](#auth-Andr__P_-Beek-Aff15)\n[ORCID: orcid.org/0000-0002-0335-8177](https://orcid.org/0000-0002-0335-8177)[15](#Aff15),\n- [John P. H. Wilding](#auth-John_P__H_-Wilding-Aff16)\n[ORCID: orcid.org/0000-0003-2839-8404](https://orcid.org/0000-0003-2839-8404)[16](#Aff16) &\n- …\n- [Robert F. Kushner](#auth-Robert_F_-Kushner-Aff17)[17](#Aff17)\n\nShow authors\n\n[*Nature Medicine*](https://www.nature.com/nm) **volume 30**, pages 2049–2057 (2024) [Cite this article](#citeas)\n\n[View saved research](https://www.nature.com/saved-research)\n\n- 334k Accesses\n\n- 424 Citations\n\n- 2992 Altmetric"
+    },
+    {
+     "id": "P70",
+     "sourceId": "S14",
+     "order": 3,
+     "text": "- [Metrics details](https://www.nature.com/articles/s41591-024-02996-7/metrics)\n\nThis article has been [updated](#change-history)\n\n## Abstract\n\nIn the SELECT cardiovascular outcomes trial, semaglutide showed a 20% reduction in major adverse cardiovascular events in 17,604 adults with preexisting cardiovascular disease, overweight or obesity, without diabetes. Here in this prespecified analysis, we examined effects of semaglutide on weight and anthropometric outcomes, safety and tolerability by baseline body mass index (BMI). In patients treated with semaglutide, weight loss continued over 65 weeks and was sustained for up to 4 years. At 208 weeks, semaglutide was associated with mean reduction in weight (−10.2%), waist circumference (−7.7 cm) and waist-to-height ratio (−6.9%) versus placebo (−1.5%, −1.3 cm and −1.0%, respectively; *P* < 0.0001 for all comparisons versus placebo)."
+    },
+    {
+     "id": "P71",
+     "sourceId": "S14",
+     "order": 4,
+     "text": "Clinically meaningful weight loss occurred in both sexes and all races, body sizes and regions. Semaglutide was associated with fewer serious adverse events. For each BMI category (<30, 30 to <35, 35 to <40 and ≥40 kg m−2) there were lower rates (events per 100 years of observation) of serious adverse events with semaglutide (43.23, 43.54, 51.07 and 47.06 for semaglutide and 50.48, 49.66, 52.73 and 60.85 for placebo). Semaglutide was associated with increased rates of trial product discontinuation. Discontinuations increased as BMI class decreased."
+    }
+   ],
+   "foundBy": [
+    "search-1-03"
+   ],
+   "sourceType": "website",
+   "publicationDate": "2024-05-13",
+   "relevanceScore": 0.97
+  },
+  {
+   "id": "S15",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38907684",
+   "title": "Semaglutide and Cardiovascular Outcomes by Baseline HbA1c and Change in HbA1c in People With Overweight or Obesity but Without Diabetes in SELECT.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38907684",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "472f128f-d9a6-55d6-8e55-22e1c7b4c7bd:38907684:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Ildiko Lingvay",
+     "John Deanfield",
+     "Steven E Kahn",
+     "Peter E Weeke",
+     "Hermann Toplak",
+     "Benjamin M Scirica",
+     "Lars Rydén",
+     "Naveen Rathor",
+     "Jorge Plutzky",
+     "Cristobal Morales",
+     "A Michael Lincoff",
+     "Michael Lehrke",
+     "Ole Kleist Jeppesen",
+     "Grzegorz Gajos",
+     "Helen M Colhoun",
+     "Bertrand Cariou",
+     "Donna Ryan",
+     "SELECT Trial Investigators"
+    ],
+    "citation": "Ildiko Lingvay et al. (2024). Semaglutide and Cardiovascular Outcomes by Baseline HbA1c and Change in HbA1c in People With Overweight or Obesity but Without Diabetes in SELECT.https://doi.org/10.2337/dc24-0764",
+    "publicationDate": "2024-08-01",
+    "doi": "10.2337/dc24-0764",
+    "pmid": "38907684",
+    "pmcid": "PMC11282385",
+    "citationCount": 49
+   },
+   "passages": [
+    {
+     "id": "P72",
+     "sourceId": "S15",
+     "order": 0,
+     "text": "OBJECTIVE: To evaluate the cardiovascular effects of semaglutide by baseline glycated hemoglobin (HbA1c) and change in HbA1c in a prespecified analysis of Semaglutide Effects on Cardiovascular Outcomes in People With Overweight or Obesity (SELECT).\n\nRESEARCH DESIGN AND METHODS: In SELECT, people with overweight or obesity and atherosclerotic cardiovascular disease without diabetes were randomized to weekly semaglutide 2.4 mg or placebo. The primary end point of first major adverse cardiovascular event (MACE) (cardiovascular mortality, nonfatal myocardial infarction, or stroke) was reduced by 20% with semaglutide versus placebo."
+    },
+    {
+     "id": "P73",
+     "sourceId": "S15",
+     "order": 1,
+     "text": "Analysis of outcomes included first MACE, its individual components, expanded MACE (cardiovascular mortality, nonfatal myocardial infarction, or stroke; coronary revascularization; or hospitalization for unstable angina), a heart failure composite (heart failure hospitalization or urgent medical visit or cardiovascular mortality), coronary revascularization, and all-cause mortality by baseline HbA1c subgroup and categories of HbA1c change (<-0.3, -0.3 to 0.3, and >0.3 percentage points) from baseline to 20 weeks using the intention-to-treat principle with Cox proportional hazards.\n\nRESULTS: Among 17,604 participants (mean age 61.6 years, 72.3% male), baseline HbA1c was <5.7% for 33.5%, 5.7% to <6.0% for 34.6%, and 6.0% to <6.5% for 31.9%."
+    },
+    {
+     "id": "P74",
+     "sourceId": "S15",
+     "order": 2,
+     "text": "Cardiovascular risk reduction with semaglutide versus placebo was not shown to be different across baseline HbA1c groups and was consistent with that of the overall study for all end points, except all-cause mortality. Cardiovascular outcomes were also consistent across subgroups of HbA1c change.\n\nCONCLUSIONS: In people with overweight or obesity and established atherosclerotic cardiovascular disease but not diabetes, semaglutide reduced cardiovascular events irrespective of baseline HbA1c or change in HbA1c. Thus, semaglutide is expected to confer cardiovascular benefits in people with established atherosclerotic cardiovascular disease who are normoglycemic at baseline and/or in those without HbA1c improvements."
+    }
+   ],
+   "foundBy": [
+    "search-1-04"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2024-08-01",
+   "authors": [
+    "Ildiko Lingvay",
+    "John Deanfield",
+    "Steven E Kahn",
+    "Peter E Weeke",
+    "Hermann Toplak",
+    "Benjamin M Scirica",
+    "Lars Rydén",
+    "Naveen Rathor",
+    "Jorge Plutzky",
+    "Cristobal Morales",
+    "A Michael Lincoff",
+    "Michael Lehrke",
+    "Ole Kleist Jeppesen",
+    "Grzegorz Gajos",
+    "Helen M Colhoun",
+    "Bertrand Cariou",
+    "Donna Ryan",
+    "SELECT Trial Investigators"
+   ],
+   "doi": "10.2337/dc24-0764",
+   "citation": "Ildiko Lingvay et al. (2024). Semaglutide and Cardiovascular Outcomes by Baseline HbA1c and Change in HbA1c in People With Overweight or Obesity but Without Diabetes in SELECT.https://doi.org/10.2337/dc24-0764",
+   "citationCount": 49,
+   "abstract": "Title: Semaglutide and Cardiovascular Outcomes by Baseline HbA1c and Change in HbA1c in People With Overweight or Obesity but Without Diabetes in SELECT.\n\nAuthors: Ildiko Lingvay, John Deanfield, Steven E Kahn, Peter E Weeke, Hermann Toplak, Benjamin M Scirica, Lars Rydén, Naveen Rathor, Jorge Plutzky, Cristobal Morales, A Michael Lincoff, Michael Lehrke, Ole Kleist Jeppesen, Grzegorz Gajos, Helen M Colhoun, Bertrand Cariou, Donna Ryan, SELECT Trial Investigators\n\nOBJECTIVE: To evaluate the cardiovascular effects of semaglutide by baseline glycated hemoglobin (HbA1c) and change in HbA1c in a prespecified analysis of Semaglutide Effects on Cardiovascular Outcomes in People With Overweight or Obesity (SELECT).\n\nRESEARCH DESIGN AND METHODS: In SELECT, people with overweight or obesity and atherosclerotic cardiovascular disease without diabetes were randomized to weekly semaglutide 2.4 mg or placebo. The primary end point of first major adverse cardiovascular event (MACE) (cardiovascular mortality, nonfatal myocardial infarction, or stroke) was reduced by 20% with semaglutide versus placebo. Analysis of outcomes included first MACE, its individual components, expanded MACE (cardiovascular mortality, nonfatal myocardial infarction, or stroke; coronary revascularization; or hospitalization for unstable angina), a heart failure composite (heart failure hospitalization or urgent medical visit or cardiovascular mortality), coronary revascularization, and all-cause mortality by baseline HbA1c subgroup and categories of HbA1c change (<-0.3, -0.3 to 0.3, and >0.3 percentage points) from baseline to 20 weeks using the intention-to-treat principle with Cox proportional hazards.\n\nRESULTS: Among 17,604 participants (mean age 61.6 years, 72.3% male), baseline HbA1c was <5.7% for 33.5%, 5.7% to <6.0% for 34.6%, and 6.0% to <6.5% for 31.9%. Cardiovascular risk reduction with semaglutide versus placebo was not shown to be different across baseline HbA1c groups and was consistent with that of the overall study for all end points, except all-cause mortality. Cardiovascular outcomes were also consistent across subgroups of HbA1c change.\n\nCONCLUSIONS: In people with overweight or obesity and established atherosclerotic cardiovascular disease but not diabetes, semaglutide reduced cardiovascular events irrespective of baseline HbA1c or change in HbA1c. Thus, semaglutide is expected to confer cardiovascular benefits in people with established atherosclerotic cardiovascular disease who are normoglycemic at baseline and/or in those without HbA1c improvements.",
+   "relevanceScore": 0.9081285316993628
+  },
+  {
+   "id": "S16",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38907683",
+   "title": "Effect of Semaglutide on Regression and Progression of Glycemia in People With Overweight or Obesity but Without Diabetes in the SELECT Trial.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38907683",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "5fdc4f8b-2adf-5ffe-8e84-126975146a6e:38907683:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Steven E Kahn",
+     "John E Deanfield",
+     "Ole Kleist Jeppesen",
+     "Scott S Emerson",
+     "Trine Welløv Boesgaard",
+     "Helen M Colhoun",
+     "Robert F Kushner",
+     "Ildiko Lingvay",
+     "Bartolome Burguera",
+     "Grzegorz Gajos",
+     "Deborah Bade Horn",
+     "Irene M Hramiak",
+     "Ania M Jastreboff",
+     "Alexander Kokkinos",
+     "Michael Maeng",
+     "Ana Laura S A Matos",
+     "Francisco J Tinahones",
+     "A Michael Lincoff",
+     "Donna H Ryan",
+     "SELECT Trial Investigators"
+    ],
+    "citation": "Steven E Kahn et al. (2024). Effect of Semaglutide on Regression and Progression of Glycemia in People With Overweight or Obesity but Without Diabetes in the SELECT Trial.https://doi.org/10.2337/dc24-0491",
+    "publicationDate": "2024-08-01",
+    "doi": "10.2337/dc24-0491",
+    "pmid": "38907683",
+    "pmcid": "PMC11282386",
+    "citationCount": 76
+   },
+   "passages": [
+    {
+     "id": "P75",
+     "sourceId": "S16",
+     "order": 0,
+     "text": "OBJECTIVE: To determine whether semaglutide slows progression of glycemia in people with cardiovascular disease and overweight or obesity but without diabetes.\n\nRESEARCH DESIGN AND METHODS: In a multicenter, double-blind trial, participants aged ≥45 years, with BMI ≥27 kg/m2, and with preexisting cardiovascular disease but without diabetes (HbA1c <6.5%) were randomized to receive subcutaneous semaglutide (2.4 mg weekly) or placebo. Major glycemic outcomes were HbA1c and proportions achieving biochemical normoglycemia (HbA1c <5.7%) and progressing to biochemical diabetes (HbA1c ≥6.5%).\n\nRESULTS: Of 17,604 participants, 8,803 were assigned to semaglutide and 8,801 to placebo. Mean ± SD intervention exposure was 152 ± 56 weeks and follow-up 176 ± 40 weeks. In both treatment arms mean nadir HbA1c for participants was at 20 weeks."
+    },
+    {
+     "id": "P76",
+     "sourceId": "S16",
+     "order": 1,
+     "text": "Thereafter, HbA1c increased similarly in both arms, with a mean difference of -0.32 percentage points (95% CI -0.33 to -0.30; -3.49 mmol/mol [-3.66 to -3.32]) and with the difference favoring semaglutide throughout the study (P < 0.0001). Body weight plateaued at 65 weeks and was 8.9% lower with semaglutide. At week 156, a greater proportion treated with semaglutide were normoglycemic (69.5% vs. 35.8%; P < 0.0001) and a smaller proportion had biochemical diabetes by week 156 (1.5% vs. 6.9%; P < 0.0001). The number needed to treat was 18.5 to prevent a case of diabetes. Both regression and progression were dependent on glycemia at baseline, with the magnitude of weight reduction important in mediating 24.5% of progression and 27.1% of regression."
+    },
+    {
+     "id": "P77",
+     "sourceId": "S16",
+     "order": 2,
+     "text": "CONCLUSIONS: In people with preexisting cardiovascular disease and overweight or obesity but without diabetes, long-term semaglutide increases regression to biochemical normoglycemia and reduces progression to biochemical diabetes but does not slow glycemic progression over time."
+    }
+   ],
+   "foundBy": [
+    "search-1-04"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2024-08-01",
+   "authors": [
+    "Steven E Kahn",
+    "John E Deanfield",
+    "Ole Kleist Jeppesen",
+    "Scott S Emerson",
+    "Trine Welløv Boesgaard",
+    "Helen M Colhoun",
+    "Robert F Kushner",
+    "Ildiko Lingvay",
+    "Bartolome Burguera",
+    "Grzegorz Gajos",
+    "Deborah Bade Horn",
+    "Irene M Hramiak",
+    "Ania M Jastreboff",
+    "Alexander Kokkinos",
+    "Michael Maeng",
+    "Ana Laura S A Matos",
+    "Francisco J Tinahones",
+    "A Michael Lincoff",
+    "Donna H Ryan",
+    "SELECT Trial Investigators"
+   ],
+   "doi": "10.2337/dc24-0491",
+   "citation": "Steven E Kahn et al. (2024). Effect of Semaglutide on Regression and Progression of Glycemia in People With Overweight or Obesity but Without Diabetes in the SELECT Trial.https://doi.org/10.2337/dc24-0491",
+   "citationCount": 76,
+   "abstract": "Title: Effect of Semaglutide on Regression and Progression of Glycemia in People With Overweight or Obesity but Without Diabetes in the SELECT Trial.\n\nAuthors: Steven E Kahn, John E Deanfield, Ole Kleist Jeppesen, Scott S Emerson, Trine Welløv Boesgaard, Helen M Colhoun, Robert F Kushner, Ildiko Lingvay, Bartolome Burguera, Grzegorz Gajos, Deborah Bade Horn, Irene M Hramiak, Ania M Jastreboff, Alexander Kokkinos, Michael Maeng, Ana Laura S A Matos, Francisco J Tinahones, A Michael Lincoff, Donna H Ryan, SELECT Trial Investigators\n\nOBJECTIVE: To determine whether semaglutide slows progression of glycemia in people with cardiovascular disease and overweight or obesity but without diabetes.\n\nRESEARCH DESIGN AND METHODS: In a multicenter, double-blind trial, participants aged ≥45 years, with BMI ≥27 kg/m2, and with preexisting cardiovascular disease but without diabetes (HbA1c <6.5%) were randomized to receive subcutaneous semaglutide (2.4 mg weekly) or placebo. Major glycemic outcomes were HbA1c and proportions achieving biochemical normoglycemia (HbA1c <5.7%) and progressing to biochemical diabetes (HbA1c ≥6.5%).\n\nRESULTS: Of 17,604 participants, 8,803 were assigned to semaglutide and 8,801 to placebo. Mean ± SD intervention exposure was 152 ± 56 weeks and follow-up 176 ± 40 weeks. In both treatment arms mean nadir HbA1c for participants was at 20 weeks. Thereafter, HbA1c increased similarly in both arms, with a mean difference of -0.32 percentage points (95% CI -0.33 to -0.30; -3.49 mmol/mol [-3.66 to -3.32]) and with the difference favoring semaglutide throughout the study (P < 0.0001). Body weight plateaued at 65 weeks and was 8.9% lower with semaglutide. At week 156, a greater proportion treated with semaglutide were normoglycemic (69.5% vs. 35.8%; P < 0.0001) and a smaller proportion had biochemical diabetes by week 156 (1.5% vs. 6.9%; P < 0.0001). The number needed to treat was 18.5 to prevent a case of diabetes. Both regression and progression were dependent on glycemia at baseline, with the magnitude of weight reduction important in mediating 24.5% of progression and 27.1% of regression.\n\nCONCLUSIONS: In people with preexisting cardiovascular disease and overweight or obesity but without diabetes, long-term semaglutide increases regression to biochemical normoglycemia and reduces progression to biochemical diabetes but does not slow glycemic progression over time.",
+   "relevanceScore": 0.7521668108647017
+  },
+  {
+   "id": "S17",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36502289",
+   "title": "Semaglutide for cardiovascular event reduction in people with overweight or obesity: SELECT study baseline characteristics.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36502289",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "88b8b2c6-79c7-5b38-8e4a-24e1f3635611:36502289:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Ildiko Lingvay",
+     "Kirstine Brown-Frandsen",
+     "Helen M Colhoun",
+     "John Deanfield",
+     "Scott S Emerson",
+     "Sille Esbjerg",
+     "Søren Hardt-Lindberg",
+     "G Kees Hovingh",
+     "Steven E Kahn",
+     "Robert F Kushner",
+     "A Michael Lincoff",
+     "Steven P Marso",
+     "Tea Monk Fries",
+     "Jorge Plutzky",
+     "Donna H Ryan",
+     "SELECT Study Group"
+    ],
+    "citation": "Ildiko Lingvay et al. (2023). Semaglutide for cardiovascular event reduction in people with overweight or obesity: SELECT study baseline characteristics.https://doi.org/10.1002/oby.23621",
+    "publicationDate": "2023-01-01",
+    "doi": "10.1002/oby.23621",
+    "pmid": "36502289",
+    "pmcid": "PMC10107832",
+    "citationCount": 102
+   },
+   "passages": [
+    {
+     "id": "P78",
+     "sourceId": "S17",
+     "order": 0,
+     "text": "OBJECTIVE: This paper describes the baseline characteristics of the Semaglutide Effects on Heart Disease and Stroke in Patients with Overweight or Obesity (SELECT) study, one of the largest cardiovascular (CV) outcome studies in the field of obesity, which evaluates the effect of semaglutide versus placebo on major CV events.\n\nMETHODS: SELECT enrolled individuals with overweight or obesity without diabetes, with prior myocardial infarction, stroke, and/or peripheral artery disease. This study reports participants' baseline characteristics in the full study population and subgroups defined by baseline glycated hemoglobin (HbA1c ; <5.7%, ≥5.7 to <6.0%, ≥6.0 to <6.5%), baseline waist to height ratio tertile, and qualifying prior CV event or condition.\n\nRESULTS: The study enrolled 17,605 participants (72.5% male) with an average (SD) age of 61.6 (8.9) years and BMI of 33.34 (5.04) kg/m2 ."
+    },
+    {
+     "id": "P79",
+     "sourceId": "S17",
+     "order": 1,
+     "text": "The most common prior CV event was myocardial infarction (76.3% of participants), followed by stroke (23.3%) and peripheral artery disease (8.6%). Furthermore, 24.3% had a heart failure diagnosis. Two-thirds of participants (66%) had HbA1c in the prediabetes range (5.7%-6.4%). Across groups of increasing HbA1c , prevalence of all CV risk factors increased.\n\nCONCLUSIONS: The enrolled population in SELECT includes participants across a broad range of relevant risk categories. This will allow the study to garner information about the CV benefits of semaglutide across these relevant clinical subgroups."
+    }
+   ],
+   "foundBy": [
+    "search-1-06"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2023-01-01",
+   "authors": [
+    "Ildiko Lingvay",
+    "Kirstine Brown-Frandsen",
+    "Helen M Colhoun",
+    "John Deanfield",
+    "Scott S Emerson",
+    "Sille Esbjerg",
+    "Søren Hardt-Lindberg",
+    "G Kees Hovingh",
+    "Steven E Kahn",
+    "Robert F Kushner",
+    "A Michael Lincoff",
+    "Steven P Marso",
+    "Tea Monk Fries",
+    "Jorge Plutzky",
+    "Donna H Ryan",
+    "SELECT Study Group"
+   ],
+   "doi": "10.1002/oby.23621",
+   "citation": "Ildiko Lingvay et al. (2023). Semaglutide for cardiovascular event reduction in people with overweight or obesity: SELECT study baseline characteristics.https://doi.org/10.1002/oby.23621",
+   "citationCount": 102,
+   "abstract": "Title: Semaglutide for cardiovascular event reduction in people with overweight or obesity: SELECT study baseline characteristics.\n\nAuthors: Ildiko Lingvay, Kirstine Brown-Frandsen, Helen M Colhoun, John Deanfield, Scott S Emerson, Sille Esbjerg, Søren Hardt-Lindberg, G Kees Hovingh, Steven E Kahn, Robert F Kushner, A Michael Lincoff, Steven P Marso, Tea Monk Fries, Jorge Plutzky, Donna H Ryan, SELECT Study Group\n\nOBJECTIVE: This paper describes the baseline characteristics of the Semaglutide Effects on Heart Disease and Stroke in Patients with Overweight or Obesity (SELECT) study, one of the largest cardiovascular (CV) outcome studies in the field of obesity, which evaluates the effect of semaglutide versus placebo on major CV events.\n\nMETHODS: SELECT enrolled individuals with overweight or obesity without diabetes, with prior myocardial infarction, stroke, and/or peripheral artery disease. This study reports participants' baseline characteristics in the full study population and subgroups defined by baseline glycated hemoglobin (HbA1c ; <5.7%, ≥5.7 to <6.0%, ≥6.0 to <6.5%), baseline waist to height ratio tertile, and qualifying prior CV event or condition.\n\nRESULTS: The study enrolled 17,605 participants (72.5% male) with an average (SD) age of 61.6 (8.9) years and BMI of 33.34 (5.04) kg/m2 . The most common prior CV event was myocardial infarction (76.3% of participants), followed by stroke (23.3%) and peripheral artery disease (8.6%). Furthermore, 24.3% had a heart failure diagnosis. Two-thirds of participants (66%) had HbA1c in the prediabetes range (5.7%-6.4%). Across groups of increasing HbA1c , prevalence of all CV risk factors increased.\n\nCONCLUSIONS: The enrolled population in SELECT includes participants across a broad range of relevant risk categories. This will allow the study to garner information about the CV benefits of semaglutide across these relevant clinical subgroups.",
+   "relevanceScore": 0.8613346963316492
+  },
+  {
+   "id": "S18",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40374414",
+   "title": "Eligibility for Semaglutide 2.4 mg in Patients With Acute Myocardial Infarction and Overweight or Obesity Without Diabetes: A Real-World Analysis.",
+   "links": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40374414",
+     "source": "valyu/valyu-pubmed"
+    }
+   ],
+   "source": "valyu/valyu-pubmed",
+   "family": "papers",
+   "valyuId": "bba29f35-983a-534a-9577-31a036bf5126:40374414:0",
+   "metadata": {},
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Rahil Ajmera",
+     "Hassan Karim",
+     "P Gerry Fegan",
+     "Girish Dwivedi",
+     "Nick S R Lan"
+    ],
+    "citation": "Rahil Ajmera et al. (2025). Eligibility for Semaglutide 2.4 mg in Patients With Acute Myocardial Infarction and Overweight or Obesity Without Diabetes: A Real-World Analysis.https://doi.org/10.1016/j.hlc.2025.01.011",
+    "publicationDate": "2025-09-01",
+    "doi": "10.1016/j.hlc.2025.01.011",
+    "pmid": "40374414",
+    "citationCount": 1
+   },
+   "passages": [
+    {
+     "id": "P80",
+     "sourceId": "S18",
+     "order": 0,
+     "text": "Despite advances in the prevention and management of cardiovascular (CV) disease, it still represents a significant disease burden, accounting for over 20% of all deaths in Australia [1]. Obesity is an independent and modifiable risk factor for CV disease [2]. Semaglutide is a glucagon-like peptide-1 (GLP-1) receptor agonist that, when combined with lifestyle modifications, results in an improvement in glycaemia and a reduction in body weight [3]. The recent Semaglutide Effects on Cardiovascular Outcomes in People with Overweight or Obesity (SELECT) trial demonstrated that subcutaneous semaglutide 2.4 mg administered once weekly in patients with overweight and obesity without diabetes reduces the risk of death from CV causes by 20% compared with placebo after a mean follow-up of 33 months [4]."
+    }
+   ],
+   "foundBy": [
+    "search-1-06"
+   ],
+   "sourceType": "paper",
+   "publicationDate": "2025-09-01",
+   "authors": [
+    "Rahil Ajmera",
+    "Hassan Karim",
+    "P Gerry Fegan",
+    "Girish Dwivedi",
+    "Nick S R Lan"
+   ],
+   "doi": "10.1016/j.hlc.2025.01.011",
+   "citation": "Rahil Ajmera et al. (2025). Eligibility for Semaglutide 2.4 mg in Patients With Acute Myocardial Infarction and Overweight or Obesity Without Diabetes: A Real-World Analysis.https://doi.org/10.1016/j.hlc.2025.01.011",
+   "citationCount": 1,
+   "abstract": "Title: Eligibility for Semaglutide 2.4 mg in Patients With Acute Myocardial Infarction and Overweight or Obesity Without Diabetes: A Real-World Analysis.\n\nAuthors: Rahil Ajmera, Hassan Karim, P Gerry Fegan, Girish Dwivedi, Nick S R Lan\n\nDespite advances in the prevention and management of cardiovascular (CV) disease, it still represents a significant disease burden, accounting for over 20% of all deaths in Australia [1]. Obesity is an independent and modifiable risk factor for CV disease [2]. Semaglutide is a glucagon-like peptide-1 (GLP-1) receptor agonist that, when combined with lifestyle modifications, results in an improvement in glycaemia and a reduction in body weight [3]. The recent Semaglutide Effects on Cardiovascular Outcomes in People with Overweight or Obesity (SELECT) trial demonstrated that subcutaneous semaglutide 2.4 mg administered once weekly in patients with overweight and obesity without diabetes reduces the risk of death from CV causes by 20% compared with placebo after a mean follow-up of 33 months [4].",
+   "relevanceScore": 0.8201345072545175
+  }
+ ],
+ "sentences": [
+  {
+   "text": "In SELECT, semaglutide 2.4 mg weekly reduced major adverse cardiovascular events by 20% (HR 0.80, 95% CI 0.72 to 0.90) in adults with overweight or obesity and established cardiovascular disease but no diabetes; the sources found do not show this benefit in people with obesity who lack established cardiovascular disease.",
+   "passageIds": [
+    "P54",
+    "P55",
+    "P56",
+    "P2",
+    "P40"
+   ],
+   "section": 0,
+   "paragraph": 0
+  },
+  {
+   "text": "In that population the composite event occurred in 6.5% on semaglutide versus 8.0% on placebo over a mean follow-up of 39.8 months, a benefit the trial's sponsor, Novo Nordisk, funded.",
+   "passageIds": [
+    "P55",
+    "P56",
+    "P2",
+    "P4"
+   ],
+   "section": 0,
+   "paragraph": 1
+  },
+  {
+   "text": "The eligible group was people with prior myocardial infarction, stroke or symptomatic peripheral arterial disease, so the sources do not establish benefit in people with obesity alone.",
+   "passageIds": [
+    "P19",
+    "P78"
+   ],
+   "section": 0,
+   "paragraph": 1
+  },
+  {
+   "text": "The main limits are a single pivotal trial, a mean follow-up under four years, and a Japanese subgroup estimate that is exploratory and wide.",
+   "passageIds": [
+    "P8",
+    "P7",
+    "P55"
+   ],
+   "section": 0,
+   "paragraph": 1
+  },
+  {
+   "text": "SELECT, Design and population: Phase 3, 17,604 enrolled; Overweight, Obesity",
+   "passageIds": [
+    "P15"
+   ],
+   "section": 1,
+   "paragraph": 0
+  },
+  {
+   "text": "SELECT, Intervention or comparison: Semaglutide 2.4 mg weekly vs placebo",
+   "passageIds": [
+    "P54"
+   ],
+   "section": 1,
+   "paragraph": 0
+  },
+  {
+   "text": "SELECT, Primary result: MACE 569/8803 (6.5%) vs 701/8801 (8.0%); HR 0.80 (95% CI 0.72 to 0.90; P<0.001)",
+   "passageIds": [
+    "P55",
+    "P56"
+   ],
+   "section": 1,
+   "paragraph": 0
+  },
+  {
+   "text": "SELECT, Key secondary result: Permanent discontinuation for adverse events 1461 (16.6%) vs 718 (8.2%); P<0.001",
+   "passageIds": [
+    "P55"
+   ],
+   "section": 1,
+   "paragraph": 0
+  },
+  {
+   "text": "SELECT Japanese population subgroup, Design and population: Phase 3, 17,604 enrolled; Overweight, Obesity",
+   "passageIds": [
+    "P15"
+   ],
+   "section": 1,
+   "paragraph": 1
+  },
+  {
+   "text": "SELECT Japanese population subgroup, Intervention or comparison: Semaglutide 2.4 mg weekly vs placebo",
+   "passageIds": [
+    "P6"
+   ],
+   "section": 1,
+   "paragraph": 1
+  },
+  {
+   "text": "SELECT Japanese population subgroup, Primary result: MACE 10 vs 16 participants; HR 0.61 (95% CI 0.27 to 1.32)",
+   "passageIds": [
+    "P7"
+   ],
+   "section": 1,
+   "paragraph": 1
+  },
+  {
+   "text": "SELECT real-world cardiovascular burden cohort, Design and population: Phase 3, 17,604 enrolled; Overweight, Obesity",
+   "passageIds": [
+    "P15"
+   ],
+   "section": 1,
+   "paragraph": 2
+  },
+  {
+   "text": "SELECT real-world cardiovascular burden cohort, Intervention or comparison: No treatment comparison; event proportions in eligible adults",
+   "passageIds": [
+    "P13",
+    "P14"
+   ],
+   "section": 1,
+   "paragraph": 2
+  },
+  {
+   "text": "SELECT real-world cardiovascular burden cohort, Primary result: Composite of acute MI and stroke 19.4%; all-cause mortality 10.2%",
+   "passageIds": [
+    "P14"
+   ],
+   "section": 1,
+   "paragraph": 2
+  },
+  {
+   "text": "SELECT real-world cardiovascular burden cohort, Key secondary result: Trial hazard ratios applied in modelling: about 40,000 cardiovascular events avoided (illustrative)",
+   "passageIds": [
+    "P14"
+   ],
+   "section": 1,
+   "paragraph": 2
+  },
+  {
+   "text": "SELECT is the only randomised evidence cited for cardiovascular benefit, and it was reported in a 2023 New England Journal of Medicine paper. Its primary composite was cardiovascular death, non-fatal myocardial infarction or non-fatal stroke.",
+   "passageIds": [
+    "P54",
+    "P55",
+    "P56"
+   ],
+   "section": 2,
+   "paragraph": 0
+  },
+  {
+   "text": "A 2024 review describes the benefit as appearing very early after treatment start and as concordant across endpoints and patient subgroups.",
+   "passageIds": [
+    "P3"
+   ],
+   "section": 2,
+   "paragraph": 0
+  },
+  {
+   "text": "In a 2024 prespecified analysis, the benefit did not differ by baseline HbA1c and was consistent across HbA1c change categories, except for all-cause mortality.",
+   "passageIds": [
+    "P74",
+    "P73"
+   ],
+   "section": 2,
+   "paragraph": 1
+  },
+  {
+   "text": "Baseline participants were mostly prediabetic: two-thirds had HbA1c 5.7% to 6.4%, and 76.3% had prior myocardial infarction.",
+   "passageIds": [
+    "P79"
+   ],
+   "section": 2,
+   "paragraph": 1
+  },
+  {
+   "text": "A 2025 real-world cohort of SELECT-like adults found a high cardiovascular event burden, and its trial-based scenario modelling is illustrative rather than observed.",
+   "passageIds": [
+    "P13",
+    "P14"
+   ],
+   "section": 2,
+   "paragraph": 2
+  },
+  {
+   "text": "The Japanese subgroup point estimate is directionally consistent with SELECT but is exploratory and imprecise.",
+   "passageIds": [
+    "P8",
+    "P7"
+   ],
+   "section": 2,
+   "paragraph": 2
+  },
+  {
+   "text": "The US label now lists reduced major adverse cardiovascular events in adults with established cardiovascular disease and obesity or overweight as an indication.",
+   "passageIds": [
+    "P40",
+    "P45"
+   ],
+   "section": 2,
+   "paragraph": 2
+  },
+  {
+   "text": "Adverse events leading to permanent discontinuation were about twice as common with semaglutide (16.6% vs 8.2%) in SELECT.",
+   "passageIds": [
+    "P55"
+   ],
+   "section": 3,
+   "paragraph": 0
+  },
+  {
+   "text": "Serious adverse event rates per 100 years of observation were lower with semaglutide in each BMI class, as reported in a 2024 Nature Medicine analysis.",
+   "passageIds": [
+    "P71"
+   ],
+   "section": 3,
+   "paragraph": 0
+  },
+  {
+   "text": "The label carries a boxed warning for thyroid C-cell tumours seen in rodents; it is contraindicated with a personal or family history of medullary thyroid carcinoma or MEN 2.",
+   "passageIds": [
+    "P38"
+   ],
+   "section": 3,
+   "paragraph": 0
+  },
+  {
+   "text": "SELECT excluded people with diabetes, HbA1c of 6.5% or more, recent myocardial infarction or stroke, end-stage renal disease, pancreatitis and cancer within five years, so the findings do not extend to those groups.",
+   "passageIds": [
+    "P20",
+    "P21"
+   ],
+   "section": 4,
+   "paragraph": 0
+  },
+  {
+   "text": "No source reports a trial in people with obesity without established cardiovascular disease; a registered observational protocol for that group has no results posted.",
+   "passageIds": [
+    "P32",
+    "P34"
+   ],
+   "section": 4,
+   "paragraph": 0
+  },
+  {
+   "text": "Follow-up averaged 39.8 months, so longer-term effects are not established.",
+   "passageIds": [
+    "P55"
+   ],
+   "section": 4,
+   "paragraph": 1
+  },
+  {
+   "text": "A real-world analysis reports an all-cause mortality point estimate of HR 0.81 (95% CI 0.71 to 0.93), but the sources do not show a significant all-cause mortality reduction in the trial.",
+   "passageIds": [
+    "P14",
+    "P74"
+   ],
+   "section": 4,
+   "paragraph": 1
+  },
+  {
+   "text": "The Japanese subgroup had 26 events in total, so its interval spans harm and benefit.",
+   "passageIds": [
+    "P7"
+   ],
+   "section": 4,
+   "paragraph": 2
+  }
+ ],
+ "headings": [
+  "",
+  "Key studies",
+  "The evidence",
+  "Safety",
+  "What the evidence does not establish"
+ ],
+ "from": "C:\\rescue\\solo lebvel\\fiels\\valyu\\app\\packages\\research\\experiments\\runs\\e10\\2026-12-12T01-51-58-Q1-A-r1",
+ "promptHashes": {
+  "planner": "36e402d38d3f",
+  "plannerStudies": "85191645b0ff",
+  "plannerStudyTitles": "a6ac7aa2d664",
+  "gap": "3584440018f1",
+  "studyTitles": "6c7e8a0a7470",
+  "writer": "f2c9cb961732"
+ }
+}

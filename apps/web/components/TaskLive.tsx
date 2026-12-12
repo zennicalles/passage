@@ -8,6 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { TaskView } from '@/lib/contract';
 import { indexPassages } from '@/lib/evidence';
 import { describeRange } from '@/lib/date-range';
+import { duration } from '@/lib/example-state';
 import { citedSourceCount, evidenceRows, shortDate } from '@/lib/evidence-table';
 import { formatUsd } from '@/lib/labels';
 import { citedSentenceRange, markCited } from '@/lib/sentence';
@@ -156,9 +157,7 @@ export function TaskLive({ initial }: { initial: TaskView }) {
   const sourceCount = task.sources?.length ?? 0;
   const rows = useMemo(() => (task.status === 'completed' ? evidenceRows(task) : []), [task]);
   const cited = citedSourceCount(rows);
-  const minutes = task.startedAt && task.finishedAt
-    ? Math.max(1, Math.round((Date.parse(task.finishedAt) - Date.parse(task.startedAt)) / 60_000))
-    : undefined;
+  const took = duration(task); // the same words as the home page's cards: "15 s", "3 min"
 
   return (
     <article className="space-y-8">
@@ -169,7 +168,7 @@ export function TaskLive({ initial }: { initial: TaskView }) {
       <header className="space-y-3">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.8125rem] text-muted">
           <StatusBadge status={task.status} outcome={task.outcome} />
-          {task.status === 'completed' && minutes !== undefined && <span>{minutes} min</span>}
+          {task.status === 'completed' && took && <span>{took}</span>}
           {task.status === 'completed' && rows.length > 0 && <span>{cited} of {sourceCount} sources cited</span>}
           {describeRange(task.options.dateRange) && <span data-date-range>{describeRange(task.options.dateRange)}</span>}
           {task.report?.asOf?.newestEvidence && <span data-newest-evidence>Newest evidence {shortDate(task.report.asOf.newestEvidence)}</span>}

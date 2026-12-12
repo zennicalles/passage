@@ -44,3 +44,13 @@ describe('contract item 20 on the page', () => {
     expect(out).toContain('NCT09990001');
   });
 });
+
+describe('contract item 23: the writer fallback', () => {
+  it('says so in Checked by code only when the report was rewritten short', () => {
+    const real = TaskView.parse(pcsk9);
+    const plain = renderToStaticMarkup(<CodeChecks report={real.report!} onPassage={() => {}} />);
+    expect(plain).not.toContain('data-writer-fallback');
+    const short = renderToStaticMarkup(<CodeChecks report={{ ...real.report!, writerFallback: 'effort_low' }} onPassage={() => {}} />);
+    expect(short).toContain('a shorter rewrite written with less reasoning time');
+  });
+});

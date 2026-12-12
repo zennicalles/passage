@@ -70,8 +70,8 @@ describe('renderMarkdown', () => {
     const list = md.slice(md.indexOf('## Sources'));
     expect(list).toBe(
       '## Sources\n\n' +
-        '1. [Dapagliflozin in Heart Failure with Mildly Reduced or Preserved Ejection Fraction](https://pubmed.ncbi.nlm.nih.gov/36027570). PubMed, 2022.\n' +
-        '2. [Empagliflozin \\[EMPEROR\\] pooled analysis](https://www.thelancet.com/journals/lancet/article/PIIS0140-6736%2822%2901429-5/fulltext). PubMed, 2022.\n',
+        '1. [Dapagliflozin in Heart Failure with Mildly Reduced or Preserved Ejection Fraction](https://pubmed.ncbi.nlm.nih.gov/36027570). PubMed, 2022. Cited as P1, P2.\n' +
+        '2. [Empagliflozin \\[EMPEROR\\] pooled analysis](https://www.thelancet.com/journals/lancet/article/PIIS0140-6736%2822%2901429-5/fulltext). PubMed, 2022. Cited as P3.\n',
     );
   });
 
@@ -123,29 +123,34 @@ describe('renderMarkdown', () => {
     expect(out).not.toContain('## \n');
   });
 
-  const trial = (id: string, pid: string, card: Omit<Extract<Source['card'], { kind: 'trial' }>, 'kind'>) =>
-    source(id, `https://clinicaltrials.gov/study/${card.nctId}`, `${card.acronym ?? 'N/A'}: A registry title`, [[pid, 'Registry ID: x\nStatus: COMPLETED']], {
+  const trial = (id: string, pid: string, card: Omit<Extract<Source['card'], { kind: 'trial' }>, 'kind'>, type = 'INTERVENTIONAL') =>
+    source(id, `https://clinicaltrials.gov/study/${card.nctId}`, `${card.acronym ?? 'N/A'}: A registry title`, [[pid, `Registry ID: x\nStatus: COMPLETED\nStudy type: ${type}`]], {
       source: 'valyu/valyu-clinical-trials',
       family: 'trials',
       publicationDate: '2017-01-30',
       card: { kind: 'trial', ...card },
     });
-  const noResults = trial('S20', 'P20', { nctId: 'NCT04197635', acronym: 'DAPA-VO2', phase: 'PHASE4', overallStatus: 'COMPLETED', enrollmentCount: 74, enrollmentType: 'actual' });
+  const searchedAt = '2026-12-12T03:00:00.000Z';
+  const noResults = trial('S20', 'P20', { nctId: 'NCT04197635', acronym: 'DAPA-VO2', phase: 'PHASE4', overallStatus: 'COMPLETED', enrollmentCount: 74, enrollmentType: 'actual', completionDate: '2021-08-14' });
+  const big = trial('S23', 'P23', { nctId: 'NCT04000000', acronym: 'BIGTRIAL', phase: 'PHASE3', overallStatus: 'COMPLETED', enrollmentCount: 45456, enrollmentType: 'actual', completionDate: '2024-03' });
   const unnamed = trial('S21', 'P21', { nctId: 'NCT05043740', acronym: 'N/A', overallStatus: 'UNKNOWN', enrollmentCount: 1360, enrollmentType: 'estimated', resultsFirstPosted: 'N/A' });
+  const recruiting = trial('S24', 'P24', { nctId: 'NCT06000000', acronym: 'NEWONE', overallStatus: 'RECRUITING', completionDate: '2028-01' });
+  const observational = trial('S25', 'P25', { nctId: 'NCT05500000', acronym: 'EMULATE', overallStatus: 'COMPLETED', enrollmentCount: 90000, completionDate: '2023-01' }, 'OBSERVATIONAL');
   const withResults = trial('S22', 'P22', { nctId: 'NCT03619213', acronym: 'DELIVER', phase: 'PHASE3', resultsFirstPosted: '2023-07-11' });
 
-  it('lists registry records with no results posted under "Looked for, not found", before the Sources, each cited', () => {
-    const out = renderMarkdown({ headings: [''], sources: [...sources, noResults, unnamed, withResults], sentences: [sentence('One.', ['P1'])] });
-    const section = out.slice(out.indexOf('## Looked for, not found'), out.indexOf('## Sources'));
-    expect(section).toContain('- DAPA-VO2 (NCT04197635): phase 4, completed, 74 enrolled, no results posted [P20](https://clinicaltrials.gov/study/NCT04197635).');
-    expect(section).toContain('- A registry title (NCT05043740): status unknown, 1,360 planned, no results posted [P21](https://clinicaltrials.gov/study/NCT05043740).');
-    expect(section).not.toContain('DELIVER');
-    expect(section).toMatch(/^## Looked for, not found\n\nRegistered trials with no results posted:\n\n- DAPA-VO2/);
-    expect(section).not.toContain('Named studies');
-    expect(out.indexOf('## Looked for, not found')).toBeGreaterThan(out.indexOf('One'));
+  it('lists completed interventional trials with no results posted under "Gaps in the evidence", biggest first, the rest as a count', () => {
+    const out = renderMarkdown({ headings: [''], sources: [...sources, noResults, unnamed, big, recruiting, observational, withResults], sentences: [sentence('One.', ['P1'])], searchedAt });
+    const section = out.slice(out.indexOf('## Gaps in the evidence'), out.indexOf('## Sources'));
+    expect(section).toBe(
+      '## Gaps in the evidence\n\n### Completed trials with no results posted\n\n' +
+        '- BIGTRIAL (NCT04000000): phase 3, 45,456 enrolled, completed March 2024, no results posted 33 months later [P23](https://clinicaltrials.gov/study/NCT04000000).\n' +
+        '- DAPA-VO2 (NCT04197635): phase 4, 74 enrolled, completed August 2021, no results posted 63 months later [P20](https://clinicaltrials.gov/study/NCT04197635).\n\n' +
+        '3 other registered studies found have no results posted either: not yet completed, observational, or of unstated type.\n\n',
+    );
+    expect(out.indexOf('## Gaps in the evidence')).toBeGreaterThan(out.indexOf('One'));
   });
 
-  it('lists named studies no search returned under their own label, after the registered trials', () => {
+  it('lists named studies no search returned under their own subheading, after the trials', () => {
     const study = (name: string, status: 'not_found' | 'found_not_cited' | 'not_searched', searchIds: string[], title?: string) => ({
       name, origin: 'plan' as const, namedIn: [], status, searchIds, sourceIds: [], ...(title ? { title } : {}),
     });
@@ -153,18 +158,19 @@ describe('renderMarkdown', () => {
       headings: [''],
       sources: [...sources, noResults],
       sentences: [sentence('One.', ['P1'])],
+      searchedAt,
       namedStudies: [study('EMPEROR-Preserved', 'not_found', ['search-1-02', 'search-1-03'], 'Empagliflozin in Heart Failure with a Preserved Ejection Fraction'), study('DELIVER', 'found_not_cited', ['search-1-04']), study('PRESERVED-HF', 'not_searched', [])],
     });
-    const section = out.slice(out.indexOf('## Looked for, not found'), out.indexOf('## Sources'));
-    expect(section).toContain('Registered trials with no results posted:\n\n- DAPA-VO2');
-    expect(section).toContain('Named studies searched for and not found:\n\n- EMPEROR-Preserved ("Empagliflozin in Heart Failure with a Preserved Ejection Fraction"): not returned by 2 searches.');
-    expect(section.indexOf('Registered trials')).toBeLessThan(section.indexOf('Named studies'));
+    const section = out.slice(out.indexOf('## Gaps in the evidence'), out.indexOf('## Sources'));
+    expect(section).toContain('### Completed trials with no results posted\n\n- DAPA-VO2');
+    expect(section).toContain('### Named studies searched for and not found\n\n- EMPEROR-Preserved ("Empagliflozin in Heart Failure with a Preserved Ejection Fraction"): not returned by 2 searches.');
+    expect(section.indexOf('### Completed')).toBeLessThan(section.indexOf('### Named'));
     expect(section).not.toMatch(/DELIVER|PRESERVED-HF/);
   });
 
-  it('leaves the "Looked for, not found" section out when every registry record has results', () => {
-    const out = renderMarkdown({ headings: [''], sources: [...sources, withResults], sentences: [sentence('One.', ['P1'])] });
-    expect(out).not.toContain('Looked for');
+  it('leaves the gaps section out when no completed trial lacks results and no named study went unfound', () => {
+    const out = renderMarkdown({ headings: [''], sources: [...sources, withResults, recruiting], sentences: [sentence('One.', ['P1'])], searchedAt });
+    expect(out).not.toContain('Gaps in the evidence');
   });
 
   it('writes an "as of" line from the searches and the trusted dates, before the lists', () => {
@@ -181,9 +187,9 @@ describe('renderMarkdown', () => {
       searchedAt: '2026-12-12T03:00:00.000Z',
     });
     expect(out).toContain(
-      '*Searched on 12 December 2026: 3 searches of PubMed, ClinicalTrials.gov and the web (1 failed). The newest source found is from November 2026; the newest cited, August 2022.*',
+      '*Searched on 12 December 2026: 3 searches of PubMed, ClinicalTrials.gov and the web (1 failed). The newest source cited is from August 2022; the newest found, November 2026.*',
     );
-    expect(out.indexOf('*Searched')).toBeLessThan(out.indexOf('## Looked for'));
+    expect(out.indexOf('*Searched')).toBeLessThan(out.indexOf('## Gaps in the evidence'));
     expect(asOfLine(undefined, [], sources)).toBeUndefined();
     expect(renderMarkdown({ headings: [''], sources, sentences: [sentence('One.', ['P1'])], searches: [{ family: 'papers', status: 'done' }] })).not.toContain('Searched');
   });
