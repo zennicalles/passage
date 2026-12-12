@@ -4,6 +4,7 @@ import { Firestore } from '@google-cloud/firestore';
 import { ANTHROPIC_MODEL, modelPricing, modelWorstCaseUsd } from '@research-service/providers';
 import { PIPELINE_LIMITS } from '@research-service/research';
 import { numberEnv } from './env.ts';
+import { stdoutLogger } from './log.ts';
 import { DEFAULT_STORE_CONFIG, type StoreConfig } from './store/store.ts';
 import { writerReserveUsd } from './worker/run-task.ts';
 
@@ -24,6 +25,7 @@ export function storeConfigFromEnv(): StoreConfig {
     taskCapUsd: numberEnv('TASK_CAP_USD', DEFAULT_STORE_CONFIG.taskCapUsd),
     dailyCapUsd: numberEnv('DAILY_CAP_USD', DEFAULT_STORE_CONFIG.dailyCapUsd),
     leaseMs: numberEnv('LEASE_MS', DEFAULT_STORE_CONFIG.leaseMs),
+    log: stdoutLogger,
     writerReserveUsd: writerReserveUsd({ worstCaseUsd: (request) => modelWorstCaseUsd(pricing, request) }, PIPELINE_LIMITS),
   };
 }

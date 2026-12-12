@@ -7,6 +7,7 @@ import { createRunStep } from '@research-service/providers';
 import { TaskView, type Report, type StepSpec } from '@research-service/shared';
 import { createFirestoreLedger, type OverCharge } from './ledger.ts';
 import { DEFAULT_STORE_CONFIG, LeaseLost, createStore, type StoreConfig } from './store.ts';
+import type { Logger } from '../log.ts';
 import { dayOf } from './ids.ts';
 
 const emulator = process.env.FIRESTORE_EMULATOR_HOST;
@@ -86,6 +87,68 @@ describe.skipIf(!emulator)('store on the Firestore emulator', { timeout: 30_000 
       clock.t = T0 + 31 * 60_000;
       await createdId(store, randomUUID(), 'b2').catch(() => undefined);
       expect((await store.readTaskDoc(stale))?.outcome).toBe('timeout');
+    });
+  });
+
+  describe('stale tasks: past the 30-minute wall clock, never finished', () => {
+    function logged() {
+      const lines: { severity: string; message: string; fields: Record<string, unknown> }[] = [];
+      const log: Logger = (severity, message, fields = {}) => void lines.push({ severity, message, fields });
+      return { lines, log };
+    }
+
+    it('a list by id repairs what it shows, returns the day its reservation, and warns once without the question', async () => {
+      const { lines, log } = logged();
+      const { store, clock } = setup({ log });
+      const id = await createdId(store);
+      expect((await store.readDay(dayOf(T0)))?.reservedUsd).toBeCloseTo(0.4, 9);
+      clock.t += 31 * 60_000;
+      expect(await store.getTasksByIds([id])).toMatchObject([{ id, status: 'failed', outcome: 'timeout' }]);
+      expect((await store.readDay(dayOf(T0)))?.reservedUsd).toBeCloseTo(0, 9);
+      expect(lines).toEqual([{ severity: 'WARNING', message: 'repaired stale task', fields: { taskId: id, was: 'queued', minutesPastDeadline: 1, via: 'list' } }]);
+      expect(JSON.stringify(lines)).not.toContain('semaglutide');
+      // Read again: it is final now, so nothing changes and nothing is logged.
+      expect(await store.getTasksByIds([id])).toMatchObject([{ status: 'failed' }]);
+      expect((await store.readDay(dayOf(T0)))?.reservedUsd).toBeCloseTo(0, 9);
+      expect(lines).toHaveLength(1);
+    });
+
+    it("the browser's own task list repairs the same way", async () => {
+      const { lines, log } = logged();
+      const { store, clock } = setup({ log });
+      const fresh = await createdId(store);
+      clock.t += 31 * 60_000;
+      const newer = await createdId(store);
+      const page = await store.listTasks('web', 20);
+      expect(page.tasks.map((t) => [t.id, t.status])).toEqual([[newer, 'queued'], [fresh, 'failed']]);
+      expect(lines.map((l) => l.fields)).toEqual([{ taskId: fresh, was: 'queued', minutesPastDeadline: 1, via: 'list' }]);
+    });
+
+    it('leaves a task before its deadline alone: it may still be running', async () => {
+      const { lines, log } = logged();
+      const { store, clock } = setup({ log });
+      const id = await createdId(store);
+      await claimed(store, id);
+      clock.t += 29 * 60_000;
+      expect(await store.getTasksByIds([id])).toMatchObject([{ status: 'running' }]);
+      expect((await store.listTasks('web', 20)).tasks).toMatchObject([{ status: 'running' }]);
+      expect((await store.readDay(dayOf(T0)))?.reservedUsd).toBeCloseTo(0.4, 9);
+      expect(lines).toEqual([]);
+    });
+
+    it('a stale running task found by a claim, a page read or a create is reported too, each by where it was found', async () => {
+      const { lines, log } = logged();
+      const { store, clock } = setup({ log, dailyCapUsd: 0.4 });
+      const byClaim = await createdId(store, randomUUID(), 'a');
+      clock.t += 31 * 60_000;
+      expect((await store.claim(byClaim)).kind).toBe('expired');
+      const byRead = await createdId(store, randomUUID(), 'b');
+      clock.t += 31 * 60_000;
+      expect((await store.getTask(byRead))?.status).toBe('failed');
+      const byCreate = await createdId(store, randomUUID(), 'c');
+      clock.t += 31 * 60_000;
+      expect((await store.createTask({ clientId: 'd', idempotencyKey: randomUUID(), question })).kind).toBe('created');
+      expect(lines.map((l) => [l.fields.taskId, l.fields.via])).toEqual([[byClaim, 'claim'], [byRead, 'read'], [byCreate, 'create']]);
     });
   });
 

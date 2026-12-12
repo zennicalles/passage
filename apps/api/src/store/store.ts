@@ -12,6 +12,7 @@ import { FAILURE_MESSAGES, SIMULATED_PREFIX, type CompletedReason, type CostLine
 import { isFinal, toSummary, toView, type DayDoc, type InternalCause, type ResultDoc, type StepDoc, type TaskDoc } from './docs.ts';
 import { dayOf, requestFingerprint, secondsUntilNextDay, taskIdFor } from './ids.ts';
 import { withTaskLock } from './task-lock.ts';
+import type { Logger } from '../log.ts';
 import { transaction } from './tx.ts';
 
 export class LeaseLost extends Error {
@@ -38,7 +39,12 @@ export interface StoreConfig {
   /** (480 + 20) s of worker time at Cloud Run's rate: an estimate. */
   computeReserveUsd: number;
   now?: () => number;
+  /** Where a stale task's repair is reported. Default: nowhere (tests). */
+  log?: Logger;
 }
+
+/** Where a stale task was found: the read of its own page, a list, a create that needed room, or a worker's claim. */
+type RepairVia = 'read' | 'list' | 'create' | 'claim';
 
 /** Cloud Run's published price for 1 vCPU and 512 MiB, per second of instance time. Compute cost is this × time: an estimate. */
 export const COMPUTE_USD_PER_SECOND = 0.00002525;
@@ -197,14 +203,44 @@ export function createStore(db: Firestore, config: StoreConfig) {
     return task;
   }
 
-  async function repairIfStale(taskId: string): Promise<void> {
+  /**
+   * A task past its 30-minute wall clock that never finished (the queue gave up, or it was saved but never queued)
+   * is failed as timeout, and its day reservation goes back. Each repair is logged once, after it is stored, with
+   * ids and figures only: never the question.
+   */
+  function reportRepair(task: TaskDoc, via: RepairVia): void {
+    config.log?.('WARNING', 'repaired stale task', {
+      taskId: task.id,
+      was: task.status,
+      minutesPastDeadline: Math.round((now() - task.hardDeadlineAt.toMillis()) / 60_000),
+      via,
+    });
+  }
+
+  async function repairIfStale(taskId: string, via: RepairVia): Promise<void> {
+    let repaired: TaskDoc | undefined;
     await transaction(db, taskId, async (tx) => {
+      repaired = undefined;
       const task = (await tx.get(taskRef(taskId))).data();
       if (!task || isFinal(task) || now() < task.hardDeadlineAt.toMillis()) return;
       const day = await readDay(tx, task.day);
       const lines = await readStepLines(tx, taskId);
       writeFailed(tx, task, day, { reason: 'timeout', computeUsd: 0, activeMsDelta: 0 }, lines);
+      repaired = task;
     }, { name: 'repair stale task' });
+    if (repaired) reportRepair(repaired, via);
+  }
+
+  const isStale = (task: TaskDoc) => !isFinal(task) && now() >= task.hardDeadlineAt.toMillis();
+
+  /** Lists repair what they show: a stale task is failed first, then shown as it now is. */
+  async function freshen(docs: TaskDoc[]): Promise<TaskDoc[]> {
+    const stale = docs.filter(isStale);
+    if (stale.length === 0) return docs;
+    await Promise.all(stale.map((t) => repairIfStale(t.id, 'list')));
+    const again = await db.getAll(...stale.map((t) => taskRef(t.id)));
+    const byId = new Map(again.flatMap((s) => (s.exists ? [[s.id, s.data() as TaskDoc] as const] : [])));
+    return docs.map((t) => byId.get(t.id) ?? t);
   }
 
   /** Tasks past their wall clock that nobody has read since: failed now, so their caps go back to the day. */
@@ -214,7 +250,7 @@ export function createStore(db: Firestore, config: StoreConfig) {
       .where('hardDeadlineAt', '<=', Timestamp.fromMillis(now()))
       .limit(50)
       .get();
-    await Promise.all(stale.docs.map((d) => repairIfStale(d.id)));
+    await Promise.all(stale.docs.map((d) => repairIfStale(d.id, 'create')));
     return stale.size;
   }
 
@@ -287,7 +323,7 @@ export function createStore(db: Firestore, config: StoreConfig) {
       let task = (await taskRef(taskId).get()).data();
       if (!task) return undefined;
       if (!isFinal(task) && now() >= task.hardDeadlineAt.toMillis()) {
-        await repairIfStale(taskId);
+        await repairIfStale(taskId, 'read');
         task = (await taskRef(taskId).get()).data()!;
       }
       const result = task.status === 'completed' ? (await resultRef(taskId).get()).data() : undefined;
@@ -298,7 +334,8 @@ export function createStore(db: Firestore, config: StoreConfig) {
       // getAll() with no references throws: no ids is simply no tasks.
       if (ids.length === 0) return [];
       const snaps = await db.getAll(...ids.map(taskRef));
-      return snaps.flatMap((s) => (s.exists ? [toSummary(s.data() as TaskDoc)] : []));
+      const docs = await freshen(snaps.flatMap((s) => (s.exists ? [s.data() as TaskDoc] : [])));
+      return docs.map(toSummary);
     },
 
     /** This client's tasks, newest first. The cursor is opaque to callers. */
@@ -312,14 +349,16 @@ export function createStore(db: Firestore, config: StoreConfig) {
       const docs = page.docs.slice(0, limit).map((d) => d.data() as TaskDoc);
       const last = docs.at(-1);
       return {
-        tasks: docs.map(toSummary),
+        tasks: (await freshen(docs)).map(toSummary),
         ...(page.size > limit && last ? { nextCursor: Buffer.from(`${last.createdAt.toMillis()}:${last.id}`).toString('base64url') } : {}),
       };
     },
 
     /** The worker's first move on POST /run. */
     async claim(taskId: string): Promise<ClaimOutcome> {
-      return transaction<ClaimOutcome>(db, taskId, async (tx) => {
+      let expired: TaskDoc | undefined;
+      const outcome = await transaction<ClaimOutcome>(db, taskId, async (tx) => {
+        expired = undefined;
         const task = (await tx.get(taskRef(taskId))).data();
         if (!task) return { kind: 'missing' };
         if (isFinal(task)) return { kind: 'final' };
@@ -328,6 +367,7 @@ export function createStore(db: Firestore, config: StoreConfig) {
           const day = await readDay(tx, task.day);
           const lines = await readStepLines(tx, taskId);
           writeFailed(tx, task, day, { reason: 'timeout', computeUsd: 0, activeMsDelta: 0 }, lines);
+          expired = task;
           return { kind: 'expired' };
         }
         if (task.lease.expiresAt && task.lease.expiresAt.toMillis() > nowMs) return { kind: 'held', retryAfterSeconds: 30 };
@@ -341,6 +381,8 @@ export function createStore(db: Firestore, config: StoreConfig) {
         tx.update(taskRef(taskId), update);
         return { kind: 'claimed', generation, task: { ...task, ...update } };
       }, { name: 'claim' });
+      if (expired) reportRepair(expired, 'claim');
+      return outcome;
     },
 
     /** Every 30 s while working: extend the lease and record the time used. Throws LeaseLost if taken over. */
