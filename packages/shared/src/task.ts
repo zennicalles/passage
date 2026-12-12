@@ -1,0 +1,150 @@
+import { z } from 'zod';
+import { CompletedReason, FailedReason, SearchStatus, SourceFamily, Stage, StopReason, TaskStatus } from './lists.ts';
+import { DateRange, TaskOptions } from './request.ts';
+import { Source } from './source.ts';
+
+const IsoTime = z.iso.datetime();
+const Usd = z.number().nonnegative();
+
+/** One Valyu search: the research trail the web app shows, live as each one finishes. */
+export const SearchRecord = z.object({
+  /** The step key: search-{round}-{index}, e.g. 'search-1-03'. */
+  id: z.string().regex(/^search-[12]-\d{2}$/),
+  /** 2 = following up a study the first round's sources named. */
+  round: z.union([z.literal(1), z.literal(2)]),
+  trigger: z.object({ name: z.string(), namedIn: z.array(z.string()) }).optional(),
+  subQuestionId: z.string().optional(),
+  query: z.string(),
+  family: SourceFamily,
+  includedSources: z.array(z.string()),
+  dateRange: DateRange.optional(),
+  status: SearchStatus,
+  resultCount: z.number().int().nonnegative().optional(),
+  costUsd: Usd.optional(),
+  ms: z.number().int().nonnegative().optional(),
+  /** Valyu's warnings as returned; the web app shows their text on failed and partial searches. */
+  warnings: z.array(z.object({ type: z.string(), message: z.string() })).optional(),
+  /** What went wrong, in words for the user. The internal cause stays in the ledger. */
+  error: z.string().optional(),
+});
+export type SearchRecord = z.infer<typeof SearchRecord>;
+
+export const PlanItem = z.object({ id: z.string(), question: z.string(), family: SourceFamily });
+
+export const Progress = z.object({
+  stage: Stage,
+  /** One plain line, e.g. "Searching clinical trials (3 of 6)". */
+  message: z.string(),
+  stepsDone: z.number().int().nonnegative(),
+  plan: z.array(PlanItem).optional(),
+  searches: z.array(SearchRecord),
+});
+
+export const Cost = z.object({
+  /** Measured: Valyu's total_deduction_dollars plus model token usage times the price table. */
+  spentUsd: Usd,
+  /** Calls whose outcome is unknown (a timeout, or a crash after the call), counted at their worst case. */
+  possiblyChargedUsd: Usd,
+  /** Set aside for calls in flight right now. */
+  reservedUsd: Usd,
+  /** computeUsd is an estimate: worker seconds times Cloud Run's published per-second rate. */
+  byKind: z.object({ valyuUsd: Usd, modelUsd: Usd, computeUsd: Usd }),
+});
+
+export const Limits = z.object({
+  capUsd: Usd,
+  /** Paid calls. */
+  maxSteps: z.number().int().positive(),
+  /** Active worker time, added up across attempts. */
+  maxRuntimeMs: z.number().int().positive(),
+});
+
+export const NumberNotFound = z.object({
+  sentence: z.string(),
+  sentenceIndex: z.number().int().nonnegative(),
+  /** A number in the sentence that none of its cited passages contains. */
+  number: z.string(),
+  passageIds: z.array(z.string()),
+});
+
+export const Report = z.object({
+  /** Each [P12] is a Markdown link to its source; a "## Sources" list ends the report. */
+  markdown: z.string(),
+  citationCheck: z.object({ cited: z.number().int().nonnegative(), resolved: z.number().int().nonnegative() }),
+  /** Why a complete_partial report stopped early, in words for the user. */
+  note: z.string().optional(),
+  numbersNotFound: z.array(NumberNotFound),
+});
+export type Report = z.infer<typeof Report>;
+
+export const TaskError = z.object({
+  reason: FailedReason,
+  /** For the user: what happened and what to try. */
+  message: z.string(),
+  /** True when submitting the same question again may work. */
+  retryable: z.boolean(),
+  step: z.string().optional(),
+  provider: z.enum(['valyu', 'model']).optional(),
+});
+export type TaskError = z.infer<typeof TaskError>;
+
+export const TaskSummary = z.object({
+  id: z.string(),
+  status: TaskStatus,
+  question: z.string(),
+  /** Set once the task is final. */
+  outcome: StopReason.optional(),
+  /** Set when the task ran a simulated failure; such tasks are left out of cost figures and evals. */
+  simulated: z.literal(true).optional(),
+  createdAt: IsoTime,
+  startedAt: IsoTime.optional(),
+  finishedAt: IsoTime.optional(),
+  /** Goes up on every write; it is also the ETag. */
+  version: z.number().int().nonnegative(),
+  /** spentUsd + possiblyChargedUsd. */
+  costUsd: Usd,
+});
+export type TaskSummary = z.infer<typeof TaskSummary>;
+
+const TaskViewFields = TaskSummary.extend({
+  options: TaskOptions,
+  progress: Progress,
+  cost: Cost,
+  limits: Limits,
+  report: Report.optional(),
+  sources: z.array(Source).optional(),
+  error: TaskError.optional(),
+  /** How long the client should wait before polling again; 0 once the task is final. */
+  pollAfterMs: z.number().int().nonnegative(),
+});
+
+/** GET /tasks/:task_id. The checks below keep status, outcome, report and error consistent. */
+export const TaskView = TaskViewFields.superRefine((t, ctx) => {
+  const problem = (message: string) => ctx.addIssue({ code: 'custom', message });
+  const final = t.status === 'completed' || t.status === 'failed';
+  if (final !== (t.outcome !== undefined)) problem('outcome is set exactly when the task is final');
+  if (final && t.pollAfterMs !== 0) problem('a final task has pollAfterMs 0');
+  if (!final && t.pollAfterMs === 0) problem('a task still running has pollAfterMs above 0');
+  if (t.status === 'completed') {
+    if (!CompletedReason.safeParse(t.outcome).success) problem('a completed task has outcome complete or complete_partial');
+    if (!t.report || !t.sources) problem('a completed task has a report and sources');
+  } else if (t.report || t.sources) {
+    problem('only a completed task has a report and sources');
+  }
+  if (t.status === 'failed') {
+    if (!t.error) problem('a failed task has an error');
+    else if (t.error.reason !== t.outcome) problem('error.reason equals outcome');
+  } else if (t.error) {
+    problem('only a failed task has an error');
+  }
+});
+export type TaskView = z.infer<typeof TaskView>;
+
+export const CreateTaskResponse = z.object({ task: TaskSummary });
+export type CreateTaskResponse = z.infer<typeof CreateTaskResponse>;
+
+export const ListTasksResponse = z.object({ tasks: z.array(TaskSummary), nextCursor: z.string().optional() });
+export type ListTasksResponse = z.infer<typeof ListTasksResponse>;
+
+export const HealthResponse = z.object({ status: z.literal('ok'), version: z.string(), commit: z.string() });
+export type HealthResponse = z.infer<typeof HealthResponse>;

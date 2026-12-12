@@ -1,0 +1,5 @@
+# Keep LF line endings in the repo on every OS (this PC is Windows; Cloud Build is Linux).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary

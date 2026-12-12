@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.next/
+.vercel/
+coverage/
+*.tsbuildinfo
+*.log
+
+# secrets: only the example file is ever committed
+.env
+.env.*
+!.env.example
