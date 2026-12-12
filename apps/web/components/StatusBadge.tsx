@@ -3,7 +3,7 @@ import { STATUS_LABEL, STOP_REASON_LABEL } from '@/lib/labels';
 
 const STYLE: Record<TaskStatus, string> = {
   queued: 'border-rule text-muted',
-  running: 'border-accent text-accent',
+  running: 'border-ink text-ink',
   completed: 'border-ok text-ok',
   failed: 'border-fail text-fail bg-fail-soft',
 };
@@ -18,7 +18,7 @@ export function StatusBadge({ status, outcome }: { status: TaskStatus; outcome?:
   const style = partial ? 'border-warn text-warn bg-warn-soft' : nothing ? 'border-rule-strong text-muted' : STYLE[status];
   return (
     <span data-status={status} data-outcome={outcome} className={`inline-flex items-center gap-1.5 rounded border px-2 py-0.5 text-xs font-medium ${style}`}>
-      {status === 'running' && <span aria-hidden className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />}
+      {status === 'running' && <span aria-hidden className="h-1.5 w-1.5 animate-pulse rounded-full bg-ink" />}
       {partial ? STOP_REASON_LABEL.complete_partial : nothing ? STOP_REASON_LABEL.no_evidence : STATUS_LABEL[status]}
     </span>
   );

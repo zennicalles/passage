@@ -97,7 +97,7 @@ export function SubmitForm({ examples, codeHint }: { examples: string[]; codeHin
           <span className="text-muted">Try:</span>
           {examples.map((q) => (
             <button key={q} type="button" onClick={() => { setQuestion(q); idempotencyKey.current = ''; }}
-              className="rounded border border-rule px-2 py-0.5 text-left text-muted hover:border-accent hover:text-accent">
+              className="rounded border border-rule px-2 py-0.5 text-left text-muted hover:border-ink hover:text-ink">
               {q}
             </button>
           ))}
@@ -122,13 +122,13 @@ export function SubmitForm({ examples, codeHint }: { examples: string[]; codeHin
           {[2, 5].map((n) => (
             <button key={n} type="button" onClick={() => { setFromYear(String(thisYear - n + 1)); setToYear(''); idempotencyKey.current = ''; }}
               aria-pressed={fromYear === String(thisYear - n + 1) && toYear === ''}
-              className="rounded border border-rule px-2 py-0.5 text-muted hover:border-accent hover:text-accent aria-pressed:border-accent aria-pressed:text-accent">
+              className="rounded border border-rule px-2 py-0.5 text-muted hover:border-ink hover:text-ink aria-pressed:border-ink aria-pressed:text-ink aria-pressed:bg-sunk">
               Last {n} years
             </button>
           ))}
           <button type="button" onClick={() => { setFromYear(''); setToYear(''); idempotencyKey.current = ''; }}
             aria-pressed={fromYear === '' && toYear === ''}
-            className="rounded border border-rule px-2 py-0.5 text-muted hover:border-accent hover:text-accent aria-pressed:border-accent aria-pressed:text-accent">
+            className="rounded border border-rule px-2 py-0.5 text-muted hover:border-ink hover:text-ink aria-pressed:border-ink aria-pressed:text-ink aria-pressed:bg-sunk">
             Any time
           </button>
         </span>
@@ -157,7 +157,7 @@ export function SubmitForm({ examples, codeHint }: { examples: string[]; codeHin
       </details>
       <div className="flex items-center gap-4">
         <button type="submit" disabled={busy || length < QUESTION_MIN || (needCode && code.trim().length < 8)}
-          className="rounded bg-accent px-4 py-2 text-sm font-medium text-white disabled:opacity-40">
+          className="rounded bg-ink px-4 py-2 text-sm font-medium text-paper hover:bg-ink/85 disabled:opacity-40">
           {busy ? 'Submitting…' : 'Research this'}
         </button>
         <span className="text-xs text-faint">Ctrl + Enter to submit · a task takes a few minutes</span>

@@ -1,7 +1,7 @@
 import { TaskView } from '@research-service/shared';
 import { describe, expect, it } from 'vitest';
 import pcsk9 from '../fake-backend/examples/pcsk9.json';
-import { citationsPerSentence, citedSourceCount, cleanTitle, evidenceRows, reportSentences, shortDate, trialName, trialResults } from './evidence-table';
+import { citationsPerSentence, citedKinds, citedSourceCount, cleanTitle, evidenceRows, reportSentences, shortDate, splitSources, trialName, trialResults } from './evidence-table';
 
 const real = TaskView.parse(pcsk9);
 const trial = (over: Record<string, unknown>) => ({ kind: 'trial' as const, nctId: 'NCT00000001', phase: 'PHASE3', ...over });
@@ -111,5 +111,22 @@ describe('real-run details (20-task run, 13 Dec)', () => {
       report: { ...real.report!, markdown: 'One [P1](https://x.org). Two [P2](https://x.org).\n\n## Sources\n' },
     } as unknown as TaskView;
     expect(evidenceRows(task).map((r) => r.detail)).toEqual(['RECOVERY Collaborative Group et al.', 'Lim']);
+  });
+});
+
+describe('the line under the title and the folded Sources list', () => {
+  it('counts the cited sources by kind, most first, agreeing with the table', () => {
+    const rows = evidenceRows(TaskView.parse(pcsk9));
+    const kinds = citedKinds(rows);
+    const total = kinds.reduce((n, k) => n + Number(k.split(' ')[0]), 0);
+    expect(total).toBe(citedSourceCount(rows));
+    const counts = kinds.map((k) => Number(k.split(' ')[0]));
+    expect([...counts].sort((a, b) => b - a)).toEqual(counts);
+  });
+  it('splits the closing Sources list from the report, and leaves a report without one whole', () => {
+    expect(splitSources('## Answer\n\nYes [P1](https://x.org).\n\n## Sources\n\n1. [t](https://x.org).')).toEqual({
+      body: '## Answer\n\nYes [P1](https://x.org).', sources: '## Sources\n\n1. [t](https://x.org).',
+    });
+    expect(splitSources('## Answer\n\nYes.')).toEqual({ body: '## Answer\n\nYes.' });
   });
 });

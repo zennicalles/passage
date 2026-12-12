@@ -3,7 +3,7 @@ import { cookies } from 'next/headers';
 import { ExampleRow } from '@/components/ExampleRow';
 import { SubmitForm } from '@/components/SubmitForm';
 import { ACCESS_COOKIE, hasAccess } from '@/lib/access';
-import { ACCESS_HINT } from '@/lib/product';
+import { ACCESS_HINT, PRODUCT_NAME } from '@/lib/product';
 import { TaskList } from '@/components/TaskList';
 import { exampleTaskIds, getTasksByIds, listMyTasks } from '@/lib/backend';
 import { readClientId } from '@/lib/client-id';
@@ -33,12 +33,18 @@ export default async function Home() {
     tasksOrEmpty(() => getTasksByIds(exampleTaskIds())),
   ]);
   return (
-    <div className="space-y-10">
-      <p className="max-w-2xl text-muted">
-        Ask a scientific question. Passage searches papers, preprints, clinical trials, patents, drug labels,
-        compound records and the web, then writes a short report in which every claim links to the passage it came
-        from.
-      </p>
+    <div className="space-y-12">
+      <section aria-labelledby="pitch" className="max-w-3xl space-y-4 pt-2 lg:pt-6">
+        <h1 id="pitch" className="title text-[2.125rem] leading-[1.12] sm:text-[2.75rem]">
+          Research reports where every sentence opens the passage behind{' '}
+          <span className="whitespace-nowrap">it<span aria-hidden className="cite-tab text-[0.9rem] sm:text-[1.05rem]">P1</span></span>
+        </h1>
+        <p className="max-w-2xl text-[1.0625rem] leading-relaxed text-muted">
+          Ask a scientific question. {PRODUCT_NAME} searches papers, preprints, clinical trials, patents, drug labels,
+          compound records and the web, and writes a short report with a citation on every claim. Click one to read
+          the passage it rests on.
+        </p>
+      </section>
       <ExampleRow tasks={examples} />
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <section aria-labelledby="ask" className="space-y-4">
@@ -47,8 +53,11 @@ export default async function Home() {
         </section>
         <aside>
           <section aria-labelledby="your-tasks">
-            <h2 id="your-tasks" className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted">Your tasks</h2>
-            <TaskList tasks={mine} empty="Tasks you submit from this browser appear here." />
+            <h2 id="your-tasks" className="label mb-3">Your tasks</h2>
+            <TaskList tasks={mine} empty={{
+              title: 'Nothing asked yet',
+              text: 'Questions you ask from this browser are listed here with their status, so you can leave a task running and come back to it.',
+            }} />
           </section>
         </aside>
       </div>

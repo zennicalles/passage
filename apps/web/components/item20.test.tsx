@@ -6,7 +6,7 @@ import pcsk9 from '../fake-backend/examples/pcsk9.json';
 import { REPORT, SEARCHES, SOURCES } from '../fake-backend/fixtures';
 import type { Source } from '@/lib/contract';
 import { tierLabel } from '@/lib/evidence';
-import { CodeChecks } from './CodeChecks';
+import { CodeChecks, codeCheckSummary } from './CodeChecks';
 import { NamedStudies } from './NamedStudies';
 
 const real = TaskView.parse(pcsk9);
@@ -52,5 +52,16 @@ describe('contract item 23: the writer fallback', () => {
     expect(plain).not.toContain('data-writer-fallback');
     const short = renderToStaticMarkup(<CodeChecks report={{ ...real.report!, writerFallback: 'effort_low' }} onPassage={() => {}} />);
     expect(short).toContain('a shorter rewrite written with less reasoning time');
+  });
+});
+
+describe('the one-line result of the code checks, shown on its fold', () => {
+  it('says all is well only when nothing is flagged, and names each kind of flag otherwise', () => {
+    const real = TaskView.parse(pcsk9).report!;
+    const clean = { ...real, numbersNotFound: [], trialFlags: [], citationCheck: { cited: 12, resolved: 12 } };
+    expect(codeCheckSummary(clean)).toEqual({ ok: true, text: '✓ All 12 citations point to a stored passage, and every number appears in a passage it cites' });
+    const flagged = codeCheckSummary({ ...clean, citationCheck: { cited: 12, resolved: 11 }, numbersNotFound: [{ sentence: 's', sentenceIndex: 0, number: '3.8%', passageIds: ['P1'] }] });
+    expect(flagged.ok).toBe(false);
+    expect(flagged.text).toBe('⚠ 1 citation points to no stored passage; 1 number not found in the cited passage');
   });
 });

@@ -106,7 +106,7 @@ export function SourceCard({ source: given, asOf = new Date() }: { source: Sourc
       {source.trialNctId && card.kind !== 'trial' && (
         <p className="text-sm">
           <span className="text-muted">Linked trial: </span>
-          <a href={`https://clinicaltrials.gov/study/${source.trialNctId}`} target="_blank" rel="noopener noreferrer nofollow" className="font-mono text-accent underline">{source.trialNctId}</a>
+          <a href={`https://clinicaltrials.gov/study/${source.trialNctId}`} target="_blank" rel="noopener noreferrer nofollow" className="font-mono text-ink underline decoration-rule-strong underline-offset-2 hover:decoration-current">{source.trialNctId}</a>
           <span className="text-muted"> (this source gives that registration number)</span>
         </p>
       )}
@@ -118,9 +118,9 @@ export function SourceCard({ source: given, asOf = new Date() }: { source: Sourc
       )}
       {card.kind === 'trial' && card.registryNote && <p className="text-xs text-muted">{card.registryNote}</p>}
       <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-        {url && <li><a href={url} target="_blank" rel="noopener noreferrer nofollow" className="text-accent underline">Open source ↗</a> <span className="text-faint">{hostOf(url)}</span></li>}
+        {url && <li><a href={url} target="_blank" rel="noopener noreferrer nofollow" className="text-ink underline decoration-rule-strong underline-offset-2 hover:decoration-current">Open source ↗</a> <span className="text-faint">{hostOf(url)}</span></li>}
         {identifierLinks(card).map((l) => (
-          <li key={l.url}><a href={l.url} target="_blank" rel="noopener noreferrer nofollow" className="text-accent underline">{l.label} ↗</a></li>
+          <li key={l.url}><a href={l.url} target="_blank" rel="noopener noreferrer nofollow" className="text-ink underline decoration-rule-strong underline-offset-2 hover:decoration-current">{l.label} ↗</a></li>
         ))}
       </ul>
     </section>

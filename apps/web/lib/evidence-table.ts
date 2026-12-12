@@ -243,3 +243,45 @@ function linkedTrialFacts(source: Source, trialByNct: Map<string, Source>, asOf:
 function hostname(url: string): string | undefined {
   try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return undefined; }
 }
+
+const KIND_PLURAL: Record<string, [string, string]> = {
+  registry_record: ['registry record', 'registry records'],
+  trial_linked_paper: ['paper linked to a trial', 'papers linked to a trial'],
+  journal_paper: ['journal paper', 'journal papers'],
+  preprint: ['preprint', 'preprints'],
+  drug_label: ['drug label', 'drug labels'],
+  patent: ['patent', 'patents'],
+  compound_record: ['compound record', 'compound records'],
+  web: ['web page', 'web pages'],
+  paper: ['paper', 'papers'],
+  trial: ['registry record', 'registry records'],
+};
+
+/**
+ * The cited sources counted by kind, most first: "9 preprints, 4 journal papers, 1 registry record". The same
+ * sources the table lists (a trial's linked papers count as papers), so the line and the table always agree.
+ */
+export function citedKinds(rows: EvidenceRow[]): string[] {
+  const counts = new Map<string, number>();
+  const add = (s: Source) => {
+    const key = s.tier && KIND_PLURAL[s.tier] ? s.tier : s.card.kind;
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  };
+  for (const r of rows) {
+    if (r.ownCited) add(r.source);
+    for (const p of r.reportedIn) add(p.source);
+  }
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .map(([key, n]) => {
+      const [one, many] = KIND_PLURAL[key] ?? [key, `${key}s`];
+      return `${n} ${n === 1 ? one : many}`;
+    });
+}
+
+/** The report without its closing "## Sources" list, and that list (the page shows it folded, under the table). */
+export function splitSources(markdown: string): { body: string; sources?: string } {
+  const match = /^##\s+Sources\s*$/m.exec(markdown);
+  if (!match) return { body: markdown };
+  return { body: markdown.slice(0, match.index).trimEnd(), sources: markdown.slice(match.index) };
+}

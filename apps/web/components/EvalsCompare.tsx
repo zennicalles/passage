@@ -177,7 +177,7 @@ export function JudgeCandidates({ judge }: { judge: NonNullable<EvalsSite['judge
                 <tr key={c.model} data-chosen={chosen || undefined} className="align-top">
                   <th scope="row" className="py-2 pr-3 text-left font-normal">
                     <span className="font-mono">{c.model}</span>
-                    {chosen && <span className="ml-2 rounded border border-accent px-1.5 text-xs text-accent">chosen</span>}
+                    {chosen && <span className="ml-2 rounded border border-ink px-1.5 text-xs text-ink">chosen</span>}
                   </th>
                   <td className="py-2 pr-3"><RateCell r={c.caught} /></td>
                   <td className="py-2 pr-3"><RateCell r={c.falseAlarms} /></td>
@@ -250,12 +250,12 @@ export function RawOutputs({ runsUrl, rerun, files }: { runsUrl: string | null; 
         <ul className="divide-y divide-rule rounded border border-rule">
           {files.map((f) => (
             <li key={f.file} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 px-3 py-2">
-              <a href={`${runsUrl}${f.file}`} download className="font-mono text-accent underline underline-offset-2">{f.file}</a>
+              <a href={`${runsUrl}${f.file}`} download className="font-mono text-ink underline decoration-rule-strong underline-offset-2 hover:decoration-current">{f.file}</a>
               <span className="text-muted">{f.about}</span>
             </li>
           ))}
         </ul>
-      ) : <p className="text-muted">Raw outputs: <a href={runsUrl} className="font-mono text-accent underline underline-offset-2">{runsUrl}</a></p>)}
+      ) : <p className="text-muted">Raw outputs: <a href={runsUrl} className="font-mono text-ink underline decoration-rule-strong underline-offset-2 hover:decoration-current">{runsUrl}</a></p>)}
       {rerun && (
         <div className="space-y-1">
           <p className="text-muted">To rescore this run from its saved outputs, from the <span className="font-mono">evals</span> folder:</p>

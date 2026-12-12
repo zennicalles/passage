@@ -110,7 +110,7 @@ export function ResearchTrail({ task, onPassage }: { task: TaskView; onPassage?:
 
 /** Built from the search records, not from the model's prose: what was looked for and not found, or not searched. */
 /** Built from the search records, not from the model's prose: what was looked for and not found, or not searched. */
-export function NotFoundList({ task }: { task: TaskView }) {
+export function NotFoundList({ task, bare = false }: { task: TaskView; bare?: boolean }) {
   const none = task.progress.searches.filter((s) => s.status === 'empty');
   const couldNot = task.progress.searches.filter((s) => s.status === 'failed' || s.status === 'skipped_budget');
   if (none.length === 0 && couldNot.length === 0) return null;
@@ -128,7 +128,7 @@ export function NotFoundList({ task }: { task: TaskView }) {
   };
   return (
     <section aria-label="What we looked for and didn't find" className="space-y-3">
-      <h2 className="label">What we looked for and didn’t find</h2>
+      {!bare && <h2 className="label">What we looked for and didn’t find</h2>}
       <div className="grid gap-6 text-sm sm:grid-cols-2">
         {none.length > 0 && (
           <div className="space-y-1.5">

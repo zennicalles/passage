@@ -1,6 +1,11 @@
 // Task page features beyond the pass-or-fail list: the evidence panel, keys, the research trail, the evals page.
 import { expect, test, type Page } from '@playwright/test';
 
+/** The parts below the report are folded; a reader opens one by its summary line. */
+async function openFold(page: Page, id: 'sources' | 'checks' | 'no-match' | 'cost' | 'research') {
+  await page.locator(`#${id} > summary`).click();
+}
+
 async function completedTask(page: Page): Promise<string> {
   await page.goto('/');
   await page.getByLabel('Research question').fill('Does drug X reduce outcome Y in adults with condition Z? (evidence)');
@@ -53,7 +58,7 @@ test('a link to /t/<id>#P6 opens that passage with its trial card', async ({ pag
 test('the research trail shows each kind of search result differently, and the follow-up round with its trigger', async ({ page }) => {
   await completedTask(page);
   await expect(page.getByLabel('Search funnel')).toContainText(/\d+ searches → \d+ results → \d+ sources kept → \d+ passages read → \d+ sources cited/);
-  await page.getByText(/Every search, by sub-question/).click();
+  await openFold(page, 'research');
   const trail = page.getByRole('region', { name: 'Research trail' });
   for (const status of ['done', 'partial', 'empty', 'failed', 'skipped_budget']) {
     await expect(trail.locator(`[data-search-status="${status}"]`).first()).toBeVisible();
@@ -66,6 +71,7 @@ test('the research trail shows each kind of search result differently, and the f
 
 test('"what we looked for and didn\'t find" lists only empty, failed and skipped searches', async ({ page }) => {
   await completedTask(page);
+  await openFold(page, 'no-match');
   const list = page.getByRole('region', { name: "What we looked for and didn't find" });
   const statuses = await list.locator('[data-search-status]').evaluateAll((els) => els.map((e) => e.getAttribute('data-search-status')));
   expect(statuses.length).toBeGreaterThan(0);
@@ -98,6 +104,7 @@ test('a report that stopped early says so in the badge and above the report', as
 
 test('the evidence table lists what the real example cites, and a row opens that source beside the report', async ({ page }) => {
   await page.goto('/t/sample-pcsk9');
+  await openFold(page, 'sources');
   const table = page.getByRole('region', { name: 'What this report rests on' });
   await expect(table.getByRole('row')).toHaveCount(7); // header + 6: each trial once, its NEJM page listed under it
   await table.getByRole('button', { name: 'ODYSSEY Outcomes' }).click();
@@ -108,6 +115,7 @@ test('the evidence table lists what the real example cites, and a row opens that
 
 test('a completed trial with no results posted is flagged in the table and on its card', async ({ page }) => {
   await completedTask(page);
+  await openFold(page, 'sources');
   const table = page.getByRole('region', { name: 'What this report rests on' });
   await expect(table.locator('tr[data-source="S9"] [data-results="none"]')).toContainText('None posted');
   await table.getByRole('button', { name: 'DOSE-X' }).click();
@@ -118,6 +126,7 @@ test('a completed trial with no results posted is flagged in the table and on it
 
 test('a trial cited only through its journal page still gets its row, and the page opens from under it', async ({ page }) => {
   await page.goto('/t/sample-pcsk9');
+  await openFold(page, 'sources');
   const table = page.getByRole('region', { name: 'What this report rests on' });
   const fourier = table.locator('tr[data-source="S20"]');
   await expect(fourier).toContainText('FOURIER');
@@ -137,8 +146,10 @@ test('a citation inside a report table opens its passage like any other', async 
 test('a finished task shows the tier, the newest evidence and the studies it set out to find', async ({ page }) => {
   await completedTask(page);
   await expect(page.locator('[data-newest-evidence]')).toHaveText('Newest evidence Jan 2025');
+  await openFold(page, 'sources');
   const table = page.getByRole('region', { name: 'What this report rests on' });
   await expect(table.locator('tr[data-source="S3"]')).toContainText('Registry record');
+  await openFold(page, 'research');
   const studies = page.getByRole('group', { name: 'Studies it set out to find' });
   await expect(studies.locator('[data-named-study]')).toHaveCount(4);
   await expect(studies.locator('[data-named-study="not_found"]')).toContainText('LONG-X');

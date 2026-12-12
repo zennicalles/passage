@@ -10,3 +10,4 @@ runs/w4-shape-*/verdicts.jsonl
 runs/w4-effort-*/verdicts.jsonl
 runs/w4c-*/verdicts.jsonl
 runs/w4c-r3*/verdicts.jsonl
+runs/w4c-full*/verdicts.jsonl

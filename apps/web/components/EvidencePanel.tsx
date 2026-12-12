@@ -39,7 +39,7 @@ export function EvidencePanel({ passageId, hit, citedCount, asOf, takeFocus, onC
           <PassageText hit={hit} />
           <p className="text-sm text-muted">
             Cited {citedCount} time{citedCount === 1 ? '' : 's'} in the report.{' '}
-            {citedCount > 1 && <button type="button" onClick={onJumpToNextCitation} className="text-accent underline">Next place ↓</button>}
+            {citedCount > 1 && <button type="button" onClick={onJumpToNextCitation} className="text-ink underline decoration-rule-strong underline-offset-2 hover:decoration-current">Next place ↓</button>}
           </p>
           <hr className="border-rule" />
           <SourceCard source={hit.source} asOf={asOf} />

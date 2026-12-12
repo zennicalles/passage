@@ -1202,7 +1202,7 @@
  ],
  "cost": {
   "runValyuUsd": 6.39,
-  "runModelUsd": 37.77,
+  "runModelUsd": 44.21,
   "perTaskMeanUsd": 0.0659,
   "perTaskMaxUsd": 0.099
  },

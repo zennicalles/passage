@@ -29,17 +29,14 @@ function priceOf(l: CostLine, unit: string): string {
   return `${plainUsd(l.unitPriceUsd)} per ${unit.replace(/s$/, '')}`;
 }
 
-export function CostLines({ task }: { task: TaskView }) {
+export function CostLines({ task, bare = false }: { task: TaskView; bare?: boolean }) {
   const lines = task.cost.lines;
   if (!lines || lines.length === 0) return null;
   const total = lines.reduce((sum, l) => sum + l.usd, 0);
   const anyEstimated = lines.some((l) => l.estimated);
   return (
-    <details className="group text-sm">
-      <summary className="cursor-pointer list-none text-accent">
-        <span className="inline-block transition-transform group-open:rotate-90">›</span> What it cost, line by line ({formatUsd(total)})
-      </summary>
-      <div className="mt-3 overflow-x-auto">
+    <Wrap bare={bare} summary={`What it cost, line by line (${formatUsd(total)})`}>
+      <div className={bare ? 'overflow-x-auto text-sm' : 'mt-3 overflow-x-auto'}>
         <table className="w-full min-w-[30rem] [font-variant-numeric:tabular-nums]">
           <caption className="sr-only">Cost of this report, line by line</caption>
           <thead className="text-left text-xs text-muted">
@@ -74,6 +71,19 @@ export function CostLines({ task }: { task: TaskView }) {
         Search is Valyu’s own charge for each result; model cost is tokens times the published price.
         {anyEstimated && ' Worker time is estimated from the seconds the worker ran and the cloud’s published rate.'}
       </p>
+    </Wrap>
+  );
+}
+
+function Wrap({ bare, summary, children }: { bare: boolean; summary: string; children: React.ReactNode }) {
+  if (bare) return <>{children}</>;
+  return (
+    <details className="group text-sm">
+      <summary className="cursor-pointer list-none text-ink">
+        <span className="inline-block text-faint transition-transform group-open:rotate-90">›</span>{' '}
+        <span className="underline decoration-rule-strong underline-offset-[3px] hover:decoration-current">{summary}</span>
+      </summary>
+      {children}
     </details>
   );
 }

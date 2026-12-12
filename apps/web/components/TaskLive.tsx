@@ -9,11 +9,12 @@ import type { TaskView } from '@/lib/contract';
 import { indexPassages } from '@/lib/evidence';
 import { describeRange } from '@/lib/date-range';
 import { duration } from '@/lib/example-state';
-import { citedSourceCount, evidenceRows, shortDate } from '@/lib/evidence-table';
+import { citedKinds, citedSourceCount, evidenceRows, shortDate, splitSources } from '@/lib/evidence-table';
 import { formatUsd } from '@/lib/labels';
 import { citedSentenceRange, markCited } from '@/lib/sentence';
 import { usePolledTask } from '@/lib/use-polled-task';
-import { CodeChecks } from './CodeChecks';
+import { CodeChecks, codeCheckSummary } from './CodeChecks';
+import { Fold } from './Fold';
 import { EvidencePanel } from './EvidencePanel';
 import { EvidenceTable, type OpenTarget } from './EvidenceTable';
 import { FailedPanel } from './FailedPanel';
@@ -33,6 +34,14 @@ const WIDE = '(min-width: 1024px)';
 function citationLinks(passageId?: string): HTMLAnchorElement[] {
   const selector = passageId ? `.report a.citation[data-passage="${passageId}"]` : '.report a.citation';
   return [...document.querySelectorAll<HTMLAnchorElement>(selector)];
+}
+
+/** A link to a folded part opens it; the browser then scrolls to it as for any in-page link. */
+function openFold(id: string) {
+  return () => {
+    const fold = document.getElementById(id);
+    if (fold instanceof HTMLDetailsElement) fold.open = true;
+  };
 }
 
 function isTyping(target: EventTarget | null): boolean {
@@ -158,6 +167,12 @@ export function TaskLive({ initial }: { initial: TaskView }) {
   const rows = useMemo(() => (task.status === 'completed' ? evidenceRows(task) : []), [task]);
   const cited = citedSourceCount(rows);
   const took = duration(task); // the same words as the home page's cards: "15 s", "3 min"
+  const parts = useMemo(() => splitSources(task.report?.markdown ?? ''), [task.report?.markdown]);
+  const trials = rows.filter((r) => r.source.card.kind === 'trial').length;
+  const noMatch = task.progress.searches.filter((s) => s.status === 'empty').length;
+  const couldNot = task.progress.searches.filter((s) => s.status === 'failed' || s.status === 'skipped_budget').length;
+  const misses = [noMatch > 0 && `${noMatch} found nothing`, couldNot > 0 && `${couldNot} could not run`].filter(Boolean).join(', ');
+  const checks = task.report ? codeCheckSummary(task.report) : { text: '', ok: true };
 
   return (
     <article className="space-y-8">
@@ -169,14 +184,21 @@ export function TaskLive({ initial }: { initial: TaskView }) {
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.8125rem] text-muted">
           <StatusBadge status={task.status} outcome={task.outcome} />
           {task.status === 'completed' && took && <span>{took}</span>}
-          {task.status === 'completed' && rows.length > 0 && <span>{cited} of {sourceCount} sources cited</span>}
           {describeRange(task.options.dateRange) && <span data-date-range>{describeRange(task.options.dateRange)}</span>}
           {task.report?.asOf?.newestEvidence && <span data-newest-evidence>Newest evidence {shortDate(task.report.asOf.newestEvidence)}</span>}
           <span>{running ? 'Cost so far' : 'Cost'} <span className="font-mono text-ink">{formatUsd(task.costUsd)}</span> of a {formatUsd(task.limits.capUsd)} cap</span>
           {connection === 'retrying' && <span role="status" className="text-warn">Can’t reach the server, retrying…</span>}
           {connection === 'gone' && <span role="status" className="text-fail">This task no longer exists.</span>}
         </div>
-        <h1 className="max-w-[40ch] text-[1.75rem] font-semibold leading-tight tracking-tight">{task.question}</h1>
+        <h1 className="title max-w-[38ch] text-[1.75rem] leading-[1.18] sm:text-[2rem]">{task.question}</h1>
+        {task.status === 'completed' && rows.length > 0 && (
+          <p data-rests-on className="max-w-[60rem] text-[0.9375rem] leading-relaxed text-muted">
+            Rests on {cited} source{cited === 1 ? '' : 's'}: {citedKinds(rows).join(', ')}.{' '}
+            <a href="#sources" onClick={openFold('sources')} className="link">See them all</a>
+            <span className="hidden lg:inline"> · Each numbered mark opens its passage on the right.</span>
+            <span className="lg:hidden"> · Tap a numbered mark to read its passage.</span>
+          </p>
+        )}
       </header>
 
       {running && (
@@ -197,13 +219,8 @@ export function TaskLive({ initial }: { initial: TaskView }) {
       )}
 
       {task.status === 'completed' && task.report && task.outcome !== 'no_evidence' && (
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_24rem]">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-12">
           <div className="min-w-0 space-y-8">
-            <p className="border-b border-rule pb-4 text-[0.9375rem] text-muted">
-              Read from {sourceCount} source{sourceCount === 1 ? '' : 's'}; the {cited} cited are listed first. Each small numbered mark in the report opens the passage its sentence rests on.{' '}
-              <span className="hidden lg:inline">The first one is open on the right.</span>
-              <span className="lg:hidden">Tap one to read it.</span>
-            </p>
             {task.report.note && (
               <div role="note" aria-label="Stopped early" className="rounded border border-warn/40 bg-warn-soft p-3 text-sm">
                 <p className="font-semibold text-warn">This report stopped early and is incomplete.</p>
@@ -219,11 +236,47 @@ export function TaskLive({ initial }: { initial: TaskView }) {
                 </p>
               </div>
             )}
-            <EvidenceTable task={task} openSourceId={open?.sourceId} onOpen={openSource} />
-            <Report markdown={task.report.markdown} onCitation={openPassage} />
-            <CodeChecks report={task.report} onPassage={openPassage} />
-            <NotFoundList task={task} />
-            <CostLines task={task} />
+            <Report markdown={parts.body} onCitation={openPassage} />
+            {/* Below the report, quieter and folded; each line carries its result. */}
+            <div className="border-b border-rule pt-4">
+              {rows.length > 0 && (
+                <Fold id="sources" title="Sources" result={`${cited} cited, of ${sourceCount} read${trials ? ` · ${trials} trial${trials === 1 ? '' : 's'}` : ''}`}>
+                  <div className="space-y-4">
+                    <EvidenceTable bare task={task} openSourceId={open?.sourceId} onOpen={openSource} />
+                    {parts.sources && (
+                      <details className="group text-sm">
+                        <summary className="cursor-pointer list-none text-muted">
+                          <span className="inline-block text-faint transition-transform group-open:rotate-90">›</span>{' '}
+                          <span className="underline decoration-rule-strong underline-offset-[3px]">The numbered list, as written at the end of the report</span>
+                        </summary>
+                        <div className="mt-3"><Report markdown={parts.sources} /></div>
+                      </details>
+                    )}
+                  </div>
+                </Fold>
+              )}
+              <Fold id="checks" title="Checked by code" result={checks.text} tone={checks.ok ? 'text-ok' : 'text-warn'} defaultOpen={!checks.ok}>
+                <CodeChecks bare report={task.report} onPassage={openPassage} />
+              </Fold>
+              {misses && (
+                <Fold id="no-match" title="Searches that came back empty" result={misses}>
+                  <NotFoundList bare task={task} />
+                </Fold>
+              )}
+              {(task.cost.lines?.length ?? 0) > 0 && (
+                <Fold id="cost" title="What it cost" result={<><span className="font-mono text-ink">{formatUsd(task.costUsd)}</span> of a {formatUsd(task.limits.capUsd)} cap</>}>
+                  <CostLines bare task={task} />
+                </Fold>
+              )}
+              {task.progress.searches.length > 0 && (
+                <Fold id="research" title="How this was researched" result={<SearchFunnel task={task} citedSources={cited} />}>
+                  <div className="space-y-4">
+                    <NamedStudies task={task} onPassage={openPassage} />
+                    <ResearchTrail task={task} onPassage={openPassage} />
+                  </div>
+                </Fold>
+              )}
+            </div>
           </div>
           <div className="hidden lg:block">
             <div className="sticky top-6 max-h-[calc(100vh-3rem)] overflow-y-auto">
@@ -246,14 +299,15 @@ export function TaskLive({ initial }: { initial: TaskView }) {
         </Dialog.Portal>
       </Dialog.Root>
 
-      {task.progress.searches.length > 0 && (
+      {task.progress.searches.length > 0 && !(task.status === 'completed' && task.report && task.outcome !== 'no_evidence') && (
         <section aria-labelledby="how-researched" className="space-y-3 border-t border-rule pt-5">
           <h2 id="how-researched" className="label">How this was researched</h2>
           <SearchFunnel task={task} citedSources={task.status === 'completed' ? cited : undefined} />
           {task.status === 'completed' && <NamedStudies task={task} onPassage={openPassage} />}
           <details open={running} className="group">
-            <summary className="cursor-pointer list-none text-sm text-accent">
-              <span className="inline-block transition-transform group-open:rotate-90">›</span> Every search, by sub-question ({task.progress.searches.length})
+            <summary className="cursor-pointer list-none text-sm text-ink">
+              <span className="inline-block text-faint transition-transform group-open:rotate-90">›</span>{' '}
+              <span className="underline decoration-rule-strong underline-offset-[3px]">Every search, by sub-question ({task.progress.searches.length})</span>
             </summary>
             <div className="mt-4"><ResearchTrail task={task} onPassage={task.status === 'completed' ? openPassage : undefined} /></div>
           </details>

@@ -1,7 +1,11 @@
 @import "tailwindcss";
 
-/* The whole look lives here. White page, near-black text, one accent; red, amber and green only ever mean
-   failed, caution and passed. Source kinds are told apart by a label and an icon, not by colour.
+/* The whole look lives here. White page, near-black text, and one accent that belongs to the product's one idea:
+   it marks citations, the passage they open and anything else that opens a passage (a passage id), and nothing
+   more: links, toggles and the submit button are ink. Red, amber and green
+   only ever mean failed, caution and passed. Source kinds are told apart by a label and an icon, not by colour.
+   Type: the report face (serif by default) for what you read (titles, the answer, passages), the sans for the
+   interface, the mono for ids, money and counts. Spacing steps by 4px; sections sit 48px apart.
    Every token is a variable so a look can be swapped in one place (see [data-look] below). */
 :root {
   --paper: #ffffff;
@@ -24,6 +28,7 @@
   --ui-font: var(--font-plex-sans), system-ui, sans-serif;
   --report-size: 1.0625rem;
   --report-leading: 1.72;
+  --title-weight: 600;
 }
 
 /* Design preview only (switched on by DESIGN_PREVIEW on a local fake-backend run, never in production). */
@@ -70,6 +75,31 @@ body { font-family: var(--ui-font); -webkit-font-smoothing: antialiased; text-re
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
+/* In the components layer, so a utility class on the element can still adjust them. */
+@layer components {
+/* The wordmark: the name in the report face, then a citation tab, the product's one idea. */
+.wordmark { font-family: var(--report-font); font-weight: 700; font-size: 1.1875rem; letter-spacing: -0.01em; color: var(--ink); }
+.cite-tab { display: inline-block; font-family: var(--font-plex-mono), ui-monospace, monospace; font-size: 0.6875rem;
+  font-weight: 500; line-height: 1; vertical-align: 0.55em; padding: 0.2em 0.36em; margin-left: 0.18em; border-radius: 0.25em;
+  border: 1px solid var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+/* Page titles: the report face, tight. */
+.title { font-family: var(--report-font); font-weight: var(--title-weight); letter-spacing: -0.015em; color: var(--ink); }
+
+/* Ordinary links and toggles are ink, underlined; the accent is kept for citations. */
+.link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 3px; }
+.link:hover { text-decoration-color: currentColor; }
+
+/* A folded part of the report page: its title and its result on one line, the detail inside. */
+.fold { border-top: 1px solid var(--rule); }
+.fold > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.25rem 0.75rem;
+  padding: 1rem 0; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary .chev { display: inline-block; width: 0.75rem; color: var(--faint); transition: transform 120ms; }
+.fold[open] > summary .chev { transform: rotate(90deg); }
+.fold > summary:hover .fold-title { text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 3px; }
+}
+
 /* Small caps-style section labels used across the interface. */
 .label { font-family: var(--ui-font); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--muted); }
@@ -79,6 +109,8 @@ body { font-family: var(--ui-font); -webkit-font-smoothing: antialiased; text-re
 .report h2 { font-family: var(--ui-font); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--muted); margin: 2.25rem 0 0.75rem; }
 .report h2:first-child { margin-top: 0; }
+/* The direct answer, the first thing under the first heading, reads a step larger than the rest. */
+.report > h2:first-child + p { font-size: calc(var(--report-size) * 1.14); line-height: 1.62; }
 .report h3 { font-weight: 600; margin: 1.5rem 0 0.5rem; }
 .report p { margin: 0 0 1.1rem; }
 .report ul, .report ol { margin: 0 0 1.1rem 1.25rem; }

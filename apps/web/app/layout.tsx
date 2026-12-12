@@ -18,9 +18,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
       <body className="min-h-screen">
         <header className="border-b border-rule bg-panel">
-          <nav className="mx-auto flex max-w-7xl items-baseline gap-6 px-5 py-3 lg:px-8 text-sm">
-            <Link href="/" className="text-[0.9375rem] font-semibold tracking-tight text-ink">{PRODUCT_NAME}</Link>
-            <span className="hidden text-muted sm:inline">{PRODUCT_TAGLINE}</span>
+          <nav className="mx-auto flex max-w-7xl items-baseline gap-6 px-5 py-3.5 lg:px-8 text-sm">
+            <Link href="/" className="wordmark" aria-label={PRODUCT_NAME}>{PRODUCT_NAME}<span aria-hidden className="cite-tab">¶</span></Link>
             <Link href="/evals" className="ml-auto text-muted hover:text-ink">How we know it works</Link>
           </nav>
         </header>

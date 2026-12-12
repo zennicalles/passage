@@ -2,12 +2,24 @@
 // and every number in a sentence appears in a passage it cites. Flags are shown, not hidden.
 import type { TaskView } from '@/lib/contract';
 
-export function CodeChecks({ report, onPassage }: { report: NonNullable<TaskView['report']>; onPassage: (id: string) => void }) {
+/** One line for a folded "Checked by code": the result, and whether anything needs a look. */
+export function codeCheckSummary(report: NonNullable<TaskView['report']>): { text: string; ok: boolean } {
+  const { cited, resolved } = report.citationCheck;
+  const problems = [
+    cited !== resolved && `${cited - resolved} citation${cited - resolved === 1 ? ' points' : 's point'} to no stored passage`,
+    report.numbersNotFound.length > 0 && `${report.numbersNotFound.length} number${report.numbersNotFound.length === 1 ? '' : 's'} not found in the cited passage`,
+    (report.trialFlags?.length ?? 0) > 0 && `${report.trialFlags!.length} sentence${report.trialFlags!.length === 1 ? ' names' : 's name'} a trial without citing it`,
+  ].filter((p): p is string => typeof p === 'string');
+  if (problems.length > 0) return { text: `⚠ ${problems.join('; ')}`, ok: false };
+  return { text: `✓ All ${cited} citations point to a stored passage, and every number appears in a passage it cites`, ok: true };
+}
+
+export function CodeChecks({ report, onPassage, bare = false }: { report: NonNullable<TaskView['report']>; onPassage: (id: string) => void; bare?: boolean }) {
   const { cited, resolved } = report.citationCheck;
   const allResolve = cited === resolved;
   return (
-    <section aria-label="Code checks" className="space-y-2 rounded border border-rule p-4 text-sm">
-      <h2 className="label">Checked by code</h2>
+    <section aria-label="Code checks" className={bare ? 'space-y-2 text-sm' : 'space-y-2 rounded border border-rule p-4 text-sm'}>
+      {!bare && <h2 className="label">Checked by code</h2>}
       <p className={allResolve ? 'text-ok' : 'text-fail'}>
         {allResolve ? '✓' : '⚠'} {resolved} of {cited} citations point to a stored passage.
       </p>

@@ -19,8 +19,9 @@ function Dash() {
   return <span className="text-faint">—</span>;
 }
 
-export function EvidenceTable({ task, openSourceId, onOpen }: {
+export function EvidenceTable({ task, openSourceId, onOpen, bare = false }: {
   task: TaskView;
+  bare?: boolean;
   openSourceId?: string;
   onOpen: (target: OpenTarget) => void;
 }) {
@@ -36,7 +37,7 @@ export function EvidenceTable({ task, openSourceId, onOpen }: {
 
   return (
     <section aria-labelledby="evidence-table" className="space-y-2">
-      <div className="flex items-baseline justify-between gap-4">
+      <div className={bare ? 'sr-only' : 'flex items-baseline justify-between gap-4'}>
         <h2 id="evidence-table" className="label">What this report rests on</h2>
         <p className="text-xs text-faint">{citedSourceCount(rows)} sources cited{trials ? ` · ${trials} trial${trials === 1 ? '' : 's'}` : ''}</p>
       </div>
@@ -138,7 +139,7 @@ export function EvidenceTable({ task, openSourceId, onOpen }: {
           {anyNone && ' "None posted" means Valyu’s copy of the registry has no results date; check ClinicalTrials.gov, which may be newer.'}
         </p>
         {rows.length > COLLAPSED && (
-          <button type="button" onClick={() => setAll(!all)} className="text-accent underline">
+          <button type="button" onClick={() => setAll(!all)} className="text-ink underline decoration-rule-strong underline-offset-2 hover:decoration-current">
             {all ? 'Show fewer' : `Show all ${rows.length}`}
           </button>
         )}
