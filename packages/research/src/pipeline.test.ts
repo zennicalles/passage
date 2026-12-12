@@ -478,7 +478,7 @@ describe('E12: the planner names the studies it expects', () => {
     const rec = (id: string, extra: Partial<SearchRecord> = {}) => ({ id, round: 1, query: 'q', family: 'trials', includedSources: [], status: 'done', resultCount: 1, ...extra }) as SearchRecord;
     const searches = [rec('s1'), rec('s2', { status: 'skipped_budget' }), rec('s3', { round: 2, trigger: { name: 'EMPEROR-Reduced', namedIn: ['P4'] } })];
     const sources = [
-      { id: 'S1', title: 'DELIVER: dapagliflozin in HFpEF', card: { kind: 'paper' }, foundBy: ['s1'] },
+      { id: 'S1', title: 'Dapagliflozin in HFpEF (DELIVER): a randomised, double-blind trial', card: { kind: 'paper' }, foundBy: ['s1'] },
       { id: 'S2', title: 'A review citing DELIVER', card: { kind: 'paper' }, foundBy: ['other'] },
     ] as unknown as Source[];
     const trail = namedStudyTrail({
@@ -567,22 +567,58 @@ describe('E12: the planner names the studies it expects', () => {
       });
       expect(trail.map((n) => [n.name.slice(0, 20), n.origin, n.sourceIds, n.namedIn])).toEqual([
         ['Lee, Kim, Kwon LK-99', 'plan', ['S1'], ['P7']],
-        ['DELIVER', 'plan', ['S3'], []],
-        ['DAPA-HF', 'plan', ['S3'], []],
+        // A pooled analysis whose title names both is neither study's own, so it cannot join them.
+        ['DELIVER', 'plan', [], []],
+        ['DAPA-HF', 'plan', [], []],
         ['Superconductor Pb10-', 'follow_up', ['S2'], ['P8']],
       ]);
       expect(trail[0]!.searchIds).toEqual(['s1', 's5']);
     });
 
+    it("a paper or page whose title only names the study is not its own; its registry record and its report are", () => {
+      const sources = [
+        paper('S1', 'Lessons From LEADER – All-round Leadership', ['s1']),
+        paper('S2', 'SOLOIST-WHF and updated meta-analysis: SGLT2 inhibitors should be initiated in worsening heart failure', ['s1']),
+        paper('S3', 'Efficacy and safety of retatrutide in people with type 2 diabetes (TRANSCEND-T2D-1): a double-blind, randomised, phase 3 trial', ['s1']),
+        record('S4', 'NCT01179048', 'LEADER', ['s1']),
+        paper('S5', 'PoseBusters: AI-based docking methods fail to generate physically valid poses or generalise to novel sequences \u2020 \u2020 Electronic supplementary information (ESI) available.', ['s9']),
+      ];
+      const own = (name: string, title?: string) => namedStudyTrail({ studies: [{ name, ...(title ? { title } : {}), searchIds: ['s1'] }], searches: [rec('s1'), rec('s9')], sources })[0]!.sourceIds;
+      expect(own('LEADER')).toEqual(['S4']);
+      expect(own('SOLOIST-WHF')).toEqual([]);
+      expect(own('TRANSCEND-T2D-1')).toEqual(['S3']);
+      expect(own('PoseBusters', 'PoseBusters: AI-based docking methods fail to generate physically valid poses or generalise to novel sequences')).toEqual(['S5']);
+    });
+
+    it('a source that only names the study is listed as related; with no own report the study stays not found', () => {
+      const sources = [
+        paper('S1', 'Efficacy and Safety of Dapagliflozin in the Elderly: Analysis From the DECLARE-TIMI 58 Study.', ['s1']),
+        paper('S2', 'Lessons From LEADER – All-round Leadership', ['s2']),
+        record('S3', 'NCT01179048', 'LEADER', ['s2']),
+        paper('S4', 'A review naming DECLARE-TIMI 58, found by another search', ['s9']),
+      ];
+      const trail = namedStudyTrail({
+        studies: [{ name: 'DECLARE-TIMI 58', searchIds: ['s1'] }, { name: 'LEADER', searchIds: ['s2'] }],
+        searches: [rec('s1'), rec('s2'), rec('s9')],
+        sources,
+      });
+      expect(trail[0]).toMatchObject({ name: 'DECLARE-TIMI 58', status: 'not_found', sourceIds: [], relatedSourceIds: ['S1'] });
+      expect(trail[1]).toMatchObject({ name: 'LEADER', status: 'found_not_cited', sourceIds: ['S3'], relatedSourceIds: ['S2'] });
+      // Citing a related source does not make the study cited.
+      expect(markCited(trail, [{ text: 'x [P1].', passageIds: ['P1'], section: 0, paragraph: 0 }], sources)[0]!.status).toBe('not_found');
+      const plain = namedStudyTrail({ studies: [{ name: 'SOLOIST-WHF', searchIds: ['s1'] }], searches: [rec('s1')], sources });
+      expect(plain[0]).not.toHaveProperty('relatedSourceIds');
+    });
+
     it('a study the plan named and the follow-up step named again is one entry, found if either search found it', () => {
       const sources = [paper('S1', 'Medusa: simple inference acceleration with multiple decoding heads', ['s9'])];
       const trail = namedStudyTrail({
-        studies: [{ name: 'Medusa', searchIds: ['s1'] }],
+        studies: [{ name: 'Medusa', title: 'Medusa: simple inference acceleration with multiple decoding heads', searchIds: ['s1'] }],
         gapCheck: { arm: 'on', proposed: [{ name: 'medusa', passageIds: ['P4'], query: 'q' }], accepted: [{ name: 'medusa', passageIds: ['P4'], query: 'q' }], rejected: [] },
         searches: [rec('s1'), rec('s9', { round: 2, trigger: { name: 'medusa', namedIn: ['P4'] } })],
         sources,
       });
-      expect(trail).toEqual([{ name: 'Medusa', origin: 'plan', namedIn: ['P4'], searchIds: ['s1', 's9'], status: 'found_not_cited', sourceIds: ['S1'] }]);
+      expect(trail).toEqual([{ name: 'Medusa', origin: 'plan', title: 'Medusa: simple inference acceleration with multiple decoding heads', namedIn: ['P4'], searchIds: ['s1', 's9'], status: 'found_not_cited', sourceIds: ['S1'] }]);
     });
   });
 

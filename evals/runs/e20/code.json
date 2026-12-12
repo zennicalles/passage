@@ -1,0 +1,107 @@
+{
+ "e20": {
+  "questions": [
+   "Q3",
+   "Q4",
+   "Q9",
+   "Q13"
+  ],
+  "keptFromPreprintSearches": 25,
+  "netSourcesAdded": 22,
+  "namedFoundGained": 0,
+  "expectedKeptChanged": 0,
+  "perQuestion": [
+   {
+    "q": "Q3",
+    "sourcesBefore": 28,
+    "sourcesAfter": 32,
+    "keptFromPreprintSearches": 4,
+    "namedFoundBefore": 0,
+    "namedFoundAfter": 0,
+    "expectedKeptBefore": 1,
+    "expectedKeptAfter": 1
+   },
+   {
+    "q": "Q4",
+    "sourcesBefore": 26,
+    "sourcesAfter": 31,
+    "keptFromPreprintSearches": 5,
+    "namedFoundBefore": 1,
+    "namedFoundAfter": 1,
+    "expectedKeptBefore": 1,
+    "expectedKeptAfter": 1
+   },
+   {
+    "q": "Q9",
+    "sourcesBefore": 19,
+    "sourcesAfter": 30,
+    "keptFromPreprintSearches": 10,
+    "namedFoundBefore": 2,
+    "namedFoundAfter": 2,
+    "expectedKeptBefore": 2,
+    "expectedKeptAfter": 2
+   },
+   {
+    "q": "Q13",
+    "sourcesBefore": 16,
+    "sourcesAfter": 18,
+    "keptFromPreprintSearches": 6,
+    "namedFoundBefore": 3,
+    "namedFoundAfter": 3,
+    "expectedKeptBefore": 0,
+    "expectedKeptAfter": 0
+   }
+  ]
+ },
+ "e20b": {
+  "questions": [
+   "Q3",
+   "Q4",
+   "Q9",
+   "Q13"
+  ],
+  "searchesAdded": 6,
+  "keptFromThem": 3,
+  "netSourcesAdded": 1,
+  "lost": 0,
+  "expectedKeptChanged": 0,
+  "perQuestion": [
+   {
+    "q": "Q3",
+    "searchesAdded": 1,
+    "keptFromThem": 0,
+    "sourcesBefore": 28,
+    "sourcesAfter": 28,
+    "lost": 0,
+    "expectedKept": "0 -> 0"
+   },
+   {
+    "q": "Q4",
+    "searchesAdded": 1,
+    "keptFromThem": 0,
+    "sourcesBefore": 26,
+    "sourcesAfter": 26,
+    "lost": 0,
+    "expectedKept": "1 -> 1"
+   },
+   {
+    "q": "Q9",
+    "searchesAdded": 2,
+    "keptFromThem": 1,
+    "sourcesBefore": 19,
+    "sourcesAfter": 20,
+    "lost": 0,
+    "expectedKept": "2 -> 2"
+   },
+   {
+    "q": "Q13",
+    "searchesAdded": 2,
+    "keptFromThem": 2,
+    "sourcesBefore": 16,
+    "sourcesAfter": 16,
+    "lost": 0,
+    "expectedKept": "0 -> 0"
+   }
+  ]
+ }
+}

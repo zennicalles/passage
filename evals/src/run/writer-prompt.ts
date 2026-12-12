@@ -9,16 +9,18 @@ import { fileURLToPath } from 'node:url';
 import { runPipelineInMemory } from '@research-service/research/evals';
 import { ProviderFailure, type ModelClient, type TaskOptions } from '@research-service/shared';
 import { loadQuestions } from '../questions/load.ts';
+import { runCommit } from './guard.ts';
 import { ledgerFrom, noValyu } from './replay-writer.ts';
-
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const flag = (n: string) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : undefined; };
   const run = flag('--run'), out = flag('--out'), arm = flag('--arm') ?? 'on', only = flag('--only')?.split(',');
   if (!run || !out || !resolve(out).replace(/\\/g, '/').includes('/.private/')) throw new Error('--run <dir> --out <dir inside a .private folder> [--arm on] [--only q1,q2]');
+  const commit = runCommit();
   const questions = new Map(loadQuestions().questions.map((q) => [q.id, q]));
   const dir = join(run, '.private', 'ledgers');
   mkdirSync(out, { recursive: true });
+  writeFileSync(join(out, 'run.json'), JSON.stringify({ commit, run: run.replace(/\\/g, '/').split('/').pop(), arm, at: new Date().toISOString() }) + '\n');
   for (const f of readdirSync(dir).filter((x) => x.endsWith(`.${arm}.r1.json`)).sort()) {
     const id = f.split('.')[0]!;
     if (only && !only.includes(id)) continue;
