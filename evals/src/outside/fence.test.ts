@@ -6,7 +6,11 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+// Slowest evals tests take up to 1.5 s alone; a busy PC can make that several times longer. The 5 s default
+// would make the deploy gate depend on machine speed, so this file allows 60 s (a hang still fails).
+vi.setConfig({ testTimeout: 60_000 });
 
 const APP = fileURLToPath(new URL('../../../', import.meta.url));
 const SKIP_DIRS = new Set(['node_modules', '.next', 'dist', 'build', 'coverage', '.turbo', '.git', '.vercel', 'evals']);
