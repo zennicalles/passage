@@ -2,6 +2,7 @@
 # Set the website's production variables on the linked Vercel project (run `vercel link` at the repo root first).
 #   infra/vercel-env.sh                    all of them
 #   infra/vercel-env.sh SITE_ACCESS_CODE   just the named ones
+#   EXAMPLE_TASK_IDS=id1,id2 infra/vercel-env.sh EXAMPLE_TASK_IDS   the home page's finished examples
 # Values come from Secret Manager and go to Vercel through stdin: never on a command line, never printed.
 # Variables take effect on the next deployment.
 source "$(dirname "$0")/config.sh"
@@ -15,6 +16,7 @@ value_of() {
     BACKEND_API_KEY)  gcloud secrets versions access latest --secret="$API_KEYS_SECRET" | json_field web ;;
     SITE_ACCESS_CODE) gcloud secrets versions access latest --secret="$SITE_CODE_SECRET" ;;
     SITE_GATE)        printf '%s' "${SITE_GATE:-all}" ;;                     # all | submit | off
+    EXAMPLE_TASK_IDS) printf '%s' "${EXAMPLE_TASK_IDS:?set EXAMPLE_TASK_IDS to comma-separated task ids}" ;;  # home-page examples, not secret
     *) echo "unknown variable $1" >&2; exit 1 ;;
   esac
 }

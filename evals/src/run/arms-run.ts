@@ -93,7 +93,6 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
       const s = spent();
       if (outOfCredit) return;
       if (s.valyu > CAPS_USD.valyu || s.model > CAPS_USD.model) { console.log(`stopped before ${q.id}: run cap reached`); return; }
-      const before = spent();
       const r = await runQuestionArms(q, {
         valyu: run.valyu, model: run.model, unreachable, arms, ...(converse ? { converse } : {}),
         onRun: (arm, rr) => {
@@ -101,12 +100,6 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
           if (arm === 'loop' && !fake) converseUsd += rr.costUsd.model;
         },
       });
-      const after = spent();
-      if (!fake) {
-        const at = new Date().toISOString();
-        appendFileSync(join(RUNS, 'valyu-spend.jsonl'), JSON.stringify({ at, script: 'arms-run', label: `${runId} ${q.id}`, costUsd: after.valyu - before.valyu }) + '\n');
-        appendFileSync(join(RUNS, 'spend.jsonl'), JSON.stringify({ at, script: 'arms-run', label: `${runId} ${q.id}`, costUsd: after.model - before.model }) + '\n');
-      }
       if (Object.values(r.errors).some((e) => /out_of_credit|\b402\b/i.test(String(e)))) { outOfCredit = true; console.log(`OUT OF CREDIT at ${q.id}: stopping the run`); }
       run.saveQuestion(r, repeat);
       results.push(r);
@@ -115,6 +108,13 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     }
   };
   await Promise.all(Array.from({ length: Math.min(4, questions.length) }, worker));
+  // Spend is logged once, as the run's own live total. (Per-question before/after deltas over-counted: with 4
+  // questions in flight, each delta also held the others' spend.)
+  if (!fake) {
+    const at = new Date().toISOString(), s = spent();
+    appendFileSync(join(RUNS, 'valyu-spend.jsonl'), JSON.stringify({ at, script: 'arms-run', label: runId, costUsd: s.valyu }) + '\n');
+    appendFileSync(join(RUNS, 'spend.jsonl'), JSON.stringify({ at, script: 'arms-run', label: runId, costUsd: s.model }) + '\n');
+  }
 
   run.saveRecord({
     runId, commit, startedAt, promptHashes: results[0]?.promptHashes ?? {}, models: { pipeline: fake ? 'scripted' : 'default' },

@@ -1,0 +1,321 @@
+{
+ "question": "q08",
+ "arms": {
+  "baseline": {
+   "found": [
+    "KEYNOTE-024"
+   ],
+   "missed": [],
+   "total": 1,
+   "recall": 1,
+   "costUsd": 0.014375,
+   "secs": 8.402
+  },
+  "off": {
+   "found": [
+    "KEYNOTE-024"
+   ],
+   "missed": [],
+   "total": 1,
+   "recall": 1,
+   "costUsd": 0.027648000000000002,
+   "secs": 12.864,
+   "requests": [
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    }
+   ]
+  },
+  "on": {
+   "found": [
+    "KEYNOTE-024"
+   ],
+   "missed": [],
+   "total": 1,
+   "recall": 1,
+   "costUsd": 0.06964020000000001,
+   "secs": 53.611,
+   "requests": [
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 2,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 2,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 2,
+     "named": true,
+     "extra": true
+    }
+   ]
+  },
+  "control": {
+   "found": [
+    "KEYNOTE-024"
+   ],
+   "missed": [],
+   "total": 1,
+   "recall": 1,
+   "costUsd": 0.0658398,
+   "secs": 44.534,
+   "requests": [
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 2,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 2,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 2,
+     "named": false,
+     "extra": true
+    }
+   ]
+  },
+  "loop": {
+   "found": [
+    "KEYNOTE-024"
+   ],
+   "missed": [],
+   "total": 1,
+   "recall": 1,
+   "costUsd": 0.045504,
+   "secs": 64.987,
+   "requests": [
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    }
+   ]
+  }
+ },
+ "foundOnlyByFollowUp": [],
+ "errors": {},
+ "promptHashes": {
+  "planner": "36e402d38d3f",
+  "plannerStudies": "85191645b0ff",
+  "plannerStudyTitles": "a6ac7aa2d664",
+  "gap": "3584440018f1",
+  "studyTitles": "6c7e8a0a7470",
+  "writer": "e7bf480b9140"
+ },
+ "onOrigins": [
+  {
+   "study": "KEYNOTE-024",
+   "origins": [
+    "plan"
+   ]
+  }
+ ]
+}

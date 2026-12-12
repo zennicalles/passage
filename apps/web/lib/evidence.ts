@@ -99,8 +99,27 @@ export function patentKind(kindCode?: string): string | undefined {
   return kindCode;
 }
 
-export function shortAuthors(authors?: string[]): string | undefined {
-  if (!authors || authors.length === 0) return undefined;
+/** Author names as people: email addresses (some records list a contact address as an author) are left out. */
+export function realAuthors(authors?: string[]): string[] {
+  return (authors ?? []).map((a) => a.trim()).filter((a) => a && !/@/.test(a));
+}
+
+/**
+ * Passage text for display: page furniture Valyu's web crawl keeps in Markdown (images, link targets) is reduced to
+ * its words, so "![](https://…png) Credit: [Rokas Tenys](https://…)" reads "Credit: Rokas Tenys". The words are
+ * unchanged; the stored passage, which the checks and the judge read, is not touched.
+ */
+export function passageForReading(text: string): string {
+  return text
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]*)\]\((https?:[^)\s]*)\)/g, (_m, words: string, url: string) => words.trim() || url)
+    .replace(/[ \t]{2,}/g, ' ')
+    .trim();
+}
+
+export function shortAuthors(given?: string[]): string | undefined {
+  const authors = realAuthors(given);
+  if (authors.length === 0) return undefined;
   return authors.length <= 3 ? authors.join(', ') : `${authors.slice(0, 3).join(', ')} et al.`;
 }
 

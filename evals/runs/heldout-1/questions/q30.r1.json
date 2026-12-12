@@ -1,0 +1,336 @@
+{
+ "question": "q30",
+ "arms": {
+  "baseline": {
+   "found": [
+    "ASPREE"
+   ],
+   "missed": [
+    "ASCEND",
+    "ARRIVE"
+   ],
+   "total": 3,
+   "recall": 0.3333333333333333,
+   "costUsd": 0.014375,
+   "secs": 7.145
+  },
+  "off": {
+   "found": [
+    "ASPREE"
+   ],
+   "missed": [
+    "ASCEND",
+    "ARRIVE"
+   ],
+   "total": 3,
+   "recall": 0.3333333333333333,
+   "costUsd": 0.02316,
+   "secs": 15.839,
+   "requests": [
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    }
+   ]
+  },
+  "on": {
+   "found": [
+    "ASPREE",
+    "ASCEND",
+    "ARRIVE"
+   ],
+   "missed": [],
+   "total": 3,
+   "recall": 1,
+   "costUsd": 0.058814000000000005,
+   "secs": 52.33,
+   "requests": [
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": true,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 2,
+     "named": true,
+     "extra": true
+    }
+   ]
+  },
+  "control": {
+   "found": [
+    "ASPREE",
+    "ARRIVE"
+   ],
+   "missed": [
+    "ASCEND"
+   ],
+   "total": 3,
+   "recall": 0.6666666666666666,
+   "costUsd": 0.06580200000000001,
+   "secs": 46.719,
+   "requests": [
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": false
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 2,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 2,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 2,
+     "named": false,
+     "extra": true
+    }
+   ]
+  },
+  "loop": {
+   "found": [
+    "ASPREE",
+    "ASCEND"
+   ],
+   "missed": [
+    "ARRIVE"
+   ],
+   "total": 3,
+   "recall": 0.6666666666666666,
+   "costUsd": 0.0523381,
+   "secs": 62.3,
+   "requests": [
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    },
+    {
+     "kind": "valyu",
+     "round": 1,
+     "named": false,
+     "extra": true
+    }
+   ]
+  }
+ },
+ "foundOnlyByFollowUp": [
+  {
+   "question": "q30",
+   "study": "ARRIVE",
+   "searchedFor": "ARRIVE",
+   "namedIn": "…adults is not well defined. As a result, the guideline recommendations for the use of aspirin in this setting are inconsistent. In 2018, the ARRIVE, ASCEND, and ASPREE studies were published. These studies tried to address some of the inconsistencies regarding the use of aspirin in primary…"
+  }
+ ],
+ "errors": {},
+ "promptHashes": {
+  "planner": "36e402d38d3f",
+  "plannerStudies": "85191645b0ff",
+  "plannerStudyTitles": "a6ac7aa2d664",
+  "gap": "3584440018f1",
+  "studyTitles": "6c7e8a0a7470",
+  "writer": "e7bf480b9140"
+ },
+ "onOrigins": [
+  {
+   "study": "ASPREE",
+   "origins": [
+    "plan"
+   ]
+  },
+  {
+   "study": "ASCEND",
+   "origins": [
+    "plan"
+   ]
+  },
+  {
+   "study": "ARRIVE",
+   "origins": [
+    "follow_up"
+   ]
+  }
+ ]
+}

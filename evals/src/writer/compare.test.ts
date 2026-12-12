@@ -27,6 +27,19 @@ describe('old shape against new, blind', () => {
     expect(JSON.stringify(old[0]!.pair)).not.toMatch(/old|new/);
   });
 
+  it('with the sources instrument, puts each source\'s line from the report\'s Sources list above its passages, under ids of its own', () => {
+    const md = '# r\n\n## Sources\n\n1. [Drug X in adults \\[the X trial\\]](https://example.org/x%281%29). N Engl J Med, 2021.\n';
+    const r = result([['X cut deaths by 20% in a 2021 trial.', ['P1', 'P2']]], md);
+    (r.sources[0] as { url: string }).url = 'https://example.org/x(1)';
+    const [withSources] = pairsOf(r, 'old', 'Q1', 'sources');
+    const [plain] = pairsOf(r, 'old', 'Q1');
+    expect(withSources!.pair.passages).toEqual([
+      { id: 'P1', source: 'Drug X in adults [the X trial]. N Engl J Med, 2021.', text: 'Drug X cut deaths by 20%.' },
+      { id: 'P2', source: 'Drug X in adults [the X trial]. N Engl J Med, 2021.', text: 'In 4,000 adults.' },
+    ]);
+    expect(withSources!.pair.id).not.toBe(plain!.pair.id); // labels from one instrument can never be joined to the other
+  });
+
   it('pairs a question\'s repeats as one unit', () => {
     expect(questionOf('q07-A-r2')).toBe('q07');
     expect(questionOf('Q1')).toBe('Q1');

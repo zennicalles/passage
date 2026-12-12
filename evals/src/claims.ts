@@ -7,6 +7,7 @@
 //   node src/claims.ts check <file.md> [--section "<heading text>"]   check prose (whole file, or one section)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { LANDMARKS } from './retrieval/tuning-recount.ts';
 
 type Rate = { k: number; n: number };
 export type CountedBy = 'code' | 'judge' | 'blind readers' | 'code, hand-checked' | 'Valyu (their figures)';
@@ -87,12 +88,164 @@ export function buildClaims(): Claim[] {
   [dr.completed, dr.nReports, dr.foundReachable, dr.expectedReachable, dr.found, dr.expected, dr.credits, dr.medianSecs, dr.minSecs, dr.maxSecs, 25, hc.falseMisses.k, hc.falseMisses.n].map(String)
     .concat(usd(dr.credits * 10 / 1600), usd(perReportUsd), pct(dr.foundReachable / dr.expectedReachable)));
 
+  // Retrieval on the held-out questions (CONTRACT item 21): each arm run whole, scored by code on what it kept.
+  type ArmRow = { found: number; total: number; meanCostUsd: number; meanSecs: number };
+  const ho = json<{ arms: Record<string, ArmRow> }>('runs/heldout-1/retrieval.json').arms;
+  const onRepeats = ['heldout-1', 'heldout-1-on-r2', 'heldout-1-on-r3'].map((r) => json<{ arms: Record<string, ArmRow> }>(`runs/${r}/retrieval.json`).arms.on!);
+  const onFound = onRepeats.map((r) => r.found);
+  const [lo, hi] = [Math.min(...onFound), Math.max(...onFound)];
+  const nStudies = ho.on!.total;
+  const arm = (a: string) => ho[a]!;
+  add({ id: 'heldout-retrieval',
+    statement: `Expected studies found on 13 held-out questions: one plain search of the question as typed (10 results) ${arm('baseline').found} of ${nStudies}; `
+      + `our pipeline without named-study search ${arm('off').found}; with the same number of extra ordinary searches ${arm('control').found}; `
+      + `with named-study search ${lo === hi ? lo : `${lo} to ${hi}`} (over ${onRepeats.length} repeats); an agent loop with one search tool ${arm('loop').found}`,
+    value: `baseline ${arm('baseline').found}, off ${arm('off').found}, control ${arm('control').found}, on ${lo}-${hi}, loop ${arm('loop').found} of ${nStudies}`,
+    run: 'evals/runs/heldout-1, evals/runs/heldout-1-on-r2, evals/runs/heldout-1-on-r3 (research package at 501d63a)',
+    countedOn: `the 13 held-out questions, ${nStudies} expected studies, every one reachable by a Valyu search`, countedBy: 'code',
+    limit: `${nStudies} studies only, so the intervals of named-study search and the extra-searches control overlap; one repeat for every arm but named-study search; `
+      + 'our arms are counted on the sources the pipeline kept, the plain search on its raw results; our questions and our scorer.' },
+  [13, nStudies, arm('baseline').found, arm('off').found, arm('control').found, arm('loop').found, ...onFound, onRepeats.length].map(String)
+    .concat(...['baseline', 'off', 'control', 'on', 'loop'].map((a) => [...usd(arm(a).meanCostUsd), `${Math.round(arm(a).meanSecs)} s`])));
+
+  // One run of the deployed service (its own task list only), as the reviewer's key sees each task.
+  type Dep = { summary: { taskList?: string; tasks: number; outcomes: Record<string, number>; found: number; expected: number; tasksWithAFailedCheck: number; costUsd: { total: number; max: number }; wallSecs: { median: number } } };
+  const dep = json<Dep>('runs/deployed-run-1/scores.json').summary;
+  if (!dep.taskList) throw new Error('deployed-run: scores.json must come from one run (score-deployed --tasks)');
+  const notDone = Object.entries(dep.outcomes).filter(([o]) => o !== 'complete' && o !== 'complete_partial');
+  const notDoneQs = json<{ rows: { question: string; outcome: string }[] }>('runs/deployed-run-1/scores.json').rows
+    .filter((r) => r.outcome !== 'complete' && r.outcome !== 'complete_partial').map((r) => r.question);
+  if (notDone.length && JSON.stringify(notDoneQs) !== '["q34"]') throw new Error(`deployed-run: the limit names q34 as the one unfinished task, but it was ${notDoneQs.join(', ')}`);
+  add({ id: 'deployed-run',
+    statement: `One run of ${dep.tasks} tasks on the deployed service: ${dep.outcomes.complete ?? 0} completed and kept ${dep.found} of ${dep.expected} expected studies; ${dep.tasksWithAFailedCheck} failed a code check; $${dep.costUsd.total.toFixed(2)} in all, at most $${dep.costUsd.max.toFixed(2)} a task, median ${Math.round(dep.wallSecs.median)} s`,
+    value: `${dep.found}/${dep.expected}; $${dep.costUsd.total.toFixed(2)}`, run: `evals/runs/deployed-run-1 (task views from GET /tasks/<id>; task list ${dep.taskList})`,
+    countedOn: `${dep.tasks} development questions (tuning set), one task each`, countedBy: 'code',
+    limit: `Development questions the pipeline was tuned on, so not a held-out figure; one run each.${notDone.length ? ` The task that did not complete (${notDone.map(([o, n]) => `${n} ${o}`).join(', ')}) is the invented-drug question, which now ends as a completed "nothing found" result.` : ''}` },
+  [dep.tasks, dep.outcomes.complete ?? 0, dep.found, dep.expected, dep.tasksWithAFailedCheck, Math.round(dep.wallSecs.median)].map(String)
+    .concat(usd(dep.costUsd.total), usd(dep.costUsd.max), pct(dep.found / dep.expected)));
+
+  // The same run, per task: spend and work, from the task views and the platform's export of each task's ledger steps.
+  type DepWork = { summary: { completedCostUsd: { mean: number; min: number; max: number }; computeUsd: { mean: number };
+    steps: { tasks: number; searchesMean: number; modelCallsMean: number; paidCalls: number; paidCallsRetried: number } } };
+  const work = json<DepWork>('runs/deployed-run-1/scores.json').summary;
+  const c = work.completedCostUsd, st = work.steps;
+  add({ id: 'deployed-run-per-task',
+    statement: `Per task on the same run: $${c.mean.toFixed(3)} mean for a completed task ($${c.min.toFixed(3)} to $${c.max.toFixed(3)}); worker compute $${work.computeUsd.mean.toFixed(4)} mean; `
+      + `${st.searchesMean.toFixed(0)} searches and ${st.modelCallsMean.toFixed(1)} model calls mean; ${st.paidCallsRetried} of ${st.paidCalls} paid calls needed a retry`,
+    value: `$${c.mean.toFixed(3)} mean; ${st.paidCallsRetried}/${st.paidCalls} retried`, run: `evals/runs/deployed-run-1 (views, and ledger steps from agents/handoff/evals-deployed/steps.json)`,
+    countedOn: `${st.tasks} tasks, one run`, countedBy: 'code',
+    limit: 'Development questions, one run, 4 tasks at a time; compute is our estimate from active seconds at the Cloud Run price, not a bill.' },
+  [st.tasks, st.paidCalls, st.paidCallsRetried, Math.round(st.searchesMean), Math.round(st.modelCallsMean), st.modelCallsMean.toFixed(1), st.modelCallsMean.toFixed(2)].map(String)
+    .concat(usd(c.mean), usd(c.min), usd(c.max), [`$${work.computeUsd.mean.toFixed(4)}`]));
+
+  // The same run's ledger against the providers' receipts (apps/api/scripts/reconcile-costs.mjs on the run's 20 tasks).
+  const rec = readFileSync(root('runs/deployed-run-1/reconcile.txt'), 'utf8');
+  const ri = json<{ commit: string; valyuUsd: number; modelUsd: number; created: number }>('runs/deployed-run-1/run-info.json');
+  const num = (re: RegExp) => Number(re.exec(rec)?.[1]);
+  const recV = num(/Valyu \$([\d.]+)/), recA = num(/Anthropic \$([\d.]+)/), recTasks = num(/^tasks (\d+)/m), recPaid = num(/with receipts (\d+)/), recTx = num(/tx ids (\d+)/);
+  if (!/no problems/.test(rec) || recTasks !== ri.created) throw new Error('deployed-run-receipts: the reconcile found problems or covered another task list');
+  const toCent = (x: number) => Math.round(x * 100);
+  if (toCent(recV) !== toCent(ri.valyuUsd) || toCent(recA) !== toCent(ri.modelUsd)) throw new Error('deployed-run-receipts: receipts and ledger totals differ by a cent or more');
+  add({ id: 'deployed-run-receipts',
+    statement: `On the same run, the ledger matches the providers' receipts to the cent: Valyu $${recV.toFixed(2)} over ${recTx} transaction ids, Anthropic $${recA.toFixed(2)}, ${recPaid} paid calls, each with a receipt`,
+    value: `$${recV.toFixed(2)} + $${recA.toFixed(2)}; ${recPaid} receipts`, run: 'evals/runs/deployed-run-1/reconcile.txt (apps/api/scripts/reconcile-costs.mjs), run-info.json',
+    countedOn: `${recTasks} tasks, one run on ${ri.commit}`, countedBy: 'code',
+    limit: 'Receipts are what each provider returned per call (Valyu tx id and cost, Anthropic token usage priced at list); not an invoice.' },
+  [recTasks, recPaid, recTx].map(String).concat(usd(recV), usd(recA)));
+
+  // The writer's input bound: characters per token assumed, against Haiku's measured ratio on saved evidence.
+  const ct = JSON.parse(readFileSync(root('../packages/providers/measurements/haiku-chars-per-token.json'), 'utf8')) as { samples: { charsPerToken: number }[] };
+  const assumed = Number(/HAIKU_CHARS_PER_TOKEN = ([\d.]+)/.exec(readFileSync(root('../packages/providers/src/anthropic-client.ts'), 'utf8'))?.[1]);
+  const ratios = ct.samples.map((x) => x.charsPerToken);
+  add({ id: 'chars-per-token',
+    statement: `The input bound counts ${assumed} characters a token; on ${ratios.length} saved evidence samples Haiku used ${Math.min(...ratios)} to ${Math.max(...ratios)} characters a token`,
+    value: `${assumed} < ${Math.min(...ratios)}`, run: 'packages/providers/measurements/haiku-chars-per-token.json (scripts/count-tokens.mjs, the free token-count endpoint)',
+    countedOn: `${ratios.length} samples of saved Valyu evidence`, countedBy: 'code',
+    limit: 'Measured on our saved evidence; text unlike it (dense tables, other scripts) can tokenise differently.' },
+  [assumed, ratios.length, Math.min(...ratios), Math.max(...ratios), 3].map(String));
+
+  // How DeepResearch's 13 held-out reports are built, counted by code (src/outside/deepresearch-shape.ts).
+  const sh = json<{ reports: number; withTable: number; sources: number; sourcesWithExcerpt: number; sourcesWithDeepLink: number; sourcesWithTextFragment: number; sentences: number; sentencesUncited: number }>('runs/deepresearch-heldout-1/shape.json');
+  add({ id: 'deepresearch-shape',
+    statement: `Of Valyu DeepResearch's ${sh.reports} held-out reports, ${sh.withTable} carry a Markdown table; ${sh.sourcesWithExcerpt} of their ${sh.sources} sources come with an excerpt and ${sh.sourcesWithDeepLink} with a link to the passage itself (${sh.sourcesWithTextFragment} text fragments, ${sh.sourcesWithDeepLink - sh.sourcesWithTextFragment} PDF search links); ${sh.sentencesUncited} of ${sh.sentences} report sentences cite nothing`,
+    value: `${sh.withTable}/${sh.reports}; ${sh.sourcesWithExcerpt}/${sh.sources}; ${sh.sentencesUncited}/${sh.sentences}`, run: 'evals/runs/deepresearch-heldout-1 (shape.json)',
+    countedOn: `their ${sh.reports} reports on the held-out questions, fast mode`, countedBy: 'code',
+    limit: 'Our sentence split (headings, tables and the closing Sources list are not sentences); one run in their fast mode; a table is counted by its Markdown, not by what it compares.' },
+  [sh.reports, sh.withTable, sh.sources, sh.sourcesWithExcerpt, sh.sourcesWithDeepLink, sh.sourcesWithTextFragment, sh.sourcesWithDeepLink - sh.sourcesWithTextFragment, sh.sentences, sh.sentencesUncited].map(String)
+    .concat(pct(sh.sentencesUncited / sh.sentences)));
+
   const rel = json<{ passed: boolean; fired: boolean }[]>('runs/reliability.json');
   const passed = rel.filter((r) => r.passed).length;
   add({ id: 'fault-rows', statement: `${passed} of ${rel.length} injected faults ended in their expected outcome`, value: `${passed}/${rel.length}`,
     run: 'evals/runs/reliability.json (from evals/runs/fault-tests.json)', countedOn: 'one test per fault row, each proving its fault fired', countedBy: 'code',
     limit: 'Faults are injected against fakes and the Firestore emulator, not the deployed service.' },
   [String(passed), String(rel.length)]);
+
+  // The research package's tuning experiments, recounted from their run folders (src/retrieval/tuning-recount.ts).
+  type Row = { question: string; arm: string; repeat: number; found: number; total: number; foundIds: string[] };
+  const tr = json<Record<string, Row[]>>('runs/tuning-recount/rows.json');
+  const sum = (rows: Row[], k: 'found' | 'total') => rows.reduce((n, r) => n + r[k], 0);
+  const pick = (e: string, arm: string, repeat?: number, q?: string) => tr[e]!.filter((r) => r.arm === arm && (repeat === undefined || r.repeat === repeat) && (q === undefined || r.question === q));
+  const perRepeat = (e: string, arm: string) => [...new Set(pick(e, arm).map((r) => r.repeat))].sort().map((k) => sum(pick(e, arm, k), 'found'));
+  const both = (e: string, arm: string) => ({ found: sum(pick(e, arm), 'found'), total: sum(pick(e, arm), 'total') });
+  const span = (xs: number[]) => (Math.min(...xs) === Math.max(...xs) ? `${xs[0]}` : `${Math.min(...xs)} to ${Math.max(...xs)}`);
+  const TUNING_LIMIT = 'Tuning set: the questions these choices were tuned on, so the figures favour the chosen settings; key records and landmark studies named by us before the runs; our scorer.';
+  const tuning = (id: string, e: string, statement: string, value: string, countedOn: string, figures: (string | number)[], extra = '') =>
+    add({ id, statement, value, run: `packages/research/experiments/runs/${e} (recounted in evals/runs/tuning-recount)`, countedOn, countedBy: 'code', limit: `${TUNING_LIMIT}${extra}` }, figures.map(String));
+
+  const e3 = { model: both('e3', 'model'), code: both('e3', 'code'), named: both('e3', 'named'), titles: both('e3', 'titles') };
+  tuning('tuning-e3-e12', 'e3', `Key studies kept over two repeats: families chosen by the model ${e3.model.found}, fixed by code ${e3.code.found}, plus named-study search ${e3.named.found}, plus title search ${e3.titles.found}, each of ${e3.named.total}`,
+    `${e3.model.found} / ${e3.code.found} / ${e3.named.found} / ${e3.titles.found} of ${e3.named.total}`, '10 tuning questions × 2 repeats', [e3.model.found, e3.code.found, e3.named.found, e3.titles.found, e3.named.total]);
+  const e14 = { a: both('e14', 'named12'), b: both('e14', 'named14') };
+  tuning('tuning-e14', 'e14', `The revised named-study search kept ${e14.b.found} of ${e14.b.total} key studies over two repeats, against ${e14.a.found} before`, `${e14.b.found} vs ${e14.a.found} of ${e14.b.total}`,
+    '10 tuning questions × 2 repeats, replayed offline from saved searches', [e14.a.found, e14.b.found, e14.b.total], ' Replayed offline from saved searches.');
+  const e15 = { named: both('e15b', 'named14'), titles: both('e15b', 'titles15b'), both: both('e15b', 'both15c') };
+  tuning('tuning-e15bc', 'e15b', `Named-study search plus title search kept ${e15.both.found} of ${e15.both.total} key studies over two repeats, against ${e15.named.found} for named-study search alone and ${e15.titles.found} for title search alone`,
+    `${e15.both.found} vs ${e15.named.found} vs ${e15.titles.found} of ${e15.both.total}`, '10 tuning questions × 2 repeats, replayed offline from saved searches',
+    [e15.both.found, e15.named.found, e15.titles.found, e15.both.total], ' Replayed offline from saved searches.');
+  const e10 = { A: perRepeat('e10', 'A'), B: perRepeat('e10', 'B'), C: perRepeat('e10', 'C') };
+  const e10n = sum(pick('e10', 'A', 1), 'total');
+  tuning('tuning-e10', 'e10', `Key studies kept per run, of ${e10n}: the fixed pipeline ${span(e10.A)} over ${e10.A.length} repeats, an agent loop with one search tool ${span(e10.B)} over ${e10.B.length}, the model with no search plan ${span(e10.C)} over ${e10.C.length}`,
+    `A ${span(e10.A)}, B ${span(e10.B)}, C ${span(e10.C)} of ${e10n}`, '10 tuning questions, full runs', [...e10.A, ...e10.B, ...e10.C, e10n]);
+  const q41 = (arm: string) => perRepeat('e16', arm).map((_, i) => sum(pick('e16', arm, i + 1, 'q41'), 'found'));
+  const q41n = sum(pick('e16', 'base', 1, 'q41'), 'total');
+  tuning('tuning-e16', 'e16', `Patent search by title kept ${span(q41('patents'))} of q41's ${q41n} patents in each repeat, against ${span(q41('base'))} without it`, `${span(q41('patents'))} vs ${span(q41('base'))} of ${q41n}`,
+    'q41, 2 repeats', [...q41('patents'), ...q41('base'), q41n]);
+  const landmarkNames = new Set(Object.values(LANDMARKS).flatMap((m) => Object.keys(m)));
+  const e18 = (arm: string) => {
+    const rows = pick('e18', arm, 1);
+    const lmTotal = rows.reduce((n, r) => n + Object.keys(LANDMARKS[r.question] ?? {}).length, 0);
+    const lm = rows.reduce((n, r) => n + r.foundIds.filter((i) => landmarkNames.has(i)).length, 0);
+    return { records: sum(rows, 'found') - lm, recordsTotal: sum(rows, 'total') - lmTotal, landmarks: lm, lmTotal };
+  };
+  const deep = e18('deep'), today = e18('today');
+  const LANDMARK_TOTAL = deep.lmTotal;
+  tuning('tuning-e18', 'e18', `Deeper searches (15 papers, 10 web, 6 trials, 9 patents) kept ${deep.records} of ${deep.recordsTotal} key studies and ${deep.landmarks} of ${LANDMARK_TOTAL} landmarks, against ${today.records} and ${today.landmarks} today`,
+    `${deep.records} vs ${today.records} of ${deep.recordsTotal}; ${deep.landmarks} vs ${today.landmarks} of ${LANDMARK_TOTAL}`, '11 tuning questions and q41, one repeat',
+    [deep.records, today.records, deep.recordsTotal, deep.landmarks, today.landmarks, LANDMARK_TOTAL, 15, 10, 6, 9], ' One repeat; cost per arm was printed by the run script, not saved, so it is not stated here.');
+  const e19 = (arm: string) => {
+    const qs = [...new Set(pick('e19', arm).map((r) => r.question))];
+    let worst = 0, flips = 0, union = 0, total = 0;
+    for (const q of qs) {
+      const [a, b] = [pick('e19', arm, 1, q)[0]!, pick('e19', arm, 2, q)[0]!];
+      worst += Math.min(a.found, b.found); total += a.total;
+      const u = new Set([...a.foundIds, ...b.foundIds]); union += u.size;
+      for (const i of u) if (a.foundIds.includes(i) !== b.foundIds.includes(i)) flips++;
+    }
+    return { worst, total, flips, union, n: qs.length };
+  };
+  const one = e19('one'), two = e19('two');
+  tuning('tuning-e19', 'e19', `Worse of two repeats: ${two.worst} of ${two.total} key studies with two wordings per planned search against ${one.worst} with one; studies kept in one repeat but not the other: ${two.flips} of ${two.union} against ${one.flips} of ${one.union}`,
+    `worst ${two.worst} vs ${one.worst} of ${one.total}; flips ${two.flips}/${two.union} vs ${one.flips}/${one.union}`, `${one.n} tuning questions × 2 repeats`,
+    [one.worst, two.worst, one.total, one.flips, one.union, two.flips, two.union, one.n]);
+  const A = [1, 2, 3].map((k) => new Set(pick('e10', 'A', k).flatMap((r) => r.foundIds.map((i) => `${r.question}:${i}`))));
+  let vFlips = 0, vPairs = 0;
+  for (const [x, y] of [[0, 1], [0, 2], [1, 2]] as const) {
+    const u = new Set([...A[x]!, ...A[y]!]); vPairs += u.size;
+    for (const i of u) if (A[x]!.has(i) !== A[y]!.has(i)) vFlips++;
+  }
+  tuning('tuning-variance', 'e10', `Run to run, the fixed pipeline kept a key study in one repeat but not another ${vFlips} times in ${vPairs} pairwise chances`, `${vFlips} of ${vPairs}`,
+    '10 tuning questions × 3 repeats (arm A), each pair of repeats', [vFlips, vPairs]);
   return claims;
 }
 

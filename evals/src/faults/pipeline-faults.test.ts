@@ -178,7 +178,22 @@ describe('fault rows produced by the pipeline', () => {
     const queries = PLAN.subQuestions.flatMap((s) => s.queries);
     const r = await run({ fixtures: queries.map((query) => ({ query, body: { results: [] } })) });
     assertFired(19, r.fake.calls.length > 0 && r.fake.calls.every((c) => queries.includes(c.query)), 'a search returned results');
-    expect(stopReasonOf(r.error)).toBe(row(19).expected);
+    expect(r.error).toBeUndefined();
+    expect(r.outcome).toBe(row(19).expected);
+    // The report is written by code: the writer is never called, and no source is claimed.
+    expect(r.model.calls.filter((c) => !schemaHas(c, 'subQuestions') && !schemaHas(c, 'studies'))).toEqual([]);
+    expect(r.out!.result.sources).toEqual([]);
+    expect(r.out!.result.report.markdown.length).toBeGreaterThan(0);
+  });
+
+  it(title(22), async () => {
+    const queries = PLAN.subQuestions.flatMap((s) => s.queries);
+    const r = await run({
+      fixtures: queries.map((query) => ({ query, body: { results: [] } })),
+      faults: ({ query }) => (query === queries[0] ? { status: 500 } : undefined),
+    });
+    assertFired(22, faultsFired(r.fake, (f) => f.status === 500), 'no search failed');
+    expect(stopReasonOf(r.error)).toBe(row(22).expected);
   });
 });
 
@@ -202,7 +217,7 @@ describe('a fault that never fired', () => {
 });
 
 describe('the table', () => {
-  it('has the 19 agreed rows plus rows 20 and 21, each with one expected reason', () => {
-    expect(FAULT_ROWS.map((r) => r.row)).toEqual(Array.from({ length: 21 }, (_, i) => i + 1));
+  it('has the 19 agreed rows plus rows 20 to 22, each with one expected reason', () => {
+    expect(FAULT_ROWS.map((r) => r.row)).toEqual(Array.from({ length: 22 }, (_, i) => i + 1));
   });
 });

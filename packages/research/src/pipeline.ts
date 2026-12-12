@@ -24,14 +24,11 @@ import {
   PLANNER_SYSTEM_STUDIES,
   PLANNER_SYSTEM_STUDY_TITLES,
   TITLE_SCHEMA,
-  VARIANT_SCHEMA,
-  VARIANT_SYSTEM,
   TITLE_SYSTEM,
   gapPrompt,
   plannerPrompt,
   plannerSchema,
   titlePrompt,
-  variantPrompt,
 } from './prompts.ts';
 import { storedResponse } from './parse.ts';
 import { isNamedStudy, selectSources, type Entity, type SelectOutput } from './select.ts';
@@ -69,8 +66,6 @@ export interface PlannedSearch {
   query: string;
   /** E12: the study this search is for, when the planner named it, and (E15) its expected paper title. */
   study?: { name: string; title?: string };
-  /** E19: a second wording of a planned search. */
-  variant?: true;
 }
 
 export interface Plan {
@@ -105,8 +100,6 @@ export interface ResearchOptions {
    * searched by it (the name searches stay). Unset, on with namedStudies; off when studyTitles is set.
    */
   titleSearch?: boolean;
-  /** E19: a second wording for each planned papers, trials and patents search (a setting of the base plan). Off unless set. */
-  queryVariants?: boolean;
 }
 
 export const MAX_NAMED_STUDIES = 5;
@@ -139,40 +132,6 @@ async function askTitles(ctx: PipelineContext, names: string[]): Promise<Map<str
       throw e;
     });
   return out?.status === 'done' ? readTitles(out.value.text, names) : new Map();
-}
-
-/** E19: variant searches are added only while round 1 stays within this, so a task stays inside its 30 paid steps. */
-export const MAX_ROUND1_WITH_VARIANTS = 21;
-const VARIANT_FAMILIES: readonly SourceFamily[] = ['papers', 'trials', 'patents'];
-
-/** E19: the variant call's answer: for each asked query, a different wording of 3 to 10 words. */
-export function readVariants(text: string, queries: string[]): Map<string, string> {
-  const parsed = z.object({ variants: z.array(z.object({ query: z.string(), variant: z.string() })) }).safeParse(parseJson(text));
-  const out = new Map<string, string>();
-  for (const v of parsed.success ? parsed.data.variants : []) {
-    const query = queries.find((q) => normalise(q) === normalise(v.query));
-    const variant = clip(v.variant, MAX_QUERY_CHARS);
-    const words = variant.split(/\s+/).length;
-    if (query && !out.has(query) && words >= 3 && words <= 10 && normalise(variant) !== normalise(query)) out.set(query, variant);
-  }
-  return out;
-}
-
-/** Optional like the title call: if it fails or is skipped, the plan runs with one wording. */
-async function askVariants(ctx: PipelineContext, queries: string[]): Promise<Map<string, string>> {
-  const request: ModelRequest = {
-    system: VARIANT_SYSTEM,
-    prompt: variantPrompt(clip(ctx.question, 2000), queries),
-    maxOutputTokens: TITLE_MAX_OUTPUT_TOKENS,
-    responseSchema: VARIANT_SCHEMA,
-  };
-  const out = await ctx
-    .runStep({ key: 'variants-1-00', kind: 'model', worstCaseUsd: ctx.model.worstCaseUsd(request), optional: true, run: (signal) => generate(ctx, request, signal) })
-    .catch((e: unknown) => {
-      if (e instanceof ProviderFailure) return undefined;
-      throw e;
-    });
-  return out?.status === 'done' ? readVariants(out.value.text, queries) : new Map();
 }
 
 /** E12: the planner's expected studies, cleaned: a usable name, a query that holds it, no repeats. */
@@ -567,19 +526,6 @@ export async function research(ctx: PipelineContext, opts: ResearchOptions = {})
       }
     }
   }
-  if (opts.queryVariants) {
-    const room = MAX_ROUND1_WITH_VARIANTS - plan.searches.length;
-    const base = plan.searches.filter((s) => !s.study && !s.variant && VARIANT_FAMILIES.includes(s.family)).slice(0, Math.max(0, room));
-    if (base.length) {
-      const variants = await askVariants(ctx, [...new Set(base.map((s) => s.query))]);
-      for (const s of base) {
-        const query = variants.get(s.query);
-        if (query && !plan.searches.some((x) => x.family === s.family && normalise(x.query) === normalise(query))) {
-          plan.searches.push({ subQuestionId: s.subQuestionId, family: s.family, query, variant: true });
-        }
-      }
-    }
-  }
   await ctx.progress.plan(plan.items);
   // The worker counts searches no longer pending, and the page shows "N of M searches done": so M is round 1's
   // searches, raised when round 2 adds its own.
@@ -747,8 +693,6 @@ export interface PipelineArms {
 /** The whole task: research, then write, check and render. */
 export async function runPipeline(ctx: PipelineContext, arms: PipelineArms = {}): Promise<PipelineResult> {
   const r = await (arms.retrieve ?? research)(ctx);
-  // Item 22: until the code-written "nothing found" report is in writeReport, the task keeps today's end state.
-  if (r.noEvidence) throw new PipelineStop('no_sources', 'select-1-00');
   const notMentioned = r.selection.entities.filter((e) => !e.mentioned).map((e) => e.name);
-  return writeReport(ctx, { question: ctx.question, sources: r.selection.sources, notMentioned, partial: r.skipped, searches: r.searches, searchedAt: r.searchedAt, namedStudies: r.namedStudies }, arms.writer ?? ctx.model);
+  return writeReport(ctx, { question: ctx.question, sources: r.selection.sources, notMentioned, partial: r.skipped, searches: r.searches, searchedAt: r.searchedAt, namedStudies: r.namedStudies, ...(r.noEvidence ? { noEvidence: true as const } : {}) }, arms.writer ?? ctx.model);
 }

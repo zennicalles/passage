@@ -1,0 +1,16 @@
+{
+  "api": "https://api-swvnonoweq-ew.a.run.app",
+  "commit": "32c75a691162",
+  "model": "claude-haiku-5-5",
+  "started": "2026-12-12T13:12:36.327Z",
+  "finished": "2026-12-12T13:19:43.734Z",
+  "questions": 20,
+  "created": 20,
+  "completed": 19,
+  "failed": 1,
+  "stoppedAt": null,
+  "totalCostUsd": 1.257178,
+  "valyuUsd": 0.976504,
+  "modelUsd": 0.24382,
+  "computeUsd": 0.036858
+}

@@ -1,0 +1,93 @@
+{
+ "seed": "writer-shape-2026-12-13",
+ "instrument": "passages",
+ "preferPromptHash": "3dc408d5763c3dbe",
+ "questions": [
+  "Q10-A-r1",
+  "Q2-A-r1",
+  "Q4-A-r1",
+  "Q5-A-r1",
+  "Q7-A-r1"
+ ],
+ "pairs": 379,
+ "perArm": {
+  "old": 150,
+  "new": 229
+ },
+ "meta": {
+  "old": [
+   {
+    "question": "Q10-A-r1",
+    "costUsd": 0.008675,
+    "secs": 39.577,
+    "sentences": 26,
+    "chars": 10854
+   },
+   {
+    "question": "Q2-A-r1",
+    "costUsd": 0.0099926,
+    "secs": 47.673,
+    "sentences": 28,
+    "chars": 13476
+   },
+   {
+    "question": "Q4-A-r1",
+    "costUsd": 0.008669,
+    "secs": 45.932,
+    "sentences": 34,
+    "chars": 12343
+   },
+   {
+    "question": "Q5-A-r1",
+    "costUsd": 0.009981199999999999,
+    "secs": 47.692,
+    "sentences": 34,
+    "chars": 12489
+   },
+   {
+    "question": "Q7-A-r1",
+    "costUsd": 0.0093183,
+    "secs": 42.445,
+    "sentences": 28,
+    "chars": 13020
+   }
+  ],
+  "new": [
+   {
+    "question": "Q10-A-r1",
+    "costUsd": 0.010418199999999999,
+    "secs": 49.439,
+    "sentences": 35,
+    "chars": 9786
+   },
+   {
+    "question": "Q2-A-r1",
+    "costUsd": 0.0136392,
+    "secs": 70.594,
+    "sentences": 43,
+    "chars": 11162
+   },
+   {
+    "question": "Q4-A-r1",
+    "costUsd": 0.0135837,
+    "secs": 74.564,
+    "sentences": 48,
+    "chars": 12614
+   },
+   {
+    "question": "Q5-A-r1",
+    "costUsd": 0.013057099999999999,
+    "secs": 64.313,
+    "sentences": 48,
+    "chars": 13425
+   },
+   {
+    "question": "Q7-A-r1",
+    "costUsd": 0.0148047,
+    "secs": 81.879,
+    "sentences": 55,
+    "chars": 15353
+   }
+  ]
+ }
+}

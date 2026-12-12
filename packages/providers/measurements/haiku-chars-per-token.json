@@ -1,0 +1,80 @@
+{
+  "model": "claude-haiku-5-5",
+  "measuredAt": "2026-12-12T14:04:03.765Z",
+  "overheadTokens": 8,
+  "lowestCharsPerToken": 1.914,
+  "samples": [
+    {
+      "sample": "c-abstracts-Q1-pubmed.json",
+      "chars": 7997,
+      "tokens": 3208,
+      "charsPerToken": 2.493
+    },
+    {
+      "sample": "c-proprietary-Q7-pubmed+medrxiv.json",
+      "chars": 14983,
+      "tokens": 5555,
+      "charsPerToken": 2.697
+    },
+    {
+      "sample": "c-scope-strict-Q9-arxiv+pubmed+biorxiv.json",
+      "chars": 17903,
+      "tokens": 6431,
+      "charsPerToken": 2.784
+    },
+    {
+      "sample": "e1-base-Q8-chembl+pubchem+web.json",
+      "chars": 12854,
+      "tokens": 6716,
+      "charsPerToken": 1.914
+    },
+    {
+      "sample": "e1-chemrxiv-Q3-chemrxiv.json",
+      "chars": 6007,
+      "tokens": 2275,
+      "charsPerToken": 2.64
+    },
+    {
+      "sample": "e1-epo-Q4-patents-epo.json",
+      "chars": 6002,
+      "tokens": 2011,
+      "charsPerToken": 2.985
+    },
+    {
+      "sample": "e1-labels-Q1-drug-labels.json",
+      "chars": 6002,
+      "tokens": 2662,
+      "charsPerToken": 2.255
+    },
+    {
+      "sample": "e1-opentargets-Q7-open-targets.json",
+      "chars": 5802,
+      "tokens": 2739,
+      "charsPerToken": 2.118
+    },
+    {
+      "sample": "e1-patents-Q4-patents.json",
+      "chars": 6002,
+      "tokens": 2176,
+      "charsPerToken": 2.758
+    },
+    {
+      "sample": "e1-trials-Q1-clinical-trials.json",
+      "chars": 9003,
+      "tokens": 3546,
+      "charsPerToken": 2.539
+    },
+    {
+      "sample": "e1-who-Q10-who-gho.json",
+      "chars": 21586,
+      "tokens": 8591,
+      "charsPerToken": 2.513
+    },
+    {
+      "sample": "english-instructions",
+      "chars": 9911,
+      "tokens": 3772,
+      "charsPerToken": 2.628
+    }
+  ]
+}
