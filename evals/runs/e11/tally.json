@@ -1,0 +1,158 @@
+{
+ "A": {
+  "all": {
+   "n": 40,
+   "supported": 35,
+   "partly": 5,
+   "not": 0,
+   "statedMoreWidely": 0,
+   "unanswered": 0
+  },
+  "headlineAndAnswer": {
+   "n": 12,
+   "supported": 9,
+   "partly": 3,
+   "not": 0,
+   "statedMoreWidely": 0,
+   "unanswered": 0
+  },
+  "limits": {
+   "n": 28,
+   "supported": 26,
+   "partly": 2,
+   "not": 0,
+   "statedMoreWidely": 0,
+   "unanswered": 0
+  },
+  "perQuestion": {
+   "Q2": {
+    "n": 13,
+    "supported": 13,
+    "partly": 0,
+    "not": 0,
+    "statedMoreWidely": 0,
+    "unanswered": 0
+   },
+   "Q5": {
+    "n": 14,
+    "supported": 11,
+    "partly": 3,
+    "not": 0,
+    "statedMoreWidely": 0,
+    "unanswered": 0
+   },
+   "Q9": {
+    "n": 13,
+    "supported": 11,
+    "partly": 2,
+    "not": 0,
+    "statedMoreWidely": 0,
+    "unanswered": 0
+   }
+  }
+ },
+ "B": {
+  "all": {
+   "n": 53,
+   "supported": 48,
+   "partly": 5,
+   "not": 0,
+   "statedMoreWidely": 0,
+   "unanswered": 0
+  },
+  "headlineAndAnswer": {
+   "n": 11,
+   "supported": 11,
+   "partly": 0,
+   "not": 0,
+   "statedMoreWidely": 0,
+   "unanswered": 0
+  },
+  "limits": {
+   "n": 42,
+   "supported": 37,
+   "partly": 5,
+   "not": 0,
+   "statedMoreWidely": 0,
+   "unanswered": 0
+  },
+  "perQuestion": {
+   "Q2": {
+    "n": 21,
+    "supported": 20,
+    "partly": 1,
+    "not": 0,
+    "statedMoreWidely": 0,
+    "unanswered": 0
+   },
+   "Q5": {
+    "n": 14,
+    "supported": 12,
+    "partly": 2,
+    "not": 0,
+    "statedMoreWidely": 0,
+    "unanswered": 0
+   },
+   "Q9": {
+    "n": 18,
+    "supported": 16,
+    "partly": 2,
+    "not": 0,
+    "statedMoreWidely": 0,
+    "unanswered": 0
+   }
+  }
+ },
+ "C": {
+  "all": {
+   "n": 33,
+   "supported": 27,
+   "partly": 6,
+   "not": 0,
+   "statedMoreWidely": 1,
+   "unanswered": 0
+  },
+  "headlineAndAnswer": {
+   "n": 12,
+   "supported": 10,
+   "partly": 2,
+   "not": 0,
+   "statedMoreWidely": 0,
+   "unanswered": 0
+  },
+  "limits": {
+   "n": 21,
+   "supported": 17,
+   "partly": 4,
+   "not": 0,
+   "statedMoreWidely": 1,
+   "unanswered": 0
+  },
+  "perQuestion": {
+   "Q2": {
+    "n": 7,
+    "supported": 7,
+    "partly": 0,
+    "not": 0,
+    "statedMoreWidely": 0,
+    "unanswered": 0
+   },
+   "Q5": {
+    "n": 14,
+    "supported": 10,
+    "partly": 4,
+    "not": 0,
+    "statedMoreWidely": 0,
+    "unanswered": 0
+   },
+   "Q9": {
+    "n": 12,
+    "supported": 10,
+    "partly": 2,
+    "not": 0,
+    "statedMoreWidely": 1,
+    "unanswered": 0
+   }
+  }
+ }
+}

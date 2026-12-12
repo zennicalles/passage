@@ -2,7 +2,7 @@
 // Counts the report checker's "numbers not found" flags (a number in a sentence that no passage the sentence cites
 // holds) per arm and per question, from a writer comparison's for-evals folders. Counts only: no report text is written.
 //   node --conditions=source src/writer/number-flags.ts --old <dir> --new <dir> --out <file.json>
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -11,10 +11,13 @@ type Entry = { result?: { report: { numbersNotFound?: Flag[] } }; report?: { num
 
 export function countFlags(dir: string) {
   const perQuestion: Record<string, { flags: number; sentences: number; foundIn: number; name: number; neither: number }> = {};
-  for (const f of readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
-    const e = JSON.parse(readFileSync(join(dir, f), 'utf8')) as Entry;
+  // Two layouts: <dir>/<Qid>-A-r1.json, or <dir>/<Qid>-A-r1-<label>/result.json (a writer replay).
+  const entries = readdirSync(dir).sort().flatMap((f) => f.endsWith('.json') ? [{ key: f.replace(/\.json$/, ''), file: join(dir, f) }]
+    : existsSync(join(dir, f, 'result.json')) ? [{ key: f.replace(/^(Q\d+-A-r\d+).*$/, '$1'), file: join(dir, f, 'result.json') }] : []);
+  for (const { key, file } of entries) {
+    const e = JSON.parse(readFileSync(file, 'utf8')) as Entry;
     const flags = (e.result ?? e).report?.numbersNotFound ?? [];
-    perQuestion[f.replace(/\.json$/, '')] = { flags: flags.length, sentences: new Set(flags.map((x) => x.sentenceIndex)).size,
+    perQuestion[key] = { flags: flags.length, sentences: new Set(flags.map((x) => x.sentenceIndex)).size,
       foundIn: flags.filter((x) => x.foundIn !== undefined).length, name: flags.filter((x) => x.name !== undefined).length, neither: flags.filter((x) => x.foundIn === undefined && x.name === undefined).length };
   }
   const v = Object.values(perQuestion);

@@ -1,0 +1,12 @@
+{
+ "batchId": "msgbatch_014iDSfu8G4rbT3pS2Wwt67r",
+ "model": "claude-fable-5-2",
+ "effort": "medium",
+ "maxTokens": 3000,
+ "promptHash": "c9101de1a68dbd9f",
+ "instrument": "sources",
+ "pairs": "runs/e11/.private/second-pairs.jsonl",
+ "requests": 38,
+ "worstCaseUsd": 2.509972000000002,
+ "submittedAt": "2026-12-12T15:31:09.789Z"
+}

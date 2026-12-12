@@ -1,0 +1,25 @@
+{
+ "seed": "heldout-after-fix-2026-12-13",
+ "parts": "key-studies cells",
+ "instrument": "sources",
+ "arms": [
+  "final"
+ ],
+ "questions": [
+  "q02",
+  "q03",
+  "q05",
+  "q06",
+  "q08",
+  "q13",
+  "q22",
+  "q24",
+  "q28",
+  "q29",
+  "q30",
+  "q36",
+  "q40"
+ ],
+ "pairs": 146,
+ "wider": "\\b(only (to|for|in|at|on|among|with)|applies only|specifically|narrower|subgroup|sub-group|subset|limited to|restricted to|not (a )?general|not (all|every|overall)|rather than (all|overall|the whole)|for unseen|in one (arm|group|trial|dose|model))\\b"
+}

@@ -19,3 +19,9 @@ export const METRIC_LABEL: Record<string, string> = {
   meanSecs: 'Time per question',
 };
 export const metricLabel = (m: string) => METRIC_LABEL[m] ?? m.replaceAll('_', ' ');
+
+/** A calendar date as people write it, "12 Dec 2026", read as the date itself whatever the reader's time zone. */
+export function dayDate(iso: string): string {
+  const d = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+}

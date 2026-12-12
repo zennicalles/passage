@@ -20,29 +20,33 @@ value_of() {
     *) echo "unknown variable $1" >&2; exit 1 ;;
   esac
 }
-sensitive() { case "$1" in BACKEND_API_KEY|SITE_ACCESS_CODE) echo --sensitive ;; esac; }
+sensitive() { case "$1" in BACKEND_API_KEY|SITE_ACCESS_CODE) echo sensitive ;; *) echo encrypted ;; esac; }
 
 NAMES="${*:-BACKEND_URL BACKEND_API_KEY SITE_ACCESS_CODE SITE_GATE}"
-for name in $NAMES; do
-  vercel env rm "$name" production --yes >/dev/null 2>&1 || true
-  # The trailing newline ends the value: without it the CLI treats stdin as typing and echoes the value back
-  # (seen 12 Dec). Nothing the CLI prints is shown; the result is checked through the API below.
-  # shellcheck disable=SC2046
-  { value_of "$name"; echo; } | vercel env add "$name" production $(sensitive "$name") >/dev/null 2>&1 || true
-done
-
-# Read back which variables exist (names and types only; values are never fetched).
-PROJECT_JSON="$(dirname "$0")/../.vercel/project.json"
-TOKEN_CONFIG() { node -e 'const t=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).token;console.log(`header = "Authorization: Bearer ${t}"`)' "$VERCEL_AUTH"; }
 VERCEL_AUTH="${VERCEL_AUTH:-${APPDATA:-$HOME/.local/share}/com.vercel.cli/Data/auth.json}"
 [ -f "$VERCEL_AUTH" ] || VERCEL_AUTH="$HOME/.local/share/com.vercel.cli/auth.json"
-PID="$(node -e 'console.log(require(process.argv[1]).projectId)' "$(cd "$(dirname "$PROJECT_JSON")" && pwd)/project.json")"
-TEAM="$(node -e 'console.log(require(process.argv[1]).orgId)' "$(cd "$(dirname "$PROJECT_JSON")" && pwd)/project.json")"
-PRESENT="$(TOKEN_CONFIG | curl -sS --max-time 30 --config - "https://api.vercel.com/v9/projects/$PID/env?teamId=$TEAM" |
-  node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{for(const e of JSON.parse(s).envs)
-    if(e.target.includes("production"))console.log(e.key+":"+e.type)})')"
+[ -f "$VERCEL_AUTH" ] || { echo "No Vercel login found: run npx vercel@latest login first, or set VERCEL_AUTH" >&2; exit 1; }
+PROJECT_JSON="$(cd "$(dirname "$0")/.." && pwd)/.vercel/project.json"
+
+# Each value goes to Vercel's API through stdin (an upsert: a new value replaces the old one), never on a command
+# line, never printed. The variable's update time is then read back: an unchanged time stops the script.
 for name in $NAMES; do
-  line="$(printf '%s\n' "$PRESENT" | grep "^$name:" || true)"
-  [ -n "$line" ] || { echo "$name: NOT set" >&2; exit 1; }
-  echo "$name: set for production (${line#*:})"
+  value_of "$name" | node -e '
+const [auth, project, name, type] = process.argv.slice(1);
+const { token } = JSON.parse(require("fs").readFileSync(auth, "utf8"));
+const { projectId, orgId } = require(project);
+const api = (path, init = {}) => fetch(`https://api.vercel.com${path}${path.includes("?") ? "&" : "?"}teamId=${orgId}`,
+  { ...init, headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" } });
+const current = async () => ((await (await api(`/v10/projects/${projectId}/env`)).json()).envs ?? [])
+  .find((e) => e.key === name && e.target.includes("production"));
+let value = ""; process.stdin.on("data", (d) => (value += d)).on("end", async () => {
+  if (!value) { console.error(`${name}: empty value`); process.exit(1); }
+  const before = await current();
+  const res = await api(`/v10/projects/${projectId}/env?upsert=true`, { method: "POST",
+    body: JSON.stringify({ key: name, value, type, target: ["production"] }) });
+  if (!res.ok) { console.error(`${name}: Vercel refused (${res.status} ${(await res.json()).error?.code ?? ""})`); process.exit(1); }
+  const after = await current();
+  if (!after || (before && after.updatedAt <= before.updatedAt)) { console.error(`${name}: NOT updated`); process.exit(1); }
+  console.log(`${name}: set for production (${after.type}, ${new Date(after.updatedAt).toISOString()})`);
+});' "$VERCEL_AUTH" "$PROJECT_JSON" "$name" "$(sensitive "$name")" || exit 1
 done

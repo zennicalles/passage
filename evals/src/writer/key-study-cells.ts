@@ -1,4 +1,5 @@
 /* eslint-disable no-console -- a command-line script: it prints counts only */
+// The result column is "Primary result" (clinical tables) or "Main result" (other questions).
 // For each row of a report's "Key studies" table: what the "Primary result" cell cites. The rule, fixed before any count:
 //   own          a cited source is the row's trial itself: its registry record (a trial card whose NCT id is one the row
 //                links to, or whose acronym is the row's study name), or a paper whose title names the study
@@ -63,7 +64,7 @@ export function countDir(dir: string) {
     const rows = keyStudyRows(r.report.markdown);
     const byPassage = new Map(r.sources.flatMap((s) => s.passages.map((p) => [p.id, s] as const)));
     const header = r.report.markdown.slice(r.report.markdown.search(/^## Key studies\s*$/m)).split('\n').find((l) => l.startsWith('|')) ?? '';
-    const col = header.split('|').slice(1, -1).findIndex((c) => /primary result/i.test(c));
+    const col = header.split('|').slice(1, -1).findIndex((c) => /^\s*(primary|main) result\s*$/i.test(c));
     const counts = { own: 0, trial_linked: 0, secondary: 0, nothing: 0, trialRows: { own: 0, trial_linked: 0, secondary: 0, nothing: 0 }, ownInEvidenceNotCited: 0 };
     // A trial row links a registry record somewhere in the row: the only rows where "the trial's own paper or record" applies.
     if (col >= 0) for (const row of rows) { const k = classify(row, col, byPassage); counts[k]++; if ((k === 'secondary' || k === 'nothing') && r.sources.some(ownOf(row))) counts.ownInEvidenceNotCited++; if (/clinicaltrials\.gov\/study\/NCT\d{8}/i.test(row.join(' '))) counts.trialRows[k]++; }

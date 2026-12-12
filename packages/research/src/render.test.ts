@@ -1,7 +1,7 @@
 import { Report, Source, type WrittenSentence } from '@research-service/shared';
 import { describe, expect, it } from 'vitest';
 import { checkSentences, numbersIn } from './check.ts';
-import { asOfLine, buildReport, cleanTitle, markdownUrl, renderMarkdown } from './render.ts';
+import { asOfLine, buildReport, cleanTitle, markdownUrl, renderMarkdown, shownName, sourcesTitle, trialRecordName } from './render.ts';
 import { selectSources } from './select.ts';
 import { searchesFor } from './test-support/fixtures.ts';
 
@@ -75,6 +75,29 @@ describe('renderMarkdown', () => {
     );
   });
 
+  it('never shows a study name cut mid-word: a name that may have been clipped ends at a whole word, with an ellipsis', () => {
+    expect(shownName('Superconductor Pb10–xCux(PO4)6O showing levitation at room temperature and atmos')).toBe('Superconductor Pb10–xCux(PO4)6O showing levitation at room temperature and…');
+    expect(shownName('DELIVER')).toBe('DELIVER');
+    expect(shownName('x'.repeat(90))).toBe(`${'x'.repeat(80)}…`);
+  });
+
+  it('shows each paper once in the Sources list, its title decoded and without leading punctuation', () => {
+    const a = source('S50', 'https://pubmed.ncbi.nlm.nih.gov/50', ': Phonon bands in &quot;LK-99&quot;', [['P50', 'Flat bands.']], { doi: '10.1/abc' });
+    const b = source('S51', 'https://arxiv.org/abs/51', 'Phonon bands in "LK-99"', [['P51', 'Flat bands again.']], { doi: 'https://doi.org/10.1/ABC' });
+    const c = source('S52', 'https://pubmed.ncbi.nlm.nih.gov/52', 'Same title', [['P52', 'One.']]);
+    const d = source('S53', 'https://example.org/53', 'Same title', [['P53', 'Two.']]);
+    const out = renderMarkdown({ headings: [''], sources: [a, b, c, d], sentences: [sentence('Flat.', ['P50']), sentence('Again.', ['P51']), sentence('One.', ['P52']), sentence('Two.', ['P53'])] });
+    const list = out.slice(out.indexOf('## Sources'));
+    expect(list).toContain('1. [Phonon bands in "LK-99"](https://pubmed.ncbi.nlm.nih.gov/50). PubMed, 2022. Cited as P50, P51.\n');
+    expect(list).toContain('2. [Same title](https://pubmed.ncbi.nlm.nih.gov/52). PubMed, 2022. Cited as P52, P53.\n');
+    expect(list).not.toMatch(/^3\. /m);
+    expect(sourcesTitle('&amp;&#39;x&#x41;')).toBe("&'xA");
+    const t = 'Dexamethasone for Inpatients With COVID-19 in a National Cohort';
+    expect(sourcesTitle(`${t} ${t} ${t}`)).toBe(t);
+    expect(sourcesTitle('Findings from N3C Effectiveness of dexamethasone: The N3C data repository')).toBe('Findings from N3C Effectiveness of dexamethasone: The N3C data repository');
+    expect(sourcesTitle('Phase 3 phase 3')).toBe('Phase 3 phase 3');
+  });
+
   it('numbers sources by first citation, not by their ids', () => {
     const out = renderMarkdown({ headings: [''], sources, sentences: [sentence('Pooled first.', ['P3']), sentence('Then the trial.', ['P1'])] });
     expect(out).toMatch(/1\. \[Empagliflozin[^\n]*\n2\. \[Dapagliflozin/);
@@ -138,6 +161,19 @@ describe('renderMarkdown', () => {
   const observational = trial('S25', 'P25', { nctId: 'NCT05500000', acronym: 'EMULATE', overallStatus: 'COMPLETED', enrollmentCount: 90000, completionDate: '2023-01' }, 'OBSERVATIONAL');
   const withResults = trial('S22', 'P22', { nctId: 'NCT03619213', acronym: 'DELIVER', phase: 'PHASE3', resultsFirstPosted: '2023-07-11' });
 
+  it('ends a linked paper\'s or a reporting page\'s Sources line with the trial, named as the page names it', () => {
+    const named = trial('S30', 'P30', { nctId: 'NCT05929066', acronym: 'None' });
+    named.title = 'TRIUMPH-1: A Study of Retatrutide in Participants Who Have Obesity';
+    const paper = source('S31', 'https://pubmed.ncbi.nlm.nih.gov/1', 'Retatrutide, a Triple Hormone Receptor Agonist, for Treatment of Obesity', [['P31', 'Weight fell.']], { tier: 'trial_linked_paper', trialNctId: 'NCT05929066' });
+    const page = source('S32', 'https://example.org/news', 'Retatrutide results', [['P32', 'Weight fell.']], { tier: 'web', trialNctId: 'NCT05929066' });
+    const orphan = source('S33', 'https://pubmed.ncbi.nlm.nih.gov/2', 'Another paper', [['P33', 'Weight fell.']], { tier: 'trial_linked_paper', trialNctId: 'NCT01111111' });
+    const out = renderMarkdown({ headings: [''], sources: [named, paper, page, orphan], sentences: [sentence('Weight fell.', ['P31', 'P32', 'P33'])] });
+    expect(out).toContain('Cited as P31. Linked to TRIUMPH-1, NCT05929066.\n');
+    expect(out).toContain('Cited as P32. Reports TRIUMPH-1, NCT05929066.\n');
+    expect(out).toContain('Cited as P33. Linked to NCT01111111.\n');
+    expect(trialRecordName(trial('S34', 'P34', { nctId: 'NCT01179048', acronym: ' LEADER ' }))).toBe('LEADER');
+  });
+
   it('lists completed interventional trials with no results posted under "Gaps in the evidence", biggest first, the rest as a count', () => {
     const out = renderMarkdown({ headings: [''], sources: [...sources, noResults, unnamed, big, recruiting, observational, withResults], sentences: [sentence('One.', ['P1'])], searchedAt });
     const section = out.slice(out.indexOf('## Gaps in the evidence'), out.indexOf('## Sources'));
@@ -148,6 +184,18 @@ describe('renderMarkdown', () => {
         '3 other registered studies found have no results posted either: not yet completed, observational, or of unstated type.\n\n',
     );
     expect(out.indexOf('## Gaps in the evidence')).toBeGreaterThan(out.indexOf('One'));
+  });
+
+  it('says by code when a completed trial with no posted results has its own paper held: cited, or held and not cited', () => {
+    const paper = source('S40', 'https://pubmed.ncbi.nlm.nih.gov/40', 'Higher vs lower dose dexamethasone', [['P40', 'Days alive 22.0 vs 20.5.']], { tier: 'trial_linked_paper', trialNctId: 'NCT04197635' });
+    const bigPaper = source('S41', 'https://pubmed.ncbi.nlm.nih.gov/41', 'Big trial results', [['P41', 'Event rates fell.']], { tier: 'trial_linked_paper', trialNctId: 'NCT04000000' });
+    const out = renderMarkdown({ headings: [''], sources: [...sources, noResults, big, unnamed, paper, bigPaper], sentences: [sentence('One.', ['P1']), sentence('Days alive rose.', ['P40'])], searchedAt });
+    const section = out.slice(out.indexOf('## Gaps in the evidence'), out.indexOf('## Sources'));
+    expect(section).toContain('### Completed trials with a paper but no results posted to the registry\n\n' +
+      '- BIGTRIAL (NCT04000000): phase 3, 45,456 enrolled, completed March 2024, a linked paper is held but not cited; no results posted to the registry [P23](https://clinicaltrials.gov/study/NCT04000000).\n' +
+      '- DAPA-VO2 (NCT04197635): phase 4, 74 enrolled, completed August 2021, results published (cited as P40), not posted to the registry [P20](https://clinicaltrials.gov/study/NCT04197635).');
+    expect(section).not.toContain('### Completed trials with no results posted\n');
+    expect(section).not.toContain('months later');
   });
 
   it('lists named studies no search returned under their own subheading, after the trials', () => {
@@ -191,10 +239,13 @@ describe('renderMarkdown', () => {
     );
     expect(out.indexOf('*Searched')).toBeLessThan(out.indexOf('## Gaps in the evidence'));
     expect(asOfLine(undefined, [], sources)).toBeUndefined();
+    const compounds = renderMarkdown({ headings: [''], sources, sentences: [sentence('One.', ['P1'])], searchedAt: '2026-12-12T03:00:00.000Z',
+      searches: [{ family: 'papers', status: 'done' }, { family: 'compounds', status: 'done' }, { family: 'web', status: 'done' }] });
+    expect(compounds).toContain('3 searches of PubMed, ChEMBL, PubChem and the web.');
     expect(renderMarkdown({ headings: [''], sources, sentences: [sentence('One.', ['P1'])], searches: [{ family: 'papers', status: 'done' }] })).not.toContain('Searched');
   });
 
-  it('stores the same facts as report.asOf, in the contract\'s shape', () => {
+  it('stores the same facts as report.asOf, in the shape the page reads', () => {
     const { report } = buildReport({
       headings: [''],
       sources: [S1, noResults],
@@ -290,6 +341,48 @@ describe('checkSentences', () => {
       '0.72',
       '0.90',
       '95',
+    ]);
+  });
+
+  // False alarms found on the W4c full set (13 Dec): 5 of 30 flags, three patterns.
+  const flagged = (text: string, passage: string) => checkSentences([sentence(text, ['P1'])], [p('P1', 'S1', passage)]).numbersNotFound.map((n) => n.number);
+  it('reads a unit\'s exponent and a formula\'s count as no figure', () => {
+    expect(flagged('Conductivity was about 10 mS cm-1 in FA0.8Cs0.2Pb(I0.8Br0.2)3 films [P1].', 'Conductivity of about 10 mS cm⁻¹ was measured.')).toEqual([]);
+    expect(flagged('Segregation was 5 times slower in FA0.8Cs0.2Pb(I0.8Br0.2)3.', 'Segregation was 5 times slower.')).toEqual([]);
+  });
+  it('lets a passage vouch for a number glued to a word or a year carrying a footnote mark', () => {
+    expect(flagged('The trial ran for 80 weeks [P1].', 'Duration80 weeksBaseline weight 111 kg')).toEqual([]);
+    expect(flagged('Coverage was last this low in 2006 [P1].', 'MCV1 dropped to 78·9%, levels not seen since 2006.8 These disruptions')).toEqual([]);
+    expect(flagged('The dose was 2006.8 mg [P1].', 'levels not seen since 2006.8 These disruptions')).toEqual([]);
+  });
+
+  // Where a flagged number stands instead (13 Dec): another passage of a cited source, with the same neighbour.
+  const twoPassages = () => [
+    p('P1', 'S1', 'Semaglutide lowered the risk of the primary end point.'),
+    p('P2', 'S1', 'A total of 10 studies with 23 852 patients were included (hazard ratio, 0.80; 95% CI, 0.72 to 0.90).'),
+    p('P3', 'S2', 'Figure 10 shows 10 trials.'),
+  ];
+  const flags = (text: string) => checkSentences([sentence(text, ['P1'])], twoPassages()).numbersNotFound.map(({ number, foundIn, name }) => ({ number, foundIn, name }));
+  it('points a flagged number to the passage of the same source that holds it beside the same word', () => {
+    expect(flags('A meta-analysis of 10 studies gave a hazard ratio of 0.80 (95% CI 0.72 to 0.90) [P1].')).toEqual([
+      { number: '10', foundIn: 'P2', name: undefined },
+      { number: '0.80', foundIn: 'P2', name: undefined },
+      { number: '0.72', foundIn: 'P2', name: undefined },
+      { number: '0.90', foundIn: 'P2', name: undefined },
+    ]);
+  });
+  it('gives no pointer for a bare number, another neighbour or another source', () => {
+    expect(flags('The review counted 10 [P1].')[0]!.foundIn).toBeUndefined();
+    expect(flags('There were 10 deaths [P1].')[0]!.foundIn).toBeUndefined();
+    expect(flags('There were 10 trials [P1].')[0]!.foundIn).toBeUndefined();
+  });
+  it('names the trial whose number no cited passage or title gives, and reads CI and Week as no name', () => {
+    expect(flags('In TRIUMPH-3, the change at Week 80 was 9 points (CI 4 to 12) [P1].')).toEqual([
+      { number: '3', foundIn: undefined, name: 'TRIUMPH-3' },
+      { number: '80', foundIn: undefined, name: undefined },
+      { number: '9', foundIn: undefined, name: undefined },
+      { number: '4', foundIn: undefined, name: undefined },
+      { number: '12', foundIn: undefined, name: undefined },
     ]);
   });
 

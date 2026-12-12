@@ -120,6 +120,18 @@ export interface AnthropicClientConfig {
 const MAX_FREE_ATTEMPTS = 3;
 const FREE_RETRY_WAIT_MS = [5_000, 10_000];
 
+/** The system error code under an SDK error (ECONNRESET, UND_ERR_SOCKET...), so a network failure says what happened. */
+function systemCode(error: unknown): string | undefined {
+  let e: unknown = error;
+  let found: string | undefined;
+  for (let depth = 0; depth < 5 && e && typeof e === 'object'; depth++) {
+    const code = (e as { code?: unknown }).code;
+    if (typeof code === 'string' && /^[A-Z][A-Z0-9_]+$/.test(code)) found = code;
+    e = (e as { cause?: unknown }).cause;
+  }
+  return found;
+}
+
 function connectionRefused(error: unknown): boolean {
   let e: unknown = error;
   for (let depth = 0; depth < 5 && e && typeof e === 'object'; depth++) {
@@ -131,10 +143,11 @@ function connectionRefused(error: unknown): boolean {
 
 /** Sorts an SDK error. `free` errors cost nothing and are retried here; the rest go to runStep. Exported for tests. */
 export function classifyAnthropicError(error: unknown): { free: boolean; waitMs?: number; failure: ProviderFailure } {
-  const fail = (kind: ProviderFailure['kind'], possiblyCharged: boolean, status?: number) => new ProviderFailure('model', kind, possiblyCharged, 1, status);
+  const fail = (kind: ProviderFailure['kind'], possiblyCharged: boolean, status?: number, code?: string) => new ProviderFailure('model', kind, possiblyCharged, 1, status, code);
   if (error instanceof Anthropic.APIConnectionTimeoutError) return { free: false, failure: fail('timeout', true) };
   if (error instanceof Anthropic.APIConnectionError) {
-    return connectionRefused(error) ? { free: true, waitMs: 1_000, failure: fail('network', false) } : { free: false, failure: fail('network', true) };
+    const code = systemCode(error);
+    return connectionRefused(error) ? { free: true, waitMs: 1_000, failure: fail('network', false, undefined, code) } : { free: false, failure: fail('network', true, undefined, code) };
   }
   if (error instanceof Anthropic.APIError && typeof error.status === 'number') {
     const s = error.status;
@@ -149,7 +162,8 @@ export function classifyAnthropicError(error: unknown): { free: boolean; waitMs?
     if (s >= 500) return { free: false, failure: fail('server', true, s) };
     return { free: false, failure: fail('rejected', false, s) };
   }
-  return { free: false, failure: fail('network', true) };
+  // Not an SDK error: name it, so a failure of our own code is not read as a network fault.
+  return { free: false, failure: fail('network', true, undefined, systemCode(error) ?? (error instanceof Error ? error.name : typeof error)) };
 }
 
 /** minimal turns thinking off; the others set the effort. Unset leaves the model's default (adaptive, medium). */
@@ -206,7 +220,7 @@ export function createAnthropicClient(config: AnthropicClientConfig): ModelClien
           // A call that may have been charged is traced by Anthropic's request id, if the response got that far.
           const requestId = error instanceof Anthropic.APIError ? error.requestID : undefined;
           recordReceipt({ provider: 'anthropic', ...(requestId ? { requestId } : {}), ms: clock.now() - started, attempts: attempt, outcome: 'failed' });
-          throw new ProviderFailure('model', failure.kind, failure.possiblyCharged, attempt, failure.httpStatus);
+          throw new ProviderFailure('model', failure.kind, failure.possiblyCharged, attempt, failure.httpStatus, failure.code);
         }
 
         const u = message.usage;

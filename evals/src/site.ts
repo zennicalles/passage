@@ -123,7 +123,7 @@ export const EvalsSite = z.object({
     sentToResearch: z.boolean(),
   }).nullable(),
   reliability: z.array(z.object({ fault: z.string(), expected: z.string(), got: z.string().nullable(), fired: z.boolean(), passed: z.boolean() })),
-  cost: z.object({ runValyuUsd: z.number(), runModelUsd: z.number(), perTaskMeanUsd: z.number().nullable(), perTaskMaxUsd: z.number().nullable() }),
+  cost: z.object({ runValyuUsd: z.number(), runModelUsd: z.number(), spentAsOf: z.string().optional(), perTaskMeanUsd: z.number().nullable(), perTaskMaxUsd: z.number().nullable() }),
   limits: z.array(z.string()),
 });
 export type EvalsSite = z.infer<typeof EvalsSite>;

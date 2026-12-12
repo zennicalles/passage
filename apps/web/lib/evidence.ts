@@ -29,20 +29,22 @@ export const KIND_LABEL: Record<CardKind, string> = {
 
 /**
  * The tier code set, in words. Nothing finer than the code knows: "paper linked to NCT…", never
- * "the trial's own paper", because a linked paper is sometimes a commentary.
+ * "the trial's own paper", because a linked paper is sometimes a commentary. With the trial's name, when the task
+ * holds the trial's record, the reader sees why a paper whose title never names the trial backs that trial's row.
  */
-export function tierLabel(source: Source, short = false): string {
+export function tierLabel(source: Source, short = false, trial?: string): string {
+  const linked = source.trialNctId ? `${trial ? `${trial}, ` : ''}${source.trialNctId}` : undefined;
   if (short && source.tier === 'trial_linked_paper') return 'Paper linked to a trial';
   if (short && source.tier === 'web') return 'Web page';
   switch (source.tier) {
     case 'registry_record': return 'Registry record';
-    case 'trial_linked_paper': return source.trialNctId ? `Paper linked to ${source.trialNctId}` : 'Paper linked to a trial';
+    case 'trial_linked_paper': return linked ? `Paper linked to ${linked}` : 'Paper linked to a trial';
     case 'journal_paper': return 'Journal paper';
     case 'preprint': return 'Preprint';
     case 'drug_label': return 'Drug label';
     case 'patent': return 'Patent';
     case 'compound_record': return 'Compound record';
-    case 'web': return source.trialNctId ? `Web page, reports ${source.trialNctId}` : 'Web page';
+    case 'web': return linked ? `Web page, reports ${linked}` : 'Web page';
     default: return KIND_LABEL[source.card.kind];
   }
 }
@@ -113,8 +115,25 @@ export function realAuthors(authors?: string[]): string[] {
  */
 export function passageForReading(text: string): string {
   return text
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    // A URL has no spaces: without that limit, an image cut off mid-URL swallowed the text up to the next ")".
+    .replace(/!\[[^\]]*\]\([^)\s]*\)/g, '')
     .replace(/\[([^\]]*)\]\((https?:[^)\s]*)\)/g, (_m, words: string, url: string) => words.trim() || url)
+    // Crawled pages keep their heading and bold markers ("#### **Absence of ...**"): keep the words, drop the marks.
+    // A single "#" or "*" stays: it can be meaningful ("#1", "P<0.05*").
+    .replace(/(^|\s)(?:#{2,6}|#(?=\s))\s+/gm, '$1')
+    .replace(/(\d)#{2,6}\s+/g, '$1 ') // a heading glued to its section number: "3.3.1#### Vomiting"
+    .replace(/\*\*([^*\n]+?)\*\*/g, '$1')
+    .replace(/\*\*/g, '') // a bold run cut off at the passage's edge
+    .replace(/__([^_\n]+?)__/g, '$1')
+    // Full-text figure and table wrappers (<FG id=...>, <F href=...>, <TB>): keep what they hold.
+    .replace(/<\/?(?:FG|F|TB)(?:\s[^>]*)?>/g, '')
+    // A link inside the page keeps its words ("[Ion Errea](#auth)"); a reference mark ("[4](#Aff4)") goes whole, since
+    // a digit glued to a word ("Pascut4") would read as part of a number. The end of a link cut off at the edge goes.
+    .replace(/\[[\d,\s–-]+\]\(#[^)\s]*\)/g, '')
+    .replace(/\[([^\]]*)\]\(#[^)\s]*\)/g, '$1')
+    .replace(/\]\((?:https?:|#)[^)\s]*\)?/g, '') // also one cut off before its ")"
+    .replace(/\[?!\[/g, '') // an image cut off at the edge keeps its words, not its marker
+    .replace(/\[(?=[^\]]*$)/g, '') // a "[" whose link was cut off before its "]"
     .replace(/[ \t]{2,}/g, ' ')
     .trim();
 }

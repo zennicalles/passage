@@ -2,13 +2,14 @@
 import { randomUUID } from 'node:crypto';
 import { Firestore } from '@google-cloud/firestore';
 import { afterEach, describe, expect, it } from 'vitest';
-import { Crash, createPacer, createValyuClient, faultOnce, type Clock, type Faults } from '@research-service/providers';
+import { Crash, createPacer, createValyuClient, faultOnce, haikuCostUsd, type Clock, type Faults } from '@research-service/providers';
 import { createScriptedModel, startFakeValyu, type FakeValyu, type ScriptedModel } from '@research-service/providers/testing';
 import { FAILURE_MESSAGES, PipelineStop, ProviderFailure, TaskView, type RunPipeline, type TaskOptions } from '@research-service/shared';
+import type { StepDoc } from '../store/docs.ts';
 import { dayOf } from '../store/ids.ts';
 import { DEFAULT_STORE_CONFIG, createStore } from '../store/store.ts';
 import { runTask, writerReserveUsd, type WorkerDeps } from './run-task.ts';
-import { limits, searchOptions, stubPipeline } from './stub-pipeline.ts';
+import { limits, searchOptions, stubPipeline, writeRequest } from './stub-pipeline.ts';
 
 const emulator = process.env.FIRESTORE_EMULATOR_HOST;
 if (!emulator) {
@@ -313,6 +314,70 @@ describe.skipIf(!emulator)('worker runTask', { timeout: 30_000 }, () => {
     expect(await runTask(deps, taskId)).toEqual({ status: 200, outcome: 'invalid_output' });
     const view = await store.getTask(taskId);
     expect(view!.error!.message).toMatch(/cut off at its length limit/);
+  });
+
+  // The writer's fallback: the first answer fitted, the one re-ask did not, so the report is the first answer. The
+  // re-ask's charge must still be in the cost: spent when the provider said what it cost, possibly charged when not.
+  const firstAnswerKept: RunPipeline = async (ctx) => {
+    const search = await ctx.runStep({ key: 'search-1-00', kind: 'valyu', worstCaseUsd: ctx.valyu.worstCaseUsd(searchOptions), run: async (signal) => {
+      const r = await ctx.valyu.search('semaglutide outcomes', searchOptions, signal);
+      return { value: r.results.length, costUsd: r.costUsd };
+    } });
+    const writeStep = (key: string) => ctx.runStep({ key, kind: 'model', worstCaseUsd: ctx.model.worstCaseUsd(writeRequest), fromWriterReserve: true, run: async (signal) => {
+      const r = await ctx.model.generate(writeRequest, signal);
+      return { value: r.text, costUsd: r.costUsd };
+    } });
+    const first = await writeStep('write-1-00');
+    try {
+      await writeStep('write-1-01');
+    } catch (error) {
+      if (!(error instanceof ProviderFailure)) throw error;
+    }
+    return {
+      outcome: 'complete',
+      report: { markdown: `${String(first.status === 'done' ? first.value : '')} (${String(search.status)})`, citationCheck: { cited: 0, resolved: 0 }, numbersNotFound: [], writerFallback: 'first_answer' },
+      sources: [], sentences: [], headings: [],
+    };
+  };
+
+  async function costAddsUp(store: Awaited<ReturnType<typeof setup>>['store'], taskId: string) {
+    const view = TaskView.parse(await store.getTask(taskId));
+    expect(view).toMatchObject({ status: 'completed', outcome: 'complete', report: { writerFallback: 'first_answer' } });
+    expect(view.costUsd).toBe(view.cost.spentUsd + view.cost.possiblyChargedUsd);
+    const lines = view.cost.lines!.reduce((s, l) => s + l.usd, 0);
+    expect(lines).toBeCloseTo(view.cost.spentUsd + view.cost.possiblyChargedUsd, 6);
+    return view;
+  }
+
+  it('keeps the first answer when the re-ask is cut off, and counts the cut-off call as spent', async () => {
+    const usage = { inputTokens: 1_500, outputTokens: 2_000, thoughtsTokens: 0 };
+    const cutCost = haikuCostUsd(usage);
+    const model = createScriptedModel([{ text: 'The first answer' }, { usage, failure: new ProviderFailure('model', 'truncated', false, 1, 200, 'max_tokens', cutCost) }]);
+    const { store, deps, fake, taskId } = await setup({ model, pipeline: firstAnswerKept });
+    expect(await runTask(deps, taskId)).toEqual({ status: 200, outcome: 'complete' });
+    const view = await costAddsUp(store, taskId);
+    const steps = (await deps.db.collection('tasks').doc(taskId).collection('steps').get()).docs.map((d) => d.data() as StepDoc);
+    const reask = steps.find((s) => s.key === 'write-1-01')!;
+    expect(reask).toMatchObject({ status: 'failed', reservedUsd: 0 });
+    expect(reask.receipts!.at(-1)).toMatchObject({ outcome: 'truncated', costUsd: cutCost });
+    // Every charge the providers reported is in the model and Valyu totals, the cut-off call's included.
+    const receipts = steps.flatMap((s) => s.receipts ?? []).reduce((sum, r) => sum + (r.costUsd ?? 0), 0);
+    expect(view.cost.byKind.modelUsd + view.cost.byKind.valyuUsd).toBeCloseTo(receipts, 6);
+    expect(view.cost.byKind.modelUsd).toBeGreaterThan(cutCost);
+    expect(view.cost.possiblyChargedUsd).toBe(0);
+    expect(fake.charges).toHaveLength(1);
+  });
+
+  it('keeps the first answer when the re-ask fails at the provider, and counts the lost call as possibly charged', async () => {
+    const lost = () => new ProviderFailure('model', 'server', true, 1, 500, 'overloaded');
+    const model = createScriptedModel([{ text: 'The first answer' }, { failure: lost() }, { failure: lost() }, { failure: lost() }]);
+    const { store, deps, taskId } = await setup({ model, pipeline: firstAnswerKept });
+    expect(await runTask(deps, taskId)).toEqual({ status: 200, outcome: 'complete' });
+    const view = await costAddsUp(store, taskId);
+    // Three tries, each possibly charged at the call's worst case, none of it treated as free.
+    expect(model.calls).toHaveLength(4);
+    expect(view.cost.possiblyChargedUsd).toBeCloseTo(3 * model.worstCaseUsd(writeRequest), 6);
+    expect(view.cost.reservedUsd).toBe(0);
   });
 
   it('answers an unknown task with 200 so the queue drops it', async () => {

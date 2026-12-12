@@ -1,0 +1,10 @@
+Q1-A-r1: 1 writer call(s), 36 sentences, numbers not found 5, 9709 chars | $0.0096 | 46 s
+Q10-A-r1: 1 writer call(s), 35 sentences, numbers not found 1, 9799 chars | $0.0120 | 64 s
+Q11-A-r1: 2 writer call(s), 59 sentences, numbers not found 2, 17163 chars | $0.0299 | 161 s
+Q2-A-r1: 1 writer call(s), 52 sentences, numbers not found 5, 14383 chars | $0.0146 | 76 s
+Q3-A-r1: 1 writer call(s), 61 sentences, numbers not found 1, 14950 chars | $0.0120 | 65 s
+Q4-A-r1: 2 writer call(s), 46 sentences, numbers not found 1, 13168 chars | $0.0252 | 134 s
+Q5-A-r1: 1 writer call(s), 51 sentences, numbers not found 15, 13369 chars | $0.0142 | 75 s
+Q7-A-r1: 2 writer call(s), 58 sentences, numbers not found 0, 19043 chars | $0.0321 | 175 s
+Q8-A-r1: 1 writer call(s), 27 sentences, numbers not found 0, 7364 chars | $0.0075 | 26 s
+Q9-A-r1: 2 writer call(s), 36 sentences, numbers not found 0, 10426 chars | $0.0204 | 104 s

@@ -82,7 +82,9 @@ export function toSummary(task: TaskDoc): TaskSummary {
     ...(task.startedAt ? { startedAt: iso(task.startedAt)! } : {}),
     ...(task.finishedAt ? { finishedAt: iso(task.finishedAt)! } : {}),
     version: task.version,
-    costUsd: round(task.budget.spentUsd + task.budget.possiblyChargedUsd),
+    // The sum of the parts as shown, not the rounded sum: rounding each separately could put the total a millionth
+    // above or below the spent and possibly-charged figures beside it.
+    costUsd: round(round(task.budget.spentUsd) + round(task.budget.possiblyChargedUsd)),
   };
 }
 

@@ -1,0 +1,121 @@
+{
+ "what": "Hand read of every key-studies row in the held-out reports rewritten after the table change whose Primary result cell the code rule counted as secondary (18 of 34), as in runs/heldout-final/key-rows-check.json, then for each row citing a secondary source, the passages of its own sources that reached the writer.",
+ "rows": [
+  [
+   "q03",
+   "SURMOUNT-5",
+   "own_misread",
+   "cites the NEJM primary paper (NCT05822830), plus a meta-analysis"
+  ],
+  [
+   "q22",
+   "Lei 2020",
+   "own_misread",
+   "cites the study's paper"
+  ],
+  [
+   "q22",
+   "Wu 2026 extended follow-up",
+   "own_misread",
+   "cites the study's paper"
+  ],
+  [
+   "q22",
+   "Bavarian retrospective cohort 2026",
+   "own_misread",
+   "cites the study's paper"
+  ],
+  [
+   "q24",
+   "MAPP2 (NCT04077437)",
+   "secondary_result_not_held",
+   "cites a news brief; all 8 passages of the trial paper reached the writer and are introduction and methods; the registry record's are design"
+  ],
+  [
+   "q24",
+   "Mithoefer 2011 pilot",
+   "own_misread",
+   "cites the pilot's paper"
+  ],
+  [
+   "q24",
+   "2013 randomised pilot (low vs full dose)",
+   "own_misread",
+   "cites the pilot's paper"
+  ],
+  [
+   "q28",
+   "CLEAR SYNERGY (OASIS 9)",
+   "secondary_result_cut",
+   "cites a news site; NEJM paper held, its 2 passages that reached the writer are the author list; the result (P85) was cut"
+  ],
+  [
+   "q28",
+   "COLCOT",
+   "secondary_gap",
+   "cites a review; no primary report or record of COLCOT in the evidence"
+  ],
+  [
+   "q28",
+   "LoDoCo2",
+   "secondary_gap",
+   "cites a commentary; no primary report or record of LoDoCo2 in the evidence"
+  ],
+  [
+   "q28",
+   "COPS",
+   "secondary_result_cut",
+   "cites a review; the paper page was held, its 2 passages that reached the writer are the author list; the results (P179) were cut"
+  ],
+  [
+   "q29",
+   "LoDoCo2",
+   "own_misread",
+   "cites the NEJM primary paper, whose title has no acronym"
+  ],
+  [
+   "q29",
+   "CLEAR SYNERGY",
+   "secondary_result_not_held",
+   "cites an editorial; the only own source is the registry record, without results"
+  ],
+  [
+   "q30",
+   "ARRIVE",
+   "secondary_result_cut",
+   "cites a journal summary; the trial paper's abstract was held, its 2 passages that reached the writer are background and methods; the findings (P158) were cut"
+  ],
+  [
+   "q36",
+   "HYVCTTSSS",
+   "own_misread",
+   "cites the trial's paper (registry-linked, row has no registry link)"
+  ],
+  [
+   "q40",
+   "Jinek 2012",
+   "own_misread",
+   "cites the paper itself"
+  ],
+  [
+   "q40",
+   "Cong 2013",
+   "own_misread",
+   "cites the paper itself"
+  ],
+  [
+   "q40",
+   "Mali 2013",
+   "own_misread",
+   "cites the paper itself"
+  ]
+ ],
+ "verdicts": {
+  "own_misread": "the cell cites the row's own paper or record, which the rule missed (a descriptive row name, or a title without the acronym)",
+  "secondary_result_offered": "(a) the cell cites a review, editorial or news item although a passage of the row's own paper or record that reached the writer states the result (its figures or its plain finding)",
+  "secondary_result_cut": "(b) the row's own paper or record was held and holds the result, but the passage holding it was cut by the writer's input limit; the passages that reached the writer do not state it",
+  "secondary_result_not_held": "(b) the row's own paper or record was held, but none of its held passages states the result (introduction and methods only, or a registry record without results)",
+  "secondary_gap": "(c) the cell cites a secondary source and the evidence holds no primary report or registry record of the row's own (a review naming the trial in its title is not the trial's own source)"
+ },
+ "how": "Which passages reached the writer: each saved ledger replayed with a stub writer that keeps the prompt (src/run/writer-prompt.ts, no model call). Every citation the model wrote in these reports lies within that prompt; the only ones outside are Arms cells, which code fills from the registry record."
+}

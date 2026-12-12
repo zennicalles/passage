@@ -99,7 +99,7 @@ function rowsFor(card: Card, asOf: Date, title: string): Row[] {
 }
 
 /** `asOf` is when the report was made: "months since it ended" counts to then, not to today. */
-export function SourceCard({ source: given, asOf = new Date() }: { source: Source; asOf?: Date }) {
+export function SourceCard({ source: given, asOf = new Date(), trial }: { source: Source; asOf?: Date; trial?: string }) {
   const source = cleanSource(given);
   const card = source.card;
   const url = safeUrl(source.url);
@@ -108,7 +108,7 @@ export function SourceCard({ source: given, asOf = new Date() }: { source: Sourc
       <div className="flex flex-wrap items-center gap-2">
         {/* No visible source id: the report's Sources list numbers sources in reading order, and two numbers
             for one source would confuse. The id stays in the label for tests and assistive tech. */}
-        <KindBadge kind={card.kind} label={tierLabel(source)} />
+        <KindBadge kind={card.kind} label={tierLabel(source, false, trial)} />
       </div>
       <h3 className="font-serif text-lg leading-snug">{cleanTitle(source.title)}</h3>
       {card.kind === 'preprint' && <p className="text-sm text-warn">Preprint: not peer reviewed.</p>}
@@ -119,7 +119,7 @@ export function SourceCard({ source: given, asOf = new Date() }: { source: Sourc
       {source.trialNctId && card.kind !== 'trial' && (
         <p className="text-sm">
           <span className="text-muted">Linked trial: </span>
-          <a href={`https://clinicaltrials.gov/study/${source.trialNctId}`} target="_blank" rel="noopener noreferrer nofollow" className="font-mono text-ink underline decoration-rule-strong underline-offset-2 hover:decoration-current">{source.trialNctId}</a>
+          {trial && <>{trial}, </>}<a href={`https://clinicaltrials.gov/study/${source.trialNctId}`} target="_blank" rel="noopener noreferrer nofollow" className="font-mono text-ink underline decoration-rule-strong underline-offset-2 hover:decoration-current">{source.trialNctId}</a>
           <span className="text-muted"> (this source gives that registration number)</span>
         </p>
       )}

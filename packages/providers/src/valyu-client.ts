@@ -67,7 +67,8 @@ type Classified =
   | { kind: 'rate_limited'; waitMs: number; httpStatus: number }
   | { kind: 'refused' }
   | { kind: 'rejected' | 'out_of_credit' | 'server'; httpStatus: number; code?: string }
-  | { kind: 'timeout' | 'network' };
+  | { kind: 'timeout' }
+  | { kind: 'network'; code?: string };
 
 /** Reads the error text the interceptor shaped. Exported for its unit test. */
 export function classifyValyuError(error: string | undefined, rateLimit: { retryAfter?: number } | undefined): Classified {
@@ -87,7 +88,7 @@ export function classifyValyuError(error: string | undefined, rateLimit: { retry
   if (net?.[1] === 'ECONNABORTED' || net?.[1] === 'ETIMEDOUT' || /timeout of \d+ms exceeded/.test(error ?? '')) {
     return { kind: 'timeout' };
   }
-  return { kind: 'network' };
+  return { kind: 'network', ...(net?.[1] ? { code: net[1] } : {}) };
 }
 
 function retryAfterMs(seconds: number | undefined): number {
@@ -190,8 +191,9 @@ export function createValyuClient(config: ValyuClientConfig): ValyuClient {
           case 'refused':
             throw new ProviderFailure('valyu', 'network', false, attempt);
           case 'timeout':
+            throw new ProviderFailure('valyu', 'timeout', true, attempt);
           case 'network':
-            throw new ProviderFailure('valyu', failure.kind, true, attempt);
+            throw new ProviderFailure('valyu', 'network', true, attempt, undefined, failure.code);
           default:
             // Valyu's docs say 402 and 4xx are not charged; they do not say so for 5xx, so a 5xx counts as possibly charged.
             throw new ProviderFailure('valyu', failure.kind, failure.kind === 'server', attempt, failure.httpStatus, failure.code);

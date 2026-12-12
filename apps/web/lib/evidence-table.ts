@@ -77,6 +77,16 @@ export function trialName(source: Source): string | undefined {
   return prefix && prefix.length <= 40 && prefix !== title ? prefix : undefined;
 }
 
+/** Each trial's name by registry number, from the trial records the task holds. */
+export function trialNamesByNct(sources: Source[]): Map<string, string> {
+  const names = new Map<string, string>();
+  for (const s of sources) {
+    const name = s.card.kind === 'trial' ? trialName(s) : undefined;
+    if (name && s.card.kind === 'trial' && s.card.nctId && !names.has(s.card.nctId)) names.set(s.card.nctId, name);
+  }
+  return names;
+}
+
 /** A cited paper or page that reports a trial in the table, shown under that trial's row. */
 export interface ReportedIn {
   source: Source;

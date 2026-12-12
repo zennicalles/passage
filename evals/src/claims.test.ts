@@ -25,6 +25,12 @@ describe('numbers we stand behind', () => {
     expect(checkProse('Ours beats DeepResearch on this one measure (like for like: same questions, same scorer).', claims)).toEqual([]);
   });
 
+  it('skips code: a prompt hash in backticks or a fenced command is not a claim, but the prose around it is checked', () => {
+    const claims = stored.claims;
+    expect(checkProse('The prompt `4b18b581fe31` caught 196 of 197.', claims)).toEqual([]);
+    expect(checkProse('Run\n```\nnpx vitest run --maxWorkers 4581\n```\nthen read 198 of them.', claims)).toEqual(['number not in claims/numbers.json: 198']);
+  });
+
   it('reads one Markdown section up to the next heading of its level', () => {
     expect(section('# A\nx\n## Results\n196\n### sub\n197\n## Next\n198', 'Results')).toBe('196\n### sub\n197');
   });

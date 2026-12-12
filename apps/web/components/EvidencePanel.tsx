@@ -11,13 +11,15 @@ interface Props {
   citedCount: number;
   /** When the report was made, for "months since it ended". */
   asOf: Date;
+  /** Trial names by registry number, so a linked paper's card can name its trial. */
+  trialNames?: Map<string, string>;
   /** Move keyboard focus to the panel: only when the reader opened it, never on page load. */
   takeFocus: boolean;
   onClose: () => void;
   onJumpToNextCitation: () => void;
 }
 
-export function EvidencePanel({ passageId, hit, citedCount, asOf, takeFocus, onClose, onJumpToNextCitation }: Props) {
+export function EvidencePanel({ passageId, hit, citedCount, asOf, trialNames, takeFocus, onClose, onJumpToNextCitation }: Props) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { if (takeFocus) heading.current?.focus(); }, [passageId, takeFocus]);
 
@@ -42,7 +44,7 @@ export function EvidencePanel({ passageId, hit, citedCount, asOf, takeFocus, onC
             {citedCount > 1 && <button type="button" onClick={onJumpToNextCitation} className="text-ink underline decoration-rule-strong underline-offset-2 hover:decoration-current">Next place ↓</button>}
           </p>
           <hr className="border-rule" />
-          <SourceCard source={hit.source} asOf={asOf} />
+          <SourceCard source={hit.source} asOf={asOf} trial={hit.source.trialNctId ? trialNames?.get(hit.source.trialNctId) : undefined} />
         </>
       )}
     </aside>

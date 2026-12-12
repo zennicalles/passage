@@ -11,7 +11,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 // Slowest evals tests take up to 1.5 s alone; a busy PC can make that several times longer. The 5 s default
 // would make the deploy gate depend on machine speed, so this file allows 60 s (a hang still fails).
 vi.setConfig({ testTimeout: 60_000 });
-import { PLAN, pipelineModel, QUESTION, schemaHas } from '../testing/pipeline-model.ts';
+import { isFollowUp, isWriter, PLAN, pipelineModel, QUESTION, schemaHas } from '../testing/pipeline-model.ts';
 import { assertFired, FAULT_ROWS, FaultNotFired } from './table.ts';
 
 const instant: Clock = { now: () => Date.now(), sleep: async () => {} };
@@ -30,7 +30,7 @@ async function run(opts: {
   timeoutMs?: number;
 }) {
   fake = await startFakeValyu({ ...(opts.faults ? { faults: opts.faults } : {}), ...(opts.fixtures ? { fixtures: opts.fixtures } : {}) });
-  const valyu = createValyuClient({ apiKey: 'test-key', baseUrl: fake.baseUrl, clock: instant, timeoutMs: opts.timeoutMs ?? 2_000 });
+  const valyu = createValyuClient({ apiKey: 'test-key', baseUrl: fake.baseUrl, clock: instant, timeoutMs: opts.timeoutMs ?? 60_000 });
   const m = opts.model ?? model();
   try {
     const out = await runPipelineInMemory(QUESTION, {}, {
@@ -107,33 +107,34 @@ describe('fault rows produced by the pipeline', () => {
     expect(stopReasonOf(r.error)).toBe(row(13).expected);
   });
 
-  // Row 15. Two searches (patents, trials) keep timing out; each attempt counts as possibly charged at its worst
-  // case. The cap is derived from a roomy run, not fixed: the research share is set just under possiblyCharged / 0.8,
+  // Row 15. Two searches (patents, trials) keep losing their answer after Valyu charged for them; each attempt counts as
+  // possibly charged at its worst case, exactly as a timed-out one does (the client raises the same failure for both),
+  // but with no timer, so the row does not depend on how busy the machine is. The cap is derived from a roomy run, not fixed: the research share is set just under possiblyCharged / 0.8,
   // so wrap-up must fire before the follow-up round, while the hard cap alone would still allow the gap check.
   // (A fixed $0.34 broke when commit 792c078 lowered each search's reservation: possibly charged fell from
   // $0.195 to $0.117, below 80% of the $0.24 share. Deriving the cap keeps the test about the rule, not the prices.)
   it(title(15), async () => {
     const plan = { ...PLAN, subQuestions: [...PLAN.subQuestions, { question: 'Patents', family: 'patents', queries: ['drug X patent'] }] };
-    const hangs = new Set(['drug X patent', 'drug X phase 3']);
-    const faults = ({ query }: { query: string }) => (hangs.has(query) ? { hang: true } : undefined);
+    const drops = new Set(['drug X patent', 'drug X phase 3']);
+    const faults = ({ query }: { query: string }) => (drops.has(query) ? { chargeThenDrop: true } : undefined);
     const retrieval = async (capUsd: number) => {
       fake = await startFakeValyu({ faults });
-      const valyu = createValyuClient({ apiKey: 'k', baseUrl: fake.baseUrl, clock: instant, timeoutMs: 150 });
+      const valyu = createValyuClient({ apiKey: 'k', baseUrl: fake.baseUrl, clock: instant, timeoutMs: 60_000 });
       const m = model({ plan });
       const out = await runRetrieval(QUESTION, {}, { arm: 'on', valyu, model: m, clock: instant, capUsd, writerReserveUsd: 0.1 });
       await fake.close(); fake = undefined;
-      return { state: out.ledger.state(), gap: m.calls.find((c) => schemaHas(c, 'studies')), m };
+      return { state: out.ledger.state(), gap: m.calls.find((c) => isFollowUp(c)), m };
     };
     const roomy = await retrieval(0.6); // the same run with room to spare: the gap check is asked, so we know its cost
     const gapWorstUsd = roomy.m.worstCaseUsd(roomy.gap!);
-    // Only round-1 searches hang, so the roomy run's possibly-charged total is the one wrap-up sees.
+    // Only round-1 searches drop, so the roomy run's possibly-charged total is the one wrap-up sees.
     const reservesUsd = 0.6 - researchShareUsd(roomy.state); // writer reserve + compute reserve
     const capUsd = (0.99 * roomy.state.possiblyChargedUsd) / 0.8 + reservesUsd;
     const tight = await retrieval(capUsd);
     const capAllowsGap = reserve(tight.state, { reserveUsd: gapWorstUsd, optional: false, paid: true, fromWriterReserve: false }).ok;
     assertFired(15, wrapUpReached(tight.state) && !tight.gap && capAllowsGap, 'wrap-up did not stop the follow-up round, or the cap would have stopped it anyway');
 
-    const r = await run({ arm: 'on', capUsd, model: model({ plan }), faults, timeoutMs: 150 });
+    const r = await run({ arm: 'on', capUsd, model: model({ plan }), faults });
     expect(r.out!.result.outcome).toBe(row(15).expected);
     expect(r.out!.result.report.note).toBeTruthy();
   });
@@ -181,9 +182,36 @@ describe('fault rows produced by the pipeline', () => {
     expect(r.error).toBeUndefined();
     expect(r.outcome).toBe(row(19).expected);
     // The report is written by code: the writer is never called, and no source is claimed.
-    expect(r.model.calls.filter((c) => !schemaHas(c, 'subQuestions') && !schemaHas(c, 'studies'))).toEqual([]);
+    expect(r.model.calls.filter((c) => !schemaHas(c, 'subQuestions') && !isFollowUp(c))).toEqual([]);
     expect(r.out!.result.sources).toEqual([]);
     expect(r.out!.result.report.markdown.length).toBeGreaterThan(0);
+  });
+
+  it(title(23), async () => {
+    const m = model({ cutOffWriter: true });
+    const r = await run({ model: m });
+    assertFired(23, m.failures.filter((f) => f === 'truncated').length, 'no writer answer was cut off');
+    expect(r.error).toBeUndefined();
+    expect(r.outcome).toBe(row(23).expected);
+    // Asked twice: first at the default effort, then once at effort low; the report says it was the short re-ask.
+    const writes = r.model.calls.filter((c) => isWriter(c));
+    expect(writes).toHaveLength(2);
+    expect(writes[0]!.thinkingLevel).toBeUndefined();
+    expect(writes[1]!.thinkingLevel).toBe('low');
+    expect(r.out!.result.report.writerFallback).toBe('effort_low');
+  });
+
+  it(title(24), async () => {
+    const m = model({ cutOffReAsk: true });
+    const r = await run({ model: m });
+    assertFired(24, m.failures.filter((f) => f === 'truncated').length, 'the re-ask was never cut off');
+    expect(r.error).toBeUndefined();
+    expect(r.outcome).toBe(row(24).expected);
+    // The first answer fitted and is kept, without its uncited sentence; the report says it is the first answer.
+    expect(r.model.calls.filter((c) => isWriter(c))).toHaveLength(2);
+    expect(r.out!.result.report.writerFallback).toBe('first_answer');
+    expect(r.out!.result.sentences.length).toBeGreaterThan(0);
+    expect(r.out!.result.sentences.every((s) => s.passageIds.length > 0)).toBe(true);
   });
 
   it(title(22), async () => {
@@ -217,7 +245,8 @@ describe('a fault that never fired', () => {
 });
 
 describe('the table', () => {
-  it('has the 19 agreed rows plus rows 20 to 22, each with one expected reason', () => {
-    expect(FAULT_ROWS.map((r) => r.row)).toEqual(Array.from({ length: 22 }, (_, i) => i + 1));
+  it('numbers its rows 1 to n with no gap, each with one expected outcome', () => {
+    expect(FAULT_ROWS.map((r) => r.row)).toEqual(Array.from({ length: FAULT_ROWS.length }, (_, i) => i + 1));
+    for (const r of FAULT_ROWS) expect(r.expected).toMatch(/^[a-z_]+$/);
   });
 });

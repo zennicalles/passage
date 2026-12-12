@@ -1,0 +1,13 @@
+{
+ "what": "Key-studies rows whose result cell the code rule (src/writer/key-study-cells.ts) did not count as citing the study's own source, read by hand: is the cited source the study's own record or paper after all; if not, does one of the study's own sources that the report holds (record, linked paper, own paper) give the result. Passages checked for the figure, not only that the source is present.",
+ "arms": {
+  "A (fresh-base), Q1-Q11": { "rows": 38, "ruleFlagged": 22, "ownMisreadByRule": 18, "secondaryWhileOwnHeldGivesResult": 0, "secondaryNoOwnSourceWithResult": 2, "citesNothing": 1, "unreadableCell": 1 },
+  "B2 (w7b2), Q1-Q11": { "rows": 34, "ruleFlagged": 18, "ownMisreadByRule": 16, "secondaryWhileOwnHeldGivesResult": 0, "secondaryNoOwnSourceWithResult": 2, "citesNothing": 0, "unreadableCell": 0 },
+  "B2 (w7b2), Q12-Q13": { "rows": 9, "ruleFlagged": 7, "ownMisreadByRule": 7, "secondaryWhileOwnHeldGivesResult": 0, "secondaryNoOwnSourceWithResult": 0, "citesNothing": 0, "unreadableCell": 0 }
+ },
+ "notes": [
+  "citesNothing: the cell says the result is not in the sources; the study's own sources held do not give it (checked).",
+  "unreadableCell: a '|' inside the cell splits it, so the rule cannot see its citation.",
+  "The result column is 'Primary result' on clinical tables and 'Main result' on the others (B2); the rule reads both since this count."
+ ]
+}

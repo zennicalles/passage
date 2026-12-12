@@ -1,6 +1,6 @@
 import { Passage, Source } from '@research-service/shared';
 import { describe, expect, it } from 'vitest';
-import { isNamedStudy, selectSources, statedTrial, tierOf } from './select.ts';
+import { arxivIdIn, isNamedStudy, isTheStudy, selectSources, statedTrial, tierOf } from './select.ts';
 import { searchesFor } from './test-support/fixtures.ts';
 
 const QUESTIONS = {
@@ -242,5 +242,34 @@ describe('evidence tier and the named-study match', () => {
     const sustain6 = 'Semaglutide and Cardiovascular Outcomes in Patients with Type 2 Diabetes';
     expect(isNamedStudy(paper('Oral Semaglutide and Cardiovascular Outcomes in Patients with Type 2 Diabetes.'), 'SUSTAIN-6', sustain6)).toBe(false);
     expect(isNamedStudy(paper('Empagliflozin in Heart Failure with a Preserved Ejection Fraction.'), 'EMPEROR-Reduced', 'Empagliflozin in Heart Failure with a Reduced Ejection Fraction')).toBe(false);
+  });
+});
+
+describe('E20b: a search that may keep only the named study itself', () => {
+  const result = (id: string, title: string, url: string) => ({ id, title, url, content: `${title}. LK-99 text.`, source: 'valyu/valyu-arxiv', source_type: 'paper' });
+  const search = {
+    searchId: 'search-1-09',
+    results: [
+      result('2307.12008', 'The First Room-Temperature Ambient-Pressure Superconductor', 'https://arxiv.org/abs/2307.12008'),
+      result('2308.03823', 'Synthesis and characterisation of LK-99', 'https://arxiv.org/abs/2308.03823'),
+    ],
+  } as unknown as Parameters<typeof selectSources>[0][number];
+  const entities = [{ name: 'LK-99', synonyms: [] }];
+
+  it('keeps the result whose title is the expected one and drops the rest, though they name the entity', () => {
+    const ordinary = { searchId: 'search-1-00', results: [result('2311.03558', 'Replication and study of anomalies in LK-99', 'https://arxiv.org/abs/2311.03558')] } as unknown as typeof search;
+    const out = selectSources([ordinary, search], { entities, studyOf: { 'search-1-09': { name: 'Lee, Kim, Kwon LK-99 original preprint 2023', title: 'The first room-temperature ambient-pressure superconductor', only: true } } });
+    expect(out.sources.map((s) => s.title)).toEqual(['Replication and study of anomalies in LK-99', 'The First Room-Temperature Ambient-Pressure Superconductor']);
+    expect(out.dropped.map((d) => [d.searchId, d.reason])).toEqual([['search-1-09', 'not_the_named_study']]);
+    // With no other result naming the topic, the study's own result is not kept either (the invented-drug guard).
+    expect(selectSources([search], { entities, studyOf: { 'search-1-09': { name: 'x', title: 'The first room-temperature ambient-pressure superconductor', only: true } } }).sources).toEqual([]);
+  });
+
+  it('keeps the result whose link carries the arXiv id the name gives, and not a longer id that starts the same', () => {
+    expect(isTheStudy('Anything', 'https://arxiv.org/abs/2307.12008v2', { name: 'arXiv 2307.12008' })).toBe(true);
+    expect(isTheStudy('Anything', 'https://arxiv.org/abs/2307.120081', { name: 'arXiv 2307.12008' })).toBe(false);
+    expect(isTheStudy('Anything', 'https://arxiv.org/abs/2307.12008', { name: 'Medusa' })).toBe(false);
+    expect(arxivIdIn('arXiv:2307.12008v3')).toBe('2307.12008');
+    expect(arxivIdIn('NCT04509973')).toBeUndefined();
   });
 });

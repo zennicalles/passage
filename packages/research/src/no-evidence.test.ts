@@ -10,7 +10,7 @@ const searches = [
 ];
 const base = { question: 'Does zorvanib cut events in ZEPHYR-3?', searches, searchedAt: '2026-12-13T10:00:00.000Z', notMentioned: ['zorvanib', 'ZEPHYR-3'] };
 
-describe('noEvidenceReport (contract item 22)', () => {
+describe('noEvidenceReport: nothing found', () => {
   it('says every search came back empty, with the counts, and that nothing found is not "no"', () => {
     const r = noEvidenceReport(base);
     expect(r).toMatchObject({ outcome: 'no_evidence', sources: [], sentences: [], headings: [], report: { citationCheck: { cited: 0, resolved: 0 }, numbersNotFound: [] } });

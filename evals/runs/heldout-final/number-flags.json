@@ -1,0 +1,117 @@
+{
+ "total": {
+  "reports": 13,
+  "stored": 25,
+  "flags": 25,
+  "sentencesFlagged": 22,
+  "foundIn": 6,
+  "name": 9,
+  "neither": 10
+ },
+ "perQuestion": {
+  "q02": {
+   "flags": 0,
+   "sentences": 0,
+   "foundIn": 0,
+   "name": 0,
+   "neither": 0,
+   "stored": 0
+  },
+  "q03": {
+   "flags": 8,
+   "sentences": 7,
+   "foundIn": 4,
+   "name": 3,
+   "neither": 1,
+   "stored": 8
+  },
+  "q05": {
+   "flags": 0,
+   "sentences": 0,
+   "foundIn": 0,
+   "name": 0,
+   "neither": 0,
+   "stored": 0
+  },
+  "q06": {
+   "flags": 0,
+   "sentences": 0,
+   "foundIn": 0,
+   "name": 0,
+   "neither": 0,
+   "stored": 0
+  },
+  "q08": {
+   "flags": 9,
+   "sentences": 7,
+   "foundIn": 1,
+   "name": 6,
+   "neither": 2,
+   "stored": 9
+  },
+  "q13": {
+   "flags": 1,
+   "sentences": 1,
+   "foundIn": 1,
+   "name": 0,
+   "neither": 0,
+   "stored": 1
+  },
+  "q22": {
+   "flags": 2,
+   "sentences": 2,
+   "foundIn": 0,
+   "name": 0,
+   "neither": 2,
+   "stored": 2
+  },
+  "q24": {
+   "flags": 2,
+   "sentences": 2,
+   "foundIn": 0,
+   "name": 0,
+   "neither": 2,
+   "stored": 2
+  },
+  "q28": {
+   "flags": 2,
+   "sentences": 2,
+   "foundIn": 0,
+   "name": 0,
+   "neither": 2,
+   "stored": 2
+  },
+  "q29": {
+   "flags": 0,
+   "sentences": 0,
+   "foundIn": 0,
+   "name": 0,
+   "neither": 0,
+   "stored": 0
+  },
+  "q30": {
+   "flags": 0,
+   "sentences": 0,
+   "foundIn": 0,
+   "name": 0,
+   "neither": 0,
+   "stored": 0
+  },
+  "q36": {
+   "flags": 1,
+   "sentences": 1,
+   "foundIn": 0,
+   "name": 0,
+   "neither": 1,
+   "stored": 1
+  },
+  "q40": {
+   "flags": 0,
+   "sentences": 0,
+   "foundIn": 0,
+   "name": 0,
+   "neither": 0,
+   "stored": 0
+  }
+ }
+}

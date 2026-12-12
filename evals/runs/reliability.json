@@ -152,5 +152,19 @@
   "got": "provider_error",
   "fired": true,
   "passed": true
+ },
+ {
+  "fault": "23. the writer's first answer is cut off at the output limit",
+  "expected": "complete",
+  "got": "complete",
+  "fired": true,
+  "passed": true
+ },
+ {
+  "fault": "24. the writer's re-ask is cut off at the output limit",
+  "expected": "complete",
+  "got": "complete",
+  "fired": true,
+  "passed": true
  }
 ]

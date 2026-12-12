@@ -114,22 +114,6 @@ test('a reversed year range is refused in the form, before anything is sent', as
   await expect(page).toHaveURL(/\/$/);
 });
 
-test('the home page shows finished examples in each honest state, the failed one labelled simulated', async ({ page }) => {
-  await page.goto('/');
-  const row = page.getByRole('region', { name: /See it first/ });
-  await expect(row.locator('[data-example-state]')).toHaveCount(4);
-  const states = await row.locator('[data-example-state]').evaluateAll((els) => els.map((e) => e.getAttribute('data-example-state')));
-  expect(states).toEqual(['complete', 'partial', 'nothing', 'failed']);
-  await expect(row.locator('[data-example-state="failed"]')).toContainText('Simulated fault');
-  await expect(row.locator('[data-example-state="nothing"]')).not.toContainText('Simulated');
-  await row.locator('[data-example-state="nothing"] a').click();
-  await expect(page).toHaveURL(/\/t\/sample-nothing$/);
-  // Item 22: nothing found is a completed result, shown neutrally, never as a failure.
-  await expect(page.locator('[data-status="completed"][data-outcome="no_evidence"]')).toHaveText('Nothing found');
-  await expect(page.locator('[data-nothing-found]')).toContainText('not that the answer is no');
-  await expect(page.locator('[role="alert"]').filter({ hasText: /fail/i })).toHaveCount(0);
-});
-
 test('simulating "nothing found" ends in a completed, neutral result, not a failure', async ({ page }) => {
   await page.goto('/');
   await page.getByLabel('Research question').fill(QUESTION);

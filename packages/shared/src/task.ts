@@ -147,8 +147,12 @@ export const Report = z.object({
   /** Why a complete_partial report stopped early, in words for the user. */
   note: z.string().optional(),
   numbersNotFound: z.array(NumberNotFound),
-  /** Set only when the writer's first answer was cut off at its output limit and the one re-ask ran at effort low. */
-  writerFallback: z.literal('effort_low').optional(),
+  /**
+   * Unset when the writer's normal path produced the report. effort_low: the first answer was cut off and the one
+   * re-ask ran at effort low. first_answer: the re-ask was cut off or unusable, so the report is the first answer with
+   * its faults dropped or flagged.
+   */
+  writerFallback: z.enum(['effort_low', 'first_answer']).optional(),
   namedStudies: z.array(NamedStudy).max(8).optional(),
   asOf: AsOf.optional(),
   trialFlags: z.array(TrialFlag).optional(),

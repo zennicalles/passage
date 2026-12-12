@@ -1,6 +1,7 @@
 # Full Valyu responses and model replies of each eval run: needed for an exact $0 replay, never published.
 runs/*/.private/
 runs/.private/
+runs/**/.private/
 runs/fault-tests.json
 # Judge and reader verdicts on the research pipeline's sentences quote publishers' text: kept local
 runs/labels-*/verdicts.jsonl
@@ -11,3 +12,7 @@ runs/w4-effort-*/verdicts.jsonl
 runs/w4c-*/verdicts.jsonl
 runs/w4c-r3*/verdicts.jsonl
 runs/w4c-full*/verdicts.jsonl
+runs/heldout-final*/verdicts.jsonl
+runs/e11*/verdicts.jsonl
+runs/w7-cells*/verdicts.jsonl
+runs/heldout-after-fix*/verdicts.jsonl

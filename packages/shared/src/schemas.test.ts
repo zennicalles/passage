@@ -56,8 +56,9 @@ describe('evidence data beside the report: tier, named studies, as-of, trial fla
     expect(TaskView.safeParse({ ...completedTask, sources: completedTask.sources!.map((s) => ({ ...s, tier: 'journal_paper' })) }).success).toBe(true);
   });
 
-  it('marks a report written on the low-effort fallback, and nothing else', () => {
+  it('marks a report written on a fallback (low effort, or the first answer kept), and nothing else', () => {
     expect(TaskView.safeParse(withReport({ writerFallback: 'effort_low' })).success).toBe(true);
+    expect(TaskView.safeParse(withReport({ writerFallback: 'first_answer' })).success).toBe(true);
     expect(TaskView.safeParse(withReport({ writerFallback: 'effort_high' })).success).toBe(false);
   });
 

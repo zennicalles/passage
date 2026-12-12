@@ -1,0 +1,122 @@
+{
+ "A": {
+  "all": {
+   "n": 70,
+   "supported": 63,
+   "partly": 7,
+   "not": 0,
+   "statedMoreWidely": 1,
+   "unanswered": 0
+  },
+  "headlineAndAnswer": {
+   "n": 70,
+   "supported": 63,
+   "partly": 7,
+   "not": 0,
+   "statedMoreWidely": 1,
+   "unanswered": 0
+  },
+  "limits": {
+   "n": 0,
+   "supported": 0,
+   "partly": 0,
+   "not": 0,
+   "statedMoreWidely": 0,
+   "unanswered": 0
+  },
+  "perQuestion": {
+   "Q1": {
+    "n": 16,
+    "supported": 14,
+    "partly": 2,
+    "not": 0,
+    "statedMoreWidely": 1,
+    "unanswered": 0
+   },
+   "Q4": {
+    "n": 18,
+    "supported": 17,
+    "partly": 1,
+    "not": 0,
+    "statedMoreWidely": 0,
+    "unanswered": 0
+   },
+   "Q5": {
+    "n": 20,
+    "supported": 16,
+    "partly": 4,
+    "not": 0,
+    "statedMoreWidely": 0,
+    "unanswered": 0
+   },
+   "Q9": {
+    "n": 16,
+    "supported": 16,
+    "partly": 0,
+    "not": 0,
+    "statedMoreWidely": 0,
+    "unanswered": 0
+   }
+  }
+ },
+ "B2": {
+  "all": {
+   "n": 64,
+   "supported": 60,
+   "partly": 4,
+   "not": 0,
+   "statedMoreWidely": 1,
+   "unanswered": 0
+  },
+  "headlineAndAnswer": {
+   "n": 64,
+   "supported": 60,
+   "partly": 4,
+   "not": 0,
+   "statedMoreWidely": 1,
+   "unanswered": 0
+  },
+  "limits": {
+   "n": 0,
+   "supported": 0,
+   "partly": 0,
+   "not": 0,
+   "statedMoreWidely": 0,
+   "unanswered": 0
+  },
+  "perQuestion": {
+   "Q1": {
+    "n": 8,
+    "supported": 7,
+    "partly": 1,
+    "not": 0,
+    "statedMoreWidely": 0,
+    "unanswered": 0
+   },
+   "Q4": {
+    "n": 24,
+    "supported": 22,
+    "partly": 2,
+    "not": 0,
+    "statedMoreWidely": 1,
+    "unanswered": 0
+   },
+   "Q5": {
+    "n": 20,
+    "supported": 19,
+    "partly": 1,
+    "not": 0,
+    "statedMoreWidely": 0,
+    "unanswered": 0
+   },
+   "Q9": {
+    "n": 12,
+    "supported": 12,
+    "partly": 0,
+    "not": 0,
+    "statedMoreWidely": 0,
+    "unanswered": 0
+   }
+  }
+ }
+}

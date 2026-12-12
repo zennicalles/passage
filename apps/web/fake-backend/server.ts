@@ -1,7 +1,8 @@
 // A fake of the research API, for building and testing the web app with no cloud, no Valyu and no model.
 // It copies the real API: the same paths, headers, status codes and bodies, checked against packages/shared.
 // Run: pnpm fake-backend with BACKEND_API_KEY set (and FAKE_PORT, FAKE_TICK_MS, FAKE_ALLOW_SIMULATED_FAILURES).
-// It also serves finished examples by id: sample-pcsk9 (real data, examples/), sample-partial (stopped early),
+// It also serves finished examples by id: the live site's home-page examples (examples/live/, see live-examples.ts),
+// sample-pcsk9 (real data kept as a fixed test fixture, examples/), sample-partial (stopped early),
 // sample-nothing (nothing found: completed/no_evidence) and sample-failed (a simulated provider failure).
 
 import { createHash } from 'node:crypto';
@@ -10,6 +11,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { fileURLToPath } from 'node:url';
 import { SimulatedFailure as SimulatedFailureSchema, TaskView } from '@research-service/shared';
 import type { CreateTaskRequest, SimulatedFailure } from '../lib/contract.ts';
+import { liveExampleFiles } from './live-examples.ts';
 import { viewAt, type FakeTask } from './timeline.ts';
 
 export interface FakeOptions {
@@ -88,7 +90,10 @@ export function loadExamples(): TaskView[] {
     id: 'sample-failed', createdAtMs: 0,
     request: { question: 'Do PCSK9 inhibitors reduce stroke in adults with atrial fibrillation?', options: { simulateFailure: 'provider_error' } },
   }, Number.MAX_SAFE_INTEGER, 1);
-  return [TaskView.parse(JSON.parse(readFileSync(file, 'utf8'))), TaskView.parse(partial), TaskView.parse(nothing), TaskView.parse(failed)];
+  return [
+    ...liveExampleFiles().map((v) => TaskView.parse(v)),
+    TaskView.parse(JSON.parse(readFileSync(file, 'utf8'))), TaskView.parse(partial), TaskView.parse(nothing), TaskView.parse(failed),
+  ];
 }
 
 export function createFakeBackend(opts: FakeOptions): Server {

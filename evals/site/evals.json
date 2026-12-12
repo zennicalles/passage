@@ -1205,16 +1205,31 @@
    "got": "provider_error",
    "fired": true,
    "passed": true
+  },
+  {
+   "fault": "23. the writer's first answer is cut off at the output limit",
+   "expected": "complete",
+   "got": "complete",
+   "fired": true,
+   "passed": true
+  },
+  {
+   "fault": "24. the writer's re-ask is cut off at the output limit",
+   "expected": "complete",
+   "got": "complete",
+   "fired": true,
+   "passed": true
   }
  ],
  "cost": {
-  "runValyuUsd": 6.39,
-  "runModelUsd": 44.21,
+  "runValyuUsd": 6.84,
+  "runModelUsd": 44.25,
+  "spentAsOf": "2026-12-12",
   "perTaskMeanUsd": 0.0659,
   "perTaskMaxUsd": 0.099
  },
  "limits": [
-  "18 studies only, so the intervals of named-study search and the extra-searches control overlap; one repeat for every arm but named-study search; our arms are counted on the sources the pipeline kept, the plain search on its raw results; our questions and our scorer.",
+  "18 studies only, so the intervals of named-study search and the extra-searches control overlap; one repeat for every arm but named-study search; our arms are counted on the sources the pipeline kept, the plain search on its raw results; our questions and our scorer. No held-out plan searches preprints (every saved plan read), so the later preprints search for named studies leaves these results unchanged.",
   "Run as an outside benchmark only; it wrote no part of any report. Cost is Valyu's price (0.156 USD a report), not a raw API cost; 1 of 7 misses was false on hand check.",
   "Development questions the pipeline was tuned on, so not a held-out figure; one run each. The task that did not complete (1 no_sources) is the invented-drug question, which now ends as a completed \"nothing found\" result."
  ]

@@ -1,0 +1,17 @@
+{
+ "seed": "w7-2026-12-13",
+ "parts": "key-studies cells",
+ "instrument": "sources",
+ "arms": [
+  "A",
+  "B2"
+ ],
+ "questions": [
+  "Q1",
+  "Q4",
+  "Q5",
+  "Q9"
+ ],
+ "pairs": 134,
+ "wider": "\\b(only (to|for|in|at|on|among|with)|applies only|specifically|narrower|subgroup|sub-group|subset|limited to|restricted to|not (a )?general|not (all|every|overall)|rather than (all|overall|the whole)|for unseen|in one (arm|group|trial|dose|model))\\b"
+}

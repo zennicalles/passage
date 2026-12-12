@@ -19,7 +19,10 @@ export interface ScriptedReply {
   json?: unknown;
   /** Defaults: input = prompt characters / 4, output = answer characters / 4, no thinking. */
   usage?: Partial<ModelResponse['usage']>;
-  /** Throw this instead of answering. */
+  /**
+   * Throw this instead of answering. A billed failure (a cut-off or refused answer) given with `usage` records that
+   * usage's cost lines first, as the real client does; give the failure the matching cost (pricing.costUsd(usage)).
+   */
   failure?: ProviderFailure;
   delayMs?: number;
 }
@@ -53,6 +56,9 @@ export function createScriptedModel(script: Script, pricing: ScriptedPricing = H
       if (reply.failure) {
         const f = reply.failure;
         const outcome = f.kind === 'truncated' ? 'truncated' : f.kind === 'refused' ? 'refused' : 'failed';
+        if (f.costUsd !== undefined && reply.usage) {
+          recordCostLines(pricing.costLines({ inputTokens: 0, outputTokens: 0, thoughtsTokens: 0, ...reply.usage }, 'scripted'));
+        }
         recordReceipt({ provider: 'scripted', id: `scripted-${index}`, ...(f.costUsd !== undefined ? { costUsd: f.costUsd } : {}), ms: 0, attempts: 1, outcome });
         throw f;
       }

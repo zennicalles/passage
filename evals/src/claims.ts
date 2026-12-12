@@ -8,6 +8,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { LANDMARKS } from './retrieval/tuning-recount.ts';
+import { wilson } from './stats.ts';
 
 type Rate = { k: number; n: number };
 export type CountedBy = 'code' | 'judge' | 'blind readers' | 'code, hand-checked' | 'Valyu (their figures)';
@@ -104,7 +105,8 @@ export function buildClaims(): Claim[] {
     run: 'evals/runs/heldout-1, evals/runs/heldout-1-on-r2, evals/runs/heldout-1-on-r3 (research package at 501d63a)',
     countedOn: `the 13 held-out questions, ${nStudies} expected studies, every one reachable by a Valyu search`, countedBy: 'code',
     limit: `${nStudies} studies only, so the intervals of named-study search and the extra-searches control overlap; one repeat for every arm but named-study search; `
-      + 'our arms are counted on the sources the pipeline kept, the plain search on its raw results; our questions and our scorer.' },
+      + 'our arms are counted on the sources the pipeline kept, the plain search on its raw results; our questions and our scorer. '
+      + 'No held-out plan searches preprints (every saved plan read), so the later preprints search for named studies leaves these results unchanged.' },
   [13, nStudies, arm('baseline').found, arm('off').found, arm('control').found, arm('loop').found, ...onFound, onRepeats.length].map(String)
     .concat(...['baseline', 'off', 'control', 'on', 'loop'].map((a) => [...usd(arm(a).meanCostUsd), `${Math.round(arm(a).meanSecs)} s`, String(Math.round(arm(a).meanSecs))])));
 
@@ -239,6 +241,139 @@ export function buildClaims(): Claim[] {
     limit: 'Two questions, one run each: they show the mechanism and its limit, not a rate. In the example the extra-searches control found the study too.' },
   [...exFigs(ex.example), ...exFigs(ex.counter)]);
 
+  // The final held-out score: the shipped writer on the held-out run's saved evidence (no new searches), read blind.
+  type HoQ = { id: string; foundNotCited: string[] };
+  const hw = json<{ reports: number; completed: number; supported: { k: number; n: number; range: [number, number] }; partly: number; notSupported: number; unanswered: number;
+    studies: { found: number; citedOfFound: number }; keyStudyCells: { total: Record<'own' | 'trial_linked' | 'secondary' | 'nothing', number>; trials: Record<'own' | 'trial_linked' | 'secondary' | 'nothing', number>; ownInEvidenceNotCited: number };
+    meanCostUsd: number; meanSecs: number; perQuestion: HoQ[] }>('runs/heldout-final/tally.json');
+  const hoi = instrumentOf('heldout-final');
+  const r100 = (x: number) => String(Math.round(x * 100));
+  add({ id: 'heldout-writer',
+    statement: `On the ${hw.reports} held-out questions, blind readers under the ${hoi} instrument marked ${hw.supported.k} of ${hw.supported.n} cited sentences in the shipped writer's reports supported (${Math.round((hw.supported.k / hw.supported.n) * 100)}%, ${r100(hw.supported.range[0])} to ${r100(hw.supported.range[1])}), ${hw.partly} partly supported and ${hw.notSupported} not supported; ${hw.completed} of ${hw.reports} reports completed, at $${hw.meanCostUsd.toFixed(3)} and ${Math.round(hw.meanSecs)} s of writing a report`,
+    value: `${hw.supported.k}/${hw.supported.n}`, run: 'evals/runs/heldout-final (tally.json, plan.json; labels in heldout-final-readers)',
+    countedOn: `every cited sentence of one report per held-out question, written by the shipped writer from the held-out run's saved evidence (arm on), instrument ${hoi}`, countedBy: 'blind readers',
+    limit: `${hw.unanswered} sentences went unanswered (the reader declined them). One report per question; the readers are one model family. The tuning full set under the same instrument was 89%, on different questions.` },
+  [...rateFigures({ k: hw.supported.k, n: hw.supported.n }), r100(hw.supported.range[0]), r100(hw.supported.range[1]), String(hw.partly), String(hw.notSupported), String(hw.completed), String(hw.reports),
+    ...usd(hw.meanCostUsd), String(Math.round(hw.meanSecs)), String(hw.unanswered), hoi, '89%']);
+
+  const missed = hw.perQuestion.flatMap((q) => q.foundNotCited.map((s) => `${s} (${q.id})`));
+  add({ id: 'heldout-studies-cited',
+    statement: `Of the ${hw.studies.found} expected studies among the held-out reports' sources, the reports cite ${hw.studies.citedOfFound}${missed.length ? `; not cited: ${missed.join(', ')}` : ''}`,
+    value: `${hw.studies.citedOfFound}/${hw.studies.found}`, run: 'evals/runs/heldout-final (tally.json)',
+    countedOn: `the ${hw.reports} held-out reports above: an expected study counts as cited when a source a sentence cites is that study (the retrieval score's identity rule)`, countedBy: 'code',
+    limit: 'Cited means at least one sentence of the report cites a passage of a source that is the study: the same NCT id, DOI, PMID, arXiv id or patent number in the source\'s own fields, never a mention in its text. It says the report used the study, not that it described it correctly; the readers cover that sentence by sentence.' },
+  [String(hw.studies.found), String(hw.studies.citedOfFound), ...missed]);
+
+  const kc = hw.keyStudyCells.total, kcN = kc.own + kc.trial_linked + kc.secondary + kc.nothing;
+  const hf = json<{ total: { flags: number; sentencesFlagged: number; foundIn: number; name: number; neither: number } }>('runs/heldout-final/number-flags.json').total;
+  const kr = json<{ rows: [string, string, string, string][] }>('runs/heldout-final/key-rows-check.json').rows;
+  const krN = (v: string) => kr.filter((r) => r[2] === v).length;
+  const misread = krN('own_misread'), secGap = krN('secondary_gap');
+  const secOffered = krN('secondary_result_offered'), secCut = krN('secondary_result_cut'), secNoResult = krN('secondary_result_not_held');
+  const secHeld = secOffered + secCut + secNoResult;
+  const ownAll = kc.own + kc.trial_linked + misread;
+  add({ id: 'heldout-report-checks',
+    statement: `In the held-out reports' ${kcN} key-studies rows, the "Primary result" cell cites the study's own paper or record, or a paper linked to its trial, in ${ownAll}, and a review, editorial or news item in ${secHeld + secGap}: in ${secOffered} a passage of the study's own paper that reached the writer stated the finding, in ${secCut} the study's own paper was held but its result passage was cut by the writer's input limit, in ${secNoResult} its own sources held no result (methods only, or a registry record without results), and in ${secGap} the evidence held no report of the study's own; the number check flagged ${hf.flags} numbers in ${hf.sentencesFlagged} sentences: ${hf.foundIn} stand in another cited passage, ${hf.name} are part of a trial's name, ${hf.neither} neither`,
+    value: `rows ${ownAll} own / ${secHeld + secGap} secondary of ${kcN}; flags ${hf.flags}`, run: 'evals/runs/heldout-final (tally.json, key-rows-check.json, number-flags.json)',
+    countedOn: `the ${hw.reports} held-out reports above. Rows: a code rule (${kc.own} own, ${kc.trial_linked} trial-linked, ${kc.secondary} secondary, ${kc.nothing} nothing), then every one of its ${kc.secondary} secondary rows read by hand: ${misread} cite the study's own paper under a descriptive row name or a title without the acronym. Flags: the current checker rerun on the saved reports with no model call (it gives the stored flags on all 15 reports checked that were written after its last change)`, countedBy: 'code, hand-checked',
+    limit: `One reader, by hand; which passages reached the writer was read from its prompt, rebuilt from the saved run with no model call. ${kcN - 6} of the rows are on clinical questions; the 6 on the question outside medicine all cite their own paper. A flag is a prompt for a reader, not a proven error.` },
+  [String(kcN), String(ownAll), String(secHeld + secGap), String(secOffered), String(secCut), String(secNoResult), String(secGap), String(kc.own), String(kc.trial_linked), String(kc.secondary), String(kc.nothing), String(misread), String(kcN - 6), String(hf.flags), String(hf.sentencesFlagged), String(hf.foundIn), String(hf.name), String(hf.neither)]);
+
+  // The held-out reports rewritten after the table change, on the same saved evidence. The held-out set suggested the
+  // change, so this is a check after it, not a held-out result; the writer was not changed again on what it showed.
+  type AfterCode = { reports: number; completed: number; fallbackEffortLow: number; fallbackFirstAnswer: number; studies: { found: number; citedOfFound: number };
+    keyStudyCells: { total: { own: number; trial_linked: number; secondary: number; nothing: number } }; numberFlags: { flags: number }; meanCostUsd: number; meanSecs: number };
+  const af = json<AfterCode>('runs/heldout-after-fix/code.json');
+  const ar = json<{ rows: [string, string, string, string][] }>('runs/heldout-after-fix/key-rows-check.json').rows;
+  const arN = (v: string) => ar.filter((r) => r[2] === v).length;
+  const aRows = af.keyStudyCells.total.own + af.keyStudyCells.total.trial_linked + af.keyStudyCells.total.secondary + af.keyStudyCells.total.nothing;
+  const aOffered = arN('secondary_result_offered'), aCut = arN('secondary_result_cut'), aNoResult = arN('secondary_result_not_held'), aGap = arN('secondary_gap');
+  const aSec = aOffered + aCut + aNoResult + aGap;
+  type CellCount = { supported: number; partly: number; not: number; unanswered: number };
+  const cAfter = json<{ final: { all: CellCount } }>('runs/heldout-after-fix/cells/tally.json').final.all, cBefore = json<CellCount>('runs/heldout-final/cells.json');
+  const answered = (c: CellCount) => c.supported + c.partly + c.not;
+  const cellRange = (c: CellCount) => wilson(c.supported, answered(c)).map((x) => Math.round(x * 100));
+  const [bLo, bHi] = cellRange(cBefore), [aLo, aHi] = cellRange(cAfter);
+  add({ id: 'heldout-after-table-fix',
+    statement: `After the table change, the ${af.reports} held-out reports rewritten on the same evidence: ${af.completed} completed; ${af.studies.citedOfFound} of ${af.studies.found} expected studies cited; ${aRows} key-studies rows (${kcN} before); `
+      + `a review, editorial or news item gives the result in ${aSec} rows (${secHeld + secGap} before): in ${aOffered} (${secOffered} before) a passage of the study's own paper that reached the writer stated the finding, in ${aCut} (${secCut} before) the own paper's result passage was cut by the writer's input limit, in ${aNoResult} (${secNoResult} before) the own sources held no result, in ${aGap} (${secGap} before) the evidence held no report of the study's own; `
+      + `blind readers marked ${cAfter.supported} of ${answered(cAfter)} table cells supported (${Math.round((cAfter.supported / answered(cAfter)) * 100)}%, ${aLo}-${aHi}%), against ${cBefore.supported} of ${answered(cBefore)} before (${Math.round((cBefore.supported / answered(cBefore)) * 100)}%, ${bLo}-${bHi}%); the number check flagged ${af.numberFlags.flags} numbers (${hf.flags} before)`,
+    value: `secondary rows ${aSec} of ${aRows} (before ${secHeld + secGap} of ${kcN}); writer slips ${aOffered} (before ${secOffered}); cells ${cAfter.supported}/${answered(cAfter)} (before ${cBefore.supported}/${answered(cBefore)})`,
+    run: 'evals/runs/heldout-after-fix (code.json, key-rows-check.json, cells/tally.json; labels in heldout-after-fix-readers) against evals/runs/heldout-final (key-rows-check.json, cells.json)',
+    countedOn: `the ${af.reports} held-out questions' saved evidence, writer rewritten with no new search; cells read by the same readers' model and instrument as before (${cAfter.unanswered} unanswered after, ${cBefore.unanswered} before); rows by the code rule, then every rule-secondary row by hand`,
+    countedBy: 'code, hand-checked',
+    limit: 'The held-out set suggested this change, so this is a check after it, not a held-out result, and the writer was not changed again on it. The change was meant to stop a result cell citing a review while the study\'s own paper was held. Read against the writer\'s prompt, only one such row before it was a writer slip, and that row is gone; in every other row, before and after, no passage of the study\'s own that reached the writer stated the result, so no writer instruction could change them: that weakness is upstream, in which passages of a held paper reach the writer. Hand read by one reader.' },
+  [String(af.reports), String(af.completed), String(af.studies.citedOfFound), String(af.studies.found), String(aRows), String(aSec), String(aOffered), String(aCut), String(aNoResult), String(aGap),
+    String(secHeld + secGap), String(secOffered), String(secCut), String(secNoResult),
+    String(cAfter.supported), String(answered(cAfter)), String(cBefore.supported), String(answered(cBefore)), `${Math.round((cAfter.supported / answered(cAfter)) * 100)}%`, `${Math.round((cBefore.supported / answered(cBefore)) * 100)}%`,
+    `${aLo}-${aHi}%`, `${bLo}-${bHi}%`, String(cAfter.unanswered), String(cBefore.unanswered), String(af.numberFlags.flags)]);
+
+  // Model choice: the writer at default effort, at effort high (64k output limit), and on Sonnet 5.5, same evidence.
+  type E11Cell = { n: number; supported: number; partly: number; not: number; statedMoreWidely: number };
+  type E11Code = { reports: number; completed: number; reAsked: number; cutOffs: number; firstCutOffs: number; meanCostUsd: number; meanSecs: number };
+  const e11 = json<Record<'A' | 'B' | 'C', { all: E11Cell }>>('runs/e11/tally.json');
+  const e11c = json<Record<'A' | 'B' | 'C' | 'B32k', E11Code>>('runs/e11/code.json');
+  const armName = { A: 'Haiku 5.5 at its default effort (shipped)', B: 'Haiku 5.5 at effort high', C: 'Sonnet 5.5' } as const;
+  const e11Arm = (a: 'A' | 'B' | 'C') => `${armName[a]} ${e11[a].all.supported} of ${e11[a].all.n} (${Math.round((e11[a].all.supported / e11[a].all.n) * 100)}%), $${e11c[a].meanCostUsd.toFixed(3)} and ${Math.round(e11c[a].meanSecs)} s a report`;
+  add({ id: 'writer-model-choice',
+    statement: `On the headline, answer and "where the studies differ" sentences of three tuning questions, blind readers marked supported: ${(['A', 'B', 'C'] as const).map(e11Arm).join('; ')}. At the shipped output limit, effort high was cut off on ${e11c.B32k.firstCutOffs} first answers of ${e11c.B32k.reports} (each report then completed at effort low) and on ${e11c.B32k.cutOffs - e11c.B32k.firstCutOffs} re-ask, whose report failed`,
+    value: `${(['A', 'B', 'C'] as const).map((a) => `${e11[a].all.supported}/${e11[a].all.n}`).join(' / ')}`, run: 'evals/runs/e11 (tally.json, code.json, plan.json; labels in e11-readers)',
+    countedOn: 'Q2, Q5 and Q9 of the tuning set for the readers (sources instrument; reports from the same saved evidence); cost and time counted by code over every question each arm wrote (10, 10 and 5)', countedBy: 'blind readers',
+    limit: 'Three questions and part of each report: the ranges overlap and this shows no sign either way, not a ranking. Effort high was measured with a doubled output limit, so it is not the shipped setup.' },
+  [...(['A', 'B', 'C'] as const).flatMap((a) => [...rateFigures({ k: e11[a].all.supported, n: e11[a].all.n }), ...usd(e11c[a].meanCostUsd), String(Math.round(e11c[a].meanSecs))]),
+    String(e11c.B32k.firstCutOffs), String(e11c.B32k.reports), String(e11c.B32k.cutOffs - e11c.B32k.firstCutOffs)]);
+
+  // The writer's W7 change (which studies earn a key-studies row; plain labels outside drug trials), tuning questions.
+  type W7Arm = { reports: number; namedFound: number; namedCited: number; flags: number; reAsked: number; emptyCellsNonTrial: number };
+  const w7 = json<Record<'A' | 'B2', W7Arm>>('runs/w7-cells/code.json');
+  const w7r = json<Record<'A' | 'B2', { all: E11Cell }>>('runs/w7-cells/tally.json');
+  type HandArm = { rows: number; secondaryWhileOwnHeldGivesResult: number };
+  const w7h = json<{ arms: Record<string, HandArm> }>('runs/w7-cells/hand-count.json').arms;
+  const hA = w7h['A (fresh-base), Q1-Q11']!, hB = w7h['B2 (w7b2), Q1-Q11']!, hBn = w7h['B2 (w7b2), Q12-Q13']!;
+  const cellPct = (a: 'A' | 'B2') => Math.round((w7r[a].all.supported / w7r[a].all.n) * 100);
+  add({ id: 'writer-w7',
+    statement: `On ten tuning questions, the table change raised the found named studies a report cites from ${w7.A.namedCited} to ${w7.B2.namedCited} of ${w7.A.namedFound}, cut numbers not found in the cited passages from ${w7.A.flags} to ${w7.B2.flags} and re-asks from ${w7.A.reAsked} to ${w7.B2.reAsked} of ${w7.A.reports}, and empty key-studies cells on the five questions outside drug trials from ${w7.A.emptyCellsNonTrial} to ${w7.B2.emptyCellsNonTrial}; blind readers marked ${w7r.A.all.supported} of ${w7r.A.all.n} key-studies cells supported before (${cellPct('A')}%) and ${w7r.B2.all.supported} of ${w7r.B2.all.n} after (${cellPct('B2')}%); a hand count found ${hA.secondaryWhileOwnHeldGivesResult} and ${hB.secondaryWhileOwnHeldGivesResult} result cells citing a secondary source while a held source of the study's own gave the result`,
+    value: `cited ${w7.A.namedCited}→${w7.B2.namedCited} of ${w7.A.namedFound}; cells ${w7r.A.all.supported}/${w7r.A.all.n}→${w7r.B2.all.supported}/${w7r.B2.all.n}`, run: 'evals/runs/w7-cells (code.json, tally.json, hand-count.json; labels in w7-cells-readers)',
+    countedOn: `the same saved evidence for both arms (evals/runs/tuning-on-1), one report per question; readers on the key-studies cells of 4 of the questions (sources instrument); the hand count on ${hA.rows} and ${hB.rows} rows, plus ${hBn.rows} on two new questions (${hBn.secondaryWhileOwnHeldGivesResult} there)`, countedBy: 'code, hand-checked',
+    limit: 'Tuning questions, one report each: the writer was changed on these. The readers\' ranges overlap, so the cells show no loss, not a gain. Cited means a sentence cites a source the named-study search matched to the study.' },
+  [String(w7.A.namedCited), String(w7.B2.namedCited), String(w7.A.namedFound), String(w7.A.flags), String(w7.B2.flags), String(w7.A.reAsked), String(w7.B2.reAsked), String(w7.A.reports), String(w7.A.emptyCellsNonTrial), String(w7.B2.emptyCellsNonTrial),
+    ...rateFigures({ k: w7r.A.all.supported, n: w7r.A.all.n }), ...rateFigures({ k: w7r.B2.all.supported, n: w7r.B2.all.n }), String(hA.secondaryWhileOwnHeldGivesResult), String(hB.secondaryWhileOwnHeldGivesResult), String(hA.rows), String(hB.rows), String(hBn.rows)]);
+
+  add({ id: 'writer-left-out',
+    statement: `With the shipped writer, ${w7.B2.namedFound - w7.B2.namedCited} of the ${w7.B2.namedFound} named studies the search found on ten tuning questions are not cited by the report`,
+    value: `${w7.B2.namedFound - w7.B2.namedCited}/${w7.B2.namedFound}`, run: 'evals/runs/w7-cells (code.json, arm B2)',
+    countedOn: 'one report per tuning question from the same saved evidence; a study counts as cited when a sentence cites a source the named-study search matched to it', countedBy: 'code',
+    limit: 'A study can still be named in the text without a citation of its own source; this counts citations only. Tuning questions.' },
+  [String(w7.B2.namedFound - w7.B2.namedCited), String(w7.B2.namedFound)]);
+
+  // W4b: numbers not found added to the one re-ask. Not kept.
+  const w4b = json<Record<'W4' | 'W4b', E11Code & { numberFlags: { flags: number } }>>('runs/w4b/code.json');
+  const pctOf = (k: number, n: number) => Math.round((k / n) * 100);
+  add({ id: 'writer-reask-numbers',
+    statement: `Adding numbers not found to the writer's one re-ask cut those flags only from ${w4b.W4.numberFlags.flags} to ${w4b.W4b.numberFlags.flags} on ${w4b.W4.reports} reports, while re-asks rose from ${w4b.W4.reAsked} to ${w4b.W4b.reAsked} (${pctOf(w4b.W4.reAsked, w4b.W4.reports)}% to ${pctOf(w4b.W4b.reAsked, w4b.W4b.reports)}%) and mean writing time from ${Math.round(w4b.W4.meanSecs)} s to ${Math.round(w4b.W4b.meanSecs)} s; it was not kept`,
+    value: `flags ${w4b.W4.numberFlags.flags}→${w4b.W4b.numberFlags.flags}; re-asks ${pctOf(w4b.W4.reAsked, w4b.W4.reports)}%→${pctOf(w4b.W4b.reAsked, w4b.W4b.reports)}%`, run: 'evals/runs/w4b (code.json)',
+    countedOn: `the same ${w4b.W4.reports} saved evidence sets for both arms (ten tuning questions, two repeats)`, countedBy: 'code',
+    limit: 'Tuning questions; the writer prompt of that time, not the shipped one.' },
+  [String(w4b.W4.numberFlags.flags), String(w4b.W4b.numberFlags.flags), String(w4b.W4.reports), String(w4b.W4.reAsked), String(w4b.W4b.reAsked), `${pctOf(w4b.W4.reAsked, w4b.W4.reports)}%`, `${pctOf(w4b.W4b.reAsked, w4b.W4b.reports)}%`, String(Math.round(w4b.W4.meanSecs)), String(Math.round(w4b.W4b.meanSecs))]);
+
+  // The readers on the "where the studies differ" section of the full-set reports.
+  const lim = json<{ sentences: number; supported: number; partly: number; not: number; unanswered: number; statedMoreWidely: number }>('runs/w4c-full/limits.json');
+  add({ id: 'writer-limits',
+    statement: `On the tuning full set, blind readers marked ${lim.supported} of the ${lim.sentences} "where the studies differ" sentences supported, ${lim.partly} partly supported and ${lim.not} not supported (${lim.unanswered} unanswered)`,
+    value: `${lim.supported}/${lim.sentences}`, run: 'evals/runs/w4c-full (limits.json; labels in w4c-full-readers)',
+    countedOn: `the new-shape reports of the full-set comparison, one per tuning question, instrument ${instrumentOf('w4c-full')}`, countedBy: 'blind readers',
+    limit: `Partly supported mostly means the right paper but another passage of it, or a finding stated more widely than its passage; a fixed pattern on the readers' reasons finds the second kind in ${lim.statedMoreWidely}, a floor. The writer prompt before the table change.` },
+  [String(lim.supported), String(lim.sentences), String(lim.partly), String(lim.not), String(lim.unanswered), String(lim.statedMoreWidely)]);
+
+  // What this evaluation cost, as last published (claims/spend-snapshot.json, written by site-build.ts --snapshot-spend).
+  const spend = json<{ asOf: string; valyuUsd: number; modelUsd: number }>('claims/spend-snapshot.json');
+  add({ id: 'evaluation-spend',
+    statement: `The evaluation itself cost $${spend.modelUsd.toFixed(2)} in model calls and $${spend.valyuUsd.toFixed(2)} in Valyu searches as of ${spend.asOf}`,
+    value: `$${spend.modelUsd.toFixed(2)} + $${spend.valyuUsd.toFixed(2)}`, run: 'evals/runs/spend.jsonl and evals/runs/valyu-spend.jsonl (every paid call or run total), snapshot in evals/claims/spend-snapshot.json',
+    countedOn: `every paid call the evaluation made, up to ${spend.asOf}`, countedBy: 'code',
+    limit: 'Model calls at list price (batch calls at the batch price); Valyu at its price per result. Excludes the service\'s own tasks, which are costed per task.' },
+  [...usd(spend.modelUsd), ...usd(spend.valyuUsd), ...usd(spend.modelUsd + spend.valyuUsd), spend.asOf]);
+
   // The live crash checks: a worker killed mid-task on the deployed service (src/run/crash-checks.ts).
   const crashes = json<{ taskId: string; viewValid: boolean; simulateFailure: string | null; status: string; outcome: string | null; generations: number; possiblyChargedUsd: number; checkPassed: boolean }[]>('runs/deployed-crash/summary.json');
   const recovered = crashes.filter((x) => x.simulateFailure === 'worker_crash' && x.viewValid && x.checkPassed && x.status === 'completed' && x.outcome === 'complete' && x.generations === 2 && x.possiblyChargedUsd > 0);
@@ -351,7 +486,9 @@ const IGNORED = (tok: string) => /^(19|20)\d\d$/.test(tok) || /^\d$/.test(tok); 
 export function checkProse(text: string, claims: Claim[]): string[] {
   const allowed = new Set(claims.flatMap((c) => c.figures.map((f) => f.replace(/,/g, ''))));
   const problems: string[] = [];
-  for (const tok of new Set(text.match(NUMBER) ?? [])) {
+  // Code (a prompt hash, a command, a path) is not a claim: fenced blocks and `inline code` are skipped.
+  const prose = text.replace(/```[\s\S]*?```/g, ' ').replace(/`[^`\n]*`/g, ' ');
+  for (const tok of new Set(prose.match(NUMBER) ?? [])) {
     const t = tok.replace(/,/g, '');
     if (!IGNORED(t) && !allowed.has(t)) problems.push(`number not in claims/numbers.json: ${tok}`);
   }

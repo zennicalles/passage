@@ -104,8 +104,12 @@ try {
     const r = JSON.parse(readFileSync(report, 'utf8'));
     const skipped = r.numPendingTests + (r.numTodoTests ?? 0);
     parts.push(`tests ${r.numPassedTests} passed, ${r.numFailedTests} failed, ${skipped} skipped`);
+    // Each failed test with the start of its message: a long stack trace can push the message out of the tail.
     const failedNames = r.testResults.flatMap((file) =>
-      file.assertionResults.filter((t) => t.status === 'failed').map((t) => `${relative(dir, file.name)} > ${t.fullName}`),
+      file.assertionResults.filter((t) => t.status === 'failed').map((t) => {
+        const message = (t.failureMessages ?? []).join('\n').split('\n').filter((l) => l.trim() && !/^\s+at |^\s*❯ /.test(l)).slice(0, 4);
+        return [`${relative(dir, file.name)} > ${t.fullName} (${Math.round(t.duration ?? 0)} ms)`, ...message.map((l) => `    ${l.trim()}`)].join('\n');
+      }),
     );
     if (failedNames.length) process.stderr.write(`\n--- failed tests ---\n${failedNames.join('\n')}\n`);
     if (!tests.ok) fail('tests', tests.out);

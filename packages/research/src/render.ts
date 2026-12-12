@@ -1,6 +1,45 @@
 import type { AsOf, DateRange, NamedStudy, PipelineResult, Report, SearchRecord, Source, SourceFamily, WrittenSentence } from '@research-service/shared';
 import { checkSentences, citedIds, reliableDate, sourceYears, stripCitations, trialFlags, type CheckResult } from './check.ts';
 import { FAMILY_SEARCH } from './families.ts';
+import { TABLE_COLUMNS, type TableColumn } from './write-prompts.ts';
+
+export interface TableCell {
+  text: string;
+  passageIds: string[];
+  /** Filled by code from the registry record, not written by the model. */
+  byCode?: boolean;
+}
+
+/** One row of the key-studies table. */
+export interface TableRow {
+  study: string;
+  /** The trial this row is, when code can tell (its registry record, a linked paper, or its acronym). */
+  nctId?: string;
+  /** The row's own sources: the trial's registry record and papers linked to it. Empty when code cannot tell. */
+  ownSourceIds: string[];
+  cells: Record<TableColumn, TableCell>;
+}
+
+export const COLUMN_LABELS: Readonly<Record<TableColumn, string>> = {
+  designPopulation: 'Design and population',
+  intervention: 'Intervention or comparison',
+  primary: 'Primary result',
+  secondary: 'Key secondary result',
+};
+
+/**
+ * The labels when no row is a trial code can tell (no registry record, linked paper or acronym): experiments,
+ * benchmarks and cohorts are not described in a trial's words. The writer's four fields are the same.
+ */
+export const STUDY_COLUMN_LABELS: Readonly<Record<TableColumn, string>> = {
+  designPopulation: 'Setup or sample',
+  intervention: 'What was compared',
+  primary: 'Main result',
+  secondary: 'Other result',
+};
+
+/** Shown under the table when a result cell is marked. */
+export const SECOND_HAND_NOTE = '† The cited source is not this trial\'s registry record and does not state its registration number, so it may not be the trial\'s own paper.';
 
 export interface RenderInput {
   sentences: WrittenSentence[];
@@ -17,6 +56,13 @@ export interface RenderInput {
   searchedAt?: string;
   /** The user's date range, if set. */
   dateRange?: DateRange;
+  /** The key-studies table, rendered at section tableSection in place of that section's sentences. */
+  table?: TableRow[];
+  tableSection?: number;
+  /** Paragraph subheadings, keyed "section.paragraph". */
+  subheadings?: Record<string, string>;
+  /** Render the first paragraph in bold: it is the report's headline. */
+  boldFirst?: boolean;
   /** The studies the system set out to find (research's statuses); a found one the report cites becomes found_cited. */
   namedStudies?: NamedStudy[];
 }
@@ -30,6 +76,7 @@ export function markCited(studies: NamedStudy[], sentences: WrittenSentence[], s
     (n.status === 'found_not_cited' || n.status === 'found_cited') ? { ...n, status: n.sourceIds.some((id) => cited.has(id)) ? 'found_cited' : 'found_not_cited' } : n,
   );
 }
+
 const PREPRINT_SERVER: Readonly<Record<string, string>> = {
   'valyu/valyu-arxiv': 'arXiv',
   'valyu/valyu-biorxiv': 'bioRxiv',
@@ -65,6 +112,30 @@ export function cleanTitle(title: string): string {
 /** Link text with Markdown's brackets escaped. */
 function linkText(text: string): string {
   return text.replace(/([[\]\\])/g, '\\$1').replace(/\s+/g, ' ').trim();
+}
+
+const ENTITIES: Record<string, string> = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ' };
+
+/**
+ * A source's title as the Sources list shows it: cleaned as the page cleans it, HTML entities decoded ("&quot;"), and
+ * no leading punctuation (": Phonon bands"), and a phrase repeated as the whole title shown once. Display only: the
+ * writer's evidence is not changed.
+ */
+export function sourcesTitle(title: string): string {
+  return cleanTitle(title)
+    .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) =>
+      e[0] === '#' ? String.fromCodePoint(e[1]!.toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : Number(e.slice(1))) : (ENTITIES[e.toLowerCase()] ?? m))
+    .replace(/^[\s:;,.|\u2013\u2014-]+/, '')
+    .replace(/[.\s]+$/, '')
+    // A record whose title is one phrase said two or more times over shows it once.
+    .replace(/^(.{12,}?)(?:\s+\1)+$/s, '$1');
+}
+
+/** Sources that are the same paper: the same DOI, else the same PubMed id, else the same shown title and year. */
+function samePaperKey(s: Source): string {
+  if (s.doi) return `doi:${s.doi.toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//, '')}`;
+  if (s.card.kind === 'paper' && s.card.pmid) return `pmid:${s.card.pmid}`;
+  return `title:${sourcesTitle(s.title).toLowerCase()}|${year(s) ?? ''}`;
 }
 
 /** Where a source comes from, in words: "PubMed", "medRxiv preprint", "ClinicalTrials.gov NCT03574597", a domain. */
@@ -119,8 +190,10 @@ const FAMILY_WORDS: Readonly<Record<SourceFamily, string>> = {
   compounds: 'ChEMBL and PubChem',
 };
 
+/** "A, B and C". An item that is itself a pair ("ChEMBL and PubChem") joins the list as two, so "and" comes once. */
 function listWords(items: string[]): string {
-  return items.length <= 1 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
+  const all = items.flatMap((i) => i.split(' and '));
+  return all.length <= 1 ? (all[0] ?? '') : `${all.slice(0, -1).join(', ')} and ${all.at(-1)}`;
 }
 
 /** The newest trusted date among these sources (YYYY, YYYY-MM or YYYY-MM-DD), leaving out registry records (their date is the registration). */
@@ -134,7 +207,7 @@ function newestDate(sources: Source[]): string | undefined {
   return newest;
 }
 
-/** What was searched and how recent the evidence is, as data (contract item 20c). */
+/** What was searched and how recent the evidence is, as data */
 export function buildAsOf(input: Pick<RenderInput, 'searches' | 'searchedAt' | 'dateRange' | 'sources'>): AsOf | undefined {
   const searches = input.searches ?? [];
   if (!searches.length || !input.searchedAt) return undefined;
@@ -175,32 +248,38 @@ export function asOfLine(asOf: AsOf | undefined, searches: Pick<SearchRecord, 'f
 }
 
 /** The passage of a registry record that holds its header (status, enrolment), else its first. */
-function headerPassage(s: Source) {
+export function headerPassage(s: Source) {
   return s.passages.find((p) => /Registry ID:|Status:/.test(p.text)) ?? s.passages[0];
 }
 
 /** 'PHASE2, PHASE3' or 'PHASE2|PHASE3' → 'phase 2/3'; 'NA' → undefined. */
-function phaseWords(phase?: string): string | undefined {
+export function phaseWords(phase?: string): string | undefined {
   const n = phase?.match(/\d/g);
   return n?.length ? `phase ${[...new Set(n)].join('/')}` : phase && /EARLY/i.test(phase) ? 'early phase 1' : undefined;
 }
 
-/**
- * The registry records held that have no results posted, one line each, built from the record's own fields and
- * citing it: "DAPA-VO2 (NCT04197635): phase 4, completed, 74 enrolled; no results posted [P75](url)."
- */
-/** Studies the task searched for by name that no search returned (item 20b status not_found), one line each. */
+/** Names reach us clipped at this many characters, so a name this long may have been cut mid-word. */
+const NAME_CLIP = 80;
 
+/** A study's name for the reader: one that may have been clipped ends at its last whole word, with an ellipsis. */
+export function shownName(name: string): string {
+  const t = name.trim();
+  if (t.length < NAME_CLIP) return t;
+  const cut = t.slice(0, NAME_CLIP).replace(/\s+\S*$/, '').replace(/[\s,;:.(–-]+$/, '');
+  return `${cut || t.slice(0, NAME_CLIP)}…`;
+}
+
+/** Studies the task searched for by name that no search returned (status not_found), one line each. */
 function missingStudyLines(studies: NamedStudy[]): string[] {
   return studies
     .filter((n) => n.status === 'not_found')
     .map((n) => {
       const searches = n.searchIds.length === 1 ? '1 search' : `${n.searchIds.length} searches`;
-      return `- ${n.name}${n.title ? ` ("${n.title}")` : ''}: not returned by ${searches}.`;
+      return `- ${shownName(n.name)}${n.title ? ` ("${n.title}")` : ''}: not returned by ${searches}.`;
     });
 }
 
-/** The section that lists gaps, not claims: the web app skips it when counting citations (contract item 20b). */
+/** The section that lists gaps, not claims: the web app skips it when counting citations */
 export const GAPS_HEADING = 'Gaps in the evidence';
 
 const MONTH_MS = 30.44 * 24 * 3600 * 1000;
@@ -210,8 +289,9 @@ const MONTH_MS = 30.44 * 24 * 3600 * 1000;
  * completion date and the search; `others` counts every other held registry record with no results (not completed,
  * observational, or its type not stated), given as one line.
  */
-function noResultsLines(held: Source[], searchedAt?: string): { lines: string[]; others: number } {
+function noResultsLines(held: Source[], searchedAt?: string, cited: ReadonlySet<string> = new Set()): { lines: string[]; published: string[]; others: number } {
   const rows: { n: number; line: string }[] = [];
+  const publishedRows: { n: number; line: string }[] = [];
   let others = 0;
   const now = Date.parse(searchedAt ?? '');
   for (const s of held) {
@@ -234,11 +314,58 @@ function noResultsLines(held: Source[], searchedAt?: string): { lines: string[];
       phaseWords(c.phase),
       c.enrollmentCount !== undefined ? `${c.enrollmentCount.toLocaleString('en-GB')} ${c.enrollmentType === 'estimated' ? 'planned' : 'enrolled'}` : undefined,
       `completed ${monthYear(done!)}`,
-      months >= 1 ? `no results posted ${months} ${months === 1 ? 'month' : 'months'} later` : 'no results posted yet',
     ].filter(Boolean);
-    rows.push({ n: c.enrollmentCount ?? 0, line: `- ${linkText(name)} (${c.nctId}): ${facts.join(', ')} [${p.id}](${markdownUrl(s.url)}).` });
+    // A paper that states this trial's registration number is held: its results are published, just not posted to the
+    // registry. Said by code, so the gaps section never contradicts a report that cites that paper.
+    const papers = held.filter((x) => x.tier === 'trial_linked_paper' && x.trialNctId === c.nctId);
+    const citedIds = papers.flatMap((x) => x.passages.filter((q) => cited.has(q.id)).map((q) => q.id));
+    const link = `[${p.id}](${markdownUrl(s.url)})`;
+    if (papers.length) {
+      const said = citedIds.length ? `results published (cited as ${citedIds.join(', ')}), not posted to the registry` : 'a linked paper is held but not cited; no results posted to the registry';
+      publishedRows.push({ n: c.enrollmentCount ?? 0, line: `- ${linkText(name)} (${c.nctId}): ${[...facts, said].join(', ')} ${link}.` });
+      continue;
+    }
+    facts.push(months >= 1 ? `no results posted ${months} ${months === 1 ? 'month' : 'months'} later` : 'no results posted yet');
+    rows.push({ n: c.enrollmentCount ?? 0, line: `- ${linkText(name)} (${c.nctId}): ${facts.join(', ')} ${link}.` });
   }
-  return { lines: rows.sort((a, b) => b.n - a.n).map((r) => r.line), others };
+  const order = (r: { n: number; line: string }[]) => r.sort((a, b) => b.n - a.n).map((x) => x.line);
+  return { lines: order(rows), published: order(publishedRows), others };
+}
+
+/** Text safe inside a table cell: pipes escaped, line breaks flattened. */
+function cellText(text: string): string {
+  return text.replace(/\s+/g, ' ').replace(/\|/g, '\\|').trim();
+}
+
+/**
+ * The key-studies table: a GFM table when there are two rows or more, else the one row as a short list. A result
+ * cell whose citations all come from outside the row's own sources (when code knows them) is marked †.
+ */
+function renderTable(rows: TableRow[], cite: (ids: string[]) => string, sourceIdOf: (passageId: string) => string | undefined): string[] {
+  const filled = rows.filter((r) => TABLE_COLUMNS.some((c) => r.cells[c].text.trim()));
+  if (!filled.length) return [];
+  let marked = false;
+  const labels = filled.some((r) => r.nctId || r.ownSourceIds.length) ? COLUMN_LABELS : STUDY_COLUMN_LABELS;
+  const cell = (r: TableRow, c: TableColumn): string => {
+    const x = r.cells[c];
+    const text = cellText(stripCitations(x.text).replace(/[.\s]+$/, ''));
+    if (!text) return 'not reported in the sources';
+    const secondHand =
+      (c === 'primary' || c === 'secondary') && r.ownSourceIds.length > 0 && !x.passageIds.some((id) => r.ownSourceIds.includes(sourceIdOf(id) ?? ''));
+    if (secondHand) marked = true;
+    return `${text}${secondHand ? ' †' : ''} ${cite(x.passageIds)}`.trim();
+  };
+  const out: string[] = [];
+  if (filled.length === 1) {
+    const r = filled[0]!;
+    out.push(TABLE_COLUMNS.map((c) => `- ${labels[c]} (${cellText(r.study)}): ${cell(r, c)}`).join('\n'));
+  } else {
+    const lines = [`| Study | ${TABLE_COLUMNS.map((c) => labels[c]).join(' | ')} |`, `|${' --- |'.repeat(TABLE_COLUMNS.length + 1)}`];
+    for (const r of filled) lines.push(`| ${cellText(r.study)} | ${TABLE_COLUMNS.map((c) => cell(r, c)).join(' | ')} |`);
+    out.push(lines.join('\n'));
+  }
+  if (marked) out.push(SECOND_HAND_NOTE);
+  return out;
 }
 
 /** Put the citation before the sentence's closing punctuation: "… 0.90) [P30](url)." */
@@ -254,6 +381,31 @@ function withCitation(text: string, citation: string): string {
  * trials held with no results posted, and named studies no search returned, each under its own subheading); then a numbered "## Sources" list of the sources cited, in the order first
  * cited. Citations to passages we do not hold are left out here; checkSentences reports them.
  */
+/**
+ * A trial record's name, by the web app's rule (trialName in apps/web/lib/evidence-table.ts), so the report and the page
+ * name a trial alike: the record's acronym (not N/A, None or null), else the title's part before ":" when it is at most
+ * 40 characters and not the whole title.
+ */
+export function trialRecordName(source: Source): string | undefined {
+  if (source.card.kind !== 'trial') return undefined;
+  const acronym = source.card.acronym?.trim();
+  if (acronym && !/^(N\/A|None|null)$/i.test(acronym)) return acronym;
+  const title = cleanTitle(source.title);
+  const prefix = title.split(':')[0]?.trim();
+  return prefix && prefix.length <= 40 && prefix !== title ? prefix : undefined;
+}
+
+/**
+ * The end of a Sources line for a paper linked to a trial ("Linked to TRIUMPH-1, NCT05929066.") or a web page that
+ * reports one ("Reports TRIUMPH-1, NCT05929066."), named from the task's own trial record, as the page's card does.
+ */
+function trialLink(source: Source, names: Map<string, string>): string {
+  const nct = source.trialNctId;
+  if (!nct || (source.tier !== 'trial_linked_paper' && source.tier !== 'web')) return '';
+  const name = names.get(nct);
+  return ` ${source.tier === 'web' ? 'Reports' : 'Linked to'} ${name ? `${name}, ` : ''}${nct}.`;
+}
+
 export function renderMarkdown(input: RenderInput): string {
   const { sentences, headings, sources } = input;
   const sourceOf = new Map<string, Source>();
@@ -263,47 +415,62 @@ export function renderMarkdown(input: RenderInput): string {
   const citedSources: Source[] = [];
   /** The passage ids the body cites from each source, so a reader of the plain Markdown can map [P83] to its line. */
   const citedAs = new Map<Source, Set<string>>();
-  let section: number | undefined;
-  let paragraph: number | undefined;
-  let current: string[] = [];
-  const flush = () => {
-    if (current.length) blocks.push(current.join(' '));
-    current = [];
-  };
-
-  for (const s of sentences) {
-    if (s.section !== section) {
-      flush();
-      section = s.section;
-      paragraph = undefined;
-      const heading = headings[s.section]?.trim();
-      if (heading) blocks.push(`## ${heading.replace(/^#+\s*/, '')}`);
-    }
-    if (s.paragraph !== paragraph) {
-      flush();
-      paragraph = s.paragraph;
-    }
+  /** The citation links for these ids, noting each source as cited. */
+  const cite = (ids: string[]): string => {
     const links: string[] = [];
-    for (const id of citedIds(s)) {
+    for (const id of ids) {
       const src = sourceOf.get(id);
       if (!src) continue;
       links.push(`[${id}](${markdownUrl(src.url)})`);
       if (!citedSources.includes(src)) citedSources.push(src);
-      citedAs.set(src, (citedAs.get(src) ?? new Set<string>()).add(id));
+      const used = citedAs.get(src) ?? new Set<string>();
+      citedAs.set(src, used.add(id));
     }
-    const text = stripCitations(s.text);
-    if (text) current.push(withCitation(text, links.join(', ')));
+    return links.join(', ');
+  };
+
+  // Sections in heading order; sentences keep their order within a section.
+  const sectionIds = [...new Set(sentences.map((s) => s.section))];
+  if (input.table && input.tableSection !== undefined && !sectionIds.includes(input.tableSection)) sectionIds.push(input.tableSection);
+  sectionIds.sort((a, b) => a - b);
+  let first = true;
+  for (const section of sectionIds) {
+    const heading = headings[section]?.trim();
+    if (section === input.tableSection && input.table) {
+      const table = renderTable(input.table, cite, (id) => sourceOf.get(id)?.id);
+      if (table.length && heading) blocks.push(`## ${heading.replace(/^#+\s*/, '')}`);
+      blocks.push(...table);
+      continue;
+    }
+    const inSection = sentences.filter((s) => s.section === section);
+    if (!inSection.length) continue;
+    if (heading) blocks.push(`## ${heading.replace(/^#+\s*/, '')}`);
+    for (const paragraph of [...new Set(inSection.map((s) => s.paragraph))]) {
+      const sub = input.subheadings?.[`${section}.${paragraph}`]?.trim();
+      if (sub) blocks.push(`### ${sub.replace(/^#+\s*/, '')}`);
+      const text = inSection
+        .filter((s) => s.paragraph === paragraph)
+        .map((s) => {
+          const t = stripCitations(s.text);
+          return t ? withCitation(t, cite(citedIds(s))) : '';
+        })
+        .filter(Boolean)
+        .join(' ');
+      if (!text) continue;
+      blocks.push(first && input.boldFirst ? `**${text}**` : text);
+      first = false;
+    }
   }
-  flush();
 
   const asOf = asOfLine(buildAsOf(input), input.searches ?? [], citedSources);
   if (asOf) blocks.push(asOf);
 
   // Two kinds, never mixed, each under its own code-written label: trials we found that finished without posting
   // results, and studies we searched for by name that no search returned.
-  const noResults = noResultsLines(sources, input.searchedAt);
+  const citedPassages = new Set([...citedAs.values()].flatMap((ids) => [...ids]));
+  const noResults = noResultsLines(sources, input.searchedAt, citedPassages);
   const missing = missingStudyLines(input.namedStudies ?? []);
-  if (noResults.lines.length || missing.length) {
+  if (noResults.lines.length || noResults.published.length || missing.length) {
     blocks.push(`## ${GAPS_HEADING}`);
     if (noResults.lines.length) {
       const rest = noResults.others
@@ -311,17 +478,30 @@ export function renderMarkdown(input: RenderInput): string {
         : '';
       blocks.push(`### Completed trials with no results posted\n\n${noResults.lines.join('\n')}${rest}`);
     }
+    if (noResults.published.length) blocks.push(`### Completed trials with a paper but no results posted to the registry\n\n${noResults.published.join('\n')}`);
     if (missing.length) blocks.push(`### Named studies searched for and not found\n\n${missing.join('\n')}`);
   }
 
   if (citedSources.length) {
+    const trialNames = new Map<string, string>();
+    for (const s of sources) {
+      const name = trialRecordName(s);
+      if (name && s.card.kind === 'trial' && s.card.nctId && !trialNames.has(s.card.nctId)) trialNames.set(s.card.nctId, name);
+    }
     blocks.push('## Sources');
+    // The same paper held twice (two searches, two records) is one line with all its passages.
+    const lines = new Map<string, { s: Source; ids: Set<string> }>();
+    for (const s of citedSources) {
+      const line = lines.get(samePaperKey(s)) ?? { s, ids: new Set<string>() };
+      for (const id of citedAs.get(s) ?? []) line.ids.add(id);
+      lines.set(samePaperKey(s), line);
+    }
     blocks.push(
-      citedSources
-        .map((s, i) => {
+      [...lines.values()]
+        .map(({ s, ids: held }, i) => {
           const details = [venue(s), year(s)].filter(Boolean).join(', ');
-          const ids = [...(citedAs.get(s) ?? [])].sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
-          return `${i + 1}. [${linkText(cleanTitle(s.title).replace(/[.\s]+$/, ''))}](${markdownUrl(s.url)}). ${details}. Cited as ${ids.join(', ')}.`;
+          const ids = [...held].sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
+          return `${i + 1}. [${linkText(sourcesTitle(s.title))}](${markdownUrl(s.url)}). ${details}. Cited as ${ids.join(', ')}.${trialLink(s, trialNames)}`;
         })
         .join('\n'),
     );
@@ -330,12 +510,28 @@ export function renderMarkdown(input: RenderInput): string {
 }
 
 /** The checks and the rendered Markdown together, in the shape stored on the task. */
-export function buildReport(input: RenderInput): { report: Report; check: CheckResult } {
-  const passages = input.sources.flatMap((s) => s.passages);
-  const check = checkSentences(input.sentences, passages, sourceYears(input.sources), {
+/** Each table cell sentence's leading label: its row's study name, as layOut writes it ("Study, Label: text"). */
+export function cellLabels(sentences: WrittenSentence[], table: TableRow[] | undefined, tableSection: number | undefined): Map<number, string> {
+  const labels = new Map<number, string>();
+  if (!table || tableSection === undefined) return labels;
+  sentences.forEach((s, i) => {
+    const row = s.section === tableSection ? table[s.paragraph] : undefined;
+    if (row) labels.set(i, `${row.study}, `);
+  });
+  return labels;
+}
+
+/** The code checks on a report's sentences and cells, as buildReport and the writer's re-ask both run them. */
+export function checkReport(input: Pick<RenderInput, 'sentences' | 'sources' | 'question' | 'table' | 'tableSection'>): CheckResult {
+  return checkSentences(input.sentences, input.sources.flatMap((s) => s.passages), sourceYears(input.sources), {
     ...(input.question ? { question: input.question } : {}),
     titles: new Map(input.sources.map((s) => [s.id, s.title])),
+    labels: cellLabels(input.sentences, input.table, input.tableSection),
   });
+}
+
+export function buildReport(input: RenderInput): { report: Report; check: CheckResult } {
+  const check = checkReport(input);
   const report: Report = {
     markdown: renderMarkdown(input),
     citationCheck: check.citationCheck,
@@ -350,7 +546,7 @@ export function buildReport(input: RenderInput): { report: Report; check: CheckR
   return { report, check };
 }
 
-/** What the code-written "nothing found" report needs (contract item 22). */
+/** What the code-written "nothing found" report needs. */
 export interface NoEvidenceInput {
   question: string;
   /** Every search made; resultCount is what Valyu returned before selection. */
@@ -367,7 +563,7 @@ export interface NoEvidenceInput {
 const orWords = (items: string[]) => (items.length <= 1 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} or ${items.at(-1)}`);
 
 /**
- * Item 22: the report of a task whose searches all ran and kept nothing, written by code with no model call. It says
+ * The report of a task whose searches all ran and kept nothing, written by code with no model call. It says
  * which case it was, with the real counts (every search empty; or results that never name the question's subject),
  * that finding nothing is not the answer "no", what to try, the as-of line, and the named studies not found.
  */

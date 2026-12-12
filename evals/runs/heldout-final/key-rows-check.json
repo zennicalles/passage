@@ -1,0 +1,211 @@
+{
+ "what": "Hand read of every held-out key-studies row whose Primary result cell the code rule counted as secondary (33 of 62), by the cited source against the row, then for each row citing a secondary source, the passages of its own sources that reached the writer. Done by the evaluation, which alone sees held-out outputs. Corrected 13 Dec: two rows first marked as own source held had none (the rule had taken a review naming them as their own).",
+ "verdicts": {
+  "own_misread": "the cell cites the row's own paper or record, which the rule missed (a descriptive row name, or a title without the acronym)",
+  "secondary_result_offered": "(a) the cell cites a review, editorial or news item although a passage of the row's own paper or record that reached the writer states the result (its figures or its plain finding)",
+  "secondary_result_cut": "(b) the row's own paper or record was held and holds the result, but the passage holding it was cut by the writer's input limit; the passages that reached the writer do not state it",
+  "secondary_result_not_held": "(b) the row's own paper or record was held, but none of its held passages states the result (introduction and methods only, or a registry record without results)",
+  "secondary_gap": "(c) the cell cites a secondary source and the evidence holds no primary report or registry record of the row's own (a review naming the trial in its title is not the trial's own source)"
+ },
+ "rows": [
+  [
+   "q02",
+   "ARIA analysis of TRAILBLAZER-ALZ and ALZ 2",
+   "own_misread",
+   "cites that secondary analysis's own paper"
+  ],
+  [
+   "q03",
+   "SURMOUNT-5",
+   "own_misread",
+   "cites the NEJM primary paper (tirzepatide vs semaglutide, NCT05822830), plus a meta-analysis"
+  ],
+  [
+   "q05",
+   "CLEAR Outcomes prespecified total-events analysis",
+   "own_misread",
+   "cites that prespecified analysis's paper"
+  ],
+  [
+   "q06",
+   "ATTR-ACT long-term extension (interim analysis)",
+   "own_misread",
+   "cites the long-term survival paper of the extension"
+  ],
+  [
+   "q06",
+   "THAOS matched cohort",
+   "own_misread",
+   "cites the matched-cohort paper"
+  ],
+  [
+   "q06",
+   "THAOS survival analysis",
+   "own_misread",
+   "cites the THAOS survival paper"
+  ],
+  [
+   "q06",
+   "THAOS mixed-phenotype analysis",
+   "own_misread",
+   "cites the THAOS mixed-phenotype paper"
+  ],
+  [
+   "q06",
+   "ATTR-ACT dose analysis with extension",
+   "own_misread",
+   "cites the dose-analysis paper"
+  ],
+  [
+   "q13",
+   "Pooled EPIC-HR and EPIC-SR analysis",
+   "own_misread",
+   "cites the pooled-analysis paper"
+  ],
+  [
+   "q13",
+   "US health system population-based cohort",
+   "own_misread",
+   "cites the cohort's paper"
+  ],
+  [
+   "q13",
+   "Taiwan nationwide cohort",
+   "own_misread",
+   "cites the cohort's paper"
+  ],
+  [
+   "q13",
+   "US Veterans target trial emulation",
+   "own_misread",
+   "cites the emulation's paper"
+  ],
+  [
+   "q22",
+   "Wu 2026",
+   "own_misread",
+   "cites the study's paper"
+  ],
+  [
+   "q22",
+   "Lei 2020",
+   "own_misread",
+   "cites the study's paper"
+  ],
+  [
+   "q22",
+   "Netherlands bivalent linkage study, 2025",
+   "own_misread",
+   "cites the study's paper"
+  ],
+  [
+   "q22",
+   "Bavarian retrospective cohort, 2026",
+   "own_misread",
+   "cites the study's paper"
+  ],
+  [
+   "q22",
+   "Israel retrospective cohort, 2026",
+   "own_misread",
+   "cites the study's paper"
+  ],
+  [
+   "q24",
+   "MAPP2",
+   "secondary_result_not_held",
+   "cites a news brief; the trial paper's passages are introduction and methods, the registry record's are design"
+  ],
+  [
+   "q24",
+   "Pooled analysis of six phase 2 trials",
+   "own_misread",
+   "cites the pooled-analysis paper"
+  ],
+  [
+   "q24",
+   "2013 active-placebo pilot",
+   "own_misread",
+   "cites the pilot's paper"
+  ],
+  [
+   "q24",
+   "2011 randomised pilot",
+   "own_misread",
+   "cites the pilot's paper"
+  ],
+  [
+   "q28",
+   "CLEAR SYNERGY (OASIS 9)",
+   "secondary_result_cut",
+   "cites a news site; the NEJM paper was held, but its passages that reached the writer are the author list; the results passage was cut"
+  ],
+  [
+   "q28",
+   "COLCOT",
+   "secondary_gap",
+   "cites a review; no primary report or record of COLCOT in the evidence (corrected: the comparative review naming it was first taken as its own)"
+  ],
+  [
+   "q28",
+   "LoDoCo2",
+   "secondary_gap",
+   "cites a commentary; no primary report or record of LoDoCo2 in the evidence, only secondary analyses and summaries (corrected as COLCOT)"
+  ],
+  [
+   "q28",
+   "COPS",
+   "secondary_result_cut",
+   "cites a review; the trial paper's page was held, but its passages that reached the writer are the author list; the results passage was cut"
+  ],
+  [
+   "q28",
+   "Retrospective health-system cohort of AMI patients",
+   "own_misread",
+   "cites the cohort's paper"
+  ],
+  [
+   "q29",
+   "LoDoCo2",
+   "own_misread",
+   "cites the NEJM primary paper, whose title has no acronym"
+  ],
+  [
+   "q29",
+   "CLEAR SYNERGY",
+   "secondary_result_not_held",
+   "cites an editorial; the only own source is the registry record, without results"
+  ],
+  [
+   "q29",
+   "LoDoCo",
+   "own_misread",
+   "cites the 2013 primary paper, whose title has no acronym"
+  ],
+  [
+   "q30",
+   "ASPREE extended follow-up",
+   "own_misread",
+   "cites the extended follow-up paper"
+  ],
+  [
+   "q30",
+   "ASPREE",
+   "secondary_result_offered",
+   "cites a review for the figures; the trial-linked NEJM paper that reached the writer states the plain finding (no benefit for disability-free survival), not the figures"
+  ],
+  [
+   "q36",
+   "HYVCTTSSS",
+   "own_misread",
+   "cites the trial's paper (registry-linked, row has no registry link)"
+  ],
+  [
+   "q36",
+   "LOVIT",
+   "secondary_result_not_held",
+   "cites an editorial; the only own source is the registry record, without results"
+  ]
+ ],
+ "how": "Which passages reached the writer: each saved ledger replayed with a stub writer that keeps the prompt (src/run/writer-prompt.ts, no model call). Every citation the model wrote in these reports lies within that prompt; the only ones outside are Arms cells, which code fills from the registry record."
+}

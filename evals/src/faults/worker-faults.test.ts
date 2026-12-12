@@ -98,8 +98,13 @@ describe.skipIf(!emulator)('fault rows that need the worker, on research\'s real
 
   it(title(4), async () => {
     const { store, deps, fake, taskId, shutdown } = await setup();
-    fake.setFaults(({ index }) => (index === 0 ? { hang: true } : undefined));
-    setTimeout(() => shutdown.abort(), 200);
+    // The shutdown arrives while the first search hangs: sent when that search reaches the fake, not after a fixed
+    // delay, so the row does not depend on how fast planning runs.
+    fake.setFaults(({ index }) => {
+      if (index !== 0) return undefined;
+      shutdown.abort();
+      return { hang: true };
+    });
     const first = await runTask(deps, taskId);
     assertFired(4, first.outcome === 'shutting_down' ? 1 : 0, 'the worker did not see the shutdown');
     expect(first.status).toBe(503);

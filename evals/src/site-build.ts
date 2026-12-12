@@ -14,6 +14,16 @@ const json = <T>(p: string) => JSON.parse(readFileSync(root(p), 'utf8')) as T;
 const jsonl = <T>(p: string) => readFileSync(root(p), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as T);
 
 export const SITE_FILE = 'site/evals.json';
+/** The evaluation's own spend as published: a dated snapshot of the spend logs, written only by --snapshot-spend, so a
+ *  paid run does not change the page (or fail its test) until the figures are deliberately republished. */
+export const SPEND_SNAPSHOT = 'claims/spend-snapshot.json';
+export type SpendSnapshot = { asOf: string; valyuUsd: number; modelUsd: number; entries: number };
+
+/** The spend logs' totals now. */
+export function spendNow(): SpendSnapshot {
+  const m = jsonl<{ costUsd: number }>('runs/spend.jsonl'), v = jsonl<{ costUsd: number }>('runs/valyu-spend.jsonl');
+  return { asOf: new Date().toISOString().slice(0, 10), modelUsd: round(m.reduce((n, e) => n + e.costUsd, 0), 4), valyuUsd: round(v.reduce((n, e) => n + e.costUsd, 0), 4), entries: m.length + v.length };
+}
 /** The one switch for the page's raw-file downloads: null while the repository is private; set it to the public
  *  address of evals/runs (e.g. the repository's tree URL) and rebuild to turn the downloads on. */
 export const RUNS_URL: string | null = null;
@@ -74,8 +84,7 @@ export function buildSite(): EvalsSite {
     doesNotShow: 'Report quality: these rows stop at retrieval. The fixed pipeline ships because each step is a saved, resumable unit, and because on a tuning question with an invented drug the loop wrote a report about another drug.',
   };
 
-  const spentModel = jsonl<{ costUsd: number }>('runs/spend.jsonl').reduce((n, e) => n + e.costUsd, 0);
-  const spentValyu = jsonl<{ costUsd: number }>('runs/valyu-spend.jsonl').reduce((n, e) => n + e.costUsd, 0);
+  const spend = json<SpendSnapshot>(SPEND_SNAPSHOT);
   const heldClaim = json<{ claims: { id: string; limit: string }[] }>('claims/numbers.json').claims;
   const limitOf = (id: string) => heldClaim.find((c) => c.id === id)!.limit;
 
@@ -89,7 +98,7 @@ export function buildSite(): EvalsSite {
     harness,
     outside,
     expertReview: null,
-    cost: { runValyuUsd: round(spentValyu, 2), runModelUsd: round(spentModel, 2), perTaskMeanUsd: round(dep.completedCostUsd.mean), perTaskMaxUsd: round(dep.completedCostUsd.max) },
+    cost: { runValyuUsd: round(spend.valyuUsd, 2), runModelUsd: round(spend.modelUsd, 2), spentAsOf: spend.asOf, perTaskMeanUsd: round(dep.completedCostUsd.mean), perTaskMaxUsd: round(dep.completedCostUsd.max) },
     limits: [limitOf('heldout-retrieval'), limitOf('deepresearch-heldout'), limitOf('deployed-run')],
     provisional: {
       retrieval: `Named-study search found ${onFound.join(', ')} of ${on.total} in its ${onFound.length} repeats; every other arm ran once.`,
@@ -101,6 +110,8 @@ export function buildSite(): EvalsSite {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  // node --conditions=source src/site-build.ts --snapshot-spend   (when publishing figures: dates the spend, then builds)
+  if (process.argv.includes('--snapshot-spend')) { const s = spendNow(); writeFileSync(root(SPEND_SNAPSHOT), JSON.stringify(s, null, 1) + '\n'); console.log(`spend as of ${s.asOf}: model $${s.modelUsd.toFixed(2)}, Valyu $${s.valyuUsd.toFixed(2)}`); }
   writeFileSync(root(SITE_FILE), JSON.stringify(buildSite(), null, 1) + '\n');
   console.log(`${SITE_FILE} built from the runs`);
 }

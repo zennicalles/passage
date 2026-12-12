@@ -9,7 +9,7 @@ import type { TaskView } from '@/lib/contract';
 import { indexPassages } from '@/lib/evidence';
 import { describeRange } from '@/lib/date-range';
 import { duration } from '@/lib/example-state';
-import { citedKinds, citedSourceCount, evidenceRows, shortDate, splitSources } from '@/lib/evidence-table';
+import { citedKinds, citedSourceCount, evidenceRows, shortDate, splitSources, trialNamesByNct } from '@/lib/evidence-table';
 import { formatUsd } from '@/lib/labels';
 import { citedSentenceRange, markCited } from '@/lib/sentence';
 import { usePolledTask } from '@/lib/use-polled-task';
@@ -72,6 +72,7 @@ export function TaskLive({ initial }: { initial: TaskView }) {
   const [open, setOpen] = useState<Open | undefined>(firstCited ? { id: firstCited, byReader: false } : undefined);
   const openedFrom = useRef<HTMLElement | null>(null);
   const index = useMemo(() => indexPassages(task.sources ?? []), [task.sources]);
+  const trialNames = useMemo(() => trialNamesByNct(task.sources ?? []), [task.sources]);
   const running = task.status === 'queued' || task.status === 'running';
 
   // When a running task completes on screen, open its first citation too.
@@ -163,6 +164,7 @@ export function TaskLive({ initial }: { initial: TaskView }) {
       hit={index.get(open.id)}
       citedCount={citedCount}
       asOf={new Date(task.finishedAt ?? task.createdAt)}
+      trialNames={trialNames}
       takeFocus={open.byReader && wide}
       onClose={close}
       onJumpToNextCitation={jumpToNextCitation}
@@ -217,7 +219,7 @@ export function TaskLive({ initial }: { initial: TaskView }) {
       {task.status === 'failed' && <FailedPanel task={task} />}
 
       {task.status === 'completed' && task.report && task.outcome === 'no_evidence' && (
-        // Item 22: nothing found is a result. Code wrote the report; there are no sources, so no table and no panel.
+        // Nothing found is a result, not a failure. Code wrote the report; there are no sources, so no table and no panel.
         <div data-nothing-found className="max-w-[44rem] space-y-8">
           <Report markdown={task.report.markdown} onCitation={openPassage} />
           <NotFoundList task={task} />

@@ -29,7 +29,7 @@ const FAIL_AT: Record<Exclude<Simulated, 'worker_crash' | 'no_sources'>, number>
   provider_error: 4,
   timeout: 6,
 };
-// Item 22: simulate 'no_sources' ends completed/no_evidence with no paid call and no search, shortly after planning.
+// Simulating 'no_sources' ends completed/no_evidence with no paid call and no search, shortly after planning.
 const SIMULATED_NOTHING_AT = 2;
 
 /** The code-written report of a task that found nothing, as the writer's noEvidenceReport words it. */

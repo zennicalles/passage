@@ -8,7 +8,7 @@ import { meterScope } from './metering.ts';
 import { anthropicSchemaProblems, createAnthropicClient, haikuCostUsd, haikuInputTokensBound, haikuWorstCaseUsd, HAIKU_CHARS_PER_TOKEN } from './anthropic-client.ts';
 import type { Clock } from './pacer.ts';
 
-type Reply = { status: number; body: unknown; headers?: Record<string, string> } | 'hang';
+type Reply = { status: number; body: unknown; headers?: Record<string, string> } | 'hang' | 'reset';
 
 let server: Server;
 let baseURL: string;
@@ -25,6 +25,7 @@ beforeEach(async () => {
       bodies.push(text ? (JSON.parse(text) as Record<string, unknown>) : {});
       const reply = replies.shift() ?? { status: 500, body: { type: 'error', error: { type: 'api_error', message: 'no reply scripted' } } };
       if (reply === 'hang') return;
+      if (reply === 'reset') return void req.socket.destroy();
       res.writeHead(reply.status, { 'content-type': 'application/json', ...reply.headers }).end(JSON.stringify(reply.body));
     });
   });
@@ -77,6 +78,13 @@ describe('anthropic client against a fake endpoint, through the real SDK', () =>
     });
     expect(body).not.toHaveProperty('temperature');
     expect(body).not.toHaveProperty('thinking');
+  });
+
+  it('a connection cut after the request was sent is a network failure that may have cost money, and says why', async () => {
+    replies.push('reset');
+    const f = await failureOf(client().model.generate(request, never));
+    expect([f.kind, f.possiblyCharged, f.attempts]).toEqual(['network', true, 1]);
+    expect(f.code).toMatch(/^(ECONNRESET|UND_ERR_SOCKET|EPIPE)$/);
   });
 
   it('turns thinking off for minimal, and sends no output_config when nothing is asked', async () => {
@@ -132,7 +140,8 @@ describe('anthropic client against a fake endpoint, through the real SDK', () =>
   ] as const)('HTTP %i (%s) fails at once as %s (possibly charged: %s)', async (status, type, kind, possiblyCharged) => {
     replies.push(apiError(status, type), message('never reached'));
     const f = await failureOf(client().model.generate(request, never));
-    expect([f.kind, f.possiblyCharged, f.attempts, f.httpStatus]).toEqual([kind, possiblyCharged, 1, status]);
+    // The code is in the comparison so that a mismatch names the cause (e.g. a network failure's ECONNRESET).
+    expect([f.kind, f.possiblyCharged, f.attempts, f.httpStatus, f.code]).toEqual([kind, possiblyCharged, 1, status, undefined]);
     expect(bodies).toHaveLength(1);
   });
 

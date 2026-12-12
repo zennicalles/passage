@@ -39,6 +39,18 @@ describe('passage text for reading', () => {
     const raw = '![](https://media.springernature.com/w300/fig.png) Credit: [Rokas Tenys](https://www.alamy.com/search?q=1) / Alamy Stock Photo In the weeks since';
     expect(passageForReading(raw)).toBe('Credit: Rokas Tenys / Alamy Stock Photo In the weeks since');
     expect(passageForReading('two preprints ([https://arxiv.org/abs/2307.12008](https://arxiv.org/abs/2307.12008); 2023')).toBe('two preprints (https://arxiv.org/abs/2307.12008; 2023');
+    expect(passageForReading('#### **Absence of superconductivity in LK-99 at ambient conditions** Kumar et al.')).toBe('Absence of superconductivity in LK-99 at ambient conditions Kumar et al.');
+    expect(passageForReading('Results\n## Methods\n__Patients__ were enrolled')).toBe('Results\nMethods\nPatients were enrolled');
+    expect(passageForReading('ranked #1 overall; P<0.05* for both')).toBe('ranked #1 overall; P<0.05* for both');
+    expect(passageForReading("Fig S1).\n<FG id='Fig1'>\nFigure 1\n<F href='Fig1.jpg'>\nPatients with critical COVID-19\n</F>\n</FG>")).toBe('Fig S1).\n\nFigure 1\n\nPatients with critical COVID-19');
+    expect(passageForReading('Lucian Pascut](#auth-Aff4)[4](#Aff4), - [Ion Errea](#auth-Ion)')).toBe('Lucian Pascut, - Ion Errea');
+    expect(passageForReading('Courtesy of the Committee.](https://image.example.org/a.jpg) The white paper')).toBe('Courtesy of the Committee. The white paper');
+    expect(passageForReading("but it's not. **The current evidence shows")).toBe("but it's not. The current evidence shows");
+    expect(passageForReading('populations of HF patients. 2## Methods We report 3.3.1#### Vomiting All')).toBe('populations of HF patients. 2 Methods We report 3.3.1 Vomiting All');
+    // An image cut off mid-URL must not swallow the words after it.
+    expect(passageForReading('![A full stop? The root of the illusion](https://files.example.org/ro')).toBe('A full stop? The root of the illusion');
+    expect(passageForReading('see ![x](https://a.org/i.png) then (a) and (b) results')).toBe('see then (a) and (b) results');
+    expect(passageForReading('superconducting [ferromagnetic](https://en.wikipedia.')).toBe('superconducting ferromagnetic');
     expect(passageForReading('Plain text stays as it is.')).toBe('Plain text stays as it is.');
   });
   it('leaves email addresses out of author lists', () => {

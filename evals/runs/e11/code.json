@@ -1,0 +1,145 @@
+{
+ "A": {
+  "reports": 10,
+  "completed": 10,
+  "reAsked": 4,
+  "cutOffs": 0,
+  "firstCutOffs": 0,
+  "meanCostUsd": 0.01747534,
+  "maxCostUsd": 0.0308977,
+  "meanSecs": 91.56250000000001,
+  "maxSecs": 166.127,
+  "keyStudyCells": {
+   "own": 6,
+   "trial_linked": 10,
+   "secondary": 20,
+   "nothing": 2
+  },
+  "numberFlags": {
+   "reports": 10,
+   "flags": 16,
+   "sentencesFlagged": 14,
+   "foundIn": 8,
+   "name": 2,
+   "neither": 6
+  },
+  "questions": [
+   "Q1",
+   "Q10",
+   "Q11",
+   "Q2",
+   "Q3",
+   "Q4",
+   "Q5",
+   "Q7",
+   "Q8",
+   "Q9"
+  ]
+ },
+ "B": {
+  "reports": 10,
+  "completed": 10,
+  "reAsked": 3,
+  "cutOffs": 0,
+  "firstCutOffs": 0,
+  "meanCostUsd": 0.028642390000000007,
+  "maxCostUsd": 0.050661,
+  "meanSecs": 174.8732,
+  "maxSecs": 309.79,
+  "keyStudyCells": {
+   "own": 8,
+   "trial_linked": 11,
+   "secondary": 30,
+   "nothing": 1
+  },
+  "numberFlags": {
+   "reports": 10,
+   "flags": 10,
+   "sentencesFlagged": 6,
+   "foundIn": 3,
+   "name": 2,
+   "neither": 5
+  },
+  "questions": [
+   "Q1",
+   "Q10",
+   "Q11",
+   "Q2",
+   "Q3",
+   "Q4",
+   "Q5",
+   "Q7",
+   "Q8",
+   "Q9"
+  ]
+ },
+ "C": {
+  "reports": 5,
+  "completed": 5,
+  "reAsked": 2,
+  "cutOffs": 0,
+  "firstCutOffs": 0,
+  "meanCostUsd": 0.20538240000000002,
+  "maxCostUsd": 0.32141600000000004,
+  "meanSecs": 48.3042,
+  "maxSecs": 79.216,
+  "keyStudyCells": {
+   "own": 4,
+   "trial_linked": 10,
+   "secondary": 7,
+   "nothing": 0
+  },
+  "numberFlags": {
+   "reports": 5,
+   "flags": 7,
+   "sentencesFlagged": 6,
+   "foundIn": 2,
+   "name": 3,
+   "neither": 2
+  },
+  "questions": [
+   "Q1",
+   "Q2",
+   "Q5",
+   "Q7",
+   "Q9"
+  ]
+ },
+ "B32k": {
+  "reports": 10,
+  "completed": 9,
+  "reAsked": 7,
+  "cutOffs": 7,
+  "firstCutOffs": 6,
+  "meanCostUsd": 0.011606390000000003,
+  "maxCostUsd": 0.0201539,
+  "meanSecs": 57.956399999999995,
+  "maxSecs": 121.739,
+  "keyStudyCells": {
+   "own": 10,
+   "trial_linked": 9,
+   "secondary": 15,
+   "nothing": 2
+  },
+  "numberFlags": {
+   "reports": 9,
+   "flags": 14,
+   "sentencesFlagged": 12,
+   "foundIn": 6,
+   "name": 3,
+   "neither": 5
+  },
+  "questions": [
+   "Q1",
+   "Q10",
+   "Q11",
+   "Q2",
+   "Q3",
+   "Q4",
+   "Q5",
+   "Q7",
+   "Q8",
+   "Q9"
+  ]
+ }
+}

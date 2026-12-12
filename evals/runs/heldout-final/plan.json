@@ -1,0 +1,21 @@
+{
+ "seed": "heldout-final-2026-12-13",
+ "instrument": "sources",
+ "questions": [
+  "q02",
+  "q03",
+  "q05",
+  "q06",
+  "q08",
+  "q13",
+  "q22",
+  "q24",
+  "q28",
+  "q29",
+  "q30",
+  "q36",
+  "q40"
+ ],
+ "pairs": 630,
+ "second": 189
+}

@@ -30,7 +30,7 @@ import {
   titlePrompt,
 } from './prompts.ts';
 import { storedResponse } from './parse.ts';
-import { isNamedStudy, selectSources, type Entity, type SelectOutput } from './select.ts';
+import { arxivIdIn, closeTitle, isRecordOf, isTheStudy, selectSources, titleNames, type Entity, type SelectOutput } from './select.ts';
 import { PIPELINE_LIMITS, byPriority, generate, key, must, parseJson, stopFor } from './steps.ts';
 import { normalise } from './text.ts';
 import { writeReport } from './write.ts';
@@ -63,8 +63,11 @@ export interface PlannedSearch {
   subQuestionId: string;
   family: SourceFamily;
   query: string;
-  /** E12: the study this search is for, when the planner named it, and (E15) its expected paper title. */
-  study?: { name: string; title?: string };
+  /**
+   * E12: the study this search is for, when the planner named it, and (E15) its expected paper title. `only`
+   * (E20b): keep only a result that is the study itself, by its title or the arXiv id its name gives.
+   */
+  study?: { name: string; title?: string; only?: true };
 }
 
 export interface Plan {
@@ -97,6 +100,11 @@ export interface ResearchOptions {
    * searched by it (the name searches stay). Unset, on with namedStudies.
    */
   titleSearch?: boolean;
+  /**
+   * E20b: with namedStudies, when the plan already searches preprints, each study with a title (or an arXiv id as its
+   * name) is also searched there, keeping only the study itself. Unset, on with namedStudies.
+   */
+  preprintSearch?: boolean;
 }
 
 export const MAX_NAMED_STUDIES = 5;
@@ -424,7 +432,8 @@ export const MAX_NAMED_STUDY_TRAIL = 8;
 
 /**
  * The named-study trail: the planner's names (origin 'plan') then the follow-up step's (origin 'follow_up'), each with its
- * searches and the held sources that are that study (isNamedStudy). found_cited is the writer's to set.
+ * searches and every held source that is the study's own (ownSources). found_cited is the writer's to set: a study is
+ * cited when the report cites any of its own sources, so the status follows the study, not one matched source.
  */
 export function namedStudyTrail(input: {
   studies: { name: string; title?: string; searchIds: string[] }[];
@@ -437,7 +446,7 @@ export function namedStudyTrail(input: {
     const ran = searchIds.filter((id) => byId.get(id)?.status !== 'skipped_budget');
     const base = { name, origin, ...(title ? { title } : {}), namedIn, searchIds };
     if (!ran.length) return { ...base, status: 'not_searched', sourceIds: [], reason: 'over_cap' };
-    const sourceIds = input.sources.filter((s) => s.foundBy.some((id) => ran.includes(id)) && isNamedStudy(s, name, title)).map((s) => s.id);
+    const sourceIds = ownSources(input.sources, name, title, ran).map((s) => s.id);
     return { ...base, status: sourceIds.length ? 'found_not_cited' : 'not_found', sourceIds };
   };
   const out = input.studies.map((st) => entry(st.name, 'plan', st.searchIds, [], st.title));
@@ -445,14 +454,72 @@ export function namedStudyTrail(input: {
   if (gap?.arm === 'on') {
     for (const a of gap.accepted) {
       const ids = input.searches.filter((s) => s.round === 2 && s.trigger?.name === a.name).map((s) => s.id);
-      out.push(entry(a.name, 'follow_up', ids, a.passageIds));
+      // A study the plan already named is one entry: the follow-up's searches and passages join the plan's.
+      const i = out.findIndex((o) => o.origin === 'plan' && normalise(o.name) === normalise(a.name));
+      if (i < 0) out.push(entry(a.name, 'follow_up', ids, a.passageIds));
+      else {
+        const plan = input.studies.find((st) => normalise(st.name) === normalise(a.name))!;
+        out[i] = { ...entry(plan.name, 'plan', [...plan.searchIds, ...ids], a.passageIds, plan.title) };
+      }
     }
     for (const r of gap.rejected) {
       const namedIn = gap.proposed.find((p) => p.name === r.name)?.passageIds ?? [];
       out.push({ name: r.name, origin: 'follow_up', namedIn, status: 'not_searched', searchIds: [], sourceIds: [], reason: r.reason });
     }
   }
-  return out.slice(0, MAX_NAMED_STUDY_TRAIL);
+  return mergeSamePaper(out, input.sources).slice(0, MAX_NAMED_STUDY_TRAIL);
+}
+
+/**
+ * Names whose sources are the same paper become one entry (the first, plan before follow-up): two entries are one
+ * when a source of each is that study's registry record or has its title (90% of the words both ways; a follow-up
+ * name is often a paper's title). Sharing only a source that mentions both names (a pooled analysis) keeps them apart.
+ */
+function mergeSamePaper(entries: NamedStudy[], sources: Source[]): NamedStudy[] {
+  const byId = new Map(sources.map((s) => [s.id, s]));
+  const strong = (n: NamedStudy) =>
+    n.sourceIds.filter((id) => {
+      const s = byId.get(id);
+      return Boolean(s && (isRecordOf(s.card, n.name) || closeTitle(s.title, n.title ?? n.name)));
+    });
+  const out: NamedStudy[] = [];
+  for (const n of entries) {
+    const ids = strong(n);
+    const i = ids.length ? out.findIndex((o) => strong(o).some((id) => ids.includes(id))) : -1;
+    if (i < 0) {
+      out.push(n);
+      continue;
+    }
+    const o = out[i]!;
+    const union = (a: string[], b: string[]) => [...new Set([...a, ...b])];
+    out[i] = { ...o, namedIn: union(o.namedIn, n.namedIn), searchIds: union(o.searchIds, n.searchIds), sourceIds: union(o.sourceIds, n.sourceIds) };
+  }
+  return out;
+}
+
+/**
+ * The held sources that are a named study's own: its registry record (NCT id or acronym), a paper whose title is the
+ * study's expected title (or the name itself, when the name is a paper's title) (90% of the words both ways, so a sibling trial's paper does not count), a source linked by
+ * its registration number to one of the study's NCT ids, or a source a search for the study returned whose title
+ * names it. The NCT ids come from the name itself, from its registry records, and from the one registration stated by
+ * a source whose title names the study. A review that only mentions the name in its title, found by other searches,
+ * is not the study's own.
+ */
+export function ownSources(sources: Source[], name: string, title: string | undefined, searchIds: string[]): Source[] {
+  const ncts = new Set<string>();
+  if (/^NCT\d{8}$/i.test(name.trim())) ncts.add(name.trim().toUpperCase());
+  for (const s of sources) {
+    if (s.card.kind === 'trial' && isRecordOf(s.card, name)) ncts.add(s.card.nctId.toUpperCase());
+    else if (s.trialNctId && titleNames(s.title, name)) ncts.add(s.trialNctId);
+  }
+  return sources.filter(
+    (s) =>
+      isRecordOf(s.card, name) ||
+      closeTitle(s.title, title ?? name) || // a follow-up name is often the paper's own title
+      Boolean(arxivIdIn(name) && isTheStudy(s.title, s.url, { name })) ||
+      Boolean(s.trialNctId && ncts.has(s.trialNctId)) ||
+      (titleNames(s.title, name) && s.foundBy.some((id) => searchIds.includes(id))),
+  );
 }
 
 /**
@@ -474,7 +541,7 @@ export async function research(ctx: PipelineContext, opts: ResearchOptions = {})
   const allowed = allowedFamilies(ctx.options.sourceFamilies);
   const responses: Record<string, ValyuSearchResponse> = {};
   const named = opts.namedStudies ?? ctx.followUpArm !== 'off';
-  opts = { ...opts, families: opts.families ?? 'code', namedStudies: named, titleSearch: opts.titleSearch ?? named };
+  opts = { ...opts, families: opts.families ?? 'code', namedStudies: named, titleSearch: opts.titleSearch ?? named, preprintSearch: opts.preprintSearch ?? named };
 
   await ctx.progress.stage('planning', 'Planning the searches');
   const planRequest: ModelRequest = {
@@ -502,6 +569,8 @@ export async function research(ctx: PipelineContext, opts: ResearchOptions = {})
       studies = studies.map((s) => (titles.has(s.name) ? { ...s, title: titles.get(s.name)! } : s));
     }
     if (!ordinary && studies.length) plan = { ...plan, studies };
+    // Decided before any named search is added: the planner itself routed part of the question to preprints.
+    const preprintSearch = opts.preprintSearch && allowed.includes('preprints') && plan.searches.some((s) => s.family === 'preprints');
     for (const st of studies) {
       for (const family of ['trials', 'papers'] as const) {
         if (!allowed.includes(family)) continue;
@@ -516,6 +585,16 @@ export async function research(ctx: PipelineContext, opts: ResearchOptions = {})
           ordinary
             ? { subQuestionId: '', family: 'papers', query: ordinary('papers') }
             : { subQuestionId: '', family: 'papers', query: st.title, study: { name: st.name, title: st.title } },
+        );
+      }
+      // E20b: only a study that can be told apart from what cites it (a title, or an arXiv id as its name) is searched
+      // in preprints, and only the study itself is kept from that search. A bare name could keep nothing.
+      const arxiv = arxivIdIn(st.name);
+      if (preprintSearch && (st.title || arxiv)) {
+        plan.searches.push(
+          ordinary
+            ? { subQuestionId: '', family: 'preprints', query: ordinary('preprints') }
+            : { subQuestionId: '', family: 'preprints', query: st.title ?? arxiv!, study: { name: st.name, ...(st.title ? { title: st.title } : {}), only: true } },
         );
       }
     }

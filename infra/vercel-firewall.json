@@ -1,0 +1,41 @@
+{
+  "firewallEnabled": true,
+  "rules": [
+    {
+      "name": "New research tasks: 5 per IP per 10 minutes",
+      "description": "POST /api/tasks starts a paid task; the backend also caps tasks per day.",
+      "active": true,
+      "conditionGroup": [
+        {
+          "conditions": [
+            {
+              "type": "path",
+              "op": "eq",
+              "value": "/api/tasks"
+            },
+            {
+              "type": "method",
+              "op": "eq",
+              "value": "POST"
+            }
+          ]
+        }
+      ],
+      "action": {
+        "mitigate": {
+          "action": "rate_limit",
+          "rateLimit": {
+            "algo": "fixed_window",
+            "window": 600,
+            "limit": 5,
+            "keys": [
+              "ip"
+            ],
+            "action": "rate_limit"
+          }
+        }
+      }
+    }
+  ],
+  "ips": []
+}

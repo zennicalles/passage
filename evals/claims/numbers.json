@@ -173,7 +173,7 @@
    "run": "evals/runs/heldout-1, evals/runs/heldout-1-on-r2, evals/runs/heldout-1-on-r3 (research package at 501d63a)",
    "countedOn": "the 13 held-out questions, 18 expected studies, every one reachable by a Valyu search",
    "countedBy": "code",
-   "limit": "18 studies only, so the intervals of named-study search and the extra-searches control overlap; one repeat for every arm but named-study search; our arms are counted on the sources the pipeline kept, the plain search on its raw results; our questions and our scorer.",
+   "limit": "18 studies only, so the intervals of named-study search and the extra-searches control overlap; one repeat for every arm but named-study search; our arms are counted on the sources the pipeline kept, the plain search on its raw results; our questions and our scorer. No held-out plan searches preprints (every saved plan read), so the later preprints search for named studies leaves these results unchanged.",
    "figures": [
     "13",
     "18",
@@ -483,6 +483,236 @@
    ]
   },
   {
+   "id": "heldout-writer",
+   "statement": "On the 13 held-out questions, blind readers under the sources instrument marked 547 of 615 cited sentences in the shipped writer's reports supported (89%, 86 to 91), 67 partly supported and 1 not supported; 13 of 13 reports completed, at $0.018 and 93 s of writing a report",
+   "value": "547/615",
+   "run": "evals/runs/heldout-final (tally.json, plan.json; labels in heldout-final-readers)",
+   "countedOn": "every cited sentence of one report per held-out question, written by the shipped writer from the held-out run's saved evidence (arm on), instrument sources",
+   "countedBy": "blind readers",
+   "limit": "15 sentences went unanswered (the reader declined them). One report per question; the readers are one model family. The tuning full set under the same instrument was 89%, on different questions.",
+   "figures": [
+    "547",
+    "615",
+    "89%",
+    "88.9%",
+    "86",
+    "91",
+    "67",
+    "1",
+    "13",
+    "$0.02",
+    "$0.018",
+    "93",
+    "15",
+    "sources"
+   ]
+  },
+  {
+   "id": "heldout-studies-cited",
+   "statement": "Of the 18 expected studies among the held-out reports' sources, the reports cite 17; not cited: ARRIVE (q30)",
+   "value": "17/18",
+   "run": "evals/runs/heldout-final (tally.json)",
+   "countedOn": "the 13 held-out reports above: an expected study counts as cited when a source a sentence cites is that study (the retrieval score's identity rule)",
+   "countedBy": "code",
+   "limit": "Cited means at least one sentence of the report cites a passage of a source that is the study: the same NCT id, DOI, PMID, arXiv id or patent number in the source's own fields, never a mention in its text. It says the report used the study, not that it described it correctly; the readers cover that sentence by sentence.",
+   "figures": [
+    "18",
+    "17",
+    "ARRIVE (q30)"
+   ]
+  },
+  {
+   "id": "heldout-report-checks",
+   "statement": "In the held-out reports' 62 key-studies rows, the \"Primary result\" cell cites the study's own paper or record, or a paper linked to its trial, in 54, and a review, editorial or news item in 8: in 1 a passage of the study's own paper that reached the writer stated the finding, in 2 the study's own paper was held but its result passage was cut by the writer's input limit, in 3 its own sources held no result (methods only, or a registry record without results), and in 2 the evidence held no report of the study's own; the number check flagged 25 numbers in 22 sentences: 6 stand in another cited passage, 9 are part of a trial's name, 10 neither",
+   "value": "rows 54 own / 8 secondary of 62; flags 25",
+   "run": "evals/runs/heldout-final (tally.json, key-rows-check.json, number-flags.json)",
+   "countedOn": "the 13 held-out reports above. Rows: a code rule (14 own, 15 trial-linked, 33 secondary, 0 nothing), then every one of its 33 secondary rows read by hand: 25 cite the study's own paper under a descriptive row name or a title without the acronym. Flags: the current checker rerun on the saved reports with no model call (it gives the stored flags on all 15 reports checked that were written after its last change)",
+   "countedBy": "code, hand-checked",
+   "limit": "One reader, by hand; which passages reached the writer was read from its prompt, rebuilt from the saved run with no model call. 56 of the rows are on clinical questions; the 6 on the question outside medicine all cite their own paper. A flag is a prompt for a reader, not a proven error.",
+   "figures": [
+    "62",
+    "54",
+    "8",
+    "1",
+    "2",
+    "3",
+    "14",
+    "15",
+    "33",
+    "0",
+    "25",
+    "56",
+    "22",
+    "6",
+    "9",
+    "10"
+   ]
+  },
+  {
+   "id": "heldout-after-table-fix",
+   "statement": "After the table change, the 13 held-out reports rewritten on the same evidence: 13 completed; 17 of 18 expected studies cited; 34 key-studies rows (62 before); a review, editorial or news item gives the result in 7 rows (8 before): in 0 (1 before) a passage of the study's own paper that reached the writer stated the finding, in 3 (2 before) the own paper's result passage was cut by the writer's input limit, in 2 (3 before) the own sources held no result, in 2 (2 before) the evidence held no report of the study's own; blind readers marked 121 of 138 table cells supported (88%, 81-92%), against 200 of 231 before (87%, 82-90%); the number check flagged 16 numbers (25 before)",
+   "value": "secondary rows 7 of 34 (before 8 of 62); writer slips 0 (before 1); cells 121/138 (before 200/231)",
+   "run": "evals/runs/heldout-after-fix (code.json, key-rows-check.json, cells/tally.json; labels in heldout-after-fix-readers) against evals/runs/heldout-final (key-rows-check.json, cells.json)",
+   "countedOn": "the 13 held-out questions' saved evidence, writer rewritten with no new search; cells read by the same readers' model and instrument as before (8 unanswered after, 11 before); rows by the code rule, then every rule-secondary row by hand",
+   "countedBy": "code, hand-checked",
+   "limit": "The held-out set suggested this change, so this is a check after it, not a held-out result, and the writer was not changed again on it. The change was meant to stop a result cell citing a review while the study's own paper was held. Read against the writer's prompt, only one such row before it was a writer slip, and that row is gone; in every other row, before and after, no passage of the study's own that reached the writer stated the result, so no writer instruction could change them: that weakness is upstream, in which passages of a held paper reach the writer. Hand read by one reader.",
+   "figures": [
+    "13",
+    "17",
+    "18",
+    "34",
+    "7",
+    "0",
+    "3",
+    "2",
+    "8",
+    "1",
+    "121",
+    "138",
+    "200",
+    "231",
+    "88%",
+    "87%",
+    "81-92%",
+    "82-90%",
+    "11",
+    "16"
+   ]
+  },
+  {
+   "id": "writer-model-choice",
+   "statement": "On the headline, answer and \"where the studies differ\" sentences of three tuning questions, blind readers marked supported: Haiku 5.5 at its default effort (shipped) 35 of 40 (88%), $0.017 and 92 s a report; Haiku 5.5 at effort high 48 of 53 (91%), $0.029 and 175 s a report; Sonnet 5.5 27 of 33 (82%), $0.205 and 48 s a report. At the shipped output limit, effort high was cut off on 6 first answers of 10 (each report then completed at effort low) and on 1 re-ask, whose report failed",
+   "value": "35/40 / 48/53 / 27/33",
+   "run": "evals/runs/e11 (tally.json, code.json, plan.json; labels in e11-readers)",
+   "countedOn": "Q2, Q5 and Q9 of the tuning set for the readers (sources instrument; reports from the same saved evidence); cost and time counted by code over every question each arm wrote (10, 10 and 5)",
+   "countedBy": "blind readers",
+   "limit": "Three questions and part of each report: the ranges overlap and this shows no sign either way, not a ranking. Effort high was measured with a doubled output limit, so it is not the shipped setup.",
+   "figures": [
+    "35",
+    "40",
+    "88%",
+    "87.5%",
+    "$0.02",
+    "$0.017",
+    "92",
+    "48",
+    "53",
+    "91%",
+    "90.6%",
+    "$0.03",
+    "$0.029",
+    "175",
+    "27",
+    "33",
+    "82%",
+    "81.8%",
+    "$0.21",
+    "$0.205",
+    "6",
+    "10",
+    "1"
+   ]
+  },
+  {
+   "id": "writer-w7",
+   "statement": "On ten tuning questions, the table change raised the found named studies a report cites from 15 to 19 of 25, cut numbers not found in the cited passages from 16 to 5 and re-asks from 4 to 3 of 10, and empty key-studies cells on the five questions outside drug trials from 6 to 0; blind readers marked 63 of 70 key-studies cells supported before (90%) and 60 of 64 after (94%); a hand count found 0 and 0 result cells citing a secondary source while a held source of the study's own gave the result",
+   "value": "cited 15→19 of 25; cells 63/70→60/64",
+   "run": "evals/runs/w7-cells (code.json, tally.json, hand-count.json; labels in w7-cells-readers)",
+   "countedOn": "the same saved evidence for both arms (evals/runs/tuning-on-1), one report per question; readers on the key-studies cells of 4 of the questions (sources instrument); the hand count on 38 and 34 rows, plus 9 on two new questions (0 there)",
+   "countedBy": "code, hand-checked",
+   "limit": "Tuning questions, one report each: the writer was changed on these. The readers' ranges overlap, so the cells show no loss, not a gain. Cited means a sentence cites a source the named-study search matched to the study.",
+   "figures": [
+    "15",
+    "19",
+    "25",
+    "16",
+    "5",
+    "4",
+    "3",
+    "10",
+    "6",
+    "0",
+    "63",
+    "70",
+    "90%",
+    "90.0%",
+    "60",
+    "64",
+    "94%",
+    "93.8%",
+    "38",
+    "34",
+    "9"
+   ]
+  },
+  {
+   "id": "writer-left-out",
+   "statement": "With the shipped writer, 6 of the 25 named studies the search found on ten tuning questions are not cited by the report",
+   "value": "6/25",
+   "run": "evals/runs/w7-cells (code.json, arm B2)",
+   "countedOn": "one report per tuning question from the same saved evidence; a study counts as cited when a sentence cites a source the named-study search matched to it",
+   "countedBy": "code",
+   "limit": "A study can still be named in the text without a citation of its own source; this counts citations only. Tuning questions.",
+   "figures": [
+    "6",
+    "25"
+   ]
+  },
+  {
+   "id": "writer-reask-numbers",
+   "statement": "Adding numbers not found to the writer's one re-ask cut those flags only from 60 to 52 on 20 reports, while re-asks rose from 9 to 18 (45% to 90%) and mean writing time from 46 s to 62 s; it was not kept",
+   "value": "flags 60→52; re-asks 45%→90%",
+   "run": "evals/runs/w4b (code.json)",
+   "countedOn": "the same 20 saved evidence sets for both arms (ten tuning questions, two repeats)",
+   "countedBy": "code",
+   "limit": "Tuning questions; the writer prompt of that time, not the shipped one.",
+   "figures": [
+    "60",
+    "52",
+    "20",
+    "9",
+    "18",
+    "45%",
+    "90%",
+    "46",
+    "62"
+   ]
+  },
+  {
+   "id": "writer-limits",
+   "statement": "On the tuning full set, blind readers marked 78 of the 99 \"where the studies differ\" sentences supported, 19 partly supported and 1 not supported (1 unanswered)",
+   "value": "78/99",
+   "run": "evals/runs/w4c-full (limits.json; labels in w4c-full-readers)",
+   "countedOn": "the new-shape reports of the full-set comparison, one per tuning question, instrument sources",
+   "countedBy": "blind readers",
+   "limit": "Partly supported mostly means the right paper but another passage of it, or a finding stated more widely than its passage; a fixed pattern on the readers' reasons finds the second kind in 2, a floor. The writer prompt before the table change.",
+   "figures": [
+    "78",
+    "99",
+    "19",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "id": "evaluation-spend",
+   "statement": "The evaluation itself cost $44.25 in model calls and $6.84 in Valyu searches as of 2026-12-12",
+   "value": "$44.25 + $6.84",
+   "run": "evals/runs/spend.jsonl and evals/runs/valyu-spend.jsonl (every paid call or run total), snapshot in evals/claims/spend-snapshot.json",
+   "countedOn": "every paid call the evaluation made, up to 2026-12-12",
+   "countedBy": "code",
+   "limit": "Model calls at list price (batch calls at the batch price); Valyu at its price per result. Excludes the service's own tasks, which are costed per task.",
+   "figures": [
+    "$44.25",
+    "$44.254",
+    "$6.84",
+    "$6.839",
+    "$51.09",
+    "$51.093",
+    "2026-12-12"
+   ]
+  },
+  {
    "id": "deployed-crash",
    "statement": "3 of 3 tasks whose worker was killed mid-task on the deployed service completed under a second lease, with the cut call shown as possibly charged ($0.002 to $0.021)",
    "value": "3/3",
@@ -537,14 +767,14 @@
   },
   {
    "id": "fault-rows",
-   "statement": "22 of 22 injected faults ended in their expected outcome",
-   "value": "22/22",
+   "statement": "24 of 24 injected faults ended in their expected outcome",
+   "value": "24/24",
    "run": "evals/runs/reliability.json (from evals/runs/fault-tests.json)",
    "countedOn": "one test per fault row, each proving its fault fired",
    "countedBy": "code",
    "limit": "Faults are injected against fakes and the Firestore emulator, not the deployed service.",
    "figures": [
-    "22"
+    "24"
    ]
   },
   {

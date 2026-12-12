@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Deploy the current commit: build one image, deploy the worker, then the api, then run the smoke test.
 # Run from the repo root after infra/setup.sh:   infra/deploy.sh
-# API_ACCESS=private (default) keeps the api behind Cloud Run IAM: only you can call it, with an identity token.
-# API_ACCESS=public opens it to the internet; it still checks its own bearer key.
+# API_ACCESS=public (default) lets anyone reach the api; every /tasks route still needs one of its bearer keys.
+# API_ACCESS=private keeps it behind Cloud Run IAM: only you can call it, with an identity token.
 # Optional: API_MIN_INSTANCES=1 (no cold start for the api, about $10 a month), FOLLOW_UP_ARM=off|control|on.
 #
 # Rollback: send traffic back to the previous revision, e.g.
@@ -68,8 +68,8 @@ gcloud run deploy worker --image="$IMAGE" --region="$REGION" \
 retry gcloud run services add-iam-policy-binding worker --region="$REGION" \
   --member="serviceAccount:$INVOKER_SA" --role=roles/run.invoker --format=none
 
-# ---------- 3. Api: checks the bearer key itself; public only when asked ----------
-export API_ACCESS="${API_ACCESS:-private}"
+# ---------- 3. Api: public by default; every /tasks route checks its own bearer key ----------
+export API_ACCESS="${API_ACCESS:-public}"
 case "$API_ACCESS" in
   public)  ACCESS_FLAG=--allow-unauthenticated ;;
   private) ACCESS_FLAG=--no-allow-unauthenticated ;;

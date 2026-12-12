@@ -32,6 +32,9 @@ export const FAULT_ROWS: readonly FaultRow[] = [
   { row: 21, fault: 'the worker process dies with a paid call in flight', expected: 'complete', layer: 'worker' },
   // Nothing kept and a search failed is not "nothing found": the failure may have hidden the evidence.
   { row: 22, fault: 'one search fails and every other comes back empty', expected: 'provider_error', layer: 'pipeline' },
+  // A report too long for the output limit is not a failure: the writer asks once more at effort low and says so.
+  { row: 23, fault: 'the writer\'s first answer is cut off at the output limit', expected: 'complete', layer: 'pipeline' },
+  { row: 24, fault: 'the writer\'s re-ask is cut off at the output limit', expected: 'complete', layer: 'pipeline' },
 ];
 
 /** Thrown when a fault test's fault never happened: such a test proves nothing, so it must fail. */

@@ -106,3 +106,12 @@ describe('evals figures as the 1fd9b59 build writes them', () => {
     expect(pts(0.22)).toBe('+22 pts');
   });
 });
+
+describe('the evaluation\'s own spend', () => {
+  it('is dated when the site file dates it, and the date does not shift with the reader\'s time zone', () => {
+    const dated = text({ ...SAMPLE_SITE, cost: { ...SAMPLE_SITE.cost, spentAsOf: '2026-12-12' } }).replace(/\s+/g, ' ');
+    expect(dated).toContain('As of 12 Dec 2026, this evaluation had spent');
+    const undated = text({ ...SAMPLE_SITE, cost: { ...SAMPLE_SITE.cost, spentAsOf: undefined } }).replace(/\s+/g, ' ');
+    expect(undated).toContain('This evaluation run spent');
+  });
+});

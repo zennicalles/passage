@@ -4,9 +4,11 @@ import { describe, expect, it } from 'vitest';
 import { GAP_SYSTEM, PLANNER_SYSTEM, PLANNER_SYSTEM_STUDIES, TITLE_SYSTEM } from './prompts.ts';
 import { WRITER_SYSTEM } from './write-prompts.ts';
 import { CUT_OFF_PROBLEM, acceptNames, fixFamilies, isBlog, namedStudyTrail, readPlan, readStudies, readTitles, searchStatus, type Plan } from './pipeline.ts';
+import { markCited } from './render.ts';
 import { runPipelineInMemory, runRetrieval } from './retrieval.ts';
 import { fakeValyu } from './test-support/fake-valyu.ts';
 import { fixtureIndex } from './test-support/fixtures.ts';
+import { scriptedWriterAnswer } from './test-support/writer-reply.ts';
 
 /** runStep's retry waits, without the waiting. */
 const noWait = { now: () => Date.now(), sleep: async () => {} };
@@ -50,14 +52,7 @@ function gapReply(request: ModelRequest): ScriptedReply {
 
 /** A writer that cites the first passage of the first four sources, with no numbers. */
 function writerReply(request: ModelRequest, broken = false): ScriptedReply {
-  const body = JSON.parse(request.prompt) as { sources: { id: string; title: string; passages: { id: string }[] }[] };
-  const sentences = body.sources.slice(0, 4).map((s, i) => ({
-    text: `Source ${s.id} reports on the question.`,
-    passageIds: broken && i === 0 ? [] : [s.passages[0]!.id],
-    section: i < 2 ? 0 : 1,
-    paragraph: 0,
-  }));
-  return { json: { headings: ['Answer', 'Evidence'], sentences } };
+  return { json: scriptedWriterAnswer(request, { uncited: broken }) };
 }
 
 /** The saved Q2 plan names no expected studies, so every planner prompt gets the same answer. */
@@ -82,7 +77,7 @@ describe('runPipelineInMemory on the saved Q2 searches', () => {
     expect(result.outcome).toBe('complete');
     expect(() => Report.parse(result.report)).not.toThrow();
     for (const s of result.sources) expect(() => Source.parse(s)).not.toThrow();
-    expect(result.report.markdown).toMatch(/## Answer[\s\S]*## Evidence[\s\S]*## Sources/);
+    expect(result.report.markdown).toMatch(/^\*\*Source S\d+ reports[\s\S]*## The evidence[\s\S]*## Sources/);
     expect(result.report.citationCheck.cited).toBe(result.report.citationCheck.resolved);
     expect([...ledger.steps.keys()].sort()).toEqual(
       ['check-1-00', 'gap-1-00', 'plan-1-00', 'search-1-00', 'search-1-01', 'search-1-02', 'search-1-03', 'search-2-00', 'search-2-01', 'select-1-00', 'select-2-00', 'write-1-00'].sort(),
@@ -92,39 +87,72 @@ describe('runPipelineInMemory on the saved Q2 searches', () => {
     expect(valyu.calls.every((c) => typeof c.options.responseLength === 'number' && c.options.maxPrice === undefined)).toBe(true);
   });
 
-  it('a writer answer with an uncited sentence is asked again once, and a second failure ends invalid_output', async () => {
+  it('a writer answer with an uncited sentence is asked again once; a second failure keeps the first answer without that sentence', async () => {
     const once = await runPipelineInMemory(QUESTION, {}, { arm: 'off', valyu: fakeValyu(), model: model({ brokenWrites: 1 }), writerReserveUsd: 0.1 });
     expect(once.ledger.steps.has('write-1-01')).toBe(true);
     expect(once.result.outcome).toBe('complete');
     const reask = JSON.parse([...once.ledger.steps.values()].length ? (once.ledger.steps.get('write-1-01')!.value as { text: string }).text : '{}');
-    expect(reask.sentences[0].passageIds.length).toBe(1);
+    expect(reask.headline.passageIds.length).toBe(1);
 
-    await expect(
-      runPipelineInMemory(QUESTION, {}, { arm: 'off', valyu: fakeValyu(), model: model({ brokenWrites: 2 }), writerReserveUsd: 0.1 }),
-    ).rejects.toMatchObject({ name: 'PipelineStop', reason: 'invalid_output', step: 'check-1-00' });
+    const twice = await runPipelineInMemory(QUESTION, {}, { arm: 'off', valyu: fakeValyu(), model: model({ brokenWrites: 2 }), writerReserveUsd: 0.1 });
+    expect(twice.result.outcome).toBe('complete');
+    expect(twice.result.report.writerFallback).toBe('first_answer');
+    expect(twice.result.sentences.every((x) => x.passageIds.length > 0)).toBe(true);
+    expect(twice.result.report.citationCheck.cited).toBe(twice.result.report.citationCheck.resolved);
   });
 
-  it('a first answer cut off at the length limit is asked again, shorter, and the report completes', async () => {
+  it('a re-ask cut off at the length limit leaves the first answer, its faults taken out, and the task completes', async () => {
     let writes = 0;
     const m = createScriptedModel((request) => {
       if (request.system === PLANNER_SYSTEM) return { json: q2Plan() };
-      if (request.system === WRITER_SYSTEM && writes++ === 0) return { failure: new ProviderFailure('model', 'truncated', false, 1, 200, 'max_tokens', 0.002) };
+      if (request.system === WRITER_SYSTEM && writes++ === 0) return writerReply(request, true);
+      if (request.system === WRITER_SYSTEM) return { failure: new ProviderFailure('model', 'truncated', false, 1, 200, 'max_tokens', 0.002) };
+      throw new Error('unknown step');
+    });
+    const { result, ledger } = await runPipelineInMemory(QUESTION, {}, { arm: 'off', valyu: fakeValyu(), model: m, writerReserveUsd: 0.1, clock: noWait });
+    expect(writes).toBe(2);
+    expect(ledger.steps.has('write-1-01')).toBe(true);
+    expect(result.outcome).toBe('complete');
+    expect(result.report.writerFallback).toBe('first_answer');
+    expect(result.sentences.length).toBeGreaterThan(0);
+    expect(result.sentences.every((x) => x.passageIds.length > 0)).toBe(true);
+  });
+
+  it('a first answer and a re-ask both cut off still end the task: there is no answer to keep', async () => {
+    const m = createScriptedModel((request) => {
+      if (request.system === PLANNER_SYSTEM) return { json: q2Plan() };
+      if (request.system === WRITER_SYSTEM) return { failure: new ProviderFailure('model', 'truncated', false, 1, 200, 'max_tokens', 0.002) };
+      throw new Error('unknown step');
+    });
+    await expect(runPipelineInMemory(QUESTION, {}, { arm: 'off', valyu: fakeValyu(), model: m, writerReserveUsd: 0.1, clock: noWait })).rejects.toBeTruthy();
+  });
+
+  it('a first answer cut off at the length limit is asked again, shorter and at effort low, and the report completes', async () => {
+    let writes = 0;
+    const m = createScriptedModel((request) => {
+      if (request.system === PLANNER_SYSTEM) return { json: q2Plan() };
+      if (request.system === WRITER_SYSTEM && writes++ === 0) {
+        expect(request.thinkingLevel).toBeUndefined();
+        return { failure: new ProviderFailure('model', 'truncated', false, 1, 200, 'max_tokens', 0.002) };
+      }
       if (request.system === WRITER_SYSTEM) {
         expect(JSON.parse(request.prompt).previousAttemptProblems).toEqual([CUT_OFF_PROBLEM]);
+        expect(request.thinkingLevel).toBe('low');
         return writerReply(request);
       }
       throw new Error('unknown step');
     });
     const { result } = await runPipelineInMemory(QUESTION, {}, { arm: 'off', valyu: fakeValyu(), model: m, writerReserveUsd: 0.1, clock: noWait });
     expect(result.outcome).toBe('complete');
+    expect(result.report.writerFallback).toBe('effort_low');
     expect(writes).toBe(2);
   });
 
   it('a one-source "disagreement" is sent back once, and dropped if the second answer keeps it', async () => {
     const conflicting = (request: ModelRequest): ScriptedReply => {
-      const reply = writerReply(request) as { json: { sentences: { text: string; passageIds: string[] }[] } };
-      reply.json.sentences[0]!.text = 'One trial found a benefit, whereas another found none, so the results conflict.';
-      return reply as ScriptedReply;
+      const answer = scriptedWriterAnswer(request);
+      answer.evidence[0]!.sentences[0]!.text = 'One trial found a benefit, whereas another found none, so the results conflict.';
+      return { json: answer };
     };
     const problems: string[][] = [];
     const m = createScriptedModel((request) => {
@@ -136,7 +164,7 @@ describe('runPipelineInMemory on the saved Q2 searches', () => {
       throw new Error('unknown step');
     });
     const { result } = await runPipelineInMemory(QUESTION, {}, { arm: 'off', valyu: fakeValyu(), model: m, writerReserveUsd: 0.1, clock: noWait });
-    expect(problems[1]![0]).toMatch(/^Sentence 0 sets one study against another but cites only source S\d+/);
+    expect(problems[1]![0]).toMatch(/^"One trial found a benefit[^"]*" sets one study against another but cites only source S\d+/);
     expect(result.outcome).toBe('complete');
     expect(result.sentences.some((s) => /conflict/.test(s.text))).toBe(false);
     expect(result.sentences.length).toBe(3);
@@ -479,6 +507,85 @@ describe('E12: the planner names the studies it expects', () => {
     for (const n of trail) expect(() => NamedStudy.parse(n)).not.toThrow();
   });
 
+  describe('a named study is the study, not one matched source', () => {
+    const rec = (id: string, extra: Partial<SearchRecord> = {}) => ({ id, round: 1, query: 'q', family: 'papers', includedSources: [], status: 'done', resultCount: 1, ...extra }) as SearchRecord;
+    const paper = (id: string, title: string, foundBy: string[], trialNctId?: string, passage = `P${id.slice(1)}`) =>
+      ({ id, title, card: { kind: 'paper' }, foundBy, passages: [{ id: passage, sourceId: id, order: 0, text: 'x' }], ...(trialNctId ? { trialNctId } : {}) }) as unknown as Source;
+    const record = (id: string, nctId: string, acronym: string, foundBy: string[]) =>
+      ({ id, title: `${acronym}: a trial`, card: { kind: 'trial', nctId, acronym }, foundBy, passages: [] }) as unknown as Source;
+
+    it("the trial's main paper, found by another search and linked by its NCT id, makes the study cited (the dexamethasone case)", () => {
+      // The live fault: the named search returned a secondary paper (S31); the main paper (S30) came from a planned search.
+      const sources = [
+        paper('S30', 'Effect of 12 mg vs 6 mg of Dexamethasone on Days Alive Without Life Support in Adults With COVID-19 and Severe Hypoxemia', ['s1'], 'NCT04509973'),
+        paper('S31', 'Thromboembolic events in the COVID STEROID 2 trial', ['s2'], 'NCT04509973'),
+      ];
+      const [trail] = namedStudyTrail({ studies: [{ name: 'COVID STEROID 2', searchIds: ['s2'] }], searches: [rec('s1'), rec('s2')], sources });
+      expect(trail!.sourceIds).toEqual(['S30', 'S31']);
+      const cited = markCited([trail!], [{ text: 'Higher doses did not help [P30].', passageIds: ['P30'], section: 0, paragraph: 0 }], sources);
+      expect(cited[0]!.status).toBe('found_cited');
+    });
+
+    it("a sibling trial's paper is not the study's own, even when the study's own title search returned it", () => {
+      const dapaHf = 'Dapagliflozin in Patients with Heart Failure and Reduced Ejection Fraction';
+      const deliverPaper = paper('S1', 'Dapagliflozin in Heart Failure with Mildly Reduced or Preserved Ejection Fraction.', ['s1'], 'NCT03619213');
+      const [dapa] = namedStudyTrail({ studies: [{ name: 'DAPA-HF', title: dapaHf, searchIds: ['s1'] }], searches: [rec('s1')], sources: [deliverPaper] });
+      expect(dapa).toMatchObject({ status: 'not_found', sourceIds: [] });
+
+      const sustain6 = 'Semaglutide and Cardiovascular Outcomes in Patients with Type 2 Diabetes';
+      const sources = [
+        paper('S1', 'Oral Semaglutide and Cardiovascular Outcomes in Patients with Type 2 Diabetes.', ['s1'], 'NCT02692716'), // PIONEER 6
+        record('S2', 'NCT01720446', 'SUSTAIN-6', ['s2']),
+      ];
+      const [sustain] = namedStudyTrail({ studies: [{ name: 'SUSTAIN-6', title: sustain6, searchIds: ['s1', 's2'] }], searches: [rec('s1'), rec('s2')], sources });
+      expect(sustain!.sourceIds).toEqual(['S2']);
+    });
+
+    it('names whose sources are the same paper are one entry; names that are different papers, or only share a pooled analysis, stay apart', () => {
+      const sources = [
+        paper('S1', 'The First Room-Temperature Ambient-Pressure Superconductor', ['s1']),
+        paper('S2', 'Superconductor Pb10-xCux(PO4)6O showing levitation at room temperature and atmospheric pressure and mechanism', ['s2']),
+        paper('S3', 'DELIVER and DAPA-HF: a pooled analysis', ['s3', 's4']),
+      ];
+      const trail = namedStudyTrail({
+        studies: [
+          { name: 'Lee, Kim, Kwon LK-99 original preprint 2023', title: 'The first room-temperature ambient-pressure superconductor', searchIds: ['s1'] },
+          { name: 'DELIVER', searchIds: ['s3'] },
+          { name: 'DAPA-HF', searchIds: ['s4'] },
+        ],
+        gapCheck: {
+          arm: 'on',
+          proposed: [],
+          accepted: [
+            { name: 'The First Room-Temperature Ambient-Pressure Superconductor', passageIds: ['P7'], query: 'q' },
+            { name: 'Superconductor Pb10-xCux(PO4)6O showing levitation at room temperature and atmospheric pressure and mechanism', passageIds: ['P8'], query: 'q' },
+          ],
+          rejected: [],
+        },
+        searches: [rec('s1'), rec('s3'), rec('s4'), rec('s5', { round: 2, trigger: { name: 'The First Room-Temperature Ambient-Pressure Superconductor', namedIn: ['P7'] } }), rec('s2', { round: 2, trigger: { name: 'Superconductor Pb10-xCux(PO4)6O showing levitation at room temperature and atmospheric pressure and mechanism', namedIn: ['P8'] } })],
+        sources,
+      });
+      expect(trail.map((n) => [n.name.slice(0, 20), n.origin, n.sourceIds, n.namedIn])).toEqual([
+        ['Lee, Kim, Kwon LK-99', 'plan', ['S1'], ['P7']],
+        ['DELIVER', 'plan', ['S3'], []],
+        ['DAPA-HF', 'plan', ['S3'], []],
+        ['Superconductor Pb10-', 'follow_up', ['S2'], ['P8']],
+      ]);
+      expect(trail[0]!.searchIds).toEqual(['s1', 's5']);
+    });
+
+    it('a study the plan named and the follow-up step named again is one entry, found if either search found it', () => {
+      const sources = [paper('S1', 'Medusa: simple inference acceleration with multiple decoding heads', ['s9'])];
+      const trail = namedStudyTrail({
+        studies: [{ name: 'Medusa', searchIds: ['s1'] }],
+        gapCheck: { arm: 'on', proposed: [{ name: 'medusa', passageIds: ['P4'], query: 'q' }], accepted: [{ name: 'medusa', passageIds: ['P4'], query: 'q' }], rejected: [] },
+        searches: [rec('s1'), rec('s9', { round: 2, trigger: { name: 'medusa', namedIn: ['P4'] } })],
+        sources,
+      });
+      expect(trail).toEqual([{ name: 'Medusa', origin: 'plan', namedIn: ['P4'], searchIds: ['s1', 's9'], status: 'found_not_cited', sourceIds: ['S1'] }]);
+    });
+  });
+
   it('readTitles keeps titles of 4 words or more for names that were asked about, matched loosely', () => {
     const text = JSON.stringify({
       titles: [
@@ -543,5 +650,39 @@ describe('E12: the planner names the studies it expects', () => {
     ]);
     expect(on.run.namedStudies.every((n) => n.status !== 'found_cited')).toBe(true);
     expect(control.run.searches.filter((s) => s.round === 2).every((s) => !s.trigger)).toBe(true);
+  });
+
+  it('E20b: when the plan searches preprints, a study with a title or an arXiv id is also searched there; a bare name is not; the control arm matches', async () => {
+    const studies = [
+      { name: 'LK-99', query: 'LK-99 room temperature superconductor' },
+      { name: 'Medusa', query: 'decoding heads' },
+      { name: 'arXiv 2302.01318', query: 'speculative sampling arXiv 2302.01318' },
+    ];
+    const title = 'The first room-temperature ambient-pressure superconductor';
+    const withPreprints = (extra: Record<string, unknown> = {}) => {
+      const plan = q2Plan(extra);
+      return { ...plan, subQuestions: [...plan.subQuestions, { question: 'What do preprints report?', family: 'preprints', queries: ['LK-99 replication preprints'] }] };
+    };
+    const scripted = () =>
+      createScriptedModel((request) => {
+        if (request.system === PLANNER_SYSTEM) return { json: withPreprints() };
+        if (request.system === PLANNER_SYSTEM_STUDIES) return { json: withPreprints({ expectedStudies: studies }) };
+        if (request.system === TITLE_SYSTEM) return { json: { titles: [{ name: 'LK-99', title }] } };
+        if (request.system === GAP_SYSTEM) return { json: { studies: [] } };
+        throw new Error('unknown step');
+      });
+    const round1 = async (arm: 'on' | 'control') => {
+      const run = await runRetrieval(QUESTION, {}, { arm, valyu: fakeValyu(), model: scripted(), clock: noWait });
+      return run.plan.searches;
+    };
+    const on = await round1('on');
+    const preprints = on.filter((s) => s.study && s.family === 'preprints');
+    expect(preprints.map((s) => [s.query, s.study])).toEqual([
+      [title, { name: 'LK-99', title, only: true }],
+      ['2302.01318', { name: 'arXiv 2302.01318', only: true }],
+    ]);
+    const control = await round1('control');
+    expect(control.map((s) => s.family)).toEqual(on.map((s) => s.family));
+    expect(control.every((s) => !s.study)).toBe(true);
   });
 });

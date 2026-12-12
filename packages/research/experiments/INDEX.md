@@ -35,6 +35,12 @@ trial account). Run 0 below used Gemini (`gemini-3.8-flash`), which is no longer
 | planner | `36e402d38d3f` | run 1 (the product's planner) |
 | gap check | `3584440018f1` | run 1 |
 | writer | `e7bf480b9140` | fc42e1a: numbers in plain form, blogs shown last. Not yet measured; first used in E10 and E11 |
+| writer (W4 shape) | `f2c9cb961732` | writer W4: headline, key studies table, evidence and limits by topic, a year only when given; measured in `writer/INDEX.md` W4 |
+| writer (W4c, reporting only) | `3840951ff80c` | writer W4c: each sentence reports what its passages state, no inference; limits = estimates side by side and authors' stated limits; measured in `writer/INDEX.md` W4c |
+| writer (W4c round 2) | `00ae4a87283b` | writer W4c round 2: no source described by year, venue, tier or kind unless a passage says it; one study per row; `writer/INDEX.md` W4c |
+| writer (W4c round 3) | `df6eca6d4b74` | writer W4c round 3: a source's year as the list gives it, kind words only where title, passage or tier backs them, never peer-reviewed; code checks both in the one re-ask; `writer/INDEX.md` W4c |
+| writer (W4c final) | `c18c66ba71bd` | writer W4c final: round 3 plus "every detail in a sentence or cell is in a passage it cites; a cell cites a passage naming its study"; the full-set merge test, `writer/INDEX.md` W4c |
+| writer (W7) | `4b18b581fe31` | writer W7: the named studies found are passed in (studiesSearchedFor) and each with a result gets a row; randomised trials first, an observational study only where no trial makes the comparison; one row per study; one study gives a one-row table; result cells cite the study's own sources first; an experiment-or-benchmark form for the cells; measured in `writer/INDEX.md` W7 |
 | planner naming studies | `85191645b0ff` | E12 arm |
 | planner naming studies with paper titles | `a6ac7aa2d664` | E15 arm (not kept; option removed 13 Dec, with a test that the default search list did not change) |
 | named studies' paper titles, separate call | `6c7e8a0a7470` | E15c (measured as `TITLE_SYSTEM` in `runs/e15b/replay.ts`, same text and schema); product from 12 Dec |
@@ -43,6 +49,39 @@ trial account). Run 0 below used Gemini (`gemini-3.8-flash`), which is no longer
 | loop (E10 arms B and C) | `be58e9c97471` | E10 arms |
 
 ## Planned (rules fixed before running; list and order decided 12 Dec)
+
+**E20. Named-study search reaches preprints (rule fixed 13 Dec, before any code or run).** Found on the LK-99
+example: named searches went only to trials and PubMed, so a study that lives on arXiv could not be found, though
+Valyu returns arXiv 2307.12008 first by title, by id and by the planner's name (probe: `runs/lk99/probe.ts`).
+- **Change:** when the plan already searches preprints, each named study gets one preprints search (its title when
+  known, else the planner's query without the appended "trial"). The control arm gets the same number of ordinary
+  preprint searches. Names whose returned sources are the same paper (registry record, or 90% two-way title match)
+  become one entry in the trail; names that are different papers stay apart.
+- **Default path:** the eight plans that do not search preprints keep a byte-identical search list (golden test).
+- **Measure, before against after:** tuning Q3, Q4, Q9 (saved planner answers) and Q13 (W7's planner answer). The
+  planner answer is replayed, every other model call and every search is cached and shared, so only the new
+  searches differ. Per question: named studies found (returned by a search) and kept (in the selection); expected
+  records kept (Q3, Q4, Q9 from evals' tuning records; Q13 has none); added cost.
+- **Rule:** adopted if a named study is newly kept on at least one question and expected records kept fall on none.
+  If a found preprint is never kept, the change is not adopted as is: finding a paper and dropping it helps nobody.
+- **Then:** the LK-99 example run live once after deploy; evals re-runs the held-out plans that search preprints under
+  the new pin and reports both pins.
+
+**E20b. Named-study search reaches preprints, keeping only the study itself (rule fixed 13 Dec, before the replay).**
+E20 as built failed its rule (result under Finished). Variant B: the same preprints search per named study, but a
+result it returns is kept only if it is that study: its title is the study's expected title (90% of the words both
+ways) or it carries the arXiv id the name gives. Anything else the search returns is dropped, so it cannot add a
+source that is not the named study. A study with neither a title nor an arXiv id (a bare name) gets no preprints
+search: it could keep nothing, so it would only cost money. Its trail still shows its other searches and "not found".
+- **Rule (free replay of E20's saved answers on Q3, Q4, Q9, Q13):** every source B adds passes the identity rule;
+  every other kept source is identical to the pin's; expected records kept unchanged; the eight drug-trial plans
+  keep a byte-identical search list (golden test); the extra searches reserve and record cost and the control arm
+  makes the same number. PASS on all of these, then merge.
+- **Stated with the result:** how many named studies in the saved tuning plans carry a title or arXiv id, against a
+  bare name. The tuning set cannot show a gain: plans that search preprints already reach their famous papers. The
+  case rests on the probe (`runs/lk99/probe.ts`: Valyu returns arXiv 2307.12008 first by the planner's own name and by
+  title) and on one live example a reader found. Evals confirmed that no question in the 13-question held-out score
+  searches preprints, so those figures are untouched.
 
 **E16. Named-study search reaches patents, by title (rule fixed 12 Dec, before any run).** When the plan already
 searches patents (the planner routed the question there; patents are never a code-fixed family), one small call
@@ -344,6 +383,31 @@ two paragraphs later; Q1's headline numbers are cited to an editorial and a comm
   addition, not an experiment.
 
 ## Finished
+
+### E20 and E20b: named-study search reaches preprints (13 Dec). E20 NOT KEPT; E20b KEPT (pending the live check)
+
+Rules in "Planned" (E20, E20b). Scripts in `runs/e20/` (`run.ts` paid, `replay-b.ts` free) and `runs/lk99/probe.ts`.
+- **Why:** on the LK-99 example a reader found, every named study was "not found". Named searches went only to
+  trials and PubMed, while Valyu returns the original preprint (arXiv 2307.12008) first by its title, by its id and
+  by the planner's own name for it (probe, Valyu $0.005).
+- **E20 as built (paid run, Valyu $0.108, model $0.024): NOT KEPT by its rule.** On Q3, Q4, Q9 and Q13 it newly kept
+  no named study, and expected records kept did not change. Its searches added 25 kept sources; 3 were a named
+  study (each already held) and many were off topic ("serum lithium estimation" on a battery question).
+- **E20b (free replay of the same answers): KEPT.** A named preprints search keeps only the study itself. Q3 and Q4:
+  one search each, nothing kept, sources unchanged. Q9: one source added, PoseBusters' arXiv copy. Q13: no source
+  added; Leviathan's paper, held in the pin only as a web crawl of its PDF, is now carried by its arXiv record,
+  because selection already ranks a dataset record above a web page. This is a deviation from the letter of the rule
+  ("every other kept source identical"), accepted as within its intent: same paper, 8 passages before and after,
+  5,973 characters before and 6,526 after. The crawl held the author line, the abstract and an arXiv-mirror page's
+  navigation links; the record holds the introduction and the method section. Nothing lost; expected records kept
+  unchanged.
+- **The tuning set shows no gain, and why:** plans that already search preprints reach their famous papers with
+  their own queries. The case rests on the probe and on the one live example. Evals confirmed that no question in the
+  13-question held-out score searches preprints, so those figures are untouched.
+- **Reach:** B needs a title or an arXiv id. In the 11 tuning runs with a real title call, 18 of 20 named studies
+  had a title and 2 were bare names (TRIUMPH-1, TRIUMPH-4). A bare name gets no preprints search; its trail shows
+  its other searches and "not found".
+- **Cost:** one preprints search per titled study, about $0.002 to $0.005 each, only when the plan searches preprints.
 
 ### E17 and E17b: the trial's own paper read in full through Valyu Contents (13 Dec). Verdict: NOT KEPT, closed
 

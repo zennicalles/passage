@@ -112,6 +112,7 @@ describe('valyu client against the fake, through the real valyu-js', () => {
     fake.setFaults(() => ({ chargeThenDrop: true }));
     const f = await failureOf(client().valyu.search('charged then dropped', pubmed, never));
     expect([f.kind, f.possiblyCharged, f.attempts]).toEqual(['network', true, 1]);
+    expect(f.code).toMatch(/^[A-Z][A-Z0-9_]+$/); // the system error, so a log says why
     expect(fake.charges).toHaveLength(1);
   });
 

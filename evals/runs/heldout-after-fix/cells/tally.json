@@ -1,0 +1,134 @@
+{
+ "final": {
+  "all": {
+   "n": 138,
+   "supported": 121,
+   "partly": 16,
+   "not": 1,
+   "statedMoreWidely": 1,
+   "unanswered": 8
+  },
+  "headlineAndAnswer": {
+   "n": 138,
+   "supported": 121,
+   "partly": 16,
+   "not": 1,
+   "statedMoreWidely": 1,
+   "unanswered": 8
+  },
+  "limits": {
+   "n": 0,
+   "supported": 0,
+   "partly": 0,
+   "not": 0,
+   "statedMoreWidely": 0,
+   "unanswered": 0
+  },
+  "perQuestion": {
+   "q02": {
+    "n": 8,
+    "supported": 7,
+    "partly": 1,
+    "not": 0,
+    "statedMoreWidely": 1,
+    "unanswered": 0
+   },
+   "q03": {
+    "n": 16,
+    "supported": 14,
+    "partly": 2,
+    "not": 0,
+    "statedMoreWidely": 0,
+    "unanswered": 0
+   },
+   "q05": {
+    "n": 4,
+    "supported": 3,
+    "partly": 1,
+    "not": 0,
+    "statedMoreWidely": 0,
+    "unanswered": 0
+   },
+   "q06": {
+    "n": 4,
+    "supported": 3,
+    "partly": 1,
+    "not": 0,
+    "statedMoreWidely": 0,
+    "unanswered": 0
+   },
+   "q08": {
+    "n": 8,
+    "supported": 7,
+    "partly": 1,
+    "not": 0,
+    "statedMoreWidely": 0,
+    "unanswered": 0
+   },
+   "q13": {
+    "n": 4,
+    "supported": 3,
+    "partly": 0,
+    "not": 1,
+    "statedMoreWidely": 0,
+    "unanswered": 0
+   },
+   "q22": {
+    "n": 16,
+    "supported": 14,
+    "partly": 2,
+    "not": 0,
+    "statedMoreWidely": 0,
+    "unanswered": 0
+   },
+   "q24": {
+    "n": 15,
+    "supported": 11,
+    "partly": 4,
+    "not": 0,
+    "statedMoreWidely": 0,
+    "unanswered": 0
+   },
+   "q28": {
+    "n": 16,
+    "supported": 15,
+    "partly": 1,
+    "not": 0,
+    "statedMoreWidely": 0,
+    "unanswered": 0
+   },
+   "q29": {
+    "n": 16,
+    "supported": 15,
+    "partly": 1,
+    "not": 0,
+    "statedMoreWidely": 0,
+    "unanswered": 0
+   },
+   "q30": {
+    "n": 12,
+    "supported": 12,
+    "partly": 0,
+    "not": 0,
+    "statedMoreWidely": 0,
+    "unanswered": 0
+   },
+   "q36": {
+    "n": 15,
+    "supported": 13,
+    "partly": 2,
+    "not": 0,
+    "statedMoreWidely": 0,
+    "unanswered": 0
+   },
+   "q40": {
+    "n": 4,
+    "supported": 4,
+    "partly": 0,
+    "not": 0,
+    "statedMoreWidely": 0,
+    "unanswered": 8
+   }
+  }
+ }
+}

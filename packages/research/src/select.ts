@@ -22,7 +22,7 @@ export interface Dropped {
   valyuId: string;
   source: string;
   title: string;
-  reason: 'unknown_source' | 'no_named_entity';
+  reason: 'unknown_source' | 'no_named_entity' | 'not_the_named_study';
 }
 
 export interface SelectOptions {
@@ -32,7 +32,7 @@ export interface SelectOptions {
   /** E14: searches made for a named study, by search id. A result of such a search that names the study is kept
    *  even if it names none of the entities (a registry record says "alirocumab", not "PCSK9"), provided some other
    *  kept result names an entity, so an invented drug still ends with nothing. */
-  studyOf?: Record<string, { name: string; title?: string }>;
+  studyOf?: Record<string, { name: string; title?: string; only?: true }>;
   maxPassagesPerSource?: number;
 }
 
@@ -91,9 +91,28 @@ export function tierOf(s: Pick<Source, 'card' | 'trialNctId'>): SourceTier {
  * Passage text never counts.
  */
 export function isNamedStudy(s: Pick<Source, 'title' | 'card'>, name: string, title?: string): boolean {
-  if (mentions(s.title, name)) return true;
-  if (s.card.kind === 'trial' && (s.card.nctId.toUpperCase() === name.trim().toUpperCase() || (s.card.acronym && mentions(s.card.acronym, name)))) return true;
-  return Boolean(title && closeTitle(s.title, title));
+  return titleNames(s.title, name) || isRecordOf(s.card, name) || Boolean(title && closeTitle(s.title, title));
+}
+
+/** The title names the study as a whole word ("DELIVER", not "DELIVERANCE"). */
+export function titleNames(title: string, name: string): boolean {
+  return mentions(title, name);
+}
+
+/** The card is the study's registry record: its NCT id is the name, or its acronym names it. */
+export function isRecordOf(card: Source['card'], name: string): boolean {
+  return card.kind === 'trial' && (card.nctId.toUpperCase() === name.trim().toUpperCase() || Boolean(card.acronym && mentions(card.acronym, name)));
+}
+
+/** An arXiv id in a name ("arXiv 2307.12008", "2307.12008v2"), without its version. */
+export function arxivIdIn(name: string): string | undefined {
+  return /(?<![\d.])(\d{4}\.\d{4,5})(?:v\d+)?(?![\d.])/.exec(name)?.[1];
+}
+
+/** The result is the named study itself: its title is the study's expected title, or its link carries the name's arXiv id. */
+export function isTheStudy(title: string, url: string, study: { name: string; title?: string }): boolean {
+  const arxiv = arxivIdIn(study.name);
+  return Boolean((study.title && closeTitle(title, study.title)) || (arxiv && new RegExp(`(?<![\\d.])${arxiv.replace('.', '\\.')}(?![\\d])`).test(url)));
 }
 
 /**
@@ -180,6 +199,18 @@ export function selectSources(searches: SearchResults[], options: SelectOptions 
       const rec = parseResult(r);
       if (!rec) {
         dropped.push(drop(s.searchId, r, 'unknown_source'));
+        continue;
+      }
+      const only = options.studyOf?.[s.searchId];
+      if (only?.only) {
+        // E20b: a search that may keep only the named study itself.
+        if (isTheStudy(rec.title, String(r.url ?? ''), only)) {
+          const it = { searchId: s.searchId, rec, seq: items.length };
+          items.push(it);
+          named.push(it);
+        } else {
+          dropped.push(drop(s.searchId, r, 'not_the_named_study'));
+        }
         continue;
       }
       if (entities.length) {

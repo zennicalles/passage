@@ -137,7 +137,7 @@ describe('finished examples', () => {
     try {
       const one = await fetch(`${base}/tasks/sample-pcsk9`, { headers: auth });
       expect(one.status).toBe(200);
-      expect(await one.json()).toEqual(examples[0]);
+      expect(await one.json()).toEqual(examples.find((e) => e.id === 'sample-pcsk9'));
       const again = await fetch(`${base}/tasks/sample-pcsk9`, { headers: { ...auth, 'if-none-match': one.headers.get('etag')! } });
       expect(again.status).toBe(304);
       const list = await (await fetch(`${base}/tasks?ids=sample-pcsk9,missing`, { headers: auth })).json() as { tasks: { id: string; status: string }[] };

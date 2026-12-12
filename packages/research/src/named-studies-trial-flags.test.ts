@@ -53,7 +53,7 @@ const ownPaper = source('S2', [['P3', 'The primary outcome occurred in 512 of 31
 const review = source('S3', [['P4', 'In DELIVER, dapagliflozin reduced the primary outcome by 18% (HR 0.82).'], ['P5', 'Two trials disagreed on mortality.']]);
 const sources = [registry, ownPaper, review];
 
-describe('trialFlags (contract item 20d)', () => {
+describe('trialFlags: a registry record or a paper linked to it', () => {
   const s = (text: string, passageIds: string[]): WrittenSentence => ({ text, passageIds, section: 0, paragraph: 0 });
 
   it('flags a sentence naming a held trial that cites neither its record nor a linked paper', () => {
@@ -84,7 +84,7 @@ describe('trialFlags (contract item 20d)', () => {
   });
 });
 
-describe('named studies (contract item 20b)', () => {
+describe('named studies', () => {
   const study = (name: string, status: NamedStudy['status'], sourceIds: string[]): NamedStudy => ({ name, origin: 'plan', namedIn: [], status, searchIds: [], sourceIds });
 
   it('marks a found study cited when the report cites one of its sources, and leaves the rest', () => {

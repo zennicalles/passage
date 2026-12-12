@@ -1,0 +1,16 @@
+{
+ "seed": "e11-2026-12-13",
+ "instrument": "sources",
+ "arms": [
+  "A",
+  "B",
+  "C"
+ ],
+ "questions": [
+  "Q2",
+  "Q5",
+  "Q9"
+ ],
+ "pairs": 126,
+ "wider": "\\b(only (to|for|in|at|on|among|with)|applies only|specifically|narrower|subgroup|sub-group|subset|limited to|restricted to|not (a )?general|not (all|every|overall)|rather than (all|overall|the whole)|for unseen|in one (arm|group|trial|dose|model))\\b"
+}

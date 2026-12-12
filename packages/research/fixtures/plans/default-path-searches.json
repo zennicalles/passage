@@ -1,5 +1,5 @@
 {
- "about": "Round-1 searches built from saved-plans.json by test-support/default-path.ts, recorded before the not-kept studyTitles option was removed (13 Dec 2026).",
+ "about": "Round-1 searches built from saved-plans.json by test-support/default-path.ts, recorded before the not-kept studyTitles option was removed (13 Dec 2026). Q3, Q4 and Q9 re-recorded for E20 (named studies also searched in preprints when the plan searches preprints); every other plan unchanged.",
  "searches": {
   "Q1": {
    "off": [
@@ -95,7 +95,8 @@
     "trials | perovskite solar cells operational stability degradation mechanisms review | valyu/valyu-clinical-trials",
     "trials | What limits the operational stability of perovskite solar cells, and how far do encapsulation and other strategies extend their lifetime? | valyu/valyu-clinical-trials",
     "papers | What limits the operational stability of perovskite solar cells, and how far do encapsulation and other strategies extend their lifetime? | valyu/valyu-pubmed",
-    "papers | What degradation mechanisms limit the operational stability of perovskite solar cells? | valyu/valyu-pubmed"
+    "papers | What degradation mechanisms limit the operational stability of perovskite solar cells? | valyu/valyu-pubmed",
+    "preprints | What limits the operational stability of perovskite solar cells, and how far do encapsulation and other strategies extend their lifetime? | valyu/valyu-arxiv,valyu/valyu-biorxiv,valyu/valyu-medrxiv"
    ],
    "on": [
     "papers | perovskite solar cells operational stability degradation mechanisms review | valyu/valyu-pubmed",
@@ -106,7 +107,8 @@
     "trials | perovskite solar cells operational stability degradation mechanisms review | valyu/valyu-clinical-trials",
     "trials | Hoke et al. 2015 photoinduced halide segregation in mixed-halide perovskites trial | valyu/valyu-clinical-trials",
     "papers | Hoke et al. 2015 photoinduced halide segregation in mixed-halide perovskites trial | valyu/valyu-pubmed",
-    "papers | The main results paper of the Hoke et al. 2015 photoinduced halide segregation in mixed-halide perovskites study | valyu/valyu-pubmed"
+    "papers | The main results paper of the Hoke et al. 2015 photoinduced halide segregation in mixed-halide perovskites study | valyu/valyu-pubmed",
+    "preprints | The main results paper of the Hoke et al. 2015 photoinduced halide segregation in mixed-halide perovskites study | valyu/valyu-arxiv,valyu/valyu-biorxiv,valyu/valyu-medrxiv"
    ]
   },
   "Q4": {
@@ -127,7 +129,8 @@
     "web | sulfide solid electrolyte ionic conductivity Li10GeP2S12 Li6PS5Cl | ",
     "trials | What do recent patents and papers report on sulfide solid-state electrolytes for lithium batteries, including ionic conductivity and stability against lithium metal? | valyu/valyu-clinical-trials",
     "papers | What do recent patents and papers report on sulfide solid-state electrolytes for lithium batteries, including ionic conductivity and stability against lithium metal? | valyu/valyu-pubmed",
-    "papers | What ionic conductivities do published papers report for sulfide solid-state electrolytes such as Li10GeP2S12 and argyrodite Li6PS5Cl? | valyu/valyu-pubmed"
+    "papers | What ionic conductivities do published papers report for sulfide solid-state electrolytes such as Li10GeP2S12 and argyrodite Li6PS5Cl? | valyu/valyu-pubmed",
+    "preprints | What do recent patents and papers report on sulfide solid-state electrolytes for lithium batteries, including ionic conductivity and stability against lithium metal? | valyu/valyu-arxiv,valyu/valyu-biorxiv,valyu/valyu-medrxiv"
    ],
    "on": [
     "papers | sulfide solid electrolyte ionic conductivity Li10GeP2S12 Li6PS5Cl | valyu/valyu-pubmed",
@@ -138,7 +141,8 @@
     "web | sulfide solid electrolyte ionic conductivity Li10GeP2S12 Li6PS5Cl | ",
     "trials | Kamaya et al. 2011 Nature Materials lithium superionic conductor trial | valyu/valyu-clinical-trials",
     "papers | Kamaya et al. 2011 Nature Materials lithium superionic conductor trial | valyu/valyu-pubmed",
-    "papers | The main results paper of the Kamaya et al. 2011 Nature Materials lithium superionic conductor study | valyu/valyu-pubmed"
+    "papers | The main results paper of the Kamaya et al. 2011 Nature Materials lithium superionic conductor study | valyu/valyu-pubmed",
+    "preprints | The main results paper of the Kamaya et al. 2011 Nature Materials lithium superionic conductor study | valyu/valyu-arxiv,valyu/valyu-biorxiv,valyu/valyu-medrxiv"
    ]
   },
   "Q5": {
@@ -306,9 +310,11 @@
     "trials | How accurate is AlphaFold 3 at predicting protein-ligand complexes compared with classical docking? | valyu/valyu-clinical-trials",
     "papers | How accurate is AlphaFold 3 at predicting protein-ligand complexes compared with classical docking? | valyu/valyu-pubmed",
     "papers | How accurate is AlphaFold 3 at predicting protein-ligand complex structures on standard benchmarks? | valyu/valyu-pubmed",
+    "preprints | How accurate is AlphaFold 3 at predicting protein-ligand complexes compared with classical docking? | valyu/valyu-arxiv,valyu/valyu-biorxiv,valyu/valyu-medrxiv",
     "trials | How accurate is AlphaFold 3 at predicting protein-ligand complex structures on standard benchmarks? | valyu/valyu-clinical-trials",
     "papers | How does AlphaFold 3 ligand pose accuracy compare with classical molecular docking on the same test sets? | valyu/valyu-pubmed",
-    "papers | Does AlphaFold 3 produce physically valid ligand poses, and how does it perform on novel pockets and unseen ligands? | valyu/valyu-pubmed"
+    "papers | Does AlphaFold 3 produce physically valid ligand poses, and how does it perform on novel pockets and unseen ligands? | valyu/valyu-pubmed",
+    "preprints | How accurate is AlphaFold 3 at predicting protein-ligand complex structures on standard benchmarks? | valyu/valyu-arxiv,valyu/valyu-biorxiv,valyu/valyu-medrxiv"
    ],
    "on": [
     "papers | AlphaFold 3 protein-ligand complex accuracy benchmark | valyu/valyu-pubmed",
@@ -320,9 +326,11 @@
     "trials | Accurate structure prediction of biomolecular interactions with AlphaFold 3 trial | valyu/valyu-clinical-trials",
     "papers | Accurate structure prediction of biomolecular interactions with AlphaFold 3 trial | valyu/valyu-pubmed",
     "papers | The main results paper of the Accurate structure prediction of biomolecular interactions with AlphaFold 3 study | valyu/valyu-pubmed",
+    "preprints | The main results paper of the Accurate structure prediction of biomolecular interactions with AlphaFold 3 study | valyu/valyu-arxiv,valyu/valyu-biorxiv,valyu/valyu-medrxiv",
     "trials | PoseBusters benchmark AlphaFold 3 docking ligand poses | valyu/valyu-clinical-trials",
     "papers | PoseBusters benchmark AlphaFold 3 docking ligand poses | valyu/valyu-pubmed",
-    "papers | The main results paper of the PoseBusters study | valyu/valyu-pubmed"
+    "papers | The main results paper of the PoseBusters study | valyu/valyu-pubmed",
+    "preprints | The main results paper of the PoseBusters study | valyu/valyu-arxiv,valyu/valyu-biorxiv,valyu/valyu-medrxiv"
    ]
   },
   "Q10": {

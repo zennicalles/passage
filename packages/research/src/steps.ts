@@ -3,11 +3,12 @@ import { PipelineStop, type ModelClient, type ModelRequest, type ModelResponse, 
 
 // Output limits include thinking: on Claude Haiku 5.5 thinking counts inside max_tokens, and a call that hits the
 // limit is billed and returns no answer (engine measured 421 thinking tokens on a small summary at effort low).
-// Worst cases at Haiku's price: planner and follow-up check about $0.004 each, writer about $0.013.
+// Worst cases at Haiku's price: planner and follow-up check about $0.004 each, writer about $0.021. The writer's
+// limit is 32,000 because its thinking at default effort ran to about 20,000 tokens (experiments/writer/INDEX.md, W4c).
 export const PIPELINE_LIMITS: PipelineLimits = {
   plannerMaxOutputTokens: 8_000,
   plannerMaxInputChars: 12_000,
-  writerMaxOutputTokens: 16_000,
+  writerMaxOutputTokens: 32_000,
   writerMaxInputChars: 90_000,
 };
 export const key = (stage: string, round: number, index: number) => `${stage}-${round}-${String(index).padStart(2, '0')}`;

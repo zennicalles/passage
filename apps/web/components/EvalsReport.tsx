@@ -1,7 +1,7 @@
 // The /evals page body: how we measured the system, read from the evals package's site file.
 // A section that has not been measured is null and says so; it never shows a number.
 import type { EvalsSite } from 'evals/site';
-import { pct, pts, usd } from '@/lib/evals-format';
+import { dayDate, pct, pts, usd } from '@/lib/evals-format';
 import { BlindReaders, ExpertReview, HarnessSection, JudgeCandidates, OutsideSection, RawOutputs, type RunFile } from './EvalsCompare';
 
 type Retrieval = NonNullable<EvalsSite['retrieval']>;
@@ -132,7 +132,7 @@ function Comparisons({ retrieval }: { retrieval: Retrieval }) {
   );
 }
 
-/** Item 21: where the improvement's finds came from, shown as detail inside the one improvement. */
+/** Where the improvement's finds came from, shown as detail inside the one improvement. */
 function Origins({ retrieval }: { retrieval: Retrieval }) {
   const o = retrieval.onOrigins;
   if (!o || o.found === 0) return null;
@@ -326,7 +326,7 @@ export function EvalsReport({ site, runFiles = null }: { site: EvalsSite; runFil
         <SectionHead id="cost" provisional={site.provisional?.cost} title="What it costs" />
         <p className="text-sm">
           {site.cost.perTaskMeanUsd === null ? 'Cost per question: not measured yet.' : <>A question costs <span className="font-mono">{usd(site.cost.perTaskMeanUsd)}</span> on average, at most <span className="font-mono">{usd(site.cost.perTaskMaxUsd ?? site.cost.perTaskMeanUsd)}</span>.</>}{' '}
-          This evaluation run spent <span className="font-mono">{usd(site.cost.runValyuUsd)}</span> on search and <span className="font-mono">{usd(site.cost.runModelUsd)}</span> on the model.
+          {site.cost.spentAsOf ? `As of ${dayDate(site.cost.spentAsOf)}, this evaluation had spent ` : 'This evaluation run spent '}<span className="font-mono">{usd(site.cost.runValyuUsd)}</span> on search and <span className="font-mono">{usd(site.cost.runModelUsd)}</span> on the model.
         </p>
       </section>
 
