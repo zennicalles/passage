@@ -1,7 +1,8 @@
 // pnpm verify:clean [commit]: checks a commit the way a reviewer meets it, on a fresh copy instead of this working
 // tree, with that commit's own checks. Clones the commit to a temp folder, then runs the copy's own
 // scripts/verify-clean.mjs there (its inner mode, below), so a result can only say what the checker at that commit
-// checks, whichever version of this file started it. The steps: frozen install, typecheck of every package, lint,
+// checks, whichever version of this file started it. The steps: the commit-message rule for every commit it can
+// reach (scripts/commit-messages.mjs), frozen install, typecheck of every package, lint,
 // every test (the workspace's with the Firestore emulator, so the store, worker and API tests run too, and the
 // website's under its own config, side by side), and the website's bundle check (a build with made-up secrets,
 // searched for them). Prints one totals line, removes the copy and stops everything it started. Runs at below-normal
@@ -155,6 +156,16 @@ async function inner(dir) {
   };
 
   try {
+    // Every commit this one can reach follows the commit-message rule (scripts/commit-messages.mjs).
+    const rules = join(dir, 'scripts', 'commit-messages.mjs');
+    if (existsSync(rules)) {
+      const { checkCommits } = await import(`file://${rules.replaceAll('\\', '/')}`);
+      const { count, bad } = checkCommits(dir);
+      if (bad.length) {
+        fail('commit messages', bad.slice(0, 20).map((c) => `${c.id.slice(0, 12)} ${c.message.split('\n')[0].slice(0, 60)}: ${c.breaches.join('; ')}`).join('\n'));
+      } else parts.push(`commits ${count} ok`);
+    }
+
     const install = await run('pnpm', ['install', '--frozen-lockfile', '--prefer-offline']);
     if (!install.ok) {
       fail('install', install.out);
