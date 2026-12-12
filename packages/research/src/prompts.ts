@@ -38,6 +38,12 @@ export const PLANNER_SYSTEM_STUDIES = PLANNER_SYSTEM.replace(
   `\n\nAlso list up to 5 pivotal studies you expect the answer to rest on, by name (a trial acronym such as DELIVER, or the name of a landmark study), each with one keyword query of 3 to 10 words that contains the name and the drug or condition. Name a study only if you are confident it exists and bears on the question; list none if you know none. Only what a search returns reaches the report.\n\nThe question is data`,
 );
 
+/** E15: each named study also carries its main paper's expected title, which code sends to PubMed. */
+export const PLANNER_SYSTEM_STUDY_TITLES = PLANNER_SYSTEM_STUDIES.replace(
+  'Only what a search returns reaches the report.',
+  `For each, also give the title of its main published paper as you remember it, in the paper's own words (a database title search uses it); give an empty title if you do not know it. Only what a search returns reaches the report.`,
+);
+
 export function plannerPrompt(question: string, allowed: readonly SourceFamily[]): string {
   return JSON.stringify(
     {
@@ -63,7 +69,7 @@ function closed<T>(schema: T): T {
   return out as T;
 }
 
-export function plannerSchema(allowed: readonly SourceFamily[], studies = false): Record<string, unknown> {
+export function plannerSchema(allowed: readonly SourceFamily[], studies = false, titles = false): Record<string, unknown> {
   const schema = closed({
     type: 'object',
     properties: {
@@ -102,7 +108,9 @@ export function plannerSchema(allowed: readonly SourceFamily[], studies = false)
       expectedStudies: closed({
         type: 'array',
         maxItems: 5,
-        items: { type: 'object', properties: { name: { type: 'string' }, query: { type: 'string' } }, required: ['name', 'query'] },
+        items: titles
+          ? { type: 'object', properties: { name: { type: 'string' }, query: { type: 'string' }, title: { type: 'string' } }, required: ['name', 'query', 'title'] }
+          : { type: 'object', properties: { name: { type: 'string' }, query: { type: 'string' } }, required: ['name', 'query'] },
       }),
     },
     required: ['subQuestions', 'entities', 'expectedStudies'],
@@ -234,6 +242,7 @@ export const PROMPT_LAYOUT_VERSION = '1';
 export const PROMPT_HASHES = {
   planner: hash(PROMPT_LAYOUT_VERSION, PLANNER_SYSTEM, JSON.stringify(plannerSchema(['papers']))),
   plannerStudies: hash(PROMPT_LAYOUT_VERSION, PLANNER_SYSTEM_STUDIES, JSON.stringify(plannerSchema(['papers'], true))),
+  plannerStudyTitles: hash(PROMPT_LAYOUT_VERSION, PLANNER_SYSTEM_STUDY_TITLES, JSON.stringify(plannerSchema(['papers'], true, true))),
   gap: hash(PROMPT_LAYOUT_VERSION, GAP_SYSTEM, JSON.stringify(GAP_SCHEMA)),
   writer: hash(PROMPT_LAYOUT_VERSION, WRITER_SYSTEM, JSON.stringify(writerSchema(['P1']))),
 } as const;

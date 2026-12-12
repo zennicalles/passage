@@ -1,7 +1,7 @@
 import { createScriptedModel, type ScriptedReply } from '@research-service/providers/testing';
 import { PipelineStop, ProviderFailure, Report, Source, type ModelRequest, type SourceFamily } from '@research-service/shared';
 import { describe, expect, it } from 'vitest';
-import { GAP_SYSTEM, PLANNER_SYSTEM, PLANNER_SYSTEM_STUDIES, WRITER_SYSTEM } from './prompts.ts';
+import { GAP_SYSTEM, PLANNER_SYSTEM, PLANNER_SYSTEM_STUDIES, PLANNER_SYSTEM_STUDY_TITLES, WRITER_SYSTEM } from './prompts.ts';
 import { acceptNames, fixFamilies, isBlog, readPlan, readStudies, searchStatus, type Plan } from './pipeline.ts';
 import { runPipelineInMemory, runRetrieval } from './retrieval.ts';
 import { fakeValyu } from './test-support/fake-valyu.ts';
@@ -390,6 +390,31 @@ describe('E12: the planner names the studies it expects', () => {
     const run = await runRetrieval(QUESTION, {}, { arm: 'off', valyu, model: m, clock: noWait, research: { namedStudies: true } });
     expect(run.plan.studies).toEqual([{ name: 'DELIVER', query: 'DELIVER dapagliflozin heart failure' }]);
     expect(run.searches.slice(-2).map((s) => `${s.family}:${s.query}`)).toEqual(['trials:DELIVER dapagliflozin heart failure', 'papers:DELIVER dapagliflozin heart failure']);
-    expect(run.plan.searches.slice(-2).map((s) => s.study)).toEqual(['DELIVER', 'DELIVER']);
+    expect(run.plan.searches.slice(-2).map((s) => s.study)).toEqual([{ name: 'DELIVER' }, { name: 'DELIVER' }]);
+  });
+
+  it('E15: with titles, PubMed is searched by the expected title and the registry by the name; a short title is ignored', async () => {
+    const valyu = fakeValyu();
+    const title = 'Dapagliflozin in heart failure with mildly reduced or preserved ejection fraction';
+    const m = createScriptedModel((request) => {
+      if (request.system === PLANNER_SYSTEM_STUDY_TITLES)
+        return {
+          json: q2Plan({
+            expectedStudies: [
+              { name: 'DELIVER', query: 'DELIVER dapagliflozin heart failure', title },
+              { name: 'DAPA-HF', query: 'DAPA-HF dapagliflozin', title: 'DAPA-HF trial' },
+            ],
+          }),
+        };
+      throw new Error('unknown step');
+    });
+    const run = await runRetrieval(QUESTION, {}, { arm: 'off', valyu, model: m, clock: noWait, research: { namedStudies: true, studyTitles: true } });
+    expect(run.searches.slice(-4).map((s) => `${s.family}:${s.query}`)).toEqual([
+      'trials:DELIVER dapagliflozin heart failure',
+      `papers:${title}`,
+      'trials:DAPA-HF dapagliflozin',
+      'papers:DAPA-HF dapagliflozin',
+    ]);
+    expect(run.plan.searches.slice(-4).map((s) => s.study)).toEqual([{ name: 'DELIVER' }, { name: 'DELIVER', title }, { name: 'DAPA-HF' }, { name: 'DAPA-HF' }]);
   });
 });

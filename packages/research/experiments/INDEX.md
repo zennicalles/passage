@@ -36,6 +36,7 @@ trial account). Run 0 below used Gemini (`gemini-3.8-flash`), which is no longer
 | gap check | `3584440018f1` | run 1 |
 | writer | `e7bf480b9140` | fc42e1a: numbers in plain form, blogs shown last. Not yet measured; first used in E10 and E11 |
 | planner naming studies | `85191645b0ff` | E12 arm |
+| planner naming studies with paper titles | `a6ac7aa2d664` | E15 arm |
 | loop (E10 arms B and C) | `be58e9c97471` | E10 arms |
 
 ## Planned (rules fixed before running; list and order decided 12 Dec)
@@ -196,6 +197,19 @@ planner knew DAPA-HF, EMPEROR and DELIVER but spent them on one crowded web quer
   Valyu cost.
 - Rule written first: keep if key records held rise on both repeats with at most 1 useless name per question on
   average and the cost inside the cap. It is also offered as a tool to the E10 loops if kept.
+
+**E15. A named paper is searched by its expected title.** (from E12's misses, 12 Dec: 14 of 18 missed key records
+are held by Valyu but never came back; an exact-title search found Druker 2001 at PubMed rank 1, whose abstract says
+STI571 where our author-year query said imatinib.)
+- Arm: the planner also gives each named study's expected paper title when it knows it. The PubMed search for that
+  study uses the title; the registry search keeps the name. Same number of searches, so the same cost per task. A
+  result of the title search is also kept past the entity filter when its title matches the expected one (E14's
+  rule, with the title in place of the name).
+- Against: E12 + E14 (18 and 18 of 25 on the replay).
+- Measures: key records held; how often a title search returns the paper it names (rank 1 to 5); titles that
+  match no real paper.
+- Rule written first: keep if key records held rise on both repeats and nothing held on both E12 + E14 repeats
+  is lost on both. Cost about $0.8 Valyu and $0.03 model (retrieval only, 11 questions x 2).
 
 **E13. Is newer evidence preferred, and primary over commentary?** Also a retrieval check from a reviewer's reading
 of Q7 (12 Dec): no outcome trial after 2018 reached Q7's sources. A reviewer recalls, unchecked, a newer evolocumab

@@ -25,6 +25,7 @@ import {
   GAP_SYSTEM,
   PLANNER_SYSTEM,
   PLANNER_SYSTEM_STUDIES,
+  PLANNER_SYSTEM_STUDY_TITLES,
   WRITER_SYSTEM,
   gapPrompt,
   plannerPrompt,
@@ -72,8 +73,8 @@ export interface PlannedSearch {
   subQuestionId: string;
   family: SourceFamily;
   query: string;
-  /** E12: the study this search is for, when the planner named it. */
-  study?: string;
+  /** E12: the study this search is for, when the planner named it, and (E15) its expected paper title. */
+  study?: { name: string; title?: string };
 }
 
 export interface Plan {
@@ -83,7 +84,7 @@ export interface Plan {
   /** True when the model's plan was unusable and code built a plain one from the question. */
   fallback: boolean;
   /** E12: the studies the planner expects, each searched by name. */
-  studies?: { name: string; query: string }[];
+  studies?: { name: string; query: string; title?: string }[];
 }
 
 /** Experiment arms inside the fixed pipeline. Unset, research() runs as the product does. */
@@ -92,20 +93,26 @@ export interface ResearchOptions {
   families?: 'model' | 'code';
   /** E12: the planner names up to 5 expected studies; code sends each name to the registry and to PubMed. */
   namedStudies?: boolean;
+  /** E15: with namedStudies, the planner also gives each study's expected paper title, and PubMed is searched by it. */
+  studyTitles?: boolean;
 }
 
 export const MAX_NAMED_STUDIES = 5;
 
 /** E12: the planner's expected studies, cleaned: a usable name, a query that holds it, no repeats. */
-export function readStudies(text: string): { name: string; query: string }[] {
+export function readStudies(text: string): { name: string; query: string; title?: string }[] {
   // Read on their own: names are still useful when the rest of the plan was not.
-  const parsed = z.object({ expectedStudies: z.array(z.object({ name: z.string(), query: z.string() })) }).safeParse(parseJson(text));
-  const out: { name: string; query: string }[] = [];
+  const parsed = z
+    .object({ expectedStudies: z.array(z.object({ name: z.string(), query: z.string(), title: z.string().optional() })) })
+    .safeParse(parseJson(text));
+  const out: { name: string; query: string; title?: string }[] = [];
   for (const st of parsed.success ? parsed.data.expectedStudies : []) {
     const name = clip(st.name, 80);
     if (normalise(name).length < 3 || out.some((o) => normalise(o.name) === normalise(name))) continue;
     const query = clip(st.query, MAX_QUERY_CHARS);
-    out.push({ name, query: mentionedIn(query, name) ? query : `${name} trial` });
+    // E15: a title is used only if it is long enough to be a title rather than a keyword or two.
+    const title = clip(st.title?.trim() ?? '', MAX_QUERY_CHARS);
+    out.push({ name, query: mentionedIn(query, name) ? query : `${name} trial`, ...(title.split(/\s+/).length >= 4 ? { title } : {}) });
     if (out.length >= MAX_NAMED_STUDIES) break;
   }
   return out;
@@ -488,10 +495,10 @@ export async function research(ctx: PipelineContext, opts: ResearchOptions = {})
 
   await ctx.progress.stage('planning', 'Planning the searches');
   const planRequest: ModelRequest = {
-    system: opts.namedStudies ? PLANNER_SYSTEM_STUDIES : PLANNER_SYSTEM,
+    system: opts.namedStudies ? (opts.studyTitles ? PLANNER_SYSTEM_STUDY_TITLES : PLANNER_SYSTEM_STUDIES) : PLANNER_SYSTEM,
     prompt: plannerPrompt(clip(ctx.question, 2000), allowed),
     maxOutputTokens: PIPELINE_LIMITS.plannerMaxOutputTokens,
-    responseSchema: plannerSchema(allowed, opts.namedStudies),
+    responseSchema: plannerSchema(allowed, opts.namedStudies, opts.namedStudies && opts.studyTitles),
   };
   const planned = await ctx.runStep({
     key: 'plan-1-00',
@@ -507,7 +514,9 @@ export async function research(ctx: PipelineContext, opts: ResearchOptions = {})
     plan = { ...plan, studies };
     for (const st of studies) {
       for (const family of ['trials', 'papers'] as const) {
-        if (allowed.includes(family)) plan.searches.push({ subQuestionId: '', family, query: st.query, study: st.name });
+        if (!allowed.includes(family)) continue;
+        const byTitle = opts.studyTitles && family === 'papers' && st.title;
+        plan.searches.push({ subQuestionId: '', family, query: byTitle ? st.title! : st.query, study: { name: st.name, ...(byTitle ? { title: st.title } : {}) } });
       }
     }
   }
