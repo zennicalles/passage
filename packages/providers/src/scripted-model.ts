@@ -44,7 +44,7 @@ export function createScriptedModel(script: Script): ScriptedModel {
         outputTokens: reply.usage?.outputTokens ?? Math.ceil(text.length / 4),
         thoughtsTokens: reply.usage?.thoughtsTokens ?? 0,
       };
-      return { text, usage, modelVersion: 'scripted', costUsd: modelCostUsd(usage), ms: reply.delayMs ?? 0, attempts: 1 };
+      return { text, usage, modelVersion: 'scripted', costUsd: modelCostUsd(usage, Date.now()), ms: reply.delayMs ?? 0, attempts: 1 };
     },
   };
 }

@@ -1,0 +1,109 @@
+// The step ledger in Firestore: runStep's memory, so a restarted task replays finished steps instead of paying
+// for them again. Each move is one transaction over the task document (budget, lease) and the step document, and
+// each one checks the lease generation first, so a worker that lost the task cannot write to it.
+import { Timestamp, type DocumentReference, type Firestore, type Transaction } from '@google-cloud/firestore';
+import { release, reserve, settle, wrapUpReached, type BudgetState, type LedgerStep, type StepLedger } from '@research-service/providers';
+import { isFinal, type StepDoc, type TaskDoc } from './docs.ts';
+import { LeaseLost, TX_OPTIONS } from './store.ts';
+import { withTaskLock } from './task-lock.ts';
+
+export interface FirestoreLedger extends StepLedger {
+  /** The budget as of this worker's last write; enough for the pipeline's synchronous 80% check. */
+  wrapUpReached(): boolean;
+  lastBudget(): BudgetState | undefined;
+}
+
+export function createFirestoreLedger(db: Firestore, taskId: string, generation: number, now: () => number = Date.now): FirestoreLedger {
+  const taskRef = db.collection('tasks').doc(taskId) as DocumentReference<TaskDoc>;
+  const stepRef = (key: string) => taskRef.collection('steps').doc(key) as DocumentReference<StepDoc>;
+  let cached: BudgetState | undefined;
+
+  async function owned(tx: Transaction): Promise<TaskDoc> {
+    const task = (await tx.get(taskRef)).data();
+    if (!task || isFinal(task) || task.lease.generation !== generation) throw new LeaseLost(taskId);
+    return task;
+  }
+
+  async function stepIn(tx: Transaction, key: string): Promise<StepDoc> {
+    const step = (await tx.get(stepRef(key))).data();
+    if (!step) throw new Error(`ledger has no step ${key}`);
+    return step;
+  }
+
+  /** One ledger move: read the task and step, compute, write both. */
+  async function move(key: string, change: (task: TaskDoc, step: StepDoc) => { budget: BudgetState; step: Partial<StepDoc>; costByKind?: TaskDoc['costByKind'] }) {
+    await withTaskLock(taskId, () => db.runTransaction(async (tx) => {
+      const task = await owned(tx);
+      const step = await stepIn(tx, key);
+      const next = change(task, step);
+      tx.update(stepRef(key), { ...next.step, updatedAt: Timestamp.fromMillis(now()) });
+      tx.update(taskRef, { budget: next.budget, version: task.version + 1, ...(next.costByKind ? { costByKind: next.costByKind } : {}) });
+      cached = next.budget;
+    }, TX_OPTIONS));
+  }
+
+  return {
+    wrapUpReached: () => (cached ? wrapUpReached(cached) : false),
+    lastBudget: () => cached,
+
+    async read(key) {
+      const step = (await stepRef(key).get()).data();
+      if (!step) return undefined;
+      const { valueJson, updatedAt: _updatedAt, ...rest } = step;
+      return { ...rest, ...(valueJson !== undefined ? { value: JSON.parse(valueJson) as unknown } : {}) } as LedgerStep;
+    },
+
+    async abandon(key) {
+      await move(key, (task, step) => {
+        if (step.status !== 'pending') return { budget: task.budget, step: {} };
+        return { budget: release(task.budget, step.reservedUsd, true), step: { reservedUsd: 0 } };
+      });
+    },
+
+    async begin({ key, kind, owner, reserveUsd, optional, fromWriterReserve }) {
+      return withTaskLock(taskId, () => db.runTransaction(async (tx) => {
+        const task = await owned(tx);
+        const previous = (await tx.get(stepRef(key))).data();
+        const result = reserve(task.budget, { reserveUsd, optional, fromWriterReserve, paid: kind !== 'code' });
+        cached = task.budget;
+        if (!result.ok) return { started: false as const, reason: result.reason };
+        const step: StepDoc = { key, kind, status: 'pending', owner, attempt: (previous?.attempt ?? 0) + 1, reservedUsd: reserveUsd, updatedAt: Timestamp.fromMillis(now()) };
+        tx.set(stepRef(key), step);
+        tx.update(taskRef, { budget: result.state, version: task.version + 1 });
+        cached = result.state;
+        return { started: true as const };
+      }, TX_OPTIONS));
+    },
+
+    async finish(key, _owner, value, costUsd) {
+      await move(key, (task, step) => {
+        const costByKind = { ...task.costByKind };
+        if (step.kind === 'valyu') costByKind.valyuUsd += costUsd;
+        if (step.kind === 'model') costByKind.modelUsd += costUsd;
+        return {
+          budget: settle(task.budget, step.reservedUsd, costUsd),
+          step: { status: 'done', reservedUsd: 0, costUsd, ...(value !== undefined ? { valueJson: JSON.stringify(value) } : {}) },
+          costByKind,
+        };
+      });
+    },
+
+    async attemptFailed(key, _owner, possiblyCharged) {
+      await move(key, (task, step) => ({ budget: release(task.budget, step.reservedUsd, possiblyCharged), step: { reservedUsd: 0 } }));
+    },
+
+    async fail(key, _owner, failure) {
+      await move(key, (task, step) => ({
+        budget: release(task.budget, step.reservedUsd, failure.possiblyCharged),
+        step: { status: 'failed', reservedUsd: 0, failure },
+      }));
+    },
+
+    async budget() {
+      const task = (await taskRef.get()).data();
+      if (!task) throw new LeaseLost(taskId);
+      cached = task.budget;
+      return task.budget;
+    },
+  };
+}

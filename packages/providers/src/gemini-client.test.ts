@@ -3,6 +3,7 @@ import type { AddressInfo } from 'node:net';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { ProviderFailure, type ModelRequest } from '@research-service/shared';
 import { createGeminiClient, modelCostUsd, modelTimeoutMs, modelWorstCaseUsd } from './gemini-client.ts';
+import { modelPriceAt } from './prices.ts';
 import type { Clock } from './pacer.ts';
 import { createScriptedModel } from './scripted-model.ts';
 
@@ -59,7 +60,7 @@ function client(timeoutMs?: number) {
   return { model, waits };
 }
 
-const request: ModelRequest = { system: 'You plan searches.', prompt: 'Question: does X work?', maxOutputTokens: 2000, responseSchema: { type: 'object' } };
+const request: ModelRequest = { system: 'You plan searches.', prompt: 'Question: does X work?', maxOutputTokens: 2000, responseSchema: { type: 'object' }, thinkingLevel: 'low' };
 const never = new AbortController().signal;
 
 async function failureOf(p: Promise<unknown>): Promise<ProviderFailure> {
@@ -74,13 +75,15 @@ describe('gemini client against a fake endpoint, through the real @google/genai'
     const r = await client().model.generate(request, never);
     expect(r.text).toBe('{"plan":[]}');
     expect(r.usage).toEqual({ inputTokens: 1200, outputTokens: 300, thoughtsTokens: 500 });
-    expect(r.costUsd).toBeCloseTo(1200 * 1.5e-6 + 800 * 7.5e-6, 12);
+    const price = modelPriceAt(Date.now());
+    expect(r.costUsd).toBeCloseTo(1200 * price.inputPerToken + 800 * price.outputPerToken, 12);
     expect(r.modelVersion).toBe('gemini-3.8-flash-001');
     expect(paths[0]).toContain('gemini-3.8-flash:generateContent');
     const config = bodies[0]!.generationConfig as Record<string, unknown>;
     expect(config.maxOutputTokens).toBe(2000);
     expect(config.responseMimeType).toBe('application/json');
     expect(config.responseJsonSchema).toEqual({ type: 'object' });
+    expect(config.thinkingConfig).toEqual({ thinkingLevel: 'LOW' });
     expect(JSON.stringify(bodies[0]!.systemInstruction)).toContain('You plan searches.');
   });
 
@@ -126,10 +129,16 @@ describe('model prices and limits', () => {
     expect(modelTimeoutMs(8000)).toBe(110_000);
   });
 
-  it('worst case covers a reply that uses every output token, and bills thinking as output', () => {
+  it('reserves at the standard price, and bills thinking as output', () => {
     const worst = modelWorstCaseUsd({ system: 'x'.repeat(300), prompt: 'y'.repeat(2700), maxOutputTokens: 1000 });
     expect(worst).toBeCloseTo(1000 * 1.5e-6 + 1000 * 7.5e-6, 12);
-    expect(modelCostUsd({ inputTokens: 1000, outputTokens: 400, thoughtsTokens: 600 })).toBeCloseTo(worst, 12);
+    expect(modelCostUsd({ inputTokens: 1000, outputTokens: 400, thoughtsTokens: 600 }, Date.UTC(2027, 0, 1))).toBeCloseTo(worst, 12);
+  });
+
+  it('records the introductory price through 31 December 2026 and the standard price from 1 January 2027', () => {
+    const usage = { inputTokens: 1_000_000, outputTokens: 500_000, thoughtsTokens: 500_000 };
+    expect(modelCostUsd(usage, Date.UTC(2026, 11, 31, 23, 59, 59))).toBeCloseTo(0.75 + 3.75, 9);
+    expect(modelCostUsd(usage, Date.UTC(2027, 0, 1))).toBeCloseTo(1.5 + 7.5, 9);
   });
 });
 

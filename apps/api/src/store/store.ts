@@ -1,0 +1,374 @@
+// Every change to a task is one Firestore transaction. The rules, in the order a task meets them:
+//   create   One transaction: the task document (its id comes from the Idempotency-Key, so a repeat lands on it),
+//            plus the task's whole cap reserved against the day. The day admits tasks; the task admits calls.
+//   claim    A worker takes the lease: generation + 1. Final → nothing to do. Live lease elsewhere → come back later.
+//            Past the 30-minute wall clock → failed/timeout.
+//   write    Every later write checks the generation first; a worker that lost its lease gets LeaseLost and stops.
+//   finish   One transaction: result doc + final status + lease released + the day settled.
+//   repair   A task left unfinished past its wall clock is failed when someone next reads it. No cron.
+import { FieldPath, Timestamp, type DocumentReference, type Firestore, type Transaction } from '@google-cloud/firestore';
+import type { BudgetState, StoredFailure } from '@research-service/providers';
+import { FAILURE_MESSAGES, SIMULATED_PREFIX, type CompletedReason, type FailedReason, type Progress, type TaskError, type TaskOptions, type TaskSummary, type TaskView } from '@research-service/shared';
+import { isFinal, toSummary, toView, type DayDoc, type ResultDoc, type TaskDoc } from './docs.ts';
+import { dayOf, requestFingerprint, secondsUntilNextDay, taskIdFor } from './ids.ts';
+import { withTaskLock } from './task-lock.ts';
+
+export class LeaseLost extends Error {
+  override readonly name = 'LeaseLost';
+  readonly taskId: string;
+  constructor(taskId: string) {
+    super(`lease on task ${taskId} is held by another worker`);
+    this.taskId = taskId;
+  }
+}
+
+export interface StoreConfig {
+  taskCapUsd: number;
+  dailyCapUsd: number;
+  maxRunningPerClient: number;
+  leaseMs: number;
+  /** Wall-clock bound from creation: 30 minutes. */
+  hardDeadlineMs: number;
+  maxSteps: number;
+  maxRuntimeMs: number;
+  /** Set aside at creation so research cannot spend the report's money. */
+  writerReserveUsd: number;
+  writerSteps: number;
+  /** (480 + 20) s of worker time at Cloud Run's rate: an estimate. */
+  computeReserveUsd: number;
+  now?: () => number;
+}
+
+export const DEFAULT_STORE_CONFIG: Omit<StoreConfig, 'writerReserveUsd'> = {
+  taskCapUsd: 0.4,
+  dailyCapUsd: 5,
+  maxRunningPerClient: 2,
+  leaseMs: 120_000,
+  hardDeadlineMs: 30 * 60_000,
+  maxSteps: 30,
+  maxRuntimeMs: 480_000,
+  writerSteps: 2,
+  computeReserveUsd: 500 * 0.00002525,
+};
+
+/** Six concurrent searches write to the same task document; the default 5 tries is too few for that. */
+export const TX_OPTIONS = { maxAttempts: 30 };
+
+/** A result over this fails clearly instead of hitting Firestore's 1 MiB document limit. */
+export const MAX_RESULT_BYTES = 900_000;
+
+export type CreateOutcome =
+  | { kind: 'created'; task: TaskSummary }
+  | { kind: 'existing'; task: TaskSummary }
+  | { kind: 'idempotency_conflict' }
+  | { kind: 'daily_cap_reached'; retryAfterSeconds: number }
+  | { kind: 'too_many_running' };
+
+export type ClaimOutcome =
+  | { kind: 'missing' }
+  | { kind: 'final' }
+  | { kind: 'expired' }
+  | { kind: 'held'; retryAfterSeconds: number }
+  | { kind: 'claimed'; generation: number; task: TaskDoc };
+
+export interface Finish {
+  outcome: CompletedReason;
+  result: ResultDoc;
+  computeUsd: number;
+  activeMsDelta: number;
+}
+
+export interface Fail {
+  reason: FailedReason;
+  step?: string;
+  cause?: StoredFailure;
+  computeUsd: number;
+  activeMsDelta: number;
+}
+
+export function taskError(reason: FailedReason, simulated: boolean, step?: string, provider?: 'valyu' | 'model'): TaskError {
+  const { message, retryable } = FAILURE_MESSAGES[reason];
+  return {
+    reason,
+    message: simulated ? `${SIMULATED_PREFIX}${message}` : message,
+    retryable,
+    ...(step ? { step } : {}),
+    ...(provider ? { provider } : {}),
+  };
+}
+
+export function createStore(db: Firestore, config: StoreConfig) {
+  const now = config.now ?? Date.now;
+  const tasks = db.collection('tasks');
+  const budgets = db.collection('budgets');
+  const taskRef = (id: string) => tasks.doc(id) as DocumentReference<TaskDoc>;
+  const dayRef = (day: string) => budgets.doc(day) as DocumentReference<DayDoc>;
+  const resultRef = (id: string) => taskRef(id).collection('result').doc('final') as DocumentReference<ResultDoc>;
+
+  async function readDay(tx: Transaction, day: string): Promise<DayDoc> {
+    const snap = await tx.get(dayRef(day));
+    return snap.data() ?? { reservedUsd: 0, spentUsd: 0, tasks: 0 };
+  }
+
+  /** Release the task's cap from its day and add what it really cost, possibly-charged calls included. */
+  function settleDay(tx: Transaction, task: TaskDoc, day: DayDoc, budget: BudgetState) {
+    tx.set(dayRef(task.day), {
+      reservedUsd: Math.max(0, day.reservedUsd - task.budget.capUsd),
+      spentUsd: day.spentUsd + budget.spentUsd + budget.possiblyChargedUsd,
+      tasks: day.tasks,
+    });
+  }
+
+  /** Compute's measured estimate replaces its reserve; anything still reserved can no longer be spent. */
+  function closeBudget(budget: BudgetState, computeUsd: number): BudgetState {
+    return {
+      ...budget,
+      spentUsd: budget.spentUsd + computeUsd,
+      possiblyChargedUsd: budget.possiblyChargedUsd + budget.reservedUsd,
+      reservedUsd: 0,
+      writerReserveLeftUsd: 0,
+      computeReserveUsd: 0,
+    };
+  }
+
+  /** Writes the task as failed and settles its day. Call inside a transaction, after every read. */
+  function writeFailed(tx: Transaction, task: TaskDoc, day: DayDoc, fail: Fail) {
+    const nowTs = Timestamp.fromMillis(now());
+    const budget = closeBudget(task.budget, fail.computeUsd);
+    const update: Partial<TaskDoc> = {
+      status: 'failed',
+      outcome: fail.reason,
+      error: taskError(fail.reason, task.simulated === true, fail.step, fail.cause?.provider),
+      finishedAt: nowTs,
+      version: task.version + 1,
+      budget,
+      costByKind: { ...task.costByKind, computeUsd: task.costByKind.computeUsd + fail.computeUsd },
+      lease: { generation: task.lease.generation, expiresAt: null },
+      activeMs: task.activeMs + fail.activeMsDelta,
+      progress: { ...task.progress, stage: 'done', message: 'Stopped' },
+      ...(fail.cause ? { internalError: { ...fail.cause, ...(fail.step ? { step: fail.step } : {}) } } : {}),
+    };
+    tx.update(taskRef(task.id), update);
+    settleDay(tx, task, day, budget);
+  }
+
+  /** Reads the task and checks this worker still holds it. */
+  async function readOwned(tx: Transaction, taskId: string, generation: number): Promise<TaskDoc> {
+    const task = (await tx.get(taskRef(taskId))).data();
+    if (!task || isFinal(task) || task.lease.generation !== generation) throw new LeaseLost(taskId);
+    return task;
+  }
+
+  async function repairIfStale(taskId: string): Promise<void> {
+    await db.runTransaction(async (tx) => {
+      const task = (await tx.get(taskRef(taskId))).data();
+      if (!task || isFinal(task) || now() < task.hardDeadlineAt.toMillis()) return;
+      const day = await readDay(tx, task.day);
+      writeFailed(tx, task, day, { reason: 'timeout', computeUsd: 0, activeMsDelta: 0 });
+    }, TX_OPTIONS);
+  }
+
+  /** Tasks past their wall clock that nobody has read since: failed now, so their caps go back to the day. */
+  async function repairStaleTasks(): Promise<number> {
+    const stale = await tasks
+      .where('status', 'in', ['queued', 'running'])
+      .where('hardDeadlineAt', '<=', Timestamp.fromMillis(now()))
+      .limit(50)
+      .get();
+    await Promise.all(stale.docs.map((d) => repairIfStale(d.id)));
+    return stale.size;
+  }
+
+  async function tryCreate(input: { clientId: string; idempotencyKey?: string; question: string; options?: TaskOptions }): Promise<CreateOutcome> {
+    const id = taskIdFor(input.clientId, input.idempotencyKey);
+    const fingerprint = requestFingerprint(input.question, input.options);
+    return db.runTransaction(async (tx) => {
+      const existing = (await tx.get(taskRef(id))).data();
+      if (existing) return existing.fingerprint === fingerprint ? { kind: 'existing', task: toSummary(existing) } : { kind: 'idempotency_conflict' };
+
+      const running = await tx.get(tasks.where('clientId', '==', input.clientId).where('status', 'in', ['queued', 'running']).limit(config.maxRunningPerClient));
+      if (running.size >= config.maxRunningPerClient) return { kind: 'too_many_running' };
+
+      const nowMs = now();
+      const day = dayOf(nowMs);
+      const dayDoc = await readDay(tx, day);
+      if (dayDoc.reservedUsd + dayDoc.spentUsd + config.taskCapUsd > config.dailyCapUsd + 1e-9) {
+        return { kind: 'daily_cap_reached', retryAfterSeconds: secondsUntilNextDay(nowMs) };
+      }
+
+      const options = input.options ?? {};
+      const task: TaskDoc = {
+        id,
+        clientId: input.clientId,
+        fingerprint,
+        question: input.question,
+        options,
+        ...(options.simulateFailure ? { simulated: true as const } : {}),
+        status: 'queued',
+        createdAt: Timestamp.fromMillis(nowMs),
+        hardDeadlineAt: Timestamp.fromMillis(nowMs + config.hardDeadlineMs),
+        day,
+        version: 1,
+        progress: { stage: 'queued', message: 'Waiting to start', stepsDone: 0, searches: [] },
+        budget: {
+          capUsd: config.taskCapUsd,
+          spentUsd: 0,
+          possiblyChargedUsd: 0,
+          reservedUsd: 0,
+          writerReserveLeftUsd: config.writerReserveUsd,
+          computeReserveUsd: config.computeReserveUsd,
+          paidSteps: 0,
+          maxSteps: config.maxSteps,
+          writerStepsLeft: config.writerSteps,
+        },
+        costByKind: { valyuUsd: 0, modelUsd: 0, computeUsd: 0 },
+        lease: { generation: 0, expiresAt: null },
+        activeMs: 0,
+        limits: { capUsd: config.taskCapUsd, maxSteps: config.maxSteps, maxRuntimeMs: config.maxRuntimeMs },
+      };
+      tx.create(taskRef(id), task);
+      tx.set(dayRef(day), { reservedUsd: dayDoc.reservedUsd + config.taskCapUsd, spentUsd: dayDoc.spentUsd, tasks: dayDoc.tasks + 1 });
+      return { kind: 'created', task: toSummary(task) };
+    }, TX_OPTIONS);
+  }
+
+  return {
+    taskRef,
+
+    /** POST /tasks. When the day looks full, stale tasks are repaired first, then the request is tried once more. */
+    async createTask(input: { clientId: string; idempotencyKey?: string; question: string; options?: TaskOptions }): Promise<CreateOutcome> {
+      const first = await tryCreate(input);
+      if (first.kind !== 'daily_cap_reached' && first.kind !== 'too_many_running') return first;
+      if ((await repairStaleTasks()) === 0) return first;
+      return tryCreate(input);
+    },
+
+    /** GET /tasks/:id, repairing a task left past its wall clock. */
+    async getTask(taskId: string): Promise<TaskView | undefined> {
+      let task = (await taskRef(taskId).get()).data();
+      if (!task) return undefined;
+      if (!isFinal(task) && now() >= task.hardDeadlineAt.toMillis()) {
+        await repairIfStale(taskId);
+        task = (await taskRef(taskId).get()).data()!;
+      }
+      const result = task.status === 'completed' ? (await resultRef(taskId).get()).data() : undefined;
+      return toView(task, result, now());
+    },
+
+    async getTasksByIds(ids: string[]): Promise<TaskSummary[]> {
+      const snaps = await db.getAll(...ids.map(taskRef));
+      return snaps.flatMap((s) => (s.exists ? [toSummary(s.data() as TaskDoc)] : []));
+    },
+
+    /** This client's tasks, newest first. The cursor is opaque to callers. */
+    async listTasks(clientId: string, limit: number, cursor?: string): Promise<{ tasks: TaskSummary[]; nextCursor?: string }> {
+      let query = tasks.where('clientId', '==', clientId).orderBy('createdAt', 'desc').orderBy(FieldPath.documentId(), 'desc');
+      if (cursor) {
+        const [millis, id] = Buffer.from(cursor, 'base64url').toString('utf8').split(':');
+        query = query.startAfter(Timestamp.fromMillis(Number(millis)), id);
+      }
+      const page = await query.limit(limit + 1).get();
+      const docs = page.docs.slice(0, limit).map((d) => d.data() as TaskDoc);
+      const last = docs.at(-1);
+      return {
+        tasks: docs.map(toSummary),
+        ...(page.size > limit && last ? { nextCursor: Buffer.from(`${last.createdAt.toMillis()}:${last.id}`).toString('base64url') } : {}),
+      };
+    },
+
+    /** The worker's first move on POST /run. */
+    async claim(taskId: string): Promise<ClaimOutcome> {
+      return db.runTransaction<ClaimOutcome>(async (tx) => {
+        const task = (await tx.get(taskRef(taskId))).data();
+        if (!task) return { kind: 'missing' };
+        if (isFinal(task)) return { kind: 'final' };
+        const nowMs = now();
+        if (nowMs >= task.hardDeadlineAt.toMillis()) {
+          const day = await readDay(tx, task.day);
+          writeFailed(tx, task, day, { reason: 'timeout', computeUsd: 0, activeMsDelta: 0 });
+          return { kind: 'expired' };
+        }
+        if (task.lease.expiresAt && task.lease.expiresAt.toMillis() > nowMs) return { kind: 'held', retryAfterSeconds: 30 };
+        const generation = task.lease.generation + 1;
+        const update = {
+          status: 'running' as const,
+          lease: { generation, expiresAt: Timestamp.fromMillis(nowMs + config.leaseMs) },
+          startedAt: task.startedAt ?? Timestamp.fromMillis(nowMs),
+          version: task.version + 1,
+        };
+        tx.update(taskRef(taskId), update);
+        return { kind: 'claimed', generation, task: { ...task, ...update } };
+      }, TX_OPTIONS);
+    },
+
+    /** Every 30 s while working: extend the lease and record the time used. Throws LeaseLost if taken over. */
+    async heartbeat(taskId: string, generation: number, activeMsDelta: number): Promise<{ activeMs: number }> {
+      return withTaskLock(taskId, () => db.runTransaction(async (tx) => {
+        const task = await readOwned(tx, taskId, generation);
+        const activeMs = task.activeMs + activeMsDelta;
+        tx.update(taskRef(taskId), { 'lease.expiresAt': Timestamp.fromMillis(now() + config.leaseMs), activeMs });
+        return { activeMs };
+      }, TX_OPTIONS));
+    },
+
+    /** On SIGTERM: give the lease up at once so the queue's retry can claim it without waiting it out. */
+    async release(taskId: string, generation: number, activeMsDelta: number): Promise<void> {
+      await withTaskLock(taskId, () => db.runTransaction(async (tx) => {
+        const task = (await tx.get(taskRef(taskId))).data();
+        if (!task || isFinal(task) || task.lease.generation !== generation) return;
+        tx.update(taskRef(taskId), { 'lease.expiresAt': null, activeMs: task.activeMs + activeMsDelta });
+      }, TX_OPTIONS));
+    },
+
+    async updateProgress(taskId: string, generation: number, change: (p: Progress) => Progress): Promise<void> {
+      await withTaskLock(taskId, () => db.runTransaction(async (tx) => {
+        const task = await readOwned(tx, taskId, generation);
+        tx.update(taskRef(taskId), { progress: change(task.progress), version: task.version + 1 });
+      }, TX_OPTIONS));
+    },
+
+    /** The final commit: result + completed + lease released + day settled, all or nothing. */
+    async finish(taskId: string, generation: number, finish: Finish): Promise<void> {
+      const bytes = Buffer.byteLength(JSON.stringify(finish.result));
+      if (bytes > MAX_RESULT_BYTES) throw new Error(`result is ${bytes} bytes, over the ${MAX_RESULT_BYTES} limit`);
+      await withTaskLock(taskId, () => db.runTransaction(async (tx) => {
+        const task = await readOwned(tx, taskId, generation);
+        const day = await readDay(tx, task.day);
+        const budget = closeBudget(task.budget, finish.computeUsd);
+        tx.set(resultRef(taskId), finish.result);
+        tx.update(taskRef(taskId), {
+          status: 'completed',
+          outcome: finish.outcome,
+          finishedAt: Timestamp.fromMillis(now()),
+          version: task.version + 1,
+          budget,
+          costByKind: { ...task.costByKind, computeUsd: task.costByKind.computeUsd + finish.computeUsd },
+          lease: { generation, expiresAt: null },
+          activeMs: task.activeMs + finish.activeMsDelta,
+          progress: { ...task.progress, stage: 'done', message: finish.outcome === 'complete' ? 'Report ready' : 'Report ready (stopped early)' },
+        });
+        settleDay(tx, task, day, budget);
+      }, TX_OPTIONS));
+    },
+
+    async fail(taskId: string, generation: number, fail: Fail): Promise<void> {
+      await withTaskLock(taskId, () => db.runTransaction(async (tx) => {
+        const task = await readOwned(tx, taskId, generation);
+        const day = await readDay(tx, task.day);
+        writeFailed(tx, task, day, fail);
+      }, TX_OPTIONS));
+    },
+
+    async readTaskDoc(taskId: string): Promise<TaskDoc | undefined> {
+      return (await taskRef(taskId).get()).data();
+    },
+
+    async readDay(day: string): Promise<DayDoc | undefined> {
+      return (await dayRef(day).get()).data();
+    },
+
+    repairStaleTasks,
+  };
+}
+
+export type Store = ReturnType<typeof createStore>;

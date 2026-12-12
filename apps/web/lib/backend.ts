@@ -18,6 +18,20 @@ function config() {
 }
 
 // Finished tasks a visitor can open at once, chosen by us. Comma-separated ids in an env var.
+/**
+ * The design preview (switching looks with ?look=) is for choosing a design on a local run against the
+ * fake backend. It is on only when asked for, never on a Vercel production deploy, and only while the
+ * backend is on this machine.
+ */
+export function designPreviewEnabled(): boolean {
+  if (process.env.DESIGN_PREVIEW !== '1' || process.env.VERCEL_ENV === 'production') return false;
+  try {
+    return ['localhost', '127.0.0.1'].includes(new URL(process.env.BACKEND_URL ?? '').hostname);
+  } catch {
+    return false;
+  }
+}
+
 export function exampleTaskIds(): string[] {
   return (process.env.EXAMPLE_TASK_IDS ?? '').split(',').map((s) => s.trim()).filter(isTaskId).slice(0, 20);
 }

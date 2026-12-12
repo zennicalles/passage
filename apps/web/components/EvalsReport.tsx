@@ -8,8 +8,8 @@ type Retrieval = NonNullable<EvalsSite['retrieval']>;
 export const ARM_LABEL: Record<Arm, { name: string; detail: string }> = {
   baseline: { name: 'One plain search', detail: 'the question sent to Valyu search as asked' },
   off: { name: 'Pipeline, no follow-up', detail: 'planned searches across sources, one round' },
-  control: { name: 'Same spend, wider first round', detail: 'the follow-up budget spent on more first-round results' },
-  on: { name: 'Pipeline with follow-up', detail: 'searches by name for studies the sources mention' },
+  control: { name: 'Extra searches, unaimed', detail: 'the same number of extra searches, worded from the plan instead of named studies' },
+  on: { name: 'Pipeline with follow-up', detail: 'extra searches for studies its sources name' },
 };
 const ARM_ORDER: Arm[] = ['baseline', 'off', 'control', 'on'];
 
@@ -119,7 +119,8 @@ function FollowUpFinds({ retrieval }: { retrieval: Retrieval }) {
           {finds.map((f) => (
             <li key={`${f.question}-${f.study}`} className="border-l-2 border-accent pl-3 text-sm">
               <p><span className="font-medium">{f.study}</span> <span className="text-muted">for</span> <q className="font-serif">{f.question}</q></p>
-              <p className="text-muted">Named in: <q className="font-serif text-ink">{f.namedIn}</q> → searched for <span className="font-mono text-ink">{f.searchedFor}</span></p>
+              <p className="text-muted">Named in a source: <q className="font-serif text-ink">{f.namedIn}</q></p>
+              <p className="text-muted">Then searched for <span className="font-mono text-ink">{f.searchedFor}</span></p>
             </li>
           ))}
         </ul>
@@ -198,8 +199,8 @@ export function EvalsReport({ site }: { site: EvalsSite }) {
 
       <section aria-labelledby="retrieval" className="space-y-5">
         <SectionHead id="retrieval" title="Does it find the studies that matter?">
-          Four ways of searching, run on the same questions. The question is whether following up studies the sources name finds
-          more than spending the same money on a wider first search.
+          Four ways of searching, run on the same questions. The question is whether aiming the extra searches at studies the sources
+          name finds more than the same number of extra searches that are not aimed.
         </SectionHead>
         {retrieval ? (
           <>

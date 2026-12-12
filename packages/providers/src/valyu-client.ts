@@ -100,10 +100,13 @@ export function valyuWorstCaseUsd(options: ValyuSearchOptions): number {
       : options.searchType === 'web'
         ? VALYU_PRICE_PER_RESULT_USD.web!
         : VALYU_MAX_PRICE_PER_RESULT_USD;
-  return options.maxNumResults * perResult;
+  // INTERIM: one result more than asked for. Valyu's own pre-check wanted 1.88 for 5 PubMed results (6 × the price)
+  // but 0.94 for 3 (3 ×), seen by research on real calls on 12 Dec; its exact rule is not known yet. The reservation
+  // and max_price move together, so the cap still covers anything Valyu may charge under the max_price we send.
+  return (options.maxNumResults + 1) * perResult;
 }
 
-/** Valyu's max_price is the whole request's worst case × 1,000, checked before the search (3 PubMed results → 0.94). */
+/** Valyu's max_price is dollars per 1,000 such requests: our worst case × 1,000, rounded up to the cent. */
 export function maxPriceFor(options: ValyuSearchOptions): number {
   return Math.ceil(valyuWorstCaseUsd(options) * 1000 * 100) / 100;
 }

@@ -79,6 +79,8 @@ export interface ModelRequest {
   /** JSON schema for structured output, when the step wants JSON back. */
   responseSchema?: Record<string, unknown>;
   temperature?: number;
+  /** How much the model thinks before answering. Unset: the model's default, which does think. Thinking is billed as output. */
+  thinkingLevel?: 'minimal' | 'low' | 'medium' | 'high';
 }
 
 export interface ModelResponse {

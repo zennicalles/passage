@@ -23,6 +23,7 @@ export const StopReason = z.enum([
 export type StopReason = z.infer<typeof StopReason>;
 
 export const CompletedReason = StopReason.extract(['complete', 'complete_partial']);
+export type CompletedReason = z.infer<typeof CompletedReason>;
 export const FailedReason = StopReason.exclude(['complete', 'complete_partial']);
 export type FailedReason = z.infer<typeof FailedReason>;
 

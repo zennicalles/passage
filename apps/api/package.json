@@ -1,0 +1,20 @@
+{
+  "name": "@research-service/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@google-cloud/firestore": "9.4.1",
+    "@hono/node-server": "2.1.11",
+    "@research-service/providers": "workspace:*",
+    "@research-service/shared": "workspace:*",
+    "hono": "5.0.1"
+  }
+}

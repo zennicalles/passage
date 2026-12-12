@@ -30,6 +30,7 @@ export const SearchRecord = z.object({
 export type SearchRecord = z.infer<typeof SearchRecord>;
 
 export const PlanItem = z.object({ id: z.string(), question: z.string(), family: SourceFamily });
+export type PlanItem = z.infer<typeof PlanItem>;
 
 export const Progress = z.object({
   stage: Stage,
@@ -39,6 +40,7 @@ export const Progress = z.object({
   plan: z.array(PlanItem).optional(),
   searches: z.array(SearchRecord),
 });
+export type Progress = z.infer<typeof Progress>;
 
 export const Cost = z.object({
   /** Measured: Valyu's total_deduction_dollars plus model token usage times the price table. */
@@ -50,6 +52,7 @@ export const Cost = z.object({
   /** computeUsd is an estimate: worker seconds times Cloud Run's published per-second rate. */
   byKind: z.object({ valyuUsd: Usd, modelUsd: Usd, computeUsd: Usd }),
 });
+export type Cost = z.infer<typeof Cost>;
 
 export const Limits = z.object({
   capUsd: Usd,
@@ -58,6 +61,7 @@ export const Limits = z.object({
   /** Active worker time, added up across attempts. */
   maxRuntimeMs: z.number().int().positive(),
 });
+export type Limits = z.infer<typeof Limits>;
 
 export const NumberNotFound = z.object({
   sentence: z.string(),
@@ -66,6 +70,7 @@ export const NumberNotFound = z.object({
   number: z.string(),
   passageIds: z.array(z.string()),
 });
+export type NumberNotFound = z.infer<typeof NumberNotFound>;
 
 export const Report = z.object({
   /** Each [P12] is a Markdown link to its source; a "## Sources" list ends the report. */

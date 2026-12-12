@@ -23,7 +23,7 @@ describe('EvalsReport', () => {
     expect(EvalsSite.safeParse(SAMPLE_SITE).success).toBe(true);
     const out = text(SAMPLE_SITE);
     expect(out).not.toContain('No evaluation has run yet');
-    for (const name of ['One plain search', 'Pipeline, no follow-up', 'Same spend, wider first round', 'Pipeline with follow-up']) expect(out).toContain(name);
+    for (const name of ['One plain search', 'Pipeline, no follow-up', 'Extra searches, unaimed', 'Pipeline with follow-up']) expect(out).toContain(name);
     expect(out).toContain('Cannot tell apart on 40 questions');
     expect(out).toContain('Pipeline, no follow-up found more');
     expect(out).toContain('SAMPLE-TRIAL');

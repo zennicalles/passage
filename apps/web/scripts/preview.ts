@@ -1,0 +1,27 @@
+/* eslint-disable no-console -- a command-line helper: its output is the point */
+// One command to look at the app on this machine with no cloud and no spend:
+//   pnpm --filter web preview      then open http://localhost:3000
+// Starts the fake backend (with the real PCSK9 example) and the Next dev server with the design preview on.
+import { spawn } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+
+const here = fileURLToPath(new URL('..', import.meta.url));
+const port = process.env.FAKE_PORT ?? '8787';
+const env = {
+  ...process.env,
+  BACKEND_API_KEY: randomBytes(16).toString('hex'),
+  BACKEND_URL: `http://127.0.0.1:${port}`,
+  FAKE_PORT: port,
+  EXAMPLE_TASK_IDS: 'sample-pcsk9',
+  DESIGN_PREVIEW: '1',
+};
+const run = (args: string[]) => spawn(process.execPath, args, { cwd: here, env, stdio: 'inherit' });
+const fake = run(['--experimental-transform-types', '--no-warnings', '--conditions=source', 'fake-backend/server.ts']);
+const next = run([fileURLToPath(import.meta.resolve('next/dist/bin/next')), 'dev', '--port', '3000']);
+console.log('\nPreview: http://localhost:3000   example report: http://localhost:3000/t/sample-pcsk9\nLooks: add ?look=serif, ?look=sans or ?look=mono, or use the switch at the bottom left.\n');
+const stop = () => { fake.kill(); next.kill(); };
+process.on('SIGINT', stop);
+process.on('SIGTERM', stop);
+fake.on('exit', stop);
+next.on('exit', stop);

@@ -39,12 +39,28 @@ describe('SourceCard', () => {
     expect(render(byKind('patent'))).toContain('Granted (B2)');
   });
 
-  it('warns that a web page date may be wrong', () => {
-    expect(render(byKind('web'))).toContain('may be wrong');
+  it('does not show a web page date the source marked unreliable', () => {
+    const web = byKind('web');
+    const out = render(web);
+    expect(out).toContain('not known reliably');
+    if (web.card.kind === 'web' && web.card.pageDate) expect(out).not.toContain(web.card.pageDate);
   });
 
   it('never links a source URL that is not http(s)', () => {
     const bad = { ...byKind('paper'), url: 'javascript:alert(1)' };
     expect(render(bad)).not.toContain('javascript:');
+  });
+});
+
+describe('SourceCard on real sources (parsed from saved Valyu responses)', async () => {
+  const { Source } = await import('@research-service/shared');
+  const { default: otherKinds } = await import('../fake-backend/examples/other-kinds.json');
+  const { default: pcsk9 } = await import('../fake-backend/examples/pcsk9.json');
+  const real = [...(otherKinds as unknown[]), ...(pcsk9 as { sources: unknown[] }).sources].map((s) => Source.parse(s));
+
+  it.each(real.map((s) => [`${s.card.kind}: ${s.title.slice(0, 50)}`, s] as const))('renders %s cleanly', (_name, source) => {
+    const out = render(source);
+    expect(out).toContain(`data-kind="${source.card.kind}"`);
+    expect(out).not.toMatch(/undefined|NaN|\[object Object\]/);
   });
 });

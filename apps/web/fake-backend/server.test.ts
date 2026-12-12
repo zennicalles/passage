@@ -1,7 +1,7 @@
 import type { AddressInfo } from 'node:net';
 import type { Server } from 'node:http';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createFakeBackend } from './server.ts';
+import { createFakeBackend, loadExamples } from './server.ts';
 
 const KEY = 'test-key';
 const TICK = 1000;
@@ -111,5 +111,26 @@ describe('fake backend', () => {
     expect(list.tasks.map((t: { id: string }) => t.id)).toEqual([mine.id]);
     const byIds = await (await get(`/tasks?ids=${theirs.id}`)).json();
     expect(byIds.tasks[0].id).toBe(theirs.id);
+  });
+});
+
+describe('finished examples', () => {
+  it('serves the real PCSK9 example unchanged, with an ETag, and lists it by id', async () => {
+    const examples = loadExamples();
+    const server = createFakeBackend({ apiKey: 'k', tickMs: 1000, allowSimulatedFailures: true, examples });
+    await new Promise<void>((resolve) => server.listen(0, resolve));
+    const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+    const auth = { authorization: 'Bearer k' };
+    try {
+      const one = await fetch(`${base}/tasks/sample-pcsk9`, { headers: auth });
+      expect(one.status).toBe(200);
+      expect(await one.json()).toEqual(examples[0]);
+      const again = await fetch(`${base}/tasks/sample-pcsk9`, { headers: { ...auth, 'if-none-match': one.headers.get('etag')! } });
+      expect(again.status).toBe(304);
+      const list = await (await fetch(`${base}/tasks?ids=sample-pcsk9,missing`, { headers: auth })).json() as { tasks: { id: string; status: string }[] };
+      expect(list.tasks).toEqual([expect.objectContaining({ id: 'sample-pcsk9', status: 'completed' })]);
+    } finally {
+      server.close();
+    }
   });
 });

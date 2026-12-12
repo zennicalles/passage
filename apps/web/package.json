@@ -9,7 +9,8 @@
     "fake-backend": "node --experimental-transform-types --no-warnings --conditions=source fake-backend/server.ts",
     "test": "vitest run",
     "e2e": "playwright test",
-    "check-bundle": "node --experimental-transform-types --no-warnings scripts/check-bundle.ts"
+    "check-bundle": "node --experimental-transform-types --no-warnings scripts/check-bundle.ts",
+    "preview": "node --experimental-transform-types --no-warnings scripts/preview.ts"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "1.3.4",

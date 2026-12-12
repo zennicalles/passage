@@ -1,9 +1,13 @@
 // A fake of the research API, for building and testing the web app with no cloud, no Valyu and no model.
 // It follows CONTRACT.md: the same paths, headers, status codes and bodies as the real API.
-// Run: BACKEND_API_KEY=... node fake-backend/server.ts   (FAKE_PORT, FAKE_TICK_MS, FAKE_ALLOW_SIMULATED_FAILURES)
+// Run: pnpm fake-backend with BACKEND_API_KEY set (and FAKE_PORT, FAKE_TICK_MS, FAKE_ALLOW_SIMULATED_FAILURES).
+// It also serves the finished examples in examples/ by their ids, e.g. sample-pcsk9.
 
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
+import { fileURLToPath } from 'node:url';
+import { TaskView } from '@research-service/shared';
 import type { CreateTaskRequest, SimulatedFailure } from '../lib/contract.ts';
 import { viewAt, type FakeTask } from './timeline.ts';
 
@@ -13,6 +17,8 @@ export interface FakeOptions {
   allowSimulatedFailures: boolean;
   dailyCapReached?: boolean;
   now?: () => number;
+  /** Finished tasks served unchanged, by id. */
+  examples?: TaskView[];
 }
 
 const SIMULATED: SimulatedFailure[] = ['provider_error', 'timeout', 'no_sources'];
@@ -48,8 +54,15 @@ function validate(body: unknown): { ok: true; request: CreateTaskRequest } | { o
   return { ok: true, request: { question: trimmed, options: (options ?? undefined) as CreateTaskRequest['options'] } };
 }
 
+/** Finished tasks served as they are: real sources and passages from saved Valyu responses (see examples/). */
+export function loadExamples(): TaskView[] {
+  const file = fileURLToPath(new URL('./examples/pcsk9.json', import.meta.url));
+  return [TaskView.parse(JSON.parse(readFileSync(file, 'utf8')))];
+}
+
 export function createFakeBackend(opts: FakeOptions): Server {
   const tasks = new Map<string, FakeTask>();
+  const examples = new Map((opts.examples ?? []).map((t) => [t.id, t]));
   const now = opts.now ?? Date.now;
   let counter = 0;
 
@@ -95,14 +108,21 @@ export function createFakeBackend(opts: FakeOptions): Server {
         : [...tasks.values()].filter((t) => clientId !== undefined && t.clientId === clientId)
             .sort((a, b) => b.createdAtMs - a.createdAtMs)
             .slice(0, Number(url.searchParams.get('limit') ?? 20));
-      return send(res, 200, { tasks: list.map((t) => summary(viewAt(t, now(), opts.tickMs))) });
+      const shown = ids ? ids.split(',').slice(0, 20).flatMap((id) => {
+        const example = examples.get(id);
+        if (example) return [summary(example)];
+        const task = tasks.get(id);
+        return task ? [summary(viewAt(task, now(), opts.tickMs))] : [];
+      }) : list.map((t) => summary(viewAt(t, now(), opts.tickMs)));
+      return send(res, 200, { tasks: shown });
     }
 
     const match = url.pathname.match(/^\/tasks\/([A-Za-z0-9_-]{1,64})$/);
     if (req.method === 'GET' && match) {
       const task = tasks.get(match[1]);
-      if (!task) return sendError(res, 404, 'not_found', 'No task with that id.');
-      const view = viewAt(task, now(), opts.tickMs);
+      const example = examples.get(match[1]);
+      if (!task && !example) return sendError(res, 404, 'not_found', 'No task with that id.');
+      const view = example ?? viewAt(task!, now(), opts.tickMs);
       const etag = `"${view.version}"`;
       if (req.headers['if-none-match'] === etag) {
         res.writeHead(304, { etag });
@@ -115,7 +135,7 @@ export function createFakeBackend(opts: FakeOptions): Server {
   });
 }
 
-function summary(view: ReturnType<typeof viewAt>) {
+function summary(view: TaskView) {
   const { id, status, question, outcome, simulated, createdAt, startedAt, finishedAt, version, costUsd } = view;
   return { id, status, question, outcome, simulated, createdAt, startedAt, finishedAt, version, costUsd };
 }
@@ -130,6 +150,7 @@ if (import.meta.main) {
     tickMs: Number(process.env.FAKE_TICK_MS ?? 1500),
     allowSimulatedFailures: process.env.FAKE_ALLOW_SIMULATED_FAILURES !== 'false',
     dailyCapReached: process.env.FAKE_DAILY_CAP_REACHED === 'true',
+    examples: loadExamples(),
   // eslint-disable-next-line no-console -- the one line a developer needs when starting the fake by hand
   }).listen(port, () => console.log(`fake backend listening on http://localhost:${port}`));
 }

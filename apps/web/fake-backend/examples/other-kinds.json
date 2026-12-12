@@ -1,0 +1,331 @@
+[
+  {
+    "id": "S1",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=42bdd912-2393-44c4-b7e0-47672ca28991",
+    "title": "OZEMPIC (SEMAGLUTIDE) INJECTION, SOLUTION [A-S MEDICATION SOLUTIONS]",
+    "links": [
+      {
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=42bdd912-2393-44c4-b7e0-47672ca28991",
+        "source": "valyu/valyu-drug-labels"
+      }
+    ],
+    "source": "valyu/valyu-drug-labels",
+    "family": "drug_labels",
+    "valyuId": "dailymed-42bdd912-2393-44c4-b7e0-47672ca28991",
+    "publicationDate": "2026-07-31",
+    "relevanceScore": 0.7566940989886446,
+    "metadata": {},
+    "card": {
+      "kind": "drug_label",
+      "dailymedId": "42bdd912-2393-44c4-b7e0-47672ca28991",
+      "drug": "OZEMPIC (SEMAGLUTIDE) INJECTION, SOLUTION [A-S MEDICATION SOLUTIONS]",
+      "labelDate": "2026-07-31"
+    },
+    "passages": [
+      {
+        "id": "P1",
+        "sourceId": "S1",
+        "order": 0,
+        "text": "# OZEMPIC (SEMAGLUTIDE) INJECTION, SOLUTION [A-S MEDICATION SOLUTIONS]\n**SetId:** 42bdd912-2393-44c4-b7e0-47672ca28991\n\n## WARNING: RISK OF THYROID C-CELL TUMORS\n- In rodents, semaglutide causes dose-dependent and treatment-duration-dependent thyroid C-cell tumors at clinically relevant exposures. It is unknown whether OZEMPIC causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as human relevance of semaglutide-induced rodent thyroid C-cell tumors has not been determined [see Warnings and Precautions ( 5.1 ), Nonclinical Toxicology ( 13.1 )] .\n- OZEMPIC is contraindicated in patients with a personal or family history of MTC or in patients with Multiple Endocrine Neoplasia syndrome type 2 (MEN 2) [see Contraindications ( 4 )] ."
+      },
+      {
+        "id": "P2",
+        "sourceId": "S1",
+        "order": 1,
+        "text": "Counsel patients regarding the potential risk for MTC with the use of OZEMPIC and inform them of symptoms of thyroid tumors (e.g., a mass in the neck, dysphagia, dyspnea, persistent hoarseness). Routine monitoring of serum calcitonin or using thyroid ultrasound is of uncertain value for early detection of MTC in patients treated with OZEMPIC [see Contraindications ( 4 ), Warnings and Precautions ( 5.1 )] .\n\n## 1 INDICATIONS AND USAGE\nOZEMPIC is indicated:"
+      },
+      {
+        "id": "P3",
+        "sourceId": "S1",
+        "order": 2,
+        "text": "- as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus.\n- to reduce the risk of major adverse cardiovascular events (cardiovascular death, non-fatal myocardial infarction or non-fatal stroke) in adults with type 2 diabetes mellitus and established cardiovascular disease.\n- to reduce the risk of sustained eGFR decline, end-stage kidney disease, and cardiovascular death in adults with type 2 diabetes mellitus and chronic kidney disease.\n\n## 2 DOSAGE AND ADMINISTRATION\n- Administer once weekly at any time of day, with or without meals. ( 2.1 )\n- Start at 0.25 mg once weekly. After 4 weeks, increase the dosage to 0.5 mg once weekly. ( 2.2 )\n- If additional glycemic control is needed, increase the dosage to 1 mg once weekly after at least 4 weeks on the 0.5 mg dose."
+      },
+      {
+        "id": "P4",
+        "sourceId": "S1",
+        "order": 3,
+        "text": "( 2.2 )\n- If additional glycemic control is needed, increase the dosage to 2 mg once weekly after at least 4 weeks on the 1 mg dosage. ( 2.2 )\n- To reduce the risk of sustained eGFR decline, end-stage kidney disease and cardiovascular death, increase the dosage to 1 mg once weekly after at least 4 weeks on the 0.5 mg dosage. ( 1 , 2.2 )\n- If a dose is missed, administer within 5 days of missed dose. ( 2.1 )\n- Inject subcutaneously in the abdomen, thigh, or upper arm. ( 2.1 )\n\n## 2.1 Important Administration Instructions\n- Inspect OZEMPIC visually before use. It should appear clear and colorless. Do not use OZEMPIC if particulate matter and coloration is seen.\n- Administer OZEMPIC once weekly, on the same day each week, at any time of the day, with or without meals.\n- Inject OZEMPIC subcutaneously in the abdomen, thigh, or upper arm.\n\nInstruct patients to use a different injection site each week when injecting in the same body region."
+      }
+    ],
+    "foundBy": [
+      "search-1-00"
+    ]
+  },
+  {
+    "id": "S1",
+    "url": "https://patents.google.com/patent/US11916186",
+    "title": "Method for preparing sulfide-based solid electrolyte, sulfide-based solid electrolyte prepared by the method and all-solid-state lithium secondary battery including the sulfide-based solid electrolyte",
+    "links": [
+      {
+        "url": "https://patents.google.com/patent/US11916186",
+        "source": "valyu/valyu-patents"
+      }
+    ],
+    "source": "valyu/valyu-patents",
+    "family": "patents",
+    "sourceType": "report",
+    "valyuId": "11916186",
+    "publicationDate": "2024-02-27",
+    "citationCount": 0,
+    "relevanceScore": 0.9115485881264435,
+    "metadata": {
+      "patent_number": "11916186",
+      "application_number": "16077928",
+      "filing_date": "2017-02-15",
+      "date_published": "2024-02-27",
+      "date_produced": "2024-02-07",
+      "parties_assignees_name": "SOLIVIS INC.",
+      "number_of_claims": "11",
+      "ipcr_section": "H",
+      "ipcr_class": "01",
+      "ipcr_subclass": "M",
+      "ipcr_main_group": "10",
+      "ipcr_subgroup": "00",
+      "total_citations": 0,
+      "patent_citations": 0,
+      "non_patent_citations": 0,
+      "application_series_code": "16",
+      "parent_folder": "US11916186",
+      "_relevance_score": 0.016393441706895828,
+      "bibliographic_data": {
+        "application_number": "16077928",
+        "application_series_code": "16",
+        "filing_date": "2017-02-15",
+        "kind_code": "B2",
+        "number_of_claims": "11",
+        "patent_number": "11916186",
+        "publication_date": "2024-02-27",
+        "title": "Method for preparing sulfide-based solid electrolyte, sulfide-based solid electrolyte prepared by the method and all-solid-state lithium secondary battery including the sulfide-based solid electrolyte"
+      },
+      "country": "US",
+      "examiners": "Nicholas P D'Aniello",
+      "references": {
+        "citations": {
+          "non_patent_citations": 0,
+          "patent_citations": 0,
+          "total_citations": 0
+        }
+      }
+    },
+    "card": {
+      "kind": "patent",
+      "patentNumber": "11916186",
+      "kindCode": "B2",
+      "assignee": "SOLIVIS INC.",
+      "filingDate": "2017-02-15",
+      "publishedDate": "2024-02-27",
+      "numberOfClaims": 11,
+      "ipc": "H01M 10/00",
+      "country": "US"
+    },
+    "passages": [
+      {
+        "id": "P1",
+        "sourceId": "S1",
+        "order": 0,
+        "text": "# Patent Grant Information\n\n**Patent Number:** US 11916186 B2\n**Publication Date:** 2024-02-27\n**Application Number:** 16077928\n**Filing Date:** 2017-02-15\n\n## Method for preparing sulfide-based solid electrolyte, sulfide-based solid electrolyte prepared by the method and all-solid-state lithium secondary battery including the sulfide-based solid electrolyte\n\n### Assignees\n- **SOLIVIS INC.** (Seoul, KR)\n\n**Number of Claims:** 11\n\n## Abstract\n\nThe present invention relates to a method for preparing a sulfide-based solid electrolyte, a sulfide-based solid electrolyte prepared by the method, and an all-solid-state lithium secondary battery including the sulfide-based solid electrolyte."
+      },
+      {
+        "id": "P2",
+        "sourceId": "S1",
+        "order": 1,
+        "text": "The method of the present invention includes a) mixing Li~2~S with P~2~S~5~to prepare a mixed powder, b) placing the mixed powder, an ether, and stirring balls in a container, sealing the container, followed by stirring to prepare a suspension, and c) stirring the suspension under high-temperature and high-pressure conditions to prepare sulfide-based solid particles.\n\n## Description\n\n### Description of Drawings\n\n#### BRIEF DESCRIPTION OF THE DRAWINGS\n[Figure FIG. 1] shows the particle size distributions of sulfide-based solid electrolyte particles prepared in Example 1 and Comparative Examples 1-1 to 1-5.\n\n[Figure FIGS. 2aand 2b]are electron microscopy images of solid electrolyte particles prepared in Example 1 and Comparative Example 1, respectively.\n\n[Figure FIG."
+      },
+      {
+        "id": "P3",
+        "sourceId": "S1",
+        "order": 2,
+        "text": "3] compares the charge/discharge characteristics of all-solid-state lithium secondary batteries fabricated in Example 2 and Comparative Example 2-1.\n\n[Figure FIG. 4] compares the electrical conductivities of all-solid-state lithium secondary batteries fabricated in Example 2 and Comparative Examples 2-1 to 2-5.\n\nThis Application is a National Stage of International Application No. PCT/KR2017/001624 filed Feb. 15, 2017, claiming priority based on Korean Patent Application No. 10-2016-0017049 filed Feb. 15, 2016.\n\n### TECHNICAL FIELD\nThe present invention relates to a method for preparing a sulfide-based solid electrolyte, a sulfide-based solid electrolyte prepared by the method, and an all-solid-state lithium secondary battery including the sulfide-based solid electrolyte."
+      },
+      {
+        "id": "P4",
+        "sourceId": "S1",
+        "order": 3,
+        "text": "### BACKGROUND ART\nIn general, secondary batteries refer to batteries capable of repeatedly charging and discharging, unlike primary batteries that cannot be charged. Secondary batteries are widely employed in the field of electronic devices, including mobile phones, PDAs, and notebook computers. Particularly, lithium secondary batteries are currently used as power sources for electronic devices due to their high operating voltage of 3.6 V, which is approximately three times that of nickel-cadmium batteries or nickel-hydride batteries. Another advantage of lithium secondary batteries is high energy density per unit weight. Due to these advantages, the market for lithium secondary batteries is rapidly expanding.\n\nLithium secondary batteries usu"
+      }
+    ],
+    "foundBy": [
+      "search-1-01"
+    ]
+  },
+  {
+    "id": "S1",
+    "url": "https://patents.google.com/patent/EP4439767A1",
+    "title": "SOLID ELECTROLYTE MEMBRANE, PREPARATION METHOD THEREFOR, USE THEREOF, AND SOLID-STATE BATTERY",
+    "links": [
+      {
+        "url": "https://patents.google.com/patent/EP4439767A1",
+        "source": "valyu/valyu-patents-epo"
+      }
+    ],
+    "source": "valyu/valyu-patents-epo",
+    "family": "patents",
+    "sourceType": "report",
+    "valyuId": "EP4439767A1",
+    "publicationDate": "2024-10-02",
+    "citationCount": 0,
+    "relevanceScore": 0.8793818273404392,
+    "metadata": {
+      "patent_number": "EP4439767A1",
+      "application_number": "EP23904776.4",
+      "filing_date": "2023-12-29",
+      "date_published": "2024-10-02",
+      "date_produced": "2026-06-10",
+      "number_of_claims": "10",
+      "total_citations": 0,
+      "patent_citations": 0,
+      "non_patent_citations": 0,
+      "parent_folder": "EP23904776NWA1",
+      "_relevance_score": 0.016393441706895828,
+      "embed_model": "Qwen/Qwen3-Embedding-0.6B",
+      "embed_dim": 1024,
+      "gcs_prefix": "2024-10-02/EP23904776NWA1"
+    },
+    "card": {
+      "kind": "patent",
+      "patentNumber": "EP4439767A1",
+      "kindCode": "A1",
+      "filingDate": "2023-12-29",
+      "publishedDate": "2024-10-02",
+      "numberOfClaims": 10,
+      "country": "EP"
+    },
+    "passages": [
+      {
+        "id": "P1",
+        "sourceId": "S1",
+        "order": 0,
+        "text": "## Abstract\n\nThe present application relates to the technical field of battery materials, in particular to a solid-state electrolyte membrane, a preparation method and use thereof, and a solid-state battery."
+      },
+      {
+        "id": "P2",
+        "sourceId": "S1",
+        "order": 1,
+        "text": "The solid-state electrolyte membrane comprises a lithium metal stabilizing layer, a lithium dendrite inhibiting layer and a high-conductivity layer which are stacked in sequence; wherein, the lithium metal stabilizing layer contains a first sulfide solid-state electrolyte, and the surface of the first sulfide solid-state electrolyte is coated with a lithium sulfide protecting layer; the lithium dendrite inhibiting layer contains a second sulfide solid-state electrolyte, and the lithium dendrite inhibiting layer has a porosity of less than 8%; and the high-conductivity layer contains a third sulfide solid-state electrolyte, and the third sulfide solid-state electrolyte has a Hinckley crystallinity index of greater than 1.1 and a particle diameter of larger than 20 µm."
+      },
+      {
+        "id": "P3",
+        "sourceId": "S1",
+        "order": 2,
+        "text": "The present application uses a single component sulfide as the electrolyte without introducing a third component, significantly improving the stability of the sulfide solid-state electrolyte membrane to the lithium metal negative electrode, enhancing the ability of the electrolyte membrane to inhibit lithium dendrites, and maintaining the high conductivity of the sulfide itself.![drawing](imgaf001.tif)\n\n## Description\n\n### CROSS REFERENCE TO RELATED APPLICATIONS\n\nThe present application claims priority to [Patent: Chinese Patent Application No. 202211741996.2, entitled \"SOLID-STATE ELECTROLYTE MEMBRANE, PREPARATION METHOD AND USE THEREOF, AND SOLID-STATE BATTERY\", and filed to China National Intellectual Property Administration on December 30, 2022], the entire contents of which are incorporated herein by reference.\n\n### TECHNICAL FIELD"
+      },
+      {
+        "id": "P4",
+        "sourceId": "S1",
+        "order": 3,
+        "text": "The present application relates to the technical field of battery materials, in particular to a solid-state electrolyte membrane, a preparation method and a use thereof, and a solid-state battery.\n\n### BACKGROUND\n\nCompared with liquid batteries, the safety of solid-state batteries has been greatly improved due to the replacement of flammable organic liquid-state electrolytes with non-flammable solid-state electrolytes. At the same time, solid-state batteries can better adapt to high-energy positive and negative electrodes and reduce system weight, and have higher energy density. Therefore, solid-state batteries have received extensive attention from relevant personnel in the industry.\n\nAmong various solid-state electrolyte systems, sulfide solid-state electrolytes have broad application prospects due to their high processability, high ionic conductivity, and the like."
+      },
+      {
+        "id": "P5",
+        "sourceId": "S1",
+        "order": 4,
+        "text": "When used as the negative electrode of solid-state batteries, lithium metal has the advantages of high specific capacity, abundant resources, low density, low cost, etc. However, sulfide solid-state electrolytes are unstable to lithium metal, and there are gaps among particles in th"
+      }
+    ],
+    "foundBy": [
+      "search-1-02"
+    ]
+  },
+  {
+    "id": "S1",
+    "url": "https://chemrxiv.org/doi/full/10.26434/chemrxiv.15008419/v1",
+    "title": "The Intrinsic Photochemical (in)-Stability of Lead Halide Perovskites",
+    "links": [
+      {
+        "url": "https://chemrxiv.org/doi/full/10.26434/chemrxiv.15008419/v1",
+        "source": "valyu/valyu-chemrxiv"
+      }
+    ],
+    "source": "valyu/valyu-chemrxiv",
+    "family": "preprints",
+    "sourceType": "paper",
+    "valyuId": "10.26434/chemrxiv.15008419/v1:0",
+    "publicationDate": "2026-09-07",
+    "authors": [
+      "Emily de Bock",
+      "Claudia Pierdomenico",
+      "Alice E. M. Riot Rocquefelte",
+      "René M. Williams"
+    ],
+    "doi": "10.26434/chemrxiv.15008419/v1",
+    "citation": "Emily de Bock et al. (2026). The Intrinsic Photochemical (in)-Stability of Lead Halide Perovskites.https://doi.org/10.26434/chemrxiv.15008419/v1",
+    "citationCount": 0,
+    "abstract": "The intrinsic photochemical and thermodynamic stability of lead halide perovskite, as  influenced by the A-site cations, is evaluated: for Methylammonium (MA), Formamidinium (FA), and Cesium (Cs). ...",
+    "relevanceScore": 0.7232584664158755,
+    "metadata": {},
+    "card": {
+      "kind": "preprint",
+      "authors": [
+        "Emily de Bock",
+        "Claudia Pierdomenico",
+        "Alice E. M. Riot Rocquefelte",
+        "René M. Williams"
+      ],
+      "citation": "Emily de Bock et al. (2026). The Intrinsic Photochemical (in)-Stability of Lead Halide Perovskites.https://doi.org/10.26434/chemrxiv.15008419/v1",
+      "publicationDate": "2026-09-07",
+      "doi": "10.26434/chemrxiv.15008419/v1",
+      "citationCount": 0
+    },
+    "passages": [
+      {
+        "id": "P1",
+        "sourceId": "S1",
+        "order": 0,
+        "text": "The intrinsic photochemical and thermodynamic stability of lead halide perovskite, as influenced by the A-site caGons, is evaluated: for Methylammonium (MA), Formamidinium (FA), and Cesium (Cs). To bridge the gap to 25-year commercial viability, MA should be excluded from commercial perovskite designs. A research and development focus on FA/Cs mixed-caGon materials, or on fully inorganic Cs based materials is becer (the lacer being the most photostable opGon). However, also FA based materials show signs of intrinsic photochemical instability. Fully inorganic triple halide perovskites represent the best materials for tandems on silicon, regarding photo-stability, but, I2 formaGon can sGll occur due to the intrinsic nature of charge transport and has to be suppressed. Exclusion of oxygen and humidity is a first prerequisite for longevity."
+      },
+      {
+        "id": "P2",
+        "sourceId": "S1",
+        "order": 1,
+        "text": "Failures in the field of silicon solar panels are generally not related to the Si semi-conductor, implying that only an intrinsically photostable semi-conductors can result in acceptable solar panel breakdown staGsGcs.\n\n# 1 IntroducGon\n\n#### 1.1 The Rise of Perovskites.\n\nPerovskite solar cells (PSCs) have acquired significant acenGon as one of the most promising photovoltaic technologies in solar energy exploraGon.[1],[2] OriginaGng in 2009,[3] the devices iniGally yielded a power conversion efficiency (PCE) of a modest 3.8% when applied as a sensiGzer in dye-sensiGzed solar cells. By 2026, single-juncGon PSCs have reached 28.0% PCE, effecGvely matching [4,5] the best crystalline silicon research cells. The most profound breakthrough possible for PSCs however, is in tandem configuraGons (stacking perovskites on top of silicon, see Fig. 1)."
+      },
+      {
+        "id": "P3",
+        "sourceId": "S1",
+        "order": 2,
+        "text": "These tandem devices have now experimentally surpassed the single juncGon Shockley-Queisser limit[6] (~33.7%). It should be noted that crystalline silicon (Si), with a bandgap of 1.12 eV, is pracGcally limited to ~29.4% due to addiGonal recombinaGon losses.[7]\n\nWith recent cerGficaGons[5] reaching 35.5%,[8] these **tandem silicon perovskite solar cells (TS-PSC) have validated their poten@al to drive the next major leap in global photovoltaic energy produc@on**. [9,10] Importantly, these efficiency gains are not limited to microscopic laboratory cells. Significant progress has been made in scaling up, with research departments of companies now reporGng[11] tandem module efficiencies up to 30% for larger acGve areas (M6 wafer size) made under ambient condiGons, signalling a definiGve shio from academic curiosity to commercial viability. [12]"
+      },
+      {
+        "id": "P4",
+        "sourceId": "S1",
+        "order": 3,
+        "text": "Unlike silicon, which requires expensive purificaGon processes to remove defects, perovskites exhibit a high \"defect tolerance\". In the perovskite larce, many point defects create shallow energy states rather than deep traps, implying that these imperfecGons do not promote charge recombinaGon. [13] Furthermore, perovskites possess excepGonally high absorpGon coefficients (104-105 cm-1), enabling efficient light harvesGng even in ultrathin fil..."
+      }
+    ],
+    "foundBy": [
+      "search-1-03"
+    ]
+  },
+  {
+    "id": "S1",
+    "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL941/",
+    "title": "Imatinib (CHEMBL941)",
+    "links": [
+      {
+        "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL941/",
+        "source": "valyu/valyu-chembl"
+      }
+    ],
+    "source": "valyu/valyu-chembl",
+    "family": "compounds",
+    "valyuId": "CHEMBL941",
+    "relevanceScore": 0.97,
+    "metadata": {},
+    "card": {
+      "kind": "other",
+      "valyuId": "CHEMBL941",
+      "reason": "no_card"
+    },
+    "passages": [
+      {
+        "id": "P1",
+        "sourceId": "S1",
+        "order": 0,
+        "text": "molecule chembl id: CHEMBL941\npref name: IMATINIB\nmolecule type: Small molecule\nmax phase: 4.0\nfirst approval: 2001\ncanonical smiles: Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1\nstandard inchi: InChI=1S/C29H31N7O/c1-21-5-10-25(18-27(21)34-29-31-13-11-26(33-29)24-4-3-12-30-19-24)32-28(37)23-8-6-22(7-9-23)20-36-16-14-35(2)15-17-36/h3-13,18-19H,14-17,20H2,1-2H3,(H,32,37)(H,31,33,34)\nstandard inchi key: KTUFNOKKBVMGRW-UHFFFAOYSA-N\nmolecular weight: 493.62\nalogp: 4.59\nhba: 7\nhbd: 2\npsa: 86.28\nrtb: 7\naromatic rings: 4\nheavy atoms: 37\nnum ro5 violations: 0\nqed weighted: 0.39\nmolecular formula: C29H31N7O\ntherapeutic flag: true\nnatural product: 1\noral: true\nparenteral: false\ntopical: false\nblack box warning: 0\nwithdrawn flag: false\nprodrug: 0\nfirst in class: 0\natc classifications: L01EA01\nsynonyms: [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object], [object Object]\nchirality: 2\ndosed ingredient: false\navailability type: 1\nusan stem: -tinib"
+      }
+    ],
+    "foundBy": [
+      "search-1-04"
+    ]
+  }
+]

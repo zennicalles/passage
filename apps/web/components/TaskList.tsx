@@ -12,7 +12,7 @@ export function TaskList({ tasks, empty }: { tasks: TaskSummary[]; empty: string
         <li key={t.id}>
           <Link href={`/t/${t.id}`} className="flex items-baseline gap-3 py-2 hover:text-accent">
             <StatusBadge status={t.status} />
-            <span className="flex-1 font-serif">{t.question}</span>
+            <span className="flex-1 text-sm leading-snug">{t.question}</span>
             <span className="font-mono text-xs text-muted">{formatUsd(t.costUsd)}</span>
           </Link>
         </li>

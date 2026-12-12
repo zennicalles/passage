@@ -74,7 +74,8 @@ function rowsFor(card: Card): Row[] {
     case 'web':
       return [
         ['Site', card.domain],
-        ['Page date', card.pageDate && (card.pageDateUnreliable ? <span key="pd">{card.pageDate} <span className="text-warn">(page date, may be wrong)</span></span> : card.pageDate)],
+        // Search engines often report the crawl date as the page date, so an unreliable one is not shown at all.
+        ['Page date', card.pageDateUnreliable ? <span key="pd" className="text-faint">not known reliably</span> : card.pageDate],
       ];
     case 'other':
       return [['Record ID', <span key="r" className="font-mono">{card.valyuId}</span>], ['Date', card.publicationDate]];

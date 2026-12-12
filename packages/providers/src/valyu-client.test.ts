@@ -153,17 +153,18 @@ describe('pacer', () => {
 });
 
 describe('prices', () => {
-  it('reserves the dearest named dataset for every result', () => {
-    expect(valyuWorstCaseUsd({ includedSources: ['valyu/valyu-pubmed', 'valyu/valyu-clinical-trials'], maxNumResults: 10, responseLength: 'short' })).toBeCloseTo(0.05);
+  it('reserves the dearest named dataset for every result, plus one', () => {
+    expect(valyuWorstCaseUsd({ includedSources: ['valyu/valyu-pubmed', 'valyu/valyu-clinical-trials'], maxNumResults: 10, responseLength: 'short' })).toBeCloseTo(0.055);
   });
 
   it('prices an unknown dataset or an unscoped search at the dearest known', () => {
-    expect(valyuWorstCaseUsd({ includedSources: ['valyu/new-thing'], maxNumResults: 1, responseLength: 'short' })).toBe(0.008);
-    expect(valyuWorstCaseUsd({ maxNumResults: 1, responseLength: 'short' })).toBe(0.008);
+    expect(valyuWorstCaseUsd({ includedSources: ['valyu/new-thing'], maxNumResults: 1, responseLength: 'short' })).toBe(0.016);
+    expect(valyuWorstCaseUsd({ maxNumResults: 1, responseLength: 'short' })).toBe(0.016);
   });
 
-  it('matches Valyu\'s own max_price check: 3 PubMed results need 0.94', () => {
-    expect(maxPriceFor(pubmed)).toBe(0.94);
+  it('sends a max_price Valyu accepted on real calls: 3 PubMed results needed 0.94, 5 needed 1.88', () => {
+    expect(maxPriceFor(pubmed)).toBeGreaterThanOrEqual(0.94);
+    expect(maxPriceFor({ ...pubmed, maxNumResults: 5 })).toBeGreaterThanOrEqual(1.88);
   });
 });
 

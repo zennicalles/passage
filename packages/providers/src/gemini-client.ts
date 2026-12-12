@@ -1,10 +1,10 @@
 // The one place that calls the model: Gemini on Vertex AI through @google/genai 3.9.0, authenticated by the
 // worker's service account (no key to store). Same rule as the Valyu client: retry only what is free (429), and
 // hand anything that may have cost money to runStep as a ProviderFailure.
-import { ApiError, GoogleGenAI, type GoogleGenAIOptions } from '@google/genai';
+import { ApiError, GoogleGenAI, ThinkingLevel, type GoogleGenAIOptions } from '@google/genai';
 import { ProviderFailure, type ModelClient, type ModelRequest, type ModelResponse } from '@research-service/shared';
 import { realClock, type Clock } from './pacer.ts';
-import { CHARS_PER_TOKEN_ESTIMATE, MODEL_PRICE_USD } from './prices.ts';
+import { CHARS_PER_TOKEN_ESTIMATE, MODEL_PRICE_USD, modelPriceAt } from './prices.ts';
 
 export interface GeminiClientConfig {
   model: string;
@@ -36,9 +36,13 @@ export function modelWorstCaseUsd(request: ModelRequest): number {
   return inputTokens * MODEL_PRICE_USD.inputPerToken + request.maxOutputTokens * MODEL_PRICE_USD.outputPerToken;
 }
 
-export function modelCostUsd(usage: ModelResponse['usage']): number {
-  return usage.inputTokens * MODEL_PRICE_USD.inputPerToken + (usage.outputTokens + usage.thoughtsTokens) * MODEL_PRICE_USD.outputPerToken;
+/** The recorded cost: tokens used, at the price charged on the day of the call. Thinking is billed as output. */
+export function modelCostUsd(usage: ModelResponse['usage'], atMs: number): number {
+  const price = modelPriceAt(atMs);
+  return usage.inputTokens * price.inputPerToken + (usage.outputTokens + usage.thoughtsTokens) * price.outputPerToken;
 }
+
+const THINKING_LEVELS = { minimal: ThinkingLevel.MINIMAL, low: ThinkingLevel.LOW, medium: ThinkingLevel.MEDIUM, high: ThinkingLevel.HIGH } as const;
 
 function causeCode(error: unknown): string | undefined {
   let e: unknown = error;
@@ -86,6 +90,7 @@ export function createGeminiClient(config: GeminiClientConfig): ModelClient {
               systemInstruction: request.system,
               maxOutputTokens: request.maxOutputTokens,
               ...(request.temperature !== undefined ? { temperature: request.temperature } : {}),
+              ...(request.thinkingLevel ? { thinkingConfig: { thinkingLevel: THINKING_LEVELS[request.thinkingLevel] } } : {}),
               ...(request.responseSchema ? { responseMimeType: 'application/json', responseJsonSchema: request.responseSchema } : {}),
               // On by default in this SDK: it would quietly make further paid calls to finish a cut-off answer.
               automaticContinuation: false,
@@ -102,7 +107,7 @@ export function createGeminiClient(config: GeminiClientConfig): ModelClient {
             text: response.text ?? '',
             usage,
             modelVersion: response.modelVersion ?? config.model,
-            costUsd: modelCostUsd(usage),
+            costUsd: modelCostUsd(usage, started),
             ms: clock.now() - started,
             attempts: attempt,
           };
