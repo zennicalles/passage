@@ -75,7 +75,7 @@ describe('fake backend', () => {
     expect(done.sources.length).toBeGreaterThan(0);
   });
 
-  it.each(['provider_error', 'timeout', 'no_sources'] as const)('ends a simulated %s as a visible failure', async (reason) => {
+  it.each(['provider_error', 'timeout'] as const)('ends a simulated %s as a visible failure', async (reason) => {
     const { task } = await (await post({ question: 'Does drug X reduce outcome Y?', options: { simulateFailure: reason } })).json();
     clock += 10 * TICK;
     const view = await (await get(`/tasks/${task.id}`)).json();
@@ -84,6 +84,19 @@ describe('fake backend', () => {
     expect(view.simulated).toBe(true);
     expect(view.error.message).toMatch(/^Simulated: /);
     expect(view.report).toBeUndefined();
+  });
+
+  it('ends a simulated no_sources as "nothing found": completed, a code-written report, no search, no cost (item 22)', async () => {
+    const { task } = await (await post({ question: 'Does drug X reduce outcome Y?', options: { simulateFailure: 'no_sources' } })).json();
+    clock += 10 * TICK;
+    const view = await (await get(`/tasks/${task.id}`)).json();
+    expect(view.status).toBe('completed');
+    expect(view.outcome).toBe('no_evidence');
+    expect(view.simulated).toBe(true);
+    expect(view.sources).toEqual([]);
+    expect(view.progress.searches).toEqual([]);
+    expect(view.costUsd).toBe(0);
+    expect(view.report.markdown).toMatch(/^This is a simulated result: no search was run/);
   });
 
   it('refuses a simulated failure when the server flag is off', async () => {

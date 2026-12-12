@@ -6,7 +6,11 @@ import { createValyuClient, researchShareUsd, reserve, startCheck, stopReasonOf,
 import { startFakeValyu, type FakeValyu, type FakeValyuFault } from '@research-service/providers/testing';
 import { runPipelineInMemory, runRetrieval } from '@research-service/research/evals';
 import { PipelineStop } from '@research-service/shared';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+// Slowest evals tests take up to 1.5 s alone; a busy PC can make that several times longer. The 5 s default
+// would make the deploy gate depend on machine speed, so this file allows 60 s (a hang still fails).
+vi.setConfig({ testTimeout: 60_000 });
 import { PLAN, pipelineModel, QUESTION, schemaHas } from '../testing/pipeline-model.ts';
 import { assertFired, FAULT_ROWS, FaultNotFired } from './table.ts';
 

@@ -100,7 +100,11 @@ export interface ResearchOptions {
    * searched by it (the name searches stay). Unset, on with namedStudies; off when studyTitles is set.
    */
   titleSearch?: boolean;
+  /** E18: results per planned search, by family (named-study searches keep the family's default). */
+  depth?: Partial<Record<SourceFamily, number>>;
 }
+
+const deeper = (o: ValyuSearchOptions, n: number | undefined): ValyuSearchOptions => (n ? { ...o, maxNumResults: n } : o);
 
 export const MAX_NAMED_STUDIES = 5;
 export const TITLE_MAX_OUTPUT_TOKENS = 4_000;
@@ -544,7 +548,7 @@ export async function research(ctx: PipelineContext, opts: ResearchOptions = {})
         family: s.family,
         query: s.query,
         ...(s.subQuestionId ? { subQuestionId: s.subQuestionId } : {}),
-        options: searchOptions(FAMILY_SEARCH[s.family], ctx.options.dateRange),
+        options: deeper(searchOptions(FAMILY_SEARCH[s.family], ctx.options.dateRange), s.study ? undefined : opts.depth?.[s.family]),
         optional,
       });
     }),

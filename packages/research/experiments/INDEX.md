@@ -82,6 +82,28 @@ rerun the same 8 runs (the passages are kept in `runs/e17/`, so nothing is read 
 linked to a trial that we hold is usually a secondary analysis (a kidney subgroup, a mortality re-adjudication), not
 the trial's main paper; only 5 of the 13 papers read came back as full text.
 
+**E18. Depth: results per search, by family (rule fixed 13 Dec, before any run).** Today a planned search asks
+for papers 5, web 5, trials 3, patents 3 results. Measured from the saved runs, a result costs papers $0.0003,
+web $0.0006, trials $0.005, patents $0.008, and a search takes (median) papers 2.3 s, web 3.4 s, trials 1.2 s,
+patents 8.9 s. The case that prompted it: q41's patent searches return 3 results, and Penn's 2012 patent never
+surfaces.
+- Design: per question, one retrieval run of the pinned product (501d63a defaults) in which the planned searches
+  (not the named-study searches, whose query is a name) ask for papers 15, web 10, trials 6, patents 9. Lower depths
+  come from cutting each search's results to its first N and selecting again on the same plan, so every depth is
+  compared on one plan with no planner noise. Round 1 only: round 2 is left out of every arm. Rank stability is
+  checked, not assumed: in 6 of the runs, one planned papers and one planned trials search is also sent at today's
+  depth, and its results must be the first N of the deep one.
+- Arms (all from the same runs): today; papers 10 / 15; web 10; trials 6; patents 6 / 9; all at most.
+- Questions: the 11 tuning questions plus dev q41, one run each (paired design: the plan is shared across arms).
+- Measures: key records held (evals' scorer and the landmarks; q41's 3 patents), Valyu cost per task, and seconds.
+  Seconds: round-1 searches run in parallel, so a task's search time is its slowest search; reported at today's depth
+  and at most from the live run. The truncated arms cannot be timed.
+- Rule: a family's default rises to the smallest depth after which the next step adds no key record across the 12
+  questions, and only if it adds at least 2 key records over today; the cost and the slowest-search seconds per task
+  are stated with it. Ties go to today's depth.
+- Budget: up to $1.60 Valyu. (Amended before any run, 13 Dec: trials 9 dropped and the budget raised from $1.30, after
+  a closer estimate put the first design near $1.90; a planned trials search at 9 results costs $0.045.)
+
 Ordered cheapest first. Each gates the next where it says so. Every model experiment runs on the saved evidence
 for the 11 ($0 Valyu) unless it says otherwise. The model is Claude Haiku 5.5; thinking effort is set per step in E7; no other
 rule depends on the model.

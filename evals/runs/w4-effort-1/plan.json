@@ -1,0 +1,62 @@
+{
+ "seed": "writer-shape-2026-12-13",
+ "preferPromptHash": "3dc408d5763c3dbe",
+ "questions": [
+  "Q2-A-r1",
+  "Q5-A-r1",
+  "Q7-A-r1"
+ ],
+ "pairs": 176,
+ "perArm": {
+  "old": 90,
+  "new": 86
+ },
+ "meta": {
+  "old": [
+   {
+    "question": "Q2-A-r1",
+    "costUsd": 0.0099926,
+    "secs": 47.673,
+    "sentences": 28,
+    "chars": 13476
+   },
+   {
+    "question": "Q5-A-r1",
+    "costUsd": 0.009981199999999999,
+    "secs": 47.692,
+    "sentences": 34,
+    "chars": 12489
+   },
+   {
+    "question": "Q7-A-r1",
+    "costUsd": 0.0093183,
+    "secs": 42.445,
+    "sentences": 28,
+    "chars": 13020
+   }
+  ],
+  "new": [
+   {
+    "question": "Q2-A-r1",
+    "costUsd": 0.0053823000000000005,
+    "secs": 11.921,
+    "sentences": 26,
+    "chars": 13845
+   },
+   {
+    "question": "Q5-A-r1",
+    "costUsd": 0.0079152,
+    "secs": 31.279,
+    "sentences": 29,
+    "chars": 11406
+   },
+   {
+    "question": "Q7-A-r1",
+    "costUsd": 0.007162400000000001,
+    "secs": 25.941,
+    "sentences": 31,
+    "chars": 13033
+   }
+  ]
+ }
+}

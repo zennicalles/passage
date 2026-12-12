@@ -1,6 +1,10 @@
 // The arms end to end on real saved Valyu responses (the research package's committed Q2 fixtures), with a scripted model.
 // Costs nothing; checks the arms' wiring, not the model's judgement.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+// Slowest evals tests take up to 1.5 s alone; a busy PC can make that several times longer. The 5 s default
+// would make the deploy gate depend on machine speed, so this file allows 60 s (a hang still fails).
+vi.setConfig({ testTimeout: 60_000 });
 import { planned, q2, q2Model as model, savedValyu } from '../testing/q2.ts';
 import { runQuestionArms } from './arms.ts';
 

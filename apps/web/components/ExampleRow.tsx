@@ -24,7 +24,7 @@ export function ExampleRow({ tasks }: { tasks: TaskSummary[] }) {
             <Link href={`/t/${task.id}`} className="flex h-full flex-col gap-2 rounded-lg border border-rule bg-panel p-3 transition-colors hover:border-accent">
               <span className="flex flex-wrap items-center gap-1.5 text-xs">
                 <span className={`rounded border px-2 py-0.5 font-medium ${TONE[state]}`}>{EXAMPLE_STATE[state].label}</span>
-                {task.simulated && <span className="rounded border border-rule px-2 py-0.5 text-muted">Simulated fault</span>}
+                {task.simulated && <span className="rounded border border-rule px-2 py-0.5 text-muted">{state === 'failed' ? 'Simulated fault' : 'Simulated'}</span>}
               </span>
               <span className="line-clamp-3 text-sm font-medium leading-snug text-ink">{task.question}</span>
               <span className="text-xs leading-snug text-muted">{EXAMPLE_STATE[state].shows}</span>

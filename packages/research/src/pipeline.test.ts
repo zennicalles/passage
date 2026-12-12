@@ -479,6 +479,20 @@ describe('E12: the planner names the studies it expects', () => {
     for (const n of trail) expect(() => NamedStudy.parse(n)).not.toThrow();
   });
 
+  it('E18: depth raises results per planned search by family; named-study searches keep the default', async () => {
+    const valyu = fakeValyu();
+    const m = createScriptedModel((request) => {
+      if (request.system === PLANNER_SYSTEM_STUDIES) return { json: q2Plan({ expectedStudies: [{ name: 'DELIVER', query: 'DELIVER dapagliflozin heart failure' }] }) };
+      if (request.system === TITLE_SYSTEM) return { json: { titles: [] } };
+      throw new Error('unknown step');
+    });
+    await runRetrieval(QUESTION, {}, { arm: 'off', valyu, model: m, clock: noWait, research: { namedStudies: true, depth: { trials: 9, papers: 15 } } });
+    const sizes = valyu.calls.map((c) => `${c.options.includedSources?.[0] ?? c.options.searchType}:${c.query.startsWith('DELIVER') ? 'named' : 'planned'}:${c.options.maxNumResults}`);
+    expect(sizes.filter((x) => x.includes(':planned:') && x.startsWith('valyu/valyu-clinical-trials')).every((x) => x.endsWith(':9'))).toBe(true);
+    expect(sizes.filter((x) => x.includes(':planned:') && x.startsWith('valyu/valyu-pubmed')).every((x) => x.endsWith(':15'))).toBe(true);
+    expect(sizes.filter((x) => x.includes(':named:'))).toEqual(['valyu/valyu-clinical-trials:named:3', 'valyu/valyu-pubmed:named:5']);
+  });
+
   it('readTitles keeps titles of 4 words or more for names that were asked about, matched loosely', () => {
     const text = JSON.stringify({
       titles: [

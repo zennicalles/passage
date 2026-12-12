@@ -2,7 +2,7 @@
 // It follows CONTRACT.md: the same paths, headers, status codes and bodies as the real API.
 // Run: pnpm fake-backend with BACKEND_API_KEY set (and FAKE_PORT, FAKE_TICK_MS, FAKE_ALLOW_SIMULATED_FAILURES).
 // It also serves finished examples by id: sample-pcsk9 (real data, examples/), sample-partial (stopped early),
-// sample-nothing (no usable sources) and sample-failed (a simulated provider failure).
+// sample-nothing (nothing found: completed/no_evidence) and sample-failed (a simulated provider failure).
 
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -63,11 +63,10 @@ export function loadExamples(): TaskView[] {
     id: 'sample-partial', createdAtMs: 0, partial: true,
     request: { question: 'Does drug X reduce outcome Y in adults with condition Z? (an example that stopped early)' },
   }, Number.MAX_SAFE_INTEGER, 1);
-  // "Nothing found": on the live site a real task about an invented drug. Here the fake's no_sources path, with
-  // the simulated mark taken off, because the live one will not be simulated.
-  const { simulated: _simulated, ...nothing } = viewAt({
-    id: 'sample-nothing', createdAtMs: 0,
-    request: { question: 'Does pelvorastat lower LDL cholesterol in adults with familial hypercholesterolaemia?', options: { simulateFailure: 'no_sources' } },
+  // "Nothing found": on the live site a real task about an invented drug, ending completed/no_evidence (item 22).
+  const nothing = viewAt({
+    id: 'sample-nothing', createdAtMs: 0, nothingFound: true,
+    request: { question: 'Does pelvorastat lower LDL cholesterol in adults with familial hypercholesterolaemia?' },
   }, Number.MAX_SAFE_INTEGER, 1);
   const failed = viewAt({
     id: 'sample-failed', createdAtMs: 0,

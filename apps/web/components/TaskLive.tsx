@@ -188,7 +188,16 @@ export function TaskLive({ initial }: { initial: TaskView }) {
       )}
       {task.status === 'failed' && <FailedPanel task={task} />}
 
-      {task.status === 'completed' && task.report && (
+      {task.status === 'completed' && task.report && task.outcome === 'no_evidence' && (
+        // Item 22: nothing found is a result. Code wrote the report; there are no sources, so no table and no panel.
+        <div data-nothing-found className="max-w-[44rem] space-y-8">
+          <Report markdown={task.report.markdown} onCitation={openPassage} />
+          <NotFoundList task={task} />
+          <CostLines task={task} />
+        </div>
+      )}
+
+      {task.status === 'completed' && task.report && task.outcome !== 'no_evidence' && (
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_24rem]">
           <div className="min-w-0 space-y-8">
             <p className="border-b border-rule pb-4 text-[0.9375rem] text-muted">

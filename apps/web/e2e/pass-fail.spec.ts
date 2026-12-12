@@ -121,5 +121,19 @@ test('the home page shows finished examples in each honest state, the failed one
   await expect(row.locator('[data-example-state="nothing"]')).not.toContainText('Simulated');
   await row.locator('[data-example-state="nothing"] a').click();
   await expect(page).toHaveURL(/\/t\/sample-nothing$/);
-  await expect(page.getByRole('alert').filter({ hasText: /source/i }).first()).toBeVisible();
+  // Item 22: nothing found is a completed result, shown neutrally, never as a failure.
+  await expect(page.locator('[data-status="completed"][data-outcome="no_evidence"]')).toHaveText('Nothing found');
+  await expect(page.locator('[data-nothing-found]')).toContainText('not that the answer is no');
+  await expect(page.locator('[role="alert"]').filter({ hasText: /fail/i })).toHaveCount(0);
+});
+
+test('simulating "nothing found" ends in a completed, neutral result, not a failure', async ({ page }) => {
+  await page.goto('/');
+  await page.getByLabel('Research question').fill(QUESTION);
+  await page.getByText('For reviewers: simulate a fault').click();
+  await page.getByLabel('Fault to simulate').selectOption('no_sources');
+  await page.getByRole('button', { name: 'Research this' }).click();
+  await page.waitForURL(/\/t\/[A-Za-z0-9_-]+$/);
+  await expect(page.locator('[data-outcome="no_evidence"]')).toHaveText('Nothing found', { timeout: 15_000 });
+  await expect(page.locator('[data-nothing-found]')).toContainText('This is a simulated result');
 });

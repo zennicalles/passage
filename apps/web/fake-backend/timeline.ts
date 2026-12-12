@@ -12,6 +12,8 @@ export interface FakeTask {
   createdAtMs: number;
   /** Finish with outcome complete_partial: a report, marked as stopped early. */
   partial?: true;
+  /** Every search runs and comes back empty: ends completed/no_evidence (contract item 22), not simulated. */
+  nothingFound?: true;
 }
 
 // Stage boundaries in ticks: queued [0,1), planning [1,2), searching [2,5), selecting [5,6),
@@ -23,11 +25,22 @@ type Simulated = NonNullable<NonNullable<CreateTaskRequest['options']>['simulate
 // worker_crash is not a failure: the worker dies once mid-search and the task finishes on a retry.
 const CRASH_AT = 3;
 const POSSIBLY_CHARGED_USD = 0.005; // the lost call, counted at its worst case
-const FAIL_AT: Record<Exclude<Simulated, 'worker_crash'>, number> = {
+const FAIL_AT: Record<Exclude<Simulated, 'worker_crash' | 'no_sources'>, number> = {
   provider_error: 4,
-  no_sources: 5,
   timeout: 6,
 };
+// Item 22: simulate 'no_sources' ends completed/no_evidence with no paid call and no search, shortly after planning.
+const SIMULATED_NOTHING_AT = 2;
+
+/** The code-written report of a task that found nothing (item 22), as the writer's noEvidenceReport words it. */
+function nothingReport(searchCount: number, simulated: boolean): NonNullable<TaskView['report']> {
+  const lines = simulated
+    ? ['This is a simulated result: no search was run, so nothing was found. It shows how the page looks when a question finds no evidence.']
+    : [`None of the ${searchCount} searches of PubMed, ClinicalTrials.gov and the web returned a result.`,
+      'This means the search found nothing, not that the answer is no.',
+      'Check the spelling of the name.'];
+  return { markdown: `${lines.join(' ')}\n`, citationCheck: { cited: 0, resolved: 0 }, numbersNotFound: [] };
+}
 
 // The agreed schedule (CONTRACT.md Part 0, C4): 2 s for 20 s, 4 s to 3 min, 8 s after, 0 when final.
 export function pollAfterMs(ageMs: number, final: boolean): number {
@@ -100,27 +113,30 @@ export function viewAt(task: FakeTask, nowMs: number, tickMs: number): TaskView 
   const ageMs = Math.max(0, nowMs - task.createdAtMs);
   const simulate = task.request.options?.simulateFailure;
   const crash = simulate === 'worker_crash';
-  const failure = simulate === 'worker_crash' ? undefined : simulate;
-  const endTick = failure ? FAIL_AT[failure] : DONE;
+  const simNothing = simulate === 'no_sources';
+  const nothing = simNothing || task.nothingFound === true;
+  const failure = simulate === 'worker_crash' || simulate === 'no_sources' ? undefined : simulate;
+  const endTick = failure ? FAIL_AT[failure] : simNothing ? SIMULATED_NOTHING_AT : DONE;
   const tick = Math.min(ageMs / tickMs, endTick);
   const final = ageMs / tickMs >= endTick;
   const stage = final && !failure ? 'done' : stageAt(tick);
-  // A no_sources failure shows every search as empty; the others show the fixture's searches.
-  let searches = searchesShown(tick);
+  // Nothing found shows every search as empty (none at all when simulated); the others show the fixture's searches.
+  let searches = simNothing ? [] : searchesShown(tick);
   // Like the pipeline, every search carries the task's date range.
   const range = task.request.options?.dateRange;
   if (range) searches = searches.map((s) => ({ ...s, dateRange: range }));
-  if (failure === 'no_sources') searches = searches.map((s) => ({ ...s, status: 'empty', resultCount: 0, costUsd: 0 }));
+  if (task.nothingFound) searches = (final ? SEARCHES : searches).map((s) => ({ ...s, status: 'empty', resultCount: 0, costUsd: 0 }));
   if (failure === 'provider_error') searches = searches.map((s) => ({ ...s, status: 'failed', resultCount: undefined, costUsd: 0, error: 'Simulated failure.' }));
-  if (final && failure !== 'no_sources' && failure !== 'provider_error') searches = range ? SEARCHES.map((s) => ({ ...s, dateRange: range })) : SEARCHES;
+  if (final && !nothing && failure !== 'provider_error') searches = range ? SEARCHES.map((s) => ({ ...s, dateRange: range })) : SEARCHES;
 
   const valyuUsd = searches.reduce((sum, s) => sum + (s.costUsd ?? 0), 0);
-  const modelUsd = final && !failure ? FINAL_MODEL_USD : tick >= 2 ? 0.004 : 0;
+  const modelUsd = simNothing ? 0 : final && !failure && !nothing ? FINAL_MODEL_USD : tick >= 2 ? 0.004 : 0;
   const computeUsd = Number((Math.min(ageMs, 480_000) / 1000 * COMPUTE_PER_SECOND).toFixed(5));
-  const spentUsd = failure ? 0 : Number((valyuUsd + modelUsd + computeUsd).toFixed(4));
+  const spentUsd = failure || simNothing ? 0 : Number((valyuUsd + modelUsd + computeUsd).toFixed(4));
   const possiblyChargedUsd = crash && tick >= CRASH_AT ? POSSIBLY_CHARGED_USD : 0;
   const restarting = crash && tick >= CRASH_AT && tick < CRASH_AT + 0.5;
-  const outcome: StopReason | undefined = final ? (failure ?? (task.partial ? 'complete_partial' : 'complete')) : undefined;
+  const outcome: StopReason | undefined = final
+    ? (failure ?? (nothing ? 'no_evidence' : task.partial ? 'complete_partial' : 'complete')) : undefined;
   const status = final ? (failure ? 'failed' : 'completed') : tick < 1 ? 'queued' : 'running';
   const createdAt = new Date(task.createdAtMs).toISOString();
 
@@ -129,7 +145,7 @@ export function viewAt(task: FakeTask, nowMs: number, tickMs: number): TaskView 
     status,
     question: task.request.question,
     outcome,
-    ...((failure || crash) && final ? { simulated: true as const } : {}),
+    ...((failure || crash || simNothing) && final ? { simulated: true as const } : {}),
     createdAt,
     startedAt: tick >= 1 ? new Date(task.createdAtMs + tickMs).toISOString() : undefined,
     finishedAt: final ? new Date(task.createdAtMs + endTick * tickMs).toISOString() : undefined,
@@ -145,18 +161,19 @@ export function viewAt(task: FakeTask, nowMs: number, tickMs: number): TaskView 
       // every step, not searches), so the fake leaves it out.
       stepsDone: searches.filter((s) => s.status !== 'pending').length,
       searches,
-      plan: tick >= SEARCH_START ? PLAN : undefined,
+      plan: tick >= SEARCH_START && !simNothing ? PLAN : undefined,
     },
     cost: {
       spentUsd,
       possiblyChargedUsd,
       reservedUsd: final ? 0 : 0.05,
       byKind: { valyuUsd: failure ? 0 : valyuUsd, modelUsd: failure ? 0 : modelUsd, computeUsd: failure ? 0 : computeUsd },
-      lines: final && !failure ? costLines(searches, computeUsd, possiblyChargedUsd) : undefined,
+      lines: final && !failure && !simNothing ? costLines(searches, computeUsd, possiblyChargedUsd) : undefined,
     },
     limits: { capUsd: 0.4, maxSteps: 30, maxRuntimeMs: 480_000 },
-    report: final && !failure ? (task.partial ? { ...REPORT, note: PARTIAL_NOTE } : REPORT) : undefined,
-    sources: final && !failure ? SOURCES : undefined,
+    report: final && !failure
+      ? (nothing ? nothingReport(searches.length, simNothing) : task.partial ? { ...REPORT, note: PARTIAL_NOTE } : REPORT) : undefined,
+    sources: final && !failure ? (nothing ? [] : SOURCES) : undefined,
     error: final && failure
       ? { reason: failure, message: SIMULATED_PREFIX + FAILURE_MESSAGES[failure].message, retryable: FAILURE_MESSAGES[failure].retryable, provider: failure === 'provider_error' ? 'valyu' as const : undefined }
       : undefined,
