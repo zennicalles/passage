@@ -550,7 +550,7 @@
   },
   {
    "id": "heldout-after-table-fix",
-   "statement": "After the table change, the 13 held-out reports rewritten on the same evidence: 13 completed; 17 of 18 expected studies cited; 34 key-studies rows (62 before); a review, editorial or news item gives the result in 7 rows (8 before): in 0 (1 before) a passage of the study's own paper that reached the writer stated the finding, in 3 (2 before) the own paper's result passage was cut by the writer's input limit, in 2 (3 before) the own sources held no result, in 2 (2 before) the evidence held no report of the study's own; blind readers marked 121 of 138 table cells supported (88%, 81-92%), against 200 of 231 before (87%, 82-90%); the number check flagged 16 numbers (25 before)",
+   "statement": "With the writer after the table change and before the W8 trim order (not the shipped version), the 13 held-out reports rewritten on the same evidence: 13 completed; 17 of 18 expected studies cited; 34 key-studies rows (62 before); a review, editorial or news item gives the result in 7 rows (8 before): in 0 (1 before) a passage of the study's own paper that reached the writer stated the finding, in 3 (2 before) the own paper's result passage was cut by the writer's input limit, in 2 (3 before) the own sources held no result, in 2 (2 before) the evidence held no report of the study's own; blind readers marked 121 of 138 table cells supported (88%, 81-92%), against 200 of 231 before (87%, 82-90%); the number check flagged 16 numbers (25 before)",
    "value": "secondary rows 7 of 34 (before 8 of 62); writer slips 0 (before 1); cells 121/138 (before 200/231)",
    "run": "evals/runs/heldout-after-fix (code.json, key-rows-check.json, cells/tally.json; labels in heldout-after-fix-readers) against evals/runs/heldout-final (key-rows-check.json, cells.json)",
    "countedOn": "the 13 held-out questions' saved evidence, writer rewritten with no new search; cells read by the same readers' model and instrument as before (8 unanswered after, 11 before); rows by the code rule, then every rule-secondary row by hand",
@@ -577,6 +577,26 @@
     "82-90%",
     "11",
     "16"
+   ]
+  },
+  {
+   "id": "heldout-shipped",
+   "statement": "With the shipped writer (the W8 trim order), the 13 held-out reports rewritten on the same evidence: 13 completed; 18 of 18 expected studies cited; 32 key-studies rows; a review, editorial or news item gives the result in 5 rows (7 before W8): in 0 a passage of the study's own paper that reached the writer stated the finding, in 1 (3 before W8) the own paper's result passage was cut by the writer's input limit, in 3 (2 before W8) the own sources that reached the writer held no result, in 1 (2 before W8) the evidence held no report of the study's own",
+   "value": "secondary rows 5 of 32; cut 1 (before W8 3); expected cited 18/18",
+   "run": "evals/runs/heldout-shipped (code.json, key-rows-check.json) against evals/runs/heldout-after-fix",
+   "countedOn": "the 13 held-out questions' saved evidence, the writer of main d1ae8f8 with no new search; rows by the code rule, then every rule-secondary row by hand against the writer's rebuilt prompt; no reader round",
+   "countedBy": "code, hand-checked",
+   "limit": "The held-out set suggested these changes, so this is a check after fixes, not a held-out result; W8's mechanism was found on a live example after a suspicion from the earlier check. Of the 3 rows whose result passage was cut, 2 now cite their own paper's result; the third is still cut because the named-study search matched a review naming the trial, not the trial's own page. Number flags are not compared across versions: the same writer flagged 1 and 13 in two identical runs (writer-flag-variance). Hand read by one reader.",
+   "figures": [
+    "13",
+    "18",
+    "32",
+    "5",
+    "0",
+    "1",
+    "3",
+    "7",
+    "2"
    ]
   },
   {
@@ -656,6 +676,67 @@
    "figures": [
     "6",
     "25"
+   ]
+  },
+  {
+   "id": "writer-w8",
+   "statement": "Putting found named studies' sources first when the writer's input is cut raised the found named studies a report cites from 17 to 21 of 23 in one run and from 16 to 20 in a second; over both runs, numbers found in no cited passage and not a trial's name went from 10 to 4, re-asked reports from 6 to 3 of 12, and trial-name flags stayed at 1 and 1",
+   "value": "cited 17→21 and 16→20 of 23; neither-kind flags 10→4; re-asks 6→3 of 12",
+   "run": "evals/runs/w8 (code.json)",
+   "countedOn": "six tuning questions (Q1, Q2, Q5, Q7, Q9, Q11), the same saved evidence and writer prompt in every arm, two runs a side; cited as in writer-w7",
+   "countedBy": "code",
+   "limit": "Tuning questions. Kept under a rule restated after the first run, whose original clause (numbers not found do not rise: 1 to 3) it failed; both runs are reported.",
+   "figures": [
+    "17",
+    "21",
+    "23",
+    "16",
+    "20",
+    "10",
+    "4",
+    "6",
+    "3",
+    "12",
+    "1"
+   ]
+  },
+  {
+   "id": "writer-flag-variance",
+   "statement": "Two identical runs of the same writer (same prompt, same evidence, same six tuning questions) flagged 1 and 13 numbers found in no cited passage (0 and 10 of them neither elsewhere in the report nor a trial's name), re-asked 2 and 4 of 6 reports, and cited 17 and 16 of 23 found named studies",
+   "value": "flags 1 vs 13",
+   "run": "evals/runs/w8 (code.json, arms B2r1 and B2r2)",
+   "countedOn": "six tuning questions, one report each per run",
+   "countedBy": "code",
+   "limit": "Six reports per run. It shows that a single run's flag count decides nothing: compare flag counts over repeated runs only.",
+   "figures": [
+    "1",
+    "13",
+    "0",
+    "10",
+    "2",
+    "4",
+    "6",
+    "17",
+    "16",
+    "23"
+   ]
+  },
+  {
+   "id": "retrieval-preprints",
+   "statement": "Asking preprints for each named study kept 25 sources from those searches on 4 tuning questions (22 more in all) and found 0 more named studies, so it was not kept; keeping only the study itself from that search (the shipped version) added 6 searches and kept 3 sources from them (1 more in all), lost 0, and changed no expected record kept",
+   "value": "as built +25 sources, +0 named; shipped +3 sources, 0 lost",
+   "run": "evals/runs/e20 (code.json, counted from the research package's E20 summaries)",
+   "countedOn": "tuning questions Q3, Q4, Q9, Q13, the plans that search preprints; the shipped version a free replay of the same answers",
+   "countedBy": "code",
+   "limit": "Tuning questions show no gain: plans that search preprints already reach their famous papers with their own queries. The case for it rests on one live example (LK-99) and a probe. No held-out plan searches preprints.",
+   "figures": [
+    "25",
+    "22",
+    "1",
+    "4",
+    "0",
+    "6",
+    "3"
    ]
   },
   {

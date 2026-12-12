@@ -1,0 +1,294 @@
+{
+ "B2r1": {
+  "reports": 6,
+  "namedFound": 23,
+  "namedCited": 17,
+  "flags": 1,
+  "flagsNeither": 0,
+  "flagsFoundIn": 1,
+  "flagsName": 0,
+  "reAsked": 2,
+  "emptyCellsNonTrial": 0,
+  "perQuestion": {
+   "Q1": {
+    "namedFound": 2,
+    "namedCited": 2,
+    "flags": 0,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 0,
+    "reAsked": false,
+    "emptyCells": null
+   },
+   "Q11": {
+    "namedFound": 3,
+    "namedCited": 2,
+    "flags": 0,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 0,
+    "reAsked": true,
+    "emptyCells": null
+   },
+   "Q2": {
+    "namedFound": 6,
+    "namedCited": 5,
+    "flags": 0,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 0,
+    "reAsked": false,
+    "emptyCells": null
+   },
+   "Q5": {
+    "namedFound": 5,
+    "namedCited": 4,
+    "flags": 0,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 0,
+    "reAsked": false,
+    "emptyCells": null
+   },
+   "Q7": {
+    "namedFound": 5,
+    "namedCited": 3,
+    "flags": 1,
+    "flagsName": 0,
+    "flagsFoundIn": 1,
+    "flagsNeither": 0,
+    "reAsked": true,
+    "emptyCells": null
+   },
+   "Q9": {
+    "namedFound": 2,
+    "namedCited": 1,
+    "flags": 0,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 0,
+    "reAsked": false,
+    "emptyCells": 0
+   }
+  }
+ },
+ "Tr1": {
+  "reports": 6,
+  "namedFound": 23,
+  "namedCited": 21,
+  "flags": 3,
+  "flagsNeither": 1,
+  "flagsFoundIn": 2,
+  "flagsName": 0,
+  "reAsked": 1,
+  "emptyCellsNonTrial": 0,
+  "perQuestion": {
+   "Q1": {
+    "namedFound": 2,
+    "namedCited": 1,
+    "flags": 1,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 1,
+    "reAsked": false,
+    "emptyCells": null
+   },
+   "Q11": {
+    "namedFound": 3,
+    "namedCited": 3,
+    "flags": 0,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 0,
+    "reAsked": true,
+    "emptyCells": null
+   },
+   "Q2": {
+    "namedFound": 6,
+    "namedCited": 5,
+    "flags": 1,
+    "flagsName": 0,
+    "flagsFoundIn": 1,
+    "flagsNeither": 0,
+    "reAsked": false,
+    "emptyCells": null
+   },
+   "Q5": {
+    "namedFound": 5,
+    "namedCited": 5,
+    "flags": 1,
+    "flagsName": 0,
+    "flagsFoundIn": 1,
+    "flagsNeither": 0,
+    "reAsked": false,
+    "emptyCells": null
+   },
+   "Q7": {
+    "namedFound": 5,
+    "namedCited": 5,
+    "flags": 0,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 0,
+    "reAsked": false,
+    "emptyCells": null
+   },
+   "Q9": {
+    "namedFound": 2,
+    "namedCited": 2,
+    "flags": 0,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 0,
+    "reAsked": false,
+    "emptyCells": 0
+   }
+  }
+ },
+ "B2r2": {
+  "reports": 6,
+  "namedFound": 23,
+  "namedCited": 16,
+  "flags": 13,
+  "flagsNeither": 10,
+  "flagsFoundIn": 2,
+  "flagsName": 1,
+  "reAsked": 4,
+  "emptyCellsNonTrial": 1,
+  "perQuestion": {
+   "Q1": {
+    "namedFound": 2,
+    "namedCited": 2,
+    "flags": 0,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 0,
+    "reAsked": false,
+    "emptyCells": null
+   },
+   "Q11": {
+    "namedFound": 3,
+    "namedCited": 1,
+    "flags": 0,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 0,
+    "reAsked": true,
+    "emptyCells": null
+   },
+   "Q2": {
+    "namedFound": 6,
+    "namedCited": 5,
+    "flags": 3,
+    "flagsName": 1,
+    "flagsFoundIn": 2,
+    "flagsNeither": 0,
+    "reAsked": false,
+    "emptyCells": null
+   },
+   "Q5": {
+    "namedFound": 5,
+    "namedCited": 4,
+    "flags": 0,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 0,
+    "reAsked": true,
+    "emptyCells": null
+   },
+   "Q7": {
+    "namedFound": 5,
+    "namedCited": 3,
+    "flags": 9,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 9,
+    "reAsked": true,
+    "emptyCells": null
+   },
+   "Q9": {
+    "namedFound": 2,
+    "namedCited": 1,
+    "flags": 1,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 1,
+    "reAsked": true,
+    "emptyCells": 1
+   }
+  }
+ },
+ "Tr2": {
+  "reports": 6,
+  "namedFound": 23,
+  "namedCited": 20,
+  "flags": 11,
+  "flagsNeither": 3,
+  "flagsFoundIn": 7,
+  "flagsName": 1,
+  "reAsked": 2,
+  "emptyCellsNonTrial": 1,
+  "perQuestion": {
+   "Q1": {
+    "namedFound": 2,
+    "namedCited": 1,
+    "flags": 3,
+    "flagsName": 0,
+    "flagsFoundIn": 1,
+    "flagsNeither": 2,
+    "reAsked": true,
+    "emptyCells": null
+   },
+   "Q11": {
+    "namedFound": 3,
+    "namedCited": 2,
+    "flags": 0,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 0,
+    "reAsked": true,
+    "emptyCells": null
+   },
+   "Q2": {
+    "namedFound": 6,
+    "namedCited": 5,
+    "flags": 3,
+    "flagsName": 1,
+    "flagsFoundIn": 2,
+    "flagsNeither": 0,
+    "reAsked": false,
+    "emptyCells": null
+   },
+   "Q5": {
+    "namedFound": 5,
+    "namedCited": 5,
+    "flags": 4,
+    "flagsName": 0,
+    "flagsFoundIn": 4,
+    "flagsNeither": 0,
+    "reAsked": false,
+    "emptyCells": null
+   },
+   "Q7": {
+    "namedFound": 5,
+    "namedCited": 5,
+    "flags": 0,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 0,
+    "reAsked": false,
+    "emptyCells": null
+   },
+   "Q9": {
+    "namedFound": 2,
+    "namedCited": 2,
+    "flags": 1,
+    "flagsName": 0,
+    "flagsFoundIn": 0,
+    "flagsNeither": 1,
+    "reAsked": false,
+    "emptyCells": 1
+   }
+  }
+ }
+}
