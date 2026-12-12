@@ -7,9 +7,9 @@
 //   finish   One transaction: result doc + final status + lease released + the day settled.
 //   repair   A task left unfinished past its wall clock is failed when someone next reads it. No cron.
 import { FieldPath, Timestamp, type DocumentReference, type Firestore, type Transaction } from '@google-cloud/firestore';
-import { mergeCostLines, type BudgetState, type StoredFailure } from '@research-service/providers';
+import { mergeCostLines, type BudgetState } from '@research-service/providers';
 import { FAILURE_MESSAGES, SIMULATED_PREFIX, type CompletedReason, type CostLine, type FailedReason, type Progress, type TaskError, type TaskOptions, type TaskSummary, type TaskView } from '@research-service/shared';
-import { isFinal, toSummary, toView, type DayDoc, type ResultDoc, type StepDoc, type TaskDoc } from './docs.ts';
+import { isFinal, toSummary, toView, type DayDoc, type InternalCause, type ResultDoc, type StepDoc, type TaskDoc } from './docs.ts';
 import { dayOf, requestFingerprint, secondsUntilNextDay, taskIdFor } from './ids.ts';
 import { withTaskLock } from './task-lock.ts';
 import { transaction } from './tx.ts';
@@ -107,7 +107,7 @@ export interface Finish {
 export interface Fail {
   reason: FailedReason;
   step?: string;
-  cause?: StoredFailure;
+  cause?: InternalCause;
   /** A code-written sentence from the pipeline, added after the reason's fixed message. */
   detail?: string;
   computeUsd: number;
@@ -175,7 +175,7 @@ export function createStore(db: Firestore, config: StoreConfig) {
     const update: Partial<TaskDoc> = {
       status: 'failed',
       outcome: fail.reason,
-      error: taskError(fail.reason, task.simulated === true, fail.step, fail.cause?.provider, fail.detail),
+      error: taskError(fail.reason, task.simulated === true, fail.step, fail.cause && 'provider' in fail.cause ? fail.cause.provider : undefined, fail.detail),
       finishedAt: nowTs,
       version: task.version + 1,
       budget,
@@ -295,6 +295,8 @@ export function createStore(db: Firestore, config: StoreConfig) {
     },
 
     async getTasksByIds(ids: string[]): Promise<TaskSummary[]> {
+      // getAll() with no references throws: no ids is simply no tasks.
+      if (ids.length === 0) return [];
       const snaps = await db.getAll(...ids.map(taskRef));
       return snaps.flatMap((s) => (s.exists ? [toSummary(s.data() as TaskDoc)] : []));
     },

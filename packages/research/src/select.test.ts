@@ -138,7 +138,7 @@ describe('dropping', () => {
     expect(out.entities).toEqual([{ name: 'zorbitinib', mentioned: false }]);
   });
 
-  describe('E14: a named study\'s own record is kept when it names none of the entities', () => {
+  describe('a named study\'s own record is kept when it names none of the entities', () => {
     const paper = (id: string, title: string, content: string) => ({
       id, source: 'valyu/valyu-pubmed', url: `https://pubmed.ncbi.nlm.nih.gov/${id}/`, title, content, doi: `10.1000/${id}`,
     });
@@ -165,7 +165,7 @@ describe('dropping', () => {
     });
   });
 
-  it('E15: a title search keeps the paper whose title matches the expected one, though it names neither study nor entity', () => {
+  it('a title search keeps the paper whose title matches the expected one, though it names neither study nor entity', () => {
     const druker = { id: '201', source: 'valyu/valyu-pubmed', url: 'https://pubmed.ncbi.nlm.nih.gov/201/', doi: '10.1000/201',
       title: 'Efficacy and safety of a specific inhibitor of the BCR-ABL tyrosine kinase in chronic myeloid leukemia', content: 'STI571 was well tolerated.' };
     const other = { ...druker, id: '202', url: 'https://pubmed.ncbi.nlm.nih.gov/202/', doi: '10.1000/202', title: 'Tyrosine kinase signalling in leukaemia' };
@@ -234,7 +234,7 @@ describe('evidence tier and the named-study match', () => {
     expect(isNamedStudy({ title: 'Results of the DELIVERANCE study', card: { kind: 'paper' } as Source['card'] }, 'DELIVER')).toBe(false);
   });
 
-  it("a sibling trial's paper is not the study's own by title (seen in E17b and the E15b runs)", () => {
+  it("a sibling trial's paper is not the study's own by title (seen in the saved runs)", () => {
     const paper = (title: string) => ({ title, card: { kind: 'paper' } as Source['card'] });
     const dapaHf = 'Dapagliflozin in Patients with Heart Failure and Reduced Ejection Fraction';
     expect(isNamedStudy(paper('Dapagliflozin in Heart Failure with Mildly Reduced or Preserved Ejection Fraction.'), 'DAPA-HF', dapaHf)).toBe(false);
@@ -245,7 +245,7 @@ describe('evidence tier and the named-study match', () => {
   });
 });
 
-describe('E20b: a search that may keep only the named study itself', () => {
+describe('a search that may keep only the named study itself', () => {
   const result = (id: string, title: string, url: string) => ({ id, title, url, content: `${title}. LK-99 text.`, source: 'valyu/valyu-arxiv', source_type: 'paper' });
   const search = {
     searchId: 'search-1-09',

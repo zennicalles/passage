@@ -12,7 +12,6 @@ import {
   stopReasonOf,
   type Clock,
   type Faults,
-  type StoredFailure,
 } from '@research-service/providers';
 import {
   PipelineStop,
@@ -26,6 +25,8 @@ import {
   type ValyuClient,
 } from '@research-service/shared';
 import { noEvidenceReport } from '@research-service/research';
+import { describeBug, type Logger } from '../log.ts';
+import type { InternalCause } from '../store/docs.ts';
 import { createFirestoreLedger } from '../store/ledger.ts';
 import { COMPUTE_USD_PER_SECOND, LeaseLost, type Store } from '../store/store.ts';
 
@@ -54,6 +55,8 @@ export interface WorkerDeps {
   startupMs?: () => number;
   /** How simulateFailure 'worker_crash' kills the process. Default: process.exit(1). Tests throw a Crash instead. */
   hardExit?: (detail: string) => void;
+  /** Where a bug's cause is logged. Default: nowhere (tests). */
+  log?: Logger;
 }
 
 /**
@@ -107,8 +110,16 @@ function progressSink(store: Store, taskId: string, generation: number): Progres
   };
 }
 
-function causeOf(error: unknown): StoredFailure | undefined {
-  if (!(error instanceof ProviderFailure)) return undefined;
+/**
+ * What made the task fail, for the stored task and the log (never the API): a provider's failure, or, for an error
+ * that is neither a provider failure nor a pipeline stop, our own bug with its name and redacted message.
+ */
+function causeOf(error: unknown): InternalCause | undefined {
+  if (error instanceof PipelineStop) return undefined;
+  if (!(error instanceof ProviderFailure)) {
+    const bug = describeBug(error);
+    return { kind: 'bug', name: bug.name, message: bug.message };
+  }
   return {
     provider: error.provider,
     kind: error.kind,
@@ -144,7 +155,7 @@ export async function runTask(deps: WorkerDeps, taskId: string): Promise<RunAnsw
   const computeUsd = () => ((clock.now() - started + startupMs) / 1000) * COMPUTE_USD_PER_SECOND;
 
   /** Ends the task as failed. If the lease was lost meanwhile, the task is someone else's now: hand it back. */
-  const finishFailed = async (reason: FailedReason, extra: { step?: string; cause?: StoredFailure; detail?: string } = {}): Promise<RunAnswer> => {
+  const finishFailed = async (reason: FailedReason, extra: { step?: string; cause?: InternalCause; detail?: string } = {}): Promise<RunAnswer> => {
     try {
       await store.fail(taskId, generation, { reason, ...extra, computeUsd: computeUsd(), activeMsDelta: takeActiveMs() });
       return { status: 200, outcome: reason };
@@ -216,7 +227,9 @@ export async function runTask(deps: WorkerDeps, taskId: string): Promise<RunAnsw
   deps.shutdown?.addEventListener('abort', onShutdown, { once: true });
   if (deps.shutdown?.aborted) onShutdown();
 
-  const ledger = createFirestoreLedger(deps.db, taskId, generation, clock.now);
+  // A call that cost more than its worst case: a price or a token bound is wrong. Counted in full, and the task
+  // spends nothing optional after it (wrapUpReached); this line is how we hear of it.
+  const ledger = createFirestoreLedger(deps.db, taskId, generation, clock.now, (o) => deps.log?.('WARNING', 'step: charged above its reservation', { taskId, ...o }));
   try {
     const result = await deps.runPipeline({
       taskId,
@@ -255,6 +268,10 @@ export async function runTask(deps: WorkerDeps, taskId: string): Promise<RunAnsw
     const cause = causeOf(error);
     const step = error instanceof Error && 'step' in error && typeof error.step === 'string' ? error.step : undefined;
     const detail = error instanceof PipelineStop ? error.detail : undefined;
+    if (cause?.kind === 'bug') {
+      // Our own bug: the one failure that most needs its cause, logged here because the queue gets a normal 200.
+      deps.log?.('ERROR', 'run: bug', { taskId, ...(step ? { step } : {}), ...describeBug(error) });
+    }
     return finishFailed(reason, { ...(step ? { step } : {}), ...(cause ? { cause } : {}), ...(detail ? { detail } : {}) });
   } finally {
     clearTimeout(runtimeTimer);

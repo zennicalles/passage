@@ -27,12 +27,6 @@
   },
   {
    "file": "README.md",
-   "figure": "400",
-   "phrase": "validation_failed",
-   "why": "an HTTP status code of the API"
-  },
-  {
-   "file": "README.md",
    "figure": "401",
    "phrase": "unauthorized",
    "why": "an HTTP status code of the API"
@@ -112,7 +106,7 @@
   {
    "file": "README.md",
    "figure": "304",
-   "phrase": "A 304 still",
+   "phrase": "304 on a running task",
    "why": "an HTTP status code of the API"
   },
   {
@@ -132,12 +126,6 @@
    "figure": "529",
    "phrase": "free retries",
    "why": "HTTP status a supplier returns"
-  },
-  {
-   "file": "README.md",
-   "figure": "190",
-   "phrase": "free retries",
-   "why": "a timeout setting, in seconds"
   },
   {
    "file": "README.md",
@@ -161,12 +149,6 @@
    "file": "README.md",
    "figure": "4,000",
    "phrase": "| 4,000 |",
-   "why": "a search setting: response length in characters (families.ts)"
-  },
-  {
-   "file": "README.md",
-   "figure": "12,000",
-   "phrase": "clinical-trials registry",
    "why": "a search setting: response length in characters (families.ts)"
   },
   {
@@ -213,12 +195,6 @@
   },
   {
    "file": "README.md",
-   "figure": "0.8",
-   "phrase": "credits",
-   "why": "Valyu's price per result, in credits, from its pricing"
-  },
-  {
-   "file": "README.md",
    "figure": "1.28",
    "phrase": "credits",
    "why": "Valyu's price per result, in credits, from its pricing"
@@ -228,102 +204,6 @@
    "figure": "0.05",
    "phrase": "credits",
    "why": "Valyu's price per result, in credits, from its pricing"
-  },
-  {
-   "file": "README.md",
-   "figure": "0.4",
-   "phrase": "Tasks running at once",
-   "why": "scaling arithmetic: the 1x load and its 10x and 100x multiples"
-  },
-  {
-   "file": "README.md",
-   "figure": "4.3",
-   "phrase": "Tasks running at once",
-   "why": "scaling arithmetic"
-  },
-  {
-   "file": "README.md",
-   "figure": "43",
-   "phrase": "Tasks running at once",
-   "why": "scaling arithmetic"
-  },
-  {
-   "file": "README.md",
-   "figure": "0.4",
-   "phrase": "Tasks admitted at once",
-   "why": "scaling arithmetic"
-  },
-  {
-   "file": "README.md",
-   "figure": "4.3",
-   "phrase": "Tasks admitted at once",
-   "why": "scaling arithmetic"
-  },
-  {
-   "file": "README.md",
-   "figure": "43",
-   "phrase": "Tasks admitted at once",
-   "why": "scaling arithmetic"
-  },
-  {
-   "file": "README.md",
-   "figure": "0.08",
-   "phrase": "Vercel function calls",
-   "why": "scaling arithmetic"
-  },
-  {
-   "file": "README.md",
-   "figure": "0.8",
-   "phrase": "Vercel function calls",
-   "why": "scaling arithmetic"
-  },
-  {
-   "file": "README.md",
-   "figure": "5%",
-   "phrase": "Model tokens a minute",
-   "why": "scaling arithmetic, and the measured 4-task use (not yet a claim)"
-  },
-  {
-   "file": "README.md",
-   "figure": "50%",
-   "phrase": "Model tokens a minute",
-   "why": "scaling arithmetic"
-  },
-  {
-   "file": "README.md",
-   "figure": "1,200",
-   "phrase": "Valyu searches a day",
-   "why": "the Valyu plan's limit and its 10x and 100x"
-  },
-  {
-   "file": "README.md",
-   "figure": "12,000",
-   "phrase": "Valyu searches a day",
-   "why": "scaling arithmetic"
-  },
-  {
-   "file": "README.md",
-   "figure": "120,000",
-   "phrase": "Valyu searches a day",
-   "why": "scaling arithmetic"
-  },
-  {
-   "file": "README.md",
-   "figure": "0.01",
-   "phrase": "daily-budget document",
-   "why": "scaling arithmetic"
-  },
-  {
-   "file": "README.md",
-   "figure": "0.1",
-   "phrase": "daily-budget document",
-   "why": "scaling arithmetic"
-  },
-  {
-   "file": "README.md",
-   "figure": "1.1",
-   "phrase": "daily-budget document",
-   "why": "scaling arithmetic"
   },
   {
    "file": "README.md",
@@ -366,6 +246,12 @@
    "figure": "5.5",
    "phrase": "Sonnet 5.5",
    "why": "the model's version"
+  },
+  {
+   "file": "README.md",
+   "figure": "350",
+   "phrase": "model 60–350 s",
+   "why": "a timeout setting: the model call's limit, max(60 s, 30 s + 10 ms a token) at the writer's 32,000-token output limit"
   }
  ]
 }

@@ -32,7 +32,7 @@ const FAIL_AT: Record<Exclude<Simulated, 'worker_crash' | 'no_sources'>, number>
 // Simulating 'no_sources' ends completed/no_evidence with no paid call and no search, shortly after planning.
 const SIMULATED_NOTHING_AT = 2;
 
-/** The code-written report of a task that found nothing, as the writer's noEvidenceReport words it. */
+/** The code-written report of a task that found nothing, as noEvidenceReport (packages/research/src/render.ts) words it. */
 function nothingReport(searchCount: number, simulated: boolean): NonNullable<TaskView['report']> {
   const lines = simulated
     ? ['This is a simulated result: no search was run, so nothing was found. It shows how the page looks when a question finds no evidence.']
@@ -157,7 +157,7 @@ export function viewAt(task: FakeTask, nowMs: number, tickMs: number): TaskView 
       stage,
       message: restarting ? 'The worker stopped; a new one is resuming from the saved steps'
         : stage === 'searching' ? `Searching (${searches.length} of ${SEARCHES.length})` : STAGE_MESSAGES[stage],
-      // stepsDone as engine counts it: searches no longer pending. The web does not read totalSteps (it counts
+      // stepsDone as the backend counts it: searches no longer pending. The web does not read totalSteps (it counts
       // every step, not searches), so the fake leaves it out.
       stepsDone: searches.filter((s) => s.status !== 'pending').length,
       searches,

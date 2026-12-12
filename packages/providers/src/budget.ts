@@ -19,6 +19,11 @@ export interface BudgetState {
   maxSteps: number;
   /** Writer attempts still kept back from maxSteps. */
   writerStepsLeft: number;
+  /**
+   * What calls cost above their own reservations, summed. Above zero only if a price or a token bound is wrong;
+   * from then on the task is at wrap-up. Absent on budgets stored before it existed.
+   */
+  overChargeUsd?: number;
 }
 
 export interface ReservationRequest {
@@ -43,6 +48,8 @@ export function researchShareUsd(s: BudgetState): number {
  * the follow-up round) stop and the report is written with what the task has. Reserved money does not count.
  */
 export function wrapUpReached(s: BudgetState): boolean {
+  // A call that cost more than its worst case means the reservations cannot be trusted: spend nothing optional.
+  if ((s.overChargeUsd ?? 0) > 0) return true;
   return s.spentUsd + s.possiblyChargedUsd >= WRAP_UP_SHARE * researchShareUsd(s);
 }
 
@@ -74,9 +81,24 @@ export function reserve(s: BudgetState, r: ReservationRequest): { ok: true; stat
   };
 }
 
-/** A call finished: its reservation becomes its measured cost. */
+/** What a call cost above its reservation, or 0. Differences under a billionth of a dollar are rounding. */
+export function overChargeOf(reservedUsd: number, costUsd: number): number {
+  const over = costUsd - reservedUsd;
+  return over > 1e-9 ? over : 0;
+}
+
+/**
+ * A call finished: its reservation becomes its measured cost. A cost above the reservation is still counted in full
+ * (it was charged), and is added to overChargeUsd, which puts the task at wrap-up.
+ */
 export function settle(s: BudgetState, reservedUsd: number, costUsd: number): BudgetState {
-  return { ...s, reservedUsd: Math.max(0, s.reservedUsd - reservedUsd), spentUsd: s.spentUsd + costUsd };
+  const over = overChargeOf(reservedUsd, costUsd);
+  return {
+    ...s,
+    reservedUsd: Math.max(0, s.reservedUsd - reservedUsd),
+    spentUsd: s.spentUsd + costUsd,
+    ...(over > 0 ? { overChargeUsd: (s.overChargeUsd ?? 0) + over } : {}),
+  };
 }
 
 /** A call's outcome is unknown: its reservation is counted as possibly charged. Otherwise it is simply released. */

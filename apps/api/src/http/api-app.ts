@@ -5,7 +5,7 @@ import { bodyLimit } from 'hono/body-limit';
 import { routePath } from 'hono/route';
 import { CreateTaskRequest, ListTasksQuery, type ErrorBody, type ErrorCode } from '@research-service/shared';
 import { addHealth } from '../health.ts';
-import { errorName, type Logger } from '../log.ts';
+import { describeBug, errorName, type Logger } from '../log.ts';
 import type { Store } from '../store/store.ts';
 import { EnqueueFailed, type TaskQueue } from './queue.ts';
 import type { ApiKeys } from './auth.ts';
@@ -148,7 +148,7 @@ export function createApiApp(deps: ApiDeps): Hono<Vars> {
 
   app.notFound((c) => fail(c, 404, 'not_found', 'No such route.'));
   app.onError((error, c) => {
-    log('ERROR', 'unhandled', { route: routePath(c, -1), error: errorName(error) });
+    log('ERROR', 'unhandled', { route: routePath(c, -1), ...describeBug(error) });
     return fail(c, 500, 'internal', 'Something went wrong on our side. Try again.');
   });
   return app;

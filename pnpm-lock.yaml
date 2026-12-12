@@ -56,9 +56,6 @@ importers:
       '@research-service/shared':
         specifier: workspace:*
         version: link:../../packages/shared
-      '@tanstack/react-query':
-        specifier: 5.108.7
-        version: 5.108.7(@types/react@19.3.3)(react@19.3.1)
       evals:
         specifier: workspace:*
         version: link:../../evals
@@ -147,9 +144,6 @@ importers:
 
   packages/research:
     dependencies:
-      '@anthropic-ai/sdk':
-        specifier: 1.20.0
-        version: 1.20.0(zod@4.6.7)
       '@research-service/providers':
         specifier: workspace:*
         version: link:../providers
@@ -159,6 +153,10 @@ importers:
       zod:
         specifier: 4.6.7
         version: 4.6.7
+    devDependencies:
+      '@anthropic-ai/sdk':
+        specifier: 1.20.0
+        version: 1.20.0(zod@4.6.7)
 
   packages/shared:
     dependencies:
@@ -1006,18 +1004,6 @@ packages:
 
   '@tailwindcss/postcss@4.3.5':
     resolution: {integrity: sha512-FAV37Tlx9wBiT/hkfgVD0Q6CWsP2oUX3lf28nrfjW8+ksILjnpuFulUqWDfNR4/ZiEHHDRBX8DUTzD1Rys687A==}
-
-  '@tanstack/query-core@5.108.7':
-    resolution: {integrity: sha512-xtKF9iDnfshAv9PCytGLAjt7CmZASPhDLa+7CacrrvvAo4ZEMyIlYxM0hcXHsWjoMzbLuPlqcgungQibpaDsyA==}
-
-  '@tanstack/react-query@5.108.7':
-    resolution: {integrity: sha512-vM3UWn7Q+0GYWrYl3ijwJMr6M77tbZfxNZjnsgT2yYAbr3D5jL7JqfLS/yWCICeAc3TWLCIvshTxH0i3+vqL5A==}
-    peerDependencies:
-      '@types/react': ^18 || ^19
-      react: ^18 || ^19
-    peerDependenciesMeta:
-      '@types/react':
-        optional: true
 
   '@types/chai@5.2.3':
     resolution: {integrity: sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA==}
@@ -3038,15 +3024,6 @@ snapshots:
       '@tailwindcss/oxide': 4.3.5
       postcss: 8.5.34
       tailwindcss: 4.3.5
-
-  '@tanstack/query-core@5.108.7': {}
-
-  '@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1)':
-    dependencies:
-      '@tanstack/query-core': 5.108.7
-      react: 19.3.1
-    optionalDependencies:
-      '@types/react': 19.3.3
 
   '@types/chai@5.2.3':
     dependencies:

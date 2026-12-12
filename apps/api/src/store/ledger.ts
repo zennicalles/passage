@@ -2,7 +2,7 @@
 // for them again. Each move is one transaction over the task document (budget, lease) and the step document, and
 // each one checks the lease generation first, so a worker that lost the task cannot write to it.
 import { Timestamp, type DocumentReference, type Firestore, type Transaction } from '@google-cloud/firestore';
-import { metered, release, reserve, settle, wrapUpReached, type BudgetState, type LedgerStep, type StepLedger } from '@research-service/providers';
+import { metered, overChargeOf, release, reserve, settle, wrapUpReached, type BudgetState, type LedgerStep, type StepLedger } from '@research-service/providers';
 import { isFinal, type StepDoc, type TaskDoc } from './docs.ts';
 import { LeaseLost } from './store.ts';
 import { transaction } from './tx.ts';
@@ -14,7 +14,21 @@ export interface FirestoreLedger extends StepLedger {
   lastBudget(): BudgetState | undefined;
 }
 
-export function createFirestoreLedger(db: Firestore, taskId: string, generation: number, now: () => number = Date.now): FirestoreLedger {
+/** A step charged more than it reserved: told once, after the ledger has recorded it. */
+export interface OverCharge {
+  step: string;
+  reservationUsd: number;
+  costUsd: number;
+  overUsd: number;
+}
+
+export function createFirestoreLedger(
+  db: Firestore,
+  taskId: string,
+  generation: number,
+  now: () => number = Date.now,
+  onOverCharge: (o: OverCharge) => void = () => {},
+): FirestoreLedger {
   const taskRef = db.collection('tasks').doc(taskId) as DocumentReference<TaskDoc>;
   const stepRef = (key: string) => taskRef.collection('steps').doc(key) as DocumentReference<StepDoc>;
   let cached: BudgetState | undefined;
@@ -88,16 +102,19 @@ export function createFirestoreLedger(db: Firestore, taskId: string, generation:
     },
 
     async finish(key, _owner, value, costUsd, meter) {
+      let over: OverCharge | undefined;
       await move(key, (task, step) => {
         const costByKind = { ...task.costByKind };
         if (step.kind === 'valyu') costByKind.valyuUsd += costUsd;
         if (step.kind === 'model') costByKind.modelUsd += costUsd;
+        over = overChargeIn(key, step.reservedUsd, costUsd);
         return {
           budget: settle(task.budget, step.reservedUsd, costUsd),
-          step: { status: 'done', reservedUsd: 0, costUsd, ...(value !== undefined ? { valueJson: JSON.stringify(value) } : {}), ...metered(step, meter) },
+          step: { status: 'done', reservedUsd: 0, costUsd, ...(over ? { overChargeUsd: over.overUsd } : {}), ...(value !== undefined ? { valueJson: JSON.stringify(value) } : {}), ...metered(step, meter) },
           costByKind,
         };
       });
+      if (over) onOverCharge(over);
     },
 
     async attemptFailed(key, _owner, possiblyCharged, meter) {
@@ -108,7 +125,9 @@ export function createFirestoreLedger(db: Firestore, taskId: string, generation:
     },
 
     async fail(key, _owner, failure, meter) {
+      let over: OverCharge | undefined;
       await move(key, (task, step) => {
+        over = undefined;
         // A failed call with a known charge is settled at that cost, like a finished one.
         if (failure.costUsd === undefined) {
           return { budget: release(task.budget, step.reservedUsd, failure.possiblyCharged), step: { status: 'failed', reservedUsd: 0, failure, ...metered(step, meter) } };
@@ -116,8 +135,11 @@ export function createFirestoreLedger(db: Firestore, taskId: string, generation:
         const costByKind = { ...task.costByKind };
         if (step.kind === 'valyu') costByKind.valyuUsd += failure.costUsd;
         if (step.kind === 'model') costByKind.modelUsd += failure.costUsd;
-        return { budget: settle(task.budget, step.reservedUsd, failure.costUsd), step: { status: 'failed', reservedUsd: 0, failure, ...metered(step, meter) }, costByKind };
+        over = overChargeIn(key, step.reservedUsd, failure.costUsd);
+        const marked = over ? { overChargeUsd: over.overUsd } : {};
+        return { budget: settle(task.budget, step.reservedUsd, failure.costUsd), step: { status: 'failed', reservedUsd: 0, failure, ...marked, ...metered(step, meter) }, costByKind };
       });
+      if (over) onOverCharge(over);
     },
 
     async budget() {
@@ -127,4 +149,9 @@ export function createFirestoreLedger(db: Firestore, taskId: string, generation:
       return task.budget;
     },
   };
+}
+
+function overChargeIn(step: string, reservationUsd: number, costUsd: number): OverCharge | undefined {
+  const overUsd = overChargeOf(reservationUsd, costUsd);
+  return overUsd > 0 ? { step, reservationUsd, costUsd, overUsd } : undefined;
 }

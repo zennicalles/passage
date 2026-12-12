@@ -2,7 +2,7 @@
 import type { CostLine, TaskView } from '@/lib/contract';
 import { formatUsd } from '@/lib/labels';
 
-// Valyu datasets as engine names them in a cost line's detail.
+// Valyu datasets as the backend names them in a cost line's detail.
 const DATASET: Record<string, string> = {
   'valyu/valyu-pubmed': 'PubMed', 'valyu/valyu-arxiv': 'arXiv', 'valyu/valyu-biorxiv': 'bioRxiv', 'valyu/valyu-medrxiv': 'medRxiv',
   'valyu/valyu-chemrxiv': 'ChemRxiv', 'valyu/valyu-clinical-trials': 'ClinicalTrials.gov', 'valyu/valyu-patents': 'US patents',

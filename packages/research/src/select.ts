@@ -29,7 +29,7 @@ export interface SelectOptions {
   /** Sources from an earlier round. Their ids, passages and cards never change; new passages are appended. */
   prior?: Source[];
   entities?: Entity[];
-  /** E14: searches made for a named study, by search id. A result of such a search that names the study is kept
+  /** Searches made for a named study, by search id. A result of such a search that names the study is kept
    *  even if it names none of the entities (a registry record says "alirocumab", not "PCSK9"), provided some other
    *  kept result names an entity, so an invented drug still ends with nothing. */
   studyOf?: Record<string, { name: string; title?: string; only?: true }>;
@@ -89,7 +89,7 @@ const titleWords = (t: string) => new Set(plainTitle(t).toLowerCase().split(/[^\
 /** A notice about a paper, not the paper: an erratum, correction, addendum, retraction or reply. */
 const NOTICE = /\b(erratum|errata|corrigendum|correction|addendum|retraction|retracted|expression of concern|reply|response to|comment on)\b/i;
 
-/** E15: a result's title is the expected one when it holds at least 70% of the expected title's longer words. */
+/** A result's title is the expected one when it holds at least 70% of the expected title's longer words. */
 export function sameTitle(actual: string, expected: string): boolean {
   const want = titleWords(expected);
   if (want.size < 3) return false;
@@ -180,7 +180,7 @@ export function isTheStudy(title: string, url: string, study: { name: string; ti
  * For the named-study list: the title is the study's own only if at least 90% of each title's longer words are in
  * the other. The looser `sameTitle` (70%, one way) took sibling trials' papers as the study's own: "Dapagliflozin in
  * Heart Failure with Mildly Reduced or Preserved Ejection Fraction" (DELIVER) for DAPA-HF, "Oral Semaglutide and
- * Cardiovascular Outcomes…" (PIONEER 6) for SUSTAIN-6. Every true match in the E15b runs scores 100% both ways.
+ * Cardiovascular Outcomes…" (PIONEER 6) for SUSTAIN-6. Every true match in the saved title-search runs scores 100% both ways.
  */
 export function closeTitle(actual: string, expected: string): boolean {
   const a = titleWords(actual);
@@ -266,7 +266,7 @@ export function selectSources(searches: SearchResults[], options: SelectOptions 
       }
       const only = options.studyOf?.[s.searchId];
       if (only?.only) {
-        // E20b: a search that may keep only the named study itself.
+        // A search that may keep only the named study itself.
         if (isTheStudy(rec.title, String(r.url ?? ''), only)) {
           const it = { searchId: s.searchId, rec, seq: items.length };
           items.push(it);

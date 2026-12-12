@@ -362,7 +362,7 @@ describe('checkSentences', () => {
     ]);
   });
 
-  // False alarms found on the W4c full set (13 Dec): 5 of 30 flags, three patterns.
+  // False alarms found on the full tuning set (13 Dec): 5 of 30 flags, three patterns.
   const flagged = (text: string, passage: string) => checkSentences([sentence(text, ['P1'])], [p('P1', 'S1', passage)]).numbersNotFound.map((n) => n.number);
   it('reads a unit\'s exponent and a formula\'s count as no figure', () => {
     expect(flagged('Conductivity was about 10 mS cm-1 in FA0.8Cs0.2Pb(I0.8Br0.2)3 films [P1].', 'Conductivity of about 10 mS cm⁻¹ was measured.')).toEqual([]);
@@ -404,7 +404,7 @@ describe('checkSentences', () => {
     ]);
   });
 
-  // False alarms found by replaying the E10 runs (12 Dec): 77 of 174 flags.
+  // False alarms found by replaying the harness-comparison runs (12 Dec): 77 of 174 flags.
   it('reads a middle-dot decimal as a decimal, in passage and sentence alike', () => {
     const lancet = [p('P1', 'S1', 'Mean bodyweight change was −11·5%, −13·9% and −15·3% versus −2·6% with placebo.')];
     expect(checkSentences([sentence('Weight fell 11.5%, 13.9% and 15.3% against 2.6% [P1].', ['P1'])], lancet).numbersNotFound).toEqual([]);

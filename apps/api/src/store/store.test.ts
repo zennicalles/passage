@@ -5,7 +5,7 @@ import { Firestore } from '@google-cloud/firestore';
 import { describe, expect, it } from 'vitest';
 import { createRunStep } from '@research-service/providers';
 import { TaskView, type Report, type StepSpec } from '@research-service/shared';
-import { createFirestoreLedger } from './ledger.ts';
+import { createFirestoreLedger, type OverCharge } from './ledger.ts';
 import { DEFAULT_STORE_CONFIG, LeaseLost, createStore, type StoreConfig } from './store.ts';
 import { dayOf } from './ids.ts';
 
@@ -174,6 +174,36 @@ describe.skipIf(!emulator)('store on the Firestore emulator', { timeout: 30_000 
       expect(replay).toEqual({ status: 'done', value: { results: [[1, 2], [3]] }, replayed: true });
       expect(calls).toBe(1);
       expect((await store.readTaskDoc(id))?.budget).toMatchObject({ spentUsd: 0.01, reservedUsd: 0, paidSteps: 1 });
+    });
+
+    it('marks, logs once and shows a charge above the reservation, and puts the task at wrap-up', async () => {
+      const { store, db } = setup();
+      const id = await createdId(store);
+      const g = await claimed(store, id);
+      const told: OverCharge[] = [];
+      const ledger = createFirestoreLedger(db, id, g, Date.now, (o) => told.push(o));
+      const runStep = createRunStep({ ledger, owner: String(g), signal: never });
+      await runStep(search('search-1-00', async () => ({ value: 'ok', costUsd: 0.02 })));
+      expect(ledger.wrapUpReached()).toBe(false);
+      await runStep(search('search-1-01', async () => ({ value: 'ok', costUsd: 0.07 })));
+      expect(told).toEqual([{ step: 'search-1-01', reservationUsd: 0.05, costUsd: 0.07, overUsd: expect.closeTo(0.02, 12) }]);
+      const doc = (await store.readTaskDoc(id))!;
+      expect(doc.budget.spentUsd).toBeCloseTo(0.09, 12);
+      expect(doc.budget.overChargeUsd).toBeCloseTo(0.02, 12);
+      expect(ledger.wrapUpReached()).toBe(true);
+      expect((await ledger.read('search-1-01'))?.overChargeUsd).toBeCloseTo(0.02, 12);
+      expect((await ledger.read('search-1-00'))?.overChargeUsd).toBeUndefined();
+      expect((await store.getTask(id))!.cost.overChargeUsd).toBe(0.02);
+      const optional = await runStep({ ...search('search-2-00', async () => ({ value: 'ok', costUsd: 0.01 })), optional: true });
+      expect(optional).toMatchObject({ status: 'skipped', reason: 'wrap_up' });
+    });
+
+    it('shows no over-charge when every call fit its reservation', async () => {
+      const { store, db } = setup();
+      const id = await createdId(store);
+      const g = await claimed(store, id);
+      await createRunStep({ ledger: createFirestoreLedger(db, id, g), owner: String(g), signal: never })(search('search-1-00', async () => ({ value: 'ok', costUsd: 0.05 })));
+      expect('overChargeUsd' in (await store.getTask(id))!.cost).toBe(false);
     });
 
     it('counts a step another worker left pending as possibly charged, then runs it again', async () => {

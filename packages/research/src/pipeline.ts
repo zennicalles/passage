@@ -64,8 +64,8 @@ export interface PlannedSearch {
   family: SourceFamily;
   query: string;
   /**
-   * E12: the study this search is for, when the planner named it, and (E15) its expected paper title. `only`
-   * (E20b): keep only a result that is the study itself, by its title or the arXiv id its name gives.
+   * The study this search is for, when the planner named it, and its expected paper title. `only`
+   * keeps only a result that is the study itself, by its title or the arXiv id its name gives.
    */
   study?: { name: string; title?: string; only?: true };
 }
@@ -76,32 +76,32 @@ export interface Plan {
   entities: Entity[];
   /** True when the model's plan was unusable and code built a plain one from the question. */
   fallback: boolean;
-  /** E12: the studies the planner expects, each searched by name. */
+  /** The studies the planner expects, each searched by name. */
   studies?: { name: string; query: string; title?: string }[];
 }
 
 /**
  * Named-study search, the one improvement measured against the base design, is one switch: ctx.followUpArm.
  * - 'on': the planner names up to 5 studies it expects, and each name is searched in the registry and PubMed in
- *   round 1 (origin 'plan', E12); then the follow-up step names up to 3 studies the first round's passages cite, and
+ *   round 1 (origin 'plan'); then the follow-up step names up to 3 studies the first round's passages cite, and
  *   each is searched in round 2 (origin 'follow_up').
- * - 'off': neither. Code-fixed families (E3) stay on: they are the base design.
+ * - 'off': neither. Code-fixed families stay on: they are the base design.
  * - 'control': the same planner call and the same number of extra searches in the same families, with ordinary
  *   queries (the question and its sub-questions) in place of the names; round 2 runs up to 3 sub-question searches.
  * The options below override it for experiment arms only; unset, research() runs as the product does.
  */
 export interface ResearchOptions {
-  /** E3: 'code' (default) makes sure every default family the user allows gets a search; 'model' leaves it to the plan. */
+  /** 'code' (default) makes sure every default family the user allows gets a search; 'model' leaves it to the plan. */
   families?: 'model' | 'code';
-  /** E12, the plan origin on its own: unset, it follows ctx.followUpArm (on unless the arm is 'off'). */
+  /** The plan origin on its own: unset, it follows ctx.followUpArm (on unless the arm is 'off'). */
   namedStudies?: boolean;
   /**
-   * E15c: with namedStudies, one small call after the planner gives each study's paper title, and PubMed is also
+   * With namedStudies, one small call after the planner gives each study's paper title, and PubMed is also
    * searched by it (the name searches stay). Unset, on with namedStudies.
    */
   titleSearch?: boolean;
   /**
-   * E20b: with namedStudies, when the plan already searches preprints, each study with a title (or an arXiv id as its
+   * With namedStudies, when the plan already searches preprints, each study with a title (or an arXiv id as its
    * name) is also searched there, keeping only the study itself. Unset, on with namedStudies.
    */
   preprintSearch?: boolean;
@@ -110,7 +110,7 @@ export interface ResearchOptions {
 export const MAX_NAMED_STUDIES = 5;
 export const TITLE_MAX_OUTPUT_TOKENS = 4_000;
 
-/** E15c: the title call's answer, kept for names that were asked about and titles of at least 4 words. */
+/** The title call's answer, kept for names that were asked about and titles of at least 4 words. */
 export function readTitles(text: string, names: string[]): Map<string, string> {
   const parsed = z.object({ titles: z.array(z.object({ name: z.string(), title: z.string() })) }).safeParse(parseJson(text));
   const out = new Map<string, string>();
@@ -139,7 +139,7 @@ async function askTitles(ctx: PipelineContext, names: string[]): Promise<Map<str
   return out?.status === 'done' ? readTitles(out.value.text, names) : new Map();
 }
 
-/** E12: the planner's expected studies, cleaned: a usable name, a query that holds it, no repeats. */
+/** The planner's expected studies, cleaned: a usable name, a query that holds it, no repeats. */
 export function readStudies(text: string): { name: string; query: string; title?: string }[] {
   // Read on their own: names are still useful when the rest of the plan was not.
   const parsed = z
@@ -157,7 +157,7 @@ export function readStudies(text: string): { name: string; query: string; title?
 }
 
 /**
- * E3: every default family the user allows gets at least one search. A missing family takes the first query of the
+ * Every default family the user allows gets at least one search. A missing family takes the first query of the
  * most important sub-question; to stay inside the search limit, second queries of families with more than one go.
  */
 export function fixFamilies(plan: Plan, allowed: SourceFamily[]): Plan {
@@ -407,7 +407,7 @@ function gapInput(question: string, sources: Source[]): string {
 // ---------- the pipeline ----------
 
 export interface RetrievalOutput {
-  /** E10's loop arms: why the loop stopped and what each turn cost. */
+  /** The agent-loop arms (an experiment): why the loop stopped and what each turn cost. */
   loop?: LoopRecord;
   plan: Plan;
   searches: SearchRecord[];
@@ -449,7 +449,7 @@ export function namedStudyTrail(input: {
     const base = { name, origin, ...(title ? { title } : {}), namedIn, searchIds };
     if (!ran.length) return { ...base, status: 'not_searched', sourceIds: [], reason: 'over_cap' };
     const sourceIds = ownSources(input.sources, name, title, ran).map((s) => s.id);
-    // Item 25: a source its own search returned whose title names it, but which is not its report (a review, an
+    // A source its own search returned whose title names it, but which is not its report (a review, an
     // editorial, the trial's secondary paper) is related: held like any source, listed, never the study's own.
     const relatedSourceIds = input.sources
       .filter((s) => !sourceIds.includes(s.id) && titleNames(s.title, name) && s.foundBy.some((id) => ran.includes(id)))
@@ -577,7 +577,7 @@ export async function research(ctx: PipelineContext, opts: ResearchOptions = {})
   if (opts.namedStudies) {
     let studies = readStudies(planned.value.text);
     const ordinary = ctx.followUpArm === 'control' ? ordinaryQueries(ctx.question, plan) : undefined;
-    // E15c: the control arm asks for titles too, so both arms make the same calls and the same number of searches.
+    // The control arm asks for titles too, so both arms make the same calls and the same number of searches.
     const titleSearch = opts.titleSearch && studies.length > 0 && allowed.includes('papers');
     if (titleSearch) {
       const titles = await askTitles(ctx, studies.map((s) => s.name));
@@ -602,7 +602,7 @@ export async function research(ctx: PipelineContext, opts: ResearchOptions = {})
             : { subQuestionId: '', family: 'papers', query: st.title, study: { name: st.name, title: st.title } },
         );
       }
-      // E20b: only a study that can be told apart from what cites it (a title, or an arXiv id as its name) is searched
+      // Only a study that can be told apart from what cites it (a title, or an arXiv id as its name) is searched
       // in preprints, and only the study itself is kept from that search. A bare name could keep nothing.
       const arxiv = arxivIdIn(st.name);
       if (preprintSearch && (st.title || arxiv)) {
@@ -770,11 +770,11 @@ export async function research(ctx: PipelineContext, opts: ResearchOptions = {})
   return out;
 }
 
-/** Experiment arms (E10, E11). Unset, the task runs as the product does: the fixed pipeline and ctx.model writing. */
+/** Experiment arms (`experiments/INDEX.md`, "which harness gathers the evidence best"; and a different writing model). Unset, the task runs as the product does: the fixed pipeline and ctx.model writing. */
 export interface PipelineArms {
-  /** Gathers the evidence in place of research() (E10's loop arms). */
+  /** Gathers the evidence in place of research() (the agent-loop arms). */
   retrieve?: (ctx: PipelineContext) => Promise<RetrievalOutput>;
-  /** Writes in place of ctx.model (E11). */
+  /** Writes in place of ctx.model (a different writing model). */
   writer?: ModelClient;
 }
 

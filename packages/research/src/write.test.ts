@@ -79,7 +79,7 @@ describe('tierOf', () => {
   });
 });
 
-describe('writerInput trim order (W5)', () => {
+describe('writerInput trim order', () => {
   it('keeps a trial\'s linked paper before other sources when the input must be cut', () => {
     const long = (from: number, n: number) => Array.from({ length: n }, (_, i): [string, string] => [`P${from + i}`, 'x'.repeat(1_400)]);
     const reviewSource = source('S7', long(100, 80));
@@ -201,7 +201,7 @@ describe('the re-ask', () => {
     expect(problems[1]).toMatch(/^"The passages give no outcome figures for this trial\." speaks of "The passages"/);
   });
 
-  it('with numbers on (W4b), quotes a number no cited passage holds, once per sentence', () => {
+  it('with numbers in the re-ask switched on, quotes a number no cited passage holds, once per sentence', () => {
     const bad = layOut(answer({ answer: [{ text: 'The effect was a 25% and 31% reduction.', passageIds: ['P4'] }] }), sources);
     const check = checkReport({ sentences: bad.sentences, sources, table: bad.table, tableSection: 1 });
     expect(problemsOf(true, bad, check)).toEqual([]);
@@ -333,7 +333,7 @@ describe('named studies', () => {
   });
 });
 
-describe('what a sentence says about its sources (W4c round 3)', () => {
+describe('what a sentence says about its sources', () => {
   const meta = source('S20', [['P50', 'A meta-analysis of 10 randomised trials found HR 0.69.']]); // dated 2022
   const plain = source('S21', [['P51', 'Hospitalisation fell, HR 0.75.']]);
   const all = [meta, plain];

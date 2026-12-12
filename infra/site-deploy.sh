@@ -1,25 +1,19 @@
 #!/usr/bin/env bash
 # Deploys the website (apps/web) to Vercel production from a commit, never from uncommitted files.
 #   [DEPLOY_REF=<commit>] infra/site-deploy.sh
-# Like deploy.sh, it deploys only a commit that passed `pnpm verify:clean` on a fresh copy. The Vercel project must
+# Like deploy.sh, it deploys only a commit that passed `pnpm verify:clean` on a fresh copy with its own checker. The Vercel project must
 # be linked first (`vercel link` in this folder writes .vercel/project.json), and its variables set by vercel-env.sh.
+# After the deploy it searches the live site's pages and scripts for the real backend key, access code and cookie
+# (check-bundle --live), and fails if one is there. verify:clean has already run the same search on a build with
+# made-up values.
 source "$(dirname "$0")/config.sh"
 cd "$(dirname "$0")/.."
 [ -f .vercel/project.json ] || { echo "Not linked to a Vercel project: run 'vercel link' here first." >&2; exit 1; }
 
 REF="$(git rev-parse --verify "${DEPLOY_REF:-HEAD}^{commit}")"
 COMMIT="$(git rev-parse --short=12 "$REF")"
-export VERIFY_RECORD_DIR="${VERIFY_RECORD_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/research-service/verify}"
-RECORD="$VERIFY_RECORD_DIR/$REF.json"
 say "Check $COMMIT"
-if [ ! -f "$RECORD" ]; then
-  mkdir -p "$VERIFY_RECORD_DIR"
-  pnpm verify:clean "$REF" || true
-fi
-[ -f "$RECORD" ] || { echo "No check record for $COMMIT: not deploying." >&2; exit 1; }
-node -e 'const r=require(process.argv[1]);console.log(r.totals);process.exit(r.passed===true?0:1)' "$RECORD" \
-  || { echo "$COMMIT did not pass the check: not deploying. To check it again (e.g. after a test that failed only" >&2
-       echo "because the machine was busy): pnpm verify:clean $REF, or delete $RECORD and rerun this script." >&2; exit 1; }
+require_verified "$REF"
 
 # Vercel builds from the uploaded files; the project's root directory (apps/web) picks the app.
 SOURCE="$(mktemp -d)"
@@ -28,4 +22,10 @@ git archive "$REF" | tar -x -C "$SOURCE"
 mkdir -p "$SOURCE/.vercel" && cp .vercel/project.json "$SOURCE/.vercel/"
 say "Deploy $COMMIT to Vercel production"
 vercel deploy --prod --yes --cwd "$SOURCE"
-say "Deployed $COMMIT. Check the gate with: infra/site-check.sh <site url> all"
+# The real values reach the check as environment variables, never on a command line, and are never printed.
+SITE="${SITE_URL:-https://passage-tau-nine.vercel.app}"
+say "Search the live site for the backend key, access code and cookie"
+BACKEND_API_KEY="$(gcloud secrets versions access latest --secret="$API_KEYS_SECRET" | node -p 'JSON.parse(require("fs").readFileSync(0,"utf8")).web')" \
+SITE_ACCESS_CODE="$(gcloud secrets versions access latest --secret="$SITE_CODE_SECRET")" \
+  pnpm --silent --filter web check-bundle --live "$SITE"
+say "Deployed $COMMIT. Check the gate with: infra/site-check.sh $SITE all"

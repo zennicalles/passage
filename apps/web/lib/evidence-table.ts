@@ -235,7 +235,7 @@ function describe(source: Source, asOf: Date): Omit<EvidenceRow, 'source' | 'cit
 }
 
 /**
- * A paper or web page that registers a trial (research links it by the registration statement in its own text)
+ * A paper or web page that registers a trial (the research step links it by the registration statement in its own text)
  * takes that trial's registry facts when the trial is among the sources, and names the trial either way.
  */
 function linkedTrialFacts(source: Source, trialByNct: Map<string, Source>, asOf: Date): Partial<EvidenceRow> {

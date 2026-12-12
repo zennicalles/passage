@@ -66,7 +66,7 @@ const flag = (name: string) => {
 const harness = (flag('--harness') ?? 'fixed') as Harness;
 const familiesArm = flag('--families') === 'code' ? 'code' : 'model';
 const named = args.includes('--named');
-// E15c's title call and title searches come with --named unless switched off (as in the product).
+// The title call and title searches come with --named unless switched off (as in the product).
 const titleSearch = named && !args.includes('--no-title-search');
 const writerArm = flag('--writer') === 'sonnet' ? 'sonnet' : 'haiku';
 const retrievalOnly = args.includes('--retrieval-only');
@@ -249,7 +249,7 @@ await Promise.all(
         arm: retrievalOnly ? 'off' : arm,
         valyu: loggedValyu(valyu, valyuCalls),
         model: logged(model, modelCalls),
-        // E11 only: a Sonnet writer cannot fit the product's $0.40 cap, so its arm runs with a $1 cap and a $0.60 reserve.
+        // The Sonnet-writer arm only: a Sonnet writer cannot fit the product's $0.40 cap, so its arm runs with a $1 cap and a $0.60 reserve.
         capUsd: writerArm === 'sonnet' ? 1 : CAP_USD,
         writerReserveUsd: retrievalOnly ? 0 : writerArm === 'sonnet' ? 0.6 : WRITER_RESERVE_USD,
         harness,

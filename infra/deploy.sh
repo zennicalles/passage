@@ -18,20 +18,10 @@ REF="$(git rev-parse --verify "${DEPLOY_REF:-HEAD}^{commit}")"
 COMMIT="$(git rev-parse --short=12 "$REF")"
 
 # ---------- 0. Only a commit that passed the full check on a fresh copy is deployed ----------
-# `pnpm verify:clean` installs, typechecks, lints and runs every test on a clean clone of the commit, and leaves a
-# record per commit. A missing record runs the check now (about 3 minutes); a failed one stops the deploy.
-FULL_SHA="$REF"
-export VERIFY_RECORD_DIR="${VERIFY_RECORD_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/research-service/verify}"
-RECORD="$VERIFY_RECORD_DIR/$FULL_SHA.json"
+# `pnpm verify:clean` installs, typechecks, lints and runs every test on a clean clone of the commit, with that
+# commit's own checker, and leaves a record per commit naming that checker (require_verified, in config.sh).
 say "Check $COMMIT"
-if [ ! -f "$RECORD" ]; then
-  mkdir -p "$VERIFY_RECORD_DIR"
-  pnpm verify:clean "$FULL_SHA" || true
-fi
-[ -f "$RECORD" ] || { echo "No check record for $COMMIT: not deploying." >&2; exit 1; }
-node -e 'const r=require(process.argv[1]);console.log(r.totals);process.exit(r.passed===true?0:1)' "$RECORD" \
-  || { echo "$COMMIT did not pass the check: not deploying. To check it again (e.g. after a test that failed only" >&2
-       echo "because the machine was busy): pnpm verify:clean $REF, or delete $RECORD and rerun this script." >&2; exit 1; }
+require_verified "$REF"
 IMAGE="$IMAGE_BASE:$COMMIT"
 NUMBER="$(project_number)"
 # Cloud Run's predictable address, so the api knows the worker's address before the worker exists.
@@ -82,7 +72,7 @@ gcloud run deploy api --image="$IMAGE" --region="$REGION" \
   --min-instances="${API_MIN_INSTANCES:-0}" --max-instances=3 --cpu-boost \
   --command=node --args=dist/api.js \
   --set-secrets="API_KEYS=$API_KEYS_SECRET:$API_KEYS_VERSION" \
-  --set-env-vars="GOOGLE_CLOUD_PROJECT=$PROJECT,TASKS_QUEUE=projects/$PROJECT/locations/$REGION/queues/$QUEUE,WORKER_URL=$WORKER_URL/run,TASKS_INVOKER_SA=$INVOKER_SA,TASK_CAP_USD=0.40,DAILY_CAP_USD=5,ALLOW_SIMULATED_FAILURES=true,GIT_COMMIT=$COMMIT"
+  --set-env-vars="GOOGLE_CLOUD_PROJECT=$PROJECT,TASKS_QUEUE=projects/$PROJECT/locations/$REGION/queues/$QUEUE,WORKER_URL=$WORKER_URL/run,TASKS_INVOKER_SA=$INVOKER_SA,TASK_CAP_USD=0.40,DAILY_CAP_USD=5,MODEL_ID=$MODEL_ID,ALLOW_SIMULATED_FAILURES=true,GIT_COMMIT=$COMMIT"
 
 if [ "$API_ACCESS" = private ]; then
   retry gcloud run services add-iam-policy-binding api --region="$REGION" \

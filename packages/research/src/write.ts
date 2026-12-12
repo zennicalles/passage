@@ -22,7 +22,7 @@ import { TABLE_COLUMNS, WRITER_SYSTEM, writerPrompt, writerSchema, type TableCol
  * old prompt, blind readers' supported share fell from 87% to 71% on Q2, Q5, Q7 (evals 2e22d74). Default effort needs
  * more output room for the new shape (thinking plus the answer). At 24,000 tokens 4 of 22 calls were cut off (thinking
  * ran past about 20,000 tokens), and Haiku 5.5 takes no thinking budget, so PIPELINE_LIMITS.writerMaxOutputTokens is
- * 32,000 (experiments/writer/INDEX.md, W4 and W4c). Experiments may override both through WRITER_CALL.
+ * 32,000 (experiments/writer/INDEX.md, "Report shape" and "The new shape, reporting only"). Experiments may override both through WRITER_CALL.
  */
 export const WRITER_EFFORT: ModelRequest['thinkingLevel'] = undefined;
 export const WRITER_MAX_OUTPUT_TOKENS = PIPELINE_LIMITS.writerMaxOutputTokens;
@@ -123,7 +123,7 @@ export function writerInput(
         return ws;
       })
       .filter((s) => s.passages.length);
-  // Trim order (W5): a trial's linked papers first, all their passages, so a trial's own results survive the input
+  // Trim order: a trial's linked papers first, all their passages, so a trial's own results survive the input
   // cap before reviews that quote them; then every other source by byPriority (each source's first passages first),
   // blogs last. byPriority itself is research's and is left as it is.
   const linked = allSources.filter((s) => !isBlog(s) && tierOf(s) === 'trial_linked_paper');
@@ -291,12 +291,12 @@ const YEAR = /^(?:19|20)\d\d$/;
 /**
  * A year that describes a source: "a 2023 meta-analysis", "the 2021 review", "(2021)". Only these ask for the re-ask; a
  * year that is data ("coverage in 2024") not found in its cited passages stays a flagged number, as every number does
- * (W4b: asking about every number doubled the re-ask rate).
+ * (asking about every number doubled the re-ask rate: experiments/writer/INDEX.md, "Numbers not found join the one re-ask").
  */
 const SOURCE_YEAR = /\b(?:a|an|the|this|that|its)\s+((?:19|20)\d\d)\s+(?:[\w-]+\s+){0,2}?(?:meta-?analys[ie]s|(?:systematic\s+)?reviews?|stud(?:y|ies)|trials?|papers?|analys[ie]s|reports?|preprints?|articles?|guidelines?|surveys?|cohorts?|statements?|updates?)\b|\(((?:19|20)\d\d)\)/gi;
 
 /**
- * W4c round 3: what a sentence says about its sources must be backed. A year must be in a cited passage or be a
+ * What a sentence says about its sources must be backed (experiments/writer/INDEX.md, "The new shape, reporting only", round 3). A year must be in a cited passage or be a
  * cited source's trusted year (the number check already accepts exactly those, so a year it reports is a guessed
  * one); a kind word ("meta-analysis", "randomised", "preprint") must be in a cited source's title or passage, or its
  * tier; "peer-reviewed" never is.
@@ -428,17 +428,18 @@ export async function writeReport(ctx: PipelineContext, evidence: Evidence, writ
   }
   const { sources, notMentioned } = evidence;
   const searchedAt = evidence.searchedAt ?? new Date().toISOString();
-  // WRITER_CALL.oldTrim reproduces the trim before W8 (no named-study priority), for experiments only.
+  // WRITER_CALL.oldTrim reproduces the trim before named studies got priority, for experiments only.
   const input = writerInput(clip(evidence.question, 2000), notMentioned, sources, WRITER_CALL.oldTrim ? [] : (evidence.namedStudies ?? []));
   await ctx.progress.stage('writing', `Writing the report from ${input.sources.length} sources`);
   let written: LaidOut | undefined;
   let problems: string[] = [];
-  // Off: W4b (numbers not found joining the re-ask) cut them only 60 -> 52 on 20 reports while the re-ask rate went
-  // 45% -> 90% and mean writer time 46 -> 62 s (experiments/writer/INDEX.md). Kept as a switch for experiments.
+  // Off: numbers not found joining the re-ask cut them only 60 -> 52 on 20 reports while the re-ask rate went
+  // 45% -> 90% and mean writer time 46 -> 62 s (experiments/writer/INDEX.md, "Numbers not found join the one re-ask"). Kept as a switch
+  // for experiments.
   const numbersInReask = WRITER_CALL.numbersInReask ?? false;
   // A first answer cut off at the length limit is asked again at effort low, which bounds the thinking, so the task
-  // ends with a report rather than failing after its searches were paid for (W4c; effort low cost support, so it is
-  // the fallback only, and the report records it).
+  // ends with a report rather than failing after its searches were paid for. Effort low cost support (experiments/writer/INDEX.md, "The new
+  // shape, reporting only"), so it is the fallback only, and the report records it.
   let fallback = false;
   // A first answer that fitted is a report we hold: if the re-ask is cut off, fails or is unusable, the report is the
   // first answer with the faults the last answer would lose taken out, never a failed task after the searches are paid.
@@ -490,7 +491,7 @@ export async function writeReport(ctx: PipelineContext, evidence: Evidence, writ
       // but, like any number not found, stays flagged if it survives it.
       const words = sourceWordProblems(laid, sources, check);
       const soft = [...emptyCells, ...unread, ...conflicts, ...words.kinds.keys()];
-      // A number no cited passage holds asks for the one re-ask too (W4b), but a sentence that still has one after it
+      // A number no cited passage holds asks for the one re-ask too when the switch is on, but a sentence that still has one after it
       // stays, flagged, as before: a warning, not a reason to drop the claim.
       const numbersAsk = (numbersInReask && check.numbersNotFound.length > 0) || words.years.size > 0;
       if (!fatal.length && (attempt === 1 || (!soft.length && !numbersAsk))) {

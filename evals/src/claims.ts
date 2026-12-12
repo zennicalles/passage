@@ -5,10 +5,11 @@
 // not in this list, or uses a word we never use for these results.
 //   node src/claims.ts                 rebuild claims/numbers.json from the runs
 //   node src/claims.ts check <file.md> [--section "<heading text>"]   check prose (whole file, or one section)
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LANDMARKS } from './retrieval/tuning-recount.ts';
+import { ASSUMED, scaling, type ScalingInputs } from './scaling.ts';
 import { wilson } from './stats.ts';
 
 type Rate = { k: number; n: number };
@@ -143,6 +144,32 @@ export function buildClaims(): Claim[] {
   [st.tasks, st.paidCalls, st.paidCallsRetried, Math.round(st.searchesMean), Math.round(st.modelCallsMean), st.modelCallsMean.toFixed(1), st.modelCallsMean.toFixed(2)].map(String)
     .concat(usd(c.mean), usd(c.min), usd(c.max), [`$${work.computeUsd.mean.toFixed(4)}`]));
 
+  // Task 3's scaling table: the stated assumptions, the same run's per-task timings and token counts, and the limits
+  // where they are set, through src/scaling.ts. Every cell, and where each limit is reached, is printed from here.
+  const scIn = json<ScalingInputs>('runs/deployed-run-1/scaling-inputs.json');
+  const scl = scaling(scIn), sMeas = scl.measured, sBrk = scl.breaks, sRow = scl.rows;
+  const f1 = (v: number) => v.toFixed(1), f0 = (v: number) => v.toFixed(0);
+  if (!sMeas.outputBinds) throw new Error('scaling-arithmetic: the input limit now binds first; reword the statement');
+  add({ id: 'scaling-arithmetic',
+    statement: `Assuming 1x = ${ASSUMED.tasksADay} tasks a day with a fifth in the busiest hour, and per task as measured on the deployed run `
+      + `(median ${f1(sMeas.slotSecs)} s from start to finish, ${f1(sMeas.heldSecs)} s from POST; ${f0(sMeas.searches)} searches; ${f1(sMeas.callsPerTask)} Vercel function calls (the POST, polls at the server's pace and two page renders); `
+      + `${Math.round(sMeas.inPerRunningMin).toLocaleString('en-US')} input and ${Math.round(sMeas.outPerRunningMin).toLocaleString('en-US')} output tokens a minute for each running task, so 4 at once use about ${Number((sMeas.tokenShareAtFour * 100).toPrecision(1))}% of the output limit), `
+      + `the busiest hour at 1x/10x/100x has tasks running at once ${sRow.running.join(' / ')}, admitted at once ${sRow.admitted.join(' / ')}, `
+      + `Vercel function calls a month ${sRow.vercel.join(' / ')}, model token use ${sRow.tokens.join(' / ')} of the limit, Valyu searches a day ${sRow.searchesADay.join(' / ')}, `
+      + `daily-budget writes a second ${sRow.budgetWrites.join(' / ')}. Limits are reached near: the queue's ${scIn.limits.queueAtOnce} at ${f1(sBrk.queueAt)}x; Hobby's calls at ${f1(sBrk.vercelAt)}x (${f1(sBrk.vercelAtIfGateCounts)}x if the access-code check counts as a call); `
+      + `admission's ${sBrk.admittedLimit} at ${f1(sBrk.admissionAt)}x; the model's token limit at ${f0(sBrk.tokenLimitAtOnce)} tasks at once, ${f0(sBrk.tokenLimitAt)}x`,
+    value: `running ${sRow.running.join('/')}; tokens ${sRow.tokens.join('/')}`,
+    run: 'evals/runs/deployed-run-1/scaling-inputs.json (built by src/run/scaling-inputs.ts from the run\'s views and ledger steps; limits read from infra/setup.sh, the api\'s store defaults and pollAfterMs, and packages/providers/measurements/anthropic-rate-limits.json)',
+    countedOn: `${sMeas.tasks} tasks, one run, at most 4 at once; the 10x and 100x columns are multiples of 1x`, countedBy: 'code',
+    limit: 'Arithmetic on one run of development questions: real load is burstier than an hourly mean, so limits are reached sooner at peaks. Function calls assume one viewer, polling at the server\'s pace in a visible tab, and count the access-code check that runs before every page and API request as no call of its own: Vercel\'s documentation does not say whether it counts against the function-call allowance, and we did not measure it. If it does, every call counts twice (the second figure); if it is billed as compute instead, Hobby\'s Active CPU allowance is a further limit we did not measure. Token use is the mean per running task, not the peak minute; the output limit (thinking included) is reached first.' },
+  // a cell may be printed without its unit or its "~"; the limits are printed as "2M input, 400k output"
+  [...sRow.running, ...sRow.admitted, ...sRow.vercel, ...sRow.vercel.map((v) => v.replace(/M$/, '')), ...sRow.tokens, ...sRow.tokens.map((v) => v.replace(/^~/, '')),
+    String(scIn.limits.outputTokensAMinute / 1000), ...sRow.searchesADay, ...sRow.budgetWrites,
+    f1(sBrk.queueAt), f0(sBrk.queueAt), f1(sBrk.vercelAt), f0(sBrk.vercelAt), f1(sBrk.vercelAtIfGateCounts), f0(sBrk.vercelAtIfGateCounts), String(sBrk.admittedLimit), f1(sBrk.admissionAt), f0(sBrk.admissionAt),
+    f0(sBrk.tokenLimitAtOnce), f0(sBrk.tokenLimitAt), String(Math.round(sBrk.tokenLimitAt / 10) * 10), `${Number((sMeas.tokenShareAtFour * 100).toPrecision(1))}%`,
+    f1(sMeas.slotSecs), f0(sMeas.slotSecs), f1(sMeas.heldSecs), f0(sMeas.heldSecs), f0(sMeas.searches), f1(sMeas.callsPerTask), f0(sMeas.callsPerTask),
+    String(ASSUMED.tasksADay), String(scIn.limits.queueAtOnce)]);
+
   // The same run's ledger against the providers' receipts (apps/api/scripts/reconcile-costs.mjs on the run's 20 tasks).
   const rec = readFileSync(root('runs/deployed-run-1/reconcile.txt'), 'utf8');
   const ri = json<{ commit: string; valyuUsd: number; modelUsd: number; created: number }>('runs/deployed-run-1/run-info.json');
@@ -152,11 +179,27 @@ export function buildClaims(): Claim[] {
   const toCent = (x: number) => Math.round(x * 100);
   if (toCent(recV) !== toCent(ri.valyuUsd) || toCent(recA) !== toCent(ri.modelUsd)) throw new Error('deployed-run-receipts: receipts and ledger totals differ by a cent or more');
   add({ id: 'deployed-run-receipts',
-    statement: `On the same run, the ledger matches the providers' receipts to the cent: Valyu $${recV.toFixed(2)} over ${recTx} transaction ids, Anthropic $${recA.toFixed(2)}, ${recPaid} paid calls, each with a receipt`,
+    statement: `On the same run, all ${recPaid} paid calls have a receipt, each finished step's cost equals its receipt, none of the ${recPaid} cost more than it reserved (the closest reserved exactly its charge), and no Valyu transaction id repeats. Valyu's $${recV.toFixed(2)} is the sum of Valyu's own per-call charges (${recTx} transaction ids). The model's $${recA.toFixed(2)} is the token usage Anthropic reported for each call, priced at the list price by our code, the same arithmetic the ledger uses, so the model's dollars agree by construction and are not an independent check`,
     value: `$${recV.toFixed(2)} + $${recA.toFixed(2)}; ${recPaid} receipts`, run: 'evals/runs/deployed-run-1/reconcile.txt (apps/api/scripts/reconcile-costs.mjs), run-info.json',
-    countedOn: `${recTasks} tasks, one run on ${ri.commit}`, countedBy: 'code',
-    limit: 'Receipts are what each provider returned per call (Valyu tx id and cost, Anthropic token usage priced at list); not an invoice.' },
+    countedOn: `${recTasks} tasks, one run on ${ri.commit}; every paid call finished with its reservation recorded`, countedBy: 'code',
+    limit: 'This checks our own bookkeeping against what each provider returned per call, not against a bill: neither total was compared with an invoice or the providers\' dashboards. Only Valyu reports a charge per call; for the model, our price table is the only source of the dollar figure.' },
   [recTasks, recPaid, recTx].map(String).concat(usd(recV), usd(recA)));
+
+  // The api's idle cost and cold starts, from the dated record infra/measure-cloud-run.mjs writes (catalogue prices, the
+  // deployed size, and each instance start's log times). Recomputed here from the parts, not copied from its totals.
+  type CloudRun = { readAt: string; prices: Record<'idleCpu' | 'idleMemory', { usd: number; unit: string }>; deployed: { cpu: number; memoryGiB: number; minInstances: number; revision: string };
+    coldStarts: { since: string; starts: { reason: string; startedAt: string; listeningAt: string }[] } };
+  const cr = JSON.parse(readFileSync(root('../infra/measurements/cloud-run.json'), 'utf8')) as CloudRun;
+  const warmPerDay = (cr.deployed.cpu * cr.prices.idleCpu.usd + cr.deployed.memoryGiB * cr.prices.idleMemory.usd) * 86_400;
+  const visitorStarts = cr.coldStarts.starts.filter((x) => x.reason === 'AUTOSCALING').map((x) => (Date.parse(x.listeningAt) - Date.parse(x.startedAt)) / 1000).sort((x, y) => x - y);
+  const midStart = visitorStarts.length % 2 ? visitorStarts[visitorStarts.length >> 1]! : (visitorStarts[visitorStarts.length / 2 - 1]! + visitorStarts[visitorStarts.length / 2]!) / 2;
+  add({ id: 'api-idle-cost',
+    statement: `The api keeps no warm instance (minimum instances ${cr.deployed.minInstances}); one would cost $${warmPerDay.toFixed(2)} a day at list price (${cr.deployed.cpu} vCPU and ${cr.deployed.memoryGiB} GiB at the idle-instance prices). `
+      + `Instead the first request after an idle spell waits for a cold start: median ${midStart.toFixed(1)} s from instance start to the api listening, over ${visitorStarts.length} starts made by traffic (${visitorStarts[0]!.toFixed(1)} to ${visitorStarts.at(-1)!.toFixed(1)} s)`,
+    value: `$${warmPerDay.toFixed(2)} a day; ${midStart.toFixed(1)} s`, run: `infra/measurements/cloud-run.json (infra/measure-cloud-run.mjs, read ${cr.readAt.slice(0, 10)}; prices from Google's Cloud Billing catalogue)`,
+    countedOn: `revision ${cr.deployed.revision}'s size; instance starts since ${cr.coldStarts.since.slice(0, 10)} whose reason is autoscaling (starts during a deploy left out)`, countedBy: 'code',
+    limit: 'List price before any free tier. The cold start is measured from the log line of the instance starting to the api listening; the first request is then still served on top, so a visitor waits somewhat longer.' },
+  [...usd(warmPerDay), midStart.toFixed(1), String(visitorStarts.length), visitorStarts[0]!.toFixed(1), visitorStarts.at(-1)!.toFixed(1), String(cr.deployed.memoryGiB)]);
 
   // The writer's input bound: characters per token assumed, against Haiku's measured ratio on saved evidence.
   const ct = JSON.parse(readFileSync(root('../packages/providers/measurements/haiku-chars-per-token.json'), 'utf8')) as { samples: { charsPerToken: number }[] };
@@ -472,7 +515,7 @@ export function buildClaims(): Claim[] {
   const spend = json<{ asOf: string; valyuUsd: number; modelUsd: number }>('claims/spend-snapshot.json');
   add({ id: 'evaluation-spend',
     statement: `The evaluation itself cost $${spend.modelUsd.toFixed(2)} in model calls and $${spend.valyuUsd.toFixed(2)} in Valyu searches as of ${spend.asOf}`,
-    value: `$${spend.modelUsd.toFixed(2)} + $${spend.valyuUsd.toFixed(2)}`, run: 'evals/runs/spend.jsonl and evals/runs/valyu-spend.jsonl (every paid call or run total), snapshot in evals/claims/spend-snapshot.json',
+    value: `$${spend.modelUsd.toFixed(2)} + $${spend.valyuUsd.toFixed(2)}`, run: 'evals/claims/spend-snapshot.json, written by site-build.ts --snapshot-spend from the spend logs (every paid call or run total), which stay on the machine that ran the evaluation and are not in the repo',
     countedOn: `every paid call the evaluation made, up to ${spend.asOf}`, countedBy: 'code',
     limit: 'Model calls at list price (batch calls at the batch price); Valyu at its price per result. Excludes the service\'s own tasks, which are costed per task.' },
   [...usd(spend.modelUsd), ...usd(spend.valyuUsd), ...usd(spend.modelUsd + spend.valyuUsd), spend.asOf]);
@@ -666,7 +709,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     console.log(all.length ? all.join('\n') : `ok: every number in ${as} is a claim or a named setting`);
     if (all.length) process.exitCode = 1;
   } else {
-    writeFileSync(root('claims/numbers.json'), JSON.stringify({ about: 'Built by evals/src/claims.ts from the committed runs. Every public number appears here with its run, what it was counted on, who counted it, and the limit that must sit beside it.', neverSay: NEVER_SAY, needsLikeForLikeNote: NEEDS_LIKE_FOR_LIKE_NOTE, claims: buildClaims() }, null, 1) + '\n');
+    // Written beside the file and renamed over it, so a test reading the file while it is rebuilt never sees half of it.
+    writeFileSync(root('claims/numbers.json.tmp'), JSON.stringify({ about: 'Built by evals/src/claims.ts from the committed runs. Every public number appears here with its run, what it was counted on, who counted it, and the limit that must sit beside it.', neverSay: NEVER_SAY, needsLikeForLikeNote: NEEDS_LIKE_FOR_LIKE_NOTE, claims: buildClaims() }, null, 1) + '\n');
+    renameSync(root('claims/numbers.json.tmp'), root('claims/numbers.json'));
     console.log('claims/numbers.json rebuilt');
   }
 }

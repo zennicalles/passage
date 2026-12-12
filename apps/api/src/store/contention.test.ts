@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { createRunStep } from '@research-service/providers';
 import { createFirestoreLedger } from './ledger.ts';
 import { DEFAULT_STORE_CONFIG, createStore } from './store.ts';
-import { takeTxStats, transaction } from './tx.ts';
+import { takeTxStats, transaction, watchTxStats } from './tx.ts';
 
 const emulator = process.env.FIRESTORE_EMULATOR_HOST;
 const never = new AbortController().signal;
@@ -17,6 +17,7 @@ async function readThenWrite(n: number) {
   const d = db();
   const ref = d.collection('c').doc('x');
   await ref.set({ n: 0 });
+  watchTxStats('probe');
   const started = Date.now();
   await Promise.all(Array.from({ length: n }, () => transaction(d, 'probe', async (tx) => {
     const v = (await tx.get(ref)).data()!.n as number;
@@ -45,7 +46,6 @@ describe.skipIf(!emulator)('contention on one document', { timeout: 120_000 }, (
       tx.set(ref, { ok: true });
     });
     const otherMs = Date.now() - started;
-    takeTxStats('other');
     const r = await busy;
     process.stdout.write(`contention: another project's transaction took ${otherMs} ms while 8 fought for ${r.ms} ms\n`);
     // Relative, not a fixed number of seconds: on a loaded machine both get slower, but an isolated transaction
@@ -65,6 +65,7 @@ describe.skipIf(!emulator)('contention on one document', { timeout: 120_000 }, (
     const fanOut = async (id: string) => {
       const claim = await store.claim(id);
       if (claim.kind !== 'claimed') throw new Error(claim.kind);
+      watchTxStats(id);
       const runStep = createRunStep({ ledger: createFirestoreLedger(d, id, claim.generation), owner: '1', signal: never });
       const started = Date.now();
       await Promise.all(Array.from({ length: 6 }, (_, i) =>
@@ -88,5 +89,18 @@ describe.skipIf(!emulator)('contention on one document', { timeout: 120_000 }, (
     const stats = ids.map((id) => takeTxStats(id)!);
     process.stdout.write(`contention: fan-outs took ${a} ms and ${b} ms; retries ${stats.map((s) => s.retries).join(', ')}, slowest transaction ${Math.max(...stats.map((s) => s.slowestMs))} ms\n`);
     expect(Math.max(a!, b!)).toBeLessThan(10_000);
+  });
+
+  it("keeps no figures for a task nobody watches: the api's transactions leave nothing behind", async () => {
+    const d = db();
+    const store = createStore(d, { ...DEFAULT_STORE_CONFIG, writerReserveUsd: 0.01 });
+    const created = await store.createTask({ clientId: 'web:tx-stats', idempotencyKey: randomUUID(), question: 'Transaction figures check' });
+    if (created.kind !== 'created') throw new Error(created.kind);
+    expect(takeTxStats(created.task.id)).toBeUndefined();
+    // Watched (as the worker does for its attempt): counted, and taken once.
+    watchTxStats(created.task.id);
+    await store.claim(created.task.id);
+    expect(takeTxStats(created.task.id)?.transactions).toBeGreaterThanOrEqual(1);
+    expect(takeTxStats(created.task.id)).toBeUndefined();
   });
 });

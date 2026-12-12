@@ -1,3 +1,4 @@
+import { getEventListeners } from 'node:events';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { ProviderFailure, type ValyuSearchOptions } from '@research-service/shared';
 import { startFakeValyu, type FakeValyu, type FakeValyuFault } from './fake-valyu.ts';
@@ -106,6 +107,13 @@ describe('valyu client against the fake, through the real valyu-js', () => {
     const f = await failureOf(client({ timeoutMs: 300 }).valyu.search('hangs', pubmed, never));
     expect([f.kind, f.possiblyCharged, f.attempts]).toEqual(['timeout', true, 1]);
     expect(Date.now() - started).toBeLessThan(2500);
+  });
+
+  it("leaves no abort listener on the task's signal once its searches end", async () => {
+    const task = new AbortController();
+    const valyu = client().valyu;
+    await Promise.all(Array.from({ length: 12 }, (_, i) => valyu.search(`listener ${i}`, pubmed, task.signal)));
+    expect(getEventListeners(task.signal, 'abort')).toHaveLength(0);
   });
 
   it('reports a response lost after the charge as a network failure that may have cost money', async () => {

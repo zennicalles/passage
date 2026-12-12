@@ -78,3 +78,25 @@ new_access_code() {
 
 # The Vercel CLI, at a version Vercel's API still accepts (it refuses old ones), without a global install.
 vercel() { npx -y vercel@latest "$@"; }
+
+# Deploy only a commit that passed `pnpm verify:clean` with its own checker: the record must exist, say passed, and
+# name as checker the git hash of scripts/verify-clean.mjs at that commit. A missing record, or one made by another
+# version of the checker, runs the check now (a few minutes); a failed one stops the deploy.   require_verified <full sha>
+require_verified() {
+  local ref="$1" commit record own
+  commit="$(git rev-parse --short=12 "$ref")"
+  export VERIFY_RECORD_DIR="${VERIFY_RECORD_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/research-service/verify}"
+  record="$VERIFY_RECORD_DIR/$ref.json"
+  own="$(git rev-parse --verify --quiet "$ref:scripts/verify-clean.mjs")" || { echo "$commit has no scripts/verify-clean.mjs: not deploying." >&2; exit 1; }
+  local by_own='const r=require(process.argv[1]);process.exit(r.checker===process.argv[2]?0:1)'
+  if [ ! -f "$record" ] || ! node -e "$by_own" "$record" "$own"; then
+    mkdir -p "$VERIFY_RECORD_DIR"
+    pnpm verify:clean "$ref" || true
+  fi
+  [ -f "$record" ] || { echo "No check record for $commit: not deploying." >&2; exit 1; }
+  node -e "$by_own" "$record" "$own" \
+    || { echo "The record for $commit was not made by that commit's own checker: not deploying." >&2; exit 1; }
+  node -e 'const r=require(process.argv[1]);console.log(r.totals);process.exit(r.passed===true?0:1)' "$record" \
+    || { echo "$commit did not pass the check: not deploying. To check it again (e.g. after a test that failed only" >&2
+         echo "because the machine was busy): pnpm verify:clean $ref, or delete $record and rerun this script." >&2; exit 1; }
+}

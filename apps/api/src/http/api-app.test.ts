@@ -210,6 +210,10 @@ describe.skipIf(!emulator)('API', { timeout: 30_000 }, () => {
     expect(page.tasks.map((t) => t.id)).toEqual([mine.task.id]);
     const byId = (await (await call(`/tasks?ids=${theirs.task.id},${mine.task.id}`, { headers: { 'X-Client-Id': 'mine' } })).json()) as { tasks: TaskSummary[] };
     expect(byId.tasks.map((t) => t.id).sort()).toEqual([mine.task.id, theirs.task.id].sort());
+    // Ids that cannot be task ids are dropped; when none is left the answer is an empty list, not a 500.
+    const none = await call(`/tasks?ids=${encodeURIComponent('not/an id,{x}')}`);
+    expect(none.status).toBe(200);
+    expect(await none.json()).toEqual({ tasks: [] });
     expect((await call('/tasks?cursor=garbage')).status).toBe(400);
   });
 
@@ -253,5 +257,38 @@ describe('worker /run', () => {
     const res = await app.request('/run', { method: 'POST', body: JSON.stringify({ taskId: 'T' }) });
     expect(res.status).toBe(503);
     expect(res.headers.get('Retry-After')).toBe('30');
+  });
+});
+
+describe('an unexpected error in a request (no emulator needed)', () => {
+  const key = 'sk-ant-api03-AnotherFakeKeyForThisTest7';
+  const boom = () => new RangeError(`bad offset with ${key} {"body":"a provider's reply"}`);
+
+  it('the api answers 500 and logs the name, the redacted message and frames: never the key or a body', async () => {
+    const logs: { message: string; fields: Record<string, unknown> }[] = [];
+    const log: Logger = (_s, message, fields = {}) => void logs.push({ message, fields });
+    const store = { getTask: async () => { throw boom(); } } as unknown as Parameters<typeof createApiApp>[0]['store'];
+    const queue: TaskQueue = { enqueue: async () => {} };
+    const app = createApiApp({ store, queue, apiKeys: parseApiKeys(JSON.stringify({ reviewer: KEY })), allowSimulatedFailures: false, log, deepCheck: async () => {} });
+    const res = await app.request('/tasks/abcdefghijklmnopqrst', { headers: { Authorization: `Bearer ${KEY}` } });
+    expect(res.status).toBe(500);
+    const line = logs.find((l) => l.message === 'unhandled')!;
+    expect(line.fields).toMatchObject({ name: 'RangeError', message: 'bad offset with [secret] [body removed]' });
+    expect(JSON.stringify(logs)).not.toContain(key);
+    expect(JSON.stringify(logs)).not.toContain("a provider's reply");
+    expect(String(line.fields.stack)).toContain('api-app.test.ts');
+    expect(JSON.stringify(await res.json())).not.toContain('bad offset');
+  });
+
+  it('the worker logs a crashed attempt the same way, and answers 500 so the queue retries', async () => {
+    const logs: { message: string; fields: Record<string, unknown> }[] = [];
+    const log: Logger = (_s, message, fields = {}) => void logs.push({ message, fields });
+    const app = createWorkerApp(async () => { throw boom(); }, log);
+    const res = await app.request('/run', { method: 'POST', body: JSON.stringify({ taskId: 'abcdefghijklmnopqrst' }), headers: { 'Content-Type': 'application/json' } });
+    expect(res.status).toBe(500);
+    const line = logs.find((l) => l.message === 'run: crashed')!;
+    expect(line.fields).toMatchObject({ taskId: 'abcdefghijklmnopqrst', name: 'RangeError' });
+    expect(String(line.fields.message)).toMatch(/^bad offset with .*\[body removed\]$/);
+    expect(JSON.stringify(logs)).not.toContain(key);
   });
 });

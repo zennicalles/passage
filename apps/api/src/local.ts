@@ -6,7 +6,7 @@ import { createApiApp } from './http/api-app.ts';
 import { createInProcessQueue } from './http/queue.ts';
 import { firestoreFromEnv, storeConfigFromEnv } from './config.ts';
 import { required } from './env.ts';
-import { errorName, stdoutLogger } from './log.ts';
+import { describeBug, stdoutLogger } from './log.ts';
 import { listen } from './serve.ts';
 import { createStore } from './store/store.ts';
 import { workerDepsFromEnv } from './wiring.ts';
@@ -22,7 +22,7 @@ const storeConfig = storeConfigFromEnv();
 const store = createStore(db, storeConfig);
 const worker = workerDepsFromEnv(db, store, storeConfig, shutdown.signal);
 const queue = createInProcessQueue((taskId) => runTask(worker, taskId), {
-  onError: (error) => stdoutLogger('ERROR', 'run: crashed', { error: errorName(error) }),
+  onError: (error) => stdoutLogger('ERROR', 'run: crashed', describeBug(error)),
 });
 const app = createApiApp({
   store,

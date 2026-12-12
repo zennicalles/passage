@@ -9,8 +9,8 @@ import type { DateRange, SourceFamily, ValyuSearchOptions } from '@research-serv
  * - web: journal biases. 4 of 5 results came from journals or PubMed with them, 1 of 5 without; web found the
  *   primary NEJM papers that the PubMed dataset did not return.
  * - patents, drug labels, compounds: searched only when the question asks for them (the planner decides).
- * maxPrice is left to the client (worst case × 1,000). responseLength is always set: unset, one trial came back
- * at 284,764 characters.
+ * maxPrice is left to the client (the dearest price for 1.5 times the results asked for). responseLength is always
+ * set: unset, one trial came back at 284,764 characters.
  */
 export const FAMILY_SEARCH: Readonly<Record<SourceFamily, ValyuSearchOptions>> = {
   papers: { includedSources: ['valyu/valyu-pubmed'], maxNumResults: 5, responseLength: 4000, includeAbstracts: true },

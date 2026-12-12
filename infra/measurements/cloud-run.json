@@ -1,0 +1,275 @@
+{
+  "readAt": "2026-12-12T20:05:48.467Z",
+  "what": "Cloud Run api: idle minimum-instance price (request-based billing, list price, before any free tier) and cold starts",
+  "prices": {
+    "idleCpu": {
+      "sku": "7EBB-8579-2C98",
+      "description": "Services Min Instance CPU (Request-based billing)",
+      "unit": "second",
+      "usd": 0.0000025,
+      "regions": [
+        "asia-east1",
+        "asia-northeast1",
+        "asia-northeast2",
+        "europe-north1",
+        "europe-north2",
+        "europe-southwest1",
+        "europe-west1",
+        "europe-west4",
+        "europe-west8",
+        "europe-west9",
+        "me-west1",
+        "northamerica-south1",
+        "us-central1",
+        "us-east1",
+        "us-east4",
+        "us-east5",
+        "us-east7",
+        "us-south1",
+        "us-west1",
+        "us-west8",
+        "asia-south1",
+        "asia-southeast3",
+        "africa-south1",
+        "asia-southeast4"
+      ]
+    },
+    "idleMemory": {
+      "sku": "740D-08F2-7A11",
+      "description": "Services Min Instance Memory (Request-based billing)",
+      "unit": "gibibyte second",
+      "usd": 0.0000025,
+      "regions": [
+        "asia-east1",
+        "asia-northeast1",
+        "asia-northeast2",
+        "europe-north1",
+        "europe-north2",
+        "europe-southwest1",
+        "europe-west1",
+        "europe-west4",
+        "europe-west8",
+        "europe-west9",
+        "me-west1",
+        "northamerica-south1",
+        "us-central1",
+        "us-east1",
+        "us-east4",
+        "us-east5",
+        "us-east7",
+        "us-south1",
+        "us-west1",
+        "us-west8",
+        "asia-south1",
+        "asia-southeast3",
+        "africa-south1",
+        "asia-southeast4"
+      ]
+    }
+  },
+  "deployed": {
+    "revision": "api-00016-8pv",
+    "cpu": 1,
+    "memory": "512Mi",
+    "memoryGiB": 0.5,
+    "minInstances": 0
+  },
+  "warmInstanceUsd": {
+    "perSecond": 0.0000037500000000000005,
+    "perDay": 0.32400000000000007,
+    "per30Days": 9.720000000000002
+  },
+  "coldStarts": {
+    "since": "2026-12-11T00:00:00Z",
+    "measured": "log time of \"Starting new instance\" to the same instance's \"api listening\"; the first request then still has to be served",
+    "all": {
+      "count": 25,
+      "medianSeconds": 3.69,
+      "minSeconds": 0.89,
+      "maxSeconds": 5.38
+    },
+    "autoscaling": {
+      "count": 9,
+      "medianSeconds": 3.7,
+      "minSeconds": 2.84,
+      "maxSeconds": 5.19
+    },
+    "starts": [
+      {
+        "revision": "api-00001-5g5",
+        "startedAt": "2026-12-12T01:16:10.004807Z",
+        "reason": "DEPLOYMENT_ROLLOUT",
+        "listeningAt": "2026-12-12T01:16:10.895944Z",
+        "seconds": 0.89
+      },
+      {
+        "revision": "api-00002-9zs",
+        "startedAt": "2026-12-12T01:37:54.875285Z",
+        "reason": "DEPLOYMENT_ROLLOUT",
+        "listeningAt": "2026-12-12T01:37:58.668847Z",
+        "seconds": 3.79
+      },
+      {
+        "revision": "api-00003-cfr",
+        "startedAt": "2026-12-12T02:00:18.581911Z",
+        "reason": "DEPLOYMENT_ROLLOUT",
+        "listeningAt": "2026-12-12T02:00:23.964860Z",
+        "seconds": 5.38
+      },
+      {
+        "revision": "api-00004-z85",
+        "startedAt": "2026-12-12T02:12:07.295537Z",
+        "reason": "DEPLOYMENT_ROLLOUT",
+        "listeningAt": "2026-12-12T02:12:11.072720Z",
+        "seconds": 3.78
+      },
+      {
+        "revision": "api-00004-z85",
+        "startedAt": "2026-12-12T02:12:11.606678Z",
+        "reason": "AUTOSCALING",
+        "listeningAt": "2026-12-12T02:12:15.298479Z",
+        "seconds": 3.69
+      },
+      {
+        "revision": "api-00005-ltz",
+        "startedAt": "2026-12-12T02:29:05.852745Z",
+        "reason": "DEPLOYMENT_ROLLOUT",
+        "listeningAt": "2026-12-12T02:29:08.899982Z",
+        "seconds": 3.05
+      },
+      {
+        "revision": "api-00005-ltz",
+        "startedAt": "2026-12-12T02:29:09.381661Z",
+        "reason": "AUTOSCALING",
+        "listeningAt": "2026-12-12T02:29:13.077456Z",
+        "seconds": 3.7
+      },
+      {
+        "revision": "api-00006-6dl",
+        "startedAt": "2026-12-12T13:11:47.569002Z",
+        "reason": "DEPLOYMENT_ROLLOUT",
+        "listeningAt": "2026-12-12T13:11:51.666992Z",
+        "seconds": 4.1
+      },
+      {
+        "revision": "api-00007-pfz",
+        "startedAt": "2026-12-12T13:38:22.082988Z",
+        "reason": "DEPLOYMENT_ROLLOUT",
+        "listeningAt": "2026-12-12T13:38:26.201676Z",
+        "seconds": 4.12
+      },
+      {
+        "revision": "api-00008-4cj",
+        "startedAt": "2026-12-12T13:56:27.812005Z",
+        "reason": "DEPLOYMENT_ROLLOUT",
+        "listeningAt": "2026-12-12T13:56:30.718260Z",
+        "seconds": 2.91
+      },
+      {
+        "revision": "api-00008-4cj",
+        "startedAt": "2026-12-12T13:56:31.207292Z",
+        "reason": "AUTOSCALING",
+        "listeningAt": "2026-12-12T13:56:34.954362Z",
+        "seconds": 3.75
+      },
+      {
+        "revision": "api-00009-b28",
+        "startedAt": "2026-12-12T14:24:01.675774Z",
+        "reason": "DEPLOYMENT_ROLLOUT",
+        "listeningAt": "2026-12-12T14:24:05.356183Z",
+        "seconds": 3.68
+      },
+      {
+        "revision": "api-00009-b28",
+        "startedAt": "2026-12-12T14:56:43.987438Z",
+        "reason": "AUTOSCALING",
+        "listeningAt": "2026-12-12T14:56:47.447233Z",
+        "seconds": 3.46
+      },
+      {
+        "revision": "api-00010-7kk",
+        "startedAt": "2026-12-12T15:05:07.601005Z",
+        "reason": "DEPLOYMENT_ROLLOUT",
+        "listeningAt": "2026-12-12T15:05:10.934304Z",
+        "seconds": 3.33
+      },
+      {
+        "revision": "api-00010-7kk",
+        "startedAt": "2026-12-12T15:05:11.337861Z",
+        "reason": "AUTOSCALING",
+        "listeningAt": "2026-12-12T15:05:15.607706Z",
+        "seconds": 4.27
+      },
+      {
+        "revision": "api-00011-cxh",
+        "startedAt": "2026-12-12T15:14:43.278473Z",
+        "reason": "DEPLOYMENT_ROLLOUT",
+        "listeningAt": "2026-12-12T15:14:46.441170Z",
+        "seconds": 3.16
+      },
+      {
+        "revision": "api-00011-cxh",
+        "startedAt": "2026-12-12T15:14:47.214374Z",
+        "reason": "AUTOSCALING",
+        "listeningAt": "2026-12-12T15:14:52.408532Z",
+        "seconds": 5.19
+      },
+      {
+        "revision": "api-00012-wkb",
+        "startedAt": "2026-12-12T15:27:33.121658Z",
+        "reason": "DEPLOYMENT_ROLLOUT",
+        "listeningAt": "2026-12-12T15:27:36.313956Z",
+        "seconds": 3.19
+      },
+      {
+        "revision": "api-00013-q6h",
+        "startedAt": "2026-12-12T15:43:55.873063Z",
+        "reason": "DEPLOYMENT_ROLLOUT",
+        "listeningAt": "2026-12-12T15:43:59.734199Z",
+        "seconds": 3.86
+      },
+      {
+        "revision": "api-00013-q6h",
+        "startedAt": "2026-12-12T15:44:00.107132Z",
+        "reason": "AUTOSCALING",
+        "listeningAt": "2026-12-12T15:44:02.951749Z",
+        "seconds": 2.84
+      },
+      {
+        "revision": "api-00014-4m4",
+        "startedAt": "2026-12-12T16:25:30.296628Z",
+        "reason": "DEPLOYMENT_ROLLOUT",
+        "listeningAt": "2026-12-12T16:25:33.761606Z",
+        "seconds": 3.47
+      },
+      {
+        "revision": "api-00015-6mg",
+        "startedAt": "2026-12-12T16:59:47.449386Z",
+        "reason": "DEPLOYMENT_ROLLOUT",
+        "listeningAt": "2026-12-12T16:59:51.033952Z",
+        "seconds": 3.58
+      },
+      {
+        "revision": "api-00016-8pv",
+        "startedAt": "2026-12-12T17:42:27.487065Z",
+        "reason": "DEPLOYMENT_ROLLOUT",
+        "listeningAt": "2026-12-12T17:42:31.172715Z",
+        "seconds": 3.69
+      },
+      {
+        "revision": "api-00016-8pv",
+        "startedAt": "2026-12-12T18:27:22.363679Z",
+        "reason": "AUTOSCALING",
+        "listeningAt": "2026-12-12T18:27:25.923480Z",
+        "seconds": 3.56
+      },
+      {
+        "revision": "api-00016-8pv",
+        "startedAt": "2026-12-12T19:47:57.625654Z",
+        "reason": "AUTOSCALING",
+        "listeningAt": "2026-12-12T19:48:01.550615Z",
+        "seconds": 3.93
+      }
+    ]
+  }
+}

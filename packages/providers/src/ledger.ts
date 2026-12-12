@@ -37,6 +37,8 @@ export interface LedgerStep {
   receipts?: ProviderReceipt[];
   /** The latest attempt's reservation, kept after it settles, to compare with what was charged. */
   reservationUsd?: number;
+  /** Set when this step's call cost more than it reserved: the amount above. */
+  overChargeUsd?: number;
 }
 
 export interface BeginRequest {

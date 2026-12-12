@@ -16,3 +16,10 @@ runs/heldout-final*/verdicts.jsonl
 runs/e11*/verdicts.jsonl
 runs/w7-cells*/verdicts.jsonl
 runs/heldout-after-fix*/verdicts.jsonl
+# The spend logs (every paid call, appended by the run scripts): kept on the machine that ran the evaluation, not in
+# the repo. The published totals are claims/spend-snapshot.json.
+runs/spend.jsonl
+runs/valyu-spend.jsonl
+# agree.ts --c's settled labels, partial (no label where the third reader gave none); the full set is <set>-readers/labels.jsonl.
+runs/*-agree/labels.jsonl
+claims/numbers.json.tmp

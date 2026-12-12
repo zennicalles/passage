@@ -1,0 +1,259 @@
+{
+ "run": "the deployed 20-task run (task views from GET /tasks/<id>, ledger steps)",
+ "commit": "32c75a691162",
+ "tasks": [
+  {
+   "questionId": "q01",
+   "status": "completed",
+   "startedMs": 284,
+   "finishedMs": 63858,
+   "searches": 12,
+   "modelCalls": 4,
+   "inputTokens": 68233,
+   "outputTokens": 3303,
+   "thinkingTokens": 6376
+  },
+  {
+   "questionId": "q04",
+   "status": "completed",
+   "startedMs": 2611,
+   "finishedMs": 67869,
+   "searches": 11,
+   "modelCalls": 4,
+   "inputTokens": 67887,
+   "outputTokens": 3563,
+   "thinkingTokens": 8290
+  },
+  {
+   "questionId": "q07",
+   "status": "completed",
+   "startedMs": 4529,
+   "finishedMs": 89770,
+   "searches": 17,
+   "modelCalls": 4,
+   "inputTokens": 68354,
+   "outputTokens": 4329,
+   "thinkingTokens": 10105
+  },
+  {
+   "questionId": "q09",
+   "status": "completed",
+   "startedMs": 4098,
+   "finishedMs": 97403,
+   "searches": 15,
+   "modelCalls": 4,
+   "inputTokens": 65177,
+   "outputTokens": 4270,
+   "thinkingTokens": 12811
+  },
+  {
+   "questionId": "q11",
+   "status": "completed",
+   "startedMs": 252,
+   "finishedMs": 74351,
+   "searches": 10,
+   "modelCalls": 4,
+   "inputTokens": 65620,
+   "outputTokens": 4034,
+   "thinkingTokens": 11163
+  },
+  {
+   "questionId": "q14",
+   "status": "completed",
+   "startedMs": 3128,
+   "finishedMs": 91228,
+   "searches": 13,
+   "modelCalls": 4,
+   "inputTokens": 65536,
+   "outputTokens": 4284,
+   "thinkingTokens": 13061
+  },
+  {
+   "questionId": "q16",
+   "status": "completed",
+   "startedMs": 235,
+   "finishedMs": 80335,
+   "searches": 13,
+   "modelCalls": 4,
+   "inputTokens": 62251,
+   "outputTokens": 3232,
+   "thinkingTokens": 11748
+  },
+  {
+   "questionId": "q19",
+   "status": "completed",
+   "startedMs": 261,
+   "finishedMs": 83242,
+   "searches": 10,
+   "modelCalls": 4,
+   "inputTokens": 66614,
+   "outputTokens": 3048,
+   "thinkingTokens": 13442
+  },
+  {
+   "questionId": "q21",
+   "status": "completed",
+   "startedMs": 282,
+   "finishedMs": 76477,
+   "searches": 14,
+   "modelCalls": 4,
+   "inputTokens": 66250,
+   "outputTokens": 4225,
+   "thinkingTokens": 9790
+  },
+  {
+   "questionId": "q25",
+   "status": "completed",
+   "startedMs": 293,
+   "finishedMs": 57815,
+   "searches": 6,
+   "modelCalls": 4,
+   "inputTokens": 43481,
+   "outputTokens": 2879,
+   "thinkingTokens": 8540
+  },
+  {
+   "questionId": "q26",
+   "status": "completed",
+   "startedMs": 269,
+   "finishedMs": 53096,
+   "searches": 7,
+   "modelCalls": 4,
+   "inputTokens": 40208,
+   "outputTokens": 2415,
+   "thinkingTokens": 7358
+  },
+  {
+   "questionId": "q27",
+   "status": "completed",
+   "startedMs": 33125,
+   "finishedMs": 120203,
+   "searches": 14,
+   "modelCalls": 4,
+   "inputTokens": 49027,
+   "outputTokens": 3455,
+   "thinkingTokens": 12196
+  },
+  {
+   "questionId": "q31",
+   "status": "completed",
+   "startedMs": 278,
+   "finishedMs": 90250,
+   "searches": 20,
+   "modelCalls": 4,
+   "inputTokens": 65055,
+   "outputTokens": 4064,
+   "thinkingTokens": 10603
+  },
+  {
+   "questionId": "q32",
+   "status": "completed",
+   "startedMs": 263,
+   "finishedMs": 85090,
+   "searches": 17,
+   "modelCalls": 4,
+   "inputTokens": 65349,
+   "outputTokens": 3991,
+   "thinkingTokens": 9941
+  },
+  {
+   "questionId": "q33",
+   "status": "completed",
+   "startedMs": 39361,
+   "finishedMs": 109886,
+   "searches": 9,
+   "modelCalls": 4,
+   "inputTokens": 64462,
+   "outputTokens": 3096,
+   "thinkingTokens": 9291
+  },
+  {
+   "questionId": "q34",
+   "status": "failed",
+   "startedMs": 256,
+   "finishedMs": 13973,
+   "searches": 4,
+   "modelCalls": 1,
+   "inputTokens": 1645,
+   "outputTokens": 349,
+   "thinkingTokens": 498
+  },
+  {
+   "questionId": "q35",
+   "status": "completed",
+   "startedMs": 278,
+   "finishedMs": 75300,
+   "searches": 13,
+   "modelCalls": 4,
+   "inputTokens": 65155,
+   "outputTokens": 3168,
+   "thinkingTokens": 8382
+  },
+  {
+   "questionId": "q37",
+   "status": "completed",
+   "startedMs": 229,
+   "finishedMs": 67082,
+   "searches": 11,
+   "modelCalls": 4,
+   "inputTokens": 43153,
+   "outputTokens": 2562,
+   "thinkingTokens": 8868
+  },
+  {
+   "questionId": "q38",
+   "status": "completed",
+   "startedMs": 261,
+   "finishedMs": 64616,
+   "searches": 12,
+   "modelCalls": 4,
+   "inputTokens": 60090,
+   "outputTokens": 3196,
+   "thinkingTokens": 6309
+  },
+  {
+   "questionId": "q39",
+   "status": "completed",
+   "startedMs": 128,
+   "finishedMs": 79099,
+   "searches": 12,
+   "modelCalls": 4,
+   "inputTokens": 63967,
+   "outputTokens": 3278,
+   "thinkingTokens": 10622
+  }
+ ],
+ "pollRule": {
+  "below": [
+   [
+    20000,
+    2000
+   ],
+   [
+    180000,
+    4000
+   ]
+  ],
+  "afterMs": 8000
+ },
+ "limits": {
+  "queueAtOnce": 4,
+  "taskCapUsd": 0.4,
+  "dailyCapUsd": 5,
+  "vercelCallsAMonth": 1000000,
+  "inputTokensAMinute": 2000000,
+  "outputTokensAMinute": 400000
+ },
+ "budgetWritesPerTask": 2,
+ "pageCallsPerTask": 2,
+ "limitsSource": {
+  "queueAtOnce": "infra/setup.sh (Cloud Tasks --max-concurrent-dispatches)",
+  "taskCapUsd": "apps/api/src/store/store.ts (DEFAULT_STORE_CONFIG)",
+  "dailyCapUsd": "apps/api/src/store/store.ts (DEFAULT_STORE_CONFIG)",
+  "vercelCallsAMonth": "Vercel's Hobby plan: 1M function invocations a month (published allowance)",
+  "tokens": "packages/providers/measurements/anthropic-rate-limits.json: claude-haiku-5-5's rate-limit headers, read 2026-12-12T18:21:59.397Z",
+  "pollRule": "apps/api/src/store/docs.ts (pollAfterMs)",
+  "budgetWritesPerTask": "the reservation at POST /tasks and the settlement at the final commit",
+  "pageCallsPerTask": "the home page and the task page's render after submit, each one function call: browser requests on a production web build (link prefetch off); the site gate is not counted as its own call"
+ }
+}

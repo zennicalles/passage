@@ -417,7 +417,7 @@ describe('isBlog', () => {
   });
 });
 
-describe('E3: code makes sure every default family gets a search', () => {
+describe('code makes sure every default family gets a search', () => {
   const plan = (families: SourceFamily[]): Plan => ({
     items: [{ id: 'q1', question: 'q', family: 'papers' }],
     searches: families.map((family, i) => ({ subQuestionId: 'q1', family, query: `query ${i}` })),
@@ -441,7 +441,7 @@ describe('E3: code makes sure every default family gets a search', () => {
   });
 });
 
-describe('E12: the planner names the studies it expects', () => {
+describe('the planner names the studies it expects', () => {
   it('keeps usable names with a query that holds the name, five at most, no repeats', () => {
     const text = JSON.stringify({
       subQuestions: [],
@@ -660,7 +660,7 @@ describe('E12: the planner names the studies it expects', () => {
     expect(off.run.searches.some((s) => s.round === 2)).toBe(false);
 
     expect(on.planner).toBe(PLANNER_SYSTEM_STUDIES);
-    // Each name to the registry and PubMed; DELIVER's paper also by its title (E15c). A one-word title is ignored.
+    // Each name to the registry and PubMed; DELIVER's paper also by its title. A one-word title is ignored.
     expect(on.round1.length).toBe(off.round1.length + 5);
     expect(on.run.plan.searches.slice(-5).map((s) => `${s.family}:${s.study?.name}`)).toEqual(['trials:DELIVER', 'papers:DELIVER', 'papers:DELIVER', 'trials:DAPA-HF', 'papers:DAPA-HF']);
     expect(on.run.plan.searches.at(-3)).toMatchObject({ query: title, study: { name: 'DELIVER', title } });
@@ -688,7 +688,7 @@ describe('E12: the planner names the studies it expects', () => {
     expect(control.run.searches.filter((s) => s.round === 2).every((s) => !s.trigger)).toBe(true);
   });
 
-  it('E20b: when the plan searches preprints, a study with a title or an arXiv id is also searched there; a bare name is not; the control arm matches', async () => {
+  it('when the plan searches preprints, a study with a title or an arXiv id is also searched there; a bare name is not; the control arm matches', async () => {
     const studies = [
       { name: 'LK-99', query: 'LK-99 room temperature superconductor' },
       { name: 'Medusa', query: 'decoding heads' },

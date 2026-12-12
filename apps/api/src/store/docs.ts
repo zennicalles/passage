@@ -7,6 +7,16 @@ import type { Timestamp } from '@google-cloud/firestore';
 import type { BudgetState, LedgerStep, StoredFailure } from '@research-service/providers';
 import type { CostLine, Progress, Report, Source, StopReason, TaskError, TaskOptions, TaskStatus, TaskSummary, TaskView, WrittenSentence } from '@research-service/shared';
 
+/** Our own bug (not a provider's failure): its name and redacted message. Never shown by the API. */
+export interface BugCause {
+  kind: 'bug';
+  name: string;
+  message: string;
+}
+
+/** Why a task failed as far as we know: a provider's failure, or our own bug. */
+export type InternalCause = StoredFailure | BugCause;
+
 export interface TaskDoc {
   id: string;
   clientId: string;
@@ -18,7 +28,7 @@ export interface TaskDoc {
   outcome?: StopReason;
   error?: TaskError;
   /** The cause behind `error`, for logs and evals; never returned by the API. */
-  internalError?: StoredFailure & { step?: string };
+  internalError?: InternalCause & { step?: string };
   createdAt: Timestamp;
   startedAt?: Timestamp;
   finishedAt?: Timestamp;
@@ -97,6 +107,7 @@ export function toView(task: TaskDoc, result: ResultDoc | undefined, nowMs: numb
       spentUsd: round(task.budget.spentUsd),
       possiblyChargedUsd: round(task.budget.possiblyChargedUsd),
       reservedUsd: round(task.budget.reservedUsd),
+      ...(task.budget.overChargeUsd ? { overChargeUsd: round(task.budget.overChargeUsd) } : {}),
       byKind: {
         valyuUsd: round(task.costByKind.valyuUsd),
         modelUsd: round(task.costByKind.modelUsd),

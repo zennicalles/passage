@@ -2,7 +2,9 @@
 import type { Firestore } from '@google-cloud/firestore';
 import { createAnthropicClient, createValyuClient } from '@research-service/providers';
 import { PIPELINE_LIMITS, runPipeline } from '@research-service/research';
+import { modelIdFromEnv } from './config.ts';
 import { oneOf, required } from './env.ts';
+import { stdoutLogger } from './log.ts';
 import type { Store, StoreConfig } from './store/store.ts';
 import type { WorkerDeps } from './worker/run-task.ts';
 
@@ -18,7 +20,7 @@ export function workerDepsFromEnv(db: Firestore, store: Store, storeConfig: Stor
     db,
     store,
     valyu: createValyuClient({ apiKey: required('VALYU_API_KEY') }),
-    model: createAnthropicClient({ apiKey: required('ANTHROPIC_API_KEY'), ...(process.env.MODEL_ID ? { model: process.env.MODEL_ID } : {}) }),
+    model: createAnthropicClient({ apiKey: required('ANTHROPIC_API_KEY'), model: modelIdFromEnv() }),
     runPipeline,
     limits: PIPELINE_LIMITS,
     config: {
@@ -28,5 +30,6 @@ export function workerDepsFromEnv(db: Firestore, store: Store, storeConfig: Stor
     },
     shutdown,
     startupMs,
+    log: stdoutLogger,
   };
 }

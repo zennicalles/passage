@@ -380,6 +380,36 @@ describe.skipIf(!emulator)('worker runTask', { timeout: 30_000 }, () => {
     expect(view.cost.reservedUsd).toBe(0);
   });
 
+  it('a bug of our own fails the task as internal, and stores and logs its cause with keys and bodies cut out', async () => {
+    const key = 'sk-ant-api03-FakeKeyForTheRedactionTest9';
+    const before = process.env.ANTHROPIC_API_KEY;
+    process.env.ANTHROPIC_API_KEY = key;
+    try {
+      const pipeline: RunPipeline = async () => {
+        throw new TypeError(`Cannot read properties of undefined (reading 'sources') with ${key} {"user":"my private question"}`);
+      };
+      const { store, deps, taskId } = await setup({ pipeline });
+      const logs: { message: string; fields: Record<string, unknown> }[] = [];
+      const logged = { ...deps, log: (_s: string, message: string, fields: Record<string, unknown> = {}) => void logs.push({ message, fields }) };
+      expect(await runTask(logged, taskId)).toEqual({ status: 200, outcome: 'internal' });
+      const stored = (await store.readTaskDoc(taskId))!.internalError;
+      expect(stored).toEqual({ kind: 'bug', name: 'TypeError', message: "Cannot read properties of undefined (reading 'sources') with [secret] [body removed]" });
+      const bug = logs.find((l) => l.message === 'run: bug')!;
+      expect(bug.fields).toMatchObject({ taskId, name: 'TypeError', message: (stored as { message: string }).message });
+      expect(String(bug.fields.stack)).toContain('run-task.test.ts');
+      const everything = JSON.stringify({ stored, logs });
+      expect(everything).not.toContain(key);
+      expect(everything).not.toContain('private question');
+      // The API never shows the cause.
+      const view = await store.getTask(taskId);
+      expect(view!.error!.message).toBe(FAILURE_MESSAGES.internal.message);
+      expect(JSON.stringify(view)).not.toContain('Cannot read');
+    } finally {
+      if (before === undefined) delete process.env.ANTHROPIC_API_KEY;
+      else process.env.ANTHROPIC_API_KEY = before;
+    }
+  });
+
   it('answers an unknown task with 200 so the queue drops it', async () => {
     const { deps } = await setup();
     expect(await runTask(deps, 'no-such-task')).toEqual({ status: 200, outcome: 'missing' });

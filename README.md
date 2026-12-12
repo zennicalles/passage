@@ -18,9 +18,45 @@ curl -sS -X POST "$API/tasks" -H "Authorization: Bearer $KEY" -H 'Content-Type: 
 curl -sS "$API/tasks/<task id from the first reply>" -H "Authorization: Bearer $KEY"
 ```
 
+## Architecture
+
+```
+browser ──HTTPS──▶ Vercel (Next.js) ──Bearer web key──▶ Cloud Run "api" (checks the key)
+                                                          │ writes the task (Firestore), enqueues
+                                                          ▼
+                                               Cloud Tasks queue "research"
+                                                          │ POST /run {taskId}, OIDC token
+                                                          ▼
+                              Cloud Run "worker" (internal ingress; only the queue's service account may call it)
+                                 │ Valyu Search (valyu-js)          │ Anthropic API (Claude Haiku 5.5)
+                                 ▼                                  ▼
+                           Firestore: task, step ledger (each step with its whole Valyu response), cost ledger
+```
+
+| The brief asks | Answer |
+|---|---|
+| How HTTP requests are served | Cloud Run service `api` (1 vCPU, 512 MiB, scales to zero). `POST /tasks` does one Firestore write and one Cloud Tasks call and returns 202; it never runs research |
+| How background work is queued | One Cloud Tasks queue. The message is named after the task, so a second enqueue is refused by Cloud Tasks itself. At most 4 tasks run at once; 10 attempts, 10–300 s backoff. The worker runs one task per instance |
+| Where task state is stored | Firestore (europe-west1): the task document, one record per step, the cost ledger. Nothing lives only in process memory between steps |
+| Where larger artifacts are stored | Also Firestore: each step record holds its whole Valyu response, capped under the 1 MiB document limit, and the report sits in the task document. One store, one place to read a task back from. Cloud Storage would be the next step if responses grew |
+| How secrets are stored and injected | Secret Manager. The Valyu and Anthropic keys are readable only by the worker's service account, the API's bearer keys only by the api's. Cloud Run injects them as environment variables, pinned to a version at deploy. Vercel holds only the web key, server-side; `check-bundle` searches the built site and, after each deploy, the live pages for it ([how](#the-web-app)) |
+| Which model provider | Claude Haiku 5.5 through Anthropic's API ([why](#model-choice-and-limits-per-task)) |
+| How Valyu Search is called | The official `valyu-js` SDK (2.13.1) behind one adapter, `packages/providers/src/valyu-client.ts` ([details](#how-valyu-is-called)) |
+| How it is deployed and updated | `infra/setup.sh` once (safe to rerun), then `infra/deploy.sh` per release: one image built in Cloud Build from the committed tree, the worker deployed first, then the api, then `infra/smoke.sh`. Rollback is one `gcloud run services update-traffic`. A deploy refuses a commit that has not passed `pnpm verify:clean` |
+
+The web app's /evals page reads data that the evaluation scripts (`evals/`) build from the committed runs.
+
+Five service accounts, one per role (api, worker, queue invoker, image builder, a read-only one for the
+evaluation scripts). A budget alert was set on the project before anything was deployed.
+
 ## What we measured
 
-**Finding the studies a question turns on.** Expected studies found, of 18, on 13 held-out questions
+Two terms used throughout. **Held-out questions:** 13 of the questions we wrote, kept out of all tuning until the
+pipeline was pinned; after their first scoring they informed three later fixes, so every later figure on them is
+labelled "a check after fixes", not a held-out result. **Named-study search:** the Task 3 improvement, which searches
+by name for the specific studies a question turns on ([how it works](#retrieval-strategy)).
+
+**Finding the studies a question turns on.** Expected studies found, of 18, on the held-out questions
 <!-- claim: heldout-retrieval -->:
 
 | One plain search | Pipeline without named-study search | Same number of extra ordinary searches | **Named-study search** | Agent loop, one search tool |
@@ -35,36 +71,30 @@ curl -sS "$API/tasks/<task id from the first reply>" -H "Authorization: Bearer $
 | Report sentences are supported by the passages they cite | **547 of 615** (89%) on the 13 held-out questions; 67 partly, 1 not <!-- claim: heldout-writer --> | blind model readers, one report a question ([more](docs/evaluation.md#the-reports-on-the-held-out-questions)) |
 | A worker killed mid-task recovers on the live service | **3 of 3** completed under a second lease, the cut call shown as possibly charged <!-- claim: deployed-crash --> | simulated by a flag ([more](docs/evaluation.md#the-deployed-run)) |
 | Injected faults end in their expected outcome | **24 of 24** <!-- claim: fault-rows --> | fakes and emulator, not live ([more](docs/evaluation.md#reliability-tests)) |
-| Cost per task is bounded and recorded | **19 of 20** completed on the live service; at most **$0.10** a task against a **$0.40** cap; every paid call has a receipt, matched to the cent <!-- claim: deployed-run, deployed-run-receipts --> | tuned questions, one run ([more](docs/evaluation.md#the-deployed-run)) |
+| Cost per task is bounded and recorded | **19 of 20** completed on the live service; at most **$0.10** a task against a **$0.40** cap; Valyu dollars match Valyu's per-call charge; model tokens match Anthropic's reported usage, priced at list <!-- claim: deployed-run, deployed-run-receipts --> | tuned questions, one run ([more](docs/evaluation.md#the-deployed-run)) |
 | The citation checker's own error rate | **196 of 197** planted faults caught, **0 of 100** false alarms <!-- claim: judge-planted-opus --> | planted single edits: a floor ([more](docs/evaluation.md#the-citation-checker)) |
 
-**Weaknesses we measured and did not fix** (details under [Known limitations](#known-limitations)):
-- The same question does not always find the same records: on the tuning questions a key study was kept in one
-  repeat and not another 10 times in 58 chances <!-- claim: tuning-variance -->.
-- The report's shape (headline, answer, key-studies table) costs about twice the writing time and money of the old
-  one for the same support: about $0.018 and 92 s a report against $0.009 and 41 s <!-- claim: writer-full-set -->.
-- In 6 of 35 key-studies rows on the held-out questions a result is cited to a review, editorial or news item, in
-  every case because the study's own text that reached the writer did not state the result. A check after fixes,
-  not a held-out result <!-- claim: heldout-w10 --> ([detail](docs/evaluation.md#checks-after-changes-these-results-suggested)).
-- Patents: some key patents are missed whatever the query.
+**Weaknesses we measured and did not fix**, each with its figure under [Known limitations](#known-limitations):
+the same question does not always find the same records; the report's shape costs about twice the writing of the old
+one; some results are cited to a review rather than the study's own paper; some key patents are missed whatever the
+query.
 
 ## Contents
 
 1. [Try it](#try-it)
-2. [Architecture](#architecture)
-3. [Retrieval strategy](#retrieval-strategy)
-4. [The report](#the-report)
-5. [Model choice and limits per task](#model-choice-and-limits-per-task)
-6. [Reliability](#reliability)
-7. [Cost and budget (COGS)](#cost-and-budget-cogs)
-8. [The web app](#the-web-app)
-9. [How we know it works](#how-we-know-it-works)
-10. [Task 3: scaling to 10x and 100x](#task-3-scaling-to-10x-and-100x)
-11. [Task 3: research orchestration](#task-3-research-orchestration)
-12. [Example output](#example-output)
-13. [Local setup, environment variables, tests and deploy](#local-setup-environment-variables-tests-and-deploy)
-14. [Where to start reading the code](#where-to-start-reading-the-code)
-15. [Known limitations](#known-limitations)
+2. [Retrieval strategy](#retrieval-strategy)
+3. [The report](#the-report)
+4. [Model choice and limits per task](#model-choice-and-limits-per-task)
+5. [Reliability](#reliability)
+6. [Cost and budget (COGS)](#cost-and-budget-cogs)
+7. [The web app](#the-web-app)
+8. [How we know it works](#how-we-know-it-works)
+9. [Task 3: scaling to 10x and 100x](#task-3-scaling-to-10x-and-100x)
+10. [Task 3: research orchestration](#task-3-research-orchestration)
+11. [Example output](#example-output)
+12. [Local setup, environment variables, tests and deploy](#local-setup-environment-variables-tests-and-deploy)
+13. [Where to start reading the code](#where-to-start-reading-the-code)
+14. [Known limitations](#known-limitations)
 
 Two longer files hold the detail: [docs/evaluation.md](docs/evaluation.md) (every measurement, with its limits) and
 [docs/experiments.md](docs/experiments.md) (every technique we tried, and what we would try next).
@@ -96,44 +126,13 @@ curl -sS "$API/health"                                                  # ?deep=
 | 400 `validation_failed`, `simulation_disabled` | bad body; a simulated failure asked for while the server does not allow it |
 | 401 `unauthorized` | missing or wrong key |
 | 409 `idempotency_conflict` | same Idempotency-Key, different question or options |
-| 429 `daily_cap_reached` / `too_many_running` | the day's budget is spent / 2 tasks already running for this client |
+| 429 `daily_cap_reached` / `too_many_running` | the day's budget is spent / 2 tasks already running for this client (a courtesy limit; the day budget is the guard) |
 | 503 `enqueue_failed` | saved but not queued: send the same request again |
 | 304 | `If-None-Match` equals the task's version: nothing changed |
 
 `GET /tasks/:id` says when to poll next (`pollAfterMs`: 2 s, 4 s after 20 s, 8 s after 3 min, 0 once final).
 `options.simulateFailure` (`provider_error`, `timeout`, `no_sources`, `worker_crash`) works only when the server
 sets `ALLOW_SIMULATED_FAILURES=true`; such tasks are marked simulated.
-
-## Architecture
-
-```
-browser ──HTTPS──▶ Vercel (Next.js) ──Bearer web key──▶ Cloud Run "api" (checks the key)
-                                                          │ writes the task (Firestore), enqueues
-                                                          ▼
-                                               Cloud Tasks queue "research"
-                                                          │ POST /run {taskId}, OIDC token
-                                                          ▼
-                              Cloud Run "worker" (internal ingress; only the queue's service account may call it)
-                                 │ Valyu Search (valyu-js)          │ Anthropic API (Claude Haiku 5.5)
-                                 ▼                                  ▼
-                           Firestore: task, step ledger (each step with its whole Valyu response), cost ledger
-```
-
-| The brief asks | Answer |
-|---|---|
-| How HTTP requests are served | Cloud Run service `api` (1 vCPU, 512 MiB, scales to zero). `POST /tasks` does one Firestore write and one Cloud Tasks call and returns 202; it never runs research |
-| How background work is queued | One Cloud Tasks queue. The message is named after the task, so a second enqueue is refused by Cloud Tasks itself. At most 4 tasks run at once; 10 attempts, 10–300 s backoff. The worker runs one task per instance |
-| Where task state is stored | Firestore (europe-west1): the task document, one record per step, the cost ledger. Nothing lives only in process memory between steps |
-| Where larger artifacts are stored | Also Firestore: each step record holds its whole Valyu response, capped under the 1 MiB document limit, and the report sits in the task document. One store, one place to read a task back from. Cloud Storage would be the next step if responses grew |
-| How secrets are stored and injected | Secret Manager. The Valyu and Anthropic keys are readable only by the worker's service account, the API's bearer keys only by the api's. Cloud Run injects them as environment variables, pinned to a version at deploy. Vercel holds only the web key, server-side; `check-bundle` searches every file the site serves for it |
-| Which model provider | Claude Haiku 5.5 through Anthropic's API ([why](#model-choice-and-limits-per-task)) |
-| How Valyu Search is called | The official `valyu-js` SDK (2.13.1) behind one adapter, `packages/providers/src/valyu-client.ts` ([details](#how-valyu-is-called)) |
-| How it is deployed and updated | `infra/setup.sh` once (safe to rerun), then `infra/deploy.sh` per release: one image built in Cloud Build from the committed tree, the worker deployed first, then the api, then `infra/smoke.sh`. Rollback is one `gcloud run services update-traffic`. A deploy refuses a commit that has not passed `pnpm verify:clean` |
-
-The web app's /evals page reads data that the evaluation scripts (`evals/`) build from the committed runs.
-
-Five service accounts, one per role (api, worker, queue invoker, image builder, a read-only one for the
-evaluation scripts). A budget alert was set on the project before anything was deployed.
 
 ## Retrieval strategy
 
@@ -172,9 +171,9 @@ showed what went missing without them ([the record](docs/experiments.md)).
    that only names the study is kept and may be cited, but is listed as a related source; a study with only such sources reads "main report
    not found".
 
-   **What it cost and gained.** On the held-out questions it found 17 of 18 expected studies against 12 without it,
-   at $0.058 and 47 s of retrieval a task against $0.027 and 16 s; the same number of ordinary extra searches found
-   15 <!-- claim: heldout-retrieval -->. Its weak point is the recalled title: when the model recalls it wrongly, the
+   **What it cost and gained.** What it found on the held-out questions is the first table under
+   [What we measured](#what-we-measured); it costs $0.058 and 47 s of retrieval a task against $0.027 and 16 s
+   without it <!-- claim: heldout-retrieval -->. Its weak point is the recalled title: when the model recalls it wrongly, the
    study is reported as not found ([Known limitations](#known-limitations)).
 5. **Selection by code.** A result naming none of the user's names is dropped, so a question about an invented drug
    ends with "nothing found", not a report about another drug. Copies of one record from different searches are
@@ -233,8 +232,8 @@ service builds the Anthropic client in one place (`apps/api/src/wiring.ts`); pla
 interface, so another provider is one adapter that brings its own prices and token bound (its schema checks may
 need adapting: the response schemas follow Anthropic's structured-output rules).
 
-Why Haiku: it is cheap enough to keep a task far under its cap; on the 13 held-out questions blind readers marked 89%
-of its cited sentences supported by their passages <!-- claim: heldout-writer -->; neither more thinking nor a larger
+Why Haiku: it is cheap enough to keep a task far under its cap; blind readers marked most of its cited sentences on the held-out questions supported by their passages
+([the figure](#what-we-measured)); neither more thinking nor a larger
 model did better beyond noise (below); and it supports the structured output the citation check needs. The key is in
 Secret Manager, injected into the worker as `ANTHROPIC_API_KEY`, never logged.
 
@@ -253,7 +252,7 @@ Secret Manager, injected into the worker as `ANTHROPIC_API_KEY`, never logged.
 | Paid calls | 30 |
 | Worker time | 8 minutes, summed across attempts |
 | Wall clock | 30 minutes from creation |
-| Running tasks per client / day budget | 2 / $5 |
+| Running tasks per client / day budget | 2 / $5. The per-client limit is a courtesy: in the web app a client is a browser cookie, so clearing it starts a new count. The day budget is the guard |
 
 ## Reliability
 
@@ -272,16 +271,17 @@ before the next step starts.
 
 | The brief asks | How | Shown by |
 |---|---|---|
-| Task status survives process restarts | lease, generation, ledger | `apps/api/src/worker/run-task.test.ts`; `worker_crash` on the live service, 3 of 3 <!-- claim: deployed-crash --> |
+| Task status survives process restarts | lease, generation, ledger | `apps/api/src/worker/run-task.test.ts`; `worker_crash` on the live service ([result](#what-we-measured)) |
 | Retried messages do not duplicate results | named queue message, lease, generation-checked final commit | `run-task.test.ts` (concurrent deliveries); duplicate enqueue refused live (`infra/live-checks.sh`) |
-| Timeouts and bounded retries | Valyu 30 s; model 60–350 s by output size; free retries (429, 529, refused connection) up to 3; retries of possibly charged calls up to 2 more, each under a fresh reservation | `valyu-client.test.ts`, `anthropic-client.test.ts`, `run-step.test.ts` |
+| Timeouts and bounded retries | Valyu 30 s; model 60–350 s by output size; free retries (on 429, 529 or a refused connection): up to 3 attempts, so 2 retries; retries of possibly charged calls up to 2 more, each under a fresh reservation | `valyu-client.test.ts`, `anthropic-client.test.ts`, `run-step.test.ts` |
 | Failed tasks end visibly failed | a closed list of stop reasons, each with one user message; the internal cause is stored, never shown | `run-task.test.ts`, `api-app.test.ts` |
 | Maximum runtime or step limit | both: 8 min worker time, 30 paid calls, 30 min wall clock | `run-task.test.ts`, `store.test.ts` |
 | Health endpoint | `GET /health`, never calls a paid service | `api-app.test.ts` |
 
 "Nothing found" is a result, not a failure: when every search ran and nothing names the subject, the task completes
-with a short report saying what was searched. If a search failed, the task fails, because the missing search might
-have held the evidence. All 24 fault rows (`evals/src/faults/`) first prove their fault fired <!-- claim: fault-rows -->.
+with a short report saying what was searched. If a search failed and nothing at all was held, the task fails,
+because the missing search might have held the evidence. If some sources were held, the task completes and the
+as-of line says how many searches failed. Every fault row (`evals/src/faults/`) first proves its fault fired.
 
 ## Cost and budget (COGS)
 
@@ -302,14 +302,16 @@ compute seconds × Cloud Run's per-second rate (an estimate). Every paid step ke
   $0.24. Valyu is most of the spend.
 - Mean $0.066 a completed task ($0.024 to $0.099); worker compute $0.0018 mean; 12 searches and about 4 model calls a
   task; 0 of 317 paid calls needed a retry <!-- claim: deployed-run-per-task -->.
-- The ledger matches the providers' receipts to the cent: 317 paid calls, each with a receipt
-  <!-- claim: deployed-run-receipts -->. Limit: receipts are what each provider returned per call, not an invoice;
+- 317 paid calls, each with the provider's own record of it <!-- claim: deployed-run-receipts -->. Valyu dollars
+  match Valyu's per-call charge (`total_deduction_dollars`); model tokens match Anthropic's reported usage, priced
+  at list by our code, so the model's dollars are our arithmetic, not Anthropic's. Limit: these are what each provider
+  returned per call, not an invoice;
   compute is our estimate from active seconds at the Cloud Run price, not a bill.
 
 | Service | Expected at take-home volume |
 |---|---|
 | Cloud Run worker | about $0.0018 a task, mean <!-- claim: deployed-run-per-task --> |
-| Cloud Run api | pennies; one warm instance only during the review days |
+| Cloud Run api | pennies at today's use. No warm instance is kept, so the first request after an idle spell waits for a cold start (about 3.7 s); one warm instance would cost $0.32 a day at list price |
 | Cloud Tasks, Firestore, Secret Manager | inside the free tiers |
 | Artifact Registry, Cloud Build | pennies |
 | Vercel Hobby | free (1M function calls a month) |
@@ -356,8 +358,10 @@ changed answers 304 with no body. Why not a stream: Vercel functions stop at 300
 dropped poll is simply the next poll.
 
 **Secrets stay on the server.** One file, `apps/web/lib/backend.ts`, reads the backend URL and key; it is marked
-`server-only`, so browser code that imports it fails the build. After every build, `pnpm --filter web check-bundle`
-searches every file the site serves for the key, the backend URL and the access code.
+`server-only`, so browser code that imports it fails the build. `check-bundle` runs twice. `verify:clean` builds the
+site with made-up secrets and searches every file the build can serve for them. After each production deploy,
+`infra/site-deploy.sh` searches the live pages and every script they load for the real backend key, access code and
+access cookie (read from Secret Manager, never printed), and fails if one is there.
 
 ## How we know it works
 
@@ -367,8 +371,7 @@ report used the study, not that it described it correctly; the readers cover tha
 
 The question set is 41 questions written by us, mostly biomedical: 28 for development and 13 held out until the
 pipeline was pinned <!-- claim: question-set -->. The readers are a model, shown each cited passage and the source's
-title, venue and year. After the first held-out scoring, the held-out tallies informed three later fixes, so every
-later figure on that set is labelled a check, not a held-out result. Every run's files are committed, and every
+title, venue and year. Every run's files are committed, and every
 number in this README is rebuilt from them by one command ([raw data](docs/evaluation.md#raw-data)). The full
 account, with each limit beside its number, is in [docs/evaluation.md](docs/evaluation.md); the same figures are on
 the site's [/evals page](https://passage-tau-nine.vercel.app/evals).
@@ -376,7 +379,7 @@ the site's [/evals page](https://passage-tau-nine.vercel.app/evals).
 **A reference point: Valyu DeepResearch** (`fast`), run on the same 13 held-out questions; it wrote no part of our
 reports. Its reports are stronger in shape: the title states the finding, most carry a table, results come with
 denominators, and every source has an excerpt <!-- claim: deepresearch-shape -->. Expected studies cited in the
-report, of 18: theirs 12 <!-- claim: deepresearch-heldout -->, ours 17 <!-- claim: heldout-studies-cited -->; one
+report, of 18: theirs 12 <!-- claim: deepresearch-heldout -->, ours the 17 above; one
 run each, our scorer ([per measure](docs/evaluation.md#a-reference-point-valyu-deepresearch)).
 
 ## Task 3: scaling to 10x and 100x
@@ -388,16 +391,19 @@ deployed-run-per-task -->. The rest is arithmetic <!-- claim: scaling-arithmetic
 | Busiest hour | 1x | 10x | 100x | Limit today |
 |---|---|---|---|---|
 | Tasks running at once | 0.4 | 4.2 | 42 | 4 (our queue), on purpose |
-| Vercel function calls a month | 0.08M | 0.8M | 8M | 1M on Hobby: near 12x |
+| Vercel function calls a month | 0.08M | 0.8M | 8M | 1M on Hobby: near 12x, counting the page and API requests a task makes¹ |
 | Tasks admitted at once by the day budget | 0.4 | 4.3 | 43 | 12, because admission reserves the full $0.40 |
 | Model tokens a minute | ~1% | ~10% | ~100% | Anthropic's limits on our key: 2M input, 400k output tokens a minute (read 12 Dec); 4 tasks at once used about 10% |
 | Valyu searches a day | 1,200 | 12,000 | 120,000 | the key's plan |
 | Writes a second to the one daily-budget document | 0.01 | 0.1 | 1.1 | contention near 1 a second |
 
+¹ If the access-code check, which runs before every request, is also billed as a function call, the limit comes
+near 6x. Vercel's documentation does not say, and we did not measure it.
+
 **What breaks first, in order:**
 1. **The $5 day cap**, already at 1x: a guard for a public demo. In a product it is a budget per customer.
 2. **Our queue's 4 at once, near 10x.** Tasks wait; they do not fail.
-3. **The browsers, near 12x.** Polling through Vercel passes Hobby's call allowance. A 304 on a running task still costs one Firestore
+3. **The browsers, near 12x¹.** Polling through Vercel passes Hobby's call allowance. A 304 on a running task still costs one Firestore
    read to compare versions. Fix: a few-second in-memory version cache per api instance, then server-sent events
    fed by a Firestore listener, and webhooks for API clients (Valyu's own
    [DeepResearch guide](https://docs.valyu.ai/guides/deepresearch): "Use webhooks in production to avoid polling
@@ -434,9 +440,9 @@ we do not hold. A name is accepted only if it appears in a passage we hold (or t
 follow-ups. The switch also hands the found studies, with their sources, to the writer, so each found study with a
 result gets a row in the key-studies table; with the switch off, the writer gets no names.
 
-**Before and after** (the 13 held-out questions, expected studies found of 18) <!-- claim: heldout-retrieval -->:
-switch off **12**; same number of extra ordinary searches **15**; switch on **17** (over 3 repeats). The control
-shows that much of the gain comes simply from searching more. With 18 studies, the intervals of "on" and the control
+**Before and after** across the held-out questions: the first table under [What we measured](#what-we-measured),
+where "Pipeline without named-study search" is the switch off and "Same number of extra ordinary searches" is the
+control. The control shows that much of the gain comes simply from searching more. With 18 studies, the intervals of "on" and the control
 overlap, so we cannot say how much more searching by name adds.
 
 **One question, before and after.** Chosen by a rule committed before any per-question result was looked at: the
@@ -508,7 +514,7 @@ Needs Node 24 and pnpm 11. The real backend also needs Java (for the Firestore e
 ```bash
 git clone <repo> && cd <repo> && pnpm install --frozen-lockfile
 
-# 1. No keys, no spend: the site on a fake backend with sample reports. Then open http://localhost:3000.
+# 1. No keys, no spend: the site on a fake backend, showing the live site's four example reports. Then open http://localhost:3000.
 pnpm --filter web preview                     # Ctrl+C stops both of its processes
 
 # 2. The real backend on this machine. Every task makes real, paid calls (at most $0.40 a task, $5 a day).
@@ -523,8 +529,15 @@ pnpm --filter web dev
 # 4. Checks.
 pnpm test                                     # unit and contract tests; no network, no keys
 pnpm test:store                               # store, worker and API tests on the Firestore emulator
-pnpm verify:clean                             # a fresh clone of HEAD: install, typecheck, lint, every test (about 3 min)
+pnpm verify:clean                             # a fresh clone of HEAD: install, typecheck, lint, every test, bundle check (see below)
 ```
+
+`pnpm verify:clean` clones the commit to a temporary folder and runs a frozen install, the typecheck of every
+package, lint, every test (the workspace's with the Firestore emulator, and the website's under its own config,
+counted apart), and the website's bundle check. It prints one PASS or FAIL line with each count. Both deploy scripts
+refuse a commit without a passing record. The browser tests (`pnpm --filter web e2e`; install Chromium once with
+`pnpm --filter web exec playwright install chromium`) are not part of it: they need two fixed ports, so they are run
+by hand.
 
 If port 3000 is busy: `PORT=3100 FAKE_PORT=8797 pnpm --filter web preview`, or `pnpm --filter web dev --port 3100`.
 Next.js runs one `next dev` per project folder, whatever the port. With no `.env`, `pnpm dev:backend` lists the

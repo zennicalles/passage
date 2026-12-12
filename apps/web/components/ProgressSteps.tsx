@@ -35,7 +35,7 @@ export function ProgressSteps({ task }: { task: TaskView }) {
         <p data-wait-note className="text-xs text-muted">A report usually takes 1 to 3 minutes. You can leave this page: the task keeps running and stays under Your tasks on the home page.</p>
       )}
       {task.status === 'running' && task.progress.stage === 'writing' && (
-        // Measured by the writer on its runs: the first call takes about 55 to 95 s, up to about 3 min with a re-ask.
+        // Measured on the development runs: the first writing call takes about 55 to 95 s, up to about 3 min with a re-ask.
         <p data-writing-note className="text-xs text-faint">This is the longest step: usually 1 to 2 minutes, sometimes 3.</p>
       )}
     </section>

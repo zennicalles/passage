@@ -66,6 +66,8 @@ export const Cost = z.object({
   possiblyChargedUsd: Usd,
   /** Set aside for calls in flight right now. */
   reservedUsd: Usd,
+  /** Set when a call cost more than it reserved: the total above the reservations. Already inside spentUsd. The task stopped optional spending at that point. */
+  overChargeUsd: Usd.optional(),
   /** computeUsd is an estimate: worker seconds times Cloud Run's published per-second rate. */
   byKind: z.object({ valyuUsd: Usd, modelUsd: Usd, computeUsd: Usd }),
   /** Set once the task is final. */

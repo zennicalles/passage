@@ -85,7 +85,7 @@ function PassageLink({ id, onPassage }: { id: string; onPassage: (id: string) =>
   return <button type="button" onClick={() => onPassage(id)} className="font-mono text-ink underline decoration-rule-strong underline-offset-2 hover:decoration-current">{id}</button>;
 }
 
-/** Why a number was flagged, in the writer's words: it belongs to a trial name no cited text gives,
+/** Why a number was flagged, in plain words: it belongs to a trial name no cited text gives,
  *  or it sits in another passage of the same source, or it is simply not in the passage cited. Never "in no cited
  *  source": the bare number can appear elsewhere in a cited source beside a different word. */
 export function NumberFlagNote({ flag, onPassage }: { flag: NumberNotFound; onPassage: (id: string) => void }) {

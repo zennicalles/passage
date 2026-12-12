@@ -1,7 +1,7 @@
 // The step ledger in memory: for tests, the evals and runRetrieval in packages/research. Same rules as the Firestore one,
 // because both call the pure functions in budget.ts. It does not survive a restart; that is the Firestore one's job.
 import type { RunStep } from '@research-service/shared';
-import { release, reserve, settle, wrapUpReached, type BudgetState } from './budget.ts';
+import { overChargeOf, release, reserve, settle, wrapUpReached, type BudgetState } from './budget.ts';
 import type { Faults } from './faults.ts';
 import { metered, type LedgerStep, type StepLedger } from './ledger.ts';
 import type { Clock } from './pacer.ts';
@@ -68,10 +68,11 @@ export function createMemoryLedger(config: MemoryLedgerConfig): MemoryLedger {
     },
     finish: async (key, _owner, value, costUsd, meter) => {
       const s = step(key);
+      const over = overChargeOf(s.reservedUsd, costUsd);
       budget = settle(budget, s.reservedUsd, costUsd);
       if (s.kind === 'valyu') costByKind.valyuUsd += costUsd;
       if (s.kind === 'model') costByKind.modelUsd += costUsd;
-      Object.assign(s, { status: 'done', reservedUsd: 0, value, costUsd, ...metered(s, meter) });
+      Object.assign(s, { status: 'done', reservedUsd: 0, value, costUsd, ...(over > 0 ? { overChargeUsd: over } : {}), ...metered(s, meter) });
     },
     attemptFailed: async (key, _owner, possiblyCharged, meter) => {
       const s = step(key);
@@ -83,6 +84,8 @@ export function createMemoryLedger(config: MemoryLedgerConfig): MemoryLedger {
       const s = step(key);
       // A failed call with a known charge is settled at that cost, like a finished one.
       if (failure.costUsd !== undefined) {
+        const over = overChargeOf(s.reservedUsd, failure.costUsd);
+        if (over > 0) s.overChargeUsd = over;
         budget = settle(budget, s.reservedUsd, failure.costUsd);
         if (s.kind === 'valyu') costByKind.valyuUsd += failure.costUsd;
         if (s.kind === 'model') costByKind.modelUsd += failure.costUsd;

@@ -5,7 +5,9 @@
   "scripts": {
     "questions:validate": "node src/questions/validate.ts",
     "questions:check-ids": "node src/questions/check-ids.ts",
-    "questions:split": "node src/questions/split.ts"
+    "questions:split": "node src/questions/split.ts",
+    "rescore": "node --conditions=source src/run/rescore.ts",
+    "claims": "node --conditions=source src/claims.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.20.0",

@@ -5,7 +5,7 @@ import { PROMPT_HASHES } from './prompts.ts';
 import { research, runPipeline, type PipelineArms, type ResearchOptions, type RetrievalOutput } from './pipeline.ts';
 import { loopResearch, runnerResearch, type ConverseClient, type Harness } from './harness.ts';
 
-// The loop arms (E10) for the evals' runs: they import only this entry.
+// The agent-loop arms, for evaluation runs: they import only this entry.
 export { LOOP_PROMPT_HASH, createConverseClient, type ConverseClient, type Harness } from './harness.ts';
 
 export interface RetrievalConfig {
@@ -30,12 +30,12 @@ export interface RetrievalConfig {
   replayAllFrom?: MemoryLedger;
   /** Receives progress.totalSteps (tests). */
   onTotalSteps?: (total: number) => void;
-  /** E3, E12: arms inside the fixed pipeline. */
+  /** Experiment arms inside the fixed pipeline: who picks the families, and named-study search. */
   research?: ResearchOptions;
-  /** E10: who decides the searches. Default 'fixed', the product. The loop arms need `converse`. */
+  /** Who decides the searches. Default 'fixed', the product. The loop arms need `converse`. */
   harness?: Harness;
   converse?: ConverseClient;
-  /** E11: the model that writes, in place of `model`. */
+  /** The model that writes, in place of `model`. */
   writer?: ModelClient;
 }
 
@@ -120,7 +120,7 @@ export async function runRetrieval(question: string, options: TaskOptions, confi
   };
 }
 
-/** The whole pipeline in memory (the evals' end-to-end runs and this package's tests). */
+/** The whole pipeline in memory (evals/ end-to-end runs and this package's tests). */
 export async function runPipelineInMemory(question: string, options: TaskOptions, config: RetrievalConfig) {
   const { ctx, ledger, stages } = context(question, options, config, 'eval-pipeline');
   // The loop arms' record (turns, searches, why it stopped) is kept, so full runs can save it too.

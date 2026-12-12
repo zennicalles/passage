@@ -1,6 +1,7 @@
 /* eslint-disable no-console -- a command-line script: its printed lines are study names, source kinds and titles */
-// E22's free replay (contract item 25): for every named study in the saved tuning runs and the published examples,
-// its own sources under the rule before E21 and E22 against the rule now (`ownSources`), and its related sources.
+// The free replay of `experiments/INDEX.md`, "a named study's own report against a source that only names it": for
+// every named study in the saved tuning runs and the published examples, its own sources under the rule before the
+// title clean-up and the own-report rule against the rule now (`ownSources`), and its related sources.
 // Lists every changed match, each way, and every study whose found / not found changes.
 // Run from packages/research:  node --conditions=source experiments/runs/e22/clauses.ts
 import { commitGuard } from '../../../../../scripts/commit-guard.mjs';
@@ -22,7 +23,7 @@ const files = [
   ...globSync('../agents/handoff/examples/q*.json', { cwd: root }).filter((f) => !f.includes('steps')),
 ];
 
-// The rule before E21 and E22 (title words without markup clean-up; any source its own search returned whose title
+// The rule before the title clean-up and the own-report rule (title words without markup clean-up; any source its own search returned whose title
 // names the study), kept here to compare against.
 const oldWords = (t: string) => new Set(t.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 3));
 const oldClose = (a: string, e: string) => {

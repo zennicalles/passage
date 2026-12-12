@@ -3,8 +3,8 @@
 import { Hono } from 'hono';
 import { RunRequest, type ErrorBody } from '@research-service/shared';
 import { addHealth } from '../health.ts';
-import { errorName, type Logger } from '../log.ts';
-import { takeTxStats } from '../store/tx.ts';
+import { describeBug, type Logger } from '../log.ts';
+import { takeTxStats, watchTxStats } from '../store/tx.ts';
 import type { RunAnswer } from '../worker/run-task.ts';
 
 export function createWorkerApp(run: (taskId: string) => Promise<RunAnswer>, log: Logger): Hono {
@@ -21,12 +21,14 @@ export function createWorkerApp(run: (taskId: string) => Promise<RunAnswer>, log
     const { taskId } = parsed.data;
     const attempt = c.req.header('X-CloudTasks-TaskRetryCount');
     const started = Date.now();
+    watchTxStats(taskId);
     let answer: RunAnswer;
     try {
       answer = await run(taskId);
     } catch (error) {
       // A crash the handler did not turn into a final state: leave the task to the lease and the queue's retry.
-      log('ERROR', 'run: crashed', { taskId, error: errorName(error), attempt });
+      const tx = takeTxStats(taskId);
+      log('ERROR', 'run: crashed', { taskId, attempt, txCount: tx?.transactions, ...describeBug(error) });
       const body: ErrorBody = { error: { code: 'internal', message: 'The attempt crashed; the queue will retry.' } };
       return c.json(body, 500);
     }

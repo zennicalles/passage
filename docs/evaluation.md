@@ -151,11 +151,15 @@ outage; three checks over three versions of the service.
 
 ## Raw data
 
-Every run's files are in `evals/runs/`, with passages clipped. From `evals/`, with Node 24 and no build step:
+`evals/runs/` keeps every file a claim is rebuilt from or a claim's run points to, with passages clipped. Files that
+nothing reads were taken out: each blind reader's and judge's own batch records and raw agreement for sets whose
+settled labels are kept, early superseded rounds, and the spend logs, whose totals are kept in
+`evals/claims/spend-snapshot.json`. Full Valyu responses and model replies quote publishers' text and stay local.
+From `app/`, with Node 24 and no build step (the scripts run the TypeScript sources directly):
 
 ```bash
-node src/run/rescore.ts runs/heldout-1 --check   # rebuilds the held-out retrieval scores from the saved responses, no network, $0
-node src/claims.ts build                         # rebuilds claims/numbers.json, every number in the README, from the run files
+pnpm --filter evals rescore runs/heldout-1 --check   # rebuilds the held-out retrieval scores from the saved responses, no network, $0
+pnpm --filter evals claims build                     # rebuilds claims/numbers.json, every number in the README, from the run files
 ```
 
 The first exits 1 if a fresh rescore differs from the saved scores. The second rebuilds the file every number here is

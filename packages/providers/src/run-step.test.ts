@@ -196,4 +196,36 @@ describe('stopReasonOf and startCheck', () => {
     expect(startCheck({ capUsd: 0.4, plannerWorstUsd: 0.02, writerReserveUsd: 0.1, computeReserveUsd: 0.0126 })).toBe(true);
     expect(startCheck({ capUsd: 0.1, plannerWorstUsd: 0.02, writerReserveUsd: 0.1, computeReserveUsd: 0.0126 })).toBe(false);
   });
+
+describe('a call that costs more than it reserved', () => {
+  it('is counted in full, marked on its step and in the budget, and stops optional spending', async () => {
+    const { runStep, ledger, wrapUpReached } = createInMemoryRunStep({ capUsd: 1 });
+    await runStep({ key: 'search-a', kind: 'valyu', worstCaseUsd: 0.05, run: async () => ({ value: 'ok', costUsd: 0.02 }) });
+    expect(ledger.state().overChargeUsd).toBeUndefined();
+    expect(wrapUpReached()).toBe(false);
+
+    await runStep({ key: 'search-b', kind: 'valyu', worstCaseUsd: 0.05, run: async () => ({ value: 'ok', costUsd: 0.08 }) });
+    expect(ledger.state()).toMatchObject({ spentUsd: 0.1 });
+    expect(ledger.state().overChargeUsd).toBeCloseTo(0.03, 12);
+    expect((await ledger.read('search-b'))?.overChargeUsd).toBeCloseTo(0.03, 12);
+    expect((await ledger.read('search-a'))?.overChargeUsd).toBeUndefined();
+    expect(wrapUpReached()).toBe(true);
+
+    // Far below 80% of research's share, an optional step is still refused; a required one still runs.
+    const optional = await runStep({ key: 'search-c', kind: 'valyu', worstCaseUsd: 0.01, optional: true, run: async () => ({ value: 'ok', costUsd: 0.01 }) });
+    expect(optional).toMatchObject({ status: 'skipped', reason: 'wrap_up' });
+    const required = await runStep({ key: 'search-d', kind: 'valyu', worstCaseUsd: 0.01, run: async () => ({ value: 'ok', costUsd: 0.01 }) });
+    expect(required).toMatchObject({ status: 'done' });
+  });
+
+  it('counts a billed failure above its reservation the same way', async () => {
+    const { runStep, ledger } = createInMemoryRunStep({ capUsd: 1 });
+    await expect(
+      runStep({ key: 'write', kind: 'model', worstCaseUsd: 0.01, run: async () => { throw new ProviderFailure('model', 'truncated', false, 1, 200, 'max_tokens', 0.015); } }),
+    ).rejects.toThrow();
+    expect(ledger.state().overChargeUsd).toBeCloseTo(0.005, 12);
+    expect((await ledger.read('write'))?.overChargeUsd).toBeCloseTo(0.005, 12);
+  });
+});
+
 });

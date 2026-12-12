@@ -145,14 +145,17 @@ export function createValyuClient(config: ValyuClientConfig): ValyuClient {
     // A second timer in case a slow body outlives axios's own timeout. An abort leaves the request running; the
     // engine then counts it as possibly charged.
     let timer: NodeJS.Timeout | undefined;
+    // The listener goes when the attempt ends, so the task's signal does not collect one per search.
+    const done = new AbortController();
     const guard = new Promise<never>((_, reject) => {
       timer = setTimeout(() => reject(new ProviderFailure('valyu', 'timeout', true, 1)), timeoutMs + 2_000);
-      signal.addEventListener('abort', () => reject(signal.reason), { once: true });
+      signal.addEventListener('abort', () => reject(signal.reason), { once: true, signal: done.signal });
     });
     try {
       return await Promise.race([call, guard]);
     } finally {
       clearTimeout(timer);
+      done.abort();
     }
   }
 

@@ -5,7 +5,7 @@ import type { AddressInfo } from 'node:net';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { ProviderFailure, type ModelRequest } from '@research-service/shared';
 import { meterScope } from './metering.ts';
-import { anthropicSchemaProblems, createAnthropicClient, haikuCostUsd, haikuInputTokensBound, haikuWorstCaseUsd, HAIKU_CHARS_PER_TOKEN } from './anthropic-client.ts';
+import { ANTHROPIC_MODEL, anthropicSchemaProblems, createAnthropicClient, haikuCostUsd, haikuInputTokensBound, haikuWorstCaseUsd, HAIKU_CHARS_PER_TOKEN, MODEL_PRICING, modelPricing, modelWorstCaseUsd } from './anthropic-client.ts';
 import type { Clock } from './pacer.ts';
 
 type Reply = { status: number; body: unknown; headers?: Record<string, string> } | 'hang' | 'reset';
@@ -210,6 +210,15 @@ describe('Haiku 5.5 prices', () => {
   it('covers the input a real structured-output call used (270 tokens for 144 characters and a small schema)', () => {
     const schema = { type: 'object', properties: { subQuestions: { type: 'array', items: { type: 'string' } } }, required: ['subQuestions'], additionalProperties: false };
     expect(haikuInputTokensBound({ system: 'x'.repeat(52), prompt: 'y'.repeat(92), maxOutputTokens: 1000, responseSchema: schema })).toBeGreaterThanOrEqual(270);
+  });
+
+  it('refuses a model with no prices or token bound, instead of pricing it as Haiku', () => {
+    expect(() => createAnthropicClient({ apiKey: 'test', model: 'claude-opus-5-5' })).toThrow(/No prices or token bound for model "claude-opus-5-5"/);
+    expect(() => modelPricing('toString')).toThrow(/No prices/);
+    const haiku = createAnthropicClient({ apiKey: 'test', model: ANTHROPIC_MODEL });
+    const request = { system: 's'.repeat(500), prompt: 'p'.repeat(5000), maxOutputTokens: 2000 };
+    expect(haiku.worstCaseUsd(request)).toBe(modelWorstCaseUsd(MODEL_PRICING[ANTHROPIC_MODEL]!, request));
+    expect(haiku.worstCaseUsd(request)).toBe(haikuWorstCaseUsd(request));
   });
 
   it('charges a prompt over 100,000 tokens the higher price on all of it', () => {
