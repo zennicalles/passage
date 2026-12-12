@@ -1,0 +1,237 @@
+import { FAMILY_RANK, type Passage, type Source } from '@research-service/shared';
+import { keysFromUrl, parseResult, titleKey, cleanDoi, type ParsedRecord } from './parse.ts';
+import { normalise, splitPassages } from './text.ts';
+import type { SearchResults, ValyuResult } from './valyu-result.ts';
+
+/** Passages kept per source. Bounds the writer's input (about 70 to 90 passages a task in the research round). */
+export const MAX_PASSAGES_PER_SOURCE = 8;
+/** Two passages whose first characters match after normalising are the same text from two copies. */
+const SAME_PASSAGE_PREFIX = 200;
+
+/**
+ * A name the user wrote (a drug, gene or trial), with the planner's synonyms. A result that mentions none of
+ * the entities is dropped. Class terms ("SGLT2 inhibitors") must never be passed here.
+ */
+export interface Entity {
+  name: string;
+  synonyms?: string[];
+}
+
+export interface Dropped {
+  searchId: string;
+  valyuId: string;
+  source: string;
+  title: string;
+  reason: 'unknown_source' | 'no_named_entity';
+}
+
+export interface SelectOptions {
+  /** Sources from an earlier round. Their ids, passages and cards never change; new passages are appended. */
+  prior?: Source[];
+  entities?: Entity[];
+  maxPassagesPerSource?: number;
+}
+
+export interface SelectOutput {
+  /** Every source, prior ones first, in id order. */
+  sources: Source[];
+  /** Every passage of every source, in id order. */
+  passages: Passage[];
+  /** Ids of the sources this call created. */
+  newSourceIds: string[];
+  dropped: Dropped[];
+  /** For each entity: whether any kept result mentions it. If none does, the report must say so. */
+  entities: { name: string; mentioned: boolean }[];
+}
+
+const num = (id: string) => Number(id.slice(1));
+const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+function mentions(text: string, term: string): boolean {
+  return new RegExp(`(?<![\\p{L}\\p{N}])${escape(term.trim())}(?![\\p{L}\\p{N}])`, 'iu').test(text);
+}
+
+/** Keys of a stored source, rebuilt from its links, DOI and card, so a later round can merge into it. */
+export function keysOfSource(s: Source): string[] {
+  const keys: string[] = [];
+  const c = s.card;
+  if (c.kind === 'trial') keys.push(`nct:${c.nctId.toUpperCase()}`);
+  if (c.kind === 'patent') {
+    const n = c.patentNumber.replace(/\s+/g, '').toUpperCase();
+    keys.push(`patent:${(/^[A-Z]{2}/.test(n) ? n : `${c.country ?? 'US'}${n}`).replace(/([A-Z]{2}\d+)[A-Z]\d?$/, '$1')}`);
+  }
+  if (c.kind === 'paper' || c.kind === 'preprint') {
+    if (c.pmid) keys.push(`pmid:${c.pmid}`);
+    if (c.pmcid) keys.push(`pmc:${c.pmcid.replace(/^PMC/i, '')}`);
+  }
+  const doi = cleanDoi(s.doi);
+  if (doi) keys.push(`doi:${doi.toLowerCase()}`);
+  for (const l of s.links) keys.push(...keysFromUrl(l.url));
+  if (s.family === 'papers' || s.family === 'preprints' || s.family === 'web') {
+    const t = titleKey(s.title);
+    if (t) keys.push(t);
+  }
+  return [...new Set(keys)];
+}
+
+class UnionFind {
+  private parent: number[] = [];
+  add(): number {
+    this.parent.push(this.parent.length);
+    return this.parent.length - 1;
+  }
+  find(i: number): number {
+    while (this.parent[i] !== i) i = this.parent[i] = this.parent[this.parent[i]!]!;
+    return i;
+  }
+  union(a: number, b: number): void {
+    const ra = this.find(a);
+    const rb = this.find(b);
+    // The lower index stays root, so a group's root is its first-seen member.
+    if (ra !== rb) this.parent[Math.max(ra, rb)] = Math.min(ra, rb);
+  }
+}
+
+interface Item {
+  searchId: string;
+  rec: ParsedRecord;
+  seq: number;
+}
+
+/**
+ * Select: parse every result, drop unknown datasets and results that name none of the user's entities, merge
+ * records of one study, and number sources S1… and passages P1… once. Deterministic: the same input in the same
+ * order gives the same ids, so a replayed step never renumbers.
+ */
+export function selectSources(searches: SearchResults[], options: SelectOptions = {}): SelectOutput {
+  const prior = options.prior ?? [];
+  const maxPassages = options.maxPassagesPerSource ?? MAX_PASSAGES_PER_SOURCE;
+  const entities = options.entities?.filter((e) => e.name.trim()) ?? [];
+  const dropped: Dropped[] = [];
+  const mentioned = new Set<string>();
+
+  const items: Item[] = [];
+  for (const s of searches) {
+    for (const r of s.results) {
+      const rec = parseResult(r);
+      if (!rec) {
+        dropped.push(drop(s.searchId, r, 'unknown_source'));
+        continue;
+      }
+      if (entities.length) {
+        const haystack = `${rec.title}\n${rec.text}`;
+        const hits = entities.filter((e) => [e.name, ...(e.synonyms ?? [])].some((t) => t.trim() && mentions(haystack, t)));
+        if (!hits.length) {
+          dropped.push(drop(s.searchId, r, 'no_named_entity'));
+          continue;
+        }
+        hits.forEach((e) => mentioned.add(e.name));
+      }
+      items.push({ searchId: s.searchId, rec, seq: items.length });
+    }
+  }
+
+  // Group: prior sources take nodes 0..p-1, so they are always the root of any group they are in.
+  const uf = new UnionFind();
+  const owner = new Map<string, number>();
+  const link = (node: number, keys: string[]) => {
+    for (const k of keys) {
+      const o = owner.get(k);
+      if (o === undefined) {
+        owner.set(k, node);
+        continue;
+      }
+      const ra = uf.find(node);
+      const rb = uf.find(o);
+      // Two prior sources are never merged: their ids and passages are fixed.
+      if (ra !== rb && !(ra < prior.length && rb < prior.length)) uf.union(ra, rb);
+    }
+  };
+  prior.forEach((s) => link(uf.add(), keysOfSource(s)));
+  items.forEach((it) => link(uf.add(), it.rec.keys));
+
+  const groups = new Map<number, Item[]>();
+  items.forEach((it, i) => {
+    const root = uf.find(prior.length + i);
+    groups.set(root, [...(groups.get(root) ?? []), it]);
+  });
+
+  let nextS = Math.max(0, ...prior.map((s) => num(s.id))) + 1;
+  let nextP = Math.max(0, ...prior.flatMap((s) => s.passages.map((p) => num(p.id)))) + 1;
+  const sources = prior.map((s) => structuredClone(s));
+  const newSourceIds: string[] = [];
+
+  for (const [root, members] of [...groups].sort(([a], [b]) => a - b)) {
+    const ranked = [...members].sort(
+      (a, b) => FAMILY_RANK.indexOf(a.rec.family) - FAMILY_RANK.indexOf(b.rec.family) || a.seq - b.seq,
+    );
+    let src: Source;
+    if (root < prior.length) {
+      src = sources[root]!;
+    } else {
+      const top = ranked[0]!;
+      src = newSource(`S${nextS++}`, top.rec);
+      sources.push(src);
+      newSourceIds.push(src.id);
+    }
+    const seen = new Set(src.passages.map((p) => normalise(p.text).slice(0, SAME_PASSAGE_PREFIX)));
+    for (const it of ranked) {
+      if (!src.links.some((l) => l.url === it.rec.url)) src.links.push({ url: it.rec.url, source: it.rec.dataset });
+      if (!src.foundBy.includes(it.searchId)) src.foundBy.push(it.searchId);
+      for (const text of splitPassages(it.rec.text)) {
+        if (src.passages.length >= maxPassages) break;
+        const sig = normalise(text).slice(0, SAME_PASSAGE_PREFIX);
+        if (seen.has(sig)) continue;
+        seen.add(sig);
+        src.passages.push({ id: `P${nextP++}`, sourceId: src.id, order: src.passages.length, text });
+      }
+    }
+  }
+
+  return {
+    sources,
+    passages: sources.flatMap((s) => s.passages).sort((a, b) => num(a.id) - num(b.id)),
+    newSourceIds,
+    dropped,
+    entities: entities.map((e) => ({ name: e.name, mentioned: mentioned.has(e.name) })),
+  };
+}
+
+function newSource(id: string, rec: ParsedRecord): Source {
+  const r = rec.raw;
+  const s: Source = {
+    id,
+    url: rec.url,
+    title: rec.title,
+    links: [],
+    source: rec.dataset,
+    family: rec.family,
+    valyuId: rec.valyuId,
+    metadata: typeof r.metadata === 'object' && r.metadata !== null && !Array.isArray(r.metadata) ? { ...r.metadata } : {},
+    card: rec.card,
+    passages: [],
+    foundBy: [],
+  };
+  const opt = {
+    sourceType: typeof r.source_type === 'string' && r.source_type ? r.source_type : undefined,
+    publicationDate: typeof r.publication_date === 'string' && r.publication_date ? r.publication_date : undefined,
+    authors: Array.isArray(r.authors) && r.authors.length ? r.authors.filter((a): a is string => typeof a === 'string') : undefined,
+    doi: cleanDoi(r.doi),
+    citation: typeof r.citation === 'string' && r.citation ? r.citation : undefined,
+    citationCount: Number.isInteger(r.citation_count) && r.citation_count! >= 0 ? r.citation_count : undefined,
+    abstract: typeof r.abstract === 'string' && r.abstract ? r.abstract : undefined,
+    relevanceScore: typeof r.relevance_score === 'number' ? r.relevance_score : undefined,
+  };
+  for (const [k, v] of Object.entries(opt)) if (v !== undefined) (s as unknown as Record<string, unknown>)[k] = v;
+  return s;
+}
+
+function drop(searchId: string, r: ValyuResult, reason: Dropped['reason']): Dropped {
+  return {
+    searchId,
+    valyuId: typeof r.id === 'string' ? r.id : '',
+    source: typeof r.source === 'string' ? r.source : '',
+    title: typeof r.title === 'string' ? r.title : '',
+    reason,
+  };
+}

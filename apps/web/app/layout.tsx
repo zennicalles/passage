@@ -1,0 +1,28 @@
+import type { Metadata } from 'next';
+import { IBM_Plex_Mono, IBM_Plex_Sans, Source_Serif_4 } from 'next/font/google';
+import Link from 'next/link';
+import { PRODUCT_NAME, PRODUCT_TAGLINE } from '@/lib/product';
+import './globals.css';
+
+// Downloaded at build time and served from our own domain: the browser never calls Google.
+const serif = Source_Serif_4({ subsets: ['latin'], variable: '--font-source-serif', display: 'swap' });
+const sans = IBM_Plex_Sans({ subsets: ['latin'], variable: '--font-plex-sans', display: 'swap' });
+const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-plex-mono', display: 'swap' });
+
+export const metadata: Metadata = { title: PRODUCT_NAME, description: PRODUCT_TAGLINE };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
+      <body className="min-h-screen">
+        <header className="border-b border-rule">
+          <nav className="mx-auto flex max-w-6xl items-baseline gap-6 px-5 py-3 text-sm">
+            <Link href="/" className="font-serif text-lg font-semibold text-ink">{PRODUCT_NAME}</Link>
+            <span className="hidden text-muted sm:inline">{PRODUCT_TAGLINE}</span>
+          </nav>
+        </header>
+        <main className="mx-auto max-w-6xl px-5 py-8">{children}</main>
+      </body>
+    </html>
+  );
+}

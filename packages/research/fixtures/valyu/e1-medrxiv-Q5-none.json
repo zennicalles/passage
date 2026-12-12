@@ -1,0 +1,13 @@
+{
+ "success": true,
+ "error": "No similar sources found",
+ "tx_id": "tx_c59278cb-2cd4-407e-817b-1ab5c9bbf166",
+ "query": "retatrutide phase 3 trial results",
+ "results": [],
+ "results_by_source": {
+  "web": 0,
+  "proprietary": 0
+ },
+ "total_deduction_dollars": 0,
+ "total_characters": 0
+}

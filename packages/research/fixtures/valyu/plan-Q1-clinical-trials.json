@@ -1,0 +1,74 @@
+{
+ "success": true,
+ "error": "",
+ "tx_id": "tx_e9722ddc-d090-49c3-beec-f37295499364",
+ "query": "semaglutide cardiovascular outcomes obesity",
+ "results": [
+  {
+   "id": "NCT03574597",
+   "title": "SELECT - Semaglutide Effects on Cardiovascular Outcomes in People With Overweight or Obesity",
+   "url": "https://clinicaltrials.gov/study/NCT03574597",
+   "content": "{\"nct_id\":\"NCT03574597\",\"brief_title\":\"Semaglutide Effects on Heart Disease and Stroke in Patients With Overweight or Obesity\",\"official_title\":\"SELECT - Semaglutide Effects on Cardiovascular Outcomes in People With Overweight or Obesity\",\"acronym\":\"SELECT\",\"overall_status\":\"COMPLETED\",\"start_date\":\"2018-10-24\",\"start_date_type\":\"ACTUAL\",\"completion_date\":\"2023-06-21\",\"completion_date_type\":\"ACTUAL\",\"study_completion_date\":\"2023-06-29\",\"study_completion_date_type\":\"ACTUAL\",\"study_first_posted\":\"2018-07-02\",\"last_update_posted\":\"2024-08-30\",\"results_first_posted\":\"2024-08-30\",\"study_type\":\"INTERVENTIONAL\",\"phases\":\"PHASE3\",\"allocation\":\"RANDOMIZED\",\"intervention_model\":\"PARALLEL\",\"masking\":\"QUADRUPLE\",\"primary_purpose\":\"TREATMENT\",\"enrollment_count\":17604,\"enrollment_type\":\"ACTUAL\",\"brief_summary\":\"The researchers are doing the study to see if semaglutide may reduce the risk of having cardiovascular events in patients with overweight or obesity and with prior cardiovascular disease. The participant will either get semaglutide (active medicine) or placebo (\\\"dummy\\\" medicine). Which treatment the participants get is decided by chance. The participant's chance of getting semaglutide or placebo is the same. The participant will get the study medicine in a pen. The participants will need to use the pen to inject the study medicine in a skinfold once a week. The study will last for about 2.5 to 5 years. Participants will have up to 25 clinic visits with the study doctor.\",\"conditions\":\"Overweight, Obesity\",\"eligibility_criteria\":\"Inclusion Criteria:\\n\\n* Informed consent obtained before any trial-related activities. Trial-related activities are any procedures that are carried out as part of the trial, including activities to determine suitability for the trial\\n* Male or female, age greater than or equal to 45 years at the time of signing informed consent\\n* Body mass index (BMI) greater than or equal to 27 kg/m\\\\^2\\n* Have established cardiovascular (CV) disease as evidenced by at least one of the following: prior myocardial infarction; prior stroke (ischemic or haemorrhagic stroke); or symptomatic peripheral arterial disease (PAD), as evidenced by intermittent claudication with ankle-brachial index (ABI) less than 0.85 (at rest), or peripheral arterial revascularization procedure, or amputation due to atherosclerotic disease\\n\\nExclusion Criteria:\\n\\nCardiovascular-related:\\n\\n* Any of the following: myocardial infarction, stroke, hospitalisation for unstable angina pectoris or transient ischaemic attack within the past 60 days prior to the day of screening\\n* Planned coronary, carotid or peripheral artery revascularisation known on the day of screening\\n* Presently classified as being in New York Heart Association (NYHA) Class IV heart failure\\n\\nGlycaemia-related:\\n\\n* HbA1c greater than or equal to 48 mmol/mol (6.5 %) as measured by the central laboratory at screening\\n* History of type 1 or type 2 diabetes (history of gestational diabetes is allowed)\\n* Treatment with glucose-lowering agents within 90 days before screening\\n* Treatment with any glucagon-like-peptide-1 receptor agonist (GLP-1 RA) within 90 days before screening\\n\\nGeneral safety:\\n\\n* History or presence of chronic pancreatitis\\n* Presence of acute pancreatitis within the past 180 days prior to the day of screening\\n* Personal or first degree relative(s) history of multiple endocrine neoplasia type 2 or medullary thyroid carcinoma\\n* End stage renal disease or chronic or intermittent haemodialysis or peritoneal dialysis\\n* Presence or history of malignant neoplasms within the past 5 years prior to the day of screening. Basal and squamous cell skin cancer and any carcinoma in-situ are allowed\\n* Severe psychiatric disorder which in the investigator's opinion could compromise compliance with the protocol\\n* Known or suspected hypersensitivity to trial products or related products\\n* Previous participation in this trial. Participation is defined as randomisati…\"}",
+   "source": "valyu/valyu-clinical-trials",
+   "price": 0.005,
+   "length": 3999,
+   "data_type": "structured",
+   "publication_date": "2018-07-02",
+   "metadata": {
+    "index_version": "20261211T150606Z",
+    "index_decided": true,
+    "match_type": "exact",
+    "match_score": 0.97,
+    "data_processed_at": "2026-12-11T15:30:23Z",
+    "modification_note": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "relevance_score": 0.97
+  },
+  {
+   "id": "NCT06874751",
+   "title": "Semaglutide Effects on Cardiovascular Outcomes in People With Overweight or Obesity in the Real World",
+   "url": "https://clinicaltrials.gov/study/NCT06874751",
+   "content": "{\"nct_id\":\"NCT06874751\",\"brief_title\":\"Semaglutide Effects on Cardiovascular Outcomes in People With Overweight or Obesity in the Real World\",\"official_title\":\"Semaglutide Effects on Cardiovascular Outcomes in People With Overweight or Obesity in the Real World\",\"acronym\":\"SCORE\",\"overall_status\":\"COMPLETED\",\"start_date\":\"2024-12-06\",\"start_date_type\":\"ACTUAL\",\"completion_date\":\"2025-03-28\",\"completion_date_type\":\"ACTUAL\",\"study_completion_date\":\"2025-03-28\",\"study_completion_date_type\":\"ACTUAL\",\"study_first_posted\":\"2025-03-13\",\"last_update_posted\":\"2025-05-21\",\"study_type\":\"OBSERVATIONAL\",\"enrollment_count\":45456,\"enrollment_type\":\"ACTUAL\",\"brief_summary\":\"This is a retrospective database study which includes administrative medical and pharmacy claims linked with clinical and laboratory measurements for patients in the US, to evaluate the effectiveness of once-weekly semaglutide 2.4 mg in reducing the risk of CV and other obesity-related clinical outcomes.\",\"conditions\":\"Overweight, Obesity, Atherosclerotic Cardiovascular Disease (ASCVD)\",\"eligibility_criteria\":\"Inclusion Criteria:\\n\\n1. Participants with overweight or obesity defined as at least one overweight/obesity indication of a specified body mass index (BMI) above or equal to (≥) 27.0 kilogram per meter square (kg/m\\\\^2) and undefined obesity/overweight indications, defined by diagnoses and laboratory values\\n2. Participants with established ASCVD defined as a diagnosis of MI, diagnosis of ischemic stroke, and/or evidence of peripheral arterial disease\\n3. Participants who are above or equal to (≥) 45 years old by the end of data availability\\n4. Participants who initiated semaglutide 2.4 mg on or after the eligibility date and June4, 2021 (semaglutide 2.4 mg users) or participants with no evidence of semaglutide 2.4 mg usage (non-users) during January 1, 2016 to December 31, 2023\\n5. Participant with continuous insurance enrolment eligibility above or equal to (≥)12 months prior to the index date\\n6. Participants with re-confirmed overweight/obesity indication during the baseline period\\n\\nExclusion criteria:\\n\\n1. Participants with a diagnosis of chronic or acute pancreatitis\\n2. Participants with a diagnosis of multiple endocrine neoplasia type 2 or medullary thyroid carcinoma\\n3. Participants with end-stage kidney disease (ESKD) including chronic or intermittent hemodialysis or peritoneal dialysis, kidney transplant, and/or record of estimate glomerular filtration rate less than (\\\\<) 15 milliliter per minute per 1.73\\\\*meter square (mL/min/1.73m\\\\^2)\\n4. Pregnancy in female participants\\n5. Participants with evidence of diabetes including more or equal to (≥)2 diagnoses of type 1 diabetes or more or equal to ( ≥) 2 diagnoses of type 2 diabetes on distinct dates, use of a glucose-lowering agent, and/or glycated hemoglobin (HbA1c) laboratory result above or equal to 6.5 percent (%)\\n6. Use of a glucagon-like peptide-1 (GLP-1) or GLP-1/gastric inhibitory polypeptide (GIP) receptor ago-nist approved for weight management (excluding semaglutide 2.4 mg)\\n7. Participants with evidence of bariatric surgery\",\"gender\":\"ALL\",\"min_age\":\"45 Years\",\"interventions\":[{\"type\":\"OTHER\",\"name\":\"No treatment given\",\"description\":\"No treatment given\",\"arm_group_labels\":\"Cohort: Semaglutide Users\"},{\"type\":\"OTHER\",\"name\":\"No treatment given\",\"description\":\"No treatment given\",\"arm_group_labels\":\"Cohort: Semaglutide Non-users\"}]}",
+   "source": "valyu/valyu-clinical-trials",
+   "price": 0.005,
+   "length": 3433,
+   "data_type": "structured",
+   "publication_date": "2025-03-13",
+   "metadata": {
+    "index_version": "20261211T150606Z",
+    "index_decided": true,
+    "match_type": "exact",
+    "match_score": 0.96,
+    "data_processed_at": "2026-12-11T15:30:23Z",
+    "modification_note": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "relevance_score": 0.97
+  },
+  {
+   "id": "NCT07141914",
+   "title": "A Master Protocol for Semaglutide Effects on Cardiovascular and Obesity-related Outcomes in People With Overweight or Obesity in the Real World",
+   "url": "https://clinicaltrials.gov/study/NCT07141914",
+   "content": "{\"nct_id\":\"NCT07141914\",\"brief_title\":\"A Master Protocol for Semaglutide Effects on Cardiovascular and Obesity-related Outcomes in People With Overweight or Obesity in the Real World\",\"official_title\":\"A Master Protocol for Semaglutide Effects on Cardiovascular and Obesity-related Outcomes in People With Overweight or Obesity in the Real World\",\"overall_status\":\"COMPLETED\",\"start_date\":\"2025-08-29\",\"start_date_type\":\"ACTUAL\",\"completion_date\":\"2025-12-19\",\"completion_date_type\":\"ACTUAL\",\"study_completion_date\":\"2025-12-19\",\"study_completion_date_type\":\"ACTUAL\",\"study_first_posted\":\"2025-08-26\",\"last_update_posted\":\"2026-01-23\",\"study_type\":\"OBSERVATIONAL\",\"enrollment_count\":285327,\"enrollment_type\":\"ACTUAL\",\"brief_summary\":\"This study aims to evaluate the association of once-weekly semaglutide with the risk of cardiovascular (CV) and other obesity-related clinical outcomes in three study populations (Heart failure (HF), clinical Atherosclerotic Cardiovascular Disease (ASCVD), primary prevention).\\n\\nThis is a retrospective cohort study which includes administrative medical and pharmacy claims linked with clinical and laboratory measurements for participants in the US during January 1, 2016 - December 31, 2024.\",\"conditions\":\"Overweight, Obesity, Heart Failure (HF), Atherosclerotic Cardiovascular Disease (ASCVD), Primary Prevention\",\"eligibility_criteria\":\"Inclusion Criteria:\\n\\n1. Participants with overweight or obesity defined as at least one overweight/obesity indication of a specified body mass index (BMI) more than or equal to (≥) 27.0 kilogram per meter square (kg/m2) and undefined obesity indications, defined by diagnoses and laboratory values, during January 1, 2016 to December 31, 2024\\n2. Participants with a record indicating the study population of interest during January 1, 2016 to December 31, 2024\\n\\n1\\\\. HF: Diagnosis of HF 2. Clinical ASCVD: Diagnosis or procedure codes indicating:Coronary artery disease (CAD) including acute coronary syndrome (ACS; i.e., myocardial infarction \\\\[MI\\\\] or unstable angina), stable angina, coronary or other arterial revascularization or intervention, ischemic stroke, transient ischemic attack (TIA), carotid or other arterial stenosis, peripheral arterial disease (PAD) including aortic aneurysm 3. Primary Prevention: Patients at risk for developing ASCVD defined as the presence of more than or equal to (≥) 3 of the following risk factors\\n\\n1. Smoking history\\n2. Dyslipidaemia\\n3. Hypertension\\n4. Prediabetes\\n5. Chronic kidney disease (CKD) or evidence of kidney function decline/kidney damage\\n6. High-sensitivity C-reactive protein (hs-CRP) more than or equal to (≥) 2 milligram per litre (mg/L)\\n\\n3\\\\. Participants who are more than or equal to (≥) 45 years old by December 31, 2024\\n\\n4\\\\. Participants will be divided into the following groups: those who initiate semaglutide on or after the eligibility date and June 4, 2021 (semaglutide users; date of initiation termed the index date) or participants with no evidence of semaglutide usage during January 1, 2016 to December 31, 2024 (non-users; a randomly selected date with ≥ 1 pharmacy claim on or after the eligibility date and June 4, 2021 will be termed the index date)\\n\\n5\\\\. Participant with continuous insurance enrolment eligibility more than or equal to (≥) 12 months prior to the index date (the baseline period)\\n\\n6\\\\. Participants with re-confirmed overweight/obesity indication during the baseline period\\n\\nExclusion Criteria:\\n\\n1\\\\. Population specific exclusion criteria:\\n\\n1. HF and Clinical ASCVD Populations: Diagnosis of end-stage HF\\n2. Primary Prevention Population: Diagnosis of HF or haemorrhagic stroke, or evidence of clinical ASCVD\\n\\n2\\\\. Participants with a diagnosis of chronic or acute pancreatitis\\n\\n3\\\\. Participants with a diagnosis of multiple endocrine neoplasia type 2 or medullary thyroid carcinoma\\n\\n4\\\\. Participants with end-stage kidney disease (ESKD) including chronic or intermittent haemodialysi…\"}",
+   "source": "valyu/valyu-clinical-trials",
+   "price": 0.005,
+   "length": 4000,
+   "data_type": "structured",
+   "publication_date": "2025-08-26",
+   "metadata": {
+    "index_version": "20261211T150606Z",
+    "index_decided": true,
+    "match_type": "exact",
+    "match_score": 0.96,
+    "data_processed_at": "2026-12-11T15:30:23Z",
+    "modification_note": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "relevance_score": 0.97
+  }
+ ],
+ "results_by_source": {
+  "web": 0,
+  "proprietary": 3
+ },
+ "total_deduction_dollars": 0.015,
+ "total_characters": 11432
+}

@@ -1,0 +1,757 @@
+{
+ "checkedAt": "2026-12-12T00:35:33.486Z",
+ "method": "see header of src/questions/check-ids.ts",
+ "checks": [
+  {
+   "question": "q01",
+   "study": "Clarity AD",
+   "kind": "nct",
+   "id": "NCT03887455",
+   "ok": true,
+   "title": "Clarity AD | A Study to Confirm Safety and Efficacy of Lecanemab in Participants With Early Alzheimer's Disease"
+  },
+  {
+   "question": "q01",
+   "study": "Clarity AD",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa2212948",
+   "ok": true,
+   "title": "Lecanemab in Early Alzheimer’s Disease (New England Journal of Medicine, 2023)",
+   "pmid": "36449413"
+  },
+  {
+   "question": "q02",
+   "study": "TRAILBLAZER-ALZ 2",
+   "kind": "nct",
+   "id": "NCT04437511",
+   "ok": true,
+   "title": "A Study of Donanemab (LY3002813) in Participants With Early Alzheimer's Disease (TRAILBLAZER-ALZ 2)"
+  },
+  {
+   "question": "q02",
+   "study": "TRAILBLAZER-ALZ 2",
+   "kind": "doi",
+   "id": "10.1001/jama.2023.13239",
+   "ok": true,
+   "title": "Donanemab in Early Symptomatic Alzheimer Disease (JAMA, 2023)",
+   "pmid": "37459141"
+  },
+  {
+   "question": "q03",
+   "study": "SURMOUNT-1",
+   "kind": "nct",
+   "id": "NCT04184622",
+   "ok": true,
+   "title": "SURMOUNT-1 | A Study of Tirzepatide (LY3298176) in Participants With Obesity or Overweight"
+  },
+  {
+   "question": "q03",
+   "study": "SURMOUNT-1",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa2206038",
+   "ok": true,
+   "title": "Tirzepatide Once Weekly for the Treatment of Obesity (New England Journal of Medicine, 2022)",
+   "pmid": "35658024"
+  },
+  {
+   "question": "q04",
+   "study": "FIDELIO-DKD",
+   "kind": "nct",
+   "id": "NCT02540993",
+   "ok": true,
+   "title": "FIDELIO-DKD | Efficacy and Safety of Finerenone in Subjects With Type 2 Diabetes Mellitus and Diabetic Kidney Disease"
+  },
+  {
+   "question": "q04",
+   "study": "FIDELIO-DKD",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa2025845",
+   "ok": true,
+   "title": "Effect of Finerenone on Chronic Kidney Disease Outcomes in Type 2 Diabetes (New England Journal of Medicine, 2020)",
+   "pmid": "33264825"
+  },
+  {
+   "question": "q04",
+   "study": "FIGARO-DKD",
+   "kind": "nct",
+   "id": "NCT02545049",
+   "ok": true,
+   "title": "FIGARO-DKD | Efficacy and Safety of Finerenone in Subjects With Type 2 Diabetes Mellitus and the Clinical Diagnosis of Diabetic Kidney Disease"
+  },
+  {
+   "question": "q04",
+   "study": "FIGARO-DKD",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa2110956",
+   "ok": true,
+   "title": "Cardiovascular Events with Finerenone in Kidney Disease and Type 2 Diabetes (New England Journal of Medicine, 2021)",
+   "pmid": "34449181"
+  },
+  {
+   "question": "q05",
+   "study": "CLEAR Outcomes",
+   "kind": "nct",
+   "id": "NCT02993406",
+   "ok": true,
+   "title": "CLEAR Outcomes | Evaluation of Major Cardiovascular Events in Participants With, or at High Risk for, Cardiovascular Disease Who Are Statin Intolerant Treated With Bempedoic Acid (ETC-1002) or Placebo"
+  },
+  {
+   "question": "q05",
+   "study": "CLEAR Outcomes",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa2215024",
+   "ok": true,
+   "title": "Bempedoic Acid and Cardiovascular Outcomes in Statin-Intolerant Patients (New England Journal of Medicine, 2023)",
+   "pmid": "36876740"
+  },
+  {
+   "question": "q06",
+   "study": "ATTR-ACT",
+   "kind": "nct",
+   "id": "NCT01994889",
+   "ok": true,
+   "title": "ATTR-ACT | Safety and Efficacy of Tafamidis in Patients With Transthyretin Cardiomyopathy"
+  },
+  {
+   "question": "q06",
+   "study": "ATTR-ACT",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa1805689",
+   "ok": true,
+   "title": "Tafamidis Treatment for Patients with Transthyretin Amyloid Cardiomyopathy (New England Journal of Medicine, 2018)",
+   "pmid": "30145929"
+  },
+  {
+   "question": "q07",
+   "study": "KarMMa",
+   "kind": "nct",
+   "id": "NCT03361748",
+   "ok": true,
+   "title": "KarMMa | Efficacy and Safety Study of bb2121 in Subjects With Relapsed and Refractory Multiple Myeloma"
+  },
+  {
+   "question": "q07",
+   "study": "KarMMa",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa2024850",
+   "ok": true,
+   "title": "Idecabtagene Vicleucel in Relapsed and Refractory Multiple Myeloma (New England Journal of Medicine, 2021)",
+   "pmid": "33626253"
+  },
+  {
+   "question": "q07",
+   "study": "CARTITUDE-1",
+   "kind": "nct",
+   "id": "NCT03548207",
+   "ok": true,
+   "title": "CARTITUDE-1 | A Study of JNJ-68284528, a Chimeric Antigen Receptor T Cell (CAR-T) Therapy Directed Against B-Cell Maturation Antigen (BCMA) in Participants With Relapsed or Refractory Multiple Myeloma"
+  },
+  {
+   "question": "q07",
+   "study": "CARTITUDE-1",
+   "kind": "doi",
+   "id": "10.1016/S0140-6736(21)00933-8",
+   "ok": true,
+   "title": "Ciltacabtagene autoleucel, a B-cell maturation antigen-directed chimeric antigen receptor T-cell therapy in patients with relapsed or refractory multiple myeloma (CARTITUDE-1): a phase 1b/2 open-label study (The Lancet, 2021)",
+   "pmid": "34175021"
+  },
+  {
+   "question": "q08",
+   "study": "KEYNOTE-024",
+   "kind": "nct",
+   "id": "NCT02142738",
+   "ok": true,
+   "title": "Study of Pembrolizumab (MK-3475) Compared to Platinum-Based Chemotherapies in Participants With Metastatic Non-Small Cell Lung Cancer (MK-3475-024/KEYNOTE-024)"
+  },
+  {
+   "question": "q08",
+   "study": "KEYNOTE-024",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa1606774",
+   "ok": true,
+   "title": "Pembrolizumab versus Chemotherapy for PD-L1–Positive Non–Small-Cell Lung Cancer (New England Journal of Medicine, 2016)",
+   "pmid": "27718847"
+  },
+  {
+   "question": "q09",
+   "study": "FLAURA",
+   "kind": "nct",
+   "id": "NCT02296125",
+   "ok": true,
+   "title": "FLAURA | AZD9291 Versus Gefitinib or Erlotinib in Patients With Locally Advanced or Metastatic Non-small Cell Lung Cancer"
+  },
+  {
+   "question": "q09",
+   "study": "FLAURA",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa1713137",
+   "ok": true,
+   "title": "Osimertinib in Untreated\n                    <i>EGFR</i>\n                    -Mutated Advanced Non–Small-Cell Lung Cancer (New England Journal of Medicine, 2018)",
+   "pmid": "29151359"
+  },
+  {
+   "question": "q09",
+   "study": "ADAURA",
+   "kind": "nct",
+   "id": "NCT02511106",
+   "ok": true,
+   "title": "ADAURA | AZD9291 Versus Placebo in Patients With Stage IB-IIIA Non-small Cell Lung Carcinoma, Following Complete Tumour Resection With or Without Adjuvant Chemotherapy."
+  },
+  {
+   "question": "q09",
+   "study": "ADAURA",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa2027071",
+   "ok": true,
+   "title": "Osimertinib in Resected\n                    <i>EGFR</i>\n                    -Mutated Non–Small-Cell Lung Cancer (New England Journal of Medicine, 2020)",
+   "pmid": "32955177"
+  },
+  {
+   "question": "q10",
+   "study": "SOLO-1",
+   "kind": "nct",
+   "id": "NCT01844986",
+   "ok": true,
+   "title": "SOLO-1 | Olaparib Maintenance Monotherapy in Patients With BRCA Mutated Ovarian Cancer Following First Line Platinum Based Chemotherapy."
+  },
+  {
+   "question": "q10",
+   "study": "SOLO-1",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa1810858",
+   "ok": true,
+   "title": "Maintenance Olaparib in Patients with Newly Diagnosed Advanced Ovarian Cancer (New England Journal of Medicine, 2018)",
+   "pmid": "30345884"
+  },
+  {
+   "question": "q11",
+   "study": "DESTINY-Breast04",
+   "kind": "nct",
+   "id": "NCT03734029",
+   "ok": true,
+   "title": "Trastuzumab Deruxtecan (DS-8201a) Versus Investigator's Choice for HER2-low Breast Cancer That Has Spread or Cannot be Surgically Removed [DESTINY-Breast04]"
+  },
+  {
+   "question": "q11",
+   "study": "DESTINY-Breast04",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa2203690",
+   "ok": true,
+   "title": "Trastuzumab Deruxtecan in Previously Treated HER2-Low Advanced Breast Cancer (New England Journal of Medicine, 2022)",
+   "pmid": "35665782"
+  },
+  {
+   "question": "q12",
+   "study": "CodeBreaK 100",
+   "kind": "nct",
+   "id": "NCT03600883",
+   "ok": true,
+   "title": "A Phase 1/2, Study Evaluating the Safety, Tolerability, PK, and Efficacy of Sotorasib (AMG 510) in Subjects With Solid Tumors With a Specific KRAS Mutation (CodeBreaK 100)"
+  },
+  {
+   "question": "q12",
+   "study": "CodeBreaK 100",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa2103695",
+   "ok": true,
+   "title": "Sotorasib for Lung Cancers with\n                    <i>KRAS</i>\n                    p.G12C Mutation (New England Journal of Medicine, 2021)",
+   "pmid": "34096690"
+  },
+  {
+   "question": "q13",
+   "study": "EPIC-HR",
+   "kind": "nct",
+   "id": "NCT04960202",
+   "ok": true,
+   "title": "EPIC-HR: Study of Oral PF-07321332/Ritonavir Compared With Placebo in Nonhospitalized High Risk Adults With COVID-19"
+  },
+  {
+   "question": "q13",
+   "study": "EPIC-HR",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa2118542",
+   "ok": true,
+   "title": "Oral Nirmatrelvir for High-Risk, Nonhospitalized Adults with Covid-19 (New England Journal of Medicine, 2022)",
+   "pmid": "35172054"
+  },
+  {
+   "question": "q14",
+   "study": "RECOVERY, dexamethasone arm",
+   "kind": "nct",
+   "id": "NCT04381936",
+   "ok": true,
+   "title": "RECOVERY | Randomised Evaluation of COVID-19 Therapy"
+  },
+  {
+   "question": "q14",
+   "study": "RECOVERY, dexamethasone arm",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa2021436",
+   "ok": true,
+   "title": "Dexamethasone in Hospitalized Patients with Covid-19 (New England Journal of Medicine, 2021)",
+   "pmid": "32678530"
+  },
+  {
+   "question": "q15",
+   "study": "RENOIR",
+   "kind": "nct",
+   "id": "NCT05035212",
+   "ok": true,
+   "title": "RENOIR | Study to Evaluate the Efficacy, Immunogenicity, and Safety of RSVpreF in Adults."
+  },
+  {
+   "question": "q15",
+   "study": "RENOIR",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa2213836",
+   "ok": true,
+   "title": "Efficacy and Safety of a Bivalent RSV Prefusion F Vaccine in Older Adults (New England Journal of Medicine, 2023)",
+   "pmid": "37018468"
+  },
+  {
+   "question": "q16",
+   "study": "MELODY",
+   "kind": "nct",
+   "id": "NCT03979313",
+   "ok": true,
+   "title": "MELODY | A Study to Evaluate the Safety and Efficacy of MEDI8897 for the Prevention of Medically Attended Lower Respiratory Tract Infection Due to Respiratory Syncytial Virus in Healthy Late Preterm and Term Infants (MELODY)"
+  },
+  {
+   "question": "q16",
+   "study": "MELODY",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa2110275",
+   "ok": true,
+   "title": "Nirsevimab for Prevention of RSV in Healthy Late-Preterm and Term Infants (New England Journal of Medicine, 2022)",
+   "pmid": "35235726"
+  },
+  {
+   "question": "q17",
+   "study": "R21/Matrix-M phase 3",
+   "kind": "nct",
+   "id": "NCT04704830",
+   "ok": true,
+   "title": "R21/Matrix-M in African Children Against Clinical Malaria"
+  },
+  {
+   "question": "q17",
+   "study": "R21/Matrix-M phase 3",
+   "kind": "doi",
+   "id": "10.1016/S0140-6736(23)02511-4",
+   "ok": true,
+   "title": "Safety and efficacy of malaria vaccine candidate R21/Matrix-M in African children: a multicentre, double-blind, randomised, phase 3 trial (The Lancet, 2024)",
+   "pmid": "38310910"
+  },
+  {
+   "question": "q18",
+   "study": "COMP360 phase 2b (Goodwin 2022)",
+   "kind": "nct",
+   "id": "NCT03775200",
+   "ok": true,
+   "title": "P-TRD | The Safety and Efficacy of Psilocybin in Participants With Treatment Resistant Depression"
+  },
+  {
+   "question": "q18",
+   "study": "COMP360 phase 2b (Goodwin 2022)",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa2206443",
+   "ok": true,
+   "title": "Single-Dose Psilocybin for a Treatment-Resistant Episode of Major Depression (New England Journal of Medicine, 2022)",
+   "pmid": "36322843"
+  },
+  {
+   "question": "q19",
+   "study": "ARISTOTLE",
+   "kind": "nct",
+   "id": "NCT00412984",
+   "ok": true,
+   "title": "ARISTOTLE | Apixaban for the Prevention of Stroke in Subjects With Atrial Fibrillation"
+  },
+  {
+   "question": "q19",
+   "study": "ARISTOTLE",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa1107039",
+   "ok": true,
+   "title": "Apixaban versus Warfarin in Patients with Atrial Fibrillation (New England Journal of Medicine, 2011)",
+   "pmid": "21870978"
+  },
+  {
+   "question": "q20",
+   "study": "TN-10 (Herold 2019)",
+   "kind": "nct",
+   "id": "NCT01030861",
+   "ok": true,
+   "title": "Teplizumab for Prevention of Type 1 Diabetes In Relatives \"At-Risk\""
+  },
+  {
+   "question": "q20",
+   "study": "TN-10 (Herold 2019)",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa1902226",
+   "ok": true,
+   "title": "An Anti-CD3 Antibody, Teplizumab, in Relatives at Risk for Type 1 Diabetes (New England Journal of Medicine, 2019)",
+   "pmid": "31180194"
+  },
+  {
+   "question": "q21",
+   "study": "MAESTRO-NASH",
+   "kind": "nct",
+   "id": "NCT03900429",
+   "ok": true,
+   "title": "MAESTRO-NASH | A Phase 3 Study to Evaluate the Efficacy and Safety of MGL-3196 (Resmetirom) in Patients With NASH and Fibrosis"
+  },
+  {
+   "question": "q21",
+   "study": "MAESTRO-NASH",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa2309000",
+   "ok": true,
+   "title": "A Phase 3, Randomized, Controlled Trial of Resmetirom in NASH with Liver Fibrosis (New England Journal of Medicine, 2024)",
+   "pmid": "38324483"
+  },
+  {
+   "question": "q22",
+   "study": "Swedish national cohort (Lei 2020)",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa1917338",
+   "ok": true,
+   "title": "HPV Vaccination and the Risk of Invasive Cervical Cancer (New England Journal of Medicine, 2020)",
+   "pmid": "32997908"
+  },
+  {
+   "question": "q23",
+   "study": "STAMPEDE 5-year",
+   "kind": "nct",
+   "id": "NCT00432809",
+   "ok": true,
+   "title": "Advanced Medical Therapy Versus Advanced Medical Therapy Plus Bariatric Surgery for the Resolution of Type 2 Diabetes"
+  },
+  {
+   "question": "q23",
+   "study": "STAMPEDE 5-year",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa1600869",
+   "ok": true,
+   "title": "Bariatric Surgery versus Intensive Medical Therapy for Diabetes — 5-Year Outcomes (New England Journal of Medicine, 2017)",
+   "pmid": "28199805"
+  },
+  {
+   "question": "q24",
+   "study": "MAPP1",
+   "kind": "nct",
+   "id": "NCT03537014",
+   "ok": true,
+   "title": "A Multi-Site Phase 3 Study of MDMA-Assisted Psychotherapy for PTSD (MAPP1)"
+  },
+  {
+   "question": "q24",
+   "study": "MAPP1",
+   "kind": "doi",
+   "id": "10.1038/s41591-021-01336-3",
+   "ok": true,
+   "title": "MDMA-assisted therapy for severe PTSD: a randomized, double-blind, placebo-controlled phase 3 study (Nature Medicine, 2021)",
+   "pmid": "33972795"
+  },
+  {
+   "question": "q25",
+   "study": "evoke",
+   "kind": "nct",
+   "id": "NCT04777396",
+   "ok": true,
+   "title": "EVOKE | A Research Study Investigating Semaglutide in People With Early Alzheimer's Disease (EVOKE)"
+  },
+  {
+   "question": "q25",
+   "study": "evoke+",
+   "kind": "nct",
+   "id": "NCT04777409",
+   "ok": true,
+   "title": "EVOKE Plus | A Research Study Investigating Semaglutide in People With Early Alzheimer's Disease (EVOKE Plus)"
+  },
+  {
+   "question": "q26",
+   "study": "SURMOUNT-OSA",
+   "kind": "nct",
+   "id": "NCT05412004",
+   "ok": true,
+   "title": "SURMOUNT-OSA | Obstructive Sleep Apnea Master Protocol GPIF: A Study of Tirzepatide (LY3298176) in Participants With Obstructive Sleep Apnea"
+  },
+  {
+   "question": "q26",
+   "study": "SURMOUNT-OSA",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa2404881",
+   "ok": true,
+   "title": "Tirzepatide for the Treatment of Obstructive Sleep Apnea and Obesity (New England Journal of Medicine, 2024)",
+   "pmid": "38912654"
+  },
+  {
+   "question": "q27",
+   "study": "CLIMB SCD-121",
+   "kind": "nct",
+   "id": "NCT03745287",
+   "ok": true,
+   "title": "A Safety and Efficacy Study Evaluating CTX001 in Subjects With Severe Sickle Cell Disease"
+  },
+  {
+   "question": "q27",
+   "study": "CLIMB SCD-121",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa2309676",
+   "ok": true,
+   "title": "Exagamglogene Autotemcel for Severe Sickle Cell Disease (New England Journal of Medicine, 2024)",
+   "pmid": "38661449"
+  },
+  {
+   "question": "q28",
+   "study": "CLEAR SYNERGY (OASIS 9)",
+   "kind": "nct",
+   "id": "NCT03048825",
+   "ok": true,
+   "title": "CLEAR SYNERGY | Colchicine and Spironolactone in Patients with MI / SYNERGY Stent Registry"
+  },
+  {
+   "question": "q28",
+   "study": "CLEAR SYNERGY (OASIS 9)",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa2405922",
+   "ok": true,
+   "title": "Colchicine in Acute Myocardial Infarction (New England Journal of Medicine, 2025)",
+   "pmid": "39555823"
+  },
+  {
+   "question": "q29",
+   "study": "COLCOT",
+   "kind": "nct",
+   "id": "NCT02551094",
+   "ok": true,
+   "title": "COLCOT | Colchicine Cardiovascular Outcomes Trial (COLCOT)"
+  },
+  {
+   "question": "q29",
+   "study": "COLCOT",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa1912388",
+   "ok": true,
+   "title": "Efficacy and Safety of Low-Dose Colchicine after Myocardial Infarction (New England Journal of Medicine, 2019)",
+   "pmid": "31733140"
+  },
+  {
+   "question": "q29",
+   "study": "LoDoCo2",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa2021372",
+   "ok": true,
+   "title": "Colchicine in Patients with Chronic Coronary Disease (New England Journal of Medicine, 2020)",
+   "pmid": "32865380"
+  },
+  {
+   "question": "q29",
+   "study": "CLEAR SYNERGY (OASIS 9)",
+   "kind": "nct",
+   "id": "NCT03048825",
+   "ok": true,
+   "title": "CLEAR SYNERGY | Colchicine and Spironolactone in Patients with MI / SYNERGY Stent Registry"
+  },
+  {
+   "question": "q29",
+   "study": "CLEAR SYNERGY (OASIS 9)",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa2405922",
+   "ok": true,
+   "title": "Colchicine in Acute Myocardial Infarction (New England Journal of Medicine, 2025)",
+   "pmid": "39555823"
+  },
+  {
+   "question": "q30",
+   "study": "ASPREE",
+   "kind": "nct",
+   "id": "NCT01038583",
+   "ok": true,
+   "title": "ASPREE | Aspirin in Reducing Events in the Elderly"
+  },
+  {
+   "question": "q30",
+   "study": "ASPREE",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa1805819",
+   "ok": true,
+   "title": "Effect of Aspirin on Cardiovascular Events and Bleeding in the Healthy Elderly (New England Journal of Medicine, 2018)",
+   "pmid": "30221597"
+  },
+  {
+   "question": "q30",
+   "study": "ASCEND",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa1804988",
+   "ok": true,
+   "title": "Effects of Aspirin for Primary Prevention in Persons with Diabetes Mellitus (New England Journal of Medicine, 2018)",
+   "pmid": "30146931"
+  },
+  {
+   "question": "q30",
+   "study": "ARRIVE",
+   "kind": "nct",
+   "id": "NCT00501059",
+   "ok": true,
+   "title": "ARRIVE | A Study to Assess the Efficacy and Safety of Enteric-Coated Acetylsalicylic Acid in Patients at Moderate Risk of Cardiovascular Disease"
+  },
+  {
+   "question": "q30",
+   "study": "ARRIVE",
+   "kind": "doi",
+   "id": "10.1016/S0140-6736(18)31924-X",
+   "ok": true,
+   "title": "Use of aspirin to reduce risk of initial vascular events in patients at moderate risk of cardiovascular disease (ARRIVE): a randomised, double-blind, placebo-controlled trial (The Lancet, 2018)",
+   "pmid": "30158069"
+  },
+  {
+   "question": "q31",
+   "study": "Gautret 2020 (open-label, early)",
+   "kind": "doi",
+   "id": "10.1016/j.ijantimicag.2020.105949",
+   "ok": true,
+   "title": "RETRACTED: Hydroxychloroquine and azithromycin as a treatment of COVID-19: results of an open-label non-randomized clinical trial (International Journal of Antimicrobial Agents, 2020)",
+   "pmid": "32205204"
+  },
+  {
+   "question": "q31",
+   "study": "RECOVERY, hydroxychloroquine arm",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa2022926",
+   "ok": true,
+   "title": "Effect of Hydroxychloroquine in Hospitalized Patients with Covid-19 (New England Journal of Medicine, 2020)",
+   "pmid": "33031652"
+  },
+  {
+   "question": "q32",
+   "study": "TOGETHER, ivermectin",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa2115869",
+   "ok": true,
+   "title": "Effect of Early Treatment with Ivermectin among Patients with Covid-19 (New England Journal of Medicine, 2022)",
+   "pmid": "35353979"
+  },
+  {
+   "question": "q32",
+   "study": "ACTIV-6, ivermectin 400",
+   "kind": "doi",
+   "id": "10.1001/jama.2022.18590",
+   "ok": true,
+   "title": "Effect of Ivermectin vs Placebo on Time to Sustained Recovery in Outpatients With Mild to Moderate COVID-19 (JAMA, 2022)",
+   "pmid": "36269852"
+  },
+  {
+   "question": "q32",
+   "study": "Bryant 2021 meta-analysis",
+   "kind": "doi",
+   "id": "10.1097/MJT.0000000000001402",
+   "ok": true,
+   "title": "Ivermectin for Prevention and Treatment of COVID-19 Infection: A Systematic Review, Meta-analysis, and Trial Sequential Analysis to Inform Clinical Guidelines (American Journal of Therapeutics, 2021)",
+   "pmid": "34145166"
+  },
+  {
+   "question": "q33",
+   "study": "LK-99 original claim (Lee 2023)",
+   "kind": "arxiv",
+   "id": "2307.12008",
+   "ok": true,
+   "title": "The First Room-Temperature Ambient-Pressure Superconductor"
+  },
+  {
+   "question": "q33",
+   "study": "Absence of superconductivity in LK-99 (2023)",
+   "kind": "arxiv",
+   "id": "2308.03544",
+   "ok": true,
+   "title": "Absence of superconductivity in LK-99 at ambient conditions"
+  },
+  {
+   "question": "q33",
+   "study": "Cu2S phase transition explains the resistivity drop (2023)",
+   "kind": "arxiv",
+   "id": "2308.05222",
+   "ok": true,
+   "title": "Superionic phase transition of copper(I) sulfide and its implication for purported superconductivity of LK-99"
+  },
+  {
+   "question": "q35",
+   "study": "AHEAD 3-45 (registry only)",
+   "kind": "nct",
+   "id": "NCT04468659",
+   "ok": true,
+   "title": "AHEAD 3-45 Study: A Study to Evaluate Efficacy and Safety of Treatment With Lecanemab in Participants With Preclinical Alzheimer's Disease and Elevated Amyloid and Also in Participants With Early Preclinical Alzheimer's Disease and Intermediate Amyloid"
+  },
+  {
+   "question": "q36",
+   "study": "LOVIT",
+   "kind": "nct",
+   "id": "NCT03680274",
+   "ok": true,
+   "title": "LOVIT | Lessening Organ Dysfunction With VITamin C"
+  },
+  {
+   "question": "q36",
+   "study": "LOVIT",
+   "kind": "doi",
+   "id": "10.1056/NEJMoa2200644",
+   "ok": true,
+   "title": "Intravenous Vitamin C in Adults with Sepsis in the Intensive Care Unit (New England Journal of Medicine, 2022)",
+   "pmid": "35704292"
+  },
+  {
+   "question": "q37",
+   "study": "Cao 2018, superconductivity",
+   "kind": "doi",
+   "id": "10.1038/nature26160",
+   "ok": true,
+   "title": "Unconventional superconductivity in magic-angle graphene superlattices (Nature, 2018)",
+   "pmid": "29512651"
+  },
+  {
+   "question": "q38",
+   "study": "GW170817",
+   "kind": "doi",
+   "id": "10.1103/PhysRevLett.119.161101",
+   "ok": true,
+   "title": "GW170817: Observation of Gravitational Waves from a Binary Neutron Star Inspiral (Physical Review Letters, 2017)",
+   "pmid": "29099225"
+  },
+  {
+   "question": "q39",
+   "study": "Kim 2017, MOF-801",
+   "kind": "doi",
+   "id": "10.1126/science.aam8743",
+   "ok": true,
+   "title": "Water harvesting from air with metal-organic frameworks powered by natural sunlight (Science, 2017)",
+   "pmid": "28408720"
+  },
+  {
+   "question": "q40",
+   "study": "Jinek 2012",
+   "kind": "doi",
+   "id": "10.1126/science.1225829",
+   "ok": true,
+   "title": "A Programmable Dual-RNA–Guided DNA Endonuclease in Adaptive Bacterial Immunity (Science, 2012)",
+   "pmid": "22745249"
+  },
+  {
+   "question": "q40",
+   "study": "Cong 2013",
+   "kind": "doi",
+   "id": "10.1126/science.1231143",
+   "ok": true,
+   "title": "Multiplex Genome Engineering Using CRISPR/Cas Systems (Science, 2013)",
+   "pmid": "23287718"
+  },
+  {
+   "question": "q40",
+   "study": "Broad patent on eukaryotic CRISPR-Cas9",
+   "kind": "patent",
+   "id": "US8697359",
+   "ok": true,
+   "title": "US8697359B1 - CRISPR-Cas systems and methods for altering expression of gene products \n        - Google Patents"
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "success": true,
+ "error": "",
+ "tx_id": "tx_432319bb-98b3-4ade-b845-f9beb02c7dc6",
+ "query": "FOURIER trial evolocumab cardiovascular outcomes",
+ "results": [
+  {
+   "id": "NCT01764633",
+   "title": "A Double-blind, Randomized, Placebo-controlled, Multicenter Study Assessing the Impact of Additional LDL-Cholesterol Reduction on Major Cardiovascular Events When Evolocumab (AMG 145) is Used in Combination With Statin Therapy In Patients With Clinically Evident Cardiovascular Disease",
+   "url": "https://clinicaltrials.gov/study/NCT01764633",
+   "content": "{\"nct_id\":\"NCT01764633\",\"brief_title\":\"Further Cardiovascular Outcomes Research With PCSK9 Inhibition in Subjects With Elevated Risk\",\"official_title\":\"A Double-blind, Randomized, Placebo-controlled, Multicenter Study Assessing the Impact of Additional LDL-Cholesterol Reduction on Major Cardiovascular Events When Evolocumab (AMG 145) is Used in Combination With Statin Therapy In Patients With Clinically Evident Cardiovascular Disease\",\"acronym\":\"FOURIER\",\"overall_status\":\"COMPLETED\",\"start_date\":\"2013-02-08\",\"start_date_type\":\"ACTUAL\",\"completion_date\":\"2016-11-11\",\"completion_date_type\":\"ACTUAL\",\"study_completion_date\":\"2016-11-11\",\"study_completion_date_type\":\"ACTUAL\",\"study_first_posted\":\"2013-01-09\",\"last_update_posted\":\"2024-05-28\",\"results_first_posted\":\"2018-02-15\",\"study_type\":\"INTERVENTIONAL\",\"phases\":\"PHASE3\",\"allocation\":\"RANDOMIZED\",\"intervention_model\":\"PARALLEL\",\"masking\":\"QUADRUPLE\",\"primary_purpose\":\"TREATMENT\",\"enrollment_count\":27564,\"enrollment_type\":\"ACTUAL\",\"brief_summary\":\"The primary objective was to evaluate the effect of treatment with evolocumab, compared with placebo, on the risk for cardiovascular death, myocardial infarction, stroke, hospitalization for unstable angina, or coronary revascularization, whichever occurs first, in patients with clinically evident cardiovascular disease.\",\"conditions\":\"Dyslipidemia\",\"keywords\":\"High cholesterol, Treatment for high cholesterol, Lowering cholesterol, Lowering high cholesterol, Hypercholesterolemia\",\"eligibility_criteria\":\"Inclusion Criteria:\\n\\n* Male or female ≥ 40 to ≤ 85 years of age\\n* History of clinically evident cardiovascular disease at high risk for a recurrent event\\n* Fasting low-density lipoprotein cholesterol (LDL-C) ≥ 70 mg/dL (≥ 1.8 mmol/L) ) or non-high-density lipoprotein cholesterol (non-HDL-C) ≥ 100 mg/dL (\\\\> 2.6 mmol/L)\\n* Fasting triglycerides ≤ 400 mg/dL (4.5 mmol/L)\\n\\nExclusion Criteria:\\n\\n* New York Heart Association (NYHA) class III or IV, or last known left ventricular ejection fraction \\\\< 30%\\n* Uncontrolled hypertension\\n* Uncontrolled or recurrent ventricular tachycardia\\n* Untreated hyperthyroidism or hypothyroidism\\n* Homozygous familial hypercholesterolemia\\n* LDL or plasma apheresis\",\"gender\":\"ALL\",\"min_age\":\"40 Years\",\"max_age\":\"85 Years\",\"healthy_volunteers\":false,\"interventions\":[{\"type\":\"BIOLOGICAL\",\"name\":\"Evolocumab\",\"description\":\"Administered subcutaneously using a spring-based prefilled 1.0 mL autoinjector/pen.\",\"arm_group_labels\":\"Evolocumab\"},{\"type\":\"DRUG\",\"name\":\"Placebo\",\"description\":\"Administered subcutaneously using a spring-based prefilled 1.0 mL autoinjector/pen.\",\"arm_group_labels\":\"Placebo\"}],\"primary_outcomes\":[{\"measure\":\"Time to Cardiovascular Death, Myocardial Infarction, Hospitalization for Unstable Angina, Stroke, or Coronary Revascularization\",\"time_frame\":\"Events that occurred from randomization to the last confirmed survival status date; the median duration of follow-up was 26 months. KM estimates at 6, 12, 18, 24, 30 and 36 months are reported.\",\"description\":\"All deaths and potential endpoint events were adjudicated by an independent external Clinical Events Committee (CEC) led by the Thrombolysis in Myocardial Infarction (TIMI) Study Group, using standardized definitions based on the \\\"Standardized Definitions for Cardiovascular and Stroke End Point Events in Clinical Trials and the Third Universal Definition of Myocardial Infarction\\\".\\n\\nTime to cardiovascular death, myocardial infarction, stroke, hospitalization for unstable angina, or coronary revascularization was defined as the time from randomization to the first occurrence of any component of the composite endpoint and was analyzed using Kaplan-Meier (KM) survival analysis. KM estimates of the percentage of participants with an event are reported. Participants with no event were censored based on last non-fatal potential endpoint collection date.\"}]}",
+   "source": "valyu/valyu-clinical-trials",
+   "price": 0.005,
+   "length": 3920,
+   "data_type": "structured",
+   "publication_date": "2013-01-09",
+   "metadata": {
+    "index_version": "20261211T150606Z",
+    "index_decided": true,
+    "match_type": "exact",
+    "match_score": 0.99,
+    "data_processed_at": "2026-12-11T15:30:23Z",
+    "modification_note": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "relevance_score": 0.97
+  }
+ ],
+ "results_by_source": {
+  "web": 0,
+  "proprietary": 1
+ },
+ "total_deduction_dollars": 0.005,
+ "total_characters": 3920
+}

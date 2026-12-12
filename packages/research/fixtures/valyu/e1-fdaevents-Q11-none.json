@@ -1,0 +1,17 @@
+{
+ "success": true,
+ "error": "No results found for query",
+ "query": "GLP-1 receptor agonist acute pancreatitis adverse events",
+ "results": [],
+ "error_type": "no_data_available",
+ "retryable": false,
+ "warnings": [
+  {
+   "type": "source_unavailable",
+   "message": "The upstream provider failed for this request. The empty result is not a confirmed no-match.",
+   "detail": {
+    "dataset": "valyu/valyu-openfda-drug-events"
+   }
+  }
+ ]
+}

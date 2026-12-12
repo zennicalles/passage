@@ -1,0 +1,143 @@
+import { describe, expect, it, vi } from 'vitest';
+import { ProviderFailure, type StepSpec } from '@research-service/shared';
+import { Crash, faultOnce } from './faults.ts';
+import { createMemoryLedger, createInMemoryRunStep } from './memory-ledger.ts';
+import type { Clock } from './pacer.ts';
+import { createRunStep } from './run-step.ts';
+
+const instantClock = (): Clock & { waits: number[] } => {
+  const waits: number[] = [];
+  return { waits, now: () => Date.now(), sleep: async (ms) => void waits.push(ms) };
+};
+const never = new AbortController().signal;
+
+function search(key: string, worstCaseUsd: number, run: StepSpec<unknown>['run'], extra: Partial<StepSpec<unknown>> = {}): StepSpec<unknown> {
+  return { key, kind: 'valyu', worstCaseUsd, run, ...extra };
+}
+const costs = (usd: number, value: unknown = { results: ['r'] }) => vi.fn(async () => ({ value, costUsd: usd }));
+const timeout = () => new ProviderFailure('valyu', 'timeout', true, 1);
+
+describe('runStep', () => {
+  it('runs a step once, then replays it from the ledger', async () => {
+    const { runStep, ledger } = createInMemoryRunStep({ capUsd: 1 });
+    const run = costs(0.01, { n: 1, dropped: undefined });
+    const first = await runStep(search('search-1-00', 0.05, run));
+    const again = await runStep(search('search-1-00', 0.05, run));
+    expect(run).toHaveBeenCalledTimes(1);
+    expect(first).toEqual({ status: 'done', value: { n: 1 }, replayed: false });
+    expect(again).toEqual({ status: 'done', value: { n: 1 }, replayed: true });
+    expect(ledger.state()).toMatchObject({ spentUsd: 0.01, reservedUsd: 0, paidSteps: 1 });
+    expect(ledger.costByKind.valyuUsd).toBe(0.01);
+  });
+
+  it('skips a step whose worst case does not fit the cap, without running it', async () => {
+    const { runStep } = createInMemoryRunStep({ capUsd: 0.04 });
+    const run = costs(0.01);
+    expect(await runStep(search('search-1-00', 0.05, run))).toEqual({ status: 'skipped', reason: 'cap' });
+    expect(run).not.toHaveBeenCalled();
+  });
+
+  it('keeps the writer\'s money and steps from research', async () => {
+    const { runStep } = createInMemoryRunStep({ capUsd: 0.4, writerReserveUsd: 0.3, maxSteps: 3, writerSteps: 2 });
+    expect(await runStep(search('search-1-00', 0.15, costs(0.01)))).toEqual({ status: 'skipped', reason: 'cap' });
+    expect((await runStep(search('search-1-01', 0.05, costs(0.01)))).status).toBe('done');
+    // 1 of 3 paid steps used and 2 kept back for the writer: no more research steps.
+    expect(await runStep(search('search-1-02', 0.01, costs(0.01)))).toEqual({ status: 'skipped', reason: 'step_limit' });
+    const write = await runStep({ key: 'write-1-00', kind: 'model', worstCaseUsd: 0.3, fromWriterReserve: true, run: costs(0.1) });
+    expect(write.status).toBe('done');
+  });
+
+  it('skips optional steps once spent reaches 80% of the cap, but still runs required ones', async () => {
+    const { runStep, wrapUpReached } = createInMemoryRunStep({ capUsd: 0.1 });
+    await runStep(search('search-1-00', 0.09, costs(0.085)));
+    expect(wrapUpReached()).toBe(true);
+    expect(await runStep(search('search-1-01', 0.001, costs(0.001), { optional: true }))).toEqual({ status: 'skipped', reason: 'wrap_up' });
+    expect((await runStep(search('search-1-02', 0.001, costs(0.001)))).status).toBe('done');
+  });
+
+  it('retries a timeout under a fresh reservation and counts the lost attempt at its worst case', async () => {
+    const clock = instantClock();
+    const ledger = createMemoryLedger({ capUsd: 1 });
+    const runStep = createRunStep({ ledger, owner: 'g1', signal: never, clock });
+    const run = vi.fn().mockRejectedValueOnce(timeout()).mockResolvedValueOnce({ value: 'ok', costUsd: 0.02 });
+    expect(await runStep(search('search-1-00', 0.05, run))).toMatchObject({ status: 'done', value: 'ok' });
+    expect(run).toHaveBeenCalledTimes(2);
+    expect(clock.waits).toEqual([1000]);
+    expect(ledger.state()).toMatchObject({ spentUsd: 0.02, possiblyChargedUsd: 0.05, reservedUsd: 0, paidSteps: 2 });
+  });
+
+  it('fails after three attempts, saves the failure, and a replay rethrows it without calling again', async () => {
+    const ledger = createMemoryLedger({ capUsd: 1 });
+    const runStep = createRunStep({ ledger, owner: 'g1', signal: never, clock: instantClock() });
+    const run = vi.fn().mockRejectedValue(new ProviderFailure('valyu', 'server', true, 1, 503));
+    await expect(runStep(search('search-1-00', 0.05, run))).rejects.toMatchObject({ kind: 'server', httpStatus: 503 });
+    expect(run).toHaveBeenCalledTimes(3);
+    expect(ledger.state().possiblyChargedUsd).toBeCloseTo(0.15);
+    await expect(runStep(search('search-1-00', 0.05, run))).rejects.toMatchObject({ kind: 'server' });
+    expect(run).toHaveBeenCalledTimes(3);
+  });
+
+  it('does not retry a rejected request, and counts nothing for it', async () => {
+    const { runStep, ledger } = createInMemoryRunStep({ capUsd: 1 });
+    const run = vi.fn().mockRejectedValue(new ProviderFailure('valyu', 'rejected', false, 1, 400));
+    await expect(runStep(search('search-1-00', 0.05, run))).rejects.toMatchObject({ kind: 'rejected' });
+    expect(run).toHaveBeenCalledTimes(1);
+    expect(ledger.state()).toMatchObject({ possiblyChargedUsd: 0, reservedUsd: 0 });
+  });
+
+  it('stops retrying when the budget cannot cover another attempt', async () => {
+    const ledger = createMemoryLedger({ capUsd: 0.06 });
+    const runStep = createRunStep({ ledger, owner: 'g1', signal: never, clock: instantClock() });
+    const run = vi.fn().mockRejectedValue(timeout());
+    await expect(runStep(search('search-1-00', 0.05, run))).rejects.toMatchObject({ kind: 'timeout' });
+    expect(run).toHaveBeenCalledTimes(1);
+    expect(ledger.state().possiblyChargedUsd).toBe(0.05);
+    expect((await ledger.read('search-1-00'))?.status).toBe('failed');
+  });
+
+  it('after a crash between the paid call and the ledger write, the next attempt counts it and runs once more', async () => {
+    const ledger = createMemoryLedger({ capUsd: 1 });
+    const faults = faultOnce('afterPaidCall');
+    const run = costs(0.02);
+    const firstWorker = createRunStep({ ledger, owner: 'g1', signal: never, faults });
+    await expect(firstWorker(search('search-1-00', 0.05, run))).rejects.toBeInstanceOf(Crash);
+    expect(faults.fired).toEqual(['afterPaidCall:search-1-00']);
+
+    const secondWorker = createRunStep({ ledger, owner: 'g2', signal: never, faults });
+    expect((await secondWorker(search('search-1-00', 0.05, run))).status).toBe('done');
+    expect(run).toHaveBeenCalledTimes(2);
+    expect(ledger.state()).toMatchObject({ spentUsd: 0.02, possiblyChargedUsd: 0.05, reservedUsd: 0 });
+  });
+
+  it('after a crash just after the ledger write, the next attempt replays the step and pays nothing more', async () => {
+    const ledger = createMemoryLedger({ capUsd: 1 });
+    const faults = faultOnce('afterLedgerCommit');
+    const run = costs(0.02);
+    await expect(createRunStep({ ledger, owner: 'g1', signal: never, faults })(search('search-1-00', 0.05, run))).rejects.toBeInstanceOf(Crash);
+    const replay = await createRunStep({ ledger, owner: 'g2', signal: never, faults })(search('search-1-00', 0.05, run));
+    expect(replay).toMatchObject({ status: 'done', replayed: true });
+    expect(run).toHaveBeenCalledTimes(1);
+    expect(ledger.state()).toMatchObject({ spentUsd: 0.02, possiblyChargedUsd: 0 });
+  });
+
+  it('leaves the step pending when the task is aborted, and does not start new steps', async () => {
+    const abort = new AbortController();
+    const { runStep, ledger } = createInMemoryRunStep({ capUsd: 1, signal: abort.signal });
+    const run = vi.fn(async () => {
+      abort.abort(new Error('lease lost'));
+      throw new Error('lease lost');
+    });
+    await expect(runStep(search('search-1-00', 0.05, run))).rejects.toThrow('lease lost');
+    expect((await ledger.read('search-1-00'))?.status).toBe('pending');
+    await expect(runStep(search('search-1-01', 0.05, costs(0.01)))).rejects.toThrow('lease lost');
+  });
+
+  it('saves code steps too, so their output is replayed, at no cost', async () => {
+    const { runStep, ledger } = createInMemoryRunStep({ capUsd: 0.01, maxSteps: 2 });
+    const select = vi.fn(async () => ({ value: { sources: ['S1'] }, costUsd: 0 }));
+    await runStep({ key: 'select-1-00', kind: 'code', worstCaseUsd: 0, run: select });
+    await runStep({ key: 'select-1-00', kind: 'code', worstCaseUsd: 0, run: select });
+    expect(select).toHaveBeenCalledTimes(1);
+    expect(ledger.state()).toMatchObject({ paidSteps: 0, spentUsd: 0 });
+  });
+});

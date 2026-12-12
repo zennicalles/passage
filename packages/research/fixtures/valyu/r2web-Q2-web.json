@@ -1,0 +1,59 @@
+{
+ "success": true,
+ "error": "",
+ "tx_id": "tx_dae69479-75c2-4c49-8b23-700a76d606ae",
+ "query": "EMPEROR-Preserved trial empagliflozin heart failure preserved ejection fraction primary results",
+ "results": [
+  {
+   "title": "Empagliflozin in Heart Failure with a Preserved Ejection Fraction | New England Journal of Medicine",
+   "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2107038",
+   "content": "Reference 1\nOriginal Article\n\n- Roon\nAuthors: Stefan D. Anker, M.D., Ph.D., Javed Butler, M.D., Gerasimos Filippatos, M.D., Ph.D., João P. Ferreira, M.D., Edimar Bocchi, M.D., Michael Böhm, M.D., Ph.\nD., Hans-Peter Brunner–La Rocca, M.D., +34 , Dong-Ju Choi, M.D., Vijay Chopra, M.D., Eduardo Chuquiure-Valenzuela, M.D., Nadia Giannetti, M.D., Juan Esteban Gomez-Mesa, M.D., Stefan Janssens, M.D., Ph.\n\nD., Peter Carson, M.D., Carolyn Su Ping Lam, M.D., Nikolaus Marx, M.D., Cordula Zeller, Dipl.Math., Naveed Sattar, M.D., Waheed Jamal, M.D., Sven Schnaidt, M.Sc., Janet M. Schnee, M.D., Martina Brueckmann, M.D., Stuart J. Pocock, Ph.D., Faiez Zannad, M.D., Ph.\nD., and Milton Packer, M.D. https://orcid.org/0000-0003-1828-2387, for the EMPEROR-Preserved Trial Investigators^* -34 Author Info & Affiliations\nPublished August 27, 2021\nN Engl J Med 2021;385:1451-1461\nDOI: 10.1056/NEJMoa2107038\nVOL. 385 NO. 16\nCopyright © 2021\nFor permission requests, please contact NEJM Reprints at reprints@nejm.org\nSodium–glucose cotransporter 2 inhibitors reduce the risk of hospitalization for heart failure in patients with heart failure and a reduced ejection fraction, but their effects in patients with heart failure and a preserved ejection fraction are uncertain.\nIn this double-blind trial, we randomly assigned 5988 patients with class II–IV heart failure and an ejection fraction of more than 40% to receive empagliflozin (10 mg once daily) or placebo, in addition to usual therapy. The primary outcome was a composite of cardiovascular death or hospitalization for heart failure.\nResearch Summary\n###### Empagliflozin in Heart Failure with a Preserved Ejection Fraction\nOver a median of 26.2 months, a primary outcome event occurred in 415 of 2997 patients (13.8%) in the empagliflozin group and in 511 of 2991 patients (17.1%) in the placebo group (hazard ratio, 0.79; 95% confidence interval [CI], 0.69 to 0.90; P<0.001).\nThis effect was mainly related to a lower risk of hospitalization for heart failure in the empagliflozin group. The effects of empagliflozin appeared consistent in patients with or without diabetes.\nThe total number of hospitalizations for heart failure was lower in the empagliflozin group than in the placebo group (407 with empagliflozin and 541 with placebo; hazard ratio, 0.73; 95% CI, 0.61 to 0.88; P<0.001). Uncomplicated genital and urinary tract infections and hypotension were reported more frequently with empagliflozin.\nEmpagliflozin reduced the combined risk of cardiovascular death or hospitalization for heart failure in patients with heart failure and a preserved ejection fraction, regardless of the presence or absence of diabetes. (Funded by Boehringer Ingelheim and Eli Lilly; EMPEROR-Preserved ClinicalTrials.gov number, NCT03057951).\nQuick Take\n1m 57s\nPatients with heart failure present with either a reduced or a preserved ejection fraction. Whereas heart failure with a reduced ejection fraction can be treated with drugs that act to attenuate the overactivation of endogenous neurohormonal systems,^1 therapeutic options for patients with heart failure and a preserved ejection fraction are limited.\nAlthough some benefits have been reported with mineralocorticoid-receptor antagonists and neprilysin inhibitors, the magnitude of the effects has been modest and the benefits have been apparent only in subgroups of patients.^2-4\nSodium–glucose cotransporter 2 (SGLT2) inhibitors have been shown to reduce the development and progression of heart failure in patients with type 2 diabetes and in those with heart failure and a reduced ejection fraction.^5,6 However, the effect of these drugs in patients with heart failure and a preserved ejection fraction has not been well studied.\nPost hoc analyses of a large-scale trial of dapagliflozin in type 2 diabetes indicated that SGLT2 inhibition might not reduce the incidence of serious adverse heart failure outcomes in patients with heart failure and a preserved ejection fraction.^7 In contrast, bene",
+   "description": "Reference 1\nOriginal Article",
+   "source": "web",
+   "price": 0.000625,
+   "length": 4000,
+   "data_type": "unstructured",
+   "source_type": "website",
+   "publication_date": "2021-08-27",
+   "crawl_date": "2026-12-11",
+   "id": "https://www.nejm.org/doi/full/10.1056/NEJMoa2107038",
+   "relevance_score": 0.97
+  },
+  {
+   "title": "Effect of Empagliflozin on Heart Failure–Related Events in Symptomatic Patients | NEJM Clinician",
+   "url": "https://clinician.nejm.org/effect-empagliflozin-heart-failurerelated-events-symptomatic-patients-nejm-jw.NA54024",
+   "content": "A deeper dive into the EMPEROR trial results clarifies the impact of empagliflozin on outcomes in symptomatic patients with preserved ejection fraction.\n\nThe industry-funded EMPEROR-Preserved trial ([NCT03057951](https://clinicaltrials.gov/ct2/show/NCT03057951)) demonstrated a significant benefit of the sodium–glucose cotransporter-2 inhibitor (SGLT-2i) empagliflozin with respect to cardiovascular death or hospitalization for heart failure in a population of 5988 individuals with symptomatic heart failure and preserved ejection fraction (HFpEF, defined as left ventricular ejection fraction [LVEF] >40%). The current analysis focused on HF-related events.\n\nAfter a median follow-up of 26 months, empagliflozin reduced the risk for the composite of cardiovascular death, hospitalization, or urgent visits for HF requiring intravenous therapy compared with placebo (hazard ratio, 0.77). A statistically significant benefit became apparent 18 days after …\n\n###### Reviewing Author\n\n[Frederick A. Masoudi, MD, MSPH, FACC, FAHA](https://clinician.nejm.org/?show-author=true&author-id=AU1048)DisclosuresConsultant/Advisory BoardBristol Myers Squibb; CPC Clinical ResearchGrant/Research SupportNational Heart, Lung, and Blood InstituteEditorial BoardsUpToDate; American College of Cardiology Self-Assessment Program (SAP)Leadership Positions in Professional SocietiesAmerican College of Cardiology (Chair, Innovations Committee)[Frederick A. Masoudi, MD, MSPH, FACC, FAHA](https://clinician.nejm.org/?show-author=true&author-id=AU1048)DisclosuresConsultant/Advisory BoardBristol Myers Squibb; CPC Clinical ResearchGrant/Research SupportNational Heart, Lung, and Blood InstituteEditorial BoardsUpToDate; American College of Cardiology Self-Assessment Program (SAP)Leadership Positions in Professional SocietiesAmerican College of Cardiology (Chair, Innovations Committee)",
+   "description": "Read this Journal Watch article and more clinical summaries on NEJM Clinician.",
+   "source": "web",
+   "price": 0.000625,
+   "length": 1869,
+   "data_type": "unstructured",
+   "source_type": "website",
+   "publication_date": "2026-12-11",
+   "crawl_date": "2026-12-11",
+   "id": "https://clinician.nejm.org/effect-empagliflozin-heart-failurerelated-events-symptomatic-patients-nejm-jw.NA54024",
+   "relevance_score": 0.97
+  },
+  {
+   "title": "Efficacy of Sodium-Glucose Cotransporter 2 (SGLT2) Inhibitors in Heart Failure With Preserved Ejection Fraction: A Systematic Review - PubMed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40519421/",
+   "content": "Heart failure with preserved ejection fraction (HFpEF) represents a growing clinical challenge with limited therapeutic options. Sodium-glucose cotransporter 2 (SGLT2) inhibitors have recently emerged as a promising intervention; however, their impact across diverse HFpEF populations requires further clarification.\nWe conducted a systematic review of four completed randomized controlled trials (RCTs) - CANDLE (Canagliflozin Anti-inflammatory and Metabolic Effects), EMPEROR-Preserved (Empagliflozin Outcome Trial in Patients with Chronic Heart Failure with Preserved Ejection Fraction), the JCI 2021 Empagliflozin HFpEF trial (a Japan Cardiovascular Initiative study assessing empagliflozin\nin heart failure with preserved ejection fraction), and a multi-agent SGLT2 inhibitor study (empagliflozin, dapagliflozin, and canagliflozin vs.\nstandard of care) - plus one ongoing multicenter study, HELD-HF (Heart Failure with Preserved Ejection Fraction and Empagliflozin in a Long-term Diabetes Population), encompassing approximately 13,400 participants with HFpEF, to evaluate the efficacy and safety of SGLT2 inhibition.\nIn EMPEROR-Preserved (*n* = 5,792; median follow-up 26.2 months), empagliflozin reduced heart failure hospitalizations from 11.1% to 8.3% and cardiovascular mortality from 16.2% to 13.4% (hazard ratio (HR) 0.75; 95% confidence interval\n(CI) 0.68-0.84).\nIn a multi-agent trial (*n* = 1,253; 18 months), SGLT2 inhibitors lowered cardiovascular mortality (4% vs. 5%) and HF hospitalizations (7% vs.\n10%), with an absolute risk reduction of 1% and 3%, respectively, and improved patient-reported quality of life (mean Kansas City Cardiomyopathy Questionnaire (KCCQ) score increase of 8 points).\nFunctional capacity, assessed by the 6-minute walk test, improved by a mean of 25-30 m across completed studies, and KCCQ scores rose by 5-10 points. N-terminal pro-B-type natriuretic peptide (NT-proBNP) levels decreased by 10-20% (e.g., -10.4% vs. comparator in CANDLE).\nSafety profiles were favorable: serious adverse event rates were comparable to placebo (≈12% vs. 13%), genital infections occurred in ~2.5% vs. 0.5%, and symptomatic hypotension in 7% vs. 5% of participants.\nThe ongoing HELD-HF trial (*n* = 112; 24 weeks) will further elucidate effects on left ventricular mass index and NT-proBNP in dialysis-dependent HFpEF patients. These findings support the integration of SGLT2 inhibitors into HFpEF management and highlight the need for further large-scale, long-term studies to optimize their therapeutic application.\n**Keywords:** cardiovascular mortality; dapagliflozin; heart failure hospitalization; heart failure with preserved ejection fraction; quality of life; randomized controlled trial; sodium–glucose transporter 2 inhibitors.\nCopyright © 2025, Santos Guzmán et al.\n- Review",
+   "description": "Heart failure with preserved ejection fraction (HFpEF) represents a growing clinical challenge with limited therapeutic options. Sodium-glucose cotransporter 2 (SGLT2) inhibitors have recently emerged as a promising intervention; however, their impact across diverse HFpEF populations requires further clarification.\nWe conducted a systematic review of four completed randomized controlled trials (RCTs) - CANDLE (Canagliflozin Anti-inflammatory and Metabolic Effects), EMPEROR-Preserved (Empaglifloz",
+   "source": "web",
+   "price": 0.000625,
+   "length": 2814,
+   "data_type": "unstructured",
+   "source_type": "website",
+   "publication_date": "2025-05-14",
+   "crawl_date": "2026-08-10",
+   "id": "https://pubmed.ncbi.nlm.nih.gov/40519421/",
+   "relevance_score": 0.97
+  }
+ ],
+ "results_by_source": {
+  "web": 3,
+  "proprietary": 0
+ },
+ "total_deduction_dollars": 0.001875,
+ "total_characters": 8683
+}

@@ -1,0 +1,135 @@
+// A fake of the research API, for building and testing the web app with no cloud, no Valyu and no model.
+// It follows CONTRACT.md: the same paths, headers, status codes and bodies as the real API.
+// Run: BACKEND_API_KEY=... node fake-backend/server.ts   (FAKE_PORT, FAKE_TICK_MS, FAKE_ALLOW_SIMULATED_FAILURES)
+
+import { createHash } from 'node:crypto';
+import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
+import type { CreateTaskRequest, SimulatedFailure } from '../lib/contract.ts';
+import { viewAt, type FakeTask } from './timeline.ts';
+
+export interface FakeOptions {
+  apiKey: string;
+  tickMs: number;
+  allowSimulatedFailures: boolean;
+  dailyCapReached?: boolean;
+  now?: () => number;
+}
+
+const SIMULATED: SimulatedFailure[] = ['provider_error', 'timeout', 'no_sources'];
+
+function send(res: ServerResponse, status: number, body?: unknown, headers: Record<string, string> = {}) {
+  res.writeHead(status, { 'content-type': 'application/json', ...headers });
+  res.end(body === undefined ? undefined : JSON.stringify(body));
+}
+
+function sendError(res: ServerResponse, status: number, code: string, message: string) {
+  send(res, status, { error: { code, message } });
+}
+
+async function readJson(req: IncomingMessage): Promise<unknown> {
+  const chunks: Buffer[] = [];
+  for await (const chunk of req) chunks.push(chunk as Buffer);
+  try { return JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch { return undefined; }
+}
+
+// Same rule as the real API: the id comes from the client id and the idempotency key, so a replay finds the task.
+function taskIdFor(clientId: string, idempotencyKey: string): string {
+  return createHash('sha256').update(`${clientId}:${idempotencyKey}`).digest('hex').slice(0, 20);
+}
+
+function validate(body: unknown): { ok: true; request: CreateTaskRequest } | { ok: false; message: string } {
+  if (typeof body !== 'object' || body === null) return { ok: false, message: 'The body must be a JSON object.' };
+  const { question, options } = body as Record<string, unknown>;
+  if (typeof question !== 'string') return { ok: false, message: 'A question is required.' };
+  const trimmed = question.trim();
+  if (trimmed.length < 10 || trimmed.length > 2000) {
+    return { ok: false, message: 'The question must be between 10 and 2,000 characters.' };
+  }
+  return { ok: true, request: { question: trimmed, options: (options ?? undefined) as CreateTaskRequest['options'] } };
+}
+
+export function createFakeBackend(opts: FakeOptions): Server {
+  const tasks = new Map<string, FakeTask>();
+  const now = opts.now ?? Date.now;
+  let counter = 0;
+
+  return createServer(async (req, res) => {
+    const url = new URL(req.url ?? '/', 'http://fake');
+
+    if (req.method === 'GET' && url.pathname === '/health') {
+      return send(res, 200, { status: 'ok', version: 'fake', commit: 'fake' });
+    }
+    if (req.headers.authorization !== `Bearer ${opts.apiKey}`) {
+      return sendError(res, 401, 'unauthorized', 'Missing or wrong API key.');
+    }
+    const clientId = typeof req.headers['x-client-id'] === 'string' ? req.headers['x-client-id'] : undefined;
+
+    if (req.method === 'POST' && url.pathname === '/tasks') {
+      const checked = validate(await readJson(req));
+      if (!checked.ok) return sendError(res, 400, 'validation_failed', checked.message);
+      const simulate = checked.request.options?.simulateFailure;
+      if (simulate !== undefined) {
+        if (!SIMULATED.includes(simulate)) return sendError(res, 400, 'validation_failed', 'Unknown simulateFailure value.');
+        if (!opts.allowSimulatedFailures) return sendError(res, 400, 'simulation_disabled', 'Simulated failures are switched off on this server.');
+      }
+      if (opts.dailyCapReached) {
+        return send(res, 429, { error: { code: 'daily_cap_reached', message: 'Today\'s research budget is used up. Try again tomorrow.', retryAfterSeconds: 3600 } });
+      }
+      const key = req.headers['idempotency-key'];
+      const id = typeof key === 'string' ? taskIdFor(clientId ?? '', key) : `fake${(++counter).toString().padStart(16, '0')}`;
+      const existing = tasks.get(id);
+      if (existing) {
+        const same = JSON.stringify(existing.request) === JSON.stringify(checked.request);
+        if (!same) return sendError(res, 409, 'idempotency_conflict', 'This idempotency key was used for a different question.');
+        return send(res, 200, { task: summary(viewAt(existing, now(), opts.tickMs)) });
+      }
+      const task: FakeTask = { id, clientId, request: checked.request, createdAtMs: now() };
+      tasks.set(id, task);
+      return send(res, 202, { task: summary(viewAt(task, now(), opts.tickMs)) });
+    }
+
+    if (req.method === 'GET' && url.pathname === '/tasks') {
+      const ids = url.searchParams.get('ids');
+      const list = ids
+        ? ids.split(',').slice(0, 20).map((id) => tasks.get(id)).filter((t): t is FakeTask => t !== undefined)
+        : [...tasks.values()].filter((t) => clientId !== undefined && t.clientId === clientId)
+            .sort((a, b) => b.createdAtMs - a.createdAtMs)
+            .slice(0, Number(url.searchParams.get('limit') ?? 20));
+      return send(res, 200, { tasks: list.map((t) => summary(viewAt(t, now(), opts.tickMs))) });
+    }
+
+    const match = url.pathname.match(/^\/tasks\/([A-Za-z0-9_-]{1,64})$/);
+    if (req.method === 'GET' && match) {
+      const task = tasks.get(match[1]);
+      if (!task) return sendError(res, 404, 'not_found', 'No task with that id.');
+      const view = viewAt(task, now(), opts.tickMs);
+      const etag = `"${view.version}"`;
+      if (req.headers['if-none-match'] === etag) {
+        res.writeHead(304, { etag });
+        return res.end();
+      }
+      return send(res, 200, view, { etag });
+    }
+
+    return sendError(res, 404, 'not_found', 'No such route.');
+  });
+}
+
+function summary(view: ReturnType<typeof viewAt>) {
+  const { id, status, question, outcome, simulated, createdAt, startedAt, finishedAt, version, costUsd } = view;
+  return { id, status, question, outcome, simulated, createdAt, startedAt, finishedAt, version, costUsd };
+}
+
+// Started directly (not imported by a test): listen on FAKE_PORT.
+if (import.meta.main) {
+  const apiKey = process.env.BACKEND_API_KEY;
+  if (!apiKey) throw new Error('Set BACKEND_API_KEY for the fake backend.');
+  const port = Number(process.env.FAKE_PORT ?? 8787);
+  createFakeBackend({
+    apiKey,
+    tickMs: Number(process.env.FAKE_TICK_MS ?? 1500),
+    allowSimulatedFailures: process.env.FAKE_ALLOW_SIMULATED_FAILURES !== 'false',
+    dailyCapReached: process.env.FAKE_DAILY_CAP_REACHED === 'true',
+  // eslint-disable-next-line no-console -- the one line a developer needs when starting the fake by hand
+  }).listen(port, () => console.log(`fake backend listening on http://localhost:${port}`));
+}

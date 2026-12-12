@@ -1,0 +1,59 @@
+{
+ "success": true,
+ "error": "",
+ "tx_id": "tx_2cb3426a-a0a3-499b-a44c-aa1a70655ecf",
+ "query": "FOURIER trial evolocumab cardiovascular outcomes primary results",
+ "results": [
+  {
+   "title": "Evolocumab and Clinical Outcomes in Patients with Cardiovascular Disease | New England Journal of Medicine",
+   "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa1615664",
+   "content": "Reference 1\nOriginal Article\n\n- Roon\nAuthors: Marc S. Sabatine, M.D., M.P.H., Robert P. Giugliano, M.D., Anthony C. Keech, M.D., Narimon Honarpour, M.D., Ph.D., Stephen D. Wiviott, M.D., Sabina A. Murphy, M.P.H., Julia F. Kuder, M.A., +5 , Huei Wang, Ph.D., Thomas Liu, Ph.D., Scott M. Wasserman, M.D., Peter S. Sever, Ph.\nD., F.R.C.P., and Terje R. Pedersen, M.D., for the FOURIER Steering Committee and Investigators^* -5 Author Info & Affiliations\nPublished May 4, 2017\nN Engl J Med 2017;376:1713-1722\nDOI: 10.1056/NEJMoa1615664\nVOL. 376 NO. 18\nCopyright © 2017\nFor permission requests, please contact NEJM Reprints at reprints@nejm.org\nEvolocumab is a monoclonal antibody that inhibits proprotein convertase subtilisin–kexin type 9 (PCSK9) and lowers low-density lipoprotein (LDL) cholesterol levels by approximately 60%. Whether it prevents cardiovascular events is uncertain.\nWe conducted a randomized, double-blind, placebo-controlled trial involving 27,564 patients with atherosclerotic cardiovascular disease and LDL cholesterol levels of 70 mg per deciliter (1.8 mmol per liter) or higher who were receiving statin therapy. Patients were randomly assigned to receive evolocumab (either 140 mg every 2 weeks or 420 mg monthly) or matching placebo as subcutaneous injections. 1.\n\nThe primary efficacy end point was the composite of cardiovascular death, myocardial infarction, stroke, hospitalization for unstable angina, or coronary revascularization. The key secondary efficacy end point was the composite of cardiovascular death, myocardial infarction, or stroke. The key secondary efficacy end point was the composite of cardiovascular death, myocardial infarction, or stroke. The median duration of follow-up was 2.2 years. 2.\n\nAt 48 weeks, the least-squares mean percentage reduction in LDL cholesterol levels with evolocumab, as compared with placebo, was 59%, from a median baseline value of 92 mg per deciliter (2.4 mmol per liter) to 30 mg per deciliter (0.78 mmol per liter) (P<0.001).\nRelative to placebo, evolocumab treatment significantly reduced the risk of the primary end point (1344 patients [9.8%] vs. 1563 patients [11.3%]; hazard ratio, 0.85; 95% confidence interval [CI], 0.79 to 0.92; P<0.001) and the key secondary end point (816 [5.9%] vs. 5.\n\n1013 [7.4%]; hazard ratio, 0.80; 95% CI, 0.73 to 0.88; P<0.001). The results were consistent across key subgroups, including the subgroup of patients in the lowest quartile for baseline LDL cholesterol levels (median, 74 mg per deciliter [1.9 mmol per liter]).\nThere was no significant difference between the study groups with regard to adverse events (including new-onset diabetes and neurocognitive events), with the exception of injection-site reactions, which were more common with evolocumab (2.1% vs. 1.6%).\nIn our trial, inhibition of PCSK9 with evolocumab on a background of statin therapy lowered LDL cholesterol levels to a median of 30 mg per deciliter (0.78 mmol per liter) and reduced the risk of cardiovascular events. These findings show that patients with atherosclerotic cardiovascular disease benefit from lowering of LDL cholesterol levels below current targets. (Funded by Amgen; FOURIER ClinicalTrials.gov number, NCT01764633.) 3.\n\nLow-density lipoprotein (LDL) cholesterol is a well-established and modifiable risk factor for cardiovascular disease. Monoclonal antibodies that inhibit proprotein convertase subtilisin–kexin type 9 (PCSK9) have emerged as a new class of drugs that effectively lower LDL cholesterol levels.^1 Evolocumab, a member of this class, is a fully human monoclonal antibody that reduces LDL cholesterol levels by approximately 60%.^2–6\nGenetic studies have shown that carriage of *PCSK9* loss-of-function alleles is associated with lower LDL cholesterol levels and a reduced risk of myocardial infarction.^7,8 Moreover, exploratory data from longer-term follow-up in phase 2 and phase 3 trials of PCSK9 inhibitors showed significant reductions in cardiovascular outcomes.^9,10 ",
+   "description": "Reference 1\nOriginal Article",
+   "source": "web",
+   "price": 0.000625,
+   "length": 4000,
+   "data_type": "unstructured",
+   "source_type": "website",
+   "publication_date": "2017-03-17",
+   "crawl_date": "2026-12-11",
+   "id": "https://www.nejm.org/doi/full/10.1056/NEJMoa1615664",
+   "relevance_score": 0.97
+  },
+  {
+   "title": "Evolocumab and Clinical Outcomes in Patients with Cardiovascular Disease.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28304224/",
+   "content": "Title: Evolocumab and Clinical Outcomes in Patients with Cardiovascular Disease.\n\nAuthors: Marc S Sabatine, Robert P Giugliano, Anthony C Keech, Narimon Honarpour, Stephen D Wiviott, Sabina A Murphy, Julia F Kuder, Huei Wang, Thomas Liu, Scott M Wasserman, Peter S Sever, Terje R Pedersen, FOURIER Steering Committee and Investigators\n\nBACKGROUND: Evolocumab is a monoclonal antibody that inhibits proprotein convertase subtilisin-kexin type 9 (PCSK9) and lowers low-density lipoprotein (LDL) cholesterol levels by approximately 60%. Whether it prevents cardiovascular events is uncertain.\n\nMETHODS: We conducted a randomized, double-blind, placebo-controlled trial involving 27,564 patients with atherosclerotic cardiovascular disease and LDL cholesterol levels of 70 mg per deciliter (1.8 mmol per liter) or higher who were receiving statin therapy. Patients were randomly assigned to receive evolocumab (either 140 mg every 2 weeks or 420 mg monthly) or matching placebo as subcutaneous injections. The primary efficacy end point was the composite of cardiovascular death, myocardial infarction, stroke, hospitalization for unstable angina, or coronary revascularization. The key secondary efficacy end point was the composite of cardiovascular death, myocardial infarction, or stroke. The median duration of follow-up was 2.2 years.\n\nRESULTS: At 48 weeks, the least-squares mean percentage reduction in LDL cholesterol levels with evolocumab, as compared with placebo, was 59%, from a median baseline value of 92 mg per deciliter (2.4 mmol per liter) to 30 mg per deciliter (0.78 mmol per liter) (P<0.001). Relative to placebo, evolocumab treatment significantly reduced the risk of the primary end point (1344 patients [9.8%] vs. 1563 patients [11.3%]; hazard ratio, 0.85; 95% confidence interval [CI], 0.79 to 0.92; P<0.001) and the key secondary end point (816 [5.9%] vs. 1013 [7.4%]; hazard ratio, 0.80; 95% CI, 0.73 to 0.88; P<0.001). The results were consistent across key subgroups, including the subgroup of patients in the lowest quartile for baseline LDL cholesterol levels (median, 74 mg per deciliter [1.9 mmol per liter]). There was no significant difference between the study groups with regard to adverse events (including new-onset diabetes and neurocognitive events), with the exception of injection-site reactions, which were more common with evolocumab (2.1% vs. 1.6%).\n\nCONCLUSIONS: In our trial, inhibition of PCSK9 with evolocumab on a background of statin therapy lowered LDL cholesterol levels to a median of 30 mg per deciliter (0.78 mmol per liter) and reduced the risk of cardiovascular events. These findings show that patients with atherosclerotic cardiovascular disease benefit from lowering of LDL cholesterol levels below current targets. (Funded by Amgen; FOURIER ClinicalTrials.gov number, NCT01764633 .).",
+   "description": "Clipboard, Search History, and several other advanced features are temporarily unavailable.",
+   "source": "web",
+   "price": 0.000625,
+   "length": 2843,
+   "data_type": "unstructured",
+   "source_type": "website",
+   "publication_date": "2017-05-04",
+   "crawl_date": "2026-12-11",
+   "id": "https://pubmed.ncbi.nlm.nih.gov/28304224/",
+   "relevance_score": 0.97
+  },
+  {
+   "title": "Effects of Evolocumab on Cardiovascular Events.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28925859/",
+   "content": "Title: Effects of Evolocumab on Cardiovascular Events.\n\nAuthors: Nasser Mikhail\n\nBACKGROUND: Evolocumab is a potent lipid-lowering drug that decreases plasma levels of lowdensity lipoprotein cholesterol (LDL-C) by 50-60%. FOURIER is a landmark randomized trial involving 27,564 patients with established cardiovascular disease already on statins and plasma LDLC levels > 70 mg/dl.\n\nOBJECTIVE: The main objective of FOURIER was to examine the effects of evolocumab on cardiovascular events.\n\nRESULTS: After a mean follow-up of 2.2 years, evolocumab significantly decreased the primary endpoint (composite of cardiovascular death, myocardial infarction, stroke, hospitalization for unstable angina, or coronary revascularization) by 15% compared to placebo [hazard ratio 0.85 (95% CI, 0.79-0.92)], but no significant effect was found on mortality. The most common adverse effect of evolocumab was mild injection site reaction occurring in 2.1% of patients versus 1.6% of patients receiving placebo.\n\nCONCLUSION: These results support the use of evolocumab as add-on therapy to statins for high cardiac- risk patients not achieving optimal goals of LDL-C. Longer-term studies are needed to further clarify the efficacy and safety of evolocumab.",
+   "description": "Display options",
+   "source": "web",
+   "price": 0.000625,
+   "length": 1241,
+   "data_type": "unstructured",
+   "source_type": "website",
+   "publication_date": "2017-01-01",
+   "crawl_date": "2026-12-11",
+   "id": "https://pubmed.ncbi.nlm.nih.gov/28925859/",
+   "relevance_score": 0.97
+  }
+ ],
+ "results_by_source": {
+  "web": 3,
+  "proprietary": 0
+ },
+ "total_deduction_dollars": 0.001875,
+ "total_characters": 8084
+}

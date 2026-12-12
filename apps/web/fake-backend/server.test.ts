@@ -1,0 +1,115 @@
+import type { AddressInfo } from 'node:net';
+import type { Server } from 'node:http';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { createFakeBackend } from './server.ts';
+
+const KEY = 'test-key';
+const TICK = 1000;
+let clock = 0;
+let server: Server;
+let base: string;
+
+function start(extra: Partial<Parameters<typeof createFakeBackend>[0]> = {}) {
+  server = createFakeBackend({ apiKey: KEY, tickMs: TICK, allowSimulatedFailures: true, now: () => clock, ...extra });
+  return new Promise<void>((resolve) => server.listen(0, () => {
+    base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+    resolve();
+  }));
+}
+
+const auth = { authorization: `Bearer ${KEY}`, 'content-type': 'application/json' };
+const post = (body: unknown, headers: Record<string, string> = {}) =>
+  fetch(`${base}/tasks`, { method: 'POST', headers: { ...auth, ...headers }, body: JSON.stringify(body) });
+const get = (path: string, headers: Record<string, string> = {}) => fetch(`${base}${path}`, { headers: { ...auth, ...headers } });
+
+beforeEach(async () => { clock = 1_000_000; await start(); });
+afterEach(() => new Promise<void>((resolve) => server.close(() => resolve())));
+
+describe('fake backend', () => {
+  it('answers health without a key', async () => {
+    const res = await fetch(`${base}/health`);
+    expect(res.status).toBe(200);
+  });
+
+  it('refuses a request with no key', async () => {
+    const res = await fetch(`${base}/tasks/abc`);
+    expect(res.status).toBe(401);
+    expect((await res.json()).error.code).toBe('unauthorized');
+  });
+
+  it('creates a queued task and replays the same idempotency key', async () => {
+    const first = await post({ question: 'Does drug X reduce outcome Y?' }, { 'idempotency-key': 'k1', 'x-client-id': 'c1' });
+    expect(first.status).toBe(202);
+    const { task } = await first.json();
+    expect(task.status).toBe('queued');
+
+    const again = await post({ question: 'Does drug X reduce outcome Y?' }, { 'idempotency-key': 'k1', 'x-client-id': 'c1' });
+    expect(again.status).toBe(200);
+    expect((await again.json()).task.id).toBe(task.id);
+
+    const conflict = await post({ question: 'A different question entirely' }, { 'idempotency-key': 'k1', 'x-client-id': 'c1' });
+    expect(conflict.status).toBe(409);
+  });
+
+  it('rejects a question that is too short', async () => {
+    const res = await post({ question: 'short' });
+    expect(res.status).toBe(400);
+    expect((await res.json()).error.code).toBe('validation_failed');
+  });
+
+  it('moves from queued through running to completed with a linked report', async () => {
+    const { task } = await (await post({ question: 'Does drug X reduce outcome Y?' })).json();
+    const at = async (ticks: number) => { clock = 1_000_000 + ticks * TICK; return (await get(`/tasks/${task.id}`)).json(); };
+
+    expect((await at(0.5)).status).toBe('queued');
+    const running = await at(3);
+    expect(running.status).toBe('running');
+    expect(running.progress.stage).toBe('searching');
+    expect(running.pollAfterMs).toBe(2000);
+
+    const done = await at(8);
+    expect(done.status).toBe('completed');
+    expect(done.outcome).toBe('complete');
+    expect(done.pollAfterMs).toBe(0);
+    expect(done.report.markdown).toMatch(/\[P1\]\(https:\/\/example\.org\//);
+    expect(done.sources.length).toBeGreaterThan(0);
+  });
+
+  it.each(['provider_error', 'timeout', 'no_sources'] as const)('ends a simulated %s as a visible failure', async (reason) => {
+    const { task } = await (await post({ question: 'Does drug X reduce outcome Y?', options: { simulateFailure: reason } })).json();
+    clock += 10 * TICK;
+    const view = await (await get(`/tasks/${task.id}`)).json();
+    expect(view.status).toBe('failed');
+    expect(view.outcome).toBe(reason);
+    expect(view.simulated).toBe(true);
+    expect(view.error.message).toMatch(/^Simulated: /);
+    expect(view.report).toBeUndefined();
+  });
+
+  it('refuses a simulated failure when the server flag is off', async () => {
+    server.close();
+    await start({ allowSimulatedFailures: false });
+    const res = await post({ question: 'Does drug X reduce outcome Y?', options: { simulateFailure: 'timeout' } });
+    expect(res.status).toBe(400);
+    expect((await res.json()).error.code).toBe('simulation_disabled');
+  });
+
+  it('answers 304 when nothing changed and 200 when something did', async () => {
+    const { task } = await (await post({ question: 'Does drug X reduce outcome Y?' })).json();
+    const first = await get(`/tasks/${task.id}`);
+    const etag = first.headers.get('etag')!;
+    expect(etag).toBeTruthy();
+    expect((await get(`/tasks/${task.id}`, { 'if-none-match': etag })).status).toBe(304);
+    clock += 3 * TICK;
+    expect((await get(`/tasks/${task.id}`, { 'if-none-match': etag })).status).toBe(200);
+  });
+
+  it('lists only this browser\'s tasks, but ?ids= reads any task', async () => {
+    const mine = (await (await post({ question: 'Does drug X reduce outcome Y?' }, { 'x-client-id': 'me' })).json()).task;
+    const theirs = (await (await post({ question: 'Does drug W reduce outcome V?' }, { 'x-client-id': 'them' })).json()).task;
+    const list = await (await get('/tasks?limit=20', { 'x-client-id': 'me' })).json();
+    expect(list.tasks.map((t: { id: string }) => t.id)).toEqual([mine.id]);
+    const byIds = await (await get(`/tasks?ids=${theirs.id}`)).json();
+    expect(byIds.tasks[0].id).toBe(theirs.id);
+  });
+});

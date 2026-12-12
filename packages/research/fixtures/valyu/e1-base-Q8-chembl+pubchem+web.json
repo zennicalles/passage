@@ -1,0 +1,274 @@
+{
+ "success": true,
+ "error": "",
+ "tx_id": "tx_2c7dbbbf-4364-4e0c-94d1-761903e3fc31",
+ "query": "imatinib physicochemical properties and molecular targets",
+ "results": [
+  {
+   "id": "CHEMBL941",
+   "title": "Imatinib (CHEMBL941)",
+   "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL941/",
+   "content": {
+    "molecule_chembl_id": "CHEMBL941",
+    "pref_name": "IMATINIB",
+    "molecule_type": "Small molecule",
+    "max_phase": "4.0",
+    "first_approval": 2001,
+    "canonical_smiles": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+    "standard_inchi": "InChI=1S/C29H31N7O/c1-21-5-10-25(18-27(21)34-29-31-13-11-26(33-29)24-4-3-12-30-19-24)32-28(37)23-8-6-22(7-9-23)20-36-16-14-35(2)15-17-36/h3-13,18-19H,14-17,20H2,1-2H3,(H,32,37)(H,31,33,34)",
+    "standard_inchi_key": "KTUFNOKKBVMGRW-UHFFFAOYSA-N",
+    "molecular_weight": "493.62",
+    "alogp": "4.59",
+    "hba": 7,
+    "hbd": 2,
+    "psa": "86.28",
+    "rtb": 7,
+    "aromatic_rings": 4,
+    "heavy_atoms": 37,
+    "num_ro5_violations": 0,
+    "qed_weighted": "0.39",
+    "molecular_formula": "C29H31N7O",
+    "therapeutic_flag": true,
+    "natural_product": 1,
+    "oral": true,
+    "parenteral": false,
+    "topical": false,
+    "black_box_warning": 0,
+    "withdrawn_flag": false,
+    "prodrug": 0,
+    "first_in_class": 0,
+    "atc_classifications": [
+     "L01EA01"
+    ],
+    "synonyms": [
+     {
+      "name": "CGP057148B",
+      "type": "PND"
+     },
+     {
+      "name": "CGP-57148B",
+      "type": "PND"
+     },
+     {
+      "name": "Glamox",
+      "type": "OTHER"
+     },
+     {
+      "name": "GLAMOX",
+      "type": "PND"
+     },
+     {
+      "name": "GLEEVEC",
+      "type": "PND"
+     },
+     {
+      "name": "GLEEVEC,STI-571",
+      "type": "PND"
+     },
+     {
+      "name": "GLIVEC",
+      "type": "PND"
+     },
+     {
+      "name": "Imatinib",
+      "type": "ATC"
+     },
+     {
+      "name": "Imatinib",
+      "type": "BAN"
+     },
+     {
+      "name": "Imatinib",
+      "type": "INN"
+     },
+     {
+      "name": "Imatinib",
+      "type": "MERCK_INDEX"
+     },
+     {
+      "name": "Imatinib",
+      "type": "OTHER"
+     },
+     {
+      "name": "IMATINIB",
+      "type": "PND"
+     },
+     {
+      "name": "IMATINIB MESYLATE",
+      "type": "PND"
+     },
+     {
+      "name": "IMATINIB MESYLATEGLEEVECGLIVECIMATINIBSTI571CGP 571484-[(4-METHYL-1-PIPERAZINYL)METHYL]-N-[4-METHYL-3-[[4-(3-PYRIDINYL)-2-PYRIMIDINYL]AMINO]-PHENYL]BENZAMIDE",
+      "type": "PND"
+     },
+     {
+      "name": "IMATINIB (STI571)",
+      "type": "PND"
+     },
+     {
+      "name": "NSC-743414",
+      "type": "PND"
+     },
+     {
+      "name": "NSC-743414",
+      "type": "RESEARCH_CODE"
+     },
+     {
+      "name": "NSC-759854",
+      "type": "PND"
+     },
+     {
+      "name": "NSC-759854",
+      "type": "RESEARCH_CODE"
+     },
+     {
+      "name": "ST-1571",
+      "type": "PND"
+     },
+     {
+      "name": "STI-571",
+      "type": "PND"
+     },
+     {
+      "name": "STI571",
+      "type": "PND"
+     },
+     {
+      "name": "STI571,GLEEVEC",
+      "type": "PND"
+     }
+    ],
+    "cross_references": [],
+    "chirality": 2,
+    "dosed_ingredient": false,
+    "availability_type": 1,
+    "usan_stem": "-tinib",
+    "usan_year": null
+   },
+   "source": "valyu/valyu-chembl",
+   "price": 0.003,
+   "length": 2170,
+   "data_type": "structured",
+   "metadata": {},
+   "relevance_score": 0.97
+  },
+  {
+   "id": "CID5291",
+   "title": "Imatinib (CID 5291)",
+   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5291",
+   "content": {
+    "cid": 5291,
+    "iupac_name": "4-[(4-methylpiperazino)methyl]-N-[4-methyl-3-[[4-(3-pyridyl)pyrimidin-2-yl]amino]phenyl]benzamide",
+    "molecular_formula": "C29H31N7O",
+    "molecular_weight": "493.6",
+    "synonyms": [
+     "Imatinib",
+     "152459-95-5",
+     "Glamox",
+     "N-(4-Methyl-3-((4-(pyridin-3-yl)pyrimidin-2-yl)amino)phenyl)-4-((4-methylpiperazin-1-yl)methyl)benzamide",
+     "Imatinibum",
+     "BKJ8M8G5HI",
+     "4-[(4-methyl-1-piperazinyl)methyl]-N-[4-methyl-3-[[4-(3-pyridinyl)-2-pyrimidinyl]amino]phenyl]benzamide",
+     "NSC-743414",
+     "NSC-759854",
+     "N-(4-methyl-3-{[4-(pyridin-3-yl)pyrimidin-2-yl]amino}phenyl)-4-[(4-methylpiperazin-1-yl)methyl]benzamide"
+    ],
+    "canonical_smiles": "CC1=C(C=C(C=C1)NC(=O)C2=CC=C(C=C2)CN3CCN(CC3)C)NC4=NC=CC(=N4)C5=CN=CC=C5",
+    "isomeric_smiles": "N/A",
+    "inchi": "InChI=1S/C29H31N7O/c1-21-5-10-25(18-27(21)34-29-31-13-11-26(33-29)24-4-3-12-30-19-24)32-28(37)23-8-6-22(7-9-23)20-36-16-14-35(2)15-17-36/h3-13,18-19H,14-17,20H2,1-2H3,(H,32,37)(H,31,33,34)",
+    "inchikey": "KTUFNOKKBVMGRW-UHFFFAOYSA-N",
+    "xlogp": 3.5,
+    "tpsa": "N/A",
+    "complexity": "N/A",
+    "h_bond_donor_count": "N/A",
+    "h_bond_acceptor_count": "N/A",
+    "rotatable_bond_count": "N/A",
+    "exact_mass": "N/A",
+    "monoisotopic_mass": "N/A",
+    "heavy_atom_count": "N/A",
+    "formal_charge": "N/A",
+    "all_properties": {
+     "Compound": 1,
+     "Compound Complexity": 706,
+     "Count": 7,
+     "IUPAC Name": "4-[(4-methylpiperazino)methyl]-N-[4-methyl-3-[[4-(3-pyridyl)pyrimidin-2-yl]amino]phenyl]benzamide",
+     "InChI": "InChI=1S/C29H31N7O/c1-21-5-10-25(18-27(21)34-29-31-13-11-26(33-29)24-4-3-12-30-19-24)32-28(37)23-8-6-22(7-9-23)20-36-16-14-35(2)15-17-36/h3-13,18-19H,14-17,20H2,1-2H3,(H,32,37)(H,31,33,34)",
+     "InChIKey": "KTUFNOKKBVMGRW-UHFFFAOYSA-N",
+     "Log P": 3.5,
+     "Mass": "493.25900864",
+     "Molecular Formula": "C29H31N7O",
+     "Molecular Weight": "493.6",
+     "SMILES": "CC1=C(C=C(C=C1)NC(=O)C2=CC=C(C=C2)CN3CCN(CC3)C)NC4=NC=CC(=N4)C5=CN=CC=C5",
+     "Topological": 86.3,
+     "Weight": "493.25900864"
+    },
+    "additional_properties": {
+     "CID": 5291,
+     "MolecularFormula": "C29H31N7O",
+     "MolecularWeight": "493.6",
+     "XLogP": 3.5,
+     "TPSA": 86.3,
+     "HBondDonorCount": 2,
+     "HBondAcceptorCount": 7
+    }
+   },
+   "source": "valyu/valyu-pubchem",
+   "price": 0.003,
+   "length": 2073,
+   "data_type": "structured",
+   "metadata": {},
+   "relevance_score": 0.97
+  },
+  {
+   "title": "Imatinib | C29H31N7O | CID 5291 - PubChem - NIH",
+   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/Imatinib",
+   "content": "Imatinib Imatinib | C29H31N7O | CID 5291 - structure, chemical names, physical and chemical properties, classification, patents, literature, biological activities, safety/hazards/toxicity information, supplier lists, and more. 7\n\nPrimary Hazards\nIrritant\nHealth Hazard\n\nMolecular Formula\n- C\\_29H\\_31N\\_7O\nSynonyms\n- Imatinib - Imatinib - Imatinib\n- 152459-95-5 - 152459-95-5\n- Glamox - Glamox\n- N-(4-Methyl-3-((4-(pyridin-3-yl)pyrimidin-2-yl)amino)phenyl)-4-((4-methylpiperazin-1-yl)methyl)benzamide - N-(4-Methyl-3-((4-(pyridin-3-yl)pyrimidin-2-yl)amino)phenyl)-4-((4-methylpiperazin-1-yl)methyl)benzamide\n- Imatinibum - Imatinibum\nMolecular Weight\n493.6 g/mol\nComputed by PubChem Computed by PubChem Computed by PubChem Computed by PubChem Computed by PubChem Computed by PubChem Computed by PubChem 2.2 (PubChem release 2025.09.15) Computed by PubChem 2.2 (PubChem release 2025.09.15) Computed by PubChem 2.2 (PubChem release 2025.09.15) Computed by PubChem 2.2 (PubChem release 2025.09.15) Computed by PubChem 2.2 (PubChem release 2025.09.15) 0 0 0 0 0\n\nDates\n- Create: 2005-03-25\n- Modify: 2026-12-05\n\nImatinib is a benzamide obtained by formal condensation of the carboxy group of 4-[(4-methylpiperazin-1-yl)methyl]benzoic acid with the primary aromatic amino group of 4-methyl-*N*^3-[4-(pyridin-3-yl)pyrimidin-2-yl]benzene-1,3-diamine. Used (as its mesylate salt) for treatment of chronic myelogenous leukemia and gastrointestinal stromal tumours.\nIt has a role as an antineoplastic agent, a tyrosine kinase inhibitor and an apoptosis inducer. It is a member of benzamides, a member of pyridines, an aromatic amine, a member of pyrimidines and a N-methylpiperazine. It is functionally related to a benzamide.\nImatinib is a small molecule kinase inhibitor that revolutionized the treatment of cancer, particularly chronic myeloid leukemia, in 2001. It was deemed a \"miracle drug\" due to its clinical success, as oncologist Dr. Brian noted that \"complete hematologic responses were observed in 53 of 54 patients with CML treated with a daily dosage of 300 mg or more and typically occurred in the first four weeks of therapy\"..\nThe discovery of imatinib also established a new group of therapy called \"targeted therapy\", since treatment can be tailored specifically to the unique cancer genetics of each patient. Imatinib was approved on February 1st ,2001 by the FDA and November 7th, 2001 by the EMA; however, its European approval has been withdrawn in October 2023.\nImatinib is a Kinase Inhibitor. The mechanism of action of imatinib is as a Bcr-Abl Tyrosine Kinase Inhibitor, and Cytochrome P450 3A4 Inhibitor, and Cytochrome P450 2D6 Inhibitor.\nSee also: Imatinib Mesylate (active moiety of).\nChemical Structure Depiction\nImatinib.png\n### 1.2 3D Conformer\nLoading…\n4-[(4-methylpiperazin-1-yl)methyl]-*N*-[4-methyl-3-[(4-pyridin-3-ylpyrimidin-2-yl)amino]phenyl]benzamide\nComputed by Lexichem TK 2.9.3 (PubChem release 2025.09.15)\nInChI=1S/C29H31N7O/c1-21-5-10-25(18-27(21)34-29-31-13-11-26",
+   "description": "Imatinib Imatinib | C29H31N7O | CID 5291 - structure, chemical names, physical and chemical properties, classification, patents, literature, biological activities, safety/hazards/toxicity information, supplier lists, and more. 7",
+   "source": "web",
+   "price": 0.000625,
+   "length": 3000,
+   "data_type": "unstructured",
+   "source_type": "website",
+   "publication_date": "2026-05-02",
+   "crawl_date": "2026-12-10",
+   "id": "https://pubchem.ncbi.nlm.nih.gov/compound/Imatinib",
+   "relevance_score": 0.9548965513331434
+  },
+  {
+   "title": "Imatinib Mesylate | C30H35N7O4S | CID 123596 - PubChem",
+   "url": "https://pubchem.ncbi.nlm.nih.gov/compound/Imatinib-Mesylate",
+   "content": "Imatinib Mesylate | C30H35N7O4S | CID 123596 - structure, chemical names, physical and chemical properties, classification, patents, literature, biological activities, safety/hazards/toxicity information, supplier lists, and more. 0 0 0 0 0 0\n\n7O4\n\n2\n\nPrimary Hazards\nIrritant\n\nMolecular Formula\n- C\\_30H\\_35N\\_7O\\_4S\nSynonyms\n- Imatinib mesylate\n- 220127-57-1\n- Gleevec\n- Glivec\n- Imatinib mesilate - Imatinib mesilate\nMolecular Weight Molecular Weight\n589.7 g/mol 589.7 g/mol\nComputed by PubChem Computed by PubChem Computed by PubChem Computed by PubChem Computed by PubChem Computed by PubChem Computed by PubChem Computed by PubChem Computed by PubChem 2.2 (PubChem release 2025.09.15) Computed by PubChem 2.2 (PubChem release 2025.09.15) Computed by PubChem 2.2 (PubChem release 2025.09.15) Computed by PubChem 2.2 (PubChem release 2025.09.15) Computed by PubChem 2.2 (PubChem release 2025.09.15)\nParent Compound\nCID 5291 (Imatinib) CID 5291 (Imatinib) CID 5291 (Imatinib) CID 5291 (Imatinib)\nComponent Compounds\n\nCID 6395 (Methanesulfonic Acid) CID 6395 (Methanesulfonic Acid)\n\n- Modify: 2026-12-05\n\nImatinib methanesulfonate is a methanesulfonate (mesylate) salt that is the monomesylate salt of imatinib. Used for treatment of chronic myelogenous leukemia and gastrointestinal stromal tumours. It has a role as an anticoronaviral agent, an antineoplastic agent, a tyrosine kinase inhibitor and an apoptosis inducer. It contains an imatinib.\nImatinib Mesylate is the mesylate salt of imatinib, a tyrosine kinase inhibitor with antineoplastic activity. Imatinib binds to an intracellular pocket located within tyrosine kinases (TK), thereby inhibiting ATP binding and preventing phosphorylation and the subsequent activation of growth receptors and their downstream signal transduction pathways. This agent inhibits TK encoded by the bcr-abl oncogene as well as receptor TKs encoded by the c-kit and platelet-derived growth factor receptor (PDGFR) oncogenes.\nInhibition of the bcr-abl TK results in decreased proliferation and enhanced apoptosis in malignant cells of Philadelphia-positive (Ph+) hematological malignancies such as CML and ALL; effects on c-kit TK activity inhibit mast-cell and cellular proliferation in those diseases overexpressing c-kit, such as mastocytosis and gastrointestinal stromal tumor (GIST). positive positive\n\nA tyrosine kinase inhibitor and ANTINEOPLASTIC AGENT that inhibits the BCR-ABL kinase created by chromosome rearrangements in CHRONIC MYELOID LEUKEMIA and ACUTE LYMPHOBLASTIC LEUKEMIA, as well as PDG-derived tyrosine kinases that are overexpressed in gastrointestinal stromal tumors.\nSee also: Dasatinib (related); Axitinib (related); Imatinib (has active moiety).\nChemical Structure Depiction\nImatinib Mesylate.png\n### 1.2 3D Conformer\n3D Conformer of Parent\nmethanesulfonic acid;4-[(4-methylpiperazin-1-yl)methyl]-*N*-[4-methyl-3-[(4-pyridin-3-ylpyrimidin-2-yl)amino]phenyl]benzamide\nComputed by Lexichem TK 2.9.3 (PubChem release 2025.09.15)\nInChI=1",
+   "description": "Imatinib Mesylate | C30H35N7O4S | CID 123596 - structure, chemical names, physical and chemical properties, classification, patents, literature, biological activities, safety/hazards/toxicity information, supplier lists, and more. 0 0 0 0 0 0",
+   "source": "web",
+   "price": 0.000625,
+   "length": 3000,
+   "data_type": "unstructured",
+   "source_type": "website",
+   "publication_date": "2026-12-09",
+   "crawl_date": "2026-12-09",
+   "id": "https://pubchem.ncbi.nlm.nih.gov/compound/Imatinib-Mesylate",
+   "relevance_score": 0.9241096342842061
+  },
+  {
+   "title": "Imatinib: Uses, Interactions, Mechanism of Action | DrugBank",
+   "url": "https://go.drugbank.com/drugs/DB00619",
+   "content": "# Imatinib\n\n[**Star**](https://go.drugbank.com/public_users/log_in?record_star_accession=DB00619)**21**\n\nDB00619ApprovedInvestigationalSmall molecule[Kinase Inhibitor](https://go.drugbank.com/categories/DBCAT003325)\n\nImatinib is a tyrosine kinase inhibitor used to treat a number of leukemias, myelodysplastic/myeloproliferative disease, systemic mastocytosis, hypereosinophilic syndrome, dermatofibrosarcoma protuberans, and gastrointestinal stromal tumors. Imatinib is a small molecule kinase inhibitor that revolutionized the treatment of cancer, particularly chronic myeloid leukemia, in 2001.\n\n![Chemical structure of Imatinib](https://go.drugbank.com/structures/DB00619/thumb.svg)\n\nMechanismImatinib mesylate is a protein-tyrosine kinase inhibitor that inhibits the BCR-ABL tyrosine kinase, the constitutively active tyrosine kinase created by the Philadelphia chromosome abnormality in CML. Although the function of normal BCR is still unclear, ABL activation is overexpressed in various tumors and is heavily implicated in cancer cells growth and survival. Imatinib inhibits the BCR-ABL protein by binding to the ATP pocket in the active site, thus preventing downstream phosphorylation of target protein.\n\nImatinib is also an inhibitor of the receptor tyrosine kinases for platelet-derived growth factor (PDGF) and stem cell factor (SCF), c-Kit, and inhibits PDGF- and SCF-mediated cellular events. In vitro, imatinib inhibits proliferation and induces apoptosis in GIST cells, which express an activating c-Kit mutation.\n\nRead more\n\nCurator reviewed · 5 references\n\nPrimary indicationImatinib is indicated for the treatment of adult and pediatric chronic myeloid leukemia with Philadelphia chromosome mutation (Ph+) in blast crisis, accelerated phase, or chronic phase after IFN-alpha therapy failure.Curator reviewed · 23 structured indicationsFormula / weightC29H31N7O · 493.6027 g/mol (avg)First approvalCanada, 2003 · United States, 2001 · European Union, 2016Code namesCGP-57148 · CGP-57148B · QTI-571\n\nBrand names- Gleevec\n- Glivec\n- Imatinib Teva\n- Imkeldi\n\nResolves to\n\nCompound[**UNII**`BKJ8M8G5HI`](https://drugs.ncats.io/drug/BKJ8M8G5HI)[**CAS**`152459-95-5`](https://commonchemistry.cas.org/detail?cas_rn=152459-95-5)[**ChEMBL**`CHEMBL941`](http://www.ebi.ac.uk/chembldb/index.php/compound/inspect/CHEMBL941)[**ChEBI**`45783`](http://www.ebi.ac.uk/chebi/searchId.do?chebiId=45783)[**PubChem**`5291`](http://pubchem.ncbi.nlm.nih.gov/summary/summary.cgi?cid=5291)[**KEGG**`D01441`](http://www.genome.jp/dbget-bin/www_bget?drug:D01441)Clinical / RWD[**RxNorm**`282388`](https://mor.nlm.nih.gov/RxNav/search?searchBy=RXCUI&searchTerm=282388)[**ATC**`L01EA01`](https://go.drugbank.com/atc/L01EA01)[**PharmGKB**`PA10804`](http://www.pharmgkb.org/drug/PA10804)Structure[**InChIKey**`KTUFNOKKBVMGRW-UHFFFAOYSA-N`](https://pubchem.ncbi.nlm.nih.",
+   "description": "Imatinib is a tyrosine kinase inhibitor used to treat a number of leukemias, myelodysplastic/myeloproliferative disease, systemic mastocytosis, hypereosinophilic syndrome, dermatofibrosarcoma protuberans, and gastrointestinal stromal tumors.",
+   "source": "web",
+   "price": 0.000625,
+   "length": 2857,
+   "data_type": "unstructured",
+   "source_type": "website",
+   "publication_date": "2005-06-13",
+   "crawl_date": "2026-12-11",
+   "id": "https://go.drugbank.com/drugs/DB00619",
+   "relevance_score": 0.9028733324844724
+  }
+ ],
+ "results_by_source": {
+  "web": 3,
+  "proprietary": 2
+ },
+ "total_deduction_dollars": 0.007875,
+ "total_characters": 13100
+}

@@ -25,10 +25,15 @@ export interface StepSpec<T> {
   run(signal: AbortSignal): Promise<{ value: T; costUsd: number }>;
 }
 
+/**
+ * Why a step was not run. cap: its worst case did not fit what is left of the cap. wrap_up: it was optional
+ * and the task is past 80% of the cap. step_limit: the task has used its paid calls (the writer's are kept back).
+ */
+export type SkipReason = 'cap' | 'wrap_up' | 'step_limit';
+
 export type StepOutcome<T> =
   | { status: 'done'; value: T; replayed: boolean }
-  /** Not run: its worst case did not fit the cap, or it was optional and the task is past 80%. */
-  | { status: 'skipped_budget' };
+  | { status: 'skipped'; reason: SkipReason };
 
 /**
  * Runs one step at most once per task. A step already done is replayed from the ledger. A paid step reserves
@@ -82,8 +87,13 @@ export interface PipelineResult {
 /** Thrown by the pipeline to end the task as failed with a reason of its own (no_sources, invalid_output, step_limit). */
 export class PipelineStop extends Error {
   override readonly name = 'PipelineStop';
-  constructor(readonly reason: FailedReason, readonly step?: string) {
+  readonly reason: FailedReason;
+  readonly step: string | undefined;
+
+  constructor(reason: FailedReason, step?: string) {
     super(`pipeline stopped: ${reason}${step ? ` at ${step}` : ''}`);
+    this.reason = reason;
+    this.step = step;
   }
 }
 

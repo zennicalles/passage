@@ -1,0 +1,589 @@
+[
+ {
+  "file": "e1-trials-Q1-clinical-trials.json",
+  "exp": "e1-trials",
+  "question": "Q1",
+  "query": "semaglutide major adverse cardiovascular events obesity without diabetes",
+  "options": {
+   "includedSources": [
+    "valyu/valyu-clinical-trials"
+   ],
+   "maxNumResults": 3,
+   "responseLength": 3000
+  },
+  "costUsd": 0.015,
+  "ms": 2191,
+  "txId": "tx_fe03cca9-b708-4cb3-b439-2d1dfa91eb85"
+ },
+ {
+  "file": "e1-labels-Q1-drug-labels.json",
+  "exp": "e1-labels",
+  "question": "Q1",
+  "query": "semaglutide major adverse cardiovascular events obesity without diabetes",
+  "options": {
+   "includedSources": [
+    "valyu/valyu-drug-labels"
+   ],
+   "maxNumResults": 2,
+   "responseLength": 3000
+  },
+  "costUsd": 0.006,
+  "ms": 3942,
+  "txId": "tx_118a6058-e08c-4945-b695-5ae1748b7c62"
+ },
+ {
+  "file": "e1-chemrxiv-Q3-chemrxiv.json",
+  "exp": "e1-chemrxiv",
+  "question": "Q3",
+  "query": "perovskite solar cell operational stability degradation encapsulation",
+  "options": {
+   "includedSources": [
+    "valyu/valyu-chemrxiv"
+   ],
+   "maxNumResults": 2,
+   "responseLength": 3000
+  },
+  "costUsd": 0.01,
+  "ms": 924,
+  "txId": "tx_6e30ffce-7c89-4247-8768-8d27f20b2c5c"
+ },
+ {
+  "file": "e1-patents-Q4-patents.json",
+  "exp": "e1-patents",
+  "question": "Q4",
+  "query": "sulfide solid-state electrolyte lithium battery",
+  "options": {
+   "includedSources": [
+    "valyu/valyu-patents"
+   ],
+   "maxNumResults": 2,
+   "responseLength": 3000
+  },
+  "costUsd": 0.016,
+  "ms": 3992,
+  "txId": "tx_5439a02e-270d-4aa8-9805-5f2208a0cb7c"
+ },
+ {
+  "file": "e1-epo-Q4-patents-epo.json",
+  "exp": "e1-epo",
+  "question": "Q4",
+  "query": "sulfide solid-state electrolyte lithium battery",
+  "options": {
+   "includedSources": [
+    "valyu/valyu-patents-epo"
+   ],
+   "maxNumResults": 2,
+   "responseLength": 3000
+  },
+  "costUsd": 0.016,
+  "ms": 4759,
+  "txId": "tx_057d908e-072d-4077-80e9-9dbe7127ece5"
+ },
+ {
+  "file": "e1-medrxiv-Q5-none.json",
+  "exp": "e1-medrxiv",
+  "question": "Q5",
+  "query": "retatrutide phase 3 trial results",
+  "options": {
+   "includedSources": [
+    "valyu/valyu-medrxiv"
+   ],
+   "maxNumResults": 3,
+   "responseLength": 3000
+  },
+  "costUsd": 0,
+  "ms": 646,
+  "txId": "tx_c59278cb-2cd4-407e-817b-1ab5c9bbf166"
+ },
+ {
+  "file": "e1-trials-Q6-none.json",
+  "exp": "e1-trials",
+  "question": "Q6",
+  "query": "zorbitinib glioblastoma efficacy",
+  "options": {
+   "includedSources": [
+    "valyu/valyu-clinical-trials"
+   ],
+   "maxNumResults": 3,
+   "responseLength": 3000
+  },
+  "costUsd": 0,
+  "ms": 342
+ },
+ {
+  "file": "e1-opentargets-Q7-open-targets.json",
+  "exp": "e1-opentargets",
+  "question": "Q7",
+  "query": "PCSK9 loss-of-function variants LDL cholesterol coronary heart disease",
+  "options": {
+   "includedSources": [
+    "valyu/valyu-open-targets"
+   ],
+   "maxNumResults": 2,
+   "responseLength": 3000
+  },
+  "costUsd": 0.003,
+  "ms": 2615,
+  "txId": "tx_1e3de819-c1ed-4bc1-b529-d8aa9180dabd"
+ },
+ {
+  "file": "e1-base-Q8-chembl+pubchem+web.json",
+  "exp": "e1-base",
+  "question": "Q8",
+  "query": "imatinib physicochemical properties and molecular targets",
+  "options": {
+   "maxNumResults": 5,
+   "maxPrice": 10,
+   "responseLength": 3000
+  },
+  "costUsd": 0.007875,
+  "ms": 4736,
+  "txId": "tx_2c7dbbbf-4364-4e0c-94d1-761903e3fc31"
+ },
+ {
+  "file": "e1-who-Q10-who-gho.json",
+  "exp": "e1-who",
+  "question": "Q10",
+  "query": "global measles vaccination coverage since 2019",
+  "options": {
+   "includedSources": [
+    "valyu/valyu-who-gho"
+   ],
+   "maxNumResults": 2,
+   "responseLength": 3000
+  },
+  "costUsd": 0.003,
+  "ms": 2706,
+  "txId": "tx_383942d0-3034-4ae8-954d-da44738e141e"
+ },
+ {
+  "file": "e1-fdaevents-Q11-none.json",
+  "exp": "e1-fdaevents",
+  "question": "Q11",
+  "query": "GLP-1 receptor agonist acute pancreatitis adverse events",
+  "options": {
+   "includedSources": [
+    "valyu/valyu-openfda-drug-events"
+   ],
+   "maxNumResults": 2,
+   "responseLength": 3000
+  },
+  "costUsd": 0,
+  "ms": 1208
+ },
+ {
+  "file": "c-abstracts-Q1-pubmed.json",
+  "exp": "c-abstracts",
+  "question": "Q1",
+  "query": "semaglutide major adverse cardiovascular events obesity without diabetes",
+  "options": {
+   "includedSources": [
+    "valyu/valyu-pubmed"
+   ],
+   "maxNumResults": 5,
+   "includeAbstracts": true,
+   "responseLength": 3000
+  },
+  "costUsd": 0.0015625,
+  "ms": 4459,
+  "txId": "tx_b138ea62-b96f-49d0-afcf-06b7f5a6c8be"
+ },
+ {
+  "file": "c-scope-strict-Q9-arxiv+pubmed+biorxiv.json",
+  "exp": "c-scope-strict",
+  "question": "Q9",
+  "query": "AlphaFold 3 protein-ligand complex prediction accuracy compared with docking",
+  "options": {
+   "includedSources": [
+    "valyu/valyu-arxiv",
+    "valyu/valyu-biorxiv",
+    "valyu/valyu-pubmed"
+   ],
+   "scopePolicy": "strict",
+   "maxNumResults": 6,
+   "responseLength": 3000
+  },
+  "costUsd": 0.001875,
+  "ms": 3683,
+  "txId": "tx_ad113d4c-cd67-4ebc-b921-8a4d78c27b30"
+ },
+ {
+  "file": "c-proprietary-Q7-pubmed+medrxiv.json",
+  "exp": "c-proprietary",
+  "question": "Q7",
+  "query": "PCSK9 loss-of-function variants LDL cholesterol coronary heart disease",
+  "options": {
+   "searchType": "proprietary",
+   "maxNumResults": 5,
+   "maxPrice": 10,
+   "responseLength": 3000
+  },
+  "costUsd": 0.0015625,
+  "ms": 4858,
+  "txId": "tx_0158c8de-917a-48b0-bcd4-f0dc105eab3d"
+ },
+ {
+  "file": "plan-Q1-clinical-trials.json",
+  "exp": "plan",
+  "question": "Q1",
+  "query": "semaglutide cardiovascular outcomes obesity",
+  "options": {
+   "includedSources": [
+    "valyu/valyu-clinical-trials"
+   ],
+   "maxNumResults": 3,
+   "responseLength": 4000
+  },
+  "costUsd": 0.015,
+  "ms": 1703,
+  "txId": "tx_e9722ddc-d090-49c3-beec-f37295499364"
+ },
+ {
+  "file": "plan-Q1-pubmed.json",
+  "exp": "plan",
+  "question": "Q1",
+  "query": "semaglutide obesity heart failure kidney outcomes prespecified analysis",
+  "options": {
+   "includedSources": [
+    "valyu/valyu-pubmed"
+   ],
+   "includeAbstracts": true,
+   "maxNumResults": 5,
+   "responseLength": 4000
+  },
+  "costUsd": 0.0015625,
+  "ms": 1714,
+  "txId": "tx_0e4e2c82-d2ad-4c41-9e3b-d7302b5a0b7c"
+ },
+ {
+  "file": "plan-Q1-pubmed-2.json",
+  "exp": "plan",
+  "question": "Q1",
+  "query": "semaglutide cardiovascular outcomes trial overweight obesity without diabetes randomized",
+  "options": {
+   "includedSources": [
+    "valyu/valyu-pubmed"
+   ],
+   "includeAbstracts": true,
+   "maxNumResults": 5,
+   "responseLength": 4000
+  },
+  "costUsd": 0.0015625,
+  "ms": 2189,
+  "txId": "tx_1f9e7bf5-f615-47da-94f7-cc8f4483de66"
+ },
+ {
+  "file": "plan-Q2-pubmed.json",
+  "exp": "plan",
+  "question": "Q2",
+  "query": "SGLT2 inhibitor heart failure preserved ejection fraction randomized trial",
+  "options": {
+   "includedSources": [
+    "valyu/valyu-pubmed"
+   ],
+   "includeAbstracts": true,
+   "maxNumResults": 5,
+   "responseLength": 4000
+  },
+  "costUsd": 0.0015625,
+  "ms": 905,
+  "txId": "tx_d24f1949-40f4-42d9-bd42-837c3b64fb1d"
+ },
+ {
+  "file": "plan-Q2-clinical-trials.json",
+  "exp": "plan",
+  "question": "Q2",
+  "query": "SGLT2 inhibitor heart failure phase 3 cardiovascular death or worsening heart failure",
+  "options": {
+   "includedSources": [
+    "valyu/valyu-clinical-trials"
+   ],
+   "maxNumResults": 3,
+   "responseLength": 4000
+  },
+  "costUsd": 0.015,
+  "ms": 1481,
+  "txId": "tx_2bd8674f-ca57-4b2c-baf4-c5f1c4aa9519"
+ },
+ {
+  "file": "plan-Q2-pubmed-2.json",
+  "exp": "plan",
+  "question": "Q2",
+  "query": "SGLT2 inhibitor heart failure reduced ejection fraction randomized trial cardiovascular death hospitalization",
+  "options": {
+   "includedSources": [
+    "valyu/valyu-pubmed"
+   ],
+   "includeAbstracts": true,
+   "maxNumResults": 5,
+   "responseLength": 4000
+  },
+  "costUsd": 0.0015625,
+  "ms": 3394,
+  "txId": "tx_5c574729-6060-45c9-b54b-07d3c100b112"
+ },
+ {
+  "file": "plan-Q7-pubmed.json",
+  "exp": "plan",
+  "question": "Q7",
+  "query": "PCSK9 loss-of-function sequence variants LDL cholesterol coronary heart disease cohort",
+  "options": {
+   "includedSources": [
+    "valyu/valyu-pubmed"
+   ],
+   "includeAbstracts": true,
+   "maxNumResults": 5,
+   "responseLength": 4000
+  },
+  "costUsd": 0.0015625,
+  "ms": 1246,
+  "txId": "tx_28d60a54-e6c4-4896-96de-c2a11dc100f4"
+ },
+ {
+  "file": "plan-Q1-web.json",
+  "exp": "plan",
+  "question": "Q1",
+  "query": "semaglutide cardiovascular outcomes obesity without diabetes trial results",
+  "options": {
+   "searchType": "web",
+   "maxNumResults": 5,
+   "responseLength": 4000,
+   "sourceBiases": {
+    "nejm.org": 5,
+    "thelancet.com": 4,
+    "jamanetwork.com": 4,
+    "nature.com": 3,
+    "pubmed.ncbi.nlm.nih.gov": 4,
+    "clinicaltrials.gov": 3
+   }
+  },
+  "costUsd": 0.003125,
+  "ms": 5059,
+  "txId": "tx_efa1957d-15d5-4b82-9063-aa5c993d43c9"
+ },
+ {
+  "file": "plan-Q2-web.json",
+  "exp": "plan",
+  "question": "Q2",
+  "query": "SGLT2 inhibitors heart failure phase 3 trials results",
+  "options": {
+   "searchType": "web",
+   "maxNumResults": 5,
+   "responseLength": 4000,
+   "sourceBiases": {
+    "nejm.org": 5,
+    "thelancet.com": 4,
+    "jamanetwork.com": 4,
+    "nature.com": 3,
+    "pubmed.ncbi.nlm.nih.gov": 4,
+    "clinicaltrials.gov": 3
+   }
+  },
+  "costUsd": 0.003125,
+  "ms": 3100,
+  "txId": "tx_db7ee4a3-531d-4acb-8453-da9badc7f6a8"
+ },
+ {
+  "file": "plan-Q7-pubmed-2.json",
+  "exp": "plan",
+  "question": "Q7",
+  "query": "PCSK9 inhibitor cardiovascular outcomes trial evolocumab alirocumab",
+  "options": {
+   "includedSources": [
+    "valyu/valyu-pubmed"
+   ],
+   "includeAbstracts": true,
+   "maxNumResults": 5,
+   "responseLength": 4000
+  },
+  "costUsd": 0.0015625,
+  "ms": 1540,
+  "txId": "tx_eac45522-f588-40cb-b8ac-f79d3294ed0b"
+ },
+ {
+  "file": "plan-Q7-clinical-trials.json",
+  "exp": "plan",
+  "question": "Q7",
+  "query": "PCSK9 inhibitor cardiovascular outcomes",
+  "options": {
+   "includedSources": [
+    "valyu/valyu-clinical-trials"
+   ],
+   "maxNumResults": 3,
+   "responseLength": 4000
+  },
+  "costUsd": 0.015,
+  "ms": 1328,
+  "txId": "tx_fe6131d0-696e-4e82-b692-07241a5b28cb"
+ },
+ {
+  "file": "plan-Q7-web.json",
+  "exp": "plan",
+  "question": "Q7",
+  "query": "PCSK9 inhibitors cardiovascular outcomes trial results",
+  "options": {
+   "searchType": "web",
+   "maxNumResults": 5,
+   "responseLength": 4000,
+   "sourceBiases": {
+    "nejm.org": 5,
+    "thelancet.com": 4,
+    "jamanetwork.com": 4,
+    "nature.com": 3,
+    "pubmed.ncbi.nlm.nih.gov": 4,
+    "clinicaltrials.gov": 3
+   }
+  },
+  "costUsd": 0.003125,
+  "ms": 3195,
+  "txId": "tx_20b7ebb8-978a-4cc1-9763-4b0a4b08e693"
+ },
+ {
+  "file": "r2trials-Q2-clinical-trials.json",
+  "exp": "r2trials",
+  "question": "Q2",
+  "query": "EMPEROR-Preserved trial empagliflozin heart failure preserved ejection fraction",
+  "options": {
+   "includedSources": [
+    "valyu/valyu-clinical-trials"
+   ],
+   "maxNumResults": 1,
+   "responseLength": 12000
+  },
+  "costUsd": 0.005,
+  "ms": 2168,
+  "txId": "tx_42226891-fe23-46c7-96d1-1a0b5e83db5a"
+ },
+ {
+  "file": "r2trials-Q2-clinical-trials-2.json",
+  "exp": "r2trials",
+  "question": "Q2",
+  "query": "EMPEROR-Reduced trial empagliflozin heart failure reduced ejection fraction",
+  "options": {
+   "includedSources": [
+    "valyu/valyu-clinical-trials"
+   ],
+   "maxNumResults": 1,
+   "responseLength": 12000
+  },
+  "costUsd": 0.005,
+  "ms": 1108,
+  "txId": "tx_efc2ccef-034a-47d8-b44c-ce0feb6c9f4a"
+ },
+ {
+  "file": "r2web-Q2-web.json",
+  "exp": "r2web",
+  "question": "Q2",
+  "query": "EMPEROR-Preserved trial empagliflozin heart failure preserved ejection fraction primary results",
+  "options": {
+   "searchType": "web",
+   "maxNumResults": 3,
+   "responseLength": 4000,
+   "sourceBiases": {
+    "nejm.org": 5,
+    "thelancet.com": 5,
+    "jamanetwork.com": 5,
+    "pubmed.ncbi.nlm.nih.gov": 4,
+    "nature.com": 3
+   }
+  },
+  "costUsd": 0.001875,
+  "ms": 3941,
+  "txId": "tx_dae69479-75c2-4c49-8b23-700a76d606ae"
+ },
+ {
+  "file": "r2trials-Q7-clinical-trials.json",
+  "exp": "r2trials",
+  "question": "Q7",
+  "query": "FOURIER trial evolocumab cardiovascular outcomes",
+  "options": {
+   "includedSources": [
+    "valyu/valyu-clinical-trials"
+   ],
+   "maxNumResults": 1,
+   "responseLength": 12000
+  },
+  "costUsd": 0.005,
+  "ms": 1500,
+  "txId": "tx_432319bb-98b3-4ade-b845-f9beb02c7dc6"
+ },
+ {
+  "file": "r2web-Q2-web-2.json",
+  "exp": "r2web",
+  "question": "Q2",
+  "query": "EMPEROR-Reduced trial empagliflozin heart failure reduced ejection fraction primary results",
+  "options": {
+   "searchType": "web",
+   "maxNumResults": 3,
+   "responseLength": 4000,
+   "sourceBiases": {
+    "nejm.org": 5,
+    "thelancet.com": 5,
+    "jamanetwork.com": 5,
+    "pubmed.ncbi.nlm.nih.gov": 4,
+    "nature.com": 3
+   }
+  },
+  "costUsd": 0.001875,
+  "ms": 6549,
+  "txId": "tx_8fa61d20-10c6-4cfc-aae2-5991250b67d4"
+ },
+ {
+  "file": "r2trials-Q7-clinical-trials-2.json",
+  "exp": "r2trials",
+  "question": "Q7",
+  "query": "ODYSSEY OUTCOMES trial alirocumab cardiovascular outcomes",
+  "options": {
+   "includedSources": [
+    "valyu/valyu-clinical-trials"
+   ],
+   "maxNumResults": 1,
+   "responseLength": 12000
+  },
+  "costUsd": 0.005,
+  "ms": 1519,
+  "txId": "tx_fda71f22-d58d-4c34-8eb8-18b7f5ac18f5"
+ },
+ {
+  "file": "r2web-Q7-web.json",
+  "exp": "r2web",
+  "question": "Q7",
+  "query": "FOURIER trial evolocumab cardiovascular outcomes primary results",
+  "options": {
+   "searchType": "web",
+   "maxNumResults": 3,
+   "responseLength": 4000,
+   "sourceBiases": {
+    "nejm.org": 5,
+    "thelancet.com": 5,
+    "jamanetwork.com": 5,
+    "pubmed.ncbi.nlm.nih.gov": 4,
+    "nature.com": 3
+   }
+  },
+  "costUsd": 0.001875,
+  "ms": 6314,
+  "txId": "tx_2cb3426a-a0a3-499b-a44c-aa1a70655ecf"
+ },
+ {
+  "file": "r2web-Q7-web-2.json",
+  "exp": "r2web",
+  "question": "Q7",
+  "query": "ODYSSEY OUTCOMES trial alirocumab cardiovascular outcomes primary results",
+  "options": {
+   "searchType": "web",
+   "maxNumResults": 3,
+   "responseLength": 4000,
+   "sourceBiases": {
+    "nejm.org": 5,
+    "thelancet.com": 5,
+    "jamanetwork.com": 5,
+    "pubmed.ncbi.nlm.nih.gov": 4,
+    "nature.com": 3
+   }
+  },
+  "costUsd": 0.001875,
+  "ms": 6554,
+  "txId": "tx_27cb2860-f368-4e19-b005-352c290d1e8a"
+ }
+]

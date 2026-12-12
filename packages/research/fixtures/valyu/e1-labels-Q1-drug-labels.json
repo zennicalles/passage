@@ -1,0 +1,40 @@
+{
+ "success": true,
+ "error": "",
+ "tx_id": "tx_118a6058-e08c-4945-b695-5ae1748b7c62",
+ "query": "semaglutide major adverse cardiovascular events obesity without diabetes",
+ "results": [
+  {
+   "id": "dailymed-42bdd912-2393-44c4-b7e0-47672ca28991",
+   "title": "OZEMPIC (SEMAGLUTIDE) INJECTION, SOLUTION [A-S MEDICATION SOLUTIONS]",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=42bdd912-2393-44c4-b7e0-47672ca28991",
+   "content": "# OZEMPIC (SEMAGLUTIDE) INJECTION, SOLUTION [A-S MEDICATION SOLUTIONS]\n**SetId:** 42bdd912-2393-44c4-b7e0-47672ca28991\n\n## WARNING: RISK OF THYROID C-CELL TUMORS\n- In rodents, semaglutide causes dose-dependent and treatment-duration-dependent thyroid C-cell tumors at clinically relevant exposures. It is unknown whether OZEMPIC causes thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as human relevance of semaglutide-induced rodent thyroid C-cell tumors has not been determined [see Warnings and Precautions ( 5.1 ), Nonclinical Toxicology ( 13.1 )] .\n- OZEMPIC is contraindicated in patients with a personal or family history of MTC or in patients with Multiple Endocrine Neoplasia syndrome type 2 (MEN 2) [see Contraindications ( 4 )] . Counsel patients regarding the potential risk for MTC with the use of OZEMPIC and inform them of symptoms of thyroid tumors (e.g., a mass in the neck, dysphagia, dyspnea, persistent hoarseness). Routine monitoring of serum calcitonin or using thyroid ultrasound is of uncertain value for early detection of MTC in patients treated with OZEMPIC [see Contraindications ( 4 ), Warnings and Precautions ( 5.1 )] .\n\n## 1 INDICATIONS AND USAGE\nOZEMPIC is indicated:\n\n- as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus.\n- to reduce the risk of major adverse cardiovascular events (cardiovascular death, non-fatal myocardial infarction or non-fatal stroke) in adults with type 2 diabetes mellitus and established cardiovascular disease.\n- to reduce the risk of sustained eGFR decline, end-stage kidney disease, and cardiovascular death in adults with type 2 diabetes mellitus and chronic kidney disease.\n\n## 2 DOSAGE AND ADMINISTRATION\n- Administer once weekly at any time of day, with or without meals. ( 2.1 )\n- Start at 0.25 mg once weekly. After 4 weeks, increase the dosage to 0.5 mg once weekly. ( 2.2 )\n- If additional glycemic control is needed, increase the dosage to 1 mg once weekly after at least 4 weeks on the 0.5 mg dose. ( 2.2 )\n- If additional glycemic control is needed, increase the dosage to 2 mg once weekly after at least 4 weeks on the 1 mg dosage. ( 2.2 )\n- To reduce the risk of sustained eGFR decline, end-stage kidney disease and cardiovascular death, increase the dosage to 1 mg once weekly after at least 4 weeks on the 0.5 mg dosage. ( 1 , 2.2 )\n- If a dose is missed, administer within 5 days of missed dose. ( 2.1 )\n- Inject subcutaneously in the abdomen, thigh, or upper arm. ( 2.1 )\n\n## 2.1 Important Administration Instructions\n- Inspect OZEMPIC visually before use. It should appear clear and colorless. Do not use OZEMPIC if particulate matter and coloration is seen.\n- Administer OZEMPIC once weekly, on the same day each week, at any time of the day, with or without meals.\n- Inject OZEMPIC subcutaneously in the abdomen, thigh, or upper arm. Instruct patients to use a different injection site each week when injecting in the same body region.\n",
+   "source": "valyu/valyu-drug-labels",
+   "price": 0.003,
+   "length": 3000,
+   "data_type": "unstructured",
+   "publication_date": "2026-07-31",
+   "metadata": {},
+   "relevance_score": 0.7566940989886446
+  },
+  {
+   "id": "dailymed-27f15fac-7d98-4114-a2ec-92494a91da98",
+   "title": "OZEMPIC (ORAL SEMAGLUTIDE) TABLET RYBELSUS (ORAL SEMAGLUTIDE) TABLET [NOVO NORDISK PHARMACEUTICAL INDUSTRIES, LP]",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27f15fac-7d98-4114-a2ec-92494a91da98",
+   "content": "# OZEMPIC (ORAL SEMAGLUTIDE) TABLET RYBELSUS (ORAL SEMAGLUTIDE) TABLET [NOVO NORDISK PHARMACEUTICAL INDUSTRIES, LP]\n**SetId:** 27f15fac-7d98-4114-a2ec-92494a91da98\n\n## WARNING: RISK OF THYROID C-CELL TUMORS\n- In rodents, semaglutide causes dose-dependent and treatment-duration-dependent thyroid C-cell tumors at clinically relevant exposures. It is unknown whether RYBELSUS and OZEMPIC tablets cause thyroid C-cell tumors, including medullary thyroid carcinoma (MTC), in humans as human relevance of semaglutide-induced rodent thyroid C-cell tumors has not been determined [see Warnings and Precautions ( 5.1 ), Nonclinical Toxicology ( 13.1 )] .\n- RYBELSUS and OZEMPIC tablets are contraindicated in patients with a personal or family history of MTC or in patients with Multiple Endocrine Neoplasia syndrome type 2 (MEN 2) [see Contraindications ( 4 )] . Counsel patients regarding the potential risk for MTC with the use of RYBELSUS or OZEMPIC tablets and inform them of symptoms of thyroid tumors (e.g., a mass in the neck, dysphagia, dyspnea, persistent hoarseness). Routine monitoring of serum calcitonin or using thyroid ultrasound is of uncertain value for early detection of MTC in patients treated with RYBELSUS or OZEMPIC tablets [see Contraindications ( 4 ), Warnings and Precautions ( 5.1 )].\n\n## 1 INDICATIONS AND USAGE\nRYBELSUS and OZEMPIC tablets are indicated:\n\n- as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus.\n- to reduce the risk of major adverse cardiovascular (CV) events (CV death, non-fatal myocardial infarction or non-fatal stroke) in adults with type 2 diabetes mellitus who are at high risk for these events.\n\n## 2 DOSAGE AND ADMINISTRATION\nRecommended Starting, Escalation and Maintenance Dosage of RYBELSUS and OZEMPIC Tablets ( 2.2 )\n\nRYBELSUS ( 2.2 )\n\nOZEMPIC Tablets ( 2.2 )\n\n- RYBELSUS and OZEMPIC tablets are not substitutable on a mg-to-mg basis.\n- Take RYBELSUS or OZEMPIC tablets orally once daily on an empty stomach in the morning with water (up to 4 ounces of water); do not take with other liquids besides water. ( 2.1 )\n- Swallow tablets whole. Do not split, crush, chew or dissolve in any solution. ( 2.1 )\n- After taking RYBELSUS or OZEMPIC tablets, wait at least 30 minutes before eating food, drinking beverages or taking other oral medications. ( 2.1 )\n- See the Full Prescribing Information for instructions on switching between RYBELSUS and OZEMPIC tablets ( 2.3 ) and from OZEMPIC injections to RYBELSUS or OZEMPIC tablets. ( 2.4 )\n\n- Day 1 to 30: Recommended starting dosage is 3 mg orally once daily for 30 days (this dosage is not effective for glycemic control)\n- Days 31 to 60: Increase the dosage to 7 mg orally once daily.\n- On Day 61 or thereafter, if: ( 2.2 )\n- o No additional glycemic control is needed, maintain the dosage at 7 mg orally once daily.\n- o Additional glycemic control is needed, increase the dosage to 14 mg orally once daily.\n\n- Day 1 to 30: Recommended starting dos",
+   "source": "valyu/valyu-drug-labels",
+   "price": 0.003,
+   "length": 3000,
+   "data_type": "unstructured",
+   "publication_date": "2026-08-19",
+   "metadata": {},
+   "relevance_score": 0.7303611999209584
+  }
+ ],
+ "results_by_source": {
+  "web": 0,
+  "proprietary": 2
+ },
+ "total_deduction_dollars": 0.006,
+ "total_characters": 6000
+}

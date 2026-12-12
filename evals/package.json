@@ -1,0 +1,13 @@
+{
+  "name": "evals",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "questions:validate": "node src/questions/validate.ts",
+    "questions:check-ids": "node src/questions/check-ids.ts",
+    "questions:split": "node src/questions/split.ts"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

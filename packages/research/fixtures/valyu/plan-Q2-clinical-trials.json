@@ -1,0 +1,74 @@
+{
+ "success": true,
+ "error": "",
+ "tx_id": "tx_2bd8674f-ca57-4b2c-baf4-c5f1c4aa9519",
+ "query": "SGLT2 inhibitor heart failure phase 3 cardiovascular death or worsening heart failure",
+ "results": [
+  {
+   "id": "NCT03036124",
+   "title": "Study to Evaluate the Effect of Dapagliflozin on the Incidence of Worsening Heart Failure or Cardiovascular Death in Patients With Chronic Heart Failure With Reduced Ejection Fraction",
+   "url": "https://clinicaltrials.gov/study/NCT03036124",
+   "content": "{\"nct_id\":\"NCT03036124\",\"brief_title\":\"Study to Evaluate the Effect of Dapagliflozin on the Incidence of Worsening Heart Failure or Cardiovascular Death in Patients With Chronic Heart Failure\",\"official_title\":\"Study to Evaluate the Effect of Dapagliflozin on the Incidence of Worsening Heart Failure or Cardiovascular Death in Patients With Chronic Heart Failure With Reduced Ejection Fraction\",\"acronym\":\"DAPA-HF\",\"overall_status\":\"COMPLETED\",\"start_date\":\"2017-02-08\",\"start_date_type\":\"ACTUAL\",\"completion_date\":\"2019-07-17\",\"completion_date_type\":\"ACTUAL\",\"study_completion_date\":\"2019-07-17\",\"study_completion_date_type\":\"ACTUAL\",\"study_first_posted\":\"2017-01-30\",\"last_update_posted\":\"2020-09-01\",\"results_first_posted\":\"2020-09-01\",\"study_type\":\"INTERVENTIONAL\",\"phases\":\"PHASE3\",\"allocation\":\"RANDOMIZED\",\"intervention_model\":\"PARALLEL\",\"masking\":\"QUADRUPLE\",\"primary_purpose\":\"TREATMENT\",\"enrollment_count\":4744,\"enrollment_type\":\"ACTUAL\",\"brief_summary\":\"The purpose of this study is to evaluate the effect of dapagliflozin on the incidence of worsening heart failure or cardiovascular death in patients with chronic heart failure with reduced ejection fraction\",\"detailed_description\":\"This is an international, multicentre, parallel group, event-driven, randomized, double-blind, placebo-controlled study in patients with chronic heart failure with reduced ejection fraction (HFrEF), evaluating the effect of dapagliflozin versus placebo, given once daily in addition to background regional standard of care therapy, for the prevention of cardiovascular (CV) death or reduction of heart failure (HF) events.\",\"conditions\":\"Chronic Heart Failure With Reduced Ejection Fraction (HFrEF)\",\"keywords\":\"HFrEF, Heart Failure (HF), Cardiovascular Events (CV), Phase III outcome trial\",\"eligibility_criteria\":\"Inclusion Criteria:\\n\\n* Provision of signed informed consent prior to any study specific procedures\\n* Male or female, aged ≥18 years\\n* Established documented diagnosis of symptomatic HFrEF (NYHA functional class II-IV), which has been present for at least 2 months\\n* LVEF≤40%\\n* Elevated NT-proBNP levels\\n* Patients should receive background standard of care for HFrEF and be treated according to locally recognized guidelines\\n* eGFR ≥30 mL/min/1.73 m\\\\^2 (CKD-EPI formula) at enrolment (visit 1)\\n\\nExclusion Criteria:\\n\\n* Receiving therapy with an SGLT2 inhibitor within 8 weeks prior to enrolment or previous intolerance of an SGLT2 inhibitor\\n* Type 1 diabetes mellitus\\n* Symptomatic hypotension or systolic BP \\\\<95 mmHg at 2 out of 3 measurements either at visit 1 or visit 2\\n* Current acute decompensated HF or hospitalization due to decompensated HF \\\\<4 weeks prior to enrolment\\n* MI, unstable angina, stroke or transient ischemic attack within 12 weeks prior to enrolment\\n* Coronary revascularization (percutaneous coronary intervention or coronary artery bypass grafting) or valvular repair/replacement within 12 weeks prior to enrolment or planned to undergo any of these operations after randomization\\n* Implantation of a CRT within 12 weeks prior to enrolment or intent to implant a CRT device\\n* Previous cardiac transplantation or implantation of a ventricular assistance device or similar device, or implantation expected after randomization\\n* HF due to restrictive cardiomyopathy, active myocarditis, constrictive pericarditis, hypertrophic (obstructive) cardiomyopathy or uncorrected primary valvular disease\\n* Symptomatic bradycardia or second or third degree heart block without a pacemaker\\n* Severe (eGFR \\\\<30 mL/min/1.73 m\\\\^2 by CKD-EPI), unstable or rapidly progressing renal disease at the time of randomization\",\"gender\":\"ALL\",\"min_age\":\"18 Years\",\"max_age\":\"130 Years\",\"healthy_volunteers\":false}",
+   "source": "valyu/valyu-clinical-trials",
+   "price": 0.005,
+   "length": 3754,
+   "data_type": "structured",
+   "publication_date": "2017-01-30",
+   "metadata": {
+    "index_version": "20261211T150606Z",
+    "index_decided": true,
+    "match_type": "exact",
+    "match_score": 0.91,
+    "data_processed_at": "2026-12-11T15:30:23Z",
+    "modification_note": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "relevance_score": 0.97
+  },
+  {
+   "id": "NCT03315143",
+   "title": "A Randomized, Double-blind, Placebo-controlled, Parallel-group, Multicenter Study to Demonstrate the Effects of Sotagliflozin on Cardiovascular and Renal Events in Patients With Type 2 Diabetes, Cardiovascular Risk Factors and Moderately Impaired Renal Function",
+   "url": "https://clinicaltrials.gov/study/NCT03315143",
+   "content": "{\"nct_id\":\"NCT03315143\",\"brief_title\":\"Effect of Sotagliflozin on Cardiovascular and Renal Events in Participants With Type 2 Diabetes and Moderate Renal Impairment Who Are at Cardiovascular Risk\",\"official_title\":\"A Randomized, Double-blind, Placebo-controlled, Parallel-group, Multicenter Study to Demonstrate the Effects of Sotagliflozin on Cardiovascular and Renal Events in Patients With Type 2 Diabetes, Cardiovascular Risk Factors and Moderately Impaired Renal Function\",\"acronym\":\"SCORED\",\"overall_status\":\"TERMINATED\",\"why_stopped\":\"study terminated due to business decision\",\"start_date\":\"2017-12-19\",\"start_date_type\":\"ACTUAL\",\"completion_date\":\"2020-07-08\",\"completion_date_type\":\"ACTUAL\",\"study_completion_date\":\"2020-07-08\",\"study_completion_date_type\":\"ACTUAL\",\"study_first_posted\":\"2017-10-19\",\"last_update_posted\":\"2022-10-28\",\"results_first_posted\":\"2022-10-28\",\"study_type\":\"INTERVENTIONAL\",\"phases\":\"PHASE3\",\"allocation\":\"RANDOMIZED\",\"intervention_model\":\"PARALLEL\",\"masking\":\"QUADRUPLE\",\"primary_purpose\":\"PREVENTION\",\"enrollment_count\":10584,\"enrollment_type\":\"ACTUAL\",\"brief_summary\":\"The primary objective of the study was to compare the effect of sotagliflozin to placebo on total occurrences of cardiovascular (CV) death, hospitalization for heart failure \\\\[HHF\\\\], and urgent visit for heart failure \\\\[HF\\\\] in participants with type 2 diabetes, cardiovascular risk factors, and moderate to severely impaired renal function.\",\"conditions\":\"Heart Failure, Type 2 Diabetes Mellitus, Chronic Kidney Diseases\",\"eligibility_criteria\":\"Inclusion criteria :\\n\\n* Type 2 Diabetes Mellitus with glycosylated hemoglobin (HbA1c) ≥7%.\\n* Estimated glomerular filtration rate (eGFR) ≥25 and ≤60 milliliter/minute (mL/min)/1.73 square meter (m\\\\^2).\\n* Age 18 years or older with at least one major cardiovascular risk factor or age 55 years or older with at least two minor cardiovascular risk factors.\\n* Signed written informed consent.\\n\\nExclusion criteria:\\n\\n* Antihyperglycemic treatment has not been stable within 12 weeks prior to screening.\\n* Planned coronary procedure or surgery after randomization.\\n* Lower extremity complications (such as skin ulcer, infection, osteomyelitis, and gangrene) identified during screening and requiring treatment at randomization.\\n* Planning to start a sodium-glucose linked transporter-2 (SGLT2) inhibitor during the study.\\n\\nThe above information is not intended to contain all considerations relevant to a participant's potential participation in a clinical trial.\",\"gender\":\"ALL\",\"min_age\":\"18 Years\",\"healthy_volunteers\":false,\"interventions\":[{\"type\":\"DRUG\",\"name\":\"Sotagliflozin\",\"description\":\"Sotagliflozin was administered as a tablet(s), orally once daily.\",\"arm_group_labels\":\"Sotagliflozin\"},{\"type\":\"DRUG\",\"name\":\"Placebo\",\"description\":\"Placebo was administered as a tablet(s) (identical to the sotagliflozin tablet in appearance), orally once daily.\",\"arm_group_labels\":\"Placebo\"}],\"primary_outcomes\":[{\"measure\":\"Number of Total Occurrences of Cardiovascular (CV) Death, Hospitalizations for Heart Failure (HHF) and Urgent Visits for Heart Failure (HF)\",\"time_frame\":\"Up to 30 months\",\"description\":\"Combined endpoint of the total number of occurrences (first and potentially subsequent) of CV death, HHF, and urgent HF visits after randomization. Events that occurred during the study were calculated as the total number of events per 100 person-years of follow-up.\"}]}",
+   "source": "valyu/valyu-clinical-trials",
+   "price": 0.005,
+   "length": 3451,
+   "data_type": "structured",
+   "publication_date": "2017-10-19",
+   "metadata": {
+    "index_version": "20261211T150606Z",
+    "index_decided": true,
+    "match_type": "exact",
+    "match_score": 0.92,
+    "data_processed_at": "2026-12-11T15:30:23Z",
+    "modification_note": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "relevance_score": 0.97
+  },
+  {
+   "id": "NCT05776043",
+   "title": "Empagliflozin and Dapagliflozin in Patients Hospitalized for Acute Decompensated Heart Failure (EMPATHY) - a Phase III Trial.",
+   "url": "https://clinicaltrials.gov/study/NCT05776043",
+   "content": "{\"nct_id\":\"NCT05776043\",\"brief_title\":\"Empagliflozin and Dapagliflozin in Patients Hospitalized for Acute Decompensated Heart Failure\",\"official_title\":\"Empagliflozin and Dapagliflozin in Patients Hospitalized for Acute Decompensated Heart Failure (EMPATHY) - a Phase III Trial.\",\"acronym\":\"EMPATHY\",\"overall_status\":\"UNKNOWN\",\"start_date\":\"2022-03-15\",\"start_date_type\":\"ACTUAL\",\"completion_date\":\"2024-09-30\",\"completion_date_type\":\"ESTIMATED\",\"study_completion_date\":\"2025-12-31\",\"study_completion_date_type\":\"ESTIMATED\",\"study_first_posted\":\"2023-03-20\",\"last_update_posted\":\"2023-03-20\",\"study_type\":\"INTERVENTIONAL\",\"phases\":\"PHASE3\",\"allocation\":\"RANDOMIZED\",\"intervention_model\":\"PARALLEL\",\"masking\":\"QUADRUPLE\",\"primary_purpose\":\"TREATMENT\",\"enrollment_count\":1364,\"enrollment_type\":\"ESTIMATED\",\"brief_summary\":\"National, multicenter, randomized, double-blind, parallel-group, stratified by SGLT-2 inhibitor type, placebo-controlled trial, - a Phase III study. Primary objective of the study is to investigate the impact of SGLT-2 inhibitors (Empagliflozin and Dapagliflozin) on clinical endpoints in patients hospitalized with acute/decompensated HF.\",\"conditions\":\"Acute Decompensated Heart Failure\",\"keywords\":\"SGLT-2 inhibitors, dapagliflozin, empagliflozin, acute heart failure, decompensated heart failure\",\"eligibility_criteria\":\"Inclusion Criteria:\\n\\n* Patients 18 years of age with the capacity to provide written informed consent\\n* Currently hospitalized for a primary diagnosis of acute/decompensated HF (HFrEF, HFmrEF,HFpEF), including symptoms and signs of fluid overload regardless of ejection fraction or diabetes status\\n* In patients with HFpEF the diagnosis has to be confirmed according to the current HFpEF definition (by non-invasive testing: evidence of structural or functional changes in the heart as evidenced on echocardiography or by invasive testing as LVEDP assessment or right heart catheterisation).\\n* Randomized no earlier than 24 hours and up to 10 days after initial presentation while still hospitalized\\n* Stable as defined by: systolic blood pressure (SBP\\\\>100 mmHg for the preceding 6 hours)\\n* No intensification of IV diuretics within the last 6 hours,\\n* No use of IV vasodilators within the last 6 hours,\\n* No use of IV inotropes or levosimendan within the last 24 hours prior to randomization\\n* Elevated NT-proBNP \\\\>600 pg/mL during the current hospitalization in patients with HFrEF and \\\\>300 pg/mL in patients with HFmrEF or HFpEF (or above 900 pg/ml if atrial fibrillation is present at admission independently from EF).\\n* eGFR \\\\>20 ml/min/1,73m2\\n\\nExclusion Criteria:\\n\\n* History of ketoacidosis\\n* Type 1 diabetes\\n* SGLT-2 Inhibitor at baseline or known allergy to SGLT-2 Inhibitors\\n* Current active cancer with less than 2 years of life expectancy\\n* Pulmonary embolism, cerebrovascular accident as the primary trigger for the current hospitalization\\n* Cardiomyopathy based on infiltrative diseases (e.g. amyloidosis), accumulation diseases (e.g. haemochromatosis, Fabry disease), muscular dystrophies, cardiomyopathy with reversible causes (e.g. stress cardiomyopathy), hypertrophic obstructive cardiomyopathy or known pericardial constriction\\n* Any severe (obstructive or regurgitant) valvular heart disease, expected to lead to surgery during the trial period\\n* Women of child-bearing potential, defined as all women physiologically capable of becoming pregnant\\n* Blood pH\\\\<7.32\\n* \\\\>1 episode of severe hypoglycaemia within the last 6 months under treatment with insulin or sulfonylurea\\n* Acute symptomatic urinary tract infection or genital infection\",\"gender\":\"ALL\",\"min_age\":\"18 Years\",\"healthy_volunteers\":false}",
+   "source": "valyu/valyu-clinical-trials",
+   "price": 0.005,
+   "length": 3699,
+   "data_type": "structured",
+   "publication_date": "2023-03-20",
+   "metadata": {
+    "index_version": "20261211T150606Z",
+    "index_decided": true,
+    "match_type": "exact",
+    "match_score": 0.95,
+    "data_processed_at": "2026-12-11T15:30:23Z",
+    "modification_note": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "relevance_score": 0.8413859897035949
+  }
+ ],
+ "results_by_source": {
+  "web": 0,
+  "proprietary": 3
+ },
+ "total_deduction_dollars": 0.015,
+ "total_characters": 10904
+}

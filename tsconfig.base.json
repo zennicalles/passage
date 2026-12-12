@@ -21,6 +21,7 @@
     "types": [
       "node"
     ],
-    "rewriteRelativeImportExtensions": true
+    "rewriteRelativeImportExtensions": true,
+    "erasableSyntaxOnly": true
   }
 }

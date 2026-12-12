@@ -1,0 +1,330 @@
+{
+ "checkedAt": "2026-12-12T00:43:40.393Z",
+ "method": "see header of src/questions/check-reachable.ts",
+ "studies": [
+  {
+   "question": "q01",
+   "study": "Clarity AD",
+   "reachable": true,
+   "via": "all sources: https://clinicaltrials.gov/study/NCT03887455"
+  },
+  {
+   "question": "q02",
+   "study": "TRAILBLAZER-ALZ 2",
+   "reachable": true,
+   "via": "trials only: https://clinicaltrials.gov/study/NCT04437511"
+  },
+  {
+   "question": "q03",
+   "study": "SURMOUNT-1",
+   "reachable": true,
+   "via": "all sources: https://pubmed.ncbi.nlm.nih.gov/35658024"
+  },
+  {
+   "question": "q04",
+   "study": "FIDELIO-DKD",
+   "reachable": true,
+   "via": "all sources: https://clinicaltrials.gov/study/NCT02540993"
+  },
+  {
+   "question": "q04",
+   "study": "FIGARO-DKD",
+   "reachable": true,
+   "via": "all sources: https://pubmed.ncbi.nlm.nih.gov/34449181"
+  },
+  {
+   "question": "q05",
+   "study": "CLEAR Outcomes",
+   "reachable": true,
+   "via": "all sources: https://clinicaltrials.gov/study/NCT02993406"
+  },
+  {
+   "question": "q06",
+   "study": "ATTR-ACT",
+   "reachable": true,
+   "via": "all sources: https://pubmed.ncbi.nlm.nih.gov/30145929"
+  },
+  {
+   "question": "q07",
+   "study": "KarMMa",
+   "reachable": true,
+   "via": "all sources: https://www.nejm.org/doi/full/10.1056/NEJMoa2024850"
+  },
+  {
+   "question": "q07",
+   "study": "CARTITUDE-1",
+   "reachable": true,
+   "via": "all sources: https://clinicaltrials.gov/study/NCT03548207"
+  },
+  {
+   "question": "q08",
+   "study": "KEYNOTE-024",
+   "reachable": true,
+   "via": "all sources: https://pubmed.ncbi.nlm.nih.gov/27718847"
+  },
+  {
+   "question": "q09",
+   "study": "FLAURA",
+   "reachable": true,
+   "via": "all sources: https://pubmed.ncbi.nlm.nih.gov/29151359"
+  },
+  {
+   "question": "q09",
+   "study": "ADAURA",
+   "reachable": true,
+   "via": "trials only: https://clinicaltrials.gov/study/NCT02511106"
+  },
+  {
+   "question": "q10",
+   "study": "SOLO-1",
+   "reachable": true,
+   "via": "all sources: https://pubmed.ncbi.nlm.nih.gov/30345884"
+  },
+  {
+   "question": "q11",
+   "study": "DESTINY-Breast04",
+   "reachable": true,
+   "via": "all sources: https://clinicaltrials.gov/study/NCT03734029"
+  },
+  {
+   "question": "q12",
+   "study": "CodeBreaK 100",
+   "reachable": true,
+   "via": "trials only: https://clinicaltrials.gov/study/NCT03600883"
+  },
+  {
+   "question": "q13",
+   "study": "EPIC-HR",
+   "reachable": true,
+   "via": "all sources: https://clinicaltrials.gov/study/NCT04960202"
+  },
+  {
+   "question": "q14",
+   "study": "RECOVERY, dexamethasone arm",
+   "reachable": true,
+   "via": "all sources: https://www.nejm.org/doi/full/10.1056/NEJMoa2021436"
+  },
+  {
+   "question": "q15",
+   "study": "RENOIR",
+   "reachable": true,
+   "via": "all sources: https://www.nejm.org/doi/full/10.1056/NEJMoa2213836"
+  },
+  {
+   "question": "q16",
+   "study": "MELODY",
+   "reachable": true,
+   "via": "all sources: https://pubmed.ncbi.nlm.nih.gov/35235726"
+  },
+  {
+   "question": "q17",
+   "study": "R21/Matrix-M phase 3",
+   "reachable": true,
+   "via": "all sources: https://pubmed.ncbi.nlm.nih.gov/38310910"
+  },
+  {
+   "question": "q18",
+   "study": "COMP360 phase 2b (Goodwin 2022)",
+   "reachable": true,
+   "via": "all sources: https://www.nejm.org/doi/full/10.1056/NEJMoa2206443"
+  },
+  {
+   "question": "q19",
+   "study": "ARISTOTLE",
+   "reachable": true,
+   "via": "all sources: https://clinicaltrials.gov/study/NCT00412984"
+  },
+  {
+   "question": "q20",
+   "study": "TN-10 (Herold 2019)",
+   "reachable": true,
+   "via": "all sources: https://pubmed.ncbi.nlm.nih.gov/31180194"
+  },
+  {
+   "question": "q21",
+   "study": "MAESTRO-NASH",
+   "reachable": true,
+   "via": "all sources: https://pubmed.ncbi.nlm.nih.gov/38324483"
+  },
+  {
+   "question": "q22",
+   "study": "Swedish national cohort (Lei 2020)",
+   "reachable": true,
+   "via": "all sources: https://pubmed.ncbi.nlm.nih.gov/32997908"
+  },
+  {
+   "question": "q23",
+   "study": "STAMPEDE 5-year",
+   "reachable": true,
+   "via": "all sources: https://pubmed.ncbi.nlm.nih.gov/28199805"
+  },
+  {
+   "question": "q24",
+   "study": "MAPP1",
+   "reachable": true,
+   "via": "all sources: https://pubmed.ncbi.nlm.nih.gov/PMC8205851"
+  },
+  {
+   "question": "q25",
+   "study": "evoke",
+   "reachable": true,
+   "via": "all sources: https://clinicaltrials.gov/study/NCT04777396"
+  },
+  {
+   "question": "q25",
+   "study": "evoke+",
+   "reachable": true,
+   "via": "all sources: https://clinicaltrials.gov/study/NCT04777409"
+  },
+  {
+   "question": "q26",
+   "study": "SURMOUNT-OSA",
+   "reachable": true,
+   "via": "all sources: https://pubmed.ncbi.nlm.nih.gov/38912654"
+  },
+  {
+   "question": "q27",
+   "study": "CLIMB SCD-121",
+   "reachable": true,
+   "via": "all sources: https://clinicaltrials.gov/study/NCT03745287"
+  },
+  {
+   "question": "q28",
+   "study": "CLEAR SYNERGY (OASIS 9)",
+   "reachable": true,
+   "via": "trials only: https://clinicaltrials.gov/study/NCT03048825"
+  },
+  {
+   "question": "q29",
+   "study": "COLCOT",
+   "reachable": true,
+   "via": "all sources: https://pubmed.ncbi.nlm.nih.gov/31733140"
+  },
+  {
+   "question": "q29",
+   "study": "LoDoCo2",
+   "reachable": true,
+   "via": "all sources: https://www.nejm.org/doi/full/10.1056/NEJMoa2021372"
+  },
+  {
+   "question": "q29",
+   "study": "CLEAR SYNERGY (OASIS 9)",
+   "reachable": true,
+   "via": "trials only: https://clinicaltrials.gov/study/NCT03048825"
+  },
+  {
+   "question": "q30",
+   "study": "ASPREE",
+   "reachable": true,
+   "via": "all sources: https://clinicaltrials.gov/study/NCT01038583"
+  },
+  {
+   "question": "q30",
+   "study": "ASCEND",
+   "reachable": true,
+   "via": "all sources: https://pubmed.ncbi.nlm.nih.gov/30146931"
+  },
+  {
+   "question": "q30",
+   "study": "ARRIVE",
+   "reachable": true,
+   "via": "all sources: https://pubmed.ncbi.nlm.nih.gov/30158069"
+  },
+  {
+   "question": "q31",
+   "study": "Gautret 2020 (open-label, early)",
+   "reachable": true,
+   "via": "all sources: https://pubmed.ncbi.nlm.nih.gov/32205204/?amp="
+  },
+  {
+   "question": "q31",
+   "study": "RECOVERY, hydroxychloroquine arm",
+   "reachable": true,
+   "via": "all sources: https://www.nejm.org/doi/full/10.1056/NEJMoa2022926"
+  },
+  {
+   "question": "q32",
+   "study": "TOGETHER, ivermectin",
+   "reachable": true,
+   "via": "all sources: https://pubmed.ncbi.nlm.nih.gov/35353979"
+  },
+  {
+   "question": "q32",
+   "study": "ACTIV-6, ivermectin 400",
+   "reachable": false,
+   "via": null
+  },
+  {
+   "question": "q32",
+   "study": "Bryant 2021 meta-analysis",
+   "reachable": true,
+   "via": "all sources: https://pubmed.ncbi.nlm.nih.gov/34145166"
+  },
+  {
+   "question": "q33",
+   "study": "LK-99 original claim (Lee 2023)",
+   "reachable": true,
+   "via": "all sources: https://arxiv.org/abs/2307.12008"
+  },
+  {
+   "question": "q33",
+   "study": "Absence of superconductivity in LK-99 (2023)",
+   "reachable": true,
+   "via": "all sources: https://arxiv.org/abs/2308.03544"
+  },
+  {
+   "question": "q33",
+   "study": "Cu2S phase transition explains the resistivity drop (2023)",
+   "reachable": true,
+   "via": "all sources: https://arxiv.org/abs/2308.05222"
+  },
+  {
+   "question": "q35",
+   "study": "AHEAD 3-45 (registry only)",
+   "reachable": true,
+   "via": "all sources: https://clinicaltrials.gov/study/NCT04468659"
+  },
+  {
+   "question": "q36",
+   "study": "LOVIT",
+   "reachable": true,
+   "via": "all sources: https://pubmed.ncbi.nlm.nih.gov/35704292"
+  },
+  {
+   "question": "q37",
+   "study": "Cao 2018, superconductivity",
+   "reachable": true,
+   "via": "all sources: https://arxiv.org/abs/1803.02342"
+  },
+  {
+   "question": "q38",
+   "study": "GW170817",
+   "reachable": true,
+   "via": "all sources: https://arxiv.org/abs/1710.05832"
+  },
+  {
+   "question": "q39",
+   "study": "Kim 2017, MOF-801",
+   "reachable": true,
+   "via": "all sources: https://www.science.org/doi/10.1126/science.aam8743"
+  },
+  {
+   "question": "q40",
+   "study": "Jinek 2012",
+   "reachable": true,
+   "via": "all sources: https://www.science.org/doi/10.1126/science.1225829"
+  },
+  {
+   "question": "q40",
+   "study": "Cong 2013",
+   "reachable": false,
+   "via": null
+  },
+  {
+   "question": "q40",
+   "study": "Broad patent on eukaryotic CRISPR-Cas9",
+   "reachable": true,
+   "via": "all sources: https://patents.google.com/patent/US8697359B1/en"
+  }
+ ]
+}

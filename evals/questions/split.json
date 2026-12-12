@@ -1,0 +1,58 @@
+{
+ "seed": "evals-split-2026-12-12",
+ "rule": "see header of src/questions/split.ts",
+ "forcedDev": {
+  "q01": "lecanemab searches were run while designing the evals",
+  "q25": "semaglutide in Alzheimer's searches were run while designing the evals"
+ },
+ "groups": {
+  "q28": "colchicine",
+  "q29": "colchicine",
+  "q01": "lecanemab",
+  "q35": "lecanemab"
+ },
+ "dev": [
+  "q01",
+  "q04",
+  "q07",
+  "q09",
+  "q10",
+  "q11",
+  "q12",
+  "q14",
+  "q15",
+  "q16",
+  "q17",
+  "q18",
+  "q19",
+  "q20",
+  "q21",
+  "q23",
+  "q25",
+  "q26",
+  "q27",
+  "q31",
+  "q32",
+  "q33",
+  "q34",
+  "q35",
+  "q37",
+  "q38",
+  "q39"
+ ],
+ "heldOut": [
+  "q02",
+  "q03",
+  "q05",
+  "q06",
+  "q08",
+  "q13",
+  "q22",
+  "q24",
+  "q28",
+  "q29",
+  "q30",
+  "q36",
+  "q40"
+ ]
+}

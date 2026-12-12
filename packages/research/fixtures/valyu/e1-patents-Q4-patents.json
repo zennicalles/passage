@@ -1,0 +1,145 @@
+{
+ "success": true,
+ "error": "",
+ "tx_id": "tx_5439a02e-270d-4aa8-9805-5f2208a0cb7c",
+ "query": "sulfide solid-state electrolyte lithium battery",
+ "results": [
+  {
+   "id": "11916186",
+   "title": "Method for preparing sulfide-based solid electrolyte, sulfide-based solid electrolyte prepared by the method and all-solid-state lithium secondary battery including the sulfide-based solid electrolyte",
+   "content": "# Patent Grant Information\n\n**Patent Number:** US 11916186 B2\n**Publication Date:** 2024-02-27\n**Application Number:** 16077928\n**Filing Date:** 2017-02-15\n\n## Method for preparing sulfide-based solid electrolyte, sulfide-based solid electrolyte prepared by the method and all-solid-state lithium secondary battery including the sulfide-based solid electrolyte\n\n### Assignees\n- **SOLIVIS INC.** (Seoul, KR)\n\n**Number of Claims:** 11\n\n## Abstract\n\nThe present invention relates to a method for preparing a sulfide-based solid electrolyte, a sulfide-based solid electrolyte prepared by the method, and an all-solid-state lithium secondary battery including the sulfide-based solid electrolyte. The method of the present invention includes a) mixing Li~2~S with P~2~S~5~to prepare a mixed powder, b) placing the mixed powder, an ether, and stirring balls in a container, sealing the container, followed by stirring to prepare a suspension, and c) stirring the suspension under high-temperature and high-pressure conditions to prepare sulfide-based solid particles.\n\n## Description\n\n### Description of Drawings\n\n#### BRIEF DESCRIPTION OF THE DRAWINGS\n[Figure FIG. 1] shows the particle size distributions of sulfide-based solid electrolyte particles prepared in Example 1 and Comparative Examples 1-1 to 1-5.\n[Figure FIGS. 2aand 2b]are electron microscopy images of solid electrolyte particles prepared in Example 1 and Comparative Example 1, respectively.\n[Figure FIG. 3] compares the charge/discharge characteristics of all-solid-state lithium secondary batteries fabricated in Example 2 and Comparative Example 2-1.\n[Figure FIG. 4] compares the electrical conductivities of all-solid-state lithium secondary batteries fabricated in Example 2 and Comparative Examples 2-1 to 2-5.\n\nThis Application is a National Stage of International Application No. PCT/KR2017/001624 filed Feb. 15, 2017, claiming priority based on Korean Patent Application No. 10-2016-0017049 filed Feb. 15, 2016.\n### TECHNICAL FIELD\nThe present invention relates to a method for preparing a sulfide-based solid electrolyte, a sulfide-based solid electrolyte prepared by the method, and an all-solid-state lithium secondary battery including the sulfide-based solid electrolyte.\n\n### BACKGROUND ART\nIn general, secondary batteries refer to batteries capable of repeatedly charging and discharging, unlike primary batteries that cannot be charged. Secondary batteries are widely employed in the field of electronic devices, including mobile phones, PDAs, and notebook computers. Particularly, lithium secondary batteries are currently used as power sources for electronic devices due to their high operating voltage of 3.6 V, which is approximately three times that of nickel-cadmium batteries or nickel-hydride batteries. Another advantage of lithium secondary batteries is high energy density per unit weight. Due to these advantages, the market for lithium secondary batteries is rapidly expanding.\nLithium secondary batteries usu",
+   "url": "https://patents.google.com/patent/US11916186",
+   "source": "valyu/valyu-patents",
+   "price": 0.008,
+   "length": 3000,
+   "data_type": "unstructured",
+   "source_type": "report",
+   "abstract": "",
+   "publication_date": "2024-02-27",
+   "metadata": {
+    "patent_number": "11916186",
+    "application_number": "16077928",
+    "filing_date": "2017-02-15",
+    "date_published": "2024-02-27",
+    "date_produced": "2024-02-07",
+    "parties_assignees_name": "SOLIVIS INC.",
+    "number_of_claims": "11",
+    "ipcr_section": "H",
+    "ipcr_class": "01",
+    "ipcr_subclass": "M",
+    "ipcr_main_group": "10",
+    "ipcr_subgroup": "00",
+    "total_citations": 0,
+    "patent_citations": 0,
+    "non_patent_citations": 0,
+    "application_series_code": "16",
+    "parent_folder": "US11916186",
+    "_relevance_score": 0.016393441706895828,
+    "bibliographic_data": {
+     "application_number": "16077928",
+     "application_series_code": "16",
+     "filing_date": "2017-02-15",
+     "kind_code": "B2",
+     "number_of_claims": "11",
+     "patent_number": "11916186",
+     "publication_date": "2024-02-27",
+     "title": "Method for preparing sulfide-based solid electrolyte, sulfide-based solid electrolyte prepared by the method and all-solid-state lithium secondary battery including the sulfide-based solid electrolyte"
+    },
+    "country": "US",
+    "examiners": "Nicholas P D'Aniello",
+    "references": {
+     "citations": {
+      "non_patent_citations": 0,
+      "patent_citations": 0,
+      "total_citations": 0
+     }
+    }
+   },
+   "authors": [],
+   "doi": "",
+   "pmid": "",
+   "pmcid": "",
+   "citation": "",
+   "citation_count": 0,
+   "references": "",
+   "figures": [],
+   "org_name": "",
+   "dataset_id": "valyu/valyu-patents",
+   "subdomain": "patent",
+   "relevance_score": 0.9115485881264435
+  },
+  {
+   "id": "10862160",
+   "title": "All-solid-state lithium-sulfur battery and production method for same",
+   "content": "# Patent Grant Information\n\n**Patent Number:** US 10862160 B2\n**Publication Date:** 2020-12-08\n**Application Number:** 16082407\n**Filing Date:** 2017-03-09\n\n## All-solid-state lithium-sulfur battery and production method for same\n\n### Assignees\n- **TOKYO ELECTRIC POWER COMPANY HOLDINGS, INCORPORATED** (Tokyo, JP)\n- **TOKYO METROPOLITAN UNIVERSITY** (Tokyo, JP)\n\n**Number of Claims:** 16\n\n## Abstract\n\n(Problem to be Solved)\nThe present application is to provide an all-solid-state lithium-sulfur battery that experiences little reduction in battery performance even after repeated charging/discharging cycling, does not generate toxic gas when damaged, and does not require addition of equipment or the like for management of moisture or oxygen concentration; and a production method for the all-solid-state lithium-sulfur battery.\n(Means for Solution)\nThe present invention uses a positive electrode that contains sulfur and a conductive material, a negative electrode that contains lithium metal, and, as an electrolyte layer that is interposed between the positive electrode and the negative electrode, an oxide solid electrolyte to achieve a high-performance all-solid-state lithium-sulfur battery. According to the present invention, after a positive electrode slurry that contains sulfur is applied to a positive electrode side of an oxide solid electrolyte formation body and dried to form a positive electrode, the oxide solid electrolyte molded body is mounted upon a lithium foil that will become a negative electrode and adhered to the lithium foil. Said process allows for efficient assembly of a battery cell that is configured to have an oxide solid electrolyte interposed between a positive electrode and a negative electrode.\n\n## Description\n\n### Description of Drawings\n\n#### BRIEF DESCRIPTION OF THE DRAWINGS\n[Figure FIG. 1] is a view showing a result of measurement of a discharge curve by cyclic voltammetry (CV) of an all-solid-state lithium-sulfur battery of Example 1.\n[Figure FIG. 2] is a view showing a result of measurement of a discharge curve by cyclic voltammetry (CV) of an all-solid-state lithium-sulfur battery of Example 2.\n\n### TECHNICAL FIELD\nThe present invention relates to an all-solid-state lithium-sulfur battery using a solid electrolyte as an electrolyte, and a production method for the all-solid-state lithium-sulfur battery. In detail, the present invention relates to an all-solid-state lithium-sulfur battery including a positive electrode that contains a mixture of sulfur and conductive carbon black, a negative electrode that contains lithium metal, a solid electrolyte including lithium composite oxide, as constituent materials, and a production method for the all-solid-state lithium-sulfur battery.\n\n### BACKGROUND ART\nIn recent years, electronic apparatuses such as AV apparatus and personal computer, communication apparatuses, and the like, have been rapidly becoming more portable and cordless. For power sources of such electronic apparatu",
+   "url": "https://patents.google.com/patent/US10862160",
+   "source": "valyu/valyu-patents",
+   "price": 0.008,
+   "length": 3000,
+   "data_type": "unstructured",
+   "source_type": "report",
+   "abstract": "",
+   "publication_date": "2020-12-08",
+   "metadata": {
+    "patent_number": "10862160",
+    "application_number": "16082407",
+    "filing_date": "2017-03-09",
+    "date_published": "2020-12-08",
+    "date_produced": "2020-11-23",
+    "parties_assignees_name": "TOKYO ELECTRIC POWER COMPANY HOLDINGS, INCORPORATED, TOKYO METROPOLITAN UNIVERSITY",
+    "number_of_claims": "16",
+    "ipcr_section": "H",
+    "ipcr_class": "01",
+    "ipcr_subclass": "M",
+    "ipcr_main_group": "10",
+    "ipcr_subgroup": "00",
+    "total_citations": 0,
+    "patent_citations": 0,
+    "non_patent_citations": 0,
+    "application_series_code": "16",
+    "parent_folder": "US10862160",
+    "_relevance_score": 0.016393441706895828,
+    "bibliographic_data": {
+     "application_number": "16082407",
+     "application_series_code": "16",
+     "filing_date": "2017-03-09",
+     "kind_code": "B2",
+     "number_of_claims": "16",
+     "patent_number": "10862160",
+     "publication_date": "2020-12-08",
+     "title": "All-solid-state lithium-sulfur battery and production method for same"
+    },
+    "country": "US",
+    "examiners": [
+     "Cynthia H Kelly",
+     "Monique M Wills"
+    ],
+    "references": {
+     "citations": {
+      "non_patent_citations": 0,
+      "patent_citations": 0,
+      "total_citations": 0
+     }
+    }
+   },
+   "authors": [],
+   "doi": "",
+   "pmid": "",
+   "pmcid": "",
+   "citation": "",
+   "citation_count": 0,
+   "references": "",
+   "figures": [],
+   "org_name": "",
+   "dataset_id": "valyu/valyu-patents",
+   "subdomain": "patent",
+   "relevance_score": 0.6291466250147875
+  }
+ ],
+ "results_by_source": {
+  "web": 0,
+  "proprietary": 2
+ },
+ "total_deduction_dollars": 0.016,
+ "total_characters": 6000
+}

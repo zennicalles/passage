@@ -1,0 +1,153 @@
+import { Passage, Source } from '@research-service/shared';
+import { describe, expect, it } from 'vitest';
+import { selectSources } from './select.ts';
+import { searchesFor } from './test-support/fixtures.ts';
+
+const QUESTIONS = {
+  Q1: ['plan-Q1-'],
+  Q2: ['plan-Q2-', 'r2web-Q2-', 'r2trials-Q2-'],
+  Q7: ['plan-Q7-', 'r2web-Q7-', 'r2trials-Q7-'],
+} as const;
+
+describe.each(Object.entries(QUESTIONS))('select on the saved searches for %s', (_q, prefixes) => {
+  const searches = searchesFor(...prefixes);
+  const out = selectSources(searches);
+
+  it('every source and passage matches the shared schemas', () => {
+    expect(out.sources.length).toBeGreaterThan(5);
+    for (const s of out.sources) expect(() => Source.parse(s), s.id).not.toThrow();
+    for (const p of out.passages) expect(() => Passage.parse(p), p.id).not.toThrow();
+  });
+
+  it('numbers sources S1..Sn and passages P1..Pm with no gaps, and passages point at their source', () => {
+    expect(out.sources.map((s) => s.id)).toEqual(out.sources.map((_, i) => `S${i + 1}`));
+    expect(out.passages.map((p) => p.id)).toEqual(out.passages.map((_, i) => `P${i + 1}`));
+    for (const s of out.sources) {
+      expect(s.passages.length).toBeGreaterThan(0);
+      s.passages.forEach((p, i) => expect(p).toMatchObject({ sourceId: s.id, order: i }));
+    }
+  });
+
+  it('one source per study: no two sources share a registry ID, PubMed ID or DOI', () => {
+    const seen = new Map<string, string>();
+    for (const s of out.sources) {
+      const c = s.card;
+      const ids = [
+        c.kind === 'trial' ? c.nctId : undefined,
+        c.kind === 'paper' || c.kind === 'preprint' ? c.pmid : undefined,
+        s.doi?.toLowerCase(),
+      ].filter(Boolean) as string[];
+      for (const id of ids) {
+        expect(seen.get(id), `${id} in ${s.id} and ${seen.get(id)}`).toBeUndefined();
+        seen.set(id, s.id);
+      }
+    }
+  });
+
+  it('every result is kept or dropped with a reason, and every search is credited', () => {
+    const total = searches.reduce((n, s) => n + s.results.length, 0);
+    const credited = new Set(out.sources.flatMap((s) => s.foundBy));
+    expect(out.sources.reduce((n, s) => n + s.links.length, 0) + out.dropped.length).toBeLessThanOrEqual(total);
+    for (const s of searches) if (s.results.length) expect(credited.has(s.searchId), s.searchId).toBe(true);
+  });
+
+  it('gives the same ids for the same input (a replay never renumbers)', () => {
+    expect(selectSources(searches)).toEqual(out);
+  });
+});
+
+describe('merging one study found in several places', () => {
+  const out = selectSources(searchesFor('c-abstracts-Q1-', 'plan-Q1-web', 'e1-trials-Q1-'));
+  const select = out.sources.filter((s) => /Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes/i.test(s.title));
+
+  it('the NEJM page, its PubMed web copy and the PubMed record are one source, led by the PubMed record', () => {
+    expect(select).toHaveLength(1);
+    const s = select[0]!;
+    expect(s).toMatchObject({ source: 'valyu/valyu-pubmed', family: 'papers', doi: '10.1056/NEJMoa2307563' });
+    expect(s.card.kind).toBe('paper');
+    expect(s.links.map((l) => l.url)).toEqual(
+      expect.arrayContaining([
+        'https://pubmed.ncbi.nlm.nih.gov/37952131',
+        'https://www.nejm.org/doi/full/10.1056/NEJMoa2307563',
+        'https://pubmed.ncbi.nlm.nih.gov/37952131/',
+      ]),
+    );
+    expect(s.links[0]?.source).toBe('valyu/valyu-pubmed');
+    expect(new Set(s.foundBy)).toEqual(new Set(['c-abstracts-Q1-pubmed', 'plan-Q1-web']));
+  });
+
+  it('keeps passages from every merged copy, without repeats', () => {
+    const s = select[0]!;
+    expect(s.passages.length).toBeGreaterThan(2);
+    const starts = s.passages.map((p) => p.text.slice(0, 100));
+    expect(new Set(starts).size).toBe(starts.length);
+  });
+
+  it('does not merge the SELECT trial record with its paper, though their titles are alike', () => {
+    const trial = out.sources.find((s) => s.card.kind === 'trial' && s.card.nctId === 'NCT03574597');
+    expect(trial).toBeDefined();
+    expect(trial!.id).not.toBe(select[0]!.id);
+    expect(trial!.family).toBe('trials');
+  });
+});
+
+describe('a later round', () => {
+  const round1 = selectSources(searchesFor('plan-Q7-'));
+  const round2 = selectSources(searchesFor('r2trials-Q7-', 'r2web-Q7-'), { prior: round1.sources });
+
+  it('leaves every earlier source and passage exactly as it was', () => {
+    for (const s of round1.sources) {
+      const after = round2.sources.find((x) => x.id === s.id)!;
+      expect(after.card).toEqual(s.card);
+      expect(after.passages.slice(0, s.passages.length)).toEqual(s.passages);
+    }
+    expect(round1.sources[0]!.foundBy).toEqual(selectSources(searchesFor('plan-Q7-')).sources[0]!.foundBy); // input not mutated
+  });
+
+  it('numbers new sources and passages after the earlier ones', () => {
+    const maxP = round1.passages.length;
+    expect(round2.newSourceIds[0]).toBe(`S${round1.sources.length + 1}`);
+    const newPassages = round2.passages.filter((p) => Number(p.id.slice(1)) > maxP);
+    expect(newPassages.length).toBeGreaterThan(0);
+    expect(round2.passages.map((p) => p.id)).toEqual(round2.passages.map((_, i) => `P${i + 1}`));
+  });
+
+  it('adds the two trials that round 1 missed (FOURIER, ODYSSEY OUTCOMES) as new sources', () => {
+    const fresh = round2.sources.filter((s) => round2.newSourceIds.includes(s.id));
+    const trials = fresh.flatMap((s) => (s.card.kind === 'trial' ? [s.card.nctId] : []));
+    expect(trials).toEqual(expect.arrayContaining(['NCT01764633', 'NCT01663402']));
+    expect(fresh.map((s) => s.title).join('\n')).toMatch(/FOURIER/);
+    expect(fresh.map((s) => s.title).join('\n')).toMatch(/ODYSSEY/i);
+    for (const t of ['NCT01764633', 'NCT01663402']) {
+      expect(round1.sources.some((s) => s.card.kind === 'trial' && s.card.nctId === t)).toBe(false);
+    }
+  });
+});
+
+describe('dropping', () => {
+  it('drops datasets we do not search and says why', () => {
+    const out = selectSources(searchesFor('e1-who-Q10-', 'e1-opentargets-Q7-'));
+    expect(out.sources).toHaveLength(0);
+    expect(out.dropped.map((d) => d.reason)).toEqual(['unknown_source', 'unknown_source']);
+  });
+
+  it('a name nothing mentions removes every result and is reported as not mentioned', () => {
+    const out = selectSources(searchesFor('plan-Q1-'), { entities: [{ name: 'zorbitinib' }] });
+    expect(out.sources).toHaveLength(0);
+    expect(out.dropped.every((d) => d.reason === 'no_named_entity')).toBe(true);
+    expect(out.entities).toEqual([{ name: 'zorbitinib', mentioned: false }]);
+  });
+
+  it('a named drug keeps the results that mention it, by name or synonym', () => {
+    const all = selectSources(searchesFor('plan-Q1-'));
+    const out = selectSources(searchesFor('plan-Q1-'), { entities: [{ name: 'semaglutide', synonyms: ['Wegovy'] }] });
+    expect(out.entities).toEqual([{ name: 'semaglutide', mentioned: true }]);
+    expect(out.sources.length).toBeGreaterThan(all.sources.length * 0.8);
+    for (const s of out.sources) expect(`${s.title} ${s.passages.map((p) => p.text).join(' ')}`).toMatch(/semaglutide|wegovy/i);
+  });
+
+  it('empty and failed searches give no sources and no errors', () => {
+    const out = selectSources(searchesFor('e1-trials-Q6-', 'e1-fdaevents-Q11-', 'e1-medrxiv-Q5-'));
+    expect(out).toMatchObject({ sources: [], passages: [], dropped: [] });
+  });
+});

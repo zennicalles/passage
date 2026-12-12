@@ -1,0 +1,828 @@
+{
+ "success": true,
+ "error": "",
+ "tx_id": "tx_383942d0-3034-4ae8-954d-da44738e141e",
+ "query": "global measles vaccination coverage since 2019",
+ "results": [
+  {
+   "id": "who_gho_7055",
+   "title": "WHO GHO Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC) (global): 100 records",
+   "url": "https://www.who.int/data/gho",
+   "content": [
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "NIC",
+     "time_period": "2019",
+     "value": "99.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "SLE",
+     "time_period": "2019",
+     "value": "72.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "MCO",
+     "time_period": "2019",
+     "value": "79.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "BIH",
+     "time_period": "2019",
+     "value": "69.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "USA",
+     "time_period": "2019",
+     "value": "95.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "CHE",
+     "time_period": "2019",
+     "value": "90.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "KWT",
+     "time_period": "2019",
+     "value": "94.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "LAO",
+     "time_period": "2019",
+     "value": "50.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "SSD",
+     "time_period": "2019",
+     "value": "0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "BEN",
+     "time_period": "2019",
+     "value": "0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "POL",
+     "time_period": "2019",
+     "value": "91.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "ETH",
+     "time_period": "2019",
+     "value": "47.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "BHS",
+     "time_period": "2019",
+     "value": "83.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "NLD",
+     "time_period": "2019",
+     "value": "90.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "WB_UMI",
+     "time_period": "2019",
+     "value": "85.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "MOZ",
+     "time_period": "2019",
+     "value": "55.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "MMR",
+     "time_period": "2019",
+     "value": "80.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "VCT",
+     "time_period": "2019",
+     "value": "99.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "LSO",
+     "time_period": "2019",
+     "value": "66.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "SUR",
+     "time_period": "2019",
+     "value": "32.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "GTM",
+     "time_period": "2019",
+     "value": "78.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "DNK",
+     "time_period": "2019",
+     "value": "90.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "YEM",
+     "time_period": "2019",
+     "value": "38.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "PAK",
+     "time_period": "2019",
+     "value": "74.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "LVA",
+     "time_period": "2019",
+     "value": "96.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "GAB",
+     "time_period": "2019",
+     "value": "0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "ITA",
+     "time_period": "2019",
+     "value": "88.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "WB_LMI",
+     "time_period": "2019",
+     "value": "68.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "RUS",
+     "time_period": "2019",
+     "value": "97.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "VUT",
+     "time_period": "2019",
+     "value": "0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "JAM",
+     "time_period": "2019",
+     "value": "92.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "AUT",
+     "time_period": "2019",
+     "value": "88.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "TJK",
+     "time_period": "2019",
+     "value": "82.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "LBR",
+     "time_period": "2019",
+     "value": "13.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "NOR",
+     "time_period": "2019",
+     "value": "95.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "LCA",
+     "time_period": "2019",
+     "value": "75.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "LTU",
+     "time_period": "2019",
+     "value": "93.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "MAR",
+     "time_period": "2019",
+     "value": "99.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "FSM",
+     "time_period": "2019",
+     "value": "52.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "TUV",
+     "time_period": "2019",
+     "value": "92.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "GMB",
+     "time_period": "2019",
+     "value": "61.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "BOL",
+     "time_period": "2019",
+     "value": "44.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "ZAF",
+     "time_period": "2019",
+     "value": "79.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "OMN",
+     "time_period": "2019",
+     "value": "99.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "ALB",
+     "time_period": "2019",
+     "value": "96.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "DEU",
+     "time_period": "2019",
+     "value": "93.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "GNB",
+     "time_period": "2019",
+     "value": "0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "WSM",
+     "time_period": "2019",
+     "value": "59.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "CIV",
+     "time_period": "2019",
+     "value": "0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "BWA",
+     "time_period": "2019",
+     "value": "76.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "SVN",
+     "time_period": "2019",
+     "value": "94.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "SLB",
+     "time_period": "2019",
+     "value": "54.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "TGO",
+     "time_period": "2019",
+     "value": "55.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "ARG",
+     "time_period": "2019",
+     "value": "84.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "SAU",
+     "time_period": "2019",
+     "value": "96.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "DJI",
+     "time_period": "2019",
+     "value": "81.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "BHR",
+     "time_period": "2019",
+     "value": "99.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "KGZ",
+     "time_period": "2019",
+     "value": "99.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "NRU",
+     "time_period": "2019",
+     "value": "95.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "SEAR",
+     "time_period": "2019",
+     "value": "85.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "COG",
+     "time_period": "2019",
+     "value": "9.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "URY",
+     "time_period": "2019",
+     "value": "99.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "TUN",
+     "time_period": "2019",
+     "value": "97.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "HND",
+     "time_period": "2019",
+     "value": "93.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "JOR",
+     "time_period": "2019",
+     "value": "93.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "GRD",
+     "time_period": "2019",
+     "value": "82.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "HTI",
+     "time_period": "2019",
+     "value": "40.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "KOR",
+     "time_period": "2019",
+     "value": "96.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "CUB",
+     "time_period": "2019",
+     "value": "99.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "SMR",
+     "time_period": "2019",
+     "value": "79.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "CPV",
+     "time_period": "2019",
+     "value": "91.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "SWZ",
+     "time_period": "2019",
+     "value": "75.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "GEO",
+     "time_period": "2019",
+     "value": "97.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "CHL",
+     "time_period": "2019",
+     "value": "91.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "ISL",
+     "time_period": "2019",
+     "value": "94.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "SYR",
+     "time_period": "2019",
+     "value": "65.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "GIN",
+     "time_period": "2019",
+     "value": "0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "MKD",
+     "time_period": "2019",
+     "value": "93.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "FJI",
+     "time_period": "2019",
+     "value": "72.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "IRN",
+     "time_period": "2019",
+     "value": "98.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "PER",
+     "time_period": "2019",
+     "value": "66.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "PNG",
+     "time_period": "2019",
+     "value": "20.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "AND",
+     "time_period": "2019",
+     "value": "97.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "PRT",
+     "time_period": "2019",
+     "value": "96.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "TKM",
+     "time_period": "2019",
+     "value": "99.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "ISR",
+     "time_period": "2019",
+     "value": "98.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "AUS",
+     "time_period": "2019",
+     "value": "94.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "UZB",
+     "time_period": "2019",
+     "value": "99.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "TTO",
+     "time_period": "2019",
+     "value": "92.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "LKA",
+     "time_period": "2019",
+     "value": "99.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "LBY",
+     "time_period": "2019",
+     "value": "72.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "EST",
+     "time_period": "2019",
+     "value": "90.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "ESP",
+     "time_period": "2019",
+     "value": "94.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "AFR",
+     "time_period": "2019",
+     "value": "33.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "ROU",
+     "time_period": "2019",
+     "value": "76.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "KIR",
+     "time_period": "2019",
+     "value": "91.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "SLV",
+     "time_period": "2019",
+     "value": "76.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "VEN",
+     "time_period": "2019",
+     "value": "13.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "BGD",
+     "time_period": "2019",
+     "value": "93.0",
+     "category": "",
+     "comments": null
+    },
+    {
+     "indicator_name": "Measles-containing-vaccine second-dose (MCV2) immunization coverage by the locally recommended age (%) (WUENIC)",
+     "location": "PLW",
+     "time_period": "2019",
+     "value": "88.0",
+     "category": "",
+     "comments": null
+    }
+   ],
+   "source": "valyu/valyu-who-gho",
+   "price": 0.003,
+   "length": 22785,
+   "data_type": "structured",
+   "publication_date": "",
+   "metadata": {},
+   "relevance_score": 0.8360714891937414
+  }
+ ],
+ "results_by_source": {
+  "web": 0,
+  "proprietary": 1
+ },
+ "total_deduction_dollars": 0.003,
+ "total_characters": 22785
+}

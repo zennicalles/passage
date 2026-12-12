@@ -1,0 +1,102 @@
+// The step ledger in memory: for tests, the evals and research's runRetrieval. Same rules as the Firestore one,
+// because both call the pure functions in budget.ts. It does not survive a restart; that is the Firestore one's job.
+import type { RunStep } from '@research-service/shared';
+import { release, reserve, settle, wrapUpReached, type BudgetState } from './budget.ts';
+import type { Faults } from './faults.ts';
+import type { LedgerStep, StepLedger } from './ledger.ts';
+import type { Clock } from './pacer.ts';
+import { createRunStep } from './run-step.ts';
+
+export interface MemoryLedgerConfig {
+  capUsd: number;
+  writerReserveUsd?: number;
+  computeReserveUsd?: number;
+  maxSteps?: number;
+  /** Writer attempts kept back from maxSteps: the report and one re-ask. */
+  writerSteps?: number;
+}
+
+export interface MemoryLedger extends StepLedger {
+  steps: Map<string, LedgerStep>;
+  costByKind: { valyuUsd: number; modelUsd: number };
+  state(): BudgetState;
+}
+
+export function createMemoryLedger(config: MemoryLedgerConfig): MemoryLedger {
+  let budget: BudgetState = {
+    capUsd: config.capUsd,
+    spentUsd: 0,
+    possiblyChargedUsd: 0,
+    reservedUsd: 0,
+    writerReserveLeftUsd: config.writerReserveUsd ?? 0,
+    computeReserveUsd: config.computeReserveUsd ?? 0,
+    paidSteps: 0,
+    maxSteps: config.maxSteps ?? 30,
+    writerStepsLeft: config.writerSteps ?? 2,
+  };
+  const steps = new Map<string, LedgerStep>();
+  const costByKind = { valyuUsd: 0, modelUsd: 0 };
+
+  const step = (key: string) => {
+    const s = steps.get(key);
+    if (!s) throw new Error(`ledger has no step ${key}`);
+    return s;
+  };
+
+  return {
+    steps,
+    costByKind,
+    state: () => ({ ...budget }),
+    budget: async () => ({ ...budget }),
+    read: async (key) => {
+      const s = steps.get(key);
+      return s ? { ...s } : undefined;
+    },
+    abandon: async (key) => {
+      const s = step(key);
+      if (s.status !== 'pending') return;
+      budget = release(budget, s.reservedUsd, true);
+      s.reservedUsd = 0;
+    },
+    begin: async ({ key, kind, owner, reserveUsd, optional, fromWriterReserve }) => {
+      const result = reserve(budget, { reserveUsd, optional, fromWriterReserve, paid: kind !== 'code' });
+      if (!result.ok) return { started: false, reason: result.reason };
+      budget = result.state;
+      const previous = steps.get(key);
+      steps.set(key, { key, kind, status: 'pending', owner, attempt: (previous?.attempt ?? 0) + 1, reservedUsd: reserveUsd });
+      return { started: true };
+    },
+    finish: async (key, _owner, value, costUsd) => {
+      const s = step(key);
+      budget = settle(budget, s.reservedUsd, costUsd);
+      if (s.kind === 'valyu') costByKind.valyuUsd += costUsd;
+      if (s.kind === 'model') costByKind.modelUsd += costUsd;
+      Object.assign(s, { status: 'done', reservedUsd: 0, value, costUsd });
+    },
+    attemptFailed: async (key, _owner, possiblyCharged) => {
+      const s = step(key);
+      budget = release(budget, s.reservedUsd, possiblyCharged);
+      s.reservedUsd = 0;
+    },
+    fail: async (key, _owner, failure) => {
+      const s = step(key);
+      budget = release(budget, s.reservedUsd, failure.possiblyCharged);
+      Object.assign(s, { status: 'failed', reservedUsd: 0, failure });
+    },
+  };
+}
+
+/** runStep without Firestore, for the evals and research's runRetrieval. Same budget and retry rules as the worker. */
+export function createInMemoryRunStep(
+  config: MemoryLedgerConfig & { signal?: AbortSignal; clock?: Clock; faults?: Faults; owner?: string },
+): { runStep: RunStep; ledger: MemoryLedger; wrapUpReached: () => boolean } {
+  const ledger = createMemoryLedger(config);
+  const runStep = createRunStep({
+    ledger,
+    owner: config.owner ?? 'in-memory',
+    signal: config.signal ?? new AbortController().signal,
+    ...(config.clock ? { clock: config.clock } : {}),
+    ...(config.faults ? { faults: config.faults } : {}),
+  });
+  return { runStep, ledger, wrapUpReached: () => wrapUpReached(ledger.state()) };
+}

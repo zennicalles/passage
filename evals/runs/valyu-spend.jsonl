@@ -1,0 +1,60 @@
+{"at":"2026-12-12T00:40:00Z","script":"check-reachable","label":"q01 Clarity AD (all sources) - response not logged: runs/ folder was missing; counted at worst case","http":null,"txId":null,"costUsd":0.04,"ms":null}
+{"at":"2026-12-12T00:39:08.926Z","script":"check-reachable","label":"q01 Clarity AD (all sources)","http":200,"txId":"tx_623a5b03-624c-4351-8601-4e5431e955a6","costUsd":0.0103125,"ms":572}
+{"at":"2026-12-12T00:39:12.316Z","script":"check-reachable","label":"q02 TRAILBLAZER-ALZ 2 (all sources)","http":200,"txId":"tx_d37a09b5-bfed-4b0d-a5b9-bdc4b4afd23a","costUsd":0.015,"ms":3386}
+{"at":"2026-12-12T00:39:13.575Z","script":"check-reachable","label":"q02 TRAILBLAZER-ALZ 2 (trials only)","http":200,"txId":"tx_60f9bd20-414c-4426-9760-f1a2c815d650","costUsd":0.015,"ms":1140}
+{"at":"2026-12-12T00:39:20.096Z","script":"check-reachable","label":"q03 SURMOUNT-1 (all sources)","http":200,"txId":"tx_eb2915b2-85f9-4768-b80b-c2d8bdb16bc4","costUsd":0.005625,"ms":6520}
+{"at":"2026-12-12T00:39:25.373Z","script":"check-reachable","label":"q04 FIDELIO-DKD (all sources)","http":200,"txId":"tx_f4b0e72b-e79e-4683-acf3-ac7a80715699","costUsd":0.013,"ms":5275}
+{"at":"2026-12-12T00:39:28.873Z","script":"check-reachable","label":"q04 FIGARO-DKD (all sources)","http":200,"txId":"tx_26139f43-015d-4bc6-97f5-a4bc5bddbae7","costUsd":0.005625,"ms":3499}
+{"at":"2026-12-12T00:39:31.774Z","script":"check-reachable","label":"q05 CLEAR Outcomes (all sources)","http":200,"txId":"tx_02e8483e-d4cb-4d3e-a706-30066546b615","costUsd":0.00625,"ms":2899}
+{"at":"2026-12-12T00:39:36.633Z","script":"check-reachable","label":"q06 ATTR-ACT (all sources)","http":200,"txId":"tx_ab94c542-7dc5-42d9-8e63-86e8650949ac","costUsd":0.005625,"ms":4738}
+{"at":"2026-12-12T00:39:40.876Z","script":"check-reachable","label":"q07 KarMMa (all sources)","http":200,"txId":"tx_a537c323-abc1-4508-b157-8bf68c91cf1f","costUsd":0.0059375,"ms":4242}
+{"at":"2026-12-12T00:39:45.739Z","script":"check-reachable","label":"q07 CARTITUDE-1 (all sources)","http":200,"txId":"tx_f7ba4338-f050-402f-a278-002ac5e6eb5a","costUsd":0.00625,"ms":4862}
+{"at":"2026-12-12T00:39:53.969Z","script":"check-reachable","label":"q08 KEYNOTE-024 (all sources)","http":200,"txId":"tx_63cd068b-aa87-4dfd-aa27-278f3243e290","costUsd":0.005625,"ms":8229}
+{"at":"2026-12-12T00:39:59.102Z","script":"check-reachable","label":"q09 FLAURA (all sources)","http":200,"txId":"tx_d1505328-8ad2-4417-9fbd-39291a2761be","costUsd":0.005625,"ms":5132}
+{"at":"2026-12-12T00:40:06.392Z","script":"check-reachable","label":"q09 ADAURA (all sources)","http":200,"txId":"tx_57f3c1ca-4766-4bc8-984e-775d3a31bb9f","costUsd":0.013,"ms":7290}
+{"at":"2026-12-12T00:40:08.090Z","script":"check-reachable","label":"q09 ADAURA (trials only)","http":200,"txId":"tx_e8ff150c-8a60-4c78-9ad6-4eed4be9440b","costUsd":0.015,"ms":1697}
+{"at":"2026-12-12T00:40:13.023Z","script":"check-reachable","label":"q10 SOLO-1 (all sources)","http":200,"txId":"tx_cea5a6eb-e35f-4b96-b977-b0f43d5cfee1","costUsd":0.005625,"ms":4932}
+{"at":"2026-12-12T00:40:20.241Z","script":"check-reachable","label":"q11 DESTINY-Breast04 (all sources)","http":200,"txId":"tx_f76bb49f-e78c-4075-b26a-81919ea3fc56","costUsd":0.015,"ms":7217}
+{"at":"2026-12-12T00:40:25.007Z","script":"check-reachable","label":"q12 CodeBreaK 100 (all sources)","http":200,"txId":"tx_2e43d10e-3ca2-4508-9b14-04c409bdd066","costUsd":0.013,"ms":4765}
+{"at":"2026-12-12T00:40:26.230Z","script":"check-reachable","label":"q12 CodeBreaK 100 (trials only)","http":200,"txId":"tx_7a32a835-137b-4147-8213-388a23bf59d1","costUsd":0.015,"ms":1222}
+{"at":"2026-12-12T00:40:29.690Z","script":"check-reachable","label":"q13 EPIC-HR (all sources)","http":200,"txId":"tx_77df2e25-b31b-4c90-834b-a6767411a262","costUsd":0.00625,"ms":3459}
+{"at":"2026-12-12T00:40:33.153Z","script":"check-reachable","label":"q14 RECOVERY, dexamethasone arm (all sources)","http":200,"txId":"tx_8f74c577-877e-4357-aa7c-db43c0791512","costUsd":0.0059375,"ms":3462}
+{"at":"2026-12-12T00:40:37.691Z","script":"check-reachable","label":"q15 RENOIR (all sources)","http":200,"txId":"tx_e1ead108-455d-403b-b3fb-bd5f79dd80dc","costUsd":0.0015625,"ms":4537}
+{"at":"2026-12-12T00:40:42.354Z","script":"check-reachable","label":"q16 MELODY (all sources)","http":200,"txId":"tx_9519e86e-c93e-4ca8-95d8-1d76e27f1207","costUsd":0.005625,"ms":4662}
+{"at":"2026-12-12T00:40:49.403Z","script":"check-reachable","label":"q17 R21/Matrix-M phase 3 (all sources)","http":200,"txId":"tx_88fa9b90-31d1-4dd5-8afa-45738f68c2c2","costUsd":0.005625,"ms":7048}
+{"at":"2026-12-12T00:40:52.855Z","script":"check-reachable","label":"q18 COMP360 phase 2b (Goodwin 2022) (all sources)","http":200,"txId":"tx_69570069-82ba-4936-9e4f-c861964a5ea4","costUsd":0.010625,"ms":3451}
+{"at":"2026-12-12T00:40:57.972Z","script":"check-reachable","label":"q19 ARISTOTLE (all sources)","http":200,"txId":"tx_82098ea1-e0a7-427e-b560-355ee2003f28","costUsd":0.015,"ms":5111}
+{"at":"2026-12-12T00:41:02.769Z","script":"check-reachable","label":"q20 TN-10 (Herold 2019) (all sources)","http":200,"txId":"tx_66d2265e-7e0f-42c3-8e89-bc42b3b25f90","costUsd":0.005625,"ms":4796}
+{"at":"2026-12-12T00:41:08.296Z","script":"check-reachable","label":"q21 MAESTRO-NASH (all sources)","http":200,"txId":"tx_513d299d-fc08-44ac-bd05-d16512a5ed2b","costUsd":0.005625,"ms":5526}
+{"at":"2026-12-12T00:41:15.939Z","script":"check-reachable","label":"q22 Swedish national cohort (Lei 2020) (all sources)","http":200,"txId":"tx_3f285efb-815c-44b1-8eb0-c9ac7647b32a","costUsd":0.005625,"ms":7642}
+{"at":"2026-12-12T00:41:23.061Z","script":"check-reachable","label":"q23 STAMPEDE 5-year (all sources)","http":200,"txId":"tx_e619e116-c4de-4d0b-8c67-e2b335592e5a","costUsd":0.00125,"ms":7120}
+{"at":"2026-12-12T00:41:28.709Z","script":"check-reachable","label":"q24 MAPP1 (all sources)","http":200,"txId":"tx_609ee072-a1c0-480a-80fa-b2ba081b8c49","costUsd":0.005625,"ms":5647}
+{"at":"2026-12-12T00:41:35.808Z","script":"check-reachable","label":"q25 evoke (all sources)","http":200,"txId":"tx_9df4fd84-2226-41b7-89ca-4d26b0479664","costUsd":0.015,"ms":7098}
+{"at":"2026-12-12T00:41:40.688Z","script":"check-reachable","label":"q25 evoke+ (all sources)","http":200,"txId":"tx_28e215e9-42ec-4a37-bf52-647525f9a82a","costUsd":0.015,"ms":4879}
+{"at":"2026-12-12T00:41:47.466Z","script":"check-reachable","label":"q26 SURMOUNT-OSA (all sources)","http":200,"txId":"tx_70a608e9-f0ec-4803-94ad-a221992e8aa2","costUsd":0.005625,"ms":6777}
+{"at":"2026-12-12T00:41:53.064Z","script":"check-reachable","label":"q27 CLIMB SCD-121 (all sources)","http":200,"txId":"tx_e72cdfb1-0a7b-4acf-91ce-969d8568caea","costUsd":0.015,"ms":5597}
+{"at":"2026-12-12T00:41:58.333Z","script":"check-reachable","label":"q28 CLEAR SYNERGY (OASIS 9) (all sources)","http":200,"txId":"tx_4cc7cc5a-1807-4cf0-b12f-2d7fafc247a2","costUsd":0.015,"ms":5268}
+{"at":"2026-12-12T00:41:59.711Z","script":"check-reachable","label":"q28 CLEAR SYNERGY (OASIS 9) (trials only)","http":200,"txId":"tx_6bfb069e-0537-4924-9a81-c9b04fe00833","costUsd":0.015,"ms":1377}
+{"at":"2026-12-12T00:42:06.559Z","script":"check-reachable","label":"q29 COLCOT (all sources)","http":200,"txId":"tx_53287bc2-e507-4cf1-bb37-ac5511b8c72f","costUsd":0.005625,"ms":6847}
+{"at":"2026-12-12T00:42:11.065Z","script":"check-reachable","label":"q29 LoDoCo2 (all sources)","http":200,"txId":"tx_90cb1a42-b1cb-4f6d-bc86-2a88dda8ea90","costUsd":0.010625,"ms":4505}
+{"at":"2026-12-12T00:42:11.568Z","script":"check-reachable","label":"q29 CLEAR SYNERGY (OASIS 9) (all sources)","http":200,"txId":"tx_1cbad612-bcf5-4b9a-a60d-c3a2962983e5","costUsd":0.015,"ms":502}
+{"at":"2026-12-12T00:42:11.751Z","script":"check-reachable","label":"q29 CLEAR SYNERGY (OASIS 9) (trials only)","http":200,"txId":"tx_071d21dd-3393-4f43-9011-fc696e78e055","costUsd":0.015,"ms":183}
+{"at":"2026-12-12T00:42:16.108Z","script":"check-reachable","label":"q30 ASPREE (all sources)","http":200,"txId":"tx_96aa591a-3e66-4410-9288-c00c708d592d","costUsd":0.0059375,"ms":4355}
+{"at":"2026-12-12T00:42:21.056Z","script":"check-reachable","label":"q30 ASCEND (all sources)","http":200,"txId":"tx_07b9bb88-8bc0-4fab-9091-b707d39da309","costUsd":0.005625,"ms":4947}
+{"at":"2026-12-12T00:42:26.820Z","script":"check-reachable","label":"q30 ARRIVE (all sources)","http":200,"txId":"tx_0400080c-29c9-45ad-8183-fcb136775abe","costUsd":0.005625,"ms":5763}
+{"at":"2026-12-12T00:42:30.864Z","script":"check-reachable","label":"q31 Gautret 2020 (open-label, early) (all sources)","http":200,"txId":"tx_c9133f17-e6fd-4812-94c0-c55d8886f8d1","costUsd":0.001875,"ms":4043}
+{"at":"2026-12-12T00:42:34.628Z","script":"check-reachable","label":"q31 RECOVERY, hydroxychloroquine arm (all sources)","http":200,"txId":"tx_697b35b8-08b2-4a9c-920b-f5d908a0361d","costUsd":0.0015625,"ms":3763}
+{"at":"2026-12-12T00:42:40.536Z","script":"check-reachable","label":"q32 TOGETHER, ivermectin (all sources)","http":200,"txId":"tx_6ebc002f-fee5-4767-9eee-fcac5d82420a","costUsd":0.005625,"ms":5907}
+{"at":"2026-12-12T00:42:45.654Z","script":"check-reachable","label":"q32 ACTIV-6, ivermectin 400 (all sources)","http":200,"txId":"tx_45fb2020-c6c7-478a-b9b7-c105595a8041","costUsd":0.0059375,"ms":5117}
+{"at":"2026-12-12T00:42:51.640Z","script":"check-reachable","label":"q32 Bryant 2021 meta-analysis (all sources)","http":200,"txId":"tx_429af904-de76-4273-b97f-cd6b97733c43","costUsd":0.00125,"ms":5985}
+{"at":"2026-12-12T00:42:55.303Z","script":"check-reachable","label":"q33 LK-99 original claim (Lee 2023) (all sources)","http":200,"txId":"tx_08570683-bf6b-4fb9-8968-8a14a0e3afc5","costUsd":0.00125,"ms":3662}
+{"at":"2026-12-12T00:42:58.376Z","script":"check-reachable","label":"q33 Absence of superconductivity in LK-99 (2023) (all sources)","http":200,"txId":"tx_bae691b6-0b5d-4458-96b8-0a6c766c45d2","costUsd":0.0015625,"ms":3072}
+{"at":"2026-12-12T00:43:04.577Z","script":"check-reachable","label":"q33 Cu2S phase transition explains the resistivity drop (2023) (all sources)","http":200,"txId":"tx_a25640b0-ef62-46fa-90ca-56e77e6775c8","costUsd":0.0015625,"ms":6200}
+{"at":"2026-12-12T00:43:08.105Z","script":"check-reachable","label":"q35 AHEAD 3-45 (registry only) (all sources)","http":200,"txId":"tx_328cc4d7-cc38-4348-9cf4-2534d32db70b","costUsd":0.00625,"ms":3527}
+{"at":"2026-12-12T00:43:12.834Z","script":"check-reachable","label":"q36 LOVIT (all sources)","http":200,"txId":"tx_26fa96e3-051d-48a5-b044-bd0ebb2efee6","costUsd":0.00125,"ms":4728}
+{"at":"2026-12-12T00:43:17.198Z","script":"check-reachable","label":"q37 Cao 2018, superconductivity (all sources)","http":200,"txId":"tx_457cf450-2e1a-43ea-bbd4-6cd84e2c4b65","costUsd":0.0009375,"ms":4363}
+{"at":"2026-12-12T00:43:20.194Z","script":"check-reachable","label":"q38 GW170817 (all sources)","http":200,"txId":"tx_ef3180dd-8016-482f-acda-a32e9be5d37d","costUsd":0.0015625,"ms":2995}
+{"at":"2026-12-12T00:43:26.828Z","script":"check-reachable","label":"q39 Kim 2017, MOF-801 (all sources)","http":200,"txId":"tx_ffd33719-22eb-4634-9a85-80a8352dae56","costUsd":0.001875,"ms":6633}
+{"at":"2026-12-12T00:43:30.173Z","script":"check-reachable","label":"q40 Jinek 2012 (all sources)","http":200,"txId":"tx_9a2161a8-ffd7-4fd3-888e-25d7f1706f96","costUsd":0.001875,"ms":3344}
+{"at":"2026-12-12T00:43:34.061Z","script":"check-reachable","label":"q40 Cong 2013 (all sources)","http":200,"txId":"tx_24575bd9-0bcf-4555-a526-32073542402e","costUsd":0.0015625,"ms":3887}
+{"at":"2026-12-12T00:43:40.392Z","script":"check-reachable","label":"q40 Broad patent on eukaryotic CRISPR-Cas9 (all sources)","http":200,"txId":"tx_0ab9bf56-8df5-4b9a-9b9f-a584d9d1828d","costUsd":0.001875,"ms":6330}

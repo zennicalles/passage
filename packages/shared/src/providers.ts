@@ -113,15 +113,28 @@ export type FailureKind =
  */
 export class ProviderFailure extends Error {
   override readonly name = 'ProviderFailure';
+  readonly provider: 'valyu' | 'model';
+  readonly kind: FailureKind;
+  /** The request may have been charged: a timeout, a 5xx, or a connection lost after sending. Counted at its worst case. */
+  readonly possiblyCharged: boolean;
+  readonly attempts: number;
+  readonly httpStatus: number | undefined;
+  readonly code: string | undefined;
+
   constructor(
-    readonly provider: 'valyu' | 'model',
-    readonly kind: FailureKind,
-    /** The request may have been charged: a timeout, a 5xx, or a connection lost after sending. Counted at its worst case. */
-    readonly possiblyCharged: boolean,
-    readonly attempts: number,
-    readonly httpStatus?: number,
-    readonly code?: string,
+    provider: 'valyu' | 'model',
+    kind: FailureKind,
+    possiblyCharged: boolean,
+    attempts: number,
+    httpStatus?: number,
+    code?: string,
   ) {
     super(`${provider} ${kind}${httpStatus ? ` (HTTP ${httpStatus}${code ? ` ${code}` : ''})` : ''} after ${attempts} attempt(s)`);
+    this.provider = provider;
+    this.kind = kind;
+    this.possiblyCharged = possiblyCharged;
+    this.attempts = attempts;
+    this.httpStatus = httpStatus;
+    this.code = code;
   }
 }

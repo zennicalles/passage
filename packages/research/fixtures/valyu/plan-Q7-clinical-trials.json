@@ -1,0 +1,74 @@
+{
+ "success": true,
+ "error": "",
+ "tx_id": "tx_fe6131d0-696e-4e82-b692-07241a5b28cb",
+ "query": "PCSK9 inhibitor cardiovascular outcomes",
+ "results": [
+  {
+   "id": "NCT06863545",
+   "title": "Further Lipid-Lowering With PCSK9 Inhibitors for Cardiovascular Outcomes in High-Risk Coronary Plaques Assessed by CT Angiography",
+   "url": "https://clinicaltrials.gov/study/NCT06863545",
+   "content": "{\"nct_id\":\"NCT06863545\",\"brief_title\":\"Further Lipid-Lowering With PCSK9 Inhibitors for Cardiovascular Outcomes in High-Risk Coronary Plaques Assessed by CT Angiography\",\"official_title\":\"Further Lipid-Lowering With PCSK9 Inhibitors for Cardiovascular Outcomes in High-Risk Coronary Plaques Assessed by CT Angiography\",\"acronym\":\"FLAVOUR IV\",\"overall_status\":\"RECRUITING\",\"start_date\":\"2025-04-22\",\"start_date_type\":\"ACTUAL\",\"completion_date\":\"2030-04\",\"completion_date_type\":\"ESTIMATED\",\"study_completion_date\":\"2033-04\",\"study_completion_date_type\":\"ESTIMATED\",\"study_first_posted\":\"2025-03-07\",\"last_update_posted\":\"2026-02-06\",\"study_type\":\"INTERVENTIONAL\",\"phases\":\"NA\",\"allocation\":\"RANDOMIZED\",\"intervention_model\":\"PARALLEL\",\"masking\":\"SINGLE\",\"primary_purpose\":\"TREATMENT\",\"enrollment_count\":3596,\"enrollment_type\":\"ESTIMATED\",\"brief_summary\":\"The primary objective was to evaluate the effect of PCSK9 inhibitors in addition to the background lipid-modifying therapy (LMT), compared with standard LMT in terms of clinical outcomes in patients with coronary CT angiography (CCTA)-detected high-risk plaques.\",\"detailed_description\":\"CCTA is an accurate, noninvasive alternative to invasive coronary angiography. CCTA can provide detailed information about the characteristics of coronary artery plaques, such as their composition, morphology, and distribution. Various CCTA-detected plaque characteristics indicative of plaque quantity and quality have been identified as high-risk features independently predicting clinical events, including the presence of positive remodeling, low attenuation plaque, spotty calcification, and napkin ring sign. Currently, the treatment for CCTA-detected high-risk plaque has been receiving increasing interest. The current study aimed to prove the efficacy of PCSK9 inhibitors in addition to the background LMT, as compared with standard LMT in patients with CCTA-detected high-risk plaques.\\n\\nHypothesis: PCSK9 inhibitors in addition to background LMT will show a superior event rate, compared with standard LMT, in terms of major adverse cardiac and cerebrovascular events (MACCEs) at 24 months after the last patient's randomization in patients with high-risk coronary plaques assessed by CT Angiography.\",\"conditions\":\"Coronary Artery Disease, CT Angiography, PCSK9, Cardiovascular Events\",\"keywords\":\"PCSK9 inhibitors, Lipid-lowering therapy, High-Risk Coronary Plaques, Coronary CT angiography\",\"eligibility_criteria\":\"Inclusion Criteria:\\n\\n1. Subject must be ≥ 18 years.\\n2. Patients with at least one target lesion meet CCTA-detected plaque features of the following:\\n\\n   1. Degree of stenosis ≥ 50% or plaque burden ≥ 70%\\n   2. At least 2 of the following high-risk plaque features:\\n\\n   i. Low-attenuation plaque ii. Positive remodeling iii. Napkin-ring sign iv. Spotty calcium\\n3. The target lesion is located at the proximal or mid segment of left anterior descending artery, left circumflex artery or right coronary artery.\\n4. Subject is able to confirm his/her understanding of the risks, benefits, and treatment alternatives of receiving study-related treatment. He/she or his/her legally authorized representative provides written informed consent prior to any study-related procedure.\\n\\nExclusion Criteria:\\n\\n1. Target lesions underwent or planned to revascularization.\\n2. Patients with acute coronary syndrome.\\n3. New York Heart Association class III or IV, or last known left ventricular ejection fraction \\\\< 30%.\\n4. Uncontrolled or recurrent ventricular tachycardia.\\n5. Homozygous familial hypercholesterolemia.\\n6. Active liver disease or hepatic dysfunction.\\n7. Failed CCTA plaque analysis.\\n8. Non-cardiac co-morbid conditions with life expectancy \\\\< 2 years.\\n9. Pregnant and/or lactating women.\\n10. Known hypersensitivity or contraindication to statin or PCSK9 inhibitors.\",\"gender\":\"ALL\",\"min_age\":\"18 Years\",\"healthy_volunteers\":false}",
+   "source": "valyu/valyu-clinical-trials",
+   "price": 0.005,
+   "length": 3924,
+   "data_type": "structured",
+   "publication_date": "2025-03-07",
+   "metadata": {
+    "index_version": "20261211T150606Z",
+    "index_decided": true,
+    "match_type": "exact",
+    "match_score": 0.97,
+    "data_processed_at": "2026-12-11T15:30:23Z",
+    "modification_note": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "relevance_score": 0.97
+  },
+  {
+   "id": "NCT07084259",
+   "title": "HArnessing Near-infrared Spectroscopy Intravascular Ultrasound Imaging for Yielding Advanced Guidance - PCSK9i for Improving Cardiovascular Outcome in High-Risk Patients",
+   "url": "https://clinicaltrials.gov/study/NCT07084259",
+   "content": "{\"nct_id\":\"NCT07084259\",\"brief_title\":\"Single Dose PCSK9 Inhibitor to Improve Cardiovascular Outcomes After PCI: A Pilot Study\",\"official_title\":\"HArnessing Near-infrared Spectroscopy Intravascular Ultrasound Imaging for Yielding Advanced Guidance - PCSK9i for Improving Cardiovascular Outcome in High-Risk Patients\",\"acronym\":\"HANYANG-PICK\",\"overall_status\":\"NOT_YET_RECRUITING\",\"start_date\":\"2025-07\",\"start_date_type\":\"ESTIMATED\",\"completion_date\":\"2030-06\",\"completion_date_type\":\"ESTIMATED\",\"study_completion_date\":\"2030-07\",\"study_completion_date_type\":\"ESTIMATED\",\"study_first_posted\":\"2025-07-24\",\"last_update_posted\":\"2025-07-24\",\"study_type\":\"INTERVENTIONAL\",\"phases\":\"PHASE4\",\"allocation\":\"RANDOMIZED\",\"intervention_model\":\"PARALLEL\",\"masking\":\"NONE\",\"primary_purpose\":\"TREATMENT\",\"enrollment_count\":352,\"enrollment_type\":\"ESTIMATED\",\"brief_summary\":\"This pilot study aims to evaluate whether a single dose of PCSK9 inhibitor administered after percutaneous coronary intervention (PCI) can improve long-term cardiovascular outcomes in patients with high post-PCI lipid core burden, as assessed by NIRS-IVUS. The study will assess major adverse cardiovascular events (MACE) over a 12-month follow-up period.\",\"detailed_description\":\"Coronary artery disease (CAD) remains a leading cause of death worldwide, and while PCI has improved clinical outcomes, residual cardiovascular risk persists, especially in patients with lipid-rich plaques. Near-infrared spectroscopy combined with intravascular ultrasound (NIRS-IVUS) allows for the detection of lipid core burden, and high post-PCI LCBI values have been associated with worse prognosis.\\n\\nThis single-center, prospective, randomized pilot study (HANYANG-PICK) investigates the impact of a single dose of PCSK9 inhibitor administered immediately after PCI in patients with high post-PCI LCBI. The intervention group will receive the PCSK9 inhibitor, and the control group will undergo standard therapy. The primary endpoint is the incidence of major adverse cardiovascular events (MACE) at 12 months. The study is designed to inform the feasibility of a larger trial and to explore the potential of PCSK9 inhibitors for early plaque stabilization post-PCI.\",\"conditions\":\"Coronary Artery Disease\",\"keywords\":\"PCSK9 Inhibitor, Near-Infrared Spectroscopy (NIRS), Intravascular Ultrasound (IVUS), Vulnerable Plaque, Evolocumab\",\"eligibility_criteria\":\"Inclusion Criteria:\\n\\n* Adults aged 19 years or older\\n* Patients diagnosed with coronary artery disease, including silent ischemia, stable angina, or acute coronary syndrome (unstable angina, NSTEMI, or STEMI)\\n* Underwent percutaneous coronary intervention (PCI) with NIRS-IVUS imaging\\n* Presence of target vessel post-PCI maxLCBI4mm ≥ 200\\n* Able and willing to provide written informed consent\\n\\nExclusion Criteria:\\n\\n* Cardiogenic shock or hemodynamic instability within 24 hours prior to enrollment\\n* Expected life expectancy \\\\<1 year\\n* Participation in another investigational study that may interfere with the results\\n* Known contraindications to PCSK9 inhibitors or standard-of-care lipid-lowering therapy\",\"gender\":\"ALL\",\"min_age\":\"19 Years\",\"healthy_volunteers\":false,\"interventions\":[{\"type\":\"DRUG\",\"name\":\"PCSK9 inhibitor\",\"description\":\"Single dose of subcutaneous administration of PCSK9 inhibitors (evolocumab) after PCI in patients with coronary artery disease and elevated post-PCI lipid core burden (maxLCBI4mm ≥ 200).\",\"arm_group_labels\":\"PCSK9 Inhibitor Group\"},{\"type\":\"DRUG\",\"name\":\"Standard Lipid-Lowering Therapy\",\"description\":\"Lipid-lowering therapy with high-intensity or maximally tolerated statins with or without ezetimibe, as per current clinical guidelines, excluding the use of PCSK9 inhibitors.\",\"arm_group_labels\":\"Standard of Care Group\"}]}",
+   "source": "valyu/valyu-clinical-trials",
+   "price": 0.005,
+   "length": 3795,
+   "data_type": "structured",
+   "publication_date": "2025-07-24",
+   "metadata": {
+    "index_version": "20261211T150606Z",
+    "index_decided": true,
+    "match_type": "exact",
+    "match_score": 0.96,
+    "data_processed_at": "2026-12-11T15:30:23Z",
+    "modification_note": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "relevance_score": 0.97
+  },
+  {
+   "id": "NCT06730802",
+   "title": "Protective Effect of PCSK9 Inhibitor Against Negative Inflammatory Response and Organ Dysfunction After Coronary Artery Bypass Grafting (PANDA VIII)",
+   "url": "https://clinicaltrials.gov/study/NCT06730802",
+   "content": "{\"nct_id\":\"NCT06730802\",\"brief_title\":\"Protective Effect of PCSK9 Inhibitor Against Negative Inflammatory Response and Organ Dysfunction After Coronary Artery Bypass Grafting (PANDA VIII)\",\"official_title\":\"Protective Effect of PCSK9 Inhibitor Against Negative Inflammatory Response and Organ Dysfunction After Coronary Artery Bypass Grafting (PANDA VIII)\",\"acronym\":\"PANDA\",\"overall_status\":\"NOT_YET_RECRUITING\",\"start_date\":\"2025-01-01\",\"start_date_type\":\"ESTIMATED\",\"completion_date\":\"2026-12-31\",\"completion_date_type\":\"ESTIMATED\",\"study_completion_date\":\"2026-12-31\",\"study_completion_date_type\":\"ESTIMATED\",\"study_first_posted\":\"2024-12-12\",\"last_update_posted\":\"2024-12-12\",\"study_type\":\"INTERVENTIONAL\",\"phases\":\"NA\",\"allocation\":\"RANDOMIZED\",\"intervention_model\":\"PARALLEL\",\"masking\":\"NONE\",\"primary_purpose\":\"PREVENTION\",\"enrollment_count\":400,\"enrollment_type\":\"ESTIMATED\",\"brief_summary\":\"This is a multi-center, randomized controlled study to investigate whether early offering PCSK9 inhibitor can protect against negative inflammatory response and organ dysfunction after coronary artery bypass grafting (CABG). Subjects with myocardial ischaemic syndromes (MIS) will be enrolled in this study after consent information. After randomization, the control group will receive standard therapy, while the experiment group will receive first PCSK9 inhibitor before CABG, then twice a month until 3 months later. Six month after CABG, CRP will be used to evaluate inflammation, and echocardiography and coronary CTA will be used to evaluate cardiovascular function.\",\"conditions\":\"Myocardial Ischaemic Syndrome, Coronary Heart Disease\",\"keywords\":\"inflammation, CABG\",\"eligibility_criteria\":\"Inclusion Criteria:\\n\\n* Male or female ≥ 18 years of age\\n* Patients with myocardial ischemic syndromes (with any of the following):\\n* Patients are ready to undergo coronary artery bypass grafting (CABG) with 1 month;\\n* Participate voluntarily and sign an informed consent\\n\\nExclusion Criteria:\\n\\ni. Pregnant and lactating women ii. During the study period and within 3 months of receiving the last dose of the study drug, women with fertility intentions and men unwilling to use effective contraceptive methods iii. Have used PCSK9 inhibitors within 3 months before enrollment, or have a history of severe allergic reactions to PCSK9 inhibitors iv. Severe infections requiring intravenous antibiotics v. HIV-positive or history of acquired immunodeficiency syndrome (AIDS) vi. With cognitive impairment or psychiatric illnesses\",\"gender\":\"ALL\",\"min_age\":\"18 Years\",\"healthy_volunteers\":false,\"interventions\":[{\"type\":\"DRUG\",\"name\":\"PCSK9 inhibitor\",\"description\":\"the experiment group will receive first PCSK9 inhibitor before CABG, then twice a month until 3 months later.\",\"arm_group_labels\":\"PCSK9 inhibitor\"},{\"type\":\"DRUG\",\"name\":\"Statin\",\"description\":\"the control group will receive standard statin therapy.\",\"arm_group_labels\":\"Statin\"}],\"primary_outcomes\":[{\"measure\":\"Major Adverse Cardiovascular and Cerebrovascular Events\",\"time_frame\":\"6 months after surgery\",\"description\":\"Major Adverse Cardiovascular and Cerebrovascular Events include cardiac death, reinfarction, emergency coronary revascularization and stroke\"}],\"secondary_outcomes\":[{\"measure\":\"C-reactive protein\",\"time_frame\":\"6 months after surgery\",\"description\":\"Peripheral blood C-reactive protein\"}],\"lead_sponsor\":\"Nanjing Medical University\",\"lead_sponsor_class\":\"OTHER\",\"collaborators\":[{\"name\":\"The First Affiliated Hospital with Nanjing Medical University\",\"class\":\"OTHER\"},{\"name\":\"Beijing Anzhen Hospital\",\"class\":\"OTHER\"}],\"has_dmc\":\"Yes\",\"is_fda_regulated_drug\":false,\"is_fda_regulated_device\":false}",
+   "source": "valyu/valyu-clinical-trials",
+   "price": 0.005,
+   "length": 3693,
+   "data_type": "structured",
+   "publication_date": "2024-12-12",
+   "metadata": {
+    "index_version": "20261211T150606Z",
+    "index_decided": true,
+    "match_type": "exact",
+    "match_score": 0.96,
+    "data_processed_at": "2026-12-11T15:30:23Z",
+    "modification_note": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "relevance_score": 0.9421456138527662
+  }
+ ],
+ "results_by_source": {
+  "web": 0,
+  "proprietary": 3
+ },
+ "total_deduction_dollars": 0.015,
+ "total_characters": 11412
+}

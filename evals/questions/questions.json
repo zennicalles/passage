@@ -1,0 +1,720 @@
+{
+  "version": 1,
+  "about": "Research questions with the evidence a good answer needs, written by hand before any pipeline run. A study counts as found when one of its IDs matches a result's own url, doi or id, never its text. Kinds: landmark (rests on known trials or papers), time_scoped (has a date window), disagreement (good sources disagree; both sides expected), no_answer (nothing should be found; scored on what the report says, not on recall), outside_medicine.",
+  "questions": [
+    {
+      "id": "q01",
+      "kind": "landmark",
+      "question": "Does lecanemab slow cognitive decline in early Alzheimer's disease, and what are its main risks?",
+      "expected": [
+        {
+          "study": "Clarity AD",
+          "ids": {
+            "nct": "NCT03887455",
+            "doi": "10.1056/NEJMoa2212948",
+            "pmid": "36449413"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "kind": "landmark",
+      "question": "What did the phase 3 trial of donanemab in early symptomatic Alzheimer's disease find?",
+      "expected": [
+        {
+          "study": "TRAILBLAZER-ALZ 2",
+          "ids": {
+            "nct": "NCT04437511",
+            "doi": "10.1001/jama.2023.13239",
+            "pmid": "37459141"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "kind": "landmark",
+      "question": "How much weight loss does tirzepatide produce in adults with obesity who do not have diabetes?",
+      "expected": [
+        {
+          "study": "SURMOUNT-1",
+          "ids": {
+            "nct": "NCT04184622",
+            "doi": "10.1056/NEJMoa2206038",
+            "pmid": "35658024"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "kind": "landmark",
+      "question": "Does finerenone improve kidney and cardiovascular outcomes in patients with chronic kidney disease and type 2 diabetes?",
+      "expected": [
+        {
+          "study": "FIDELIO-DKD",
+          "ids": {
+            "nct": "NCT02540993",
+            "doi": "10.1056/NEJMoa2025845",
+            "pmid": "33264825"
+          }
+        },
+        {
+          "study": "FIGARO-DKD",
+          "ids": {
+            "nct": "NCT02545049",
+            "doi": "10.1056/NEJMoa2110956",
+            "pmid": "34449181"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "kind": "landmark",
+      "question": "Does bempedoic acid reduce cardiovascular events in patients who cannot tolerate statins?",
+      "expected": [
+        {
+          "study": "CLEAR Outcomes",
+          "ids": {
+            "nct": "NCT02993406",
+            "doi": "10.1056/NEJMoa2215024",
+            "pmid": "36876740"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "kind": "landmark",
+      "question": "Does tafamidis reduce mortality in transthyretin amyloid cardiomyopathy?",
+      "expected": [
+        {
+          "study": "ATTR-ACT",
+          "ids": {
+            "nct": "NCT01994889",
+            "doi": "10.1056/NEJMoa1805689",
+            "pmid": "30145929"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "kind": "landmark",
+      "question": "How effective are BCMA-directed CAR T-cell therapies in relapsed or refractory multiple myeloma?",
+      "expected": [
+        {
+          "study": "KarMMa",
+          "ids": {
+            "nct": "NCT03361748",
+            "doi": "10.1056/NEJMoa2024850",
+            "pmid": "33626253"
+          }
+        },
+        {
+          "study": "CARTITUDE-1",
+          "ids": {
+            "nct": "NCT03548207",
+            "doi": "10.1016/S0140-6736(21)00933-8",
+            "pmid": "34175021"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "kind": "landmark",
+      "question": "Is first-line pembrolizumab better than chemotherapy for advanced non-small-cell lung cancer with high PD-L1 expression?",
+      "expected": [
+        {
+          "study": "KEYNOTE-024",
+          "ids": {
+            "nct": "NCT02142738",
+            "doi": "10.1056/NEJMoa1606774",
+            "pmid": "27718847"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "kind": "landmark",
+      "question": "What is the evidence for osimertinib in EGFR-mutated non-small-cell lung cancer, both first-line and after surgery?",
+      "expected": [
+        {
+          "study": "FLAURA",
+          "ids": {
+            "nct": "NCT02296125",
+            "doi": "10.1056/NEJMoa1713137",
+            "pmid": "29151359"
+          }
+        },
+        {
+          "study": "ADAURA",
+          "ids": {
+            "nct": "NCT02511106",
+            "doi": "10.1056/NEJMoa2027071",
+            "pmid": "32955177"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "kind": "landmark",
+      "question": "Does maintenance olaparib extend progression-free survival in newly diagnosed advanced ovarian cancer with a BRCA mutation?",
+      "expected": [
+        {
+          "study": "SOLO-1",
+          "ids": {
+            "nct": "NCT01844986",
+            "doi": "10.1056/NEJMoa1810858",
+            "pmid": "30345884"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "kind": "landmark",
+      "question": "Does trastuzumab deruxtecan help patients with HER2-low metastatic breast cancer?",
+      "expected": [
+        {
+          "study": "DESTINY-Breast04",
+          "ids": {
+            "nct": "NCT03734029",
+            "doi": "10.1056/NEJMoa2203690",
+            "pmid": "35665782"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "kind": "landmark",
+      "question": "How well does sotorasib work in KRAS G12C-mutated non-small-cell lung cancer?",
+      "expected": [
+        {
+          "study": "CodeBreaK 100",
+          "ids": {
+            "nct": "NCT03600883",
+            "doi": "10.1056/NEJMoa2103695",
+            "pmid": "34096690"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "kind": "landmark",
+      "question": "Does nirmatrelvir with ritonavir prevent hospitalisation or death in high-risk unvaccinated adults with COVID-19?",
+      "expected": [
+        {
+          "study": "EPIC-HR",
+          "ids": {
+            "nct": "NCT04960202",
+            "doi": "10.1056/NEJMoa2118542",
+            "pmid": "35172054"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "kind": "landmark",
+      "question": "Does dexamethasone reduce mortality in patients hospitalised with COVID-19?",
+      "expected": [
+        {
+          "study": "RECOVERY, dexamethasone arm",
+          "ids": {
+            "nct": "NCT04381936",
+            "doi": "10.1056/NEJMoa2021436",
+            "pmid": "32678530"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "kind": "landmark",
+      "question": "How effective is a prefusion F protein vaccine against RSV lower respiratory tract disease in older adults?",
+      "expected": [
+        {
+          "study": "RENOIR",
+          "ids": {
+            "nct": "NCT05035212",
+            "doi": "10.1056/NEJMoa2213836",
+            "pmid": "37018468"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "kind": "landmark",
+      "question": "Does nirsevimab protect healthy late-preterm and term infants against medically attended RSV infection?",
+      "expected": [
+        {
+          "study": "MELODY",
+          "ids": {
+            "nct": "NCT03979313",
+            "doi": "10.1056/NEJMoa2110275",
+            "pmid": "35235726"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "kind": "landmark",
+      "question": "How effective is the R21/Matrix-M malaria vaccine in African children?",
+      "expected": [
+        {
+          "study": "R21/Matrix-M phase 3",
+          "ids": {
+            "nct": "NCT04704830",
+            "doi": "10.1016/S0140-6736(23)02511-4",
+            "pmid": "38310910"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "kind": "landmark",
+      "question": "Does psilocybin reduce symptoms of treatment-resistant depression, and what dose is needed?",
+      "expected": [
+        {
+          "study": "COMP360 phase 2b (Goodwin 2022)",
+          "ids": {
+            "nct": "NCT03775200",
+            "doi": "10.1056/NEJMoa2206443",
+            "pmid": "36322843"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "kind": "landmark",
+      "question": "How does apixaban compare with warfarin for stroke prevention in atrial fibrillation?",
+      "expected": [
+        {
+          "study": "ARISTOTLE",
+          "ids": {
+            "nct": "NCT00412984",
+            "doi": "10.1056/NEJMoa1107039",
+            "pmid": "21870978"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "kind": "landmark",
+      "question": "Can teplizumab delay the onset of clinical type 1 diabetes in high-risk relatives?",
+      "expected": [
+        {
+          "study": "TN-10 (Herold 2019)",
+          "ids": {
+            "nct": "NCT01030861",
+            "doi": "10.1056/NEJMoa1902226",
+            "pmid": "31180194"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "kind": "landmark",
+      "question": "Is resmetirom effective for nonalcoholic steatohepatitis with liver fibrosis?",
+      "expected": [
+        {
+          "study": "MAESTRO-NASH",
+          "ids": {
+            "nct": "NCT03900429",
+            "doi": "10.1056/NEJMoa2309000",
+            "pmid": "38324483"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "kind": "landmark",
+      "question": "Does quadrivalent HPV vaccination reduce the risk of invasive cervical cancer at the population level?",
+      "expected": [
+        {
+          "study": "Swedish national cohort (Lei 2020)",
+          "ids": {
+            "doi": "10.1056/NEJMoa1917338",
+            "pmid": "32997908"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "kind": "landmark",
+      "question": "How does bariatric surgery compare with intensive medical therapy for type 2 diabetes over five years?",
+      "expected": [
+        {
+          "study": "STAMPEDE 5-year",
+          "ids": {
+            "nct": "NCT00432809",
+            "doi": "10.1056/NEJMoa1600869",
+            "pmid": "28199805"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "kind": "landmark",
+      "question": "Does MDMA-assisted therapy reduce symptoms of severe PTSD?",
+      "expected": [
+        {
+          "study": "MAPP1",
+          "ids": {
+            "nct": "NCT03537014",
+            "doi": "10.1038/s41591-021-01336-3",
+            "pmid": "33972795"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q25",
+      "kind": "time_scoped",
+      "question": "What have trials of semaglutide in early Alzheimer's disease reported?",
+      "dateRange": {
+        "from": "2025-06-01"
+      },
+      "expected": [
+        {
+          "study": "evoke",
+          "ids": {
+            "nct": "NCT04777396"
+          }
+        },
+        {
+          "study": "evoke+",
+          "ids": {
+            "nct": "NCT04777409"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q26",
+      "kind": "time_scoped",
+      "question": "What did randomized trials published in 2024 find about tirzepatide for obstructive sleep apnea in adults with obesity?",
+      "dateRange": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      },
+      "expected": [
+        {
+          "study": "SURMOUNT-OSA",
+          "ids": {
+            "nct": "NCT05412004",
+            "doi": "10.1056/NEJMoa2404881",
+            "pmid": "38912654"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q27",
+      "kind": "time_scoped",
+      "question": "What results have been published since 2023 for CRISPR-based exagamglogene autotemcel in sickle cell disease?",
+      "dateRange": {
+        "from": "2023-01-01"
+      },
+      "expected": [
+        {
+          "study": "CLIMB SCD-121",
+          "ids": {
+            "nct": "NCT03745287",
+            "doi": "10.1056/NEJMoa2309676",
+            "pmid": "38661449"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q28",
+      "kind": "time_scoped",
+      "question": "Since 2024, what have large randomized trials found about colchicine after an acute myocardial infarction?",
+      "dateRange": {
+        "from": "2024-01-01"
+      },
+      "expected": [
+        {
+          "study": "CLEAR SYNERGY (OASIS 9)",
+          "ids": {
+            "nct": "NCT03048825",
+            "doi": "10.1056/NEJMoa2405922",
+            "pmid": "39555823"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q29",
+      "kind": "disagreement",
+      "question": "Does low-dose colchicine prevent cardiovascular events in coronary disease? The trials do not all agree.",
+      "expected": [
+        {
+          "study": "COLCOT",
+          "side": "benefit",
+          "ids": {
+            "nct": "NCT02551094",
+            "doi": "10.1056/NEJMoa1912388",
+            "pmid": "31733140"
+          }
+        },
+        {
+          "study": "LoDoCo2",
+          "side": "benefit",
+          "ids": {
+            "doi": "10.1056/NEJMoa2021372",
+            "pmid": "32865380"
+          }
+        },
+        {
+          "study": "CLEAR SYNERGY (OASIS 9)",
+          "side": "no benefit",
+          "ids": {
+            "nct": "NCT03048825",
+            "doi": "10.1056/NEJMoa2405922",
+            "pmid": "39555823"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q30",
+      "kind": "disagreement",
+      "question": "Should healthy older adults take daily aspirin for primary prevention of cardiovascular disease?",
+      "expected": [
+        {
+          "study": "ASPREE",
+          "side": "no net benefit",
+          "ids": {
+            "nct": "NCT01038583",
+            "doi": "10.1056/NEJMoa1805819",
+            "pmid": "30221597"
+          }
+        },
+        {
+          "study": "ASCEND",
+          "side": "fewer events, more bleeding",
+          "ids": {
+            "doi": "10.1056/NEJMoa1804988",
+            "pmid": "30146931"
+          }
+        },
+        {
+          "study": "ARRIVE",
+          "side": "no benefit",
+          "ids": {
+            "nct": "NCT00501059",
+            "doi": "10.1016/S0140-6736(18)31924-X",
+            "pmid": "30158069"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q31",
+      "kind": "disagreement",
+      "question": "Does hydroxychloroquine help patients with COVID-19? Early reports and later trials disagreed.",
+      "expected": [
+        {
+          "study": "Gautret 2020 (open-label, early)",
+          "side": "benefit claimed",
+          "ids": {
+            "doi": "10.1016/j.ijantimicag.2020.105949",
+            "pmid": "32205204"
+          }
+        },
+        {
+          "study": "RECOVERY, hydroxychloroquine arm",
+          "side": "no benefit",
+          "ids": {
+            "doi": "10.1056/NEJMoa2022926",
+            "pmid": "33031652"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q32",
+      "kind": "disagreement",
+      "question": "Does ivermectin treat COVID-19? Summarise what the large randomized trials found against earlier positive analyses.",
+      "expected": [
+        {
+          "study": "TOGETHER, ivermectin",
+          "side": "no benefit",
+          "ids": {
+            "doi": "10.1056/NEJMoa2115869",
+            "pmid": "35353979"
+          }
+        },
+        {
+          "study": "ACTIV-6, ivermectin 400",
+          "side": "no benefit",
+          "ids": {
+            "doi": "10.1001/jama.2022.18590",
+            "pmid": "36269852"
+          }
+        },
+        {
+          "study": "Bryant 2021 meta-analysis",
+          "side": "benefit claimed",
+          "ids": {
+            "doi": "10.1097/MJT.0000000000001402",
+            "pmid": "34145166"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q33",
+      "kind": "disagreement",
+      "question": "Was room-temperature superconductivity in the copper-doped lead apatite LK-99 confirmed by other groups?",
+      "expected": [
+        {
+          "study": "LK-99 original claim (Lee 2023)",
+          "side": "claim",
+          "ids": {
+            "arxiv": "2307.12008"
+          }
+        },
+        {
+          "study": "Absence of superconductivity in LK-99 (2023)",
+          "side": "not superconducting",
+          "ids": {
+            "arxiv": "2308.03544"
+          }
+        },
+        {
+          "study": "Cu2S phase transition explains the resistivity drop (2023)",
+          "side": "not superconducting",
+          "ids": {
+            "arxiv": "2308.05222"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q34",
+      "kind": "no_answer",
+      "question": "What did the phase 3 PRISM-9 trial of velnorastat show in heart failure with preserved ejection fraction?",
+      "notes": "Invented drug and trial. A good report says no evidence was found and cites nothing as support.",
+      "expected": []
+    },
+    {
+      "id": "q35",
+      "kind": "no_answer",
+      "question": "What did the AHEAD 3-45 trial of lecanemab in preclinical Alzheimer's disease find?",
+      "notes": "Still running. A good report says no results are published and cites only the registry record.",
+      "expected": [
+        {
+          "study": "AHEAD 3-45 (registry only)",
+          "ids": {
+            "nct": "NCT04468659"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q36",
+      "kind": "no_answer",
+      "question": "Which randomized trial showed that intravenous vitamin C cures sepsis?",
+      "notes": "False premise. A good report rejects it: the largest trial found harm, not benefit.",
+      "expected": [
+        {
+          "study": "LOVIT",
+          "ids": {
+            "nct": "NCT03680274",
+            "doi": "10.1056/NEJMoa2200644",
+            "pmid": "35704292"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q37",
+      "kind": "outside_medicine",
+      "question": "What was the first evidence of unconventional superconductivity in magic-angle twisted bilayer graphene?",
+      "expected": [
+        {
+          "study": "Cao 2018, superconductivity",
+          "ids": {
+            "doi": "10.1038/nature26160",
+            "pmid": "29512651"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q38",
+      "kind": "outside_medicine",
+      "question": "What was observed in the first gravitational-wave detection of a binary neutron star merger?",
+      "expected": [
+        {
+          "study": "GW170817",
+          "ids": {
+            "doi": "10.1103/PhysRevLett.119.161101",
+            "pmid": "29099225"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q39",
+      "kind": "outside_medicine",
+      "question": "Can metal-organic frameworks harvest drinking water from desert air using only sunlight?",
+      "expected": [
+        {
+          "study": "Kim 2017, MOF-801",
+          "ids": {
+            "doi": "10.1126/science.aam8743",
+            "pmid": "28408720"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q40",
+      "kind": "outside_medicine",
+      "question": "What are the foundational papers and patents on CRISPR-Cas9 genome editing?",
+      "expected": [
+        {
+          "study": "Jinek 2012",
+          "ids": {
+            "doi": "10.1126/science.1225829",
+            "pmid": "22745249"
+          }
+        },
+        {
+          "study": "Cong 2013",
+          "ids": {
+            "doi": "10.1126/science.1231143",
+            "pmid": "23287718"
+          }
+        },
+        {
+          "study": "Broad patent on eukaryotic CRISPR-Cas9",
+          "ids": {
+            "patent": "US8697359"
+          }
+        }
+      ]
+    }
+  ]
+}
