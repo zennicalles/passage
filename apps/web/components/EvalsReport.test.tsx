@@ -12,11 +12,19 @@ describe('EvalsReport', () => {
     expect(EvalsSite.safeParse(placeholder).success).toBe(true);
   });
 
-  it('while the file is a placeholder: shows a banner and no result numbers', () => {
-    const out = text(EvalsSite.parse({ ...placeholder, placeholder: true, retrieval: null, judge: null, rubric: null, reliability: [], limits: [] }));
+  const NOTHING_RUN = { retrieval: null, judge: null, rubric: null, blindReaders: null, harness: null, outside: null, expertReview: null, reliability: [], limits: [] };
+
+  it('while nothing has run: shows a banner and no result numbers', () => {
+    const out = text(EvalsSite.parse({ ...placeholder, placeholder: true, ...NOTHING_RUN }));
     expect(out).toContain('No evaluation has run yet');
-    expect(out.match(/not measured yet/g)!.length).toBeGreaterThanOrEqual(5);
+    expect(out.match(/not measured yet/g)!.length).toBeGreaterThanOrEqual(8);
     expect(out).not.toMatch(/\d+%/);
+  });
+
+  it('while some sections are measured and others not: the banner does not claim nothing has run', () => {
+    const out = text(EvalsSite.parse({ ...placeholder, placeholder: true, ...NOTHING_RUN, blindReaders: SAMPLE_SITE.blindReaders }));
+    expect(out).toContain('Evaluation in progress');
+    expect(out).not.toContain('No evaluation has run yet');
   });
 
   it('with results: every arm, the verdicts, and the follow-up finds', () => {
@@ -58,5 +66,23 @@ describe('EvalsReport', () => {
     const html = renderToStaticMarkup(<EvalsReport site={SAMPLE_SITE} runFiles={[{ file: 'run.json', about: 'every task and its scores' }]} />);
     expect(html).toContain(`href="${SAMPLE_SITE.runsUrl}run.json"`);
     expect(html).toContain(SAMPLE_SITE.rerun!);
+  });
+
+  it('marks each section the site file calls provisional, with its own sentence, and prints the checker’s repeatability', () => {
+    const site = EvalsSite.parse({
+      ...SAMPLE_SITE,
+      provisional: { judge: 'Prompt version 1.' },
+      judge: { ...SAMPLE_SITE.judge!, selfAgreement: { runs: 3, changed: { k: 7, n: 91, rate: 0.077, range: [0.038, 0.15] }, verdictCounted: 'majority of three' } },
+      blindReaders: { ...SAMPLE_SITE.blindReaders!, judgeCaught: { k: 11, n: 14, rate: 0.79, range: [0.52, 0.92] }, judgeFalseAlarms: { k: 7, n: 77, rate: 0.09, range: [0.045, 0.18] } },
+    });
+    const html = renderToStaticMarkup(<EvalsReport site={site} />);
+    expect(html).toContain('data-provisional="judge"');
+    expect(html.match(/data-provisional=/g)).toHaveLength(1);
+    const out = text(site);
+    expect(out).toContain('Prompt version 1.');
+    expect(out).toMatch(/changed its verdict on 7 of 91/);
+    expect(out).toContain('majority of three');
+    expect(out).toMatch(/flagged 11 of 14/);
+    expect(out).toMatch(/wrongly flagged 7 of 77/);
   });
 });

@@ -11,10 +11,23 @@ const SIMULATE_OPTIONS: { value: '' | SimulatedFailure; label: string }[] = [
   { value: 'provider_error', label: 'Search provider keeps failing' },
   { value: 'timeout', label: 'Task runs out of time' },
   { value: 'no_sources', label: 'No usable sources found' },
+  { value: 'worker_crash', label: 'Worker crashes mid-task (it should recover)' },
 ];
 
-export function SubmitForm({ examples }: { examples: string[] }) {
+/** Sends the access code to the server, which sets an httpOnly cookie. Returns an error message, or null. */
+async function unlock(code: string): Promise<string | null> {
+  const res = await fetch('/api/access', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code }) })
+    .catch(() => undefined);
+  if (res?.ok) return null;
+  const body = (await res?.json().catch(() => undefined)) as { error?: { message?: string } } | undefined;
+  return body?.error?.message ?? 'Could not check the code. Try again.';
+}
+
+/** codeHint is set when starting a task needs the access code and this browser has not given it yet. */
+export function SubmitForm({ examples, codeHint }: { examples: string[]; codeHint?: string }) {
   const router = useRouter();
+  const [code, setCode] = useState('');
+  const [needCode, setNeedCode] = useState(Boolean(codeHint));
   const [question, setQuestion] = useState('');
   const [simulate, setSimulate] = useState<'' | SimulatedFailure>('');
   const [busy, setBusy] = useState(false);
@@ -31,6 +44,15 @@ export function SubmitForm({ examples }: { examples: string[] }) {
     if (!idempotencyKey.current) idempotencyKey.current = crypto.randomUUID();
     setBusy(true);
     setError(undefined);
+    if (needCode) {
+      const problem = await unlock(code);
+      if (problem) {
+        setBusy(false);
+        setError(problem);
+        return;
+      }
+      setNeedCode(false);
+    }
     const result = await submitQuestion(
       simulate ? { question, options: { simulateFailure: simulate } } : { question },
       idempotencyKey.current,
@@ -71,16 +93,30 @@ export function SubmitForm({ examples }: { examples: string[] }) {
           ))}
         </div>
       )}
+      {needCode && (
+        <div className="flex flex-wrap items-end gap-x-4 gap-y-1">
+          <label className="space-y-1 text-sm">
+            <span className="block font-medium">Access code</span>
+            <input name="code" type="password" value={code} onChange={(e) => setCode(e.target.value)} required minLength={8} maxLength={128}
+              autoComplete="off" spellCheck={false}
+              className="w-64 rounded border border-rule bg-panel px-3 py-1.5 font-mono" />
+          </label>
+          <p className="pb-1.5 text-xs text-muted">{codeHint}</p>
+        </div>
+      )}
       <details className="text-sm text-muted">
-        <summary className="cursor-pointer">For reviewers: simulate a failure</summary>
-        <label htmlFor="simulate" className="mt-2 block">Make this task fail on purpose (no searches are paid for):</label>
-        <select id="simulate" value={simulate} onChange={(e) => setSimulate(e.target.value as '' | SimulatedFailure)}
+        <summary className="cursor-pointer">For reviewers: simulate a fault</summary>
+        <label htmlFor="simulate" className="mt-2 block">Fault to simulate</label>
+        <p id="simulate-hint" className="text-xs">
+          The three failures stop before any paid search. The worker crash runs the task, kills its worker once, and should recover a few minutes later.
+        </p>
+        <select id="simulate" aria-describedby="simulate-hint" value={simulate} onChange={(e) => setSimulate(e.target.value as '' | SimulatedFailure)}
           className="mt-1 rounded border border-rule bg-panel px-2 py-1">
           {SIMULATE_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
         </select>
       </details>
       <div className="flex items-center gap-4">
-        <button type="submit" disabled={busy || length < QUESTION_MIN}
+        <button type="submit" disabled={busy || length < QUESTION_MIN || (needCode && code.trim().length < 8)}
           className="rounded bg-accent px-4 py-2 text-sm font-medium text-white disabled:opacity-40">
           {busy ? 'Submitting…' : 'Research this'}
         </button>

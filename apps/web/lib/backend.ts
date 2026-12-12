@@ -32,6 +32,19 @@ export function designPreviewEnabled(): boolean {
   }
 }
 
+export type GateMode = 'all' | 'submit' | 'off';
+
+/**
+ * The access gate's settings. Fails closed: an unset or unknown SITE_GATE means 'all', and a missing code
+ * unlocks nothing. Read on every request so a test can change it; never sent to the browser.
+ */
+export function gateSettings(): { mode: GateMode; code: string | null } {
+  const raw = (process.env.SITE_GATE ?? '').trim();
+  const mode: GateMode = raw === 'off' || raw === 'submit' ? raw : 'all';
+  const code = (process.env.SITE_ACCESS_CODE ?? '').trim();
+  return { mode, code: code.length >= 8 && code.length <= 128 ? code : null };
+}
+
 export function exampleTaskIds(): string[] {
   return (process.env.EXAMPLE_TASK_IDS ?? '').split(',').map((s) => s.trim()).filter(isTaskId).slice(0, 20);
 }

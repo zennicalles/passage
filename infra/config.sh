@@ -28,6 +28,8 @@ REPO="valyu"
 IMAGE_BASE="$REGION-docker.pkg.dev/$PROJECT/$REPO/research"
 VALYU_SECRET="valyu-api-key"
 ANTHROPIC_SECRET="anthropic-api-key"
+# The website's access code (Vercel env SITE_ACCESS_CODE); a copy is kept here so it can be read back and rotated.
+SITE_CODE_SECRET="site-access-code"
 
 # The worker's model. Set at deploy so a model change is a config change, not a rebuild.
 MODEL_ID="${MODEL_ID:-claude-haiku-5-5}"
@@ -66,4 +68,10 @@ project_number() {
 latest_secret_version() {
   gcloud secrets versions list "$1" --filter='state=ENABLED' --sort-by='~createTime' --limit=1 \
     --format='value(name.basename())'
+}
+
+# A new site access code on stdout: 20 random bytes as 32 lowercase base32 characters, easy to type or paste.
+new_access_code() {
+  node -e 'const b=require("crypto").randomBytes(20),a="abcdefghijklmnopqrstuvwxyz234567";let bits=0,v=0,o="";
+    for(const x of b){v=(v<<8)|x;bits+=8;while(bits>=5){o+=a[(v>>>(bits-5))&31];bits-=5}}process.stdout.write(o)'
 }

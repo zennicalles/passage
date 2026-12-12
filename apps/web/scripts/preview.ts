@@ -15,6 +15,8 @@ const env = {
   FAKE_PORT: port,
   EXAMPLE_TASK_IDS: 'sample-pcsk9',
   DESIGN_PREVIEW: '1',
+  // The gate fails closed, so a local run opens it on purpose. Set SITE_GATE and SITE_ACCESS_CODE to try it.
+  SITE_GATE: process.env.SITE_GATE ?? 'off',
 };
 const run = (args: string[]) => spawn(process.execPath, args, { cwd: here, env, stdio: 'inherit' });
 const fake = run(['--experimental-transform-types', '--no-warnings', '--conditions=source', 'fake-backend/server.ts']);

@@ -12,6 +12,7 @@ import { FAILURE_MESSAGES, SIMULATED_PREFIX, type CompletedReason, type CostLine
 import { isFinal, toSummary, toView, type DayDoc, type ResultDoc, type StepDoc, type TaskDoc } from './docs.ts';
 import { dayOf, requestFingerprint, secondsUntilNextDay, taskIdFor } from './ids.ts';
 import { withTaskLock } from './task-lock.ts';
+import { transaction } from './tx.ts';
 
 export class LeaseLost extends Error {
   override readonly name = 'LeaseLost';
@@ -70,7 +71,7 @@ export function finalCostLines(stepLines: CostLine[], budget: BudgetState, compu
 }
 
 /** Six concurrent searches write to the same task document; the default 5 tries is too few for that. */
-export const TX_OPTIONS = { maxAttempts: 30 };
+export { TX_OPTIONS } from './tx.ts';
 
 /** A result over this fails clearly instead of hitting Firestore's 1 MiB document limit. */
 export const MAX_RESULT_BYTES = 900_000;
@@ -186,13 +187,13 @@ export function createStore(db: Firestore, config: StoreConfig) {
   }
 
   async function repairIfStale(taskId: string): Promise<void> {
-    await db.runTransaction(async (tx) => {
+    await transaction(db, taskId, async (tx) => {
       const task = (await tx.get(taskRef(taskId))).data();
       if (!task || isFinal(task) || now() < task.hardDeadlineAt.toMillis()) return;
       const day = await readDay(tx, task.day);
       const lines = await readStepLines(tx, taskId);
       writeFailed(tx, task, day, { reason: 'timeout', computeUsd: 0, activeMsDelta: 0 }, lines);
-    }, TX_OPTIONS);
+    });
   }
 
   /** Tasks past their wall clock that nobody has read since: failed now, so their caps go back to the day. */
@@ -209,7 +210,7 @@ export function createStore(db: Firestore, config: StoreConfig) {
   async function tryCreate(input: { clientId: string; idempotencyKey?: string; question: string; options?: TaskOptions }): Promise<CreateOutcome> {
     const id = taskIdFor(input.clientId, input.idempotencyKey);
     const fingerprint = requestFingerprint(input.question, input.options);
-    return db.runTransaction(async (tx) => {
+    return transaction(db, id, async (tx) => {
       const existing = (await tx.get(taskRef(id))).data();
       if (existing) return existing.fingerprint === fingerprint ? { kind: 'existing', task: toSummary(existing) } : { kind: 'idempotency_conflict' };
 
@@ -256,7 +257,7 @@ export function createStore(db: Firestore, config: StoreConfig) {
       tx.create(taskRef(id), task);
       tx.set(dayRef(day), { reservedUsd: dayDoc.reservedUsd + config.taskCapUsd, spentUsd: dayDoc.spentUsd, tasks: dayDoc.tasks + 1 });
       return { kind: 'created', task: toSummary(task) };
-    }, TX_OPTIONS);
+    });
   }
 
   return {
@@ -305,7 +306,7 @@ export function createStore(db: Firestore, config: StoreConfig) {
 
     /** The worker's first move on POST /run. */
     async claim(taskId: string): Promise<ClaimOutcome> {
-      return db.runTransaction<ClaimOutcome>(async (tx) => {
+      return transaction<ClaimOutcome>(db, taskId, async (tx) => {
         const task = (await tx.get(taskRef(taskId))).data();
         if (!task) return { kind: 'missing' };
         if (isFinal(task)) return { kind: 'final' };
@@ -326,40 +327,40 @@ export function createStore(db: Firestore, config: StoreConfig) {
         };
         tx.update(taskRef(taskId), update);
         return { kind: 'claimed', generation, task: { ...task, ...update } };
-      }, TX_OPTIONS);
+      });
     },
 
     /** Every 30 s while working: extend the lease and record the time used. Throws LeaseLost if taken over. */
     async heartbeat(taskId: string, generation: number, activeMsDelta: number): Promise<{ activeMs: number }> {
-      return withTaskLock(taskId, () => db.runTransaction(async (tx) => {
+      return withTaskLock(taskId, () => transaction(db, taskId, async (tx) => {
         const task = await readOwned(tx, taskId, generation);
         const activeMs = task.activeMs + activeMsDelta;
         tx.update(taskRef(taskId), { 'lease.expiresAt': Timestamp.fromMillis(now() + config.leaseMs), activeMs });
         return { activeMs };
-      }, TX_OPTIONS));
+      }));
     },
 
     /** On SIGTERM: give the lease up at once so the queue's retry can claim it without waiting it out. */
     async release(taskId: string, generation: number, activeMsDelta: number): Promise<void> {
-      await withTaskLock(taskId, () => db.runTransaction(async (tx) => {
+      await withTaskLock(taskId, () => transaction(db, taskId, async (tx) => {
         const task = (await tx.get(taskRef(taskId))).data();
         if (!task || isFinal(task) || task.lease.generation !== generation) return;
         tx.update(taskRef(taskId), { 'lease.expiresAt': null, activeMs: task.activeMs + activeMsDelta });
-      }, TX_OPTIONS));
+      }));
     },
 
     async updateProgress(taskId: string, generation: number, change: (p: Progress) => Progress): Promise<void> {
-      await withTaskLock(taskId, () => db.runTransaction(async (tx) => {
+      await withTaskLock(taskId, () => transaction(db, taskId, async (tx) => {
         const task = await readOwned(tx, taskId, generation);
         tx.update(taskRef(taskId), { progress: change(task.progress), version: task.version + 1 });
-      }, TX_OPTIONS));
+      }));
     },
 
     /** The final commit: result + completed + lease released + day settled, all or nothing. */
     async finish(taskId: string, generation: number, finish: Finish): Promise<void> {
       const bytes = Buffer.byteLength(JSON.stringify(finish.result));
       if (bytes > MAX_RESULT_BYTES) throw new Error(`result is ${bytes} bytes, over the ${MAX_RESULT_BYTES} limit`);
-      await withTaskLock(taskId, () => db.runTransaction(async (tx) => {
+      await withTaskLock(taskId, () => transaction(db, taskId, async (tx) => {
         const task = await readOwned(tx, taskId, generation);
         const day = await readDay(tx, task.day);
         const lines = await readStepLines(tx, taskId);
@@ -379,16 +380,16 @@ export function createStore(db: Firestore, config: StoreConfig) {
           progress: { ...task.progress, stage: 'done', message: finish.outcome === 'complete' ? 'Report ready' : 'Report ready (stopped early)' },
         });
         settleDay(tx, task, day, budget);
-      }, TX_OPTIONS));
+      }));
     },
 
     async fail(taskId: string, generation: number, fail: Fail): Promise<void> {
-      await withTaskLock(taskId, () => db.runTransaction(async (tx) => {
+      await withTaskLock(taskId, () => transaction(db, taskId, async (tx) => {
         const task = await readOwned(tx, taskId, generation);
         const day = await readDay(tx, task.day);
         const lines = await readStepLines(tx, taskId);
         writeFailed(tx, task, day, fail, lines);
-      }, TX_OPTIONS));
+      }));
     },
 
     async readTaskDoc(taskId: string): Promise<TaskDoc | undefined> {

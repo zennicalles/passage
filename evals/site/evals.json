@@ -198,6 +198,19 @@
   "invalidQuotes": {
    "k": 0,
    "n": 297
+  },
+  "selfAgreement": {
+   "runs": 3,
+   "changed": {
+    "k": 7,
+    "n": 91,
+    "rate": 0.07692307692307693,
+    "range": [
+     0.03775902099480837,
+     0.15036096011052938
+    ]
+   },
+   "verdictCounted": "majority of three"
   }
  },
  "rubric": null,
@@ -227,6 +240,24 @@
    "range": [
     0.7963832247464426,
     0.931145623353969
+   ]
+  },
+  "judgeCaught": {
+   "k": 11,
+   "n": 14,
+   "rate": 0.7857142857142857,
+   "range": [
+    0.5241027622679172,
+    0.9242875166308363
+   ]
+  },
+  "judgeFalseAlarms": {
+   "k": 7,
+   "n": 77,
+   "rate": 0.09090909090909091,
+   "range": [
+    0.04473514189357164,
+    0.17596311247051816
    ]
   }
  },
@@ -373,6 +404,13 @@
    "got": "model_refused",
    "fired": true,
    "passed": true
+  },
+  {
+   "fault": "21. the worker process dies with a paid call in flight",
+   "expected": "complete",
+   "got": "complete",
+   "fired": true,
+   "passed": true
   }
  ],
  "cost": {
@@ -385,5 +423,9 @@
   "40 questions written by us, mostly biomedical. Not a benchmark; not comparable to DRACO or any published score.",
   "Recall counts only the studies we listed in advance; a report can cite other good evidence the score does not credit.",
   "Live search results change over time; every run records its date and index versions."
- ]
+ ],
+ "provisional": {
+  "judge": "Judge prompt version 1; the judge will be re-measured if its prompt changes, and a table never mixes versions.",
+  "blindReaders": "The first batch of 91 real report sentences, from three of the pipeline's tuning questions (not the scored set); more batches follow."
+ }
 }

@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import { fileURLToPath } from 'node:url';
-import { TaskView } from '@research-service/shared';
+import { SimulatedFailure as SimulatedFailureSchema, TaskView } from '@research-service/shared';
 import type { CreateTaskRequest, SimulatedFailure } from '../lib/contract.ts';
 import { viewAt, type FakeTask } from './timeline.ts';
 
@@ -21,7 +21,8 @@ export interface FakeOptions {
   examples?: TaskView[];
 }
 
-const SIMULATED: SimulatedFailure[] = ['provider_error', 'timeout', 'no_sources'];
+// From the shared contract, so a fault the backend learns is accepted here too.
+const SIMULATED: readonly SimulatedFailure[] = SimulatedFailureSchema.options;
 
 function send(res: ServerResponse, status: number, body?: unknown, headers: Record<string, string> = {}) {
   res.writeHead(status, { 'content-type': 'application/json', ...headers });

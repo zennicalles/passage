@@ -1,5 +1,5 @@
 /* eslint-disable no-console -- a command-line script */
-// Fills the evals page's judge and blindReaders blocks from the committed run folders, so no number on the page is
+// Fills the evals page's judge, blindReaders and reliability blocks from the committed run folders, so no number on the page is
 // typed by hand. Re-run after any judge or reader run:  node src/site-fill.ts
 //   judge: the chosen judge's planted-set score (per fault type: k = caught, unsure = caught only as "partly"),
 //          and every candidate tried with the same prompt and settings.
@@ -42,14 +42,23 @@ export function fill(site: Record<string, unknown>): Record<string, unknown> {
     invalidQuotes: { k: chosen.score.quotesNotFound, n: chosen.score.caught.n + chosen.score.falseAlarms.n },
   };
   const agreement = json<{ n: number; agreement: Rate; kappa: { value: number; range: [number, number] } }>(`runs/${READERS}/agreement.json`);
-  const vs = json<{ exactAgreement: Rate }>(`runs/${READERS}/judge-vs-readers.json`);
+  const vs = json<{ judgeRuns: number; verdictCounted: string; sentencesChangedBetweenRuns: Rate; exactAgreement: Rate; readersFlaggedCaught: Rate; falseAlarmsOnReaderSupported: Rate }>(`runs/${READERS}/judge-vs-readers.json`);
   const readerModel = json<{ model: string }>(`runs/${READERS}-reader-a/batch.json`).model;
   const blindReaders = {
     model: readerModel, nSentences: agreement.n,
     agreement: agreement.agreement, kappa: { value: agreement.kappa.value, range: agreement.kappa.range },
     judgeAgreement: vs.exactAgreement,
+    judgeCaught: vs.readersFlaggedCaught,
+    judgeFalseAlarms: vs.falseAlarmsOnReaderSupported,
   };
-  return { ...site, judge, blindReaders };
+  const selfAgreement = { runs: vs.judgeRuns, changed: vs.sentencesChangedBetweenRuns, verdictCounted: vs.verdictCounted };
+  const provisional = {
+    ...(site.provisional as Record<string, string> | undefined),
+    judge: 'Judge prompt version 1; the judge will be re-measured if its prompt changes, and a table never mixes versions.',
+    blindReaders: `The first batch of ${agreement.n} real report sentences, from three of the pipeline's tuning questions (not the scored set); more batches follow.`,
+  };
+  const reliability = json<unknown[]>('runs/reliability.json');
+  return { ...site, provisional, judge: { ...judge, selfAgreement }, blindReaders, reliability };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
@@ -57,5 +66,5 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const next = fill(JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>);
   EvalsSite.parse(next);
   writeFileSync(file, JSON.stringify(next, null, 1) + '\n');
-  console.log('site/evals.json: judge and blindReaders filled');
+  console.log('site/evals.json: judge, blindReaders and reliability filled');
 }

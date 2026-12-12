@@ -263,7 +263,14 @@ before any of these runs, plus my 8 landmarks.
     study itself is kept when the entity filter would drop it, if some other kept result names the entity.
   - 14 never came back from any of our searches: Q3 3 records (5 misses), Q4 2 records (4 misses), Q8 Druker
     2001 NEJM (2, though its name was searched), Q5 TRIUMPH-2 (1), Q9 AlphaFold 3's Nature paper (1), Q10 MMWR
-    2024 (1). Whether Valyu holds them at all is checked by one exact-title search each (below).
+    2024 (1). Valyu holds every one of them. MMWR, TRIUMPH-2, the AlphaFold 3 paper and the ISOS statement came back
+    in other runs. The other 5 were searched once each by exact title ($0.04, `runs/held-check/`): Druker 2001,
+    Li6PS5X and the 2D/3D paper come first in PubMed. The fluoropolymer paper is second and the Nature Energy
+    2016 paper first, both under web. So no miss is "not in the index": all 18 are our queries or our filter.
+  - Druker 2001 is held at rank 1 for its title, yet the planner's named query ("Druker 2001 NEJM imatinib BCR-ABL
+    inhibitor chronic myeloid leukemia") missed it. The 2001 abstract says STI571, not imatinib, and an author-year
+    name is not in the text. Next entry (E15): for a paper, the planner gives the title it expects, and that is the
+    query; a trial keeps its acronym.
 
 ### E3: who picks the families to search (12 Dec, 01:47), first part: landmarks only
 

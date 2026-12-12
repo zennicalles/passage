@@ -2,7 +2,9 @@
 // Valyu's own DeepResearch product as the outside arm (12 Dec): the 13 held-out questions in `fast` mode,
 // Valyu's default settings (their product as shipped), plus the same date range our system is given on
 // time-scoped questions. Lives only in evals/; no app imports it.
-//   node --env-file=<.env> src/outside/deepresearch.ts --out runs/deepresearch-heldout-1
+//   node --env-file=<.env> src/outside/deepresearch.ts --out runs/deepresearch-heldout-1 [--resume]
+// --resume skips questions already saved, and polls a task Valyu already holds for a question (found by its exact
+// query in Valyu's task list) instead of paying for it again. Network errors while polling are retried.
 // The key is read from VALYU_API_KEY and never printed or saved. Each task's cost is logged to
 // runs/valyu-spend.jsonl from the cost Valyu reports for it. Full responses go to <out>/.private/ (git-ignored);
 // <out>/tasks.json keeps ids, status, timing and cost.
@@ -29,6 +31,18 @@ export function createBody(q: Question): Record<string, unknown> {
 }
 
 async function call(method: 'GET' | 'POST', url: string, body?: unknown): Promise<{ http: number; json: Record<string, unknown> }> {
+  // A GET is safe to repeat: retry network errors. A POST is never repeated here (it could create a second paid task).
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await callOnce(method, url, body);
+    } catch (e) {
+      if (method === 'POST' || attempt >= 6) throw e;
+      await new Promise((r) => setTimeout(r, 5_000 * attempt));
+    }
+  }
+}
+
+async function callOnce(method: 'GET' | 'POST', url: string, body?: unknown): Promise<{ http: number; json: Record<string, unknown> }> {
   const key = process.env.VALYU_API_KEY;
   if (!key) throw new Error('VALYU_API_KEY is not set (pass --env-file)');
   const res = await fetch(url, {
@@ -48,10 +62,20 @@ async function call(method: 'GET' | 'POST', url: string, body?: unknown): Promis
 
 type TaskRecord = { questionId: string; id: string | null; status: string; http: number; secs: number; credits: number | null; costUsd: number | null; error?: string };
 
-async function runOne(q: Question, out: string): Promise<TaskRecord> {
+/** Tasks Valyu already holds, by exact query: so a resumed run never pays twice for one question. */
+async function heldTasks(): Promise<Map<string, string>> {
+  const r = await call('GET', 'https://api.valyu.ai/v1/deepresearch/list?limit=50');
+  const list = (Array.isArray(r.json) ? r.json : []) as { deepresearch_id?: string; status?: string; query?: string; mode?: string }[];
+  const held = new Map<string, string>();
+  for (const t of list) if (t.deepresearch_id && t.query && t.mode === 'fast' && !['failed', 'cancelled'].includes(String(t.status))) held.set(t.query, t.deepresearch_id);
+  return held;
+}
+
+async function runOne(q: Question, out: string, heldId?: string): Promise<TaskRecord> {
   const started = Date.now();
-  const created = await call('POST', API, createBody(q));
+  const created = heldId ? { http: 200, json: { deepresearch_id: heldId } as Record<string, unknown> } : await call('POST', API, createBody(q));
   const id = typeof created.json.deepresearch_id === 'string' ? created.json.deepresearch_id : null;
+  if (id && !heldId) appendFileSync(join(out, 'created.jsonl'), JSON.stringify({ questionId: q.id, id, at: new Date().toISOString() }) + '\n');
   if (!id) return { questionId: q.id, id: null, status: 'not_created', http: created.http, secs: 0, credits: null, costUsd: null, error: String(created.json.error ?? '').slice(0, 200) };
   let last: { http: number; json: Record<string, unknown> };
   for (;;) {
@@ -81,17 +105,27 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const i = process.argv.indexOf('--out');
   const out = i > 0 ? process.argv[i + 1] : undefined;
   if (!out) throw new Error('usage: node src/outside/deepresearch.ts --out <run folder>');
-  if (existsSync(join(out, 'tasks.json'))) throw new Error(`${out} already holds a run`);
+  const resume = process.argv.includes('--resume');
+  if (existsSync(join(out, 'tasks.json'))) throw new Error(`${out} already holds a finished run`);
+  if (!resume && existsSync(join(out, '.private'))) throw new Error(`${out} holds a partial run: pass --resume`);
   const split = JSON.parse(readFileSync(new URL('../../questions/split.json', import.meta.url), 'utf8')) as { heldOut: string[] };
   const questions = loadQuestions().questions.filter((q) => split.heldOut.includes(q.id));
   if (questions.length > MAX_TASKS) throw new Error(`${questions.length} tasks is more than the ${MAX_TASKS} allowed`);
   mkdirSync(join(out, '.private'), { recursive: true });
   console.log(`${questions.length} DeepResearch fast tasks, at most $${(questions.length * 25 * USD_PER_CREDIT).toFixed(2)}`);
-  const queue = [...questions];
+  const saved = (id: string) => existsSync(join(out, '.private', `${id}.json`));
+  const held = resume ? await heldTasks() : new Map<string, string>();
+  const queue = questions.filter((q) => !saved(q.id));
   const records: TaskRecord[] = [];
   await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
-    for (let q = queue.shift(); q; q = queue.shift()) records.push(await runOne(q, out));
+    for (let q = queue.shift(); q; q = queue.shift()) records.push(await runOne(q, out, held.get(q.question)));
   }));
+  // Questions saved by an earlier, interrupted attempt: their records are rebuilt from the saved responses.
+  for (const q of questions.filter((x) => saved(x.id) && !records.some((r) => r.questionId === x.id))) {
+    const d = JSON.parse(readFileSync(join(out, '.private', `${q.id}.json`), 'utf8')) as Record<string, unknown>;
+    const credits = typeof d.cost_credits === 'number' ? d.cost_credits : null;
+    records.push({ questionId: q.id, id: String(d.deepresearch_id ?? ''), status: String(d.status ?? 'unknown'), http: 200, secs: 0, credits, costUsd: credits === null ? null : credits * USD_PER_CREDIT });
+  }
   records.sort((a, b) => a.questionId.localeCompare(b.questionId));
   writeFileSync(join(out, 'tasks.json'), JSON.stringify({ product: 'Valyu DeepResearch', mode: 'fast', startedAt: new Date().toISOString(), tasks: records }, null, 1) + '\n');
   const total = records.reduce((s, r) => s + (r.costUsd ?? 0), 0);

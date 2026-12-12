@@ -1,5 +1,8 @@
 // Home: ask a question, see your own tasks, open a finished example.
+import { cookies } from 'next/headers';
 import { SubmitForm } from '@/components/SubmitForm';
+import { ACCESS_COOKIE, hasAccess } from '@/lib/access';
+import { ACCESS_HINT } from '@/lib/product';
 import { TaskList } from '@/components/TaskList';
 import { exampleTaskIds, getTasksByIds, listMyTasks } from '@/lib/backend';
 import { readClientId } from '@/lib/client-id';
@@ -19,6 +22,7 @@ async function tasksOrEmpty(load: () => ReturnType<typeof listMyTasks>): Promise
 
 export default async function Home() {
   const clientId = await readClientId();
+  const unlocked = hasAccess((await cookies()).get(ACCESS_COOKIE)?.value, 'submit');
   const [mine, examples] = await Promise.all([
     clientId ? tasksOrEmpty(() => listMyTasks(clientId)) : Promise.resolve([]),
     tasksOrEmpty(() => getTasksByIds(exampleTaskIds())),
@@ -30,7 +34,7 @@ export default async function Home() {
           Ask a scientific question. Passage searches papers, preprints, clinical trials, drug labels and the web,
           then writes a short report in which every claim links to the passage it came from.
         </p>
-        <SubmitForm examples={EXAMPLE_QUESTIONS} />
+        <SubmitForm examples={EXAMPLE_QUESTIONS} codeHint={unlocked ? undefined : ACCESS_HINT} />
       </section>
       <aside className="space-y-8">
         <section aria-labelledby="your-tasks">

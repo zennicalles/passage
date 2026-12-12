@@ -53,6 +53,8 @@ const Caveat = { shows: z.string(), doesNotShow: z.string() };
 
 export const EvalsSite = z.object({
   placeholder: z.boolean(),                 // true until a real run wrote this file: the page must show a banner
+  // Sections whose numbers are real but not final, with the reason in one plain sentence (absent = final).
+  provisional: z.record(z.string(), z.string()).optional(),
   runId: z.string(), commit: z.string(), ranAt: z.string(),
   // The clipped run folder the site serves ("/evals-runs/<runId>/", with an index.json listing its files), and the
   // exact command that rebuilds this file's numbers from the full run folder at $0. null for a placeholder.
@@ -76,6 +78,9 @@ export const EvalsSite = z.object({
     candidates: z.array(z.object({ model: z.string(), caught: Rate, falseAlarms: Rate, invalidQuotes: z.number().int(), costUsd: z.number() })),
     handCheck: z.object({ checkedBy: z.string(), flagsWrong: Rate, passesWrong: Rate }).nullable(),
     invalidQuotes: z.object({ k: z.number().int(), n: z.number().int() }),
+    // The same judge run several times on the same real sentences: how many sentences changed verdict between runs.
+    // Above ~5%, the verdict counted is the majority of three.
+    selfAgreement: z.object({ runs: z.number().int(), changed: Rate, verdictCounted: z.string() }).nullable().optional(),
   }).nullable(),
   rubric: z.object({ judgeModel: z.string(), meanScore: z.number(), range: Range, meanReportChars: z.number() }).nullable(),
   // Real report sentences labelled by two readers of a larger model, blind to the system and to each other;
@@ -84,6 +89,8 @@ export const EvalsSite = z.object({
     model: z.string(), nSentences: z.number().int(),
     agreement: Rate, kappa: Value,         // the two readers before tie-breaks
     judgeAgreement: Rate.nullable(),       // the chosen judge against the settled labels
+    judgeCaught: Rate.nullable().optional(),       // sentences the readers flag that the judge also flags (real faults)
+    judgeFalseAlarms: Rate.nullable().optional(),  // sentences the readers call supported that the judge flags
   }).nullable(),
   // Fixed pipeline against agent loops and writer models. Dev questions choose; heldOut gives the final number.
   harness: z.object({

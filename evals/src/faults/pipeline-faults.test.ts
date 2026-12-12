@@ -198,7 +198,7 @@ describe('a fault that never fired', () => {
 });
 
 describe('the table', () => {
-  it('has the 19 agreed rows plus row 20, each with one expected reason', () => {
-    expect(FAULT_ROWS.map((r) => r.row)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1));
+  it('has the 19 agreed rows plus rows 20 and 21, each with one expected reason', () => {
+    expect(FAULT_ROWS.map((r) => r.row)).toEqual(Array.from({ length: 21 }, (_, i) => i + 1));
   });
 });

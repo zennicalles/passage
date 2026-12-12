@@ -2,14 +2,13 @@
 // real pipeline (not a stub) against the providers package's fake Valyu and a scripted model. Each test first proves its fault
 // fired, then checks the outcome, and every finished task's view must pass the same code checks as a real report.
 // Needs the Firestore emulator: start one, then `FIRESTORE_EMULATOR_HOST=<host:port> npx vitest run
-// evals/src/faults/worker-faults.test.ts` (from app/). Alone on a quiet run each row takes at most ~4 s; the
-// 60 s limit is headroom for a slow machine. Sharing one emulator with the store tests at once can stall these rows:
-// the real pipeline runs six searches at once, each a transaction on the same task document.
+// evals/src/faults/worker-faults.test.ts` (from app/), or run `pnpm verify:clean`, which starts one. No row depends
+// on machine speed: row 18 proves its cap by elapsed time, and the client timeout (10 s) is far above any step here.
 import { randomUUID } from 'node:crypto';
 import { Firestore } from '@google-cloud/firestore';
 import { DEFAULT_STORE_CONFIG, createStore } from '@research-service/api/src/store/store.ts';
 import { runTask, writerReserveUsd, type WorkerDeps } from '@research-service/api/src/worker/run-task.ts';
-import { createPacer, createValyuClient, faultOnce, type Clock, type Faults } from '@research-service/providers';
+import { Crash, createPacer, createValyuClient, faultOnce, type Clock, type Faults } from '@research-service/providers';
 import { startFakeValyu, type FakeValyu } from '@research-service/providers/testing';
 import { PIPELINE_LIMITS, runPipeline } from '@research-service/research';
 import { TaskView } from '@research-service/shared';
@@ -20,7 +19,7 @@ import { assertFired, FAULT_ROWS } from './table.ts';
 
 const emulator = process.env.FIRESTORE_EMULATOR_HOST;
 // A skipped test reads as a pass at a glance: say loudly that these rows did not run.
-if (!emulator) process.stderr.write('\n*** Worker fault rows 2-6, 14, 18 did NOT run: no FIRESTORE_EMULATOR_HOST. See the top of this file. ***\n\n');
+if (!emulator) process.stderr.write('\n*** Worker fault rows 2-6, 14, 18, 21 did NOT run: no FIRESTORE_EMULATOR_HOST. See the top of this file. ***\n\n');
 const T0 = Date.UTC(2026, 11, 12, 9, 0, 0);
 const LEASE_MS = 5_000;
 
@@ -32,7 +31,7 @@ afterEach(async () => {
   dbs = [];
 });
 
-async function setup(opts: { faults?: Faults; maxRuntimeMs?: number; taskCapUsd?: number } = {}) {
+async function setup(opts: { faults?: Faults; maxRuntimeMs?: number; clientTimeoutMs?: number; taskCapUsd?: number; options?: { simulateFailure: 'worker_crash' } } = {}) {
   const time = { t: T0 };
   const clock: Clock = { now: () => time.t, sleep: async () => {} };
   const db = new Firestore({ projectId: `evals-${randomUUID()}`, ignoreUndefinedProperties: true });
@@ -47,7 +46,7 @@ async function setup(opts: { faults?: Faults; maxRuntimeMs?: number; taskCapUsd?
   });
   const fake = await startFakeValyu();
   fakes.push(fake);
-  const valyu = createValyuClient({ apiKey: 'test', baseUrl: fake.baseUrl, clock, pacer: createPacer(0, clock), timeoutMs: 2_000 });
+  const valyu = createValyuClient({ apiKey: 'test', baseUrl: fake.baseUrl, clock, pacer: createPacer(0, clock), timeoutMs: opts.clientTimeoutMs ?? 10_000 });
   const shutdown = new AbortController();
   const deps: WorkerDeps = {
     db, store, valyu, model, runPipeline, limits: PIPELINE_LIMITS,
@@ -55,7 +54,7 @@ async function setup(opts: { faults?: Faults; maxRuntimeMs?: number; taskCapUsd?
     clock, shutdown: shutdown.signal,
     ...(opts.faults ? { faults: opts.faults } : {}),
   };
-  const created = await store.createTask({ clientId: 'evals', idempotencyKey: randomUUID(), question: QUESTION });
+  const created = await store.createTask({ clientId: 'evals', idempotencyKey: randomUUID(), question: QUESTION, ...(opts.options ? { options: opts.options } : {}) });
   if (created.kind !== 'created') throw new Error(created.kind);
   return { store, deps, fake, model, time, shutdown, taskId: created.task.id };
 }
@@ -162,11 +161,34 @@ describe.skipIf(!emulator)('fault rows that need the worker, on research\'s real
     expect([fake.calls.length, model.calls.length]).toEqual([0, 0]);
   });
 
+  it(title(21), async () => {
+    // The hard exit a user can trigger: the first attempt dies right after its second paid call returns, before the
+    // ledger records it. In tests the exit throws instead of ending the test process.
+    const { store, deps, time, taskId } = await setup({ options: { simulateFailure: 'worker_crash' } });
+    const exits: string[] = [];
+    const crashing: WorkerDeps = { ...deps, hardExit: (detail: string) => { exits.push(detail); throw new Crash('afterPaidCall', detail); } };
+    await expect(runTask(crashing, taskId)).rejects.toBeInstanceOf(Crash);
+    assertFired(21, exits.length, 'the worker never died');
+    expect(await runTask(crashing, taskId)).toMatchObject({ outcome: 'lease_held' });
+    time.t += LEASE_MS + 1;
+    expect(await runTask(crashing, taskId)).toEqual({ status: 200, outcome: 'complete' });
+    expect(exits).toHaveLength(1); // the retry does not die again
+    const view = await finished(store, taskId, row(21).expected);
+    expect(view.simulated).toBe(true);
+    expect(view.cost.possiblyChargedUsd).toBeGreaterThan(0); // the cut call is counted, not treated as free
+  });
+
   it(title(18), async () => {
-    const { store, deps, fake, taskId } = await setup({ maxRuntimeMs: 300 });
+    // Every search hangs, so nothing can finish before the runtime cap. Whether the cap passes during planning (a
+    // busy machine) or while a search hangs (a quiet one), the task must end on the cap: the proof that the fault
+    // fired is the cap's own time having passed, not a hung search, so the row does not depend on machine speed.
+    const capMs = 1_000;
+    const { store, deps, fake, taskId } = await setup({ maxRuntimeMs: capMs, clientTimeoutMs: 60_000 });
     fake.setFaults(() => ({ hang: true }));
+    const t0 = performance.now();
     const answer = await runTask(deps, taskId);
-    assertFired(18, fake.calls.filter((c) => c.fault?.hang).length, 'no search hung');
+    const elapsedMs = performance.now() - t0;
+    assertFired(18, elapsedMs >= capMs ? 1 : 0, `the task ended after ${Math.round(elapsedMs)} ms, before the ${capMs} ms cap`);
     expect(answer).toEqual({ status: 200, outcome: row(18).expected });
     expect(await store.getTask(taskId)).toMatchObject({ status: 'failed', outcome: 'timeout', error: { reason: 'timeout' } });
   });

@@ -159,6 +159,14 @@ else
     | gcloud secrets versions add "$API_KEYS_SECRET" --data-file=- --format=none
   echo "$API_KEYS_SECRET: version added"
 fi
+make_secret "$SITE_CODE_SECRET"
+if has_version "$SITE_CODE_SECRET"; then
+  echo "$SITE_CODE_SECRET: has a version"
+else
+  # Only people read it (to give the code out); no service account needs it.
+  new_access_code | gcloud secrets versions add "$SITE_CODE_SECRET" --data-file=- --format=none
+  echo "$SITE_CODE_SECRET: version added"
+fi
 # The worker reads the two provider keys; the api reads only its own keys.
 for secret in "$VALYU_SECRET" "$ANTHROPIC_SECRET"; do
   retry gcloud secrets add-iam-policy-binding "$secret" \

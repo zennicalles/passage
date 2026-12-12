@@ -4,6 +4,7 @@ import { Hono } from 'hono';
 import { RunRequest, type ErrorBody } from '@research-service/shared';
 import { addHealth } from '../health.ts';
 import { errorName, type Logger } from '../log.ts';
+import { takeTxStats } from '../store/tx.ts';
 import type { RunAnswer } from '../worker/run-task.ts';
 
 export function createWorkerApp(run: (taskId: string) => Promise<RunAnswer>, log: Logger): Hono {
@@ -29,7 +30,19 @@ export function createWorkerApp(run: (taskId: string) => Promise<RunAnswer>, log
       const body: ErrorBody = { error: { code: 'internal', message: 'The attempt crashed; the queue will retry.' } };
       return c.json(body, 500);
     }
-    log('INFO', 'run: done', { taskId, outcome: answer.outcome, status: answer.status, ms: Date.now() - started, attempt });
+    // Firestore contention on this task during this attempt: how many transactions, how many retried attempts.
+    const tx = takeTxStats(taskId);
+    log('INFO', 'run: done', {
+      taskId,
+      outcome: answer.outcome,
+      status: answer.status,
+      ms: Date.now() - started,
+      attempt,
+      txCount: tx?.transactions,
+      txRetries: tx?.retries,
+      txMaxAttempts: tx?.maxAttempts,
+      txSlowestMs: tx?.slowestMs,
+    });
     if (answer.status === 503) {
       c.header('Retry-After', String(answer.retryAfterSeconds));
       return c.json({ outcome: answer.outcome }, 503);

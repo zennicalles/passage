@@ -1,7 +1,7 @@
 // What a fake task looks like after a given time. Pure, so tests can ask for any moment.
 // A task walks through the stages one "tick" each; a simulated failure stops it partway.
 
-import type { CreateTaskRequest, SearchRecord, Stage, StopReason, TaskView } from '../lib/contract.ts';
+import type { CostLine, CreateTaskRequest, SearchRecord, Stage, StopReason, TaskView } from '../lib/contract.ts';
 import { FAILURE_MESSAGES, SIMULATED_PREFIX } from '@research-service/shared';
 import { PLAN, REPORT, SEARCHES, SOURCES } from './fixtures.ts';
 
@@ -19,7 +19,11 @@ export interface FakeTask {
 const SEARCH_START = 2;
 const SEARCH_END = 5;
 const DONE = 8;
-const FAIL_AT: Record<NonNullable<NonNullable<CreateTaskRequest['options']>['simulateFailure']>, number> = {
+type Simulated = NonNullable<NonNullable<CreateTaskRequest['options']>['simulateFailure']>;
+// worker_crash is not a failure: the worker dies once mid-search and the task finishes on a retry.
+const CRASH_AT = 3;
+const POSSIBLY_CHARGED_USD = 0.005; // the lost call, counted at its worst case
+const FAIL_AT: Record<Exclude<Simulated, 'worker_crash'>, number> = {
   provider_error: 4,
   no_sources: 5,
   timeout: 6,
@@ -59,11 +63,44 @@ const STAGE_MESSAGES: Record<Stage, string> = {
   done: 'Done',
 };
 
+// Invented usage, priced so the lines add up to the task's spend, as the contract requires.
+const INPUT_PRICE = 0.75 / 1_000_000;
+const OUTPUT_PRICE = 3.75 / 1_000_000;
+const COMPUTE_PER_SECOND = 0.00002525;
+const MODEL_USAGE = { input: 40_000, output: 6_000, thinking: 2_000 };
+const FINAL_MODEL_USD = (MODEL_USAGE.input * INPUT_PRICE) + (MODEL_USAGE.output + MODEL_USAGE.thinking) * OUTPUT_PRICE;
+
+const DATASET_OF: Record<SearchRecord['family'], string> = {
+  papers: 'valyu/valyu-pubmed', preprints: 'valyu/valyu-medrxiv', trials: 'valyu/valyu-clinical-trials', patents: 'valyu/valyu-patents',
+  drug_labels: 'valyu/valyu-drug-labels', compounds: 'valyu/valyu-chembl', web: 'web',
+};
+
+function costLines(searches: SearchRecord[], computeUsd: number, possiblyChargedUsd: number): CostLine[] {
+  const byFamily = new Map<string, { units: number; usd: number }>();
+  for (const s of searches) {
+    const f = byFamily.get(DATASET_OF[s.family]) ?? { units: 0, usd: 0 };
+    byFamily.set(DATASET_OF[s.family], { units: f.units + (s.resultCount ?? 0), usd: f.usd + (s.costUsd ?? 0) });
+  }
+  const round = (x: number) => Number(x.toFixed(6));
+  return [
+    ...[...byFamily].filter(([, f]) => f.units > 0).map(([dataset, f]): CostLine => ({ kind: 'valyu_results', detail: dataset, units: f.units, unitPriceUsd: round(f.usd / f.units), usd: round(f.usd) })),
+    { kind: 'model_input_tokens', detail: 'claude-haiku-5-5', units: MODEL_USAGE.input, unitPriceUsd: INPUT_PRICE, usd: round(MODEL_USAGE.input * INPUT_PRICE) },
+    { kind: 'model_output_tokens', detail: 'claude-haiku-5-5', units: MODEL_USAGE.output, unitPriceUsd: OUTPUT_PRICE, usd: round(MODEL_USAGE.output * OUTPUT_PRICE) },
+    { kind: 'model_thinking_tokens', detail: 'claude-haiku-5-5', units: MODEL_USAGE.thinking, unitPriceUsd: OUTPUT_PRICE, usd: round(MODEL_USAGE.thinking * OUTPUT_PRICE) },
+    { kind: 'compute_seconds', units: Math.round(computeUsd / COMPUTE_PER_SECOND), unitPriceUsd: COMPUTE_PER_SECOND, usd: computeUsd, estimated: true },
+    ...(possiblyChargedUsd > 0
+      ? [{ kind: 'possibly_charged', detail: 'valyu/valyu-clinical-trials', units: 1, unitPriceUsd: possiblyChargedUsd, usd: possiblyChargedUsd, estimated: true } satisfies CostLine]
+      : []),
+  ];
+}
+
 export const PARTIAL_NOTE = 'Stopped early: the search budget ran out before the patent and compound searches, so this report covers papers, trials and the web only.';
 
 export function viewAt(task: FakeTask, nowMs: number, tickMs: number): TaskView {
   const ageMs = Math.max(0, nowMs - task.createdAtMs);
-  const failure = task.request.options?.simulateFailure;
+  const simulate = task.request.options?.simulateFailure;
+  const crash = simulate === 'worker_crash';
+  const failure = simulate === 'worker_crash' ? undefined : simulate;
   const endTick = failure ? FAIL_AT[failure] : DONE;
   const tick = Math.min(ageMs / tickMs, endTick);
   const final = ageMs / tickMs >= endTick;
@@ -75,9 +112,11 @@ export function viewAt(task: FakeTask, nowMs: number, tickMs: number): TaskView 
   if (final && failure !== 'no_sources' && failure !== 'provider_error') searches = SEARCHES;
 
   const valyuUsd = searches.reduce((sum, s) => sum + (s.costUsd ?? 0), 0);
-  const modelUsd = final && !failure ? 0.061 : tick >= 2 ? 0.004 : 0;
-  const computeUsd = Number((Math.min(ageMs, 480_000) / 1000 * 0.00002525).toFixed(5));
+  const modelUsd = final && !failure ? FINAL_MODEL_USD : tick >= 2 ? 0.004 : 0;
+  const computeUsd = Number((Math.min(ageMs, 480_000) / 1000 * COMPUTE_PER_SECOND).toFixed(5));
   const spentUsd = failure ? 0 : Number((valyuUsd + modelUsd + computeUsd).toFixed(4));
+  const possiblyChargedUsd = crash && tick >= CRASH_AT ? POSSIBLY_CHARGED_USD : 0;
+  const restarting = crash && tick >= CRASH_AT && tick < CRASH_AT + 0.5;
   const outcome: StopReason | undefined = final ? (failure ?? (task.partial ? 'complete_partial' : 'complete')) : undefined;
   const status = final ? (failure ? 'failed' : 'completed') : tick < 1 ? 'queued' : 'running';
   const createdAt = new Date(task.createdAtMs).toISOString();
@@ -87,7 +126,7 @@ export function viewAt(task: FakeTask, nowMs: number, tickMs: number): TaskView 
     status,
     question: task.request.question,
     outcome,
-    ...(failure && final ? { simulated: true as const } : {}),
+    ...((failure || crash) && final ? { simulated: true as const } : {}),
     createdAt,
     startedAt: tick >= 1 ? new Date(task.createdAtMs + tickMs).toISOString() : undefined,
     finishedAt: final ? new Date(task.createdAtMs + endTick * tickMs).toISOString() : undefined,
@@ -97,16 +136,20 @@ export function viewAt(task: FakeTask, nowMs: number, tickMs: number): TaskView 
     options: task.request.options ?? {},
     progress: {
       stage,
-      message: stage === 'searching' ? `Searching (${searches.length} of ${SEARCHES.length})` : STAGE_MESSAGES[stage],
-      stepsDone: searches.length + (tick >= SEARCH_START ? 1 : 0),
+      message: restarting ? 'The worker stopped; a new one is resuming from the saved steps'
+        : stage === 'searching' ? `Searching (${searches.length} of ${SEARCHES.length})` : STAGE_MESSAGES[stage],
+      // stepsDone as engine counts it: searches no longer pending. The web does not read totalSteps (it counts
+      // every step, not searches), so the fake leaves it out.
+      stepsDone: searches.filter((s) => s.status !== 'pending').length,
       searches,
       plan: tick >= SEARCH_START ? PLAN : undefined,
     },
     cost: {
       spentUsd,
-      possiblyChargedUsd: 0,
+      possiblyChargedUsd,
       reservedUsd: final ? 0 : 0.05,
       byKind: { valyuUsd: failure ? 0 : valyuUsd, modelUsd: failure ? 0 : modelUsd, computeUsd: failure ? 0 : computeUsd },
+      lines: final && !failure ? costLines(searches, computeUsd, possiblyChargedUsd) : undefined,
     },
     limits: { capUsd: 0.4, maxSteps: 30, maxRuntimeMs: 480_000 },
     report: final && !failure ? (task.partial ? { ...REPORT, note: PARTIAL_NOTE } : REPORT) : undefined,

@@ -10,6 +10,7 @@ export const METRIC_LABEL: Record<string, string> = {
   studiesFound: 'Expected studies found',
   supportedShare: 'Sentences the passage supports',
   rubric: 'Rubric criteria met',
+  newestEvidence: 'Newest key study cited',
   meanCostUsd: 'Cost per question',
   meanSecs: 'Time per question',
 };

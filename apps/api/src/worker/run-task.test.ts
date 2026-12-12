@@ -2,9 +2,9 @@
 import { randomUUID } from 'node:crypto';
 import { Firestore } from '@google-cloud/firestore';
 import { afterEach, describe, expect, it } from 'vitest';
-import { createPacer, createValyuClient, faultOnce, type Clock, type Faults } from '@research-service/providers';
+import { Crash, createPacer, createValyuClient, faultOnce, type Clock, type Faults } from '@research-service/providers';
 import { createScriptedModel, startFakeValyu, type FakeValyu, type ScriptedModel } from '@research-service/providers/testing';
-import { ProviderFailure, TaskView, type RunPipeline } from '@research-service/shared';
+import { ProviderFailure, TaskView, type RunPipeline, type TaskOptions } from '@research-service/shared';
 import { dayOf } from '../store/ids.ts';
 import { DEFAULT_STORE_CONFIG, createStore } from '../store/store.ts';
 import { runTask, writerReserveUsd, type WorkerDeps } from './run-task.ts';
@@ -23,7 +23,7 @@ afterEach(async () => {
   fakes = [];
 });
 
-async function setup(opts: { maxRuntimeMs?: number; taskCapUsd?: number; model?: ScriptedModel; faults?: Faults; pipeline?: RunPipeline } = {}) {
+async function setup(opts: { maxRuntimeMs?: number; taskCapUsd?: number; model?: ScriptedModel; faults?: Faults; pipeline?: RunPipeline; options?: TaskOptions } = {}) {
   const time = { t: T0 };
   const clock: Clock = { now: () => time.t, sleep: async () => {} };
   const db = new Firestore({ projectId: `test-${randomUUID()}`, ignoreUndefinedProperties: true });
@@ -51,12 +51,37 @@ async function setup(opts: { maxRuntimeMs?: number; taskCapUsd?: number; model?:
     ...(opts.faults ? { faults: opts.faults } : {}),
     shutdown: shutdown.signal,
   };
-  const created = await store.createTask({ clientId: 'web', idempotencyKey: randomUUID(), question: 'Does semaglutide reduce cardiovascular events?' });
+  const created = await store.createTask({ clientId: 'web', idempotencyKey: randomUUID(), question: 'Does semaglutide reduce cardiovascular events?', ...(opts.options ? { options: opts.options } : {}) });
   if (created.kind !== 'created') throw new Error(created.kind);
   return { store, deps, fake, model, time, shutdown, taskId: created.task.id };
 }
 
 describe.skipIf(!emulator)('worker runTask', { timeout: 30_000 }, () => {
+  it('simulateFailure worker_crash: the first attempt dies with a paid call in flight, and the retry finishes the task', async () => {
+    const { store, deps, fake, model, time, taskId } = await setup({ options: { simulateFailure: 'worker_crash' } });
+    const exits: string[] = [];
+    const crashing = { ...deps, hardExit: (detail: string) => { exits.push(detail); throw new Crash('afterPaidCall', detail); } };
+    await expect(runTask(crashing, taskId)).rejects.toBeInstanceOf(Crash);
+    // Died after the second paid call (the writer) was made and before the ledger recorded it.
+    expect(exits).toEqual(['write-1-00']);
+    expect((await store.getTask(taskId))!.status).toBe('running');
+
+    // The queue's next delivery waits out the dead worker's lease, then takes over.
+    expect((await runTask(crashing, taskId)).outcome).toBe('lease_held');
+    time.t += LEASE_MS + 1;
+    expect(await runTask(crashing, taskId)).toEqual({ status: 200, outcome: 'complete' });
+    expect(exits).toHaveLength(1);
+
+    const view = (await store.getTask(taskId))!;
+    expect(TaskView.safeParse(view).success).toBe(true);
+    expect(view).toMatchObject({ status: 'completed', outcome: 'complete', simulated: true });
+    // The finished search replayed, so Valyu was charged once; the cut writer call ran again and both count.
+    expect(fake.calls).toHaveLength(1);
+    expect(model.calls).toHaveLength(2);
+    expect(view.cost.possiblyChargedUsd).toBeGreaterThan(0);
+    expect(view.cost.lines!.map((l) => l.kind)).toContain('possibly_charged');
+  });
+
   it('runs a task to completion, records its cost, and settles the day', async () => {
     const { store, deps, fake, taskId } = await setup();
     expect(await runTask(deps, taskId)).toEqual({ status: 200, outcome: 'complete' });

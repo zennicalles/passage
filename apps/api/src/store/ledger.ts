@@ -4,7 +4,8 @@
 import { Timestamp, type DocumentReference, type Firestore, type Transaction } from '@google-cloud/firestore';
 import { release, reserve, settle, wrapUpReached, type BudgetState, type LedgerStep, type StepLedger } from '@research-service/providers';
 import { isFinal, type StepDoc, type TaskDoc } from './docs.ts';
-import { LeaseLost, TX_OPTIONS } from './store.ts';
+import { LeaseLost } from './store.ts';
+import { transaction } from './tx.ts';
 import { withTaskLock } from './task-lock.ts';
 
 export interface FirestoreLedger extends StepLedger {
@@ -32,14 +33,14 @@ export function createFirestoreLedger(db: Firestore, taskId: string, generation:
 
   /** One ledger move: read the task and step, compute, write both. */
   async function move(key: string, change: (task: TaskDoc, step: StepDoc) => { budget: BudgetState; step: Partial<StepDoc>; costByKind?: TaskDoc['costByKind'] }) {
-    await withTaskLock(taskId, () => db.runTransaction(async (tx) => {
+    await withTaskLock(taskId, () => transaction(db, taskId, async (tx) => {
       const task = await owned(tx);
       const step = await stepIn(tx, key);
       const next = change(task, step);
       tx.update(stepRef(key), { ...next.step, updatedAt: Timestamp.fromMillis(now()) });
       tx.update(taskRef, { budget: next.budget, version: task.version + 1, ...(next.costByKind ? { costByKind: next.costByKind } : {}) });
       cached = next.budget;
-    }, TX_OPTIONS));
+    }));
   }
 
   return {
@@ -61,7 +62,7 @@ export function createFirestoreLedger(db: Firestore, taskId: string, generation:
     },
 
     async begin({ key, kind, owner, reserveUsd, optional, fromWriterReserve }) {
-      return withTaskLock(taskId, () => db.runTransaction(async (tx) => {
+      return withTaskLock(taskId, () => transaction(db, taskId, async (tx) => {
         const task = await owned(tx);
         const previous = (await tx.get(stepRef(key))).data();
         const result = reserve(task.budget, { reserveUsd, optional, fromWriterReserve, paid: kind !== 'code' });
@@ -72,7 +73,7 @@ export function createFirestoreLedger(db: Firestore, taskId: string, generation:
         tx.update(taskRef, { budget: result.state, version: task.version + 1 });
         cached = result.state;
         return { started: true as const };
-      }, TX_OPTIONS));
+      }));
     },
 
     async finish(key, _owner, value, costUsd, lines) {

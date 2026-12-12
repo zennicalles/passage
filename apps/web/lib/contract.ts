@@ -3,6 +3,7 @@ import type { Report, TaskStatus } from '@research-service/shared';
 
 export type {
   CardKind,
+  CostLine,
   CreateTaskRequest,
   DateRange,
   Passage,

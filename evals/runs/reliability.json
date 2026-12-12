@@ -138,5 +138,12 @@
   "got": "model_refused",
   "fired": true,
   "passed": true
+ },
+ {
+  "fault": "21. the worker process dies with a paid call in flight",
+  "expected": "complete",
+  "got": "complete",
+  "fired": true,
+  "passed": true
  }
 ]

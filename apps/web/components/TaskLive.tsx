@@ -18,6 +18,7 @@ import { FailedPanel } from './FailedPanel';
 import { ProgressSteps } from './ProgressSteps';
 import { Report } from './Report';
 import { ReportSkeleton } from './ReportSkeleton';
+import { CostLines } from './CostLines';
 import { NotFoundList, ResearchTrail, SearchFunnel } from './ResearchTrail';
 import { StatusBadge } from './StatusBadge';
 
@@ -196,10 +197,20 @@ export function TaskLive({ initial }: { initial: TaskView }) {
                 <p>{task.report.note}</p>
               </div>
             )}
+            {task.simulated && task.options.simulateFailure === 'worker_crash' && (
+              <div role="note" aria-label="Recovered from a crash" className="rounded border border-rule bg-sunk p-3 text-sm">
+                <p className="font-semibold">This run was a test: its worker was stopped once on purpose, mid-task.</p>
+                <p className="text-muted">
+                  A new worker picked it up and reused the steps already saved. The one call lost in the crash may or may not have
+                  been charged, so the cost counts it at its most.
+                </p>
+              </div>
+            )}
             <EvidenceTable task={task} openSourceId={open?.sourceId} onOpen={openSource} />
             <Report markdown={task.report.markdown} onCitation={openPassage} />
             <CodeChecks report={task.report} onPassage={openPassage} />
             <NotFoundList task={task} />
+            <CostLines task={task} />
           </div>
           <div className="hidden lg:block">
             <div className="sticky top-6 max-h-[calc(100vh-3rem)] overflow-y-auto">

@@ -50,6 +50,24 @@ export interface WorkerDeps {
   shutdown?: AbortSignal;
   /** Extra seconds to bill to this task: the instance's start-up, on its first request. */
   startupMs?: () => number;
+  /** How simulateFailure 'worker_crash' kills the process. Default: process.exit(1). Tests throw a Crash instead. */
+  hardExit?: (detail: string) => void;
+}
+
+/**
+ * simulateFailure 'worker_crash': on the first attempt only, the second paid call's answer is lost with the whole
+ * process, after the call was made and before the ledger recorded it. The retry must find the first step done
+ * (and replay it) and count the second as possibly charged. Cloud Run runs one task per worker instance, so the
+ * exit kills nothing but this task's attempt.
+ */
+function crashOnSecondPaidCall(faults: Faults, hardExit: (detail: string) => void): Faults {
+  let paidCalls = 0;
+  return {
+    async at(seam, detail) {
+      await faults.at(seam, detail);
+      if (seam === 'afterPaidCall' && ++paidCalls === 2) hardExit(detail);
+    },
+  };
 }
 
 export type RunAnswer = { status: 200; outcome: string } | { status: 503; retryAfterSeconds: number; outcome: string };
@@ -102,7 +120,7 @@ function causeOf(error: unknown): StoredFailure | undefined {
 export async function runTask(deps: WorkerDeps, taskId: string): Promise<RunAnswer> {
   const { store, config } = deps;
   const clock = deps.clock ?? realClock;
-  const faults = deps.faults ?? noFaults;
+  let faults = deps.faults ?? noFaults;
 
   const claim = await store.claim(taskId);
   if (claim.kind === 'missing') return { status: 200, outcome: 'missing' };
@@ -134,8 +152,13 @@ export async function runTask(deps: WorkerDeps, taskId: string): Promise<RunAnsw
     }
   };
 
-  // A simulated failure runs through the real queue and worker but makes no paid call.
-  if (task.options.simulateFailure) return finishFailed(task.options.simulateFailure);
+  // A simulated failure runs through the real queue and worker but makes no paid call. A simulated crash runs the
+  // task for real and kills the first attempt part-way.
+  const simulate = task.options.simulateFailure;
+  if (simulate && simulate !== 'worker_crash') return finishFailed(simulate);
+  if (simulate === 'worker_crash' && generation === 1) {
+    faults = crashOnSecondPaidCall(faults, deps.hardExit ?? (() => process.exit(1)));
+  }
 
   if (task.activeMs >= config.maxRuntimeMs) return finishFailed('timeout');
 

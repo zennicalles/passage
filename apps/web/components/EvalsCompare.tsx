@@ -25,6 +25,7 @@ function RateCell({ r }: { r: Rate | null }) {
 const SCORE_COLUMNS: { key: string; head: string; cell: (s: Scores) => React.ReactNode }[] = [
   { key: 'studiesFound', head: 'Expected studies found', cell: (s) => <RateCell r={s.studiesFound} /> },
   { key: 'supportedShare', head: 'Sentences supported', cell: (s) => <RateCell r={s.supportedShare} /> },
+  { key: 'newestEvidence', head: 'Newest key study cited', cell: (s) => <RateCell r={s.newestEvidence} /> },
   { key: 'rubric', head: 'Rubric met', cell: (s) => s.rubric
       ? <><span className="font-mono text-ink">{pct(s.rubric.value)}</span><span className="block font-mono text-xs text-muted" title="95% range">{pctRange(s.rubric.range)}</span></>
       : <NotRun /> },
@@ -36,7 +37,7 @@ const SCORE_COLUMNS: { key: string; head: string; cell: (s: Scores) => React.Rea
 export function ScoresTable({ caption, rows }: { caption: string; rows: { id: string; label: string; detail?: string; scores: Scores }[] }) {
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[42rem] text-sm [font-variant-numeric:tabular-nums]">
+      <table className="w-full min-w-[48rem] text-sm [font-variant-numeric:tabular-nums]">
         <caption className="sr-only">{caption}</caption>
         <thead className="text-left text-xs text-muted">
           <tr>
@@ -205,6 +206,12 @@ export function BlindReaders({ readers }: { readers: NonNullable<EvalsSite['blin
       {readers.judgeAgreement
         ? <>The chosen checker matched the settled labels on <span className="font-mono">{pct(readers.judgeAgreement.rate)}</span> ({pctRange(readers.judgeAgreement.range)}).</>
         : <>The checker against the settled labels: not measured yet.</>}{' '}
+      {readers.judgeCaught && (
+        <>Of the sentences the readers found unsupported, the checker flagged {readers.judgeCaught.k} of {readers.judgeCaught.n} ({pctRange(readers.judgeCaught.range)}).{' '}</>
+      )}
+      {readers.judgeFalseAlarms && (
+        <>Of those they found supported, it wrongly flagged {readers.judgeFalseAlarms.k} of {readers.judgeFalseAlarms.n} ({pctRange(readers.judgeFalseAlarms.range)}).{' '}</>
+      )}
       <span className="text-muted">These readers are models too; the planted faults above stay the only test whose answers no model wrote.</span>
     </p>
   );

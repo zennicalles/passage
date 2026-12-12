@@ -7,8 +7,8 @@ async function submit(page: Page, question = QUESTION, simulate?: string) {
   await page.goto('/');
   await page.getByLabel('Research question').fill(question);
   if (simulate) {
-    await page.getByText('For reviewers: simulate a failure').click();
-    await page.getByLabel(/Make this task fail on purpose/).selectOption(simulate);
+    await page.getByText('For reviewers: simulate a fault').click();
+    await page.getByLabel('Fault to simulate').selectOption(simulate);
   }
   await page.getByRole('button', { name: 'Research this' }).click();
   await page.waitForURL(/\/t\/[A-Za-z0-9_-]+$/);
@@ -78,4 +78,12 @@ test('our server route passes ETags through, so an unchanged task costs a 304', 
   expect(etag).toBeTruthy();
   const again = await request.get(`/api/tasks/${id}`, { headers: { 'if-none-match': etag } });
   expect(again.status()).toBe(304);
+});
+
+test('a simulated worker crash recovers: the report arrives, says it was a test, and counts the lost call at its most', async ({ page }) => {
+  await submit(page, QUESTION, 'worker_crash');
+  await expect(page.locator('[data-status]').first()).toHaveAttribute('data-status', 'completed', { timeout: 30_000 });
+  await expect(page.getByRole('note', { name: 'Recovered from a crash' })).toBeVisible();
+  await page.getByText(/What it cost, line by line/).click();
+  await expect(page.locator('[data-cost-kind="possibly_charged"]')).toBeVisible();
 });

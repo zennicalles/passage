@@ -14,6 +14,21 @@ check_gcloud_config
 
 # The image is built from the committed tree (git archive), never from uncommitted files, and tagged with the commit.
 COMMIT="$(git rev-parse --short=12 HEAD)"
+
+# ---------- 0. Only a commit that passed the full check on a fresh copy is deployed ----------
+# `pnpm verify:clean` installs, typechecks, lints and runs every test on a clean clone of the commit, and leaves a
+# record per commit. A missing record runs the check now (about 3 minutes); a failed one stops the deploy.
+FULL_SHA="$(git rev-parse HEAD)"
+export VERIFY_RECORD_DIR="${VERIFY_RECORD_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/research-service/verify}"
+RECORD="$VERIFY_RECORD_DIR/$FULL_SHA.json"
+say "Check $COMMIT"
+if [ ! -f "$RECORD" ]; then
+  mkdir -p "$VERIFY_RECORD_DIR"
+  pnpm verify:clean "$FULL_SHA" || true
+fi
+[ -f "$RECORD" ] || { echo "No check record for $COMMIT: not deploying." >&2; exit 1; }
+node -e 'const r=require(process.argv[1]);console.log(r.totals);process.exit(r.passed===true?0:1)' "$RECORD" \
+  || { echo "$COMMIT did not pass the check: not deploying." >&2; exit 1; }
 IMAGE="$IMAGE_BASE:$COMMIT"
 NUMBER="$(project_number)"
 # Cloud Run's predictable address, so the api knows the worker's address before the worker exists.

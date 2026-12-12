@@ -27,6 +27,8 @@ export const FAULT_ROWS: readonly FaultRow[] = [
   { row: 19, fault: 'every search comes back empty', expected: 'no_sources', layer: 'pipeline' },
   // Added 12 Dec with the model_refused stop reason (CONTRACT Part 0 item 17).
   { row: 20, fault: 'the model declines to answer (refusal)', expected: 'model_refused', layer: 'pipeline' },
+  // Added 12 Dec with simulateFailure 'worker_crash' (CONTRACT Part 0 item 19): the process dies mid-task.
+  { row: 21, fault: 'the worker process dies with a paid call in flight', expected: 'complete', layer: 'worker' },
 ];
 
 /** Thrown when a fault test's fault never happened: such a test proves nothing, so it must fail. */
