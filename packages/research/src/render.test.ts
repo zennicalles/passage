@@ -1,7 +1,7 @@
 import { Report, Source, type WrittenSentence } from '@research-service/shared';
 import { describe, expect, it } from 'vitest';
 import { checkSentences, numbersIn } from './check.ts';
-import { buildReport, markdownUrl, renderMarkdown } from './render.ts';
+import { asOfLine, buildReport, cleanTitle, markdownUrl, renderMarkdown } from './render.ts';
 import { selectSources } from './select.ts';
 import { searchesFor } from './test-support/fixtures.ts';
 
@@ -66,13 +66,47 @@ describe('renderMarkdown', () => {
     expect(md).toContain('[P1](https://pubmed.ncbi.nlm.nih.gov/36027570).\n\nResults held');
   });
 
-  it('ends with a Sources list of the cited sources, in the order first cited, titles escaped', () => {
+  it('ends with a numbered Sources list of the cited sources, in the order first cited, titles escaped', () => {
     const list = md.slice(md.indexOf('## Sources'));
     expect(list).toBe(
       '## Sources\n\n' +
-        '- S1. [Dapagliflozin in Heart Failure with Mildly Reduced or Preserved Ejection Fraction](https://pubmed.ncbi.nlm.nih.gov/36027570). PubMed, 2022.\n' +
-        '- S2. [Empagliflozin \\[EMPEROR\\] pooled analysis](https://www.thelancet.com/journals/lancet/article/PIIS0140-6736%2822%2901429-5/fulltext). PubMed, 2022.\n',
+        '1. [Dapagliflozin in Heart Failure with Mildly Reduced or Preserved Ejection Fraction](https://pubmed.ncbi.nlm.nih.gov/36027570). PubMed, 2022.\n' +
+        '2. [Empagliflozin \\[EMPEROR\\] pooled analysis](https://www.thelancet.com/journals/lancet/article/PIIS0140-6736%2822%2901429-5/fulltext). PubMed, 2022.\n',
     );
+  });
+
+  it('numbers sources by first citation, not by their ids', () => {
+    const out = renderMarkdown({ headings: [''], sources, sentences: [sentence('Pooled first.', ['P3']), sentence('Then the trial.', ['P1'])] });
+    expect(out).toMatch(/1\. \[Empagliflozin[^\n]*\n2\. \[Dapagliflozin/);
+  });
+
+  it('cleans site names and "N/A:" from titles, as the web app does', () => {
+    expect(cleanTitle('Alirocumab and Cardiovascular Outcomes after Acute Coronary Syndrome | New England Journal of Medicine')).toBe(
+      'Alirocumab and Cardiovascular Outcomes after Acute Coronary Syndrome',
+    );
+    expect(cleanTitle('PCSK9 inhibitors and outcomes - PMC')).toBe('PCSK9 inhibitors and outcomes');
+    expect(cleanTitle('N/A: Evolocumab in practice')).toBe('Evolocumab in practice');
+    expect(cleanTitle('Loss of PCSK9 function lowers LDL. Loss of PCSK9 function lowers LDL.')).toBe('Loss of PCSK9 function lowers LDL');
+    expect(cleanTitle('ODYSSEY Outcomes: Evaluation of Cardiovascular Outcomes - a Phase 3 trial')).toBe(
+      'ODYSSEY Outcomes: Evaluation of Cardiovascular Outcomes - a Phase 3 trial',
+    );
+  });
+
+  it('names a PubMed page found on the web as PubMed, with its year; other web pages get no year', () => {
+    const web = (id: string, url: string, domain: string, pid: string) =>
+      source(id, url, `A long page title for ${id} | Some Journal`, [[pid, 'Text.']], {
+        source: 'web',
+        family: 'web',
+        card: { kind: 'web', domain, pageDate: '2024-02-01', pageDateUnreliable: true },
+        publicationDate: '2024-02-01',
+      });
+    const out = renderMarkdown({
+      headings: [''],
+      sources: [web('S8', 'https://pubmed.ncbi.nlm.nih.gov/37989136/', 'pubmed.ncbi.nlm.nih.gov', 'P8'), web('S9', 'https://www.nejm.org/doi/x', 'nejm.org', 'P9')],
+      sentences: [sentence('One.', ['P8']), sentence('Two.', ['P9'])],
+    });
+    expect(out).toContain('1. [A long page title for S8](https://pubmed.ncbi.nlm.nih.gov/37989136/). PubMed, 2024.');
+    expect(out).toContain('2. [A long page title for S9](https://www.nejm.org/doi/x). nejm.org.');
   });
 
   it('does not double a title\'s own full stop', () => {
@@ -87,6 +121,76 @@ describe('renderMarkdown', () => {
     expect(out).not.toContain('P99');
     expect(out).not.toContain('S2.');
     expect(out).not.toContain('## \n');
+  });
+
+  const trial = (id: string, pid: string, card: Omit<Extract<Source['card'], { kind: 'trial' }>, 'kind'>) =>
+    source(id, `https://clinicaltrials.gov/study/${card.nctId}`, `${card.acronym ?? 'N/A'}: A registry title`, [[pid, 'Registry ID: x\nStatus: COMPLETED']], {
+      source: 'valyu/valyu-clinical-trials',
+      family: 'trials',
+      publicationDate: '2017-01-30',
+      card: { kind: 'trial', ...card },
+    });
+  const noResults = trial('S20', 'P20', { nctId: 'NCT04197635', acronym: 'DAPA-VO2', phase: 'PHASE4', overallStatus: 'COMPLETED', enrollmentCount: 74, enrollmentType: 'actual' });
+  const unnamed = trial('S21', 'P21', { nctId: 'NCT05043740', acronym: 'N/A', overallStatus: 'UNKNOWN', enrollmentCount: 1360, enrollmentType: 'estimated', resultsFirstPosted: 'N/A' });
+  const withResults = trial('S22', 'P22', { nctId: 'NCT03619213', acronym: 'DELIVER', phase: 'PHASE3', resultsFirstPosted: '2023-07-11' });
+
+  it('lists registry records with no results posted under "Looked for, not found", before the Sources, each cited', () => {
+    const out = renderMarkdown({ headings: [''], sources: [...sources, noResults, unnamed, withResults], sentences: [sentence('One.', ['P1'])] });
+    const section = out.slice(out.indexOf('## Looked for, not found'), out.indexOf('## Sources'));
+    expect(section).toContain('- DAPA-VO2 (NCT04197635): phase 4, completed, 74 enrolled, no results posted [P20](https://clinicaltrials.gov/study/NCT04197635).');
+    expect(section).toContain('- A registry title (NCT05043740): status unknown, 1,360 planned, no results posted [P21](https://clinicaltrials.gov/study/NCT05043740).');
+    expect(section).not.toContain('DELIVER');
+    expect(out.indexOf('## Looked for, not found')).toBeGreaterThan(out.indexOf('One'));
+  });
+
+  it('leaves the "Looked for, not found" section out when every registry record has results', () => {
+    const out = renderMarkdown({ headings: [''], sources: [...sources, withResults], sentences: [sentence('One.', ['P1'])] });
+    expect(out).not.toContain('Looked for');
+  });
+
+  it('writes an "as of" line from the searches and the trusted dates, before the lists', () => {
+    const newer = { ...S2, publicationDate: '2026-11-17', card: { kind: 'paper' as const, publicationDate: '2026-11-17' } };
+    const out = renderMarkdown({
+      headings: [''],
+      sources: [S1, newer, noResults],
+      sentences: [sentence('One.', ['P1'])],
+      searches: [
+        { family: 'papers', status: 'done' },
+        { family: 'trials', status: 'done' },
+        { family: 'web', status: 'failed' },
+      ],
+      searchedAt: '2026-12-12T03:00:00.000Z',
+    });
+    expect(out).toContain(
+      '*Searched on 12 December 2026: 3 searches of PubMed, ClinicalTrials.gov and the web (1 failed). The newest source found is from November 2026; the newest cited, August 2022.*',
+    );
+    expect(out.indexOf('*Searched')).toBeLessThan(out.indexOf('## Looked for'));
+    expect(asOfLine(undefined, [], sources)).toBeUndefined();
+    expect(renderMarkdown({ headings: [''], sources, sentences: [sentence('One.', ['P1'])], searches: [{ family: 'papers', status: 'done' }] })).not.toContain('Searched');
+  });
+
+  it('stores the same facts as report.asOf, in the contract\'s shape', () => {
+    const { report } = buildReport({
+      headings: [''],
+      sources: [S1, noResults],
+      sentences: [sentence('One.', ['P1'])],
+      searches: [
+        { family: 'papers', status: 'done' },
+        { family: 'web', status: 'failed' },
+      ],
+      searchedAt: '2026-12-12T03:00:00.000Z',
+      dateRange: { from: '2020-01-01' },
+    });
+    expect(report.asOf).toEqual({
+      searchedAt: '2026-12-12T03:00:00.000Z',
+      searches: 2,
+      failedSearches: 1,
+      datasets: ['valyu/valyu-pubmed', 'web'],
+      newestEvidence: '2022-08-27',
+      dateRange: { from: '2020-01-01' },
+    });
+    expect(() => Report.parse(report)).not.toThrow();
+    expect(report.markdown).toContain('*Searched on 12 December 2026: 2 searches of PubMed and the web, limited to work published from 1 January 2020 (1 failed).');
   });
 
   it('markdownUrl encodes only what breaks a Markdown link', () => {
@@ -154,14 +258,57 @@ describe('checkSentences', () => {
   });
 
   it('numbersIn: thousands separators, decimals, and digits inside names', () => {
-    expect(numbersIn('17,604 adults; HR 0.80; SGLT2, PCSK9 and HbA1c; GLP-1; 95% CI 0.72-0.90')).toEqual([
+    expect(numbersIn('17,604 adults; HR 0.80; SGLT2, PCSK9 and HbA1c; GLP-1; 95% CI 0.72-0.90; 95 events')).toEqual([
       '17604',
       '0.80',
       '1',
-      '95',
       '0.72',
       '0.90',
+      '95',
     ]);
+  });
+
+  // False alarms found by replaying the E10 runs (12 Dec): 77 of 174 flags.
+  it('reads a middle-dot decimal as a decimal, in passage and sentence alike', () => {
+    const lancet = [p('P1', 'S1', 'Mean bodyweight change was −11·5%, −13·9% and −15·3% versus −2·6% with placebo.')];
+    expect(checkSentences([sentence('Weight fell 11.5%, 13.9% and 15.3% against 2.6% [P1].', ['P1'])], lancet).numbersNotFound).toEqual([]);
+    expect(checkSentences([sentence('Weight fell 11.6% [P1].', ['P1'])], lancet).numbersNotFound.map((n) => n.number)).toEqual(['11.6']);
+  });
+
+  it('takes the 95 of "95% CI" and the 1 of "includes 1" as conventions, not results', () => {
+    const plain = [p('P1', 'S1', 'HR 0.72 (0.66-0.79); OR 0.94 (0.84-1.04).')];
+    const r = checkSentences(
+      [
+        sentence('The hazard ratio was 0.72 (95% CI 0.66 to 0.79) [P1].', ['P1']),
+        sentence('The odds ratio of 0.94 has an interval that includes 1 [P1].', ['P1']),
+        sentence('Its confidence interval excluding 1 [P1].', ['P1']),
+      ],
+      plain,
+    );
+    expect(r.numbersNotFound).toEqual([]);
+    expect(numbersIn('1 in 95 patients; 1.5 crosses 1.2')).toEqual(['1', '95', '1.5', '1.2']);
+  });
+
+  it('takes a number in a name as vouched for when a cited passage, its title or the question writes the name', () => {
+    const af = [p('P1', 'S1', 'AlphaFold3 reached 76.4% on PoseBusters.'), p('P2', 'S2', 'Weight fell 20.8% at week 48.')];
+    const titles = new Map([['S2', 'TRIUMPH-2: retatrutide in obesity and type 2 diabetes']]);
+    const r = checkSentences(
+      [
+        sentence('AlphaFold 3 reached 76.4% [P1].', ['P1']),
+        sentence('In TRIUMPH-2, weight fell 20.8% [P2].', ['P2']),
+        sentence('In TRIUMPH-3, weight fell 20.8% [P2].', ['P2']),
+        sentence('Trial 7 enrolled 76 people [P1].', ['P1']),
+      ],
+      af,
+      new Map(),
+      { titles, question: 'How accurate is AlphaFold 3?' },
+    );
+    expect(r.numbersNotFound.map((n) => `${n.sentenceIndex}:${n.number}`)).toEqual(['2:3', '3:7', '3:76']);
+  });
+
+  it('does not let a longer joined name vouch for a shorter one', () => {
+    const r = checkSentences([sentence('Trial 12 enrolled people [P1].', ['P1'])], [p('P1', 'S1', 'Trial123 enrolled people.')]);
+    expect(r.numbersNotFound.map((n) => n.number)).toEqual(['12']);
   });
 
   // The 8 false alarms of run 1 (12 Dec), and the one real fault, which must still be caught.

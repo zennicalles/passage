@@ -5,7 +5,7 @@
 // grade or quality column, because we do not assess risk of bias.
 import { useState } from 'react';
 import type { TaskView } from '@/lib/contract';
-import { KIND_LABEL } from '@/lib/evidence';
+import { tierLabel } from '@/lib/evidence';
 import { citedSourceCount, evidenceRows, type EvidenceRow } from '@/lib/evidence-table';
 import { KindIcon } from './KindIcon';
 import { ResultsNote } from './ResultsNote';
@@ -83,7 +83,7 @@ export function EvidenceTable({ task, openSourceId, onOpen }: {
                               {r.name}
                             </button>
                             <span className="font-mono text-[0.6875rem]">
-                              {[r.detail, `${KIND_LABEL[r.source.card.kind].toLowerCase()}`, `${r.citedIn}×`].filter(Boolean).join(' · ')}
+                              {[r.detail, tierLabel(r.source, true).toLowerCase(), `${r.citedIn}×`].filter(Boolean).join(' · ')}
                             </span>
                           </li>
                         ))}
@@ -91,7 +91,7 @@ export function EvidenceTable({ task, openSourceId, onOpen }: {
                     )}
                   </th>
                   <td className="whitespace-nowrap px-3 py-2.5 text-muted">
-                    <span className="inline-flex items-center gap-1.5"><KindIcon kind={kind} />{KIND_LABEL[kind]}</span>
+                    <span className="inline-flex items-center gap-1.5"><KindIcon kind={kind} />{tierLabel(row.source, true)}</span>
                   </td>
                   <td className="whitespace-nowrap px-3 py-2.5">
                     {row.phase || row.size ? (
@@ -108,7 +108,7 @@ export function EvidenceTable({ task, openSourceId, onOpen }: {
                         <span className="block whitespace-nowrap text-xs"><ResultsNote results={row.results} /></span>
                       </>
                     ) : kind === 'preprint' ? <span className="text-warn">Not peer reviewed</span>
-                      : kind === 'paper' ? <span className="text-muted">Peer reviewed</span>
+                      : kind === 'paper' ? <span className="text-muted">Published</span>
                       : <Dash />}
                   </td>
                   <td className="whitespace-nowrap px-3 py-2.5 text-muted">{row.date ?? <Dash />}</td>

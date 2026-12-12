@@ -2,7 +2,7 @@
 // the rendered report, every model call (prompt, answer, tokens incl. thinking, cost), every Valyu call, the ledger.
 //
 //   node --conditions=source scripts/real-run.ts <out folder> Q1 Q2 Q7 [--arm on|off|control] [--dry]
-//     [--harness fixed|loop-one|loop-family|loop-runner] [--families code] [--named] [--titles] [--writer sonnet]
+//     [--harness fixed|loop-one|loop-family|loop-runner] [--families code] [--named] [--no-title-search] [--titles] [--writer sonnet]
 //     [--retrieval-only] [--label <text>]
 //
 // Identical Valyu requests (same query and options) are answered from <out folder>/valyu-cache-<date>.json when an
@@ -16,7 +16,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ANTHROPIC_MODEL, createAnthropicClient, createValyuClient, haikuWorstCaseUsd } from '@research-service/providers';
 import type { ModelClient, ModelRequest, ModelResponse, ValyuClient, ValyuSearchOptions, ValyuSearchResponse } from '@research-service/shared';
-import { GAP_SYSTEM, PLANNER_SYSTEM, PLANNER_SYSTEM_STUDIES, PROMPT_HASHES } from '../src/prompts.ts';
+import { GAP_SYSTEM, PLANNER_SYSTEM, PLANNER_SYSTEM_STUDIES, PROMPT_HASHES, TITLE_SYSTEM } from '../src/prompts.ts';
 import { GAP_MAX_INPUT_CHARS, GAP_MAX_OUTPUT_TOKENS, PIPELINE_LIMITS } from '../src/pipeline.ts';
 import { createConverseClient, LOOP_LIMITS, LOOP_PROMPT_HASH, type ConverseClient, type Harness } from '../src/harness.ts';
 import { runPipelineInMemory, runRetrieval, type RetrievalConfig } from '../src/retrieval.ts';
@@ -63,6 +63,8 @@ const harness = (flag('--harness') ?? 'fixed') as Harness;
 const familiesArm = flag('--families') === 'code' ? 'code' : 'model';
 const named = args.includes('--named');
 const titles = args.includes('--titles');
+// E15c's title call and title searches come with --named unless switched off (as in the product).
+const titleSearch = named && !titles && !args.includes('--no-title-search');
 const writerArm = flag('--writer') === 'sonnet' ? 'sonnet' : 'haiku';
 const retrievalOnly = args.includes('--retrieval-only');
 const label = flag('--label') ?? [harness, familiesArm === 'code' ? 'fam-code' : '', named ? 'named' : '', titles ? 'titles' : '', writerArm === 'sonnet' ? 'sonnet' : '', retrievalOnly ? 'retrieval' : arm].filter(Boolean).join('-');
@@ -127,7 +129,7 @@ interface ValyuCall {
 
 /** The names of the prompts, so the log says which step a call was. */
 const systemName = (system: string) =>
-  system === PLANNER_SYSTEM ? 'planner' : system === PLANNER_SYSTEM_STUDIES ? 'planner-studies' : system === GAP_SYSTEM ? 'gap' : 'writer';
+  system === PLANNER_SYSTEM ? 'planner' : system === PLANNER_SYSTEM_STUDIES ? 'planner-studies' : system === GAP_SYSTEM ? 'gap' : system === TITLE_SYSTEM ? 'titles' : 'writer';
 
 /** Engine's client prices every call as Haiku; for Sonnet the reservation and the recorded cost are scaled up. */
 function asSonnet(client: ModelClient): ModelClient {
@@ -248,7 +250,7 @@ await Promise.all(
         capUsd: writerArm === 'sonnet' ? 1 : CAP_USD,
         writerReserveUsd: retrievalOnly ? 0 : writerArm === 'sonnet' ? 0.6 : WRITER_RESERVE_USD,
         harness,
-        research: { families: familiesArm, namedStudies: named, studyTitles: titles },
+        research: { families: familiesArm, namedStudies: named, studyTitles: titles, titleSearch },
         ...(converse ? { converse: loggedConverse(converse, modelCalls) } : {}),
         ...(sonnet ? { writer: logged(sonnet, modelCalls) } : {}),
       };
@@ -279,7 +281,7 @@ await Promise.all(
     line += ` | model $${modelUsd.toFixed(4)} (${modelCalls.length} calls; thinking tokens ${thinking}) | Valyu $${valyuUsd.toFixed(4)} (${valyuCalls.length} searches) | ${Math.round((Date.now() - started) / 1000)} s`;
     writeFileSync(join(dir, 'model-calls.json'), JSON.stringify(modelCalls, null, 2));
     writeFileSync(join(dir, 'valyu-calls.json'), JSON.stringify(valyuCalls, null, 2));
-    writeFileSync(join(dir, 'run.json'), JSON.stringify({ id, question: TUNING_QUESTIONS[id], arm, label, harness, families: familiesArm, namedStudies: named, studyTitles: titles, writer: writerArm, model: MODEL, promptHashes: PROMPT_HASHES, loopPromptHash: LOOP_PROMPT_HASH, capUsd: CAP_USD, summary: line }, null, 2));
+    writeFileSync(join(dir, 'run.json'), JSON.stringify({ id, question: TUNING_QUESTIONS[id], arm, label, harness, families: familiesArm, namedStudies: named, studyTitles: titles, titleSearch, writer: writerArm, model: MODEL, promptHashes: PROMPT_HASHES, loopPromptHash: LOOP_PROMPT_HASH, capUsd: CAP_USD, summary: line }, null, 2));
     summary.push(`${line}\n  ${dir}`);
   }),
 );

@@ -48,6 +48,10 @@ export type SearchStatus = z.infer<typeof SearchStatus>;
 export const SourceFamily = z.enum(['papers', 'preprints', 'trials', 'web', 'patents', 'drug_labels', 'compounds']);
 export type SourceFamily = z.infer<typeof SourceFamily>;
 
+/** What kind of evidence a source is, set by code from its card and trialNctId (contract item 20a). */
+export const SourceTier = z.enum(['registry_record', 'trial_linked_paper', 'journal_paper', 'preprint', 'drug_label', 'patent', 'compound_record', 'web']);
+export type SourceTier = z.infer<typeof SourceTier>;
+
 export const CardKind = z.enum(['paper', 'preprint', 'trial', 'patent', 'drug_label', 'web', 'other']);
 export type CardKind = z.infer<typeof CardKind>;
 

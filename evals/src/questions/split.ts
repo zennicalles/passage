@@ -17,6 +17,12 @@ export const FORCED_DEV: Record<string, string> = {
   q25: 'semaglutide in Alzheimer\'s searches were run while designing the evals',
 };
 
+// Added after the split was fixed (and after held-out runs began): always dev, and left out of the thirds, so the
+// held-out set never changes. A test checks that the held-out list is the one fixed on 12 Dec.
+export const ADDED_AFTER_SPLIT: Record<string, string> = {
+  q41: 'patent-led example for the home page, added 12 Dec after the held-out runs',
+};
+
 // Questions whose expected studies overlap must land on the same side.
 export const GROUPS: Record<string, string> = { q28: 'colchicine', q29: 'colchicine', q01: 'lecanemab', q35: 'lecanemab' };
 
@@ -26,9 +32,10 @@ const hash = (s: string) => createHash('sha256').update(`${SEED}|${s}`).digest('
 export function split(questions: Question[]): { dev: string[]; heldOut: string[] } {
   const forcedGroups = new Set(questions.filter((q) => q.id in FORCED_DEV).map(groupOf));
   const heldOut = new Set<string>();
-  const kinds = [...new Set(questions.map((q) => q.kind))];
+  const original = questions.filter((q) => !(q.id in ADDED_AFTER_SPLIT));
+  const kinds = [...new Set(original.map((q) => q.kind))];
   for (const kind of kinds) {
-    const ofKind = questions.filter((q) => q.kind === kind);
+    const ofKind = original.filter((q) => q.kind === kind);
     const target = Math.round(ofKind.length / 3);
     const candidates = ofKind.filter((q) => !forcedGroups.has(groupOf(q))).sort((a, b) => hash(groupOf(a)).localeCompare(hash(groupOf(b))));
     for (const q of candidates.slice(0, target)) heldOut.add(groupOf(q));
@@ -41,6 +48,6 @@ if (import.meta.main) {
   const set = loadQuestions();
   const result = split(set.questions);
   writeFileSync(new URL('../../questions/split.json', import.meta.url),
-    JSON.stringify({ seed: SEED, rule: 'see header of src/questions/split.ts', forcedDev: FORCED_DEV, groups: GROUPS, ...result }, null, 1) + '\n');
+    JSON.stringify({ seed: SEED, rule: 'see header of src/questions/split.ts', forcedDev: FORCED_DEV, addedAfterSplit: ADDED_AFTER_SPLIT, groups: GROUPS, ...result }, null, 1) + '\n');
   console.log(`dev ${result.dev.length}: ${result.dev.join(' ')}\nheld-out ${result.heldOut.length}: ${result.heldOut.join(' ')}`);
 }

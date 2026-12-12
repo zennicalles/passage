@@ -12,7 +12,8 @@ import type { TaskSummary } from '@/lib/contract';
 export const dynamic = 'force-dynamic';
 
 // One clinical, one led by preprints (a disagreement), one from materials science: the range the brief names.
-// The last two are from the evals development set (q33, q39), never the held-out questions.
+// The last two are from the evals development set (q33, q39), never the held-out questions. The patent-led dev
+// question (q41) waits until a run finds every patent it asks about.
 const EXAMPLE_QUESTIONS = [
   'What is the trial evidence for SGLT2 inhibitors in heart failure with preserved ejection fraction?',
   'Was room-temperature superconductivity in the copper-doped lead apatite LK-99 confirmed by other groups?',

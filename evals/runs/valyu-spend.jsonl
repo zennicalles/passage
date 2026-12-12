@@ -71,3 +71,41 @@
 {"at":"2026-12-12T02:05:06.944Z","script":"deepresearch","label":"q36 fast","http":200,"txId":"9d1e2bd6-b0ca-405e-80a1-2bbb092d769b","costUsd":0.15625,"ms":172000}
 {"at":"2026-12-12T02:05:49.298Z","script":"deepresearch","label":"q30 fast","http":200,"txId":"0fb0dca8-c083-4550-9df8-c3779ba2290c","costUsd":0.15625,"ms":217000}
 {"at":"2026-12-12T02:08:23.014Z","script":"deepresearch","label":"q40 fast","http":200,"txId":"bd3c8496-36c0-45a5-bd15-b6fdded0889b","costUsd":0.15625,"ms":196000}
+{"at":"2026-12-12T02:24:48.896Z","script":"fetch-pages","label":"contents 1","http":206,"txId":"tx_b8c7bb36-0d1a-4ad8-8ff0-5a160c62540f","costUsd":0.00875,"ms":29778}
+{"at":"2026-12-12T02:24:50.161Z","script":"fetch-pages","label":"contents 2","http":400,"txId":null,"costUsd":0,"ms":1263}
+{"at":"2026-12-12T02:25:07.977Z","script":"fetch-pages","label":"contents 3","http":200,"txId":"tx_81e9d7c0-de30-4f73-8a0c-3078ffdd1eda","costUsd":0.0125,"ms":17805}
+{"at":"2026-12-12T02:25:13.418Z","script":"fetch-pages","label":"contents 4","http":200,"txId":"tx_bea13540-fdf3-49ea-91dc-64f543a56f55","costUsd":0.0125,"ms":5440}
+{"at":"2026-12-12T02:25:23.595Z","script":"fetch-pages","label":"contents 5","http":206,"txId":"tx_9a4431cb-6ba4-4691-bf56-1edc866a36aa","costUsd":0.01125,"ms":10176}
+{"at":"2026-12-12T02:25:24.562Z","script":"fetch-pages","label":"contents 6","http":400,"txId":null,"costUsd":0,"ms":967}
+{"at":"2026-12-12T02:25:43.409Z","script":"fetch-pages","label":"contents 7","http":206,"txId":"tx_e1f15783-9483-4c2e-98aa-3ffcd2215035","costUsd":0.01,"ms":18847}
+{"at":"2026-12-12T02:26:00.124Z","script":"fetch-pages","label":"contents 8","http":206,"txId":"tx_454b7f71-ecaa-4984-99ab-0231ef527b71","costUsd":0.00625,"ms":16715}
+{"at":"2026-12-12T02:26:37.321Z","script":"fetch-pages","label":"contents retry 1","http":206,"txId":"tx_8882bd03-5f16-4813-87fd-cfa583c02993","costUsd":0,"ms":1794}
+{"at":"2026-12-12T02:26:51.906Z","script":"fetch-pages","label":"contents retry 2","http":206,"txId":"tx_21b1cb38-7d65-43bd-b60c-9feeea406f83","costUsd":0,"ms":14583}
+{"at":"2026-12-12T02:26:54.410Z","script":"fetch-pages","label":"contents retry 3","http":200,"txId":"tx_e3c07f9d-f189-46dd-8670-f3b1bc34a005","costUsd":0.00125,"ms":2503}
+{"at":"2026-12-12T02:27:02.613Z","script":"fetch-pages","label":"contents retry 4","http":200,"txId":"tx_bc848b5e-5b56-4096-ace8-ba03f8f2a3ec","costUsd":0.00125,"ms":8203}
+{"at":"2026-12-12T02:27:04.094Z","script":"fetch-pages","label":"contents retry 5","http":200,"txId":"tx_ff556f70-7bc0-4455-9b26-dbd44f6e4594","costUsd":0.00125,"ms":1481}
+{"at":"2026-12-12T02:27:04.679Z","script":"fetch-pages","label":"contents retry 6","http":200,"txId":"tx_9f9408be-2bb6-42c5-b293-8cfb9aa3a4fe","costUsd":0.00125,"ms":585}
+{"at":"2026-12-12T02:27:05.432Z","script":"fetch-pages","label":"contents retry 7","http":200,"txId":"tx_e053a737-9037-46b2-8b35-41b7ffbc3954","costUsd":0.00125,"ms":752}
+{"at":"2026-12-12T02:27:06.114Z","script":"fetch-pages","label":"contents retry 8","http":200,"txId":"tx_fe0f5aa8-57b7-4126-94fa-6722fa29bbcb","costUsd":0.00125,"ms":681}
+{"at":"2026-12-12T02:27:06.607Z","script":"fetch-pages","label":"contents retry 9","http":400,"txId":null,"costUsd":0,"ms":493}
+{"at":"2026-12-12T02:27:07.231Z","script":"fetch-pages","label":"contents retry 10","http":200,"txId":"tx_1c0fb646-19e6-4409-8a58-9e0b99679895","costUsd":0.00125,"ms":623}
+{"at":"2026-12-12T02:27:08.345Z","script":"fetch-pages","label":"contents retry 11","http":200,"txId":"tx_0c0aaa39-0ef9-4854-a73a-3d5bec57b27a","costUsd":0.00125,"ms":1113}
+{"at":"2026-12-12T02:27:08.905Z","script":"fetch-pages","label":"contents retry 12","http":200,"txId":"tx_3896306c-60e9-486c-8f7e-a7868192ef23","costUsd":0.00125,"ms":460}
+{"at":"2026-12-12T02:27:12.465Z","script":"fetch-pages","label":"contents retry 13","http":200,"txId":"tx_8a1a8419-68cf-46ad-82f9-0c9a08375dee","costUsd":0.00125,"ms":3560}
+{"at":"2026-12-12T02:27:13.306Z","script":"fetch-pages","label":"contents retry 14","http":200,"txId":"tx_01c359fc-57b1-451a-8dc0-fea34f08f632","costUsd":0.00125,"ms":841}
+{"at":"2026-12-12T02:27:13.784Z","script":"fetch-pages","label":"contents retry 15","http":200,"txId":"tx_398cc13c-9842-414d-a2e6-6df24df4fd53","costUsd":0.00125,"ms":477}
+{"at":"2026-12-12T02:27:14.756Z","script":"fetch-pages","label":"contents retry 16","http":200,"txId":"tx_6da115a3-9d1e-4bb4-8ae1-6cdfb20e362d","costUsd":0.00125,"ms":858}
+{"at":"2026-12-12T02:27:15.190Z","script":"fetch-pages","label":"contents retry 17","http":200,"txId":"tx_7347557b-ec9d-4e9b-8da6-6db04fdb5479","costUsd":0.00125,"ms":434}
+{"at":"2026-12-12T02:27:29.612Z","script":"fetch-pages","label":"contents retry 18","http":206,"txId":"tx_a6b78efa-8d5c-473e-a2c1-35660e8c546b","costUsd":0,"ms":14421}
+{"at":"2026-12-12T02:27:43.711Z","script":"fetch-pages","label":"contents retry 19","http":206,"txId":"tx_aa7eaf15-f5a2-42cd-b0c1-55d13ecfd040","costUsd":0,"ms":14099}
+{"at":"2026-12-12T02:27:45.066Z","script":"fetch-pages","label":"contents retry 20","http":200,"txId":"tx_0f7c8484-974f-4159-a230-46f415108bf5","costUsd":0.00125,"ms":1355}
+{"at":"2026-12-12T02:27:45.445Z","script":"fetch-pages","label":"contents retry 21","http":400,"txId":null,"costUsd":0,"ms":379}
+{"at":"2026-12-12T02:27:45.917Z","script":"fetch-pages","label":"contents retry 22","http":200,"txId":"tx_51a1c55a-7c62-424a-870e-94727585b911","costUsd":0.00125,"ms":471}
+{"at":"2026-12-12T02:27:47.088Z","script":"fetch-pages","label":"contents retry 23","http":200,"txId":"tx_adc0e014-cb23-48b8-8c4c-1f055ce841f0","costUsd":0.00125,"ms":1171}
+{"at":"2026-12-12T02:27:48.495Z","script":"fetch-pages","label":"contents retry 24","http":200,"txId":"tx_2e6adbd4-729e-4731-8780-878713de3f35","costUsd":0.00125,"ms":1406}
+{"at":"2026-12-12T02:28:03.534Z","script":"fetch-pages","label":"contents retry 25","http":206,"txId":"tx_8065bafc-fe77-48ec-9f0e-a2b218190da0","costUsd":0,"ms":15038}
+{"at":"2026-12-12T02:28:19.094Z","script":"fetch-pages","label":"contents retry 26","http":206,"txId":"tx_c47a4b42-97fb-449d-a842-747fd190f893","costUsd":0,"ms":15560}
+{"at":"2026-12-12T02:28:26.223Z","script":"fetch-pages","label":"contents retry 27","http":206,"txId":"tx_3f543c35-f3d1-4aa3-936d-af183db61adc","costUsd":0,"ms":7128}
+{"at":"2026-12-12T02:37:24.716Z","script":"check-reachable","label":"q41 Penn patent US8278036 (RNA containing modified nucleosides) (all sources)","http":200,"txId":"tx_05c21469-ec7c-4ac1-9c9d-fc7d9e9145e0","costUsd":0.001875,"ms":5338}
+{"at":"2026-12-12T02:37:33.424Z","script":"check-reachable","label":"q41 Moderna patent US10898574 (delivery and formulation of engineered nucleic acids) (all sources)","http":200,"txId":"tx_687d2e20-866f-4bb5-9de0-d1d2cd6e54ef","costUsd":0.00925,"ms":8704}
+{"at":"2026-12-12T02:37:39.989Z","script":"check-reachable","label":"q41 Moderna patent US10933127 (betacoronavirus mRNA vaccine) (all sources)","http":200,"txId":"tx_6d2e2f25-4b3a-4dba-8aed-40c3e5bd9678","costUsd":0.00925,"ms":6563}

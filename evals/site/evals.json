@@ -6,11 +6,11 @@
  "runsUrl": null,
  "rerun": null,
  "questionSet": {
-  "nQuestions": 40,
-  "nDev": 27,
+  "nQuestions": 41,
+  "nDev": 28,
   "nHeldOut": 13,
-  "nStudies": 54,
-  "nReachable": 52
+  "nStudies": 57,
+  "nReachable": 55
  },
  "retrieval": null,
  "judge": {

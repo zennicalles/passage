@@ -38,6 +38,41 @@ describe('TaskView consistency checks', () => {
   });
 });
 
+describe('evidence data beside the report (contract item 20)', () => {
+  const report = completedTask.report!;
+  const withReport = (extra: object) => ({ ...completedTask, report: { ...report, ...extra } });
+
+  it('accepts a task without the new fields, and one with all of them', () => {
+    expect(TaskView.safeParse(completedTask).success).toBe(true);
+    const full = withReport({
+      namedStudies: [
+        { name: 'SELECT', origin: 'plan', title: 'Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes', namedIn: [], status: 'found_cited', searchIds: ['search-1-02'], sourceIds: ['S1'] },
+        { name: 'SUSTAIN-6', origin: 'follow_up', namedIn: ['P3'], status: 'not_searched', reason: 'already_held', searchIds: [], sourceIds: [] },
+      ],
+      asOf: { searchedAt: '2026-12-12T03:00:00.000Z', searches: 8, failedSearches: 1, datasets: ['valyu/valyu-pubmed'], newestEvidence: '2024-05' },
+      trialFlags: [{ sentence: 'SELECT cut events by 20%.', sentenceIndex: 2, nctId: 'NCT03574597', passageIds: ['P7'] }],
+    });
+    expect(TaskView.safeParse(full).success).toBe(true);
+    expect(TaskView.safeParse({ ...completedTask, sources: completedTask.sources!.map((s) => ({ ...s, tier: 'journal_paper' })) }).success).toBe(true);
+  });
+
+  it('keeps a date as precise as its source gave it, and no more', () => {
+    for (const newestEvidence of ['2024', '2024-05', '2024-05-21']) {
+      expect(TaskView.safeParse(withReport({ asOf: { searchedAt: '2026-12-12T03:00:00.000Z', searches: 1, failedSearches: 0, datasets: [], newestEvidence } })).success).toBe(true);
+    }
+    expect(TaskView.safeParse(withReport({ asOf: { searchedAt: '2026-12-12T03:00:00.000Z', searches: 1, failedSearches: 0, datasets: [], newestEvidence: 'May 2024' } })).success).toBe(false);
+  });
+
+  it('refuses an unknown tier or status, a bad NCT id, and more than 8 named studies', () => {
+    expect(TaskView.safeParse({ ...completedTask, sources: completedTask.sources!.map((s) => ({ ...s, tier: 'peer_reviewed' })) }).success).toBe(false);
+    const study = { name: 'X', origin: 'plan', namedIn: [], status: 'found', searchIds: [], sourceIds: [] };
+    expect(TaskView.safeParse(withReport({ namedStudies: [study] })).success).toBe(false);
+    expect(TaskView.safeParse(withReport({ trialFlags: [{ sentence: 's', sentenceIndex: 0, nctId: 'NCT123', passageIds: [] }] })).success).toBe(false);
+    const ok = { ...study, status: 'not_found' };
+    expect(TaskView.safeParse(withReport({ namedStudies: Array(9).fill(ok) })).success).toBe(false);
+  });
+});
+
 describe('CreateTaskRequest', () => {
   it('trims the question and accepts the options', () => {
     const parsed = CreateTaskRequest.parse({

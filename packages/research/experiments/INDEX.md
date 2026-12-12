@@ -36,7 +36,8 @@ trial account). Run 0 below used Gemini (`gemini-3.8-flash`), which is no longer
 | gap check | `3584440018f1` | run 1 |
 | writer | `e7bf480b9140` | fc42e1a: numbers in plain form, blogs shown last. Not yet measured; first used in E10 and E11 |
 | planner naming studies | `85191645b0ff` | E12 arm |
-| planner naming studies with paper titles | `a6ac7aa2d664` | E15 arm |
+| planner naming studies with paper titles | `a6ac7aa2d664` | E15 arm (not kept) |
+| named studies' paper titles, separate call | `6c7e8a0a7470` | E15c (measured as `TITLE_SYSTEM` in `runs/e15b/replay.ts`, same text and schema); product from 12 Dec |
 | loop (E10 arms B and C) | `be58e9c97471` | E10 arms |
 
 ## Planned (rules fixed before running; list and order decided 12 Dec)
@@ -243,6 +244,68 @@ two paragraphs later; Q1's headline numbers are cited to an editorial and a comm
 
 ## Finished
 
+### Which numbers measured which half of named-study search (noted 12 Dec)
+
+Named-study search has two origins of names: the planner's expected studies, searched in round 1 (origin `plan`,
+E12) and the studies the first round's passages cite, searched in round 2 (origin `follow_up`, the follow-up
+step). From 12 Dec they are one switch (`followUpArm`: off, on, control). Every run in this file before that had
+the follow-up step on (`arm: "on"` in each `run.json`), so:
+
+- E3's `model` (12 of 50) and `code` (16 of 50) arms had the follow-up origin only.
+- E12's `named` arm (32 of 50), E10's arm A, E14 and E15/E15b/E15c had both origins.
+- So 16 to 32 measured the plan origin alone, added on top of the follow-up origin. The base design (code
+  families, both origins off) was never run on these questions. The before-and-after of the whole switch, with an
+  equal-cost control, is the evals' three-arm run on their own questions, not this file.
+
+### E15b and E15c: a named paper's title from a separate small call (12 Dec). Verdict: E15c KEEP (tuning result)
+
+In the product from 12 Dec, as part of named-study search (on whenever the switch is on): one title call after the
+planner (prompt hash `6c7e8a0a7470`, the replay's prompt unchanged; output ceiling raised from 1,500 to 4,000 tokens
+so thinking cannot cut it off), then one more PubMed search per titled study. The control arm makes the same call
+and the same number of searches with ordinary queries. Worst case per task: 5 studies, 15 named-study searches,
+29 paid steps of the 30 allowed.
+
+Offline replay on E12's own plans and saved searches (`runs/e15b/replay.ts`), so what gets named is E12's and only
+the PubMed search for a named study changes. Titles come from one small call after the planner ("give the title of
+its main paper as you remember it, or empty"; Claude Haiku 5.5). 20 runs.
+
+| Key records held (25 per repeat) | repeat 1 | repeat 2 | total of 50 |
+|---|---|---|---|
+| E12 + E14 (name search) | 18 | 18 | 36 |
+| E15b: title search in place of the name search | 18 | 19 | 37 |
+| E15c: name search kept, title search added | 19 | 20 | 39 |
+
+- E15b gains Druker 2001 (Q8, both repeats) and PoseBusters (Q9 r2) but loses a Q4 record that the name search had
+  found (both repeats). E15c was added after seeing that loss, so it is a tuning result on these 11 questions, not a
+  held-out one: it keeps both and loses nothing. Landmarks: 8 of 8 in every run of all three arms.
+- Rule (E15's, written first): rise on both repeats, nothing lost on both. E15c meets it; E15b does not (repeat 1 level).
+- Titles from memory: the call gave a title for 34 of the 38 names. For 33 the title search returned a paper with
+  that title (70% of its longer words, `sameTitle`). The other is a real paper (Causey, Lancet 2021, checked in
+  Crossref for the names check) that the PubMed search did not return. A title only steers a search; what it does not return adds nothing.
+- Cost: one more PubMed search per titled study (about $0.0016 each, at most 5 a task) and one small model call
+  (about $0.0002). Valyu $0.008 and model $0.004 for the replay.
+
+### E15: the planner gives each named study's paper title (12 Dec). Verdict: NOT KEPT as tested (planner variance)
+
+Retrieval only, 11 questions x 2, code at 86b64c1 (E3 + E12 + E14 + titles). Scored with the evals' scorer plus the
+8 landmarks (held in all four runs of both arms).
+
+| Key records held (25 per repeat) | repeat 1 | repeat 2 | total of 50 |
+|---|---|---|---|
+| E12 + E14 (replay) | 18 | 18 | 36 |
+| E15: titles in the planner prompt | 20 | 14 | 34 |
+
+- Rule: rise on both repeats. Repeat 2 fell, so not kept.
+- Why repeat 2 fell: with the longer prompt the planner named no study at all for Q4 and Q11 in repeat 2 (E12's
+  prompt named 1 and 2 there in both repeats): 15 names against 19 to 20. Q11 went from 3 of 3 to 0 of 3.
+- Where a title was given, it worked: 31 title searches over 20 runs, each title a real paper (the named paper
+  itself came back for Druker 2001, AlphaFold 3, PoseBusters, Cohen 2006, DELIVER, SELECT and the others checked).
+  Q8 held 2 of 2 in both repeats (E12 + E14: 1 of 2), Q9 2 of 2 in both.
+- So the title helps, and putting it in the planner's prompt changes what the planner names. E15b separates the two:
+  E12's own plans and searches, with only the PubMed name search replaced by a title search, titles from a small
+  separate call (offline replay, under $0.2).
+- Cost: Valyu $0.61, model $0.02.
+
 ### E14: a named study's own record passes the entity filter (12 Dec). Verdict: KEEP
 
 The entity filter keeps only results that name the question's drug or tool. E12's misses showed it dropping the
@@ -270,14 +333,16 @@ Full runs (retrieval, writer, checks), 11 questions × 2 repeats per arm, all on
 43d800f. A is the fixed pipeline with E3's code families and E12's named studies (the best fixed arm at the time).
 Runs in `runs/e10/`. Scored with the evals' one scorer (17 blind key records) plus the 8 landmarks.
 
-| Key records held (25 per repeat) | repeat 1 | repeat 2 | total of 50 |
-|---|---|---|---|
-| A: fixed pipeline | 18 | 17 | 35 |
-| B: loop, one search tool | 10 (Q2 failed) | 18 | 28 |
-| C: loop, one tool per family + read | 11 | 13 | 24 |
+| Key records held (25 per repeat) | repeat 1 | repeat 2 | repeat 3 | range |
+|---|---|---|---|---|
+| A: fixed pipeline | 18 | 17 | 18 | 17 to 18 |
+| B: loop, one search tool | 14 (Q2 rerun; 10 with Q2 failed) | 18 | 15 | 14 to 18 |
+| C: loop, one tool per family + read | 11 | 13 | not run | 11 to 13 |
 
-- Rule: an agent arm replaces A only if it holds more key records on both repeats. Neither does (B: 10 < 18, then
-  18 > 17; C: lower on both). A stays; the supported-share and cost parts are not needed to decide. C-runner was not
+- Rule: an agent arm replaces A only if it holds more key records on every repeat. Neither does (B: 14 < 18,
+  18 > 17, 15 < 18; C: lower on both). A stays; the supported-share and cost parts are not needed to decide.
+- Spread: A moves by 1 record across three repeats, B by 4. Of the 17 blind records, A held 10, 9, 10 and B 6, 10, 7.
+  B's best repeat is A's level; its other two are well under it. C-runner was not
   run: it only competes with the better loop, and neither loop beat A.
 - Questions every arm gets fully right on both repeats: Q1 and Q7 (the landmarks). They cannot separate arms; the
   gaps above come from the other 9.
@@ -296,10 +361,13 @@ Runs in `runs/e10/`. Scored with the evals' one scorer (17 blind key records) pl
   same 11 questions; the loops had no planner and no entity step, and their prompts were not tuned. The honest
   sentence is: a fixed pipeline with our tuned planner beat an untuned loop on our tuning questions. The claim is
   tested on the evals' 13 held-out questions, not here.
-- **Not yet settled (decided 12 Dec).** B r1 Q2 was lost to a harness fault (the writer's cut-off), not to retrieval,
-  and B beat A on repeat 2 (18 against 17). Before this table is quoted: rerun B's Q2 for repeat 1 once a cut-off
-  answer is re-asked, run a third repeat of A and B, and report the range per arm, not only the total. Budget: up
-  to $2 more Valyu.
+- **Settled by the reruns (12 Dec, 02:25).** B r1 Q2 was lost to a harness fault (the writer's cut-off), not to
+  retrieval, and B beat A on repeat 2 (18 against 17). So B's Q2 for repeat 1 was rerun once a cut-off answer was
+  re-asked (it completed: 49 sources, all 4 landmarks), and a third repeat of A and B was run; the table gives the
+  range. Code for the reruns was 146afe9, not 43d800f: A's third repeat therefore carries E14 (a named study's own
+  record passes the entity filter), which A's first two did not. A's third repeat held the same 10 blind records
+  as its first. Q6 again: A stopped with no sources; B wrote a report from 26 sources. Cost of the reruns: Valyu
+  $0.90, model $0.35.
 - **Next arm to try (not run):** a hybrid. The planner and its entity list first (so an invented drug still stops
   and results naming another drug are filtered), then a loop that searches from the plan and decides when to stop.
   It tests whether the loop's flexibility helps once it has what A's planner gives.

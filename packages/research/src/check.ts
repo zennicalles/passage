@@ -61,8 +61,18 @@ function normaliseNumber(n: string): string {
 /** Thousands grouped with a space, as many journals print them: '17 604', '35 135' (also thin and no-break spaces). */
 const SPACED_THOUSANDS = /(?<![\p{L}\p{N}.,])\d{1,3}(?:[ \u00a0\u2009\u202f]\d{3})+(?![\p{N}]|[.,]\d)/gu;
 
-/** A label, not a value: 'type 2 diabetes', 'phase 3', 'stage 4', 'grade 3', 'class 2'. */
-const LABEL_NUMBER = /\b(?:type|phase|stage|grade|class)\s+(\d+)\b/giu;
+/**
+ * A label, not a value: 'type 2 diabetes', 'phase 3', 'stage 4', 'grade 3', 'class 2', and the 95 of '95% CI' (a
+ * convention: passages often print the interval without it).
+ */
+const LABEL_NUMBER = /\b(?:type|phase|stage|grade|class)\s+(\d+)\b|\b95(?=\s?%\s?(?:CI\b|confidence\s+intervals?\b|credible\s+intervals?\b))/giu;
+
+/** The null value of a ratio, not a result: 'the interval includes 1', 'excludes 1', 'crosses 1', 'spans 1.0'. */
+const NULL_ONE = /\b(?:includ(?:es|ed|ing)|exclud(?:es|ed|ing)|cross(?:es|ed|ing)?|spann?(?:s|ed|ing)?|overlap(?:s|ped|ping)?)\s+(?:the\s+null(?:\s+value)?(?:\s+of)?\s+)?1(?:\.0+)?(?![\p{N}]|[.,]\d)/giu;
+
+/** A decimal point printed as a middle dot, as The Lancet does ('11·5'): read as '11.5'. */
+const MIDDLE_DOT = /(\d)[\u00b7\u2219\u22c5](?=\d)/gu;
+const decimalDots = (text: string) => text.replace(MIDDLE_DOT, '$1.');
 
 const UNITS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
   'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
@@ -81,13 +91,14 @@ function wordNumbers(text: string): string[] {
 
 /** The numbers a sentence states, as compared: digits only, space-grouped thousands joined, labels left out. */
 export function numbersIn(text: string): string[] {
-  const joined = text.replace(SPACED_THOUSANDS, (m) => m.replace(/[ \u00a0\u2009\u202f]/g, ''));
-  const labels = joined.replace(LABEL_NUMBER, (m) => m.replace(/\d+/, ''));
+  const joined = decimalDots(text).replace(SPACED_THOUSANDS, (m) => m.replace(/[ \u00a0\u2009\u202f]/g, ''));
+  const labels = joined.replace(LABEL_NUMBER, (m) => m.replace(/\d+/, '')).replace(NULL_ONE, (m) => m.replace(/1(?:\.0+)?$/, ''));
   return [...labels.matchAll(NUMBER)].map((m) => normaliseNumber(m[0]));
 }
 
 /** Everything a passage can vouch for: its digits (split and joined), the numbers it writes as words. */
-function passageNumbers(text: string): Set<string> {
+function passageNumbers(raw: string): Set<string> {
+  const text = decimalDots(raw);
   const joined = text.replace(SPACED_THOUSANDS, (m) => m.replace(/[ \u00a0\u2009\u202f]/g, ''));
   return new Set([
     ...[...text.matchAll(NUMBER)].map((m) => normaliseNumber(m[0])),
@@ -96,14 +107,42 @@ function passageNumbers(text: string): Set<string> {
   ]);
 }
 
+/** Lower case, with spaces and hyphens taken out: 'AlphaFold 3' and 'AlphaFold-3' both read 'alphafold3'. */
+const squash = (text: string) => text.toLowerCase().replace(/[\s\u00a0\u2010-\u2013-]+/g, '');
+
 /**
- * Each source's year, as the writer is shown it (not for web pages, whose dates are unreliable), so "a 2024
+ * Numbers that are part of a name: the sentence says 'AlphaFold 3' or 'TRIUMPH-2', and a cited passage, a cited
+ * source's title or the question writes the same name ('AlphaFold3', 'TRIUMPH-2'). Only the number right after a
+ * capitalised word counts, and no digit may follow it there ('Trial 12' is not vouched for by 'Trial123').
+ */
+function nameNumbers(text: string, vouchers: string[]): Set<string> {
+  const names = new Set<string>();
+  for (const m of text.matchAll(/(\p{L}[\p{L}\p{N}]*)[\s\u00a0-](\d+)(?![\p{N}]|[.,]\d)/gu)) {
+    // A name has a capital letter ('AlphaFold 3', 'CheckMate 143'); 'enrolled 120' is not one.
+    if (!/\p{Lu}/u.test(m[1]!)) continue;
+    const joined = new RegExp(`${squash(m[1]! + m[2]!).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!\\d)`);
+    if (vouchers.some((v) => joined.test(squash(v)))) names.add(m[2]!);
+  }
+  return names;
+}
+
+/** Web pages on PubMed carry the record's own date (81 of 81 matched the years of neighbouring PubMed ids in E10). */
+const DATED_WEB = /(^|\.)pubmed\.ncbi\.nlm\.nih\.gov$/i;
+
+/** A source's date where it can be trusted: not a web page's (often the crawl date), except on PubMed. */
+export function reliableDate(s: Source): string | undefined {
+  if (s.card.kind === 'web') return DATED_WEB.test(s.card.domain) ? (s.card.pageDate ?? s.publicationDate) : undefined;
+  return s.publicationDate;
+}
+
+/**
+ * Each source's year, as the writer is shown it (not for most web pages, whose dates are unreliable), so "a 2024
  * meta-analysis" is checked against the cited source's own date.
  */
 export function sourceYears(sources: Source[]): Map<string, string> {
   const years = new Map<string, string>();
   for (const s of sources) {
-    const y = s.card.kind === 'web' ? undefined : /^(\d{4})/.exec(s.publicationDate ?? '')?.[1];
+    const y = /^(\d{4})/.exec(reliableDate(s) ?? '')?.[1];
     if (y) years.set(s.id, y);
   }
   return years;
@@ -114,7 +153,13 @@ export function sourceYears(sources: Source[]): Map<string, string> {
  * number in a sentence appears in a passage it cites, or is that passage's source year. It cannot see a flipped
  * direction or a wrong population.
  */
-export function checkSentences(sentences: WrittenSentence[], passages: Passage[], years: Map<string, string> = new Map()): CheckResult {
+export function checkSentences(
+  sentences: WrittenSentence[],
+  passages: Passage[],
+  years: Map<string, string> = new Map(),
+  /** Where a name with a number in it may also be found: the question, and each source's title by source id. */
+  names: { question?: string; titles?: Map<string, string> } = {},
+): CheckResult {
   const byId = new Map(passages.map((p) => [p.id, p]));
   const numberCache = new Map<string, Set<string>>();
   const numbersOf = (p: Passage) => {
@@ -150,8 +195,10 @@ export function checkSentences(sentences: WrittenSentence[], passages: Passage[]
     const text = stripCitations(s.text);
     const citedSources = new Set(held.map((p) => p.sourceId));
     if (citedSources.size === 1 && claimsTwoPartyConflict(text)) oneSourceConflicts.push({ sentenceIndex, sourceId: [...citedSources][0]! });
+    const vouchers = [...held.map((p) => p.text), ...[...citedSources].map((id) => names.titles?.get(id) ?? ''), names.question ?? ''];
+    const nameNums = nameNumbers(text, vouchers);
     for (const n of new Set(numbersIn(text))) {
-      if (!held.some((p) => numbersOf(p).has(n))) {
+      if (!nameNums.has(n) && !held.some((p) => numbersOf(p).has(n))) {
         numbersNotFound.push({ sentence: text, sentenceIndex, number: n, passageIds: ids });
       }
     }

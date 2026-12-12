@@ -1,4 +1,4 @@
-import { FAMILY_RANK, type Passage, type Source } from '@research-service/shared';
+import { FAMILY_RANK, type Passage, type Source, type SourceTier } from '@research-service/shared';
 import { keysFromUrl, parseResult, titleKey, cleanDoi, type ParsedRecord } from './parse.ts';
 import { normalise, splitPassages } from './text.ts';
 import type { SearchResults, ValyuResult } from './valyu-result.ts';
@@ -59,6 +59,41 @@ export function sameTitle(actual: string, expected: string): boolean {
   if (want.size < 3) return false;
   const have = titleWords(actual);
   return [...want].filter((w) => have.has(w)).length >= 0.7 * want.size;
+}
+
+/**
+ * Item 20(a): what kind of evidence a source is, from its card and its stated trial only. Nothing finer: PubMed
+ * indexes letters and editorials too, so no tier says "peer-reviewed", and a paper linked to a trial is not called
+ * that trial's own paper.
+ */
+export function tierOf(s: Pick<Source, 'card' | 'trialNctId'>): SourceTier {
+  switch (s.card.kind) {
+    case 'trial':
+      return 'registry_record';
+    case 'paper':
+      return s.trialNctId ? 'trial_linked_paper' : 'journal_paper';
+    case 'preprint':
+      return 'preprint';
+    case 'drug_label':
+      return 'drug_label';
+    case 'patent':
+      return 'patent';
+    case 'web':
+      return 'web';
+    default:
+      return 'compound_record';
+  }
+}
+
+/**
+ * Item 20(b)'s match rule: the source is the named study itself, not a paper that cites it. Its title, its registry
+ * acronym or its NCT id names the study as a whole word, or its title is the study's expected paper title.
+ * Passage text never counts.
+ */
+export function isNamedStudy(s: Pick<Source, 'title' | 'card'>, name: string, title?: string): boolean {
+  if (mentions(s.title, name)) return true;
+  if (s.card.kind === 'trial' && (s.card.nctId.toUpperCase() === name.trim().toUpperCase() || (s.card.acronym && mentions(s.card.acronym, name)))) return true;
+  return Boolean(title && sameTitle(s.title, title));
 }
 
 function mentions(text: string, term: string): boolean {
@@ -254,6 +289,7 @@ function newSource(id: string, rec: ParsedRecord): Source {
   for (const [k, v] of Object.entries(opt)) if (v !== undefined) (s as unknown as Record<string, unknown>)[k] = v;
   const nct = statedTrial(rec);
   if (nct) s.trialNctId = nct;
+  s.tier = tierOf(s);
   return s;
 }
 

@@ -5,6 +5,9 @@
   "q01": "lecanemab searches were run while designing the evals",
   "q25": "semaglutide in Alzheimer's searches were run while designing the evals"
  },
+ "addedAfterSplit": {
+  "q41": "patent-led example for the home page, added 12 Dec after the held-out runs"
+ },
  "groups": {
   "q28": "colchicine",
   "q29": "colchicine",
@@ -38,7 +41,8 @@
   "q35",
   "q37",
   "q38",
-  "q39"
+  "q39",
+  "q41"
  ],
  "heldOut": [
   "q02",

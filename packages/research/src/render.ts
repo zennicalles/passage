@@ -1,12 +1,22 @@
-import type { Report, Source, WrittenSentence } from '@research-service/shared';
-import { checkSentences, citedIds, sourceYears, stripCitations, type CheckResult } from './check.ts';
+import type { AsOf, DateRange, Report, SearchRecord, Source, SourceFamily, WrittenSentence } from '@research-service/shared';
+import { checkSentences, citedIds, reliableDate, sourceYears, stripCitations, type CheckResult } from './check.ts';
+import { FAMILY_SEARCH } from './families.ts';
 
 export interface RenderInput {
   sentences: WrittenSentence[];
   headings: string[];
+  /** Every source held, cited or not: uncited registry records with no results are listed as looked for, not found. */
   sources: Source[];
   /** The complete_partial note, for the user. */
   note?: string;
+  /** The user's question: a name in it ('AlphaFold 3') vouches for the number in that name. */
+  question?: string;
+  /** The searches run, for the "as of" line and report.asOf. Without them (or searchedAt) both are left out. */
+  searches?: Pick<SearchRecord, 'family' | 'status'>[];
+  /** When retrieval ended (ISO time). */
+  searchedAt?: string;
+  /** The user's date range, if set. */
+  dateRange?: DateRange;
 }
 
 const PREPRINT_SERVER: Readonly<Record<string, string>> = {
@@ -20,6 +30,25 @@ const COMPOUND_DB: Readonly<Record<string, string>> = { 'valyu/valyu-chembl': 'C
 /** A URL safe inside Markdown's (...): spaces, brackets and angle brackets percent-encoded (Lancet URLs hold "(22)"). */
 export function markdownUrl(url: string): string {
   return url.replace(/[ ()<>[\]]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0')}`);
+}
+
+const SITE_SUFFIX = /\s+[-–]\s+(PMC|PubMed|ScienceDirect|Europe PMC|NCBI|Wiley Online Library|SpringerLink|Semantic Scholar|ResearchGate)\s*$/i;
+
+/**
+ * A page title without the site's name around it: "Alirocumab and Outcomes … | New England Journal of Medicine"
+ * → "Alirocumab and Outcomes …". Also drops a leading "N/A:" and a title that repeats itself. The same rule as the
+ * web app's cleanTitle (apps/web/lib/evidence-table.ts), so the report and the page name a source alike.
+ */
+export function cleanTitle(title: string): string {
+  let t = title.trim().replace(/^N\/A\s*[:\-–]\s*/i, '');
+  for (;;) {
+    const cut = t.lastIndexOf(' | ');
+    if (cut < 15 || t.length - cut > 80) break;
+    t = t.slice(0, cut).trim();
+  }
+  t = t.replace(SITE_SUFFIX, '').trim();
+  const half = t.match(/^(.{20,}?)[.\s]+\1\.?$/);
+  return half ? half[1]! : t;
 }
 
 /** Link text with Markdown's brackets escaped. */
@@ -42,16 +71,141 @@ export function venue(s: Source): string {
     case 'drug_label':
       return 'DailyMed drug label';
     case 'web':
-      return c.domain;
+      return /(^|\.)pubmed\.ncbi\.nlm\.nih\.gov$/i.test(c.domain) ? 'PubMed' : /(^|\.)pmc\.ncbi\.nlm\.nih\.gov$/i.test(c.domain) ? 'PubMed Central' : c.domain;
     case 'other':
       return COMPOUND_DB[s.source] ?? s.source;
   }
 }
 
-/** The year, except for web pages, whose dates are often the crawl date. */
+/** The year, where the date can be trusted (most web pages carry the crawl date). */
 function year(s: Source): string | undefined {
-  if (s.card.kind === 'web') return undefined;
-  return /^(\d{4})/.exec(s.publicationDate ?? '')?.[1];
+  return /^(\d{4})/.exec(reliableDate(s) ?? '')?.[1];
+}
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+/** '2026-11-17' → 'November 2026'; '2026' → '2026'. */
+function monthYear(date: string): string {
+  const m = /^(\d{4})(?:-(\d{2}))?/.exec(date);
+  if (!m) return date;
+  const month = m[2] ? MONTHS[Number(m[2]) - 1] : undefined;
+  return month ? `${month} ${m[1]}` : m[1]!;
+}
+
+/** '2026-12-12' → '12 December 2026'. */
+function dayMonthYear(date: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(date);
+  return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}` : date;
+}
+
+const FAMILY_WORDS: Readonly<Record<SourceFamily, string>> = {
+  papers: 'PubMed',
+  preprints: 'preprint servers',
+  trials: 'ClinicalTrials.gov',
+  web: 'the web',
+  patents: 'patents',
+  drug_labels: 'DailyMed drug labels',
+  compounds: 'ChEMBL and PubChem',
+};
+
+function listWords(items: string[]): string {
+  return items.length <= 1 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
+}
+
+/** The newest trusted date among these sources (YYYY, YYYY-MM or YYYY-MM-DD), leaving out registry records (their date is the registration). */
+function newestDate(sources: Source[]): string | undefined {
+  let newest: string | undefined;
+  for (const s of sources) {
+    if (s.card.kind === 'trial') continue;
+    const d = /^\d{4}(?:-\d{2}(?:-\d{2})?)?/.exec(reliableDate(s) ?? '')?.[0];
+    if (d && (!newest || d > newest)) newest = d;
+  }
+  return newest;
+}
+
+/** What was searched and how recent the evidence is, as data (contract item 20c). */
+export function buildAsOf(input: Pick<RenderInput, 'searches' | 'searchedAt' | 'dateRange' | 'sources'>): AsOf | undefined {
+  const searches = input.searches ?? [];
+  if (!searches.length || !input.searchedAt) return undefined;
+  const datasets = [...new Set(searches.flatMap((s) => FAMILY_SEARCH[s.family].includedSources ?? ['web']))];
+  const newestEvidence = newestDate(input.sources);
+  return {
+    searchedAt: input.searchedAt,
+    searches: searches.length,
+    failedSearches: searches.filter((s) => s.status === 'failed').length,
+    datasets,
+    ...(newestEvidence ? { newestEvidence } : {}),
+    ...(input.dateRange && (input.dateRange.from || input.dateRange.to) ? { dateRange: input.dateRange } : {}),
+  };
+}
+
+/**
+ * The "as of" line, from report.asOf: "Searched on 12 December 2026: 9 searches of PubMed, ClinicalTrials.gov and the
+ * web. The newest source found is from November 2026; the newest cited, October 2026."
+ */
+export function asOfLine(asOf: AsOf | undefined, searches: Pick<SearchRecord, 'family'>[], cited: Source[]): string | undefined {
+  if (!asOf) return undefined;
+  const families = [...new Set(searches.map((s) => s.family))].map((f) => FAMILY_WORDS[f]);
+  const range = asOf.dateRange
+    ? `, limited to work published ${asOf.dateRange.from ? `from ${dayMonthYear(asOf.dateRange.from)}` : ''}${asOf.dateRange.from && asOf.dateRange.to ? ' ' : ''}${asOf.dateRange.to ? `to ${dayMonthYear(asOf.dateRange.to)}` : ''}`
+    : '';
+  const parts = [
+    `Searched on ${dayMonthYear(asOf.searchedAt)}: ${asOf.searches} ${asOf.searches === 1 ? 'search' : 'searches'} of ${listWords(families)}${range}${asOf.failedSearches ? ` (${asOf.failedSearches} failed)` : ''}.`,
+  ];
+  if (asOf.newestEvidence) {
+    const h = monthYear(asOf.newestEvidence);
+    const newestCited = newestDate(cited);
+    const c = newestCited ? monthYear(newestCited) : undefined;
+    parts.push(c && c !== h ? `The newest source found is from ${h}; the newest cited, ${c}.` : `The newest source found is from ${h}.`);
+  }
+  return `*${parts.join(' ')}*`;
+}
+
+/** The passage of a registry record that holds its header (status, enrolment), else its first. */
+function headerPassage(s: Source) {
+  return s.passages.find((p) => /Registry ID:|Status:/.test(p.text)) ?? s.passages[0];
+}
+
+const STATUS_WORDS: Readonly<Record<string, string>> = {
+  COMPLETED: 'completed',
+  RECRUITING: 'recruiting',
+  NOT_YET_RECRUITING: 'not yet recruiting',
+  ACTIVE_NOT_RECRUITING: 'active, not recruiting',
+  ENROLLING_BY_INVITATION: 'enrolling by invitation',
+  TERMINATED: 'terminated',
+  WITHDRAWN: 'withdrawn',
+  SUSPENDED: 'suspended',
+  UNKNOWN: 'status unknown',
+};
+
+/** 'PHASE2, PHASE3' or 'PHASE2|PHASE3' → 'phase 2/3'; 'NA' → undefined. */
+function phaseWords(phase?: string): string | undefined {
+  const n = phase?.match(/\d/g);
+  return n?.length ? `phase ${[...new Set(n)].join('/')}` : phase && /EARLY/i.test(phase) ? 'early phase 1' : undefined;
+}
+
+/**
+ * The registry records held that have no results posted, one line each, built from the record's own fields and
+ * citing it: "DAPA-VO2 (NCT04197635): phase 4, completed, 74 enrolled; no results posted [P75](url)."
+ */
+function notFoundLines(held: Source[]): string[] {
+  const lines: string[] = [];
+  for (const s of held) {
+    const c = s.card;
+    // Valyu writes "N/A" for an absent date or acronym.
+    if (c.kind !== 'trial' || /^\d{4}/.test(c.resultsFirstPosted ?? '')) continue;
+    const p = headerPassage(s);
+    if (!p) continue;
+    const acronym = c.acronym?.trim();
+    const name = acronym && !/^N\/A$/i.test(acronym) ? acronym : cleanTitle(s.title);
+    const facts = [
+      phaseWords(c.phase),
+      c.overallStatus ? (STATUS_WORDS[c.overallStatus] ?? c.overallStatus.toLowerCase().replace(/_/g, ' ')) : undefined,
+      c.enrollmentCount !== undefined ? `${c.enrollmentCount.toLocaleString('en-GB')} ${c.enrollmentType === 'estimated' ? 'planned' : 'enrolled'}` : undefined,
+    ].filter(Boolean);
+    lines.push(`- ${linkText(name)} (${c.nctId}): ${[...facts, 'no results posted'].join(', ')} [${p.id}](${markdownUrl(s.url)}).`);
+  }
+  return lines;
 }
 
 /** Put the citation before the sentence's closing punctuation: "… 0.90) [P30](url)." */
@@ -63,10 +217,12 @@ function withCitation(text: string, citation: string): string {
 
 /**
  * Build the report's Markdown from the writer's sentences: headings, paragraphs, each `[P12]` as a link to its
- * source's URL (`[P52, P63]` as one link per passage), then a "## Sources" list of the sources cited, in the order
- * first cited. Citations to passages we do not hold are left out here; checkSentences reports them.
+ * source's URL (`[P52, P63]` as one link per passage); then the "as of" line; then "## Looked for, not found" (registry
+ * records held with no results posted); then a numbered "## Sources" list of the sources cited, in the order first
+ * cited. Citations to passages we do not hold are left out here; checkSentences reports them.
  */
-export function renderMarkdown({ sentences, headings, sources }: RenderInput): string {
+export function renderMarkdown(input: RenderInput): string {
+  const { sentences, headings, sources } = input;
   const sourceOf = new Map<string, Source>();
   for (const s of sources) for (const p of s.passages) sourceOf.set(p.id, s);
 
@@ -104,13 +260,23 @@ export function renderMarkdown({ sentences, headings, sources }: RenderInput): s
   }
   flush();
 
+  const asOf = asOfLine(buildAsOf(input), input.searches ?? [], citedSources);
+  if (asOf) blocks.push(asOf);
+
+  const notFound = notFoundLines(sources);
+  if (notFound.length) {
+    blocks.push('## Looked for, not found');
+    blocks.push('Registry records found for this question that have no results posted on ClinicalTrials.gov.');
+    blocks.push(notFound.join('\n'));
+  }
+
   if (citedSources.length) {
     blocks.push('## Sources');
     blocks.push(
       citedSources
-        .map((s) => {
+        .map((s, i) => {
           const details = [venue(s), year(s)].filter(Boolean).join(', ');
-          return `- ${s.id}. [${linkText(s.title.replace(/[.\s]+$/, ''))}](${markdownUrl(s.url)}). ${details}.`;
+          return `${i + 1}. [${linkText(cleanTitle(s.title).replace(/[.\s]+$/, ''))}](${markdownUrl(s.url)}). ${details}.`;
         })
         .join('\n'),
     );
@@ -121,12 +287,17 @@ export function renderMarkdown({ sentences, headings, sources }: RenderInput): s
 /** The checks and the rendered Markdown together, in the shape stored on the task. */
 export function buildReport(input: RenderInput): { report: Report; check: CheckResult } {
   const passages = input.sources.flatMap((s) => s.passages);
-  const check = checkSentences(input.sentences, passages, sourceYears(input.sources));
+  const check = checkSentences(input.sentences, passages, sourceYears(input.sources), {
+    ...(input.question ? { question: input.question } : {}),
+    titles: new Map(input.sources.map((s) => [s.id, s.title])),
+  });
   const report: Report = {
     markdown: renderMarkdown(input),
     citationCheck: check.citationCheck,
     numbersNotFound: check.numbersNotFound,
   };
   if (input.note) report.note = input.note;
+  const asOf = buildAsOf(input);
+  if (asOf) report.asOf = asOf;
   return { report, check };
 }

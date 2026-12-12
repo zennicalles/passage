@@ -61,7 +61,8 @@ export function buildClaims(): Claim[] {
   };
   for (const [set, what, limit] of [
     ['labels-batch1', 'our report sentences (3 tuning questions)', 'Readers are a larger model, not people; the sentences come from tuning questions, not the scored set.'],
-    ['dr-sample1', 'Valyu DeepResearch sentences (8 per held-out question), each with the excerpt Valyu returns for its cited sources', 'Not like for like: Valyu returns one short excerpt per source, while DeepResearch wrote from full pages, so this counts what a reader can check from the excerpt shown.'],
+    // DeepResearch judged against Valyu's short excerpts (runs/dr-sample1) is deliberately not here: unfair to them, so
+    // it is stated nowhere. Its sentences are judged against the full cited pages instead (runs/dr-fullpage-*).
   ] as const) {
     const a = json<Agreement>(`runs/${set}/agreement.json`);
     const v = json<Vs>(`runs/${set}/judge-vs-readers.json`);

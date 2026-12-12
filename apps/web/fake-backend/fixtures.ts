@@ -142,6 +142,13 @@ export const SOURCES: Source[] = [
   },
 ];
 
+// Contract item 20a: the tier is set by code from the card's kind and trialNctId; the fake applies the same rule.
+const TIER_OF_KIND = { trial: 'registry_record', paper: 'journal_paper', preprint: 'preprint', drug_label: 'drug_label',
+  patent: 'patent', other: 'compound_record', web: 'web' } as const;
+for (const source of SOURCES) {
+  source.tier = source.card.kind === 'paper' && source.trialNctId ? 'trial_linked_paper' : TIER_OF_KIND[source.card.kind];
+}
+
 const url = (id: string) => SOURCES.find((s) => s.passages.some((p) => p.id === id))!.url;
 
 export const REPORT_MARKDOWN = `## Summary
@@ -158,7 +165,7 @@ A preprint with 36 months of follow-up found the difference had narrowed and was
 
 | Source | Population | Outcome Y, drug X vs placebo |
 |---|---|---|
-| TRIAL-X | 1,200 adults | 8.1% vs 11.4% at 12 months |
+| TRIAL-X [P6](${url('P6')}) | 1,200 adults | 8.1% vs 11.4% at 12 months [P1](${url('P1')}) |
 
 ## Sources
 
@@ -168,6 +175,18 @@ ${SOURCES.filter((s) => s.id !== 'S8').map((s) => `${s.id}. [${s.title}](${s.url
 export const REPORT: NonNullable<TaskView['report']> = {
   markdown: REPORT_MARKDOWN,
   citationCheck: { cited: 10, resolved: 10 },
+  // Contract item 20b and c: what the system set out to find, and how recent the evidence is.
+  namedStudies: [
+    { name: 'TRIAL-X', origin: 'follow_up', namedIn: ['P2', 'P11'], status: 'found_cited', searchIds: ['search-2-01'], sourceIds: ['S3'] },
+    { name: 'DOSE-X', origin: 'plan', namedIn: [], status: 'found_cited', searchIds: ['search-1-01'], sourceIds: ['S9'] },
+    { name: 'LONG-X', origin: 'plan', title: 'Long-term outcomes of drug X in condition Z', namedIn: [], status: 'not_found', searchIds: ['search-1-04'], sourceIds: [] },
+    { name: 'EXTEND-Z', origin: 'follow_up', namedIn: ['P4'], status: 'not_searched', reason: 'over_cap', searchIds: [], sourceIds: [] },
+  ],
+  asOf: {
+    searchedAt: '2026-12-12T10:00:40Z', searches: 8, failedSearches: 0,
+    datasets: ['valyu/valyu-clinical-trials', 'valyu/valyu-pubmed', 'valyu/valyu-biorxiv', 'valyu/valyu-patents', 'valyu/valyu-drug-labels'],
+    newestEvidence: '2025-01-01',
+  },
   numbersNotFound: [
     { sentence: 'More patients stopped drug X because of adverse events (6.2% vs 3.8%).', sentenceIndex: 2,
       number: '3.8%', passageIds: ['P3'] },

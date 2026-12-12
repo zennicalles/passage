@@ -6,6 +6,7 @@ export type {
   CostLine,
   CreateTaskRequest,
   DateRange,
+  NamedStudy,
   Passage,
   SearchRecord,
   SearchStatus,
@@ -19,6 +20,7 @@ export type {
   TaskStatus,
   TaskSummary,
   TaskView,
+  TrialFlag,
 } from '@research-service/shared';
 
 // What our own server routes send the browser on an error: the backend's codes plus two of our own

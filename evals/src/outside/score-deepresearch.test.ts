@@ -34,3 +34,16 @@ describe('DeepResearch scoring', () => {
       .toEqual({ query: 'Q?', mode: 'fast', output_formats: ['markdown'], search: { start_date: '2024-01-01', end_date: '2024-12-31' } });
   });
 });
+
+describe('full-page windows', () => {
+  it('keeps a short page whole and cuts a long one to the chunks that hold the sentence', async () => {
+    const { windowFor } = await import('./full-page-pairs.ts');
+    expect(windowFor('short page', 'anything', 100)).toBe('short page');
+    const filler = (w: string) => Array.from({ length: 20 }, () => `${w} `.repeat(9)).join('\n'); // ~1,000-char chunks
+    const page = [filler('intro'), filler('methods'), 'tirzepatide reduced weight by 20.9% at week 72', filler('later')].join('\n');
+    const w = windowFor(page, 'Tirzepatide reduced body weight by 20.9%.', 2_000);
+    expect(w).toContain('20.9%');
+    expect(w.length).toBeLessThanOrEqual(2_010);
+    expect(page.length).toBeGreaterThan(2_000); // so the window really cuts
+  });
+});

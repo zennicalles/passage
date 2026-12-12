@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-12T00:35:33.486Z",
+ "checkedAt": "2026-12-12T02:36:39.240Z",
  "method": "see header of src/questions/check-ids.ts",
  "checks": [
   {
@@ -752,6 +752,30 @@
    "id": "US8697359",
    "ok": true,
    "title": "US8697359B1 - CRISPR-Cas systems and methods for altering expression of gene products \n        - Google Patents"
+  },
+  {
+   "question": "q41",
+   "study": "Penn patent US8278036 (RNA containing modified nucleosides)",
+   "kind": "patent",
+   "id": "US8278036",
+   "ok": true,
+   "title": "US8278036B2 - RNA containing modified nucleosides and methods of use thereof \n        - Google Patents"
+  },
+  {
+   "question": "q41",
+   "study": "Moderna patent US10898574 (delivery and formulation of engineered nucleic acids)",
+   "kind": "patent",
+   "id": "US10898574",
+   "ok": true,
+   "title": "US10898574B2 - Delivery and formulation of engineered nucleic acids \n        - Google Patents"
+  },
+  {
+   "question": "q41",
+   "study": "Moderna patent US10933127 (betacoronavirus mRNA vaccine)",
+   "kind": "patent",
+   "id": "US10933127",
+   "ok": true,
+   "title": "US10933127B2 - Betacoronavirus mRNA vaccine \n        - Google Patents"
   }
  ]
 }

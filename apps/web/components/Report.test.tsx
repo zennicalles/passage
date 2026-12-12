@@ -46,3 +46,11 @@ describe('Report renders model text safely', () => {
     expect(out).not.toContain('javascript:');
   });
 });
+
+describe('citations inside a Markdown table', () => {
+  it('render as citations in their cells, like any other', () => {
+    const out = html('| Study | Result |\n|---|---|\n| TRIAL-X [P6](https://x.org/a) | 8.1% vs 11.4% [P1](https://x.org/b) |');
+    expect(out).toMatch(/<td>TRIAL-X <a[^>]*class="citation"[^>]*data-passage="P6"/);
+    expect(out).toMatch(/<td>8\.1% vs 11\.4% <a[^>]*class="citation"[^>]*data-passage="P1"/);
+  });
+});

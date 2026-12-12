@@ -7,7 +7,7 @@
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { constants, setPriority, tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const isWindows = process.platform === 'win32';
@@ -104,6 +104,10 @@ try {
     const r = JSON.parse(readFileSync(report, 'utf8'));
     const skipped = r.numPendingTests + (r.numTodoTests ?? 0);
     parts.push(`tests ${r.numPassedTests} passed, ${r.numFailedTests} failed, ${skipped} skipped`);
+    const failedNames = r.testResults.flatMap((file) =>
+      file.assertionResults.filter((t) => t.status === 'failed').map((t) => `${relative(dir, file.name)} > ${t.fullName}`),
+    );
+    if (failedNames.length) process.stderr.write(`\n--- failed tests ---\n${failedNames.join('\n')}\n`);
     if (!tests.ok) fail('tests', tests.out);
   } else {
     fail('tests', tests.out);

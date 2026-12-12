@@ -1,6 +1,6 @@
 import { Passage, Source } from '@research-service/shared';
 import { describe, expect, it } from 'vitest';
-import { selectSources, statedTrial } from './select.ts';
+import { isNamedStudy, selectSources, statedTrial, tierOf } from './select.ts';
 import { searchesFor } from './test-support/fixtures.ts';
 
 const QUESTIONS = {
@@ -200,5 +200,37 @@ describe('the trial a source states', () => {
   it('links none when the text states two different trials, or for a trial record itself', () => {
     expect(statedTrial(rec('paper', 'Pooled NCT03036124 and NCT03619213.'))).toBeUndefined();
     expect(statedTrial(rec('trial', 'NCT03574597'))).toBeUndefined();
+  });
+});
+
+describe('item 20: tier and the named-study match', () => {
+  const src = (card: Record<string, unknown>, extra: Partial<Source> = {}) =>
+    ({ title: 'A title', card: card as Source['card'], ...extra }) as Pick<Source, 'title' | 'card' | 'trialNctId'>;
+
+  it('tier comes from the card and the stated trial only', () => {
+    expect(tierOf(src({ kind: 'trial', nctId: 'NCT03036124' }))).toBe('registry_record');
+    expect(tierOf(src({ kind: 'paper' }, { trialNctId: 'NCT03036124' }))).toBe('trial_linked_paper');
+    expect(tierOf(src({ kind: 'paper' }))).toBe('journal_paper');
+    expect(tierOf(src({ kind: 'preprint' }, { trialNctId: 'NCT03036124' }))).toBe('preprint');
+    expect(tierOf(src({ kind: 'web' }, { trialNctId: 'NCT03036124' }))).toBe('web');
+    expect(tierOf(src({ kind: 'drug_label' }))).toBe('drug_label');
+    expect(tierOf(src({ kind: 'patent' }))).toBe('patent');
+    expect(tierOf(src({ kind: 'other' }))).toBe('compound_record');
+  });
+
+  it('every selected source carries its tier', () => {
+    const out = selectSources(searchesFor(...Object.values(QUESTIONS)[0]!));
+    expect(out.sources.length).toBeGreaterThan(0);
+    for (const s of out.sources) expect(s.tier).toBe(tierOf(s));
+  });
+
+  it('a study is matched by its title, registry acronym, NCT id or expected title; never by passage text', () => {
+    const trial = { title: 'Dapagliflozin in HFpEF', card: { kind: 'trial', nctId: 'NCT03619213', acronym: 'DELIVER' } as Source['card'] };
+    expect(isNamedStudy(trial, 'DELIVER')).toBe(true);
+    expect(isNamedStudy(trial, 'nct03619213')).toBe(true);
+    const paper = { title: 'Dapagliflozin in Heart Failure with Mildly Reduced or Preserved Ejection Fraction', card: { kind: 'paper' } as Source['card'] };
+    expect(isNamedStudy(paper, 'DELIVER')).toBe(false);
+    expect(isNamedStudy(paper, 'DELIVER', 'Dapagliflozin in heart failure with mildly reduced or preserved ejection fraction')).toBe(true);
+    expect(isNamedStudy({ title: 'Results of the DELIVERANCE study', card: { kind: 'paper' } as Source['card'] }, 'DELIVER')).toBe(false);
   });
 });

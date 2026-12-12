@@ -8,7 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { TaskView } from '@/lib/contract';
 import { indexPassages } from '@/lib/evidence';
 import { describeRange } from '@/lib/date-range';
-import { citedSourceCount, evidenceRows } from '@/lib/evidence-table';
+import { citedSourceCount, evidenceRows, shortDate } from '@/lib/evidence-table';
 import { formatUsd } from '@/lib/labels';
 import { citedSentenceRange, markCited } from '@/lib/sentence';
 import { usePolledTask } from '@/lib/use-polled-task';
@@ -20,6 +20,7 @@ import { ProgressSteps } from './ProgressSteps';
 import { Report } from './Report';
 import { ReportSkeleton } from './ReportSkeleton';
 import { CostLines } from './CostLines';
+import { NamedStudies } from './NamedStudies';
 import { NotFoundList, ResearchTrail, SearchFunnel } from './ResearchTrail';
 import { StatusBadge } from './StatusBadge';
 
@@ -171,6 +172,7 @@ export function TaskLive({ initial }: { initial: TaskView }) {
           {task.status === 'completed' && minutes !== undefined && <span>{minutes} min</span>}
           {task.status === 'completed' && rows.length > 0 && <span>{cited} of {sourceCount} sources cited</span>}
           {describeRange(task.options.dateRange) && <span data-date-range>{describeRange(task.options.dateRange)}</span>}
+          {task.report?.asOf?.newestEvidence && <span data-newest-evidence>Newest evidence {shortDate(task.report.asOf.newestEvidence)}</span>}
           <span>{running ? 'Cost so far' : 'Cost'} <span className="font-mono text-ink">{formatUsd(task.costUsd)}</span> of a {formatUsd(task.limits.capUsd)} cap</span>
           {connection === 'retrying' && <span role="status" className="text-warn">Can’t reach the server, retrying…</span>}
           {connection === 'gone' && <span role="status" className="text-fail">This task no longer exists.</span>}
@@ -240,6 +242,7 @@ export function TaskLive({ initial }: { initial: TaskView }) {
         <section aria-labelledby="how-researched" className="space-y-3 border-t border-rule pt-5">
           <h2 id="how-researched" className="label">How this was researched</h2>
           <SearchFunnel task={task} citedSources={task.status === 'completed' ? cited : undefined} />
+          {task.status === 'completed' && <NamedStudies task={task} onPassage={openPassage} />}
           <details open={running} className="group">
             <summary className="cursor-pointer list-none text-sm text-accent">
               <span className="inline-block transition-transform group-open:rotate-90">›</span> Every search, by sub-question ({task.progress.searches.length})

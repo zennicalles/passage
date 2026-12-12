@@ -48,7 +48,9 @@ describe.skipIf(!emulator)('contention on one document', { timeout: 120_000 }, (
     takeTxStats('other');
     const r = await busy;
     process.stdout.write(`contention: another project's transaction took ${otherMs} ms while 8 fought for ${r.ms} ms\n`);
-    expect(otherMs).toBeLessThan(5_000);
+    // Relative, not a fixed number of seconds: on a loaded machine both get slower, but an isolated transaction
+    // still finishes well before eight that fight over one document.
+    expect(otherMs).toBeLessThan(r.ms);
   });
 
   it('a task\'s six-search fan-out stays fast while a second task fans out and the api creates and polls', async () => {
