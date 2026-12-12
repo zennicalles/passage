@@ -55,6 +55,8 @@ describe('evidence details on the page', () => {
     expect(out).toContain('1 sentence names a trial but cites neither its registry record nor a paper linked to it');
     expect(out).toContain('TRIAL-X changed practice.');
     expect(out).toContain('NCT09990001');
+    const named = text(<CodeChecks report={report} onPassage={() => {}} trialNames={new Map([['NCT09990001', 'TRIAL-X']])} />);
+    expect(named).toContain('— names TRIAL-X, NCT09990001 ; cites');
   });
 });
 

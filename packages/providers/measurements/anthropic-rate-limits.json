@@ -1,0 +1,27 @@
+{
+  "model": "claude-haiku-5-5",
+  "commit": "1784ff50c5f8",
+  "readAt": "2026-12-12T18:21:59.397Z",
+  "limitsPerMinute": {
+    "input-tokens-limit": 2000000,
+    "output-tokens-limit": 400000,
+    "requests-limit": 4000,
+    "tokens-limit": 2400000
+  },
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  }
+}

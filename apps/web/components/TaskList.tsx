@@ -17,7 +17,7 @@ export function TaskList({ tasks, empty }: { tasks: TaskSummary[]; empty: { titl
     <ul className="divide-y divide-rule">
       {tasks.map((t) => (
         <li key={t.id}>
-          <Link href={`/t/${t.id}`} className="group flex items-baseline gap-3 py-2.5">
+          <Link href={`/t/${t.id}`} prefetch={false} className="group flex items-baseline gap-3 py-2.5">
             <StatusBadge status={t.status} outcome={t.outcome} />
             <span className="flex-1 text-sm leading-snug group-hover:underline group-hover:decoration-rule-strong group-hover:underline-offset-2">{t.question}</span>
             <span className="font-mono text-xs text-muted">{formatUsd(t.costUsd)}</span>

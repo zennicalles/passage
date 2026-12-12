@@ -23,6 +23,7 @@ const SEED = 'heldout-final-2026-12-13';
 type Entry = { result: PipelineResult; question?: string; costUsd?: number; secs?: number };
 const readEntry = (f: string) => JSON.parse(readFileSync(f, 'utf8')) as Entry;
 const jsonl = <T>(f: string) => readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as T);
+const sumKeys = <T extends Record<string, number>>(rows: T[]): T => rows.reduce((a, r) => Object.fromEntries(Object.keys(r).map((k) => [k, (a[k] ?? 0) + r[k]!])) as T, {} as T);
 const ids = (dir: string) => readdirSync(dir).filter((f) => /^q\d+\.json$/.test(f)).map((f) => f.slice(0, -5)).sort();
 
 /** A source the report cites: one of its passages is cited by a sentence. */
@@ -37,6 +38,31 @@ export function usedStudies(expected: { study: string; ids: Parameters<typeof is
   const found = expected.filter((st) => isOne(result.sources, st)).map((st) => st.study);
   const cited = citedSources(result);
   return { found, cited: expected.filter((st) => found.includes(st.study) && isOne(cited, st)).map((st) => st.study) };
+}
+
+/**
+ * The report's named studies by label, and an independent check of each "found" label on an expected study: does one
+ * of the sources the label rests on carry that study's ID (identity.ts, IDs only)? A source with an ID that is not the
+ * study is another work; a source with no ID cannot be checked this way (a web page with no DOI in its address, say).
+ */
+export function namedCheck(expected: { study: string; ids: Parameters<typeof isStudy>[1] }[], result: PipelineResult) {
+  const norm = (s: string) => s.replace(/\([^)]*\)/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const labels = { found_cited: 0, found_not_cited: 0, not_found_related: 0, not_found: 0, not_searched: 0 };
+  const found = { expected: 0, ownById: 0, otherWorkById: 0, noIdOnly: 0, notExpected: 0 };
+  const byId = new Map(result.sources.map((src) => [src.id, src]));
+  const otherWork: string[] = [];
+  for (const n of result.report.namedStudies ?? []) {
+    labels[n.status === 'not_found' ? (n.relatedSourceIds?.length ? 'not_found_related' : 'not_found') : n.status]++;
+    if (n.status !== 'found_cited' && n.status !== 'found_not_cited') continue;
+    const st = expected.find((e) => norm(e.study) === norm(n.name));
+    if (!st) { found.notExpected++; continue; }
+    found.expected++;
+    const ids = n.sourceIds.flatMap((id) => { const src = byId.get(id); return src ? resultsOfSource(src).map(identityOf) : []; });
+    if (ids.some((i) => isStudy(i, st.ids))) found.ownById++;
+    else if (ids.some((i) => Object.keys(i).length > 0)) { found.otherWorkById++; otherWork.push(n.name); }
+    else found.noIdOnly++;
+  }
+  return { labels, found, otherWork };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
@@ -85,7 +111,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
       mkdirSync(join(layout, `${q}-A-r1-final`), { recursive: true });
       writeFileSync(join(layout, `${q}-A-r1-final`, 'result.json'), JSON.stringify(e.result));
       const used = usedStudies(all.find((x) => x.id === q)!.expected, e.result);
-      return { id: q, outcome: e.result.outcome, writerFallback: e.result.report.writerFallback ?? null, studiesFound: used.found.length, studiesCited: used.cited.length,
+      const named = namedCheck(all.find((x) => x.id === q)!.expected, e.result);
+      return { id: q, namedLabels: named.labels, namedFound: named.found, namedOtherWork: named.otherWork, outcome: e.result.outcome, writerFallback: e.result.report.writerFallback ?? null, studiesFound: used.found.length, studiesCited: used.cited.length,
         foundNotCited: used.found.filter((s) => !used.cited.includes(s)), costUsd: e.costUsd ?? null, secs: e.secs ?? null };
     });
     const costs = per.map((x) => x.costUsd).filter((x): x is number => x !== null), secs = per.map((x) => x.secs).filter((x): x is number => x !== null);
@@ -94,6 +121,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
       fallbackEffortLow: per.filter((x) => x.writerFallback === 'effort_low').length, fallbackFirstAnswer: per.filter((x) => x.writerFallback === 'first_answer').length,
       studies: { found: per.reduce((n, x) => n + x.studiesFound, 0), citedOfFound: per.reduce((n, x) => n + x.studiesCited, 0) },
       keyStudyCells: countDir(flat), numberFlags: countFlags(flat),
+      namedLabels: sumKeys(per.map((x) => x.namedLabels)), namedFoundCheck: sumKeys(per.map((x) => x.namedFound)),
       meanCostUsd: costs.length ? costs.reduce((a, b) => a + b, 0) / costs.length : null, meanSecs: secs.length ? secs.reduce((a, b) => a + b, 0) / secs.length : null,
       perQuestion: per,
     };

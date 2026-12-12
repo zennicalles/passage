@@ -22,7 +22,8 @@ export function ExampleRow({ tasks }: { tasks: TaskSummary[] }) {
       <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {shown.map(({ task, state }, i) => (
           <li key={task.id} data-example-state={state} className="rise-in" style={{ '--order': i } as React.CSSProperties}>
-            <Link href={`/t/${task.id}`} className="card flex h-full flex-col gap-2.5 p-4 transition-shadow duration-200 hover:shadow-[var(--shadow-lift)]">
+            {/* No prefetch: a task page renders per request, so each prefetch would be a server call nobody asked for. */}
+            <Link href={`/t/${task.id}`} prefetch={false} className="card flex h-full flex-col gap-2.5 p-4 transition-shadow duration-200 hover:shadow-[var(--shadow-lift)]">
               <span className="flex flex-wrap items-center gap-1.5 text-xs">
                 <span className={`inline-flex items-center rounded-full border border-rule-strong px-2.5 py-0.5 font-semibold ${TONE[state]}`}>{PROBLEM[state] && <span aria-hidden className="alert-dot" />}{EXAMPLE_STATE[state].label}</span>
                 {task.simulated && <span className="rounded-full border border-rule px-2.5 py-0.5 text-muted">{state === 'failed' ? 'Simulated fault' : 'Simulated'}</span>}

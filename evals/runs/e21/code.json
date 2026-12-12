@@ -1,0 +1,11 @@
+{
+ "commit": "c86f44d",
+ "script": "packages/research/experiments/runs/e21/replay.ts (free replay)",
+ "savedRuns": 20,
+ "pairs": 2095,
+ "decisionsChanged": 0,
+ "onMainAtE13539a": {
+  "decisionsChanged": 4,
+  "why": "E22's later cuts in the title comparison (footnote dagger, arXiv id), all four to a match"
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "source": "the writer's saved runs (packages/research/experiments/writer, runs w10 and w10q5, at a36a6627d7ad), recounted by evals/src/writer/w7-counts.ts",
+ "firstRun": {
+  "questions": [
+   "Q1",
+   "Q2",
+   "Q5",
+   "Q7",
+   "Q11"
+  ],
+  "old": {
+   "flags": 4,
+   "flagsNeither": 0,
+   "flagsFoundIn": 1,
+   "flagsName": 3,
+   "reAsked": 3,
+   "reports": 5
+  },
+  "new": {
+   "flags": 15,
+   "flagsNeither": 5,
+   "flagsFoundIn": 7,
+   "flagsName": 3,
+   "reAsked": 2,
+   "reports": 5
+  }
+ },
+ "q5": {
+  "old": [
+   {
+    "flags": 3,
+    "flagsNeither": 0,
+    "flagsFoundIn": 1,
+    "flagsName": 2,
+    "reAsked": 1,
+    "reports": 1
+   },
+   {
+    "flags": 4,
+    "flagsNeither": 1,
+    "flagsFoundIn": 3,
+    "flagsName": 0,
+    "reAsked": 0,
+    "reports": 1
+   },
+   {
+    "flags": 4,
+    "flagsNeither": 2,
+    "flagsFoundIn": 1,
+    "flagsName": 1,
+    "reAsked": 1,
+    "reports": 1
+   },
+   {
+    "flags": 2,
+    "flagsNeither": 0,
+    "flagsFoundIn": 1,
+    "flagsName": 1,
+    "reAsked": 0,
+    "reports": 1
+   }
+  ],
+  "new": [
+   {
+    "flags": 12,
+    "flagsNeither": 4,
+    "flagsFoundIn": 5,
+    "flagsName": 3,
+    "reAsked": 0,
+    "reports": 1
+   },
+   {
+    "flags": 0,
+    "flagsNeither": 0,
+    "flagsFoundIn": 0,
+    "flagsName": 0,
+    "reAsked": 0,
+    "reports": 1
+   },
+   {
+    "flags": 2,
+    "flagsNeither": 0,
+    "flagsFoundIn": 1,
+    "flagsName": 1,
+    "reAsked": 1,
+    "reports": 1
+   },
+   {
+    "flags": 3,
+    "flagsNeither": 0,
+    "flagsFoundIn": 1,
+    "flagsName": 2,
+    "reAsked": 0,
+    "reports": 1
+   }
+  ]
+ },
+ "ownReportCited": {
+  "old": 18,
+  "new": 18,
+  "of": 19,
+  "countedBy": "the writer (w10-check.ts, the new own-report definition in both arms; INDEX W10)"
+ }
+}

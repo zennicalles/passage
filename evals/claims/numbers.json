@@ -581,7 +581,7 @@
   },
   {
    "id": "heldout-shipped",
-   "statement": "With the shipped writer (the W8 trim order), the 13 held-out reports rewritten on the same evidence: 13 completed, 0 of them by a writer fallback; 18 of 18 expected studies cited; 32 key-studies rows; a review, editorial or news item gives the result in 5 rows (7 before W8): in 0 a passage of the study's own paper that reached the writer stated the finding, in 1 (3 before W8) the own paper's result passage was cut by the writer's input limit, in 3 (2 before W8) the own sources that reached the writer held no result, in 1 (2 before W8) the evidence held no report of the study's own; the number check flagged 29 numbers (16 before W8)",
+   "statement": "With the W8 writer at d1ae8f8, before the own-report rule (not the version that ships), the 13 held-out reports rewritten on the same evidence: 13 completed, 0 of them by a writer fallback; 18 of 18 expected studies cited; 32 key-studies rows; a review, editorial or news item gives the result in 5 rows (7 before W8): in 0 a passage of the study's own paper that reached the writer stated the finding, in 1 (3 before W8) the own paper's result passage was cut by the writer's input limit, in 3 (2 before W8) the own sources that reached the writer held no result, in 1 (2 before W8) the evidence held no report of the study's own; the number check flagged 29 numbers (16 before W8)",
    "value": "secondary rows 5 of 32; cut 1 (before W8 3); expected cited 18/18",
    "run": "evals/runs/heldout-shipped (code.json, key-rows-check.json) against evals/runs/heldout-after-fix",
    "countedOn": "the 13 held-out questions' saved evidence, the writer of main d1ae8f8 with no new search; rows by the code rule, then every rule-secondary row by hand against the writer's rebuilt prompt; no reader round",
@@ -599,6 +599,31 @@
     "3",
     "7",
     "2"
+   ]
+  },
+  {
+   "id": "heldout-w10",
+   "statement": "With the writer that ships (main e13539a: a named study counts as found only by its own report, and W10's input order), the 13 held-out reports rewritten on the same evidence: 13 completed, 0 of them by a writer fallback; 18 of 18 expected studies cited; 35 key-studies rows; a review, editorial or news item gives the result in 6 rows (5 with the W8 writer): in 0 a passage of the study's own that reached the writer stated the finding, in 1 the own paper's result passage was cut by the writer's input limit, in 4 the own sources that reached the writer held no result, in 1 the evidence held no report of the study's own; named studies: 27 found and cited, 4 found and not cited, 5 with the main report not found but related sources held, 6 not found; of the 16 \"found\" labels on expected studies, 16 rest on a source carrying that study's ID and 0 only on another work (1 of 17 with the W8 writer); the number check flagged 21 numbers (29 with the W8 writer)",
+   "value": "secondary rows 6 of 35; found labels resting only on another work 0 of 16 (W8 writer 1 of 17); expected cited 18/18",
+   "run": "evals/runs/heldout-w10 (code.json, key-rows-check.json) against evals/runs/heldout-shipped",
+   "countedOn": "the 13 held-out questions' saved evidence, rewritten from a clean worktree at e13539a32219 with no new search; rows by the code rule, then every rule-secondary row by hand against the writer's prompt rebuilt at the same commit; found labels checked by IDs only (src/retrieval/identity.ts); no reader round",
+   "countedBy": "code, hand-checked",
+   "limit": "The held-out set suggested these changes, so this is a check after fixes, not a held-out result. One own paper that is held is labelled not found: CLEAR SYNERGY's journal page, whose title does not carry the trial's name; its result passage is cut, as with the W8 writer. The ID check covers the expected studies only (16 of 31 found labels). A found label's own sources can also include papers its registry record links to and sibling registrations (LOVIT's ARDS and COVID-19 records). The number-flag counts are counts, not a comparison (writer-flag-variance). Hand read by one reader.",
+   "figures": [
+    "13",
+    "0",
+    "18",
+    "35",
+    "6",
+    "5",
+    "1",
+    "4",
+    "27",
+    "16",
+    "17",
+    "21",
+    "29",
+    "31"
    ]
   },
   {
@@ -632,7 +657,8 @@
     "$0.205",
     "6",
     "10",
-    "1"
+    "1",
+    "1.6"
    ]
   },
   {
@@ -739,6 +765,59 @@
     "0",
     "6",
     "3"
+   ]
+  },
+  {
+   "id": "retrieval-e21",
+   "statement": "Reading titles through markup and never taking a notice for the paper changed 0 of 2,095 title decisions on the 20 saved tuning runs",
+   "value": "0 of 2095 decisions changed",
+   "run": "evals/runs/e21 (code.json; the research package's E21 replay, rerun at c86f44d)",
+   "countedOn": "every (result title, named-study title) pair in the 20 saved tuning runs",
+   "countedBy": "code",
+   "limit": "The tuning runs hold 3 titles with markup, none of them a named study's, so this shows only that nothing else moves; the markup cases are shown by tests on Valyu's own titles. Later title cuts (a footnote dagger, an arXiv id) change 4 decisions on the same runs, all to a match.",
+   "figures": [
+    "0",
+    "2,095",
+    "20"
+   ]
+  },
+  {
+   "id": "retrieval-e22",
+   "statement": "Counting a source as a named study's own only when it is that study's report changed 7 of 64 named-study labels on the saved tuning runs and examples (5 found to not found, each with related sources held; 2 not found to found); of 114 own-source matches, 35 became related, 3 were gained and none was lost outright",
+   "value": "7 of 64 labels changed; own matches 114→82",
+   "run": "evals/runs/e22 (code.json; the research package's E22 replay, rerun at e13539a)",
+   "countedOn": "26 saved runs: tuning runs, the preprint and table experiments' runs, and the published examples",
+   "countedBy": "code",
+   "limit": "The totals depend on which saved runs and examples exist when the replay runs: earlier runs of it counted 104 own matches. A registry record of another study whose title names this one is still accepted as its own, and a study given by a bare name cannot be matched to a web copy of its paper.",
+   "figures": [
+    "7",
+    "64",
+    "5",
+    "2",
+    "114",
+    "35",
+    "3",
+    "82",
+    "104"
+   ]
+  },
+  {
+   "id": "writer-w10",
+   "statement": "Giving the writer only a named study's own report as its source (others held as related) kept the studies whose own report a report cites at 18 of 19 (18 before); in the first run, numbers found in no cited passage and not a trial's name went from 0 to 5, re-asked reports from 3 to 2 of 5; over four runs an arm on the question where they rose, those flags averaged 0.75 before and 1.0 after",
+   "value": "own cited 18→18 of 19; neither-kind flags 0→5, then means 0.75 and 1.0",
+   "run": "evals/runs/w10 (code.json; the writer's runs w10 and w10q5 at a36a6627d7ad, flags and re-asks recounted by src/writer/w7-counts.ts)",
+   "countedOn": "the five tuning questions whose writer input the rule changes (Q1, Q2, Q5, Q7, Q11), one run, then Q5 four times an arm; own reports cited is the writer's count under the new definition of own report, the flags and re-asks evals' recount",
+   "countedBy": "code",
+   "limit": "Tuning questions. The first run failed its number-flag clause (0 to 5, one more allowed); a repeat on the one question where they rose, under a rule fixed before it, settled it. Four of the five flags were figures the writer worked out, not copied.",
+   "figures": [
+    "18",
+    "19",
+    "0",
+    "5",
+    "3",
+    "2",
+    "0.75",
+    "1.0"
    ]
   },
   {
