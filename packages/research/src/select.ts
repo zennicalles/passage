@@ -32,7 +32,7 @@ export interface SelectOptions {
   /** E14: searches made for a named study, by search id. A result of such a search that names the study is kept
    *  even if it names none of the entities (a registry record says "alirocumab", not "PCSK9"), provided some other
    *  kept result names an entity, so an invented drug still ends with nothing. */
-  studyOf?: Record<string, string>;
+  studyOf?: Record<string, { name: string; title?: string }>;
   maxPassagesPerSource?: number;
 }
 
@@ -50,6 +50,16 @@ export interface SelectOutput {
 
 const num = (id: string) => Number(id.slice(1));
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+const titleWords = (t: string) => new Set(t.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 3));
+
+/** E15: a result's title is the expected one when it holds at least 70% of the expected title's longer words. */
+export function sameTitle(actual: string, expected: string): boolean {
+  const want = titleWords(expected);
+  if (want.size < 3) return false;
+  const have = titleWords(actual);
+  return [...want].filter((w) => have.has(w)).length >= 0.7 * want.size;
+}
 
 function mentions(text: string, term: string): boolean {
   return new RegExp(`(?<![\\p{L}\\p{N}])${escape(term.trim())}(?![\\p{L}\\p{N}])`, 'iu').test(text);
@@ -128,7 +138,7 @@ export function selectSources(searches: SearchResults[], options: SelectOptions 
         const hits = entities.filter((e) => [e.name, ...(e.synonyms ?? [])].some((t) => t.trim() && mentions(haystack, t)));
         if (!hits.length) {
           const study = options.studyOf?.[s.searchId];
-          if (study && mentions(haystack, study)) {
+          if (study && (mentions(haystack, study.name) || (study.title !== undefined && sameTitle(rec.title, study.title)))) {
             const it = { searchId: s.searchId, rec, seq: items.length };
             items.push(it);
             named.push(it);

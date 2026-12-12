@@ -7,6 +7,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { TaskView } from '@/lib/contract';
 import { indexPassages } from '@/lib/evidence';
+import { describeRange } from '@/lib/date-range';
 import { citedSourceCount, evidenceRows } from '@/lib/evidence-table';
 import { formatUsd } from '@/lib/labels';
 import { citedSentenceRange, markCited } from '@/lib/sentence';
@@ -169,6 +170,7 @@ export function TaskLive({ initial }: { initial: TaskView }) {
           <StatusBadge status={task.status} outcome={task.outcome} />
           {task.status === 'completed' && minutes !== undefined && <span>{minutes} min</span>}
           {task.status === 'completed' && rows.length > 0 && <span>{cited} of {sourceCount} sources cited</span>}
+          {describeRange(task.options.dateRange) && <span data-date-range>{describeRange(task.options.dateRange)}</span>}
           <span>{running ? 'Cost so far' : 'Cost'} <span className="font-mono text-ink">{formatUsd(task.costUsd)}</span> of a {formatUsd(task.limits.capUsd)} cap</span>
           {connection === 'retrying' && <span role="status" className="text-warn">Can’t reach the server, retrying…</span>}
           {connection === 'gone' && <span role="status" className="text-fail">This task no longer exists.</span>}

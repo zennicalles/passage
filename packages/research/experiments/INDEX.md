@@ -36,6 +36,7 @@ trial account). Run 0 below used Gemini (`gemini-3.8-flash`), which is no longer
 | gap check | `3584440018f1` | run 1 |
 | writer | `e7bf480b9140` | fc42e1a: numbers in plain form, blogs shown last. Not yet measured; first used in E10 and E11 |
 | planner naming studies | `85191645b0ff` | E12 arm |
+| planner naming studies with paper titles | `a6ac7aa2d664` | E15 arm |
 | loop (E10 arms B and C) | `be58e9c97471` | E10 arms |
 
 ## Planned (rules fixed before running; list and order decided 12 Dec)
@@ -197,6 +198,19 @@ planner knew DAPA-HF, EMPEROR and DELIVER but spent them on one crowded web quer
 - Rule written first: keep if key records held rise on both repeats with at most 1 useless name per question on
   average and the cost inside the cap. It is also offered as a tool to the E10 loops if kept.
 
+**E15. A named paper is searched by its expected title.** (from E12's misses, 12 Dec: 14 of 18 missed key records
+are held by Valyu but never came back; an exact-title search found Druker 2001 at PubMed rank 1, whose abstract says
+STI571 where our author-year query said imatinib.)
+- Arm: the planner also gives each named study's expected paper title when it knows it. The PubMed search for that
+  study uses the title; the registry search keeps the name. Same number of searches, so the same cost per task. A
+  result of the title search is also kept past the entity filter when its title matches the expected one (E14's
+  rule, with the title in place of the name).
+- Against: E12 + E14 (18 and 18 of 25 on the replay).
+- Measures: key records held; how often a title search returns the paper it names (rank 1 to 5); titles that
+  match no real paper.
+- Rule written first: keep if key records held rise on both repeats and nothing held on both E12 + E14 repeats
+  is lost on both. Cost about $0.8 Valyu and $0.03 model (retrieval only, 11 questions x 2).
+
 **E13. Is newer evidence preferred, and primary over commentary?** Also a retrieval check from a reviewer's reading
 of Q7 (12 Dec): no outcome trial after 2018 reached Q7's sources. A reviewer recalls, unchecked, a newer evolocumab
 outcome trial in people without a prior heart attack or stroke. It is never put in a prompt; the check is whether a
@@ -278,6 +292,17 @@ Runs in `runs/e10/`. Scored with the evals' one scorer (17 blind key records) pl
   (12) in 4 of 22 runs, B in none. So the turn cap is not binding; the search cap binds C sometimes.
 - Cost: Valyu $2.45 for the six invocations (cache misses), model $0.91 (A $0.26, B $0.33, C $0.32). Per task, A
   averages $0.012 model and about $0.045 Valyu: about 14% of the cap.
+- **What was not equal.** A carries the planner, E3's code families and E12's named-study step, all tuned on these
+  same 11 questions; the loops had no planner and no entity step, and their prompts were not tuned. The honest
+  sentence is: a fixed pipeline with our tuned planner beat an untuned loop on our tuning questions. The claim is
+  tested on the evals' 13 held-out questions, not here.
+- **Not yet settled (decided 12 Dec).** B r1 Q2 was lost to a harness fault (the writer's cut-off), not to retrieval,
+  and B beat A on repeat 2 (18 against 17). Before this table is quoted: rerun B's Q2 for repeat 1 once a cut-off
+  answer is re-asked, run a third repeat of A and B, and report the range per arm, not only the total. Budget: up
+  to $2 more Valyu.
+- **Next arm to try (not run):** a hybrid. The planner and its entity list first (so an invented drug still stops
+  and results naming another drug are filtered), then a loop that searches from the plan and decides when to stop.
+  It tests whether the loop's flexibility helps once it has what A's planner gives.
 
 ### E12, with E3: the planner names the studies it expects (12 Dec, 01:52). Verdict: KEEP (with E3's code families)
 

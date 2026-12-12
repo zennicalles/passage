@@ -25,6 +25,7 @@ import {
   GAP_SYSTEM,
   PLANNER_SYSTEM,
   PLANNER_SYSTEM_STUDIES,
+  PLANNER_SYSTEM_STUDY_TITLES,
   WRITER_SYSTEM,
   gapPrompt,
   plannerPrompt,
@@ -72,8 +73,8 @@ export interface PlannedSearch {
   subQuestionId: string;
   family: SourceFamily;
   query: string;
-  /** E12: the study this search is for, when the planner named it. */
-  study?: string;
+  /** E12: the study this search is for, when the planner named it, and (E15) its expected paper title. */
+  study?: { name: string; title?: string };
 }
 
 export interface Plan {
@@ -83,7 +84,7 @@ export interface Plan {
   /** True when the model's plan was unusable and code built a plain one from the question. */
   fallback: boolean;
   /** E12: the studies the planner expects, each searched by name. */
-  studies?: { name: string; query: string }[];
+  studies?: { name: string; query: string; title?: string }[];
 }
 
 /** Experiment arms inside the fixed pipeline. Unset, research() runs as the product does. */
@@ -92,20 +93,26 @@ export interface ResearchOptions {
   families?: 'model' | 'code';
   /** E12: the planner names up to 5 expected studies; code sends each name to the registry and to PubMed. */
   namedStudies?: boolean;
+  /** E15: with namedStudies, the planner also gives each study's expected paper title, and PubMed is searched by it. */
+  studyTitles?: boolean;
 }
 
 export const MAX_NAMED_STUDIES = 5;
 
 /** E12: the planner's expected studies, cleaned: a usable name, a query that holds it, no repeats. */
-export function readStudies(text: string): { name: string; query: string }[] {
+export function readStudies(text: string): { name: string; query: string; title?: string }[] {
   // Read on their own: names are still useful when the rest of the plan was not.
-  const parsed = z.object({ expectedStudies: z.array(z.object({ name: z.string(), query: z.string() })) }).safeParse(parseJson(text));
-  const out: { name: string; query: string }[] = [];
+  const parsed = z
+    .object({ expectedStudies: z.array(z.object({ name: z.string(), query: z.string(), title: z.string().optional() })) })
+    .safeParse(parseJson(text));
+  const out: { name: string; query: string; title?: string }[] = [];
   for (const st of parsed.success ? parsed.data.expectedStudies : []) {
     const name = clip(st.name, 80);
     if (normalise(name).length < 3 || out.some((o) => normalise(o.name) === normalise(name))) continue;
     const query = clip(st.query, MAX_QUERY_CHARS);
-    out.push({ name, query: mentionedIn(query, name) ? query : `${name} trial` });
+    // E15: a title is used only if it is long enough to be a title rather than a keyword or two.
+    const title = clip(st.title?.trim() ?? '', MAX_QUERY_CHARS);
+    out.push({ name, query: mentionedIn(query, name) ? query : `${name} trial`, ...(title.split(/\s+/).length >= 4 ? { title } : {}) });
     if (out.length >= MAX_NAMED_STUDIES) break;
   }
   return out;
@@ -459,12 +466,22 @@ export function writerInput(
 /** What the re-ask tells the writer was wrong. */
 function problemsOf(parsedOk: boolean, check?: CheckResult): string[] {
   if (!parsedOk) return ['The answer was not valid JSON in the required shape.'];
-  return (check?.issues ?? []).map((i) =>
-    i.kind === 'no_citation'
-      ? `Sentence ${i.sentenceIndex} cites no passage.`
-      : `Sentence ${i.sentenceIndex} cites ${i.passageId}, which is not one of the passages given.`,
-  );
+  return [
+    ...(check?.issues ?? []).map((i) =>
+      i.kind === 'no_citation'
+        ? `Sentence ${i.sentenceIndex} cites no passage.`
+        : `Sentence ${i.sentenceIndex} cites ${i.passageId}, which is not one of the passages given.`,
+    ),
+    ...(check?.oneSourceConflicts ?? []).map(
+      (c) =>
+        `Sentence ${c.sentenceIndex} sets one study against another but cites only source ${c.sourceId}. Cite both sides, or describe what that one source reports without calling it a disagreement.`,
+    ),
+  ];
 }
+
+/** The re-ask after a first answer cut off at the length limit. */
+export const CUT_OFF_PROBLEM =
+  'The answer was cut off at the length limit and could not be read. Write a shorter report: fewer and shorter sentences, each fact once.';
 
 // ---------- the pipeline ----------
 
@@ -488,10 +505,10 @@ export async function research(ctx: PipelineContext, opts: ResearchOptions = {})
 
   await ctx.progress.stage('planning', 'Planning the searches');
   const planRequest: ModelRequest = {
-    system: opts.namedStudies ? PLANNER_SYSTEM_STUDIES : PLANNER_SYSTEM,
+    system: opts.namedStudies ? (opts.studyTitles ? PLANNER_SYSTEM_STUDY_TITLES : PLANNER_SYSTEM_STUDIES) : PLANNER_SYSTEM,
     prompt: plannerPrompt(clip(ctx.question, 2000), allowed),
     maxOutputTokens: PIPELINE_LIMITS.plannerMaxOutputTokens,
-    responseSchema: plannerSchema(allowed, opts.namedStudies),
+    responseSchema: plannerSchema(allowed, opts.namedStudies, opts.namedStudies && opts.studyTitles),
   };
   const planned = await ctx.runStep({
     key: 'plan-1-00',
@@ -507,7 +524,9 @@ export async function research(ctx: PipelineContext, opts: ResearchOptions = {})
     plan = { ...plan, studies };
     for (const st of studies) {
       for (const family of ['trials', 'papers'] as const) {
-        if (allowed.includes(family)) plan.searches.push({ subQuestionId: '', family, query: st.query, study: st.name });
+        if (!allowed.includes(family)) continue;
+        const byTitle = opts.studyTitles && family === 'papers' && st.title;
+        plan.searches.push({ subQuestionId: '', family, query: byTitle ? st.title! : st.query, study: { name: st.name, ...(byTitle ? { title: st.title } : {}) } });
       }
     }
   }
@@ -678,20 +697,30 @@ export async function runPipeline(ctx: PipelineContext, arms: PipelineArms = {})
       responseSchema: writerSchema(input.passageIds),
     };
     const step = key('write', 1, attempt);
-    const res = await must(
-      ctx.runStep({
+    const outcome = await ctx
+      .runStep({
         key: step,
         kind: 'model',
         worstCaseUsd: writer.worstCaseUsd(request),
         fromWriterReserve: true,
         run: (signal) => generate(ctx, request, signal, writer),
-      }),
-      step,
-    );
+      })
+      .catch((e: unknown) => {
+        // A first answer cut off at the length limit is asked again, shorter; the second may not be.
+        if (attempt === 0 && e instanceof ProviderFailure && e.kind === 'truncated') return 'cut_off' as const;
+        throw e;
+      });
+    if (outcome === 'cut_off') {
+      problems = [CUT_OFF_PROBLEM];
+      continue;
+    }
+    const res = await must(Promise.resolve(outcome), step);
     const parsed = WriterOutput.safeParse(parseJson(res.text));
     const check = parsed.success ? checkSentences(parsed.data.sentences, sources.flatMap((s) => s.passages), sourceYears(sources)) : undefined;
-    if (parsed.success && check?.ok) {
-      written = parsed.data;
+    if (parsed.success && check?.ok && (attempt === 1 || !check.oneSourceConflicts.length)) {
+      // On the last answer a one-source "disagreement" is dropped rather than failing the report.
+      const drop = new Set(check.oneSourceConflicts.map((c) => c.sentenceIndex));
+      written = { ...parsed.data, sentences: parsed.data.sentences.filter((_, i) => !drop.has(i)) };
       break;
     }
     problems = problemsOf(parsed.success, check);

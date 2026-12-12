@@ -13,7 +13,7 @@ const env = {
   BACKEND_API_KEY: randomBytes(16).toString('hex'),
   BACKEND_URL: `http://127.0.0.1:${port}`,
   FAKE_PORT: port,
-  EXAMPLE_TASK_IDS: 'sample-pcsk9',
+  EXAMPLE_TASK_IDS: 'sample-pcsk9,sample-partial,sample-nothing,sample-failed',
   DESIGN_PREVIEW: '1',
   // The gate fails closed, so a local run opens it on purpose. Set SITE_GATE and SITE_ACCESS_CODE to try it.
   SITE_GATE: process.env.SITE_GATE ?? 'off',

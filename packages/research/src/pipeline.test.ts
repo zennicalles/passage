@@ -1,8 +1,8 @@
 import { createScriptedModel, type ScriptedReply } from '@research-service/providers/testing';
 import { PipelineStop, ProviderFailure, Report, Source, type ModelRequest, type SourceFamily } from '@research-service/shared';
 import { describe, expect, it } from 'vitest';
-import { GAP_SYSTEM, PLANNER_SYSTEM, PLANNER_SYSTEM_STUDIES, WRITER_SYSTEM } from './prompts.ts';
-import { acceptNames, fixFamilies, isBlog, readPlan, readStudies, searchStatus, type Plan } from './pipeline.ts';
+import { GAP_SYSTEM, PLANNER_SYSTEM, PLANNER_SYSTEM_STUDIES, PLANNER_SYSTEM_STUDY_TITLES, WRITER_SYSTEM } from './prompts.ts';
+import { CUT_OFF_PROBLEM, acceptNames, fixFamilies, isBlog, readPlan, readStudies, searchStatus, type Plan } from './pipeline.ts';
 import { runPipelineInMemory, runRetrieval } from './retrieval.ts';
 import { fakeValyu } from './test-support/fake-valyu.ts';
 import { fixtureIndex } from './test-support/fixtures.ts';
@@ -98,6 +98,44 @@ describe('runPipelineInMemory on the saved Q2 searches', () => {
     await expect(
       runPipelineInMemory(QUESTION, {}, { arm: 'off', valyu: fakeValyu(), model: model({ brokenWrites: 2 }), writerReserveUsd: 0.1 }),
     ).rejects.toMatchObject({ name: 'PipelineStop', reason: 'invalid_output', step: 'check-1-00' });
+  });
+
+  it('a first answer cut off at the length limit is asked again, shorter, and the report completes', async () => {
+    let writes = 0;
+    const m = createScriptedModel((request) => {
+      if (request.system === PLANNER_SYSTEM) return { json: q2Plan() };
+      if (request.system === WRITER_SYSTEM && writes++ === 0) return { failure: new ProviderFailure('model', 'truncated', false, 1, 200, 'max_tokens', 0.002) };
+      if (request.system === WRITER_SYSTEM) {
+        expect(JSON.parse(request.prompt).previousAttemptProblems).toEqual([CUT_OFF_PROBLEM]);
+        return writerReply(request);
+      }
+      throw new Error('unknown step');
+    });
+    const { result } = await runPipelineInMemory(QUESTION, {}, { arm: 'off', valyu: fakeValyu(), model: m, writerReserveUsd: 0.1, clock: noWait });
+    expect(result.outcome).toBe('complete');
+    expect(writes).toBe(2);
+  });
+
+  it('a one-source "disagreement" is sent back once, and dropped if the second answer keeps it', async () => {
+    const conflicting = (request: ModelRequest): ScriptedReply => {
+      const reply = writerReply(request) as { json: { sentences: { text: string; passageIds: string[] }[] } };
+      reply.json.sentences[0]!.text = 'One trial found a benefit, whereas another found none, so the results conflict.';
+      return reply as ScriptedReply;
+    };
+    const problems: string[][] = [];
+    const m = createScriptedModel((request) => {
+      if (request.system === PLANNER_SYSTEM) return { json: q2Plan() };
+      if (request.system === WRITER_SYSTEM) {
+        problems.push(JSON.parse(request.prompt).previousAttemptProblems ?? []);
+        return conflicting(request);
+      }
+      throw new Error('unknown step');
+    });
+    const { result } = await runPipelineInMemory(QUESTION, {}, { arm: 'off', valyu: fakeValyu(), model: m, writerReserveUsd: 0.1, clock: noWait });
+    expect(problems[1]![0]).toMatch(/^Sentence 0 sets one study against another but cites only source S\d+/);
+    expect(result.outcome).toBe('complete');
+    expect(result.sentences.some((s) => /conflict/.test(s.text))).toBe(false);
+    expect(result.sentences.length).toBe(3);
   });
 
   it('runs short of paid steps: optional searches are skipped and the report is marked partial', async () => {
@@ -390,6 +428,31 @@ describe('E12: the planner names the studies it expects', () => {
     const run = await runRetrieval(QUESTION, {}, { arm: 'off', valyu, model: m, clock: noWait, research: { namedStudies: true } });
     expect(run.plan.studies).toEqual([{ name: 'DELIVER', query: 'DELIVER dapagliflozin heart failure' }]);
     expect(run.searches.slice(-2).map((s) => `${s.family}:${s.query}`)).toEqual(['trials:DELIVER dapagliflozin heart failure', 'papers:DELIVER dapagliflozin heart failure']);
-    expect(run.plan.searches.slice(-2).map((s) => s.study)).toEqual(['DELIVER', 'DELIVER']);
+    expect(run.plan.searches.slice(-2).map((s) => s.study)).toEqual([{ name: 'DELIVER' }, { name: 'DELIVER' }]);
+  });
+
+  it('E15: with titles, PubMed is searched by the expected title and the registry by the name; a short title is ignored', async () => {
+    const valyu = fakeValyu();
+    const title = 'Dapagliflozin in heart failure with mildly reduced or preserved ejection fraction';
+    const m = createScriptedModel((request) => {
+      if (request.system === PLANNER_SYSTEM_STUDY_TITLES)
+        return {
+          json: q2Plan({
+            expectedStudies: [
+              { name: 'DELIVER', query: 'DELIVER dapagliflozin heart failure', title },
+              { name: 'DAPA-HF', query: 'DAPA-HF dapagliflozin', title: 'DAPA-HF trial' },
+            ],
+          }),
+        };
+      throw new Error('unknown step');
+    });
+    const run = await runRetrieval(QUESTION, {}, { arm: 'off', valyu, model: m, clock: noWait, research: { namedStudies: true, studyTitles: true } });
+    expect(run.searches.slice(-4).map((s) => `${s.family}:${s.query}`)).toEqual([
+      'trials:DELIVER dapagliflozin heart failure',
+      `papers:${title}`,
+      'trials:DAPA-HF dapagliflozin',
+      'papers:DAPA-HF dapagliflozin',
+    ]);
+    expect(run.plan.searches.slice(-4).map((s) => s.study)).toEqual([{ name: 'DELIVER' }, { name: 'DELIVER', title }, { name: 'DAPA-HF' }, { name: 'DAPA-HF' }]);
   });
 });

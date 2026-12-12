@@ -10,7 +10,7 @@ import type { CostLine } from '@research-service/shared';
  * (Valyu's transaction, Anthropic's message and request id) and argued with.
  */
 export interface ProviderReceipt {
-  provider: 'valyu' | 'anthropic' | 'gemini' | 'scripted';
+  provider: 'valyu' | 'anthropic' | 'scripted';
   /** The provider's id for the call: Valyu's tx_id, Anthropic's message id. */
   id?: string;
   /** Anthropic's request-id header, which its support asks for. Also kept on a failed call. */

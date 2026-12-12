@@ -4,7 +4,6 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { ProviderFailure, type CostLine, type ModelClient, type ModelRequest, type ModelResponse } from '@research-service/shared';
 import { recordCostLines, recordReceipt } from './metering.ts';
-import { modelTimeoutMs } from './gemini-client.ts';
 import { realClock, type Clock } from './pacer.ts';
 import type { ModelPrice } from './prices.ts';
 
@@ -26,9 +25,18 @@ export const HAIKU_PRICE_USD = {
  * Characters per input token we assume before sending, so that characters / this is an upper bound on tokens.
  * Measured on 12 Dec 2026 with Anthropic's free token-counting endpoint over research's saved Valyu responses:
  * 1.91 (ChEMBL/PubChem/web) to 2.98 (EPO patents), PubMed abstracts 2.49, trials 2.54, English prompts 2.74.
- * 1.8 sits below the lowest. Gemini's figure of 3 would have under-reserved by up to a third here.
+ * 1.8 sits below the lowest. The common rule of thumb of 3 characters a token would have under-reserved by up to a
+ * third here.
  */
 export const HAIKU_CHARS_PER_TOKEN = 1.8;
+
+/**
+ * Per attempt: 30 s for the prompt and thinking plus 10 ms per output token allowed, at least 60 s.
+ * An 8,000-token plan gets 110 s; the 16,000-token writer 190 s.
+ */
+export function modelTimeoutMs(maxOutputTokens: number): number {
+  return Math.max(60_000, 30_000 + maxOutputTokens * 10);
+}
 
 const priceFor = (inputTokens: number) => (inputTokens > HAIKU_PRICE_USD.thresholdTokens ? HAIKU_PRICE_USD.over100k : HAIKU_PRICE_USD.upTo100k);
 

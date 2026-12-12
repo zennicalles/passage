@@ -2,7 +2,7 @@
 // the rendered report, every model call (prompt, answer, tokens incl. thinking, cost), every Valyu call, the ledger.
 //
 //   node --conditions=source scripts/real-run.ts <out folder> Q1 Q2 Q7 [--arm on|off|control] [--dry]
-//     [--harness fixed|loop-one|loop-family|loop-runner] [--families code] [--named] [--writer sonnet]
+//     [--harness fixed|loop-one|loop-family|loop-runner] [--families code] [--named] [--titles] [--writer sonnet]
 //     [--retrieval-only] [--label <text>]
 //
 // Identical Valyu requests (same query and options) are answered from <out folder>/valyu-cache-<date>.json when an
@@ -62,9 +62,10 @@ const flag = (name: string) => {
 const harness = (flag('--harness') ?? 'fixed') as Harness;
 const familiesArm = flag('--families') === 'code' ? 'code' : 'model';
 const named = args.includes('--named');
+const titles = args.includes('--titles');
 const writerArm = flag('--writer') === 'sonnet' ? 'sonnet' : 'haiku';
 const retrievalOnly = args.includes('--retrieval-only');
-const label = flag('--label') ?? [harness, familiesArm === 'code' ? 'fam-code' : '', named ? 'named' : '', writerArm === 'sonnet' ? 'sonnet' : '', retrievalOnly ? 'retrieval' : arm].filter(Boolean).join('-');
+const label = flag('--label') ?? [harness, familiesArm === 'code' ? 'fam-code' : '', named ? 'named' : '', titles ? 'titles' : '', writerArm === 'sonnet' ? 'sonnet' : '', retrievalOnly ? 'retrieval' : arm].filter(Boolean).join('-');
 const ids = args.slice(1).filter((a) => /^Q\d+$/.test(a));
 if (!['fixed', 'loop-one', 'loop-family', 'loop-runner'].includes(harness)) throw new Error(`unknown harness ${harness}`);
 if (!out || !ids.length || ids.some((id) => !TUNING_QUESTIONS[id])) {
@@ -247,14 +248,14 @@ await Promise.all(
         capUsd: writerArm === 'sonnet' ? 1 : CAP_USD,
         writerReserveUsd: retrievalOnly ? 0 : writerArm === 'sonnet' ? 0.6 : WRITER_RESERVE_USD,
         harness,
-        research: { families: familiesArm, namedStudies: named },
+        research: { families: familiesArm, namedStudies: named, studyTitles: titles },
         ...(converse ? { converse: loggedConverse(converse, modelCalls) } : {}),
         ...(sonnet ? { writer: logged(sonnet, modelCalls) } : {}),
       };
       if (retrievalOnly) {
         const r = await runRetrieval(TUNING_QUESTIONS[id]!, {}, config);
         const sources = r.selection.sources.map((s) => ({ id: s.id, title: s.title, url: s.url, source: s.source, card: s.card, links: s.links, foundBy: s.foundBy }));
-        writeFileSync(join(dir, 'retrieval.json'), JSON.stringify({ plan: r.plan, searches: r.searches, sources, skipped: r.skipped, costUsd: r.costUsd }, null, 2));
+        writeFileSync(join(dir, 'retrieval.json'), JSON.stringify({ plan: r.plan, searches: r.searches, sources, skipped: r.skipped, costUsd: r.costUsd, loop: r.loop }, null, 2));
         const text = JSON.stringify(sources);
         const found = Object.entries(LANDMARKS[id] ?? {}).map(([name, keys]) => `${name}:${keys.some((k) => text.includes(k)) ? 'yes' : 'no'}`);
         const perFamily = Object.entries(Object.groupBy(r.searches, (s) => s.family)).map(([f, v]) => `${f} ${v?.length ?? 0}`).join(', ');
@@ -263,6 +264,7 @@ await Promise.all(
       const run = await runPipelineInMemory(TUNING_QUESTIONS[id]!, {}, config);
       writeFileSync(join(dir, 'report.md'), `# ${TUNING_QUESTIONS[id]}\n\n${run.result.report.markdown}`);
       writeFileSync(join(dir, 'result.json'), JSON.stringify(run.result, null, 2));
+      if (run.loop) writeFileSync(join(dir, 'loop.json'), JSON.stringify(run.loop, null, 2));
       const text = JSON.stringify(run.result.sources);
       const found = Object.entries(LANDMARKS[id] ?? {}).map(([name, keys]) => `${name}:${keys.some((k) => text.includes(k)) ? 'yes' : 'no'}`);
       const cited = new Set([...run.result.report.markdown.matchAll(/\]\((https?:[^)]+)\)/g)].map((m) => m[1]));
@@ -277,7 +279,7 @@ await Promise.all(
     line += ` | model $${modelUsd.toFixed(4)} (${modelCalls.length} calls; thinking tokens ${thinking}) | Valyu $${valyuUsd.toFixed(4)} (${valyuCalls.length} searches) | ${Math.round((Date.now() - started) / 1000)} s`;
     writeFileSync(join(dir, 'model-calls.json'), JSON.stringify(modelCalls, null, 2));
     writeFileSync(join(dir, 'valyu-calls.json'), JSON.stringify(valyuCalls, null, 2));
-    writeFileSync(join(dir, 'run.json'), JSON.stringify({ id, question: TUNING_QUESTIONS[id], arm, label, harness, families: familiesArm, namedStudies: named, writer: writerArm, model: MODEL, promptHashes: PROMPT_HASHES, loopPromptHash: LOOP_PROMPT_HASH, capUsd: CAP_USD, summary: line }, null, 2));
+    writeFileSync(join(dir, 'run.json'), JSON.stringify({ id, question: TUNING_QUESTIONS[id], arm, label, harness, families: familiesArm, namedStudies: named, studyTitles: titles, writer: writerArm, model: MODEL, promptHashes: PROMPT_HASHES, loopPromptHash: LOOP_PROMPT_HASH, capUsd: CAP_USD, summary: line }, null, 2));
     summary.push(`${line}\n  ${dir}`);
   }),
 );

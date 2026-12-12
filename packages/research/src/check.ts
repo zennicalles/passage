@@ -26,6 +26,17 @@ export interface CheckResult {
   numbersNotFound: NumberNotFound[];
   /** cited: citations made (sentence × passage); resolved: those naming a passage we hold. */
   citationCheck: { cited: number; resolved: number };
+  /** Sentences that set one party against another ("one trial ..., another ...") while citing a single source. */
+  oneSourceConflicts: { sentenceIndex: number; sourceId: string }[];
+}
+
+// The same rule as the evals' check (evals/src/checks/disagreement.ts), so the two agree: a conflict word and two
+// parties. A single source that itself reports a conflict ("trials have disagreed") is not caught.
+const CONFLICT = /\b(conflict(s|ing|ed)?|disagree(s|d|ment)?|contradict(s|ed|ory|ion)?|inconsistent|at odds|diverge[sd]?|in contrast)\b/i;
+const TWO_PARTIES = /\b(another|the other|a second|other (studies|trials|reviews|analyses|meta-analyses)|two (studies|trials|reviews|analyses|meta-analyses|sources|papers))\b/i;
+
+export function claimsTwoPartyConflict(text: string): boolean {
+  return CONFLICT.test(text) && TWO_PARTIES.test(text);
 }
 
 /** Sentence text without citation brackets. */
@@ -118,6 +129,7 @@ export function checkSentences(sentences: WrittenSentence[], passages: Passage[]
   };
   const issues: SentenceIssue[] = [];
   const numbersNotFound: NumberNotFound[] = [];
+  const oneSourceConflicts: CheckResult['oneSourceConflicts'] = [];
   let cited = 0;
   let resolved = 0;
 
@@ -136,6 +148,8 @@ export function checkSentences(sentences: WrittenSentence[], passages: Passage[]
       }
     }
     const text = stripCitations(s.text);
+    const citedSources = new Set(held.map((p) => p.sourceId));
+    if (citedSources.size === 1 && claimsTwoPartyConflict(text)) oneSourceConflicts.push({ sentenceIndex, sourceId: [...citedSources][0]! });
     for (const n of new Set(numbersIn(text))) {
       if (!held.some((p) => numbersOf(p).has(n))) {
         numbersNotFound.push({ sentence: text, sentenceIndex, number: n, passageIds: ids });
@@ -143,5 +157,5 @@ export function checkSentences(sentences: WrittenSentence[], passages: Passage[]
     }
   });
 
-  return { ok: issues.length === 0, issues, numbersNotFound, citationCheck: { cited, resolved } };
+  return { ok: issues.length === 0, issues, numbersNotFound, citationCheck: { cited, resolved }, oneSourceConflicts };
 }

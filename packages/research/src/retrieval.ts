@@ -120,6 +120,14 @@ export async function runRetrieval(question: string, options: TaskOptions, confi
 /** The whole pipeline in memory (the evals' end-to-end runs and this package's tests). */
 export async function runPipelineInMemory(question: string, options: TaskOptions, config: RetrievalConfig) {
   const { ctx, ledger, stages } = context(question, options, config, 'eval-pipeline');
-  const result = await runPipeline(ctx, armsFor(config));
-  return { result, ledger, stages, costUsd: { valyu: ledger.costByKind.valyuUsd, model: ledger.costByKind.modelUsd } };
+  // The loop arms' record (turns, searches, why it stopped) is kept, so full runs can save it too.
+  let loop: RetrievalOutput['loop'];
+  const retrieve = retrieveFor(config);
+  const keepLoop = async (c: PipelineContext) => {
+    const out = await retrieve(c);
+    loop = out.loop;
+    return out;
+  };
+  const result = await runPipeline(ctx, { ...armsFor(config), retrieve: keepLoop });
+  return { result, loop, ledger, stages, costUsd: { valyu: ledger.costByKind.valyuUsd, model: ledger.costByKind.modelUsd } };
 }

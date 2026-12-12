@@ -106,7 +106,21 @@ describe('checkSentences', () => {
       ],
       passages,
     );
-    expect(r).toEqual({ ok: true, issues: [], numbersNotFound: [], citationCheck: { cited: 3, resolved: 3 } });
+    expect(r).toEqual({ ok: true, issues: [], numbersNotFound: [], citationCheck: { cited: 3, resolved: 3 }, oneSourceConflicts: [] });
+  });
+
+  it('flags a disagreement set between two parties that cites one source, and only that', () => {
+    const r = checkSentences(
+      [
+        sentence('One trial found a benefit, whereas another found none, so the evidence conflicts [P1].', ['P1']),
+        sentence('Trials have disagreed on this outcome [P1].', ['P1']),
+        sentence('One trial found a benefit; another found none, so the evidence conflicts [P1, P3].', ['P1', 'P3']),
+      ],
+      passages,
+    );
+    // P1 is S1's, P3 is S2's: the third sentence cites both sides.
+    expect(r.oneSourceConflicts).toEqual([{ sentenceIndex: 0, sourceId: 'S1' }]);
+    expect(r.ok).toBe(true);
   });
 
   it('flags a missing citation and an unknown passage id', () => {

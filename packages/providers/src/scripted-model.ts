@@ -1,5 +1,5 @@
 // A model that answers from a script, for tests and the evals' free runs. It costs nothing real, but reports
-// usage and cost the same way the Gemini client does, so budget tests see realistic numbers.
+// usage and cost at Claude Haiku's prices, as the real client does, so budget tests see realistic numbers.
 import type { CostLine, ModelClient, ModelRequest, ModelResponse, ProviderFailure } from '@research-service/shared';
 import { assertAnthropicSchema, haikuCostLines, haikuCostUsd, haikuWorstCaseUsd } from './anthropic-client.ts';
 import { recordCostLines, recordReceipt } from './metering.ts';

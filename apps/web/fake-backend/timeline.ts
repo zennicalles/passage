@@ -107,9 +107,12 @@ export function viewAt(task: FakeTask, nowMs: number, tickMs: number): TaskView 
   const stage = final && !failure ? 'done' : stageAt(tick);
   // A no_sources failure shows every search as empty; the others show the fixture's searches.
   let searches = searchesShown(tick);
+  // Like the pipeline, every search carries the task's date range.
+  const range = task.request.options?.dateRange;
+  if (range) searches = searches.map((s) => ({ ...s, dateRange: range }));
   if (failure === 'no_sources') searches = searches.map((s) => ({ ...s, status: 'empty', resultCount: 0, costUsd: 0 }));
   if (failure === 'provider_error') searches = searches.map((s) => ({ ...s, status: 'failed', resultCount: undefined, costUsd: 0, error: 'Simulated failure.' }));
-  if (final && failure !== 'no_sources' && failure !== 'provider_error') searches = SEARCHES;
+  if (final && failure !== 'no_sources' && failure !== 'provider_error') searches = range ? SEARCHES.map((s) => ({ ...s, dateRange: range })) : SEARCHES;
 
   const valyuUsd = searches.reduce((sum, s) => sum + (s.costUsd ?? 0), 0);
   const modelUsd = final && !failure ? FINAL_MODEL_USD : tick >= 2 ? 0.004 : 0;

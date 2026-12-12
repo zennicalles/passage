@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import type { SimulatedFailure } from '@/lib/contract';
+import { rangeFromYears } from '@/lib/date-range';
 import { submitQuestion } from '@/lib/submit';
 import { QUESTION_MAX, QUESTION_MIN } from '@/lib/validate';
 
@@ -29,6 +30,9 @@ export function SubmitForm({ examples, codeHint }: { examples: string[]; codeHin
   const [code, setCode] = useState('');
   const [needCode, setNeedCode] = useState(Boolean(codeHint));
   const [question, setQuestion] = useState('');
+  const [fromYear, setFromYear] = useState('');
+  const [toYear, setToYear] = useState('');
+  const thisYear = new Date().getFullYear();
   const [simulate, setSimulate] = useState<'' | SimulatedFailure>('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
@@ -42,6 +46,11 @@ export function SubmitForm({ examples, codeHint }: { examples: string[]; codeHin
     event.preventDefault();
     if (busy) return;
     if (!idempotencyKey.current) idempotencyKey.current = crypto.randomUUID();
+    const range = rangeFromYears(fromYear, toYear, thisYear);
+    if (!range.ok) {
+      setError(range.message);
+      return;
+    }
     setBusy(true);
     setError(undefined);
     if (needCode) {
@@ -53,8 +62,9 @@ export function SubmitForm({ examples, codeHint }: { examples: string[]; codeHin
       }
       setNeedCode(false);
     }
+    const options = { ...(range.value ? { dateRange: range.value } : {}), ...(simulate ? { simulateFailure: simulate } : {}) };
     const result = await submitQuestion(
-      simulate ? { question, options: { simulateFailure: simulate } } : { question },
+      Object.keys(options).length > 0 ? { question, options } : { question },
       idempotencyKey.current,
     );
     if (result.ok) {
@@ -93,6 +103,36 @@ export function SubmitForm({ examples, codeHint }: { examples: string[]; codeHin
           ))}
         </div>
       )}
+      <fieldset className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+        <legend className="sr-only">Narrow by publication date</legend>
+        <span className="text-muted">Evidence published</span>
+        <label className="inline-flex items-center gap-1.5">
+          <span className="text-muted">from</span>
+          <input name="fromYear" inputMode="numeric" pattern="[0-9]{4}" maxLength={4} placeholder="any" value={fromYear}
+            onChange={(e) => { setFromYear(e.target.value); idempotencyKey.current = ''; }}
+            aria-label="From year" className="w-16 rounded border border-rule bg-panel px-2 py-1 font-mono" />
+        </label>
+        <label className="inline-flex items-center gap-1.5">
+          <span className="text-muted">to</span>
+          <input name="toYear" inputMode="numeric" pattern="[0-9]{4}" maxLength={4} placeholder="now" value={toYear}
+            onChange={(e) => { setToYear(e.target.value); idempotencyKey.current = ''; }}
+            aria-label="To year" className="w-16 rounded border border-rule bg-panel px-2 py-1 font-mono" />
+        </label>
+        <span className="flex gap-1.5">
+          {[2, 5].map((n) => (
+            <button key={n} type="button" onClick={() => { setFromYear(String(thisYear - n + 1)); setToYear(''); idempotencyKey.current = ''; }}
+              aria-pressed={fromYear === String(thisYear - n + 1) && toYear === ''}
+              className="rounded border border-rule px-2 py-0.5 text-muted hover:border-accent hover:text-accent aria-pressed:border-accent aria-pressed:text-accent">
+              Last {n} years
+            </button>
+          ))}
+          <button type="button" onClick={() => { setFromYear(''); setToYear(''); idempotencyKey.current = ''; }}
+            aria-pressed={fromYear === '' && toYear === ''}
+            className="rounded border border-rule px-2 py-0.5 text-muted hover:border-accent hover:text-accent aria-pressed:border-accent aria-pressed:text-accent">
+            Any time
+          </button>
+        </span>
+      </fieldset>
       {needCode && (
         <div className="flex flex-wrap items-end gap-x-4 gap-y-1">
           <label className="space-y-1 text-sm">

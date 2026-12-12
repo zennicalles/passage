@@ -5,7 +5,6 @@ export * from './budget.ts';
 export * from './ledger.ts';
 export * from './faults.ts';
 export * from './run-step.ts';
-export * from './gemini-client.ts';
 export * from './stop-reason.ts';
 export * from './anthropic-client.ts';
 export * from './metering.ts';

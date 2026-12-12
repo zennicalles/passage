@@ -148,21 +148,33 @@ describe('dropping', () => {
     const entities = [{ name: 'PCSK9' }];
 
     it('keeps the record that names the study, from that study\'s search', () => {
-      const out = selectSources([{ searchId: 's1', results: [pcsk9] }, { searchId: 's2', results: [odyssey, other] }] as never, { entities, studyOf: { s2: 'ODYSSEY OUTCOMES' } });
+      const out = selectSources([{ searchId: 's1', results: [pcsk9] }, { searchId: 's2', results: [odyssey, other] }] as never, { entities, studyOf: { s2: { name: 'ODYSSEY OUTCOMES' } } });
       expect(out.sources.map((x) => x.title)).toEqual([pcsk9.title, odyssey.title]);
       expect(out.dropped.map((d) => d.valyuId)).toEqual(['102']);
     });
 
     it('does not keep it from a search that was not for the study', () => {
-      const out = selectSources([{ searchId: 's1', results: [pcsk9, odyssey] }] as never, { entities, studyOf: { s2: 'ODYSSEY OUTCOMES' } });
+      const out = selectSources([{ searchId: 's1', results: [pcsk9, odyssey] }] as never, { entities, studyOf: { s2: { name: 'ODYSSEY OUTCOMES' } } });
       expect(out.sources.map((x) => x.title)).toEqual([pcsk9.title]);
     });
 
     it('keeps nothing when no result names any entity, so an invented drug still ends with no sources', () => {
-      const out = selectSources([{ searchId: 's2', results: [odyssey] }] as never, { entities: [{ name: 'zorbitinib' }], studyOf: { s2: 'ODYSSEY OUTCOMES' } });
+      const out = selectSources([{ searchId: 's2', results: [odyssey] }] as never, { entities: [{ name: 'zorbitinib' }], studyOf: { s2: { name: 'ODYSSEY OUTCOMES' } } });
       expect(out.sources).toHaveLength(0);
       expect(out.dropped.map((d) => [d.valyuId, d.reason])).toEqual([['101', 'no_named_entity']]);
     });
+  });
+
+  it('E15: a title search keeps the paper whose title matches the expected one, though it names neither study nor entity', () => {
+    const druker = { id: '201', source: 'valyu/valyu-pubmed', url: 'https://pubmed.ncbi.nlm.nih.gov/201/', doi: '10.1000/201',
+      title: 'Efficacy and safety of a specific inhibitor of the BCR-ABL tyrosine kinase in chronic myeloid leukemia', content: 'STI571 was well tolerated.' };
+    const other = { ...druker, id: '202', url: 'https://pubmed.ncbi.nlm.nih.gov/202/', doi: '10.1000/202', title: 'Tyrosine kinase signalling in leukaemia' };
+    const anchor = { ...druker, id: '203', url: 'https://pubmed.ncbi.nlm.nih.gov/203/', doi: '10.1000/203', title: 'Imatinib in chronic myeloid leukaemia', content: 'Imatinib is standard.' };
+    const out = selectSources([{ searchId: 's1', results: [anchor] }, { searchId: 's2', results: [druker, other] }] as never, {
+      entities: [{ name: 'imatinib' }],
+      studyOf: { s2: { name: 'IRIS', title: 'Efficacy and safety of a specific inhibitor of the BCR-ABL tyrosine kinase in chronic myeloid leukemia' } },
+    });
+    expect(out.sources.map((x) => x.title)).toEqual([anchor.title, druker.title]);
   });
 
   it('a named drug keeps the results that mention it, by name or synonym', () => {

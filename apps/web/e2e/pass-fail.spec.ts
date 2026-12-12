@@ -87,3 +87,39 @@ test('a simulated worker crash recovers: the report arrives, says it was a test,
   await page.getByText(/What it cost, line by line/).click();
   await expect(page.locator('[data-cost-kind="possibly_charged"]')).toBeVisible();
 });
+
+test('narrowing by time: the chosen years reach the API, the task page states them, and every search carries them', async ({ page }) => {
+  const from = new Date().getFullYear() - 4;
+  await page.goto('/');
+  await page.getByLabel('Research question').fill(QUESTION);
+  await page.getByRole('button', { name: 'Last 5 years' }).click();
+  await expect(page.getByLabel('From year')).toHaveValue(String(from));
+  const sent = page.waitForRequest((r) => r.url().endsWith('/api/tasks') && r.method() === 'POST');
+  await page.getByRole('button', { name: 'Research this' }).click();
+  expect((await sent).postDataJSON().options.dateRange).toEqual({ from: `${from}-01-01` });
+  await page.waitForURL(/\/t\/[A-Za-z0-9_-]+$/);
+  await expect(page.locator('[data-date-range]')).toHaveText(`Evidence from ${from} on`);
+});
+
+test('a reversed year range is refused in the form, before anything is sent', async ({ page }) => {
+  await page.goto('/');
+  await page.getByLabel('Research question').fill(QUESTION);
+  await page.getByLabel('From year').fill('2022');
+  await page.getByLabel('To year').fill('2020');
+  await page.getByRole('button', { name: 'Research this' }).click();
+  await expect(page.locator('#submit-error')).toHaveText('The first year must not be after the last.');
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test('the home page shows finished examples in each honest state, the failed one labelled simulated', async ({ page }) => {
+  await page.goto('/');
+  const row = page.getByRole('region', { name: /See it first/ });
+  await expect(row.locator('[data-example-state]')).toHaveCount(4);
+  const states = await row.locator('[data-example-state]').evaluateAll((els) => els.map((e) => e.getAttribute('data-example-state')));
+  expect(states).toEqual(['complete', 'partial', 'nothing', 'failed']);
+  await expect(row.locator('[data-example-state="failed"]')).toContainText('Simulated fault');
+  await expect(row.locator('[data-example-state="nothing"]')).not.toContainText('Simulated');
+  await row.locator('[data-example-state="nothing"] a').click();
+  await expect(page).toHaveURL(/\/t\/sample-nothing$/);
+  await expect(page.getByRole('alert').filter({ hasText: /source/i }).first()).toBeVisible();
+});

@@ -21,7 +21,7 @@ export default defineConfig({
       command: `npx next build && npx next start --port ${WEB_PORT}`,
       port: WEB_PORT,
       timeout: 240_000,
-      env: { BACKEND_URL: `http://127.0.0.1:${FAKE_PORT}`, BACKEND_API_KEY: KEY, NEXT_TELEMETRY_DISABLED: '1', SITE_GATE: 'off' },
+      env: { BACKEND_URL: `http://127.0.0.1:${FAKE_PORT}`, BACKEND_API_KEY: KEY, NEXT_TELEMETRY_DISABLED: '1', SITE_GATE: 'off', EXAMPLE_TASK_IDS: 'sample-pcsk9,sample-partial,sample-nothing,sample-failed' },
     },
   ],
 });
