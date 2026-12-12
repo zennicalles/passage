@@ -37,7 +37,8 @@ export interface ParsedRecord {
   raw: ValyuResult;
 }
 
-const str = (v: unknown): string | undefined => (typeof v === 'string' && v.trim() !== '' ? v.trim() : undefined);
+// Valyu writes "N/A" for a missing field (a trial's acronym, results date, a site's contact): read as absent.
+const str = (v: unknown): string | undefined => (typeof v === 'string' && v.trim() !== '' && v.trim() !== 'N/A' ? v.trim() : undefined);
 const int = (v: unknown): number | undefined => {
   const n = typeof v === 'number' ? v : typeof v === 'string' ? Number(v) : NaN;
   return Number.isInteger(n) && n >= 0 ? n : undefined;

@@ -57,6 +57,16 @@ describe('trial cards', () => {
     expect(p.text).toContain('Enrollment: 18924 actual');
     expect(p.text).toContain('Primary outcomes:\n- ');
   });
+
+  it('a field Valyu fills with "N/A" is absent from the card and from the text', () => {
+    const r = (loadFixture('r2trials-Q7-clinical-trials-2.json').results ?? []).find((x) => String(x.id) === 'NCT01663402')!;
+    const content = JSON.parse(r.content as string) as Record<string, unknown>;
+    const p = parseResult({ ...r, content: JSON.stringify({ ...content, acronym: 'N/A', results_first_posted: ' N/A ' }) })!;
+    expect(p.card).not.toHaveProperty('acronym');
+    expect(p.card).not.toHaveProperty('resultsFirstPosted');
+    expect(p.text).not.toContain('N/A');
+    expect(p.title).not.toMatch(/^N\/A/);
+  });
 });
 
 describe('other cards', () => {

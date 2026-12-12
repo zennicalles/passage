@@ -6,20 +6,21 @@
 //   Noise floor: the same arm's first two repeats compared the same way. A difference between two arms smaller
 //   than this is what running the same arm twice already gives.
 import type { EvalsSite } from '../site.ts';
+type Arm = 'baseline' | 'off' | 'control' | 'on'; // the page's arms (site.ts Arm)
 import type { Question } from '../questions/schema.ts';
 import { mean, pairedCompare, wilson } from '../stats.ts';
 import type { ArmName, QuestionArms } from './arms.ts';
 
 type Retrieval = NonNullable<EvalsSite['retrieval']>;
-const ARMS: ArmName[] = ['baseline', 'off', 'control', 'on'];
-export const COMPARED: [ArmName, ArmName][] = [['baseline', 'off'], ['off', 'control'], ['off', 'on'], ['control', 'on']];
+const ARMS: Arm[] = ['baseline', 'off', 'control', 'on']; // the page's arms; the loop arm is compared in the run folder only
+export const COMPARED: [Arm, Arm][] = [['baseline', 'off'], ['off', 'control'], ['off', 'on'], ['control', 'on']];
 
 /** repeats[r] holds one QuestionArms per question for repeat r. */
 export function summariseRetrieval(
   questions: Question[],
   repeats: QuestionArms[][],
   heldOut: Set<string>,
-  noiseArm: ArmName = 'off',
+  noiseArm: Arm = 'off',
 ): Retrieval {
   const first = repeats[0] ?? [];
   const byId = new Map(questions.map((q) => [q.id, q]));
@@ -71,5 +72,12 @@ export function summariseRetrieval(
     return row;
   });
 
-  return { arms, noiseFloor, comparisons, perQuestion, foundOnlyByFollowUp: first.flatMap((r) => r.foundOnlyByFollowUp) };
+  const origins = first.flatMap((r) => r.onOrigins ?? []);
+  const onOrigins = first.some((r) => r.onOrigins) ? {
+    found: origins.length,
+    plan: origins.filter((o) => o.origins.includes('plan')).length,
+    followUp: origins.filter((o) => o.origins.includes('follow_up')).length,
+    onlyOrdinary: origins.filter((o) => o.origins.length === 1 && o.origins[0] === 'ordinary').length,
+  } : undefined;
+  return { arms, noiseFloor, comparisons, perQuestion, foundOnlyByFollowUp: first.flatMap((r) => r.foundOnlyByFollowUp), ...(onOrigins ? { onOrigins } : {}) };
 }

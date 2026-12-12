@@ -140,7 +140,26 @@ describe('renderMarkdown', () => {
     expect(section).toContain('- DAPA-VO2 (NCT04197635): phase 4, completed, 74 enrolled, no results posted [P20](https://clinicaltrials.gov/study/NCT04197635).');
     expect(section).toContain('- A registry title (NCT05043740): status unknown, 1,360 planned, no results posted [P21](https://clinicaltrials.gov/study/NCT05043740).');
     expect(section).not.toContain('DELIVER');
+    expect(section).toMatch(/^## Looked for, not found\n\nRegistered trials with no results posted:\n\n- DAPA-VO2/);
+    expect(section).not.toContain('Named studies');
     expect(out.indexOf('## Looked for, not found')).toBeGreaterThan(out.indexOf('One'));
+  });
+
+  it('lists named studies no search returned under their own label, after the registered trials', () => {
+    const study = (name: string, status: 'not_found' | 'found_not_cited' | 'not_searched', searchIds: string[], title?: string) => ({
+      name, origin: 'plan' as const, namedIn: [], status, searchIds, sourceIds: [], ...(title ? { title } : {}),
+    });
+    const out = renderMarkdown({
+      headings: [''],
+      sources: [...sources, noResults],
+      sentences: [sentence('One.', ['P1'])],
+      namedStudies: [study('EMPEROR-Preserved', 'not_found', ['search-1-02', 'search-1-03'], 'Empagliflozin in Heart Failure with a Preserved Ejection Fraction'), study('DELIVER', 'found_not_cited', ['search-1-04']), study('PRESERVED-HF', 'not_searched', [])],
+    });
+    const section = out.slice(out.indexOf('## Looked for, not found'), out.indexOf('## Sources'));
+    expect(section).toContain('Registered trials with no results posted:\n\n- DAPA-VO2');
+    expect(section).toContain('Named studies searched for and not found:\n\n- EMPEROR-Preserved ("Empagliflozin in Heart Failure with a Preserved Ejection Fraction"): not returned by 2 searches.');
+    expect(section.indexOf('Registered trials')).toBeLessThan(section.indexOf('Named studies'));
+    expect(section).not.toMatch(/DELIVER|PRESERVED-HF/);
   });
 
   it('leaves the "Looked for, not found" section out when every registry record has results', () => {

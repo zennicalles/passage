@@ -38,9 +38,27 @@ trial account). Run 0 below used Gemini (`gemini-3.8-flash`), which is no longer
 | planner naming studies | `85191645b0ff` | E12 arm |
 | planner naming studies with paper titles | `a6ac7aa2d664` | E15 arm (not kept) |
 | named studies' paper titles, separate call | `6c7e8a0a7470` | E15c (measured as `TITLE_SYSTEM` in `runs/e15b/replay.ts`, same text and schema); product from 12 Dec |
+| named patents by title | `f9d184f2586a` | E16 arm |
 | loop (E10 arms B and C) | `be58e9c97471` | E10 arms |
 
 ## Planned (rules fixed before running; list and order decided 12 Dec)
+
+**E16. Named-study search reaches patents, by title (rule fixed 12 Dec, before any run).** When the plan already
+searches patents (the planner routed the question there; patents are never a code-fixed family), one small call
+names up to 3 patents the answer should rest on, by title as remembered, and each title is searched in the patent
+family. A returned patent passes the entity filter only if its title matches the expected one (`sameTitle`). It
+sits inside "on"; the control arm makes the same call and the same number of ordinary patent searches. Step room:
+the patent call and searches run only while round 1 stays within 21 paid searches, so a task stays inside 30 paid
+steps (planner, title call, patent call, round 1, follow-up check, 3 follow-ups, 2 writer attempts).
+- Questions: Q4 (the one tuning question whose plan searches patents: 5 of 5 saved runs) and dev q41 (the evals'
+  patent question; its key patents named by the evals: Penn's US8278036 and Moderna's US10898574, US10933127).
+- Design: per question and repeat, the product as pinned (32c75a6 code) runs retrieval; then the patent arm replays
+  that run's round 1 (same plan, same searches) and adds the patent call and searches; round 2 runs live in both.
+  Two repeats. Scored: Q4 by the evals' scorer (its 3 blind records), q41 by the 3 patents held.
+- Keep only if: q41 holds more of its 3 patents over the two repeats, and neither Q4 nor q41 holds fewer on any
+  repeat. Other questions cannot change: no patent search is planned for them, so the step never runs (checked in
+  the saved runs: only Q4's 5 runs searched patents). Report the extra searches per task.
+- Budget: up to $0.60 Valyu.
 
 Ordered cheapest first. Each gates the next where it says so. Every model experiment runs on the saved evidence
 for the 11 ($0 Valyu) unless it says otherwise. The model is Claude Haiku 5.5; thinking effort is set per step in E7; no other
@@ -264,6 +282,12 @@ planner (prompt hash `6c7e8a0a7470`, the replay's prompt unchanged; output ceili
 so thinking cannot cut it off), then one more PubMed search per titled study. The control arm makes the same call
 and the same number of searches with ordinary queries. Worst case per task: 5 studies, 15 named-study searches,
 29 paid steps of the 30 allowed.
+
+Live check of the product default (12 Dec, code e8248a0, `runs/pin/`, full runs): Q2 and Q7 with the switch on
+both completed with every landmark held (Q2 19 searches, Q7 16; the title searches used the papers' real titles,
+e.g. "Empagliflozin in Heart Failure with a Preserved Ejection Fraction"). Q2 on the control arm ran the same
+19 searches and the same title call with ordinary queries, and lost EMPEROR-Preserved. One run each: a check that
+the arms work, not a measurement. Cost: Valyu $0.26, model $0.04.
 
 Offline replay on E12's own plans and saved searches (`runs/e15b/replay.ts`), so what gets named is E12's and only
 the PubMed search for a named study changes. Titles come from one small call after the planner ("give the title of

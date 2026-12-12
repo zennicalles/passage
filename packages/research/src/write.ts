@@ -1,4 +1,4 @@
-import { PipelineStop, ProviderFailure, type ModelClient, type ModelRequest, type PipelineContext, type PipelineResult, type SearchRecord, type Source, type WrittenSentence } from '@research-service/shared';
+import { PipelineStop, ProviderFailure, type ModelClient, type ModelRequest, type PipelineContext, type NamedStudy, type PipelineResult, type SearchRecord, type Source, type WrittenSentence } from '@research-service/shared';
 import { z } from 'zod';
 import { checkSentences, sourceYears, type CheckResult } from './check.ts';
 import { buildReport, venue } from './render.ts';
@@ -102,6 +102,8 @@ export interface Evidence {
   searches?: SearchRecord[];
   /** When retrieval ended (ISO time). Without it, the time writing starts. */
   searchedAt?: string;
+  /** The studies the system set out to find, with research's statuses; writing marks the cited ones. */
+  namedStudies?: NamedStudy[];
 }
 
 export async function writeReport(ctx: PipelineContext, evidence: Evidence, writer: ModelClient = ctx.model): Promise<PipelineResult> {
@@ -170,6 +172,7 @@ export async function writeReport(ctx: PipelineContext, evidence: Evidence, writ
           question: evidence.question,
           ...(evidence.searches ? { searches: evidence.searches, searchedAt } : {}),
           ...(ctx.options.dateRange ? { dateRange: ctx.options.dateRange } : {}),
+          ...(evidence.namedStudies ? { namedStudies: evidence.namedStudies } : {}),
           ...(note ? { note } : {}),
         }),
         costUsd: 0,

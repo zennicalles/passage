@@ -1,27 +1,38 @@
-// Runs one question through the four retrieval arms and scores each by recall of its expected studies.
+// Runs one question through the retrieval arms of CONTRACT item 21 and scores each by recall of its expected studies.
 //   baseline: one plain search of the question as typed.
-//   off:      our pipeline (plan, routed round-1 searches, select), no follow-up round.
-//   on:       the same, plus the follow-up round. It replays off's round 1 exactly, so the only difference is round 2.
-//   control:  the same number of extra round-2 searches, worded from the plan's sub-questions instead of the
-//             studies the sources name. It also replays off's round 1, so on and control differ only in what
-//             round 2 searches for. When the gap check accepts fewer than 3 names, control runs more searches than
-//             on, which favours control: the comparison is conservative.
+//   off:      the pipeline with named-study search switched off (code-fixed families stay on: base design).
+//   on:       the switch on: the planner's names (origin 'plan', round 1) and the follow-up step's (origin
+//             'follow_up', round 2) are searched by name.
+//   control:  switch off, but the same planner call and the same number of extra searches, worded as ordinary
+//             queries (the question and its sub-questions).
+//   loop:     E10's B arm, a model loop with one search tool (needs a converse client).
+// Every arm runs whole and independently: the plan origin acts in round 1, so no arm can replay another's round 1.
 // Arms are scored on the sources select kept (what the writer would see); the baseline on its raw results,
 // because it has no select step. Select can drop a result, so this is conservative for our arms.
-import type { ModelClient, TaskOptions, ValyuClient, ValyuSearchOptions } from '@research-service/shared';
-import { runRetrieval, type RetrievalRun } from '@research-service/research/evals';
+import type { ModelClient, Source, TaskOptions, ValyuClient, ValyuSearchOptions } from '@research-service/shared';
+import { runRetrieval, type ConverseClient, type RetrievalRun } from '@research-service/research/evals';
+import type { LoggedRequest } from '../score/gate.ts';
 import type { Question } from '../questions/schema.ts';
 import { identityOf, isStudy } from './identity.ts';
 import { recall, resultsOfSource } from './score.ts';
 
 export const BASELINE_OPTIONS: ValyuSearchOptions = { maxNumResults: 10, responseLength: 4000 };
-export type ArmName = 'baseline' | 'off' | 'control' | 'on';
-export type ArmScore = { found: string[]; missed: string[]; total: number; recall: number; costUsd: number; secs: number };
+export type ArmName = 'baseline' | 'off' | 'control' | 'on' | 'loop';
+export const PIPELINE_ARMS = ['off', 'on', 'control', 'loop'] as const;
+export type ArmScore = {
+  found: string[]; missed: string[]; total: number; recall: number; costUsd: number; secs: number;
+  requests?: LoggedRequest[];
+};
+/** Which kind of search brought in each expected study an arm found: a named-study search of either origin, or ordinary. */
+export type Origin = 'plan' | 'follow_up' | 'ordinary';
+export type StudyOrigin = { study: string; origins: Origin[] };
 export type FollowUpFind = { question: string; study: string; searchedFor: string; namedIn: string };
 
 export type QuestionArms = {
   question: string;
   arms: Partial<Record<ArmName, ArmScore>>;
+  /** For "on": each found study and the searches that brought it in (item 21's per-origin detail). */
+  onOrigins?: StudyOrigin[];
   foundOnlyByFollowUp: FollowUpFind[];
   promptHashes?: RetrievalRun['promptHashes'];
   errors: Partial<Record<ArmName, string>>;
@@ -30,9 +41,29 @@ export type QuestionArms = {
 const optionsOf = (q: Question): TaskOptions => (q.dateRange ? { dateRange: q.dateRange } : {}) as TaskOptions;
 const seconds = (started: number) => (Date.now() - started) / 1000;
 
-function scoreRun(q: Question, run: RetrievalRun, unreachable: Set<string>, extraCostUsd = 0, extraSecs = 0, secs = 0): ArmScore {
+/** What the arm sent, for the table gate's proof that the arm's change went out (gate.ts rule 3). */
+export function requestsOf(run: RetrievalRun): LoggedRequest[] {
+  const named = new Set(run.namedStudies.flatMap((n) => n.searchIds));
+  return run.searches.filter((x) => x.status !== 'skipped_budget').map((x) => ({
+    kind: 'valyu' as const, round: x.round, named: named.has(x.id) || !!x.trigger, extra: x.round === 2 || !x.subQuestionId,
+  }));
+}
+
+function scoreRun(q: Question, run: RetrievalRun, unreachable: Set<string>, secs: number): ArmScore {
   const r = recall(q.expected, run.selection.sources.flatMap(resultsOfSource), unreachable);
-  return { ...r, costUsd: run.costUsd.valyu + run.costUsd.model + extraCostUsd, secs: secs + extraSecs };
+  return { ...r, costUsd: run.costUsd.valyu + run.costUsd.model, secs, requests: requestsOf(run) };
+}
+
+/** For each found study: the origins of the searches that returned the kept sources that are that study. */
+export function originsOf(q: Question, run: RetrievalRun, found: string[]): StudyOrigin[] {
+  const originOf = new Map<string, Origin>();
+  for (const n of run.namedStudies) for (const id of n.searchIds) originOf.set(id, n.origin);
+  for (const x of run.searches) if (x.trigger && !originOf.has(x.id)) originOf.set(x.id, 'follow_up');
+  return q.expected.filter((st) => found.includes(st.study)).map((st) => {
+    const sources = run.selection.sources.filter((src: Source) => resultsOfSource(src).some((r) => isStudy(identityOf(r), st.ids)));
+    const origins = new Set(sources.flatMap((src) => src.foundBy.map((id) => originOf.get(id) ?? 'ordinary')));
+    return { study: st.study, origins: (['plan', 'follow_up', 'ordinary'] as const).filter((o) => origins.has(o)) };
+  });
 }
 
 /** About 300 characters of the passage around the first mention of the name, cut at word boundaries. */
@@ -67,7 +98,11 @@ export function followUpFinds(q: Question, off: ArmScore, on: RetrievalRun): Fol
 
 export async function runQuestionArms(
   q: Question,
-  deps: { valyu: ValyuClient; model: ModelClient; unreachable: Set<string>; arms?: ArmName[] },
+  deps: {
+    valyu: ValyuClient; model: ModelClient; unreachable: Set<string>; arms?: ArmName[]; converse?: ConverseClient;
+    /** Receives every pipeline arm's full run, so the caller can save its ledger (the writer replays it later). */
+    onRun?: (arm: ArmName, run: RetrievalRun) => void;
+  },
 ): Promise<QuestionArms> {
   const want = new Set(deps.arms ?? ['baseline', 'off', 'control', 'on']);
   const out: QuestionArms = { question: q.id, arms: {}, foundOnlyByFollowUp: [], errors: {} };
@@ -83,28 +118,23 @@ export async function runQuestionArms(
     out.arms.baseline = { ...recall(q.expected, res.results, deps.unreachable), costUsd: res.costUsd, secs: seconds(started) };
   });
 
-  let off: RetrievalRun | undefined;
-  let offSecs = 0;
-  if (want.has('off') || want.has('on') || want.has('control')) await attempt('off', async () => {
-    const started = Date.now();
-    off = await runRetrieval(q.question, optionsOf(q), { arm: 'off', valyu: deps.valyu, model: deps.model });
-    offSecs = seconds(started);
-    out.arms.off = scoreRun(q, off, deps.unreachable, 0, 0, offSecs);
-    out.promptHashes = off.promptHashes;
-  });
-
-  if (want.has('on') && off) await attempt('on', async () => {
-    const started = Date.now();
-    const on = await runRetrieval(q.question, optionsOf(q), { arm: 'on', valyu: deps.valyu, model: deps.model, replayRound1From: off!.ledger });
-    // Round 1 was replayed for free here; the arm's real cost and time include off's round 1.
-    out.arms.on = scoreRun(q, on, deps.unreachable, out.arms.off!.costUsd, offSecs, seconds(started));
-    out.foundOnlyByFollowUp = followUpFinds(q, out.arms.off!, on);
-  });
-
-  if (want.has('control') && off) await attempt('control', async () => {
-    const started = Date.now();
-    const control = await runRetrieval(q.question, optionsOf(q), { arm: 'control', valyu: deps.valyu, model: deps.model, replayRound1From: off!.ledger });
-    out.arms.control = scoreRun(q, control, deps.unreachable, out.arms.off!.costUsd, offSecs, seconds(started));
-  });
+  const runs: Partial<Record<ArmName, RetrievalRun>> = {};
+  for (const arm of PIPELINE_ARMS) {
+    if (!want.has(arm)) continue;
+    await attempt(arm, async () => {
+      if (arm === 'loop' && !deps.converse) throw new Error('the loop arm needs a converse client');
+      const started = Date.now();
+      const run = await runRetrieval(q.question, optionsOf(q), arm === 'loop'
+        ? { arm: 'off', harness: 'loop-one', converse: deps.converse!, valyu: deps.valyu, model: deps.model }
+        : { arm, valyu: deps.valyu, model: deps.model });
+      runs[arm] = run;
+      deps.onRun?.(arm, run);
+      out.arms[arm] = scoreRun(q, run, deps.unreachable, seconds(started));
+      out.promptHashes ??= run.promptHashes;
+    });
+  }
+  const on = runs.on, offScore = out.arms.off, onScore = out.arms.on;
+  if (on && onScore) out.onOrigins = originsOf(q, on, onScore.found);
+  if (on && offScore) out.foundOnlyByFollowUp = followUpFinds(q, offScore, on);
   return out;
 }

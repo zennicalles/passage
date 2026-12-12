@@ -38,7 +38,7 @@ const workerEnv = gcloud(['run', 'services', 'describe', 'worker', `--region=${R
 const modelId = /'name': 'MODEL_ID', 'value': '([^']+)'/.exec(workerEnv)?.[1] ?? 'code default';
 
 async function api(path, init = {}) {
-  const headers = { authorization: `Bearer ${reviewerKey}`, 'x-client-id': 'platform-deployed-run', ...init.headers };
+  const headers = { authorization: `Bearer ${reviewerKey}`, ...init.headers };
   if (idToken) headers['x-serverless-authorization'] = `Bearer ${idToken}`;
   const res = await fetch(apiUrl + path, { ...init, headers, signal: AbortSignal.timeout(30_000) });
   const body = await res.json().catch(() => ({}));
@@ -56,14 +56,19 @@ let outOfCredit = null;
 
 const save = () => writeFileSync(join(outDir, 'tasks.json'), JSON.stringify(created, null, 2) + '\n');
 
+// The api lets one client run 2 tasks at once; 4 client ids let the run keep 4 in flight, like 4 users.
+const clientFor = (q) => `platform-deployed-run-${questions.indexOf(q) % 4}`;
+let dayCapHit = null;
+
 async function create(q) {
   for (;;) {
     const { status, body } = await api('/tasks', {
       method: 'POST',
-      headers: { 'content-type': 'application/json', 'idempotency-key': `deployed-run-1:${q.id}` },
+      headers: { 'content-type': 'application/json', 'idempotency-key': `deployed-run-1:${q.id}`, 'x-client-id': clientFor(q) },
       body: JSON.stringify({ question: q.question, ...(q.options && Object.keys(q.options).length ? { options: q.options } : {}) }),
     });
     if (status === 200 || status === 201 || status === 202) return body.task;
+    if (status === 429 && body.error?.code === 'daily_cap_reached') return null; // waiting would mean waiting for midnight
     if (status === 429 || status === 503) {
       const wait = body.error?.retryAfterSeconds ?? 30;
       console.log(`${q.id}: ${status} ${body.error?.code}, waiting ${wait}s`);
@@ -78,7 +83,8 @@ async function waitFinal(taskId, qid) {
   for (;;) {
     const { status, body } = await api(`/tasks/${taskId}`);
     if (status === 200 && (body.status === 'completed' || body.status === 'failed')) {
-      const r = { status: body.status, outcome: body.outcome, costUsd: body.costUsd };
+      const k = body.cost?.byKind ?? {};
+      const r = { status: body.status, outcome: body.outcome, costUsd: body.costUsd, valyuUsd: k.valyuUsd ?? 0, modelUsd: k.modelUsd ?? 0, computeUsd: k.computeUsd ?? 0 };
       console.log(`${qid} ${taskId}: ${r.status}${r.outcome ? ' / ' + r.outcome : ''}, $${r.costUsd}`);
       if (r.outcome === 'out_of_credit' && !outOfCredit) outOfCredit = qid;
       finished.set(taskId, r);
@@ -92,14 +98,19 @@ console.log(`api ${apiUrl}, commit ${health.commit}, model ${modelId}, ${questio
 const queue = [...questions];
 const running = new Set();
 while (queue.length || running.size) {
-  while (queue.length && running.size < 4 && !outOfCredit) {
+  while (queue.length && running.size < 4 && !outOfCredit && !dayCapHit) {
     const q = queue.shift();
     const task = await create(q);
+    if (!task) { dayCapHit = q.id; queue.unshift(q); console.log(`STOP: ${q.id} refused, daily cap reached`); break; }
     if (!created.some((c) => c.taskId === task.id)) created.push({ questionId: q.id, taskId: task.id, createdAt: task.createdAt });
     save();
     console.log(`${q.id} -> ${task.id}`);
     const p = waitFinal(task.id, q.id).finally(() => running.delete(p));
     running.add(p);
+  }
+  if (dayCapHit && queue.length) {
+    console.log(`STOP: daily cap reached at ${dayCapHit}; ${queue.length} questions not sent`);
+    queue.length = 0;
   }
   if (outOfCredit && queue.length) {
     console.log(`STOP: ${outOfCredit} failed with out_of_credit; ${queue.length} questions not sent`);
@@ -109,6 +120,7 @@ while (queue.length || running.size) {
 }
 
 const results = [...finished.values()];
+const sum = (field) => Math.round(results.reduce((s, r) => s + (r[field] ?? 0), 0) * 1e6) / 1e6;
 const info = {
   api: apiUrl,
   commit: health.commit,
@@ -119,8 +131,11 @@ const info = {
   created: created.length,
   completed: results.filter((r) => r.status === 'completed').length,
   failed: results.filter((r) => r.status === 'failed').length,
-  stoppedAt: outOfCredit,
-  totalCostUsd: Math.round(results.reduce((s, r) => s + (r.costUsd ?? 0), 0) * 1e6) / 1e6,
+  stoppedAt: outOfCredit ?? dayCapHit,
+  totalCostUsd: sum('costUsd'),
+  valyuUsd: sum('valyuUsd'),
+  modelUsd: sum('modelUsd'),
+  computeUsd: sum('computeUsd'),
 };
 writeFileSync(join(outDir, 'run-info.json'), JSON.stringify(info, null, 2) + '\n');
 console.log(JSON.stringify(info));

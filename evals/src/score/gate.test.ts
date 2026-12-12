@@ -1,7 +1,7 @@
 // The $0 rehearsal of the table rules: feed the gate planted faults (a dropped question, a retry counted twice, an
 // arm missing its change, a harness fault never rerun) and check it refuses each, and passes a clean run.
 import { describe, expect, it } from 'vitest';
-import { derangement, gateRows, TableRefused, type ArmRow, type Plan } from './gate.ts';
+import { derangement, gateRows, rowsWithoutChange, TableRefused, type ArmRow, type Plan } from './gate.ts';
 
 type S = { found: number; total: number };
 const plan: Plan = {
@@ -41,6 +41,24 @@ describe('gateRows', () => {
     expect(refusal([...clean.slice(0, 2), row('on', 'q1', { requests: [haiku, r1] }), row('on', 'q2')])).toMatch(/on q1: no follow-up search sent/);
     expect(refusal([...clean.slice(0, 3), row('on', 'q2', { requests: [{ kind: 'model', model: 'claude-sonnet-5-5' }, r1, r2] })])).toMatch(/no request to model/);
   });
+  it('checks item 21: named-study searches only in "on" (on some question), extra ordinary searches only in "control"', () => {
+    const p21: Plan = { questionIds: ['q1', 'q2'], arms: [
+      { id: 'off', namedSearch: false, extraSearches: false },
+      { id: 'on', namedSearch: true, perArm: true },
+      { id: 'control', namedSearch: false, extraSearches: true, perArm: true },
+    ] };
+    const named = { kind: 'valyu' as const, round: 1, named: true, extra: true }, extra = { kind: 'valyu' as const, round: 1, extra: true };
+    const mk = (arm: string, q: string, requests: ArmRow<S>['requests']) => row(arm, q, { requests });
+    const ok = [mk('off', 'q1', [r1]), mk('off', 'q2', [r1]), mk('on', 'q1', [r1, named]), mk('on', 'q2', [r1]), mk('control', 'q1', [r1, extra]), mk('control', 'q2', [r1])];
+    const run = (rows: ArmRow<S>[]) => { try { gateRows(p21, rows, zero); return 'NOT REFUSED'; } catch (e) { return (e as TableRefused).reasons.join(' | '); } };
+    expect(run(ok)).toBe('NOT REFUSED'); // q2: the planner named nothing; counted beside the table, not refused
+    expect(rowsWithoutChange(p21.arms[1]!, ok)).toBe(1);
+    expect(run([mk('off', 'q1', [r1, named]), ...ok.slice(1)])).toMatch(/off q1: a named-study search was sent/);
+    expect(run([...ok.slice(0, 4), mk('control', 'q1', [r1, named]), ok[5]!])).toMatch(/control q1: a named-study search was sent/);
+    expect(run([...ok.slice(0, 2), mk('on', 'q1', [r1]), ...ok.slice(3)])).toMatch(/on: no named-study search sent on any question/);
+    expect(run([...ok.slice(0, 4), mk('control', 'q1', [r1]), ok[5]!])).toMatch(/control: no search beyond the base plan sent on any question/);
+  });
+
   it("scores an arm's own failure as 0, and replaces a harness fault by its rerun", () => {
     const t = gateRows(plan, [
       ...clean.slice(0, 3),

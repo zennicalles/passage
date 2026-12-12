@@ -1,9 +1,9 @@
 import { createScriptedModel, type ScriptedReply } from '@research-service/providers/testing';
 import { NamedStudy, PipelineStop, ProviderFailure, Report, Source, type ModelRequest, type SearchRecord, type SourceFamily } from '@research-service/shared';
 import { describe, expect, it } from 'vitest';
-import { GAP_SYSTEM, PLANNER_SYSTEM, PLANNER_SYSTEM_STUDIES, PLANNER_SYSTEM_STUDY_TITLES, TITLE_SYSTEM } from './prompts.ts';
+import { GAP_SYSTEM, PATENT_SYSTEM, PLANNER_SYSTEM, PLANNER_SYSTEM_STUDIES, PLANNER_SYSTEM_STUDY_TITLES, TITLE_SYSTEM } from './prompts.ts';
 import { WRITER_SYSTEM } from './write-prompts.ts';
-import { CUT_OFF_PROBLEM, acceptNames, fixFamilies, isBlog, namedStudyTrail, readPlan, readStudies, readTitles, searchStatus, type Plan } from './pipeline.ts';
+import { CUT_OFF_PROBLEM, acceptNames, fixFamilies, isBlog, namedStudyTrail, readPatentTitles, readPlan, readStudies, readTitles, searchStatus, type Plan } from './pipeline.ts';
 import { runPipelineInMemory, runRetrieval } from './retrieval.ts';
 import { fakeValyu } from './test-support/fake-valyu.ts';
 import { fixtureIndex } from './test-support/fixtures.ts';
@@ -466,6 +466,46 @@ describe('E12: the planner names the studies it expects', () => {
       { name: 'IMAGINED', origin: 'follow_up', namedIn: ['P9'], searchIds: [], status: 'not_searched', sourceIds: [], reason: 'not_in_passage' },
     ]);
     for (const n of trail) expect(() => NamedStudy.parse(n)).not.toThrow();
+  });
+
+  it('E16: patents are searched by title only when the plan already searches patents; the control spends the same searches', async () => {
+    const patentTitle = 'RNA containing modified nucleosides and methods of use thereof';
+    const withPatents = () => {
+      const p = q2Plan({ expectedStudies: [] });
+      return { ...p, subQuestions: [...p.subQuestions, { question: 'Which patents claim this?', family: 'patents', queries: ['SGLT2 inhibitor heart failure patent'] }] };
+    };
+    const runArm = async (arm: 'on' | 'control', plan: unknown, patentTitles = true) => {
+      const m = createScriptedModel((request) => {
+        if (request.system === PLANNER_SYSTEM_STUDIES) return { json: plan };
+        if (request.system === PATENT_SYSTEM) return { json: { patents: [{ title: patentTitle }, { title: 'Short title' }, { title: patentTitle.toUpperCase() }] } };
+        if (request.system === GAP_SYSTEM) return { json: { studies: [] } };
+        throw new Error('unknown step');
+      });
+      const run = await runRetrieval(QUESTION, {}, { arm, valyu: fakeValyu(), model: m, clock: noWait, research: { patentTitles } });
+      return { run, asked: m.calls.map((c) => c.system), patents: run.searches.filter((s) => s.round === 1 && s.family === 'patents') };
+    };
+    const on = await runArm('on', withPatents());
+    expect(on.asked).toContain(PATENT_SYSTEM);
+    expect(on.patents.map((s) => s.query)).toEqual(['SGLT2 inhibitor heart failure patent', patentTitle]);
+    expect(on.run.plan.searches.at(-1)?.study).toEqual({ name: patentTitle, title: patentTitle });
+
+    const control = await runArm('control', withPatents());
+    expect(control.asked).toContain(PATENT_SYSTEM);
+    expect(control.patents).toHaveLength(2);
+    expect(control.patents.every((s) => s.query !== patentTitle)).toBe(true);
+
+    const noPatents = await runArm('on', q2Plan({ expectedStudies: [] }));
+    expect(noPatents.asked).not.toContain(PATENT_SYSTEM);
+    const off = await runArm('on', withPatents(), false);
+    expect(off.asked).not.toContain(PATENT_SYSTEM);
+    expect(off.patents).toHaveLength(1);
+  });
+
+  it('readPatentTitles keeps titles of 4 words or more, no repeats, at most n', () => {
+    const text = JSON.stringify({ patents: [{ title: 'Lipid nanoparticle compositions for mRNA delivery' }, { title: 'mRNA vaccine' }, { title: 'LIPID NANOPARTICLE COMPOSITIONS FOR MRNA DELIVERY' }, { title: 'Modified nucleoside RNA and its uses' }] });
+    expect(readPatentTitles(text, 3)).toEqual(['Lipid nanoparticle compositions for mRNA delivery', 'Modified nucleoside RNA and its uses']);
+    expect(readPatentTitles(text, 1)).toHaveLength(1);
+    expect(readPatentTitles('{}', 3)).toEqual([]);
   });
 
   it('readTitles keeps titles of 4 words or more for names that were asked about, matched loosely', () => {

@@ -5,6 +5,9 @@ import { PROMPT_HASHES } from './prompts.ts';
 import { research, runPipeline, type PipelineArms, type ResearchOptions, type RetrievalOutput } from './pipeline.ts';
 import { loopResearch, runnerResearch, type ConverseClient, type Harness } from './harness.ts';
 
+// The loop arms (E10) for the evals' runs: they import only this entry.
+export { LOOP_PROMPT_HASH, createConverseClient, type ConverseClient, type Harness } from './harness.ts';
+
 export interface RetrievalConfig {
   arm: PipelineContext['followUpArm'];
   valyu: ValyuClient;

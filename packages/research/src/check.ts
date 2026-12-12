@@ -1,4 +1,4 @@
-import type { Passage, Report, Source, WrittenSentence } from '@research-service/shared';
+import type { Passage, Report, Source, TrialFlag, WrittenSentence } from '@research-service/shared';
 
 /** A citation group as the writer may put it in the text: `[P12]` or `[P52, P63]`. */
 export const CITATION_GROUP = /\s*\[(P\d+(?:\s*,\s*P\d+)*)\]/g;
@@ -205,4 +205,54 @@ export function checkSentences(
   });
 
   return { ok: issues.length === 0, issues, numbersNotFound, citationCheck: { cited, resolved }, oneSourceConflicts };
+}
+
+/** A registry acronym as a pattern: whole word, a space and a hyphen alike ("FOURIER OLE" matches "FOURIER-OLE"). */
+export function acronymPattern(acronym: string): RegExp {
+  const body = acronym.trim().split(/[\s-]+/).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[\\s-]+');
+  // "SELECT-like criteria" borrows the name; it does not report the trial.
+  return new RegExp(`(?<![\\p{L}\\p{N}])${body}(?![\\p{L}\\p{N}]|-like\\b)`, 'gu');
+}
+
+/**
+ * A registry acronym usable as a name: trade-mark signs dropped ("LEADER®"), and only if it looks like an acronym
+ * (two capitals, or a capital and a digit). "Imatinib" or "Bydureon" as an acronym would match every sentence on the drug.
+ */
+export function trialAcronym(acronym?: string): string | undefined {
+  const a = acronym?.replace(/[®™©]/g, '').replace(/\s+/g, ' ').trim();
+  if (!a || /^N\/A$/i.test(a) || a.length < 3) return undefined;
+  const caps = a.match(/\p{Lu}/gu)?.length ?? 0;
+  return caps >= 2 || (caps >= 1 && /\d/.test(a)) ? a : undefined;
+}
+
+/**
+ * Sentences that name a trial we hold (its NCT id, or its registry acronym as a whole word, in its own capitals) but cite neither its
+ * registry record nor a paper linked to it (contract item 20d). A warning, at most one per sentence. A name inside a
+ * longer one ("FOURIER" in "FOURIER-OLE") counts as the longer only; a name two held trials share is not flagged.
+ */
+export function trialFlags(sentences: WrittenSentence[], sources: Source[]): TrialFlag[] {
+  const trials = sources.flatMap((s) => (s.card.kind === 'trial' ? [{ nctId: s.card.nctId, acronym: trialAcronym(s.card.acronym) }] : []));
+  const sourceOf = new Map<string, Source>();
+  for (const s of sources) for (const p of s.passages) sourceOf.set(p.id, s);
+  const ownOf = (nctId: string) => (s: Source) => (s.card.kind === 'trial' && s.card.nctId === nctId) || s.trialNctId === nctId;
+  const flags: TrialFlag[] = [];
+  sentences.forEach((s, sentenceIndex) => {
+    const text = stripCitations(s.text);
+    const hits: { nctId: string; start: number; end: number; name: string }[] = [];
+    for (const t of trials) {
+      for (const m of text.matchAll(new RegExp(`\\b${t.nctId}\\b`, 'g'))) hits.push({ nctId: t.nctId, start: m.index, end: m.index + m[0].length, name: t.nctId });
+      if (t.acronym) {
+        for (const m of text.matchAll(acronymPattern(t.acronym))) hits.push({ nctId: t.nctId, start: m.index, end: m.index + m[0].length, name: t.acronym });
+      }
+    }
+    // A match inside a longer match is the longer name's; a name two trials share names neither.
+    const kept = hits.filter((h) => !hits.some((o) => o !== h && o.start <= h.start && o.end >= h.end && o.end - o.start > h.end - h.start));
+    const byName = new Map<string, Set<string>>();
+    for (const h of kept) byName.set(h.name.toLowerCase(), (byName.get(h.name.toLowerCase()) ?? new Set()).add(h.nctId));
+    const named = [...new Set(kept.filter((h) => byName.get(h.name.toLowerCase())!.size === 1).map((h) => h.nctId))];
+    const cited = citedIds(s).flatMap((id) => (sourceOf.has(id) ? [sourceOf.get(id)!] : []));
+    const missed = named.find((nctId) => !cited.some(ownOf(nctId)));
+    if (missed) flags.push({ sentence: text, sentenceIndex, nctId: missed, passageIds: citedIds(s) });
+  });
+  return flags;
 }

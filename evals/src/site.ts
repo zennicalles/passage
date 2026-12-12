@@ -9,6 +9,8 @@ const Rate = z.object({ k: z.number().int(), n: z.number().int(), rate: z.number
 // baseline = one plain search of the question as typed. off = our pipeline without the follow-up round.
 // on = off's round 1 replayed, plus follow-up searches for the studies its sources name.
 // control = off's round 1 replayed, plus the same number of extra searches worded from the plan's sub-questions.
+// The page's arms. The loop arm (E10's B) is measured by arms-run.ts but not on the page yet: adding it here needs
+// the web app's arm labels first.
 export const Arm = z.enum(['baseline', 'off', 'control', 'on']);
 
 const ArmSummary = z.object({
@@ -67,6 +69,9 @@ export const EvalsSite = z.object({
     comparisons: z.array(Comparison),
     perQuestion: z.array(QuestionRow),
     foundOnlyByFollowUp: z.array(z.object({ question: z.string(), study: z.string(), searchedFor: z.string(), namedIn: z.string() })),
+    // Item 21's per-origin detail inside "on": of the expected studies "on" found, how many came in through a
+    // named-study search from the plan, from the follow-up step, or only through ordinary searches.
+    onOrigins: z.object({ found: z.number().int(), plan: z.number().int(), followUp: z.number().int(), onlyOrdinary: z.number().int() }).optional(),
   }).nullable(),
   judge: z.object({
     model: z.string(),

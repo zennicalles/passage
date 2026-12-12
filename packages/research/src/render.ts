@@ -1,5 +1,5 @@
-import type { AsOf, DateRange, Report, SearchRecord, Source, SourceFamily, WrittenSentence } from '@research-service/shared';
-import { checkSentences, citedIds, reliableDate, sourceYears, stripCitations, type CheckResult } from './check.ts';
+import type { AsOf, DateRange, NamedStudy, Report, SearchRecord, Source, SourceFamily, WrittenSentence } from '@research-service/shared';
+import { checkSentences, citedIds, reliableDate, sourceYears, stripCitations, trialFlags, type CheckResult } from './check.ts';
 import { FAMILY_SEARCH } from './families.ts';
 
 export interface RenderInput {
@@ -17,8 +17,19 @@ export interface RenderInput {
   searchedAt?: string;
   /** The user's date range, if set. */
   dateRange?: DateRange;
+  /** The studies the system set out to find (research's statuses); a found one the report cites becomes found_cited. */
+  namedStudies?: NamedStudy[];
 }
 
+/** found_not_cited becomes found_cited when the report cites a passage of one of the study's sources. */
+export function markCited(studies: NamedStudy[], sentences: WrittenSentence[], sources: Source[]): NamedStudy[] {
+  const sourceOf = new Map<string, string>();
+  for (const s of sources) for (const p of s.passages) sourceOf.set(p.id, s.id);
+  const cited = new Set(sentences.flatMap((s) => citedIds(s).flatMap((id) => (sourceOf.has(id) ? [sourceOf.get(id)!] : []))));
+  return studies.map((n) =>
+    (n.status === 'found_not_cited' || n.status === 'found_cited') ? { ...n, status: n.sourceIds.some((id) => cited.has(id)) ? 'found_cited' : 'found_not_cited' } : n,
+  );
+}
 const PREPRINT_SERVER: Readonly<Record<string, string>> = {
   'valyu/valyu-arxiv': 'arXiv',
   'valyu/valyu-biorxiv': 'bioRxiv',
@@ -188,6 +199,16 @@ function phaseWords(phase?: string): string | undefined {
  * The registry records held that have no results posted, one line each, built from the record's own fields and
  * citing it: "DAPA-VO2 (NCT04197635): phase 4, completed, 74 enrolled; no results posted [P75](url)."
  */
+/** Studies the task searched for by name that no search returned (item 20b status not_found), one line each. */
+function missingStudyLines(studies: NamedStudy[]): string[] {
+  return studies
+    .filter((n) => n.status === 'not_found')
+    .map((n) => {
+      const searches = n.searchIds.length === 1 ? '1 search' : `${n.searchIds.length} searches`;
+      return `- ${n.name}${n.title ? ` ("${n.title}")` : ''}: not returned by ${searches}.`;
+    });
+}
+
 function notFoundLines(held: Source[]): string[] {
   const lines: string[] = [];
   for (const s of held) {
@@ -218,7 +239,7 @@ function withCitation(text: string, citation: string): string {
 /**
  * Build the report's Markdown from the writer's sentences: headings, paragraphs, each `[P12]` as a link to its
  * source's URL (`[P52, P63]` as one link per passage); then the "as of" line; then "## Looked for, not found" (registry
- * records held with no results posted); then a numbered "## Sources" list of the sources cited, in the order first
+ * records held with no results posted, and named studies no search returned, each kind under its own label); then a numbered "## Sources" list of the sources cited, in the order first
  * cited. Citations to passages we do not hold are left out here; checkSentences reports them.
  */
 export function renderMarkdown(input: RenderInput): string {
@@ -263,11 +284,14 @@ export function renderMarkdown(input: RenderInput): string {
   const asOf = asOfLine(buildAsOf(input), input.searches ?? [], citedSources);
   if (asOf) blocks.push(asOf);
 
-  const notFound = notFoundLines(sources);
-  if (notFound.length) {
+  // Two kinds, never mixed, each under its own code-written label: trials we found that have posted no results, and
+  // studies we searched for by name that no search returned.
+  const noResults = notFoundLines(sources);
+  const missing = missingStudyLines(input.namedStudies ?? []);
+  if (noResults.length || missing.length) {
     blocks.push('## Looked for, not found');
-    blocks.push('Registry records found for this question that have no results posted on ClinicalTrials.gov.');
-    blocks.push(notFound.join('\n'));
+    if (noResults.length) blocks.push(`Registered trials with no results posted:\n\n${noResults.join('\n')}`);
+    if (missing.length) blocks.push(`Named studies searched for and not found:\n\n${missing.join('\n')}`);
   }
 
   if (citedSources.length) {
@@ -299,5 +323,8 @@ export function buildReport(input: RenderInput): { report: Report; check: CheckR
   if (input.note) report.note = input.note;
   const asOf = buildAsOf(input);
   if (asOf) report.asOf = asOf;
+  if (input.namedStudies?.length) report.namedStudies = markCited(input.namedStudies, input.sentences, input.sources);
+  const flags = trialFlags(input.sentences, input.sources);
+  if (flags.length) report.trialFlags = flags;
   return { report, check };
 }
