@@ -28,9 +28,10 @@ describe('noEvidenceReport: nothing found', () => {
     expect(r.report.markdown).toMatch(/^The 3 searches returned 214 results, and none of them mentions zorvanib or ZEPHYR-3\. This means the search found nothing, not that the answer is no\. Check the spelling of the name, or widen the date range\./);
   });
 
-  it('lists the named studies searched for and not found, in the section the web skips', () => {
+  it('lists the named studies whose own report was not found, in the section the web skips', () => {
     const r = noEvidenceReport({ ...base, namedStudies: [{ name: 'ZEPHYR-3', origin: 'plan', namedIn: [], status: 'not_found', searchIds: ['search-1-02'], sourceIds: [] }] });
-    expect(r.report.markdown).toContain('## Gaps in the evidence\n\n### Named studies searched for and not found\n\n- ZEPHYR-3: not returned by 1 search.');
+    expect(r.report.markdown).toContain('## Gaps in the evidence\n\n### Named studies whose own report was not found\n\n');
+    expect(r.report.markdown).toContain('- ZEPHYR-3: expected by the plan; its own report is not among the sources held (1 search by name).');
     expect(r.report.namedStudies?.[0]?.status).toBe('not_found');
   });
 

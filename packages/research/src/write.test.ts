@@ -1,7 +1,7 @@
 import { Source, type NamedStudy, type WrittenSentence } from '@research-service/shared';
 import { describe, expect, it } from 'vitest';
 import { readerLanguage, trialAcronym, trialFlags } from './check.ts';
-import { buildReport, checkReport, markCited, renderMarkdown, SECOND_HAND_NOTE } from './render.ts';
+import { buildReport, checkReport, markCited, ONE_ROW_NOTE, renderMarkdown, SECOND_HAND_NOTE } from './render.ts';
 import { layOut, problemsOf, REPORT_HEADINGS, searchedFor, sourceWordProblems, tierOf, without, writerInput, type WriterOutput } from './write.ts';
 import { writerPrompt } from './write-prompts.ts';
 import { checkSentences } from './check.ts';
@@ -268,13 +268,15 @@ describe('the rendered report', () => {
     expect(layOut(answer(), sources).table[0]!.cells.intervention.text).toBe('Dapagliflozin vs Placebo');
   });
 
-  it('shows one study as a short list, not a one-row table', () => {
+  it('shows one study as a one-row table, with a line saying other sources are in the evidence section', () => {
     const one = answer();
     one.studies = one.studies.slice(0, 1);
     const l = layOut(one, sources);
     const out = renderMarkdown({ ...l, sources, table: l.table, tableSection: 1 });
-    expect(out).toContain('- Primary result (DELIVER): 512 of 3131');
-    expect(out).not.toContain('| Study |');
+    expect(out).toMatch(/\| Study \|[^\n]*\n[^\n]*\n\| DELIVER \| [^\n]*512 of 3131/);
+    expect(out).toContain(ONE_ROW_NOTE);
+    const two = renderMarkdown({ ...layOut(answer(), sources), sources, tableSection: 1 });
+    expect(two).not.toContain(ONE_ROW_NOTE);
   });
 });
 
@@ -384,3 +386,4 @@ describe('studiesSearchedFor, the named studies the writer is told about', () =>
     expect(prompt([])).not.toHaveProperty('studiesSearchedFor');
   });
 });
+

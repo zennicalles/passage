@@ -1,7 +1,7 @@
-import { Report, Source, type WrittenSentence } from '@research-service/shared';
+import { Report, Source, type NamedStudy, type WrittenSentence } from '@research-service/shared';
 import { describe, expect, it } from 'vitest';
 import { checkSentences, numbersIn } from './check.ts';
-import { asOfLine, buildReport, cleanTitle, markdownUrl, renderMarkdown, shownName, sourcesTitle, trialRecordName } from './render.ts';
+import { asOfLine, buildReport, cleanTitle, markdownUrl, PLAN_NAMES_NOTE, renderMarkdown, shownName, sourcesTitle, trialRecordName } from './render.ts';
 import { selectSources } from './select.ts';
 import { searchesFor } from './test-support/fixtures.ts';
 
@@ -198,7 +198,7 @@ describe('renderMarkdown', () => {
     expect(section).not.toContain('months later');
   });
 
-  it('lists named studies no search returned under their own subheading, after the trials', () => {
+  it('lists named studies whose own report is not held under their own subheading, after the trials, with the note on the plan', () => {
     const study = (name: string, status: 'not_found' | 'found_not_cited' | 'not_searched', searchIds: string[], title?: string) => ({
       name, origin: 'plan' as const, namedIn: [], status, searchIds, sourceIds: [], ...(title ? { title } : {}),
     });
@@ -211,27 +211,40 @@ describe('renderMarkdown', () => {
     });
     const section = out.slice(out.indexOf('## Gaps in the evidence'), out.indexOf('## Sources'));
     expect(section).toContain('### Completed trials with no results posted\n\n- DAPA-VO2');
-    expect(section).toContain('### Named studies searched for and not found\n\n- EMPEROR-Preserved ("Empagliflozin in Heart Failure with a Preserved Ejection Fraction"): not returned by 2 searches.');
+    expect(section).toContain(`### Named studies whose own report was not found\n\n${PLAN_NAMES_NOTE}\n\n- EMPEROR-Preserved ("Empagliflozin in Heart Failure with a Preserved Ejection Fraction"): expected by the plan; its own report is not among the sources held (2 searches by name).`);
     expect(section.indexOf('### Completed')).toBeLessThan(section.indexOf('### Named'));
     expect(section).not.toMatch(/DELIVER|PRESERVED-HF/);
   });
 
-  it('says "main report not found" with the count when only sources that name a study are held, and keeps the searches line otherwise', () => {
-    const study = (name: string, relatedSourceIds?: string[]) => ({
-      name, origin: 'plan' as const, namedIn: [], status: 'not_found' as const, searchIds: ['search-1-02', 'search-1-03'], sourceIds: [], ...(relatedSourceIds ? { relatedSourceIds } : {}),
+  it('says where each name came from, how many searches by name ran or failed, and how many held sources name it in their title', () => {
+    const study = (name: string, over: Partial<NamedStudy> = {}): NamedStudy => ({
+      name, origin: 'plan', namedIn: [], status: 'not_found', searchIds: ['search-1-02', 'search-1-03'], sourceIds: [], ...over,
     });
     const out = renderMarkdown({
       headings: [''],
       sources,
       sentences: [sentence('One.', ['P1'])],
       searchedAt,
-      namedStudies: [study('ALPHA-HF', ['S1', 'S2']), study('BETA-HF', ['S2']), study('GAMMA-HF', []), study('DELTA-HF')],
+      searches: [
+        { id: 'search-1-02', family: 'papers', status: 'done' },
+        { id: 'search-1-03', family: 'trials', status: 'failed' },
+        { id: 'search-2-00', family: 'papers', status: 'empty' },
+      ],
+      namedStudies: [
+        study('ALPHA-HF', { relatedSourceIds: ['S1', 'S2'] }),
+        study('BETA-HF', { relatedSourceIds: ['S2'], namedIn: ['P1'] }),
+        study('GAMMA-HF', { origin: 'follow_up', namedIn: ['P1'], searchIds: ['search-2-00'] }),
+      ],
     });
     const section = out.slice(out.indexOf('## Gaps in the evidence'), out.indexOf('## Sources'));
-    expect(section).toContain('- ALPHA-HF: main report not found; 2 related sources held.\n' +
-      '- BETA-HF: main report not found; 1 related source held.\n' +
-      '- GAMMA-HF: not returned by 2 searches.\n' +
-      '- DELTA-HF: not returned by 2 searches.');
+    expect(section).toContain(`${PLAN_NAMES_NOTE}\n\n` +
+      '- ALPHA-HF: expected by the plan; its own report is not among the sources held (1 search by name; 1 search failed); 2 held sources name it in their title.\n' +
+      '- BETA-HF: expected by the plan, also named in [P1](https://pubmed.ncbi.nlm.nih.gov/36027570); its own report is not among the sources held (1 search by name; 1 search failed); 1 held source names it in their title.\n' +
+      '- GAMMA-HF: named in [P1](https://pubmed.ncbi.nlm.nih.gov/36027570); its own report is not among the sources held (1 search by name).');
+    // Only follow-up names: the note about the plan is left out.
+    const onlyFollowUp = renderMarkdown({ headings: [''], sources, sentences: [sentence('One.', ['P1'])], searchedAt, namedStudies: [study('GAMMA-HF', { origin: 'follow_up', namedIn: ['P1'] })] });
+    expect(onlyFollowUp).toContain('### Named studies whose own report was not found\n\n- GAMMA-HF: named in');
+    expect(onlyFollowUp).not.toContain(PLAN_NAMES_NOTE);
   });
 
   it('leaves the gaps section out when no completed trial lacks results and no named study went unfound', () => {
