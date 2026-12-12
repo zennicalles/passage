@@ -1,4 +1,5 @@
-// Runs against the Firestore emulator: FIRESTORE_EMULATOR_HOST must be set (see the README). Skipped otherwise.
+// Runs against the Firestore emulator. `pnpm test:store` starts one, runs this file and stops it.
+// A plain `pnpm test` without FIRESTORE_EMULATOR_HOST skips these tests and says so.
 import { randomUUID } from 'node:crypto';
 import { Firestore } from '@google-cloud/firestore';
 import { describe, expect, it } from 'vitest';
@@ -9,6 +10,9 @@ import { DEFAULT_STORE_CONFIG, LeaseLost, createStore, type StoreConfig } from '
 import { dayOf } from './ids.ts';
 
 const emulator = process.env.FIRESTORE_EMULATOR_HOST;
+if (!emulator) {
+  process.stderr.write('\n*** The store tests did NOT run: no Firestore emulator. Run `pnpm test:store` to run them. ***\n\n');
+}
 const T0 = Date.UTC(2026, 11, 12, 9, 0, 0);
 
 function setup(overrides: Partial<StoreConfig> = {}) {

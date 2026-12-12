@@ -1,0 +1,217 @@
+[
+  {
+    "shape": "pubmed len=short",
+    "maxNumResults": 1,
+    "error": "academic search failed: Academic search temporarily unavailable. Please retry."
+  },
+  {
+    "shape": "pubmed len=short",
+    "maxNumResults": 2,
+    "required": 0.94
+  },
+  {
+    "shape": "pubmed len=short",
+    "maxNumResults": 3,
+    "required": 0.94
+  },
+  {
+    "shape": "pubmed len=short",
+    "maxNumResults": 4,
+    "required": 1.88
+  },
+  {
+    "shape": "pubmed len=short",
+    "maxNumResults": 5,
+    "required": 1.88
+  },
+  {
+    "shape": "pubmed len=short",
+    "maxNumResults": 6,
+    "required": 2.81
+  },
+  {
+    "shape": "pubmed len=short",
+    "maxNumResults": 8,
+    "required": 3.75
+  },
+  {
+    "shape": "pubmed len=short",
+    "maxNumResults": 10,
+    "required": 4.69
+  },
+  {
+    "shape": "pubmed len=short",
+    "maxNumResults": 20,
+    "required": 9.38
+  },
+  {
+    "shape": "pubmed len=4000",
+    "maxNumResults": 1,
+    "error": "academic search failed: Academic search temporarily unavailable. Please retry."
+  },
+  {
+    "shape": "pubmed len=4000",
+    "maxNumResults": 2,
+    "required": 0.94
+  },
+  {
+    "shape": "pubmed len=4000",
+    "maxNumResults": 3,
+    "required": 0.94
+  },
+  {
+    "shape": "pubmed len=4000",
+    "maxNumResults": 4,
+    "required": 1.88
+  },
+  {
+    "shape": "pubmed len=4000",
+    "maxNumResults": 5,
+    "required": 1.88
+  },
+  {
+    "shape": "pubmed len=4000",
+    "maxNumResults": 6,
+    "required": 2.81
+  },
+  {
+    "shape": "pubmed len=4000",
+    "maxNumResults": 8,
+    "required": 3.75
+  },
+  {
+    "shape": "pubmed len=4000",
+    "maxNumResults": 10,
+    "required": 4.69
+  },
+  {
+    "shape": "pubmed len=4000",
+    "maxNumResults": 20,
+    "required": 9.38
+  },
+  {
+    "shape": "pubmed len=12000",
+    "maxNumResults": 1,
+    "error": "academic search failed: Academic search temporarily unavailable. Please retry."
+  },
+  {
+    "shape": "pubmed len=12000",
+    "maxNumResults": 2,
+    "required": 0.94
+  },
+  {
+    "shape": "pubmed len=12000",
+    "maxNumResults": 3,
+    "required": 0.94
+  },
+  {
+    "shape": "pubmed len=12000",
+    "maxNumResults": 4,
+    "required": 1.88
+  },
+  {
+    "shape": "pubmed len=12000",
+    "maxNumResults": 5,
+    "required": 1.88
+  },
+  {
+    "shape": "pubmed len=12000",
+    "maxNumResults": 6,
+    "required": 2.81
+  },
+  {
+    "shape": "pubmed len=12000",
+    "maxNumResults": 8,
+    "required": 3.75
+  },
+  {
+    "shape": "pubmed len=12000",
+    "maxNumResults": 10,
+    "required": 4.69
+  },
+  {
+    "shape": "pubmed len=12000",
+    "maxNumResults": 20,
+    "required": 9.38
+  },
+  {
+    "shape": "trials len=4000",
+    "maxNumResults": 1,
+    "error": "SUCCEEDED (charged $0); stopped"
+  },
+  {
+    "shape": "trials len=4000",
+    "maxNumResults": 2,
+    "required": 0.94
+  },
+  {
+    "shape": "trials len=4000",
+    "maxNumResults": 4,
+    "required": 1.88
+  },
+  {
+    "shape": "trials len=4000",
+    "maxNumResults": 5,
+    "required": 1.88
+  },
+  {
+    "shape": "trials len=4000",
+    "maxNumResults": 6,
+    "required": 2.81
+  },
+  {
+    "shape": "trials len=4000",
+    "maxNumResults": 10,
+    "required": 4.69
+  },
+  {
+    "shape": "web len=4000",
+    "maxNumResults": 2,
+    "required": 1.25
+  },
+  {
+    "shape": "web len=4000",
+    "maxNumResults": 4,
+    "required": 2.5
+  },
+  {
+    "shape": "web len=4000",
+    "maxNumResults": 5,
+    "required": 3.12
+  },
+  {
+    "shape": "web len=4000",
+    "maxNumResults": 6,
+    "required": 3.75
+  },
+  {
+    "shape": "web len=4000",
+    "maxNumResults": 10,
+    "required": 6.25
+  },
+  {
+    "shape": "pubmed+trials len=4000",
+    "maxNumResults": 2,
+    "required": 0.94
+  },
+  {
+    "shape": "pubmed+trials len=4000",
+    "maxNumResults": 4,
+    "required": 1.88
+  },
+  {
+    "shape": "pubmed+trials len=4000",
+    "maxNumResults": 5,
+    "required": 1.88
+  },
+  {
+    "shape": "pubmed+trials len=4000",
+    "maxNumResults": 6,
+    "required": 2.81
+  },
+  {
+    "shape": "pubmed+trials len=4000",
+    "maxNumResults": 10,
+    "required": 4.69
+  }
+]

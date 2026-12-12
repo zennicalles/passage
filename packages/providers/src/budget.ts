@@ -30,9 +30,20 @@ export interface ReservationRequest {
 
 export const WRAP_UP_SHARE = 0.8;
 
-/** The 80% rule counts what is spent or may have been spent, not what is merely reserved. */
+/**
+ * Research's share of the cap: what is left once the writer's and compute's money is set aside. Measured against
+ * the whole cap instead, the 80% point could never be reached before the 'cap' refusal (shown by the evals).
+ */
+export function researchShareUsd(s: BudgetState): number {
+  return Math.max(0, s.capUsd - s.writerReserveLeftUsd - s.computeReserveUsd);
+}
+
+/**
+ * The wrap-up rule: once spent + possibly charged reaches 80% of research's share, optional steps (more searches,
+ * the follow-up round) stop and the report is written with what the task has. Reserved money does not count.
+ */
 export function wrapUpReached(s: BudgetState): boolean {
-  return s.spentUsd + s.possiblyChargedUsd >= WRAP_UP_SHARE * s.capUsd;
+  return s.spentUsd + s.possiblyChargedUsd >= WRAP_UP_SHARE * researchShareUsd(s);
 }
 
 /** Everything the cap already has to cover. */
@@ -75,4 +86,12 @@ export function release(s: BudgetState, reservedUsd: number, possiblyCharged: bo
     reservedUsd: Math.max(0, s.reservedUsd - reservedUsd),
     possiblyChargedUsd: s.possiblyChargedUsd + (possiblyCharged ? reservedUsd : 0),
   };
+}
+
+/**
+ * The start check: a task whose cap cannot cover the planner, the writer and compute at their worst would fail
+ * part-way, so it ends at once as budget_exceeded, before any paid call.
+ */
+export function startCheck(limits: { capUsd: number; plannerWorstUsd: number; writerReserveUsd: number; computeReserveUsd: number }): boolean {
+  return limits.plannerWorstUsd + limits.writerReserveUsd + limits.computeReserveUsd <= limits.capUsd + 1e-12;
 }

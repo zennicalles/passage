@@ -15,6 +15,13 @@ export default tseslint.config(
     ],
   },
   js.configs.recommended,
+  {
+    // Plain Node scripts (.mjs/.js): Node's globals.
+    files: ['**/*.mjs', '**/*.js'],
+    languageOptions: {
+      globals: { process: 'readonly', console: 'readonly', Buffer: 'readonly', URL: 'readonly', setTimeout: 'readonly', clearTimeout: 'readonly' },
+    },
+  },
   ...tseslint.configs.recommended,
   {
     rules: {

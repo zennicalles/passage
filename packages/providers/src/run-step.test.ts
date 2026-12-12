@@ -4,6 +4,9 @@ import { Crash, faultOnce } from './faults.ts';
 import { createMemoryLedger, createInMemoryRunStep } from './memory-ledger.ts';
 import type { Clock } from './pacer.ts';
 import { createRunStep } from './run-step.ts';
+import { startCheck } from './budget.ts';
+import { stopReasonOf } from './stop-reason.ts';
+import { PipelineStop } from '@research-service/shared';
 
 const instantClock = (): Clock & { waits: number[] } => {
   const waits: number[] = [];
@@ -53,6 +56,17 @@ describe('runStep', () => {
     expect(wrapUpReached()).toBe(true);
     expect(await runStep(search('search-1-01', 0.001, costs(0.001), { optional: true }))).toEqual({ status: 'skipped', reason: 'wrap_up' });
     expect((await runStep(search('search-1-02', 0.001, costs(0.001)))).status).toBe('done');
+  });
+
+  it('measures the 80% point against research\'s share, not the whole cap', async () => {
+    // Cap 0.4, writer 0.2, compute 0.0126: research's share is 0.1874, so 80% is about 0.15.
+    const { runStep, wrapUpReached } = createInMemoryRunStep({ capUsd: 0.4, writerReserveUsd: 0.2, computeReserveUsd: 0.0126 });
+    await runStep(search('search-1-00', 0.05, costs(0.05)));
+    await runStep(search('search-1-01', 0.05, costs(0.05)));
+    expect(wrapUpReached()).toBe(false);
+    await runStep(search('search-1-02', 0.05, costs(0.05)));
+    expect(wrapUpReached()).toBe(true);
+    expect(await runStep(search('search-1-03', 0.01, costs(0.01), { optional: true }))).toEqual({ status: 'skipped', reason: 'wrap_up' });
   });
 
   it('retries a timeout under a fresh reservation and counts the lost attempt at its worst case', async () => {
@@ -139,5 +153,25 @@ describe('runStep', () => {
     await runStep({ key: 'select-1-00', kind: 'code', worstCaseUsd: 0, run: select });
     expect(select).toHaveBeenCalledTimes(1);
     expect(ledger.state()).toMatchObject({ paidSteps: 0, spentUsd: 0 });
+  });
+});
+
+describe('stopReasonOf and startCheck', () => {
+  it.each([
+    [new ProviderFailure('valyu', 'rejected', false, 1, 400), 'provider_rejected'],
+    [new ProviderFailure('valyu', 'out_of_credit', false, 1, 402), 'out_of_credit'],
+    [new ProviderFailure('model', 'server', true, 3, 503), 'provider_error'],
+    [new ProviderFailure('valyu', 'timeout', true, 3), 'provider_error'],
+    [new ProviderFailure('valyu', 'rate_limited', false, 3, 429), 'provider_error'],
+    [new PipelineStop('no_sources'), 'no_sources'],
+    [new PipelineStop('invalid_output', 'plan-1-00'), 'invalid_output'],
+    [new Error('bug'), 'internal'],
+  ] as const)('%s → %s', (error, reason) => {
+    expect(stopReasonOf(error)).toBe(reason);
+  });
+
+  it('refuses to start a task whose cap cannot cover planner, writer and compute', () => {
+    expect(startCheck({ capUsd: 0.4, plannerWorstUsd: 0.02, writerReserveUsd: 0.1, computeReserveUsd: 0.0126 })).toBe(true);
+    expect(startCheck({ capUsd: 0.1, plannerWorstUsd: 0.02, writerReserveUsd: 0.1, computeReserveUsd: 0.0126 })).toBe(false);
   });
 });

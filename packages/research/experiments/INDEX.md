@@ -57,4 +57,35 @@ output tokens; thinking tokens are billed as output.
 
 ## Finished
 
-(Entries are added here as each run ends.)
+### Run 0. The first real run (12 Dec, 00:58): two faults the stand-ins could not show
+
+- **What ran:** the whole pipeline on Q1, Q2 and Q7, with real Valyu and real Gemini, the follow-up check on.
+  Folders: `runs/2026-12-12T00-58-04-Q{1,2,7}-on`.
+- **Result:** all three tasks failed before writing. Nothing in the pipeline's logic was at fault; two faults
+  outside it were.
+  1. **Every PubMed search was refused by Valyu:** "Insufficient max_price. Search requires max_price >= 1.88 for
+     your query". The client sent 1.57 for 5 PubMed results, priced as 5 × $0.0003125 × 1,000, but Valyu wants the
+     price of 6. Web and trial searches went through. The client now prices one extra result (fixed in the engine
+     at b06fe8f). A free probe grid (every call sent max_price 0.01, so each one is refused and names its minimum)
+     measures the exact rule.
+  2. **Gemini on Vertex refused some calls:** HTTP 403 "Access requires an eligible paid billing account in a
+     supported region, subject to our terms and policies." Calls in the same minute succeeded or failed with no
+     pattern in size or format: a 5-word call failed and a 1,500-character call worked. This is a project or region
+     setting, under investigation.
+- **How the pipeline handled it:** a free replay with the planner's real answers, the same refusals and stand-in
+  results (`scripts/replay-run0.ts`):
+  - Each refused search is recorded as `failed` with "The search service refused this search."
+  - Its money reservation is released, and nothing is counted as possibly charged: Valyu does not charge a refusal,
+    and the probe's refusal showed $0 deducted.
+  - Q2, where all four searches were PubMed, ended with the refusal as its reason (`provider_rejected`), as the
+    contract says.
+  - Q1 carried on with its web and trial results until the follow-up check, whose refused model call ended the
+    task.
+- **What this teaches:**
+  - (a) Valyu's minimum price is not "results × price per result". Only a real call could show that.
+  - (b) A model failure in the optional follow-up check currently fails the whole task, although round 1 holds
+    sources. Going on without round 2 and marking the report partial would be better. That is a proposal, not
+    yet built.
+  - (c) For Q2 and Q7 the planner sent 4 of its 4 and 4 of its 5 searches to PubMed. One dataset going down then
+    takes most of the evidence with it. This is a point for the planner experiments.
+- **Cost:** model $0.029 (3 planner calls, 2 refused calls), Valyu $0.021.

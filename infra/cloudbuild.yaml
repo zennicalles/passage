@@ -1,0 +1,10 @@
+# Builds the one image used by both Cloud Run services. Started by infra/deploy.sh:
+#   gcloud builds submit --config=infra/cloudbuild.yaml --substitutions=_IMAGE=<image:tag> ...
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ["build", "--tag", "${_IMAGE}", "."]
+images: ["${_IMAGE}"]
+options:
+  # Required when the build runs as our own service account instead of the default one.
+  logging: CLOUD_LOGGING_ONLY
+timeout: 1200s

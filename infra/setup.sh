@@ -84,16 +84,21 @@ gcloud firestore databases describe --database='(default)' >/dev/null 2>&1 \
   || gcloud firestore databases create --database='(default)' --location="$REGION" \
        --type=firestore-native --edition=standard --format=none
 
-# The task list: one browser's tasks, newest first. Field names are the ones stored by apps/api.
-say "Firestore index for the task list"
-if gcloud firestore indexes composite list --format='value(name)' \
-    --filter='queryScope=COLLECTION AND name~/collectionGroups/tasks/' | grep -q .; then
-  echo "exists"
-else
-  gcloud firestore indexes composite create --collection-group=tasks --query-scope=collection \
-    --field-config=field-path=clientId,order=ascending \
-    --field-config=field-path=createdAt,order=descending --async
-fi
+# Two composite indexes on tasks, with the field names apps/api stores:
+# the task list (one browser's tasks, newest first), and stale tasks past their 30-minute deadline.
+make_index() {   # field-config...
+  local out
+  if out="$(gcloud firestore indexes composite create --collection-group=tasks --query-scope=collection "$@" --async 2>&1)"; then
+    echo "creating"
+  elif grep -qi "already exists" <<<"$out"; then
+    echo "exists"
+  else
+    echo "$out" >&2; return 1
+  fi
+}
+say "Firestore indexes"
+make_index --field-config=field-path=clientId,order=ascending --field-config=field-path=createdAt,order=descending
+make_index --field-config=field-path=status,order=ascending --field-config=field-path=hardDeadlineAt,order=ascending
 
 # ---------- 7. Bucket for raw search responses ----------
 say "Bucket gs://$BUCKET"

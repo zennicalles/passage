@@ -92,23 +92,26 @@ function retryAfterMs(seconds: number | undefined): number {
   return typeof seconds === 'number' && seconds > 0 ? Math.min(seconds * 1000, 30_000) : RATE_LIMIT_WAIT_MS;
 }
 
-export function valyuWorstCaseUsd(options: ValyuSearchOptions): number {
+function dearestPricePerResult(options: ValyuSearchOptions): number {
   const sources = options.includedSources ?? [];
-  const perResult =
-    sources.length > 0
-      ? Math.max(...sources.map((s) => VALYU_PRICE_PER_RESULT_USD[s] ?? VALYU_MAX_PRICE_PER_RESULT_USD))
-      : options.searchType === 'web'
-        ? VALYU_PRICE_PER_RESULT_USD.web!
-        : VALYU_MAX_PRICE_PER_RESULT_USD;
-  // INTERIM: one result more than asked for. Valyu's own pre-check wanted 1.88 for 5 PubMed results (6 × the price)
-  // but 0.94 for 3 (3 ×), seen by research on real calls on 12 Dec; its exact rule is not known yet. The reservation
-  // and max_price move together, so the cap still covers anything Valyu may charge under the max_price we send.
-  return (options.maxNumResults + 1) * perResult;
+  if (sources.length > 0) return Math.max(...sources.map((s) => VALYU_PRICE_PER_RESULT_USD[s] ?? VALYU_MAX_PRICE_PER_RESULT_USD));
+  return options.searchType === 'web' ? VALYU_PRICE_PER_RESULT_USD.web! : VALYU_MAX_PRICE_PER_RESULT_USD;
 }
 
-/** Valyu's max_price is dollars per 1,000 such requests: our worst case × 1,000, rounded up to the cent. */
+/** The most one search can be charged: every result asked for, at the dearest dataset's price. The reservation. */
+export function valyuWorstCaseUsd(options: ValyuSearchOptions): number {
+  return options.maxNumResults * dearestPricePerResult(options);
+}
+
+/**
+ * The max_price we send, in dollars per 1,000 requests. It only has to pass Valyu's pre-check, which is not the
+ * charge: research's probes (12 Dec 2026, every refusal free) found the check wants 3 × floor(n / 2) results at
+ * $0.0003125 for academic datasets, trials included (trials are charged $0.005 a result), and n results at
+ * $0.000625 for web. ceil(1.5 n) results at the dearest price passes all of them. Because the check sits below the
+ * charge for trials, max_price does not bound what we pay; the reservation above does.
+ */
 export function maxPriceFor(options: ValyuSearchOptions): number {
-  return Math.ceil(valyuWorstCaseUsd(options) * 1000 * 100) / 100;
+  return Math.ceil(Math.ceil(1.5 * options.maxNumResults) * dearestPricePerResult(options) * 1000 * 100) / 100;
 }
 
 export function createValyuClient(config: ValyuClientConfig): ValyuClient {

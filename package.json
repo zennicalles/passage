@@ -18,6 +18,7 @@
     "typecheck": "pnpm -r --parallel typecheck",
     "build": "pnpm -r build",
     "test": "vitest run",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test:store": "node apps/api/scripts/test-store.mjs"
   }
 }

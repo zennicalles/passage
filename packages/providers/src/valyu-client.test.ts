@@ -153,18 +153,27 @@ describe('pacer', () => {
 });
 
 describe('prices', () => {
-  it('reserves the dearest named dataset for every result, plus one', () => {
-    expect(valyuWorstCaseUsd({ includedSources: ['valyu/valyu-pubmed', 'valyu/valyu-clinical-trials'], maxNumResults: 10, responseLength: 'short' })).toBeCloseTo(0.055);
+  it('reserves every result asked for at the dearest named dataset', () => {
+    expect(valyuWorstCaseUsd({ includedSources: ['valyu/valyu-pubmed', 'valyu/valyu-clinical-trials'], maxNumResults: 10, responseLength: 'short' })).toBeCloseTo(0.05);
   });
 
   it('prices an unknown dataset or an unscoped search at the dearest known', () => {
-    expect(valyuWorstCaseUsd({ includedSources: ['valyu/new-thing'], maxNumResults: 1, responseLength: 'short' })).toBe(0.016);
-    expect(valyuWorstCaseUsd({ maxNumResults: 1, responseLength: 'short' })).toBe(0.016);
+    expect(valyuWorstCaseUsd({ includedSources: ['valyu/new-thing'], maxNumResults: 2, responseLength: 'short' })).toBe(0.016);
+    expect(valyuWorstCaseUsd({ maxNumResults: 2, responseLength: 'short' })).toBe(0.016);
   });
 
-  it('sends a max_price Valyu accepted on real calls: 3 PubMed results needed 0.94, 5 needed 1.88', () => {
-    expect(maxPriceFor(pubmed)).toBeGreaterThanOrEqual(0.94);
-    expect(maxPriceFor({ ...pubmed, maxNumResults: 5 })).toBeGreaterThanOrEqual(1.88);
+  // The lowest max_price Valyu accepted, by results asked for (research's probes, 12 Dec 2026).
+  const trials = ['valyu/valyu-clinical-trials'];
+  it.each([
+    ['pubmed', { includedSources: ['valyu/valyu-pubmed'] }, [[2, 0.94], [3, 0.94], [4, 1.88], [5, 1.88], [6, 2.81], [8, 3.75], [10, 4.69], [20, 9.38]]],
+    ['trials', { includedSources: trials }, [[2, 0.94], [4, 1.88], [5, 1.88], [6, 2.81], [10, 4.69]]],
+    ['pubmed+trials', { includedSources: ['valyu/valyu-pubmed', ...trials] }, [[2, 0.94], [4, 1.88], [5, 1.88], [6, 2.81], [10, 4.69]]],
+    ['web', { searchType: 'web' as const }, [[2, 1.25], [4, 2.5], [5, 3.12], [6, 3.75], [10, 6.25]]],
+  ] as const)('sends a max_price Valyu accepts for %s', (_name, scope, table) => {
+    for (const [n, needed] of table) {
+      const options: ValyuSearchOptions = { ...scope, includedSources: 'includedSources' in scope ? [...scope.includedSources] : undefined, maxNumResults: n, responseLength: 4000 };
+      expect(maxPriceFor(options)).toBeGreaterThanOrEqual(needed);
+    }
   });
 });
 

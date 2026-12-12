@@ -126,9 +126,11 @@ export async function startFakeValyu(options: FakeValyuOptions = {}): Promise<Fa
       : madeUpResults(query, body);
     const costUsd = results.reduce((sum, r) => sum + priceOf(String(r.source)), 0);
 
-    // Valyu checks the request's worst case against max_price before searching, and refuses with 400.
+    // Valyu checks the request's worst case against max_price before searching, and refuses with 400. Its exact
+    // rule is not known yet (see valyuWorstCaseUsd); the fake checks results asked for × the dearest price.
     const sources = Array.isArray(body.included_sources) ? (body.included_sources as string[]) : [];
-    const worstPerResult = sources.length > 0 ? Math.max(...sources.map(priceOf)) : VALYU_MAX_PRICE_PER_RESULT_USD;
+    const worstPerResult =
+      sources.length > 0 ? Math.max(...sources.map(priceOf)) : body.search_type === 'web' ? priceOf('web') : VALYU_MAX_PRICE_PER_RESULT_USD;
     const needed = Number(body.max_num_results ?? 10) * worstPerResult * 1000;
     if (body.max_price !== undefined && Number(body.max_price) + 1e-9 < needed) {
       return json(400, { success: false, error: `Insufficient max_price. Search requires max_price >= ${needed.toFixed(2)} for your query` });
