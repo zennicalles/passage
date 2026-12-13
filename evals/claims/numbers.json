@@ -923,6 +923,22 @@
    ]
   },
   {
+   "id": "writer-subgroup-check",
+   "statement": "In 234 saved reports, 72 headline and answer sentences pair a ratio with a patient group; the report writer, reading them, found 1 that gives the ratio for the wrong group, and a check by proximity, not built, fires on 57 of the 72 (no word of the group within 120 characters of the ratio in the cited passages)",
+   "value": "1 wrong of 72; check fires on 57",
+   "run": "evals/runs/subgroup-check (code.json, counted by src/writer/subgroup-check.ts)",
+   "countedOn": "every saved writer run and published task view, 234 reports; none held out",
+   "countedBy": "code, hand-checked",
+   "limit": "The 1 wrong group is the report writer's own reading of its own output, not a blind one. The check's patterns and window were set while looking at these reports, so its rate is in-sample, and it is mostly false alarms: 57 fires for 1 wrong. A wrong group whose words happen to sit near the ratio cannot be caught. Raw reports not in the repository: the saved writer runs and task views the count read (sources' passages). The figures are read from the committed code.json, which src/writer/subgroup-check.ts made from them; the report writer's own script, written separately from the same definitions, fires on the same sentences.",
+   "figures": [
+    "234",
+    "72",
+    "1",
+    "57",
+    "120"
+   ]
+  },
+  {
    "id": "writer-reask-numbers",
    "statement": "Adding numbers not found to the writer's one re-ask cut those flags only from 60 to 52 on 20 reports, while re-asks rose from 9 to 18 (45% to 90%) and mean writing time from 46 s to 62 s; it was not kept",
    "value": "flags 60→52; re-asks 45%→90%",

@@ -56,6 +56,8 @@ const RAW_NOT_HERE: { ids: string[]; note: string }[] = [
     note: 'The full writer runs are not in the repository (sources\' passages). Slim copies holding what the count reads are in evals/runs/writer-slim, and a test recounts the flags and re-asks in code.json from them; own reports cited is the report writer\'s own count, not recounted here.' },
   { ids: ['writer-label-check'],
     note: 'Raw reports not in the repository: the saved writer runs and task views the count read (sources\' passages). The figures are read from the committed code.json, which src/writer/label-check.ts made from them; the research package\'s own script, written separately from the same definitions, gives the same rows.' },
+  { ids: ['writer-subgroup-check'],
+    note: 'Raw reports not in the repository: the saved writer runs and task views the count read (sources\' passages). The figures are read from the committed code.json, which src/writer/subgroup-check.ts made from them; the report writer\'s own script, written separately from the same definitions, fires on the same sentences.' },
   { ids: ['writer-reask-numbers'],
     note: 'Raw runs not in the repository: the W4 and W4b writer runs (sources\' passages). The figures are read from the committed code.json counted from them.' },
   { ids: ['retrieval-preprints'],
@@ -551,6 +553,18 @@ export function buildClaims(): Claim[] {
     countedBy: 'code',
     limit: `The narrow form was fitted after seeing where the check fired, so its ${lc.narrow} of ${lc.narrow} are in-sample. That those ${lc.narrow} are real mislabels is the report writer's own reading of its own output, not a blind one. A wrong name that appears in no held source cannot be caught by either form.` },
   [String(lc.narrow), String(lc.rows), String(lc.reports), String(lc.broad)]);
+
+  // A subgroup-figure check, counted on saved reports; not built. The one wrong group is the report writer's reading.
+  const sg = json<{ reports: number; candidates: number; fires: number; window: number }>('runs/subgroup-check/code.json');
+  const SG_WRONG = 1; // the report writer's reading of the candidate sentences, not counted by code
+  add({ id: 'writer-subgroup-check',
+    statement: `In ${sg.reports} saved reports, ${sg.candidates} headline and answer sentences pair a ratio with a patient group; the report writer, reading them, found ${SG_WRONG} that gives the ratio for the wrong group, and a check by proximity, not built, fires on ${sg.fires} of the ${sg.candidates} (no word of the group within ${sg.window} characters of the ratio in the cited passages)`,
+    value: `${SG_WRONG} wrong of ${sg.candidates}; check fires on ${sg.fires}`,
+    run: 'evals/runs/subgroup-check (code.json, counted by src/writer/subgroup-check.ts)',
+    countedOn: `every saved writer run and published task view, ${sg.reports} reports; none held out`,
+    countedBy: 'code, hand-checked',
+    limit: `The ${SG_WRONG} wrong group is the report writer's own reading of its own output, not a blind one. The check's patterns and window were set while looking at these reports, so its rate is in-sample, and it is mostly false alarms: ${sg.fires} fires for ${SG_WRONG} wrong. A wrong group whose words happen to sit near the ratio cannot be caught.` },
+  [String(sg.reports), String(sg.candidates), String(SG_WRONG), String(sg.fires), String(sg.window)]);
 
   // W4b: numbers not found added to the one re-ask. Not kept.
   const w4b = json<Record<'W4' | 'W4b', E11Code & { numberFlags: { flags: number } }>>('runs/w4b/code.json');
