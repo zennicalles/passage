@@ -1,5 +1,7 @@
 // The private worker: POST /run, called only by Cloud Tasks (Cloud Run checks the queue's identity token before
 // the request reaches us). 200 = the task is final, drop the message; 503 + Retry-After = deliver it again later.
+// POST /sweep, called only by Cloud Scheduler (its own service account, checked by Cloud Run the same way): fails
+// every task past its 30-minute wall clock that nobody has read, so its share of the day's budget goes back.
 import { Hono } from 'hono';
 import { RunRequest, type ErrorBody } from '@research-service/shared';
 import { addHealth } from '../health.ts';
@@ -7,9 +9,25 @@ import { describeBug, type Logger } from '../log.ts';
 import { takeTxStats, watchTxStats } from '../store/tx.ts';
 import type { RunAnswer } from '../worker/run-task.ts';
 
-export function createWorkerApp(run: (taskId: string) => Promise<RunAnswer>, log: Logger): Hono {
+export function createWorkerApp(run: (taskId: string) => Promise<RunAnswer>, log: Logger, sweep?: () => Promise<number>): Hono {
   const app = new Hono();
   addHealth(app);
+
+  if (sweep) {
+    app.post('/sweep', async (c) => {
+      const started = Date.now();
+      try {
+        const repaired = await sweep();
+        log('INFO', 'sweep: done', { repaired, ms: Date.now() - started });
+        return c.json({ repaired }, 200);
+      } catch (error) {
+        // The scheduler calls again in five minutes; each repair is its own transaction, so nothing is half done.
+        log('ERROR', 'sweep: failed', describeBug(error));
+        const body: ErrorBody = { error: { code: 'internal', message: 'The sweep failed; the next one will try again.' } };
+        return c.json(body, 500);
+      }
+    });
+  }
 
   app.post('/run', async (c) => {
     const parsed = RunRequest.safeParse(await c.req.json().catch(() => undefined));

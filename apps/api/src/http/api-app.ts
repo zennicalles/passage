@@ -83,15 +83,19 @@ export function createApiApp(deps: ApiDeps): Hono<Vars> {
       const where = issue.path.length ? `${issue.path.join('.')}: ` : '';
       return fail(c, 400, 'validation_failed', `${where}${issue.message}`);
     }
+    // The key is required: it is what makes sending the request again safe, after a lost response or a 503 below.
+    // Without one, every resend would be a new task, and the first would hold its share of the day's budget until
+    // it timed out unread.
     const idempotencyKey = c.req.header('Idempotency-Key');
-    if (idempotencyKey !== undefined && !OPAQUE.test(idempotencyKey)) return fail(c, 400, 'validation_failed', 'Idempotency-Key must be 1-128 letters, digits or ._:- (a UUID works).');
+    if (idempotencyKey === undefined) return fail(c, 400, 'validation_failed', 'Send an Idempotency-Key header (a UUID works). Sending the request again with the same key returns the same task.');
+    if (!OPAQUE.test(idempotencyKey)) return fail(c, 400, 'validation_failed', 'Idempotency-Key must be 1-128 letters, digits or ._:- (a UUID works).');
     if (parsed.data.options?.simulateFailure && !deps.allowSimulatedFailures) {
       return fail(c, 400, 'simulation_disabled', 'Simulated failures are turned off on this server.');
     }
 
     const outcome = await store.createTask({
       clientId: c.get('clientId'),
-      ...(idempotencyKey ? { idempotencyKey } : {}),
+      idempotencyKey,
       question: parsed.data.question,
       ...(parsed.data.options ? { options: parsed.data.options } : {}),
     });

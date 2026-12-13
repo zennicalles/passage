@@ -1,5 +1,6 @@
-// How the api hands a task to the worker. In the cloud: a Cloud Tasks message, named after the task, so a second
-// enqueue of the same task is refused by Cloud Tasks itself (ALREADY_EXISTS counts as success). Locally and in tests:
+// How the api hands a task to the worker. In the cloud: a Cloud Tasks message, named after the task, which stops most
+// double sends (ALREADY_EXISTS counts as success). The design does not rely on it: the worker's lease and generation
+// make a second delivery harmless whenever it comes. Locally and in tests:
 // an in-process queue with the same retry rule, so the whole flow runs without Google.
 import { queueTaskName } from '../store/ids.ts';
 import type { RunAnswer } from '../worker/run-task.ts';

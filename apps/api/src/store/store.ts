@@ -41,10 +41,15 @@ export interface StoreConfig {
   now?: () => number;
   /** Where a stale task's repair is reported. Default: nowhere (tests). */
   log?: Logger;
+  /** Stale tasks repaired per query, by a create that needs room or by the sweep. Default 50. */
+  sweepBatch?: number;
 }
 
-/** Where a stale task was found: the read of its own page, a list, a create that needed room, or a worker's claim. */
-type RepairVia = 'read' | 'list' | 'create' | 'claim';
+/**
+ * Where a stale task was found: the read of its own page, a list, a create that needed room, a worker's claim, or
+ * the scheduled sweep.
+ */
+type RepairVia = 'read' | 'list' | 'create' | 'claim' | 'sweep';
 
 /** Cloud Run's published price for 1 vCPU and 512 MiB, per second of instance time. Compute cost is this × time: an estimate. */
 export const COMPUTE_USD_PER_SECOND = 0.00002525;
@@ -217,7 +222,7 @@ export function createStore(db: Firestore, config: StoreConfig) {
     });
   }
 
-  async function repairIfStale(taskId: string, via: RepairVia): Promise<void> {
+  async function repairIfStale(taskId: string, via: RepairVia): Promise<boolean> {
     let repaired: TaskDoc | undefined;
     await transaction(db, taskId, async (tx) => {
       repaired = undefined;
@@ -229,6 +234,7 @@ export function createStore(db: Firestore, config: StoreConfig) {
       repaired = task;
     }, { name: 'repair stale task' });
     if (repaired) reportRepair(repaired, via);
+    return repaired !== undefined;
   }
 
   const isStale = (task: TaskDoc) => !isFinal(task) && now() >= task.hardDeadlineAt.toMillis();
@@ -243,15 +249,30 @@ export function createStore(db: Firestore, config: StoreConfig) {
     return docs.map((t) => byId.get(t.id) ?? t);
   }
 
-  /** Tasks past their wall clock that nobody has read since: failed now, so their caps go back to the day. */
-  async function repairStaleTasks(): Promise<number> {
+  const sweepBatch = config.sweepBatch ?? 50;
+
+  /**
+   * Tasks past their wall clock that nobody has read since: failed now, so their caps go back to the day. One batch;
+   * returns how many were found stale and how many this call repaired (another reader may have repaired one first).
+   */
+  async function repairStaleTasks(via: RepairVia = 'create'): Promise<{ found: number; repaired: number }> {
     const stale = await tasks
       .where('status', 'in', ['queued', 'running'])
       .where('hardDeadlineAt', '<=', Timestamp.fromMillis(now()))
-      .limit(50)
+      .limit(sweepBatch)
       .get();
-    await Promise.all(stale.docs.map((d) => repairIfStale(d.id, 'create')));
-    return stale.size;
+    const done = await Promise.all(stale.docs.map((d) => repairIfStale(d.id, via)));
+    return { found: stale.size, repaired: done.filter(Boolean).length };
+  }
+
+  /** The scheduled sweep: batches until one comes back short, so a backlog of any size is cleared in one call. */
+  async function sweepStaleTasks(): Promise<number> {
+    let repaired = 0;
+    for (;;) {
+      const batch = await repairStaleTasks('sweep');
+      repaired += batch.repaired;
+      if (batch.found < sweepBatch) return repaired;
+    }
   }
 
   async function tryCreate(input: { clientId: string; idempotencyKey?: string; question: string; options?: TaskOptions }): Promise<CreateOutcome> {
@@ -314,7 +335,7 @@ export function createStore(db: Firestore, config: StoreConfig) {
     async createTask(input: { clientId: string; idempotencyKey?: string; question: string; options?: TaskOptions }): Promise<CreateOutcome> {
       const first = await tryCreate(input);
       if (first.kind !== 'daily_cap_reached' && first.kind !== 'too_many_running') return first;
-      if ((await repairStaleTasks()) === 0) return first;
+      if ((await repairStaleTasks()).found === 0) return first;
       return tryCreate(input);
     },
 
@@ -458,6 +479,7 @@ export function createStore(db: Firestore, config: StoreConfig) {
     },
 
     repairStaleTasks,
+    sweepStaleTasks,
   };
 }
 

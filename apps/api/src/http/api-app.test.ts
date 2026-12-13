@@ -70,7 +70,8 @@ async function setup(opts: { store?: Partial<StoreConfig>; queue?: 'run' | 'hold
       headers: { ...(init.key === null ? {} : { Authorization: `Bearer ${init.key ?? KEY}` }), 'Content-Type': 'application/json', ...init.headers },
       ...(init.body !== undefined ? { body: typeof init.body === 'string' ? init.body : JSON.stringify(init.body) } : {}),
     });
-  const post = (body: unknown, headers: Record<string, string> = {}) => call('/tasks', { method: 'POST', body, headers });
+  // Every create carries a fresh Idempotency-Key unless the test gives its own.
+  const post = (body: unknown, headers: Record<string, string> = {}) => call('/tasks', { method: 'POST', body, headers: { 'Idempotency-Key': randomUUID(), ...headers } });
   return { app, store, fake, logs, enqueued, call, post, idle: () => inProcess.idle() };
 }
 
@@ -129,6 +130,17 @@ describe.skipIf(!emulator)('API', { timeout: 30_000 }, () => {
     const view = (await (await call(`/tasks/${task.id}`)).json()) as TaskView;
     expect(view).toMatchObject({ status: 'queued', progress: { stage: 'queued' } });
     expect(view.pollAfterMs).toBeGreaterThan(0);
+  });
+
+  it('refuses a create with no Idempotency-Key, so a resend can never make a second task', async () => {
+    const { call, store, enqueued } = await setup();
+    const res = await call('/tasks', { method: 'POST', body: { question: QUESTION } });
+    expect(res.status).toBe(400);
+    const { error } = ErrorBody.parse(await res.json());
+    expect(error.code).toBe('validation_failed');
+    expect(error.message).toContain('Idempotency-Key');
+    expect(await store.readDay(dayOf(Date.now()))).toBeUndefined();
+    expect(enqueued).toEqual([]);
   });
 
   it('replays the same Idempotency-Key as the same task, and refuses it with a different question', async () => {
@@ -257,6 +269,33 @@ describe('worker /run', () => {
     const res = await app.request('/run', { method: 'POST', body: JSON.stringify({ taskId: 'T' }) });
     expect(res.status).toBe(503);
     expect(res.headers.get('Retry-After')).toBe('30');
+  });
+});
+
+describe('worker /sweep (no emulator needed)', () => {
+  it('runs the sweep, answers 200 with how many it repaired, and logs it', async () => {
+    const logs: { severity: string; message: string; fields?: Record<string, unknown> }[] = [];
+    const app = createWorkerApp(async () => ({ status: 200, outcome: 'done' }) as never, (severity, message, fields) => void logs.push({ severity, message, fields }), async () => 3);
+    const res = await app.request('/sweep', { method: 'POST' });
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ repaired: 3 });
+    expect(logs).toMatchObject([{ severity: 'INFO', message: 'sweep: done', fields: { repaired: 3 } }]);
+  });
+
+  it('answers 500 and logs the error when the sweep fails, so the next scheduled call tries again', async () => {
+    const logs: { severity: string; message: string }[] = [];
+    const app = createWorkerApp(async () => ({ status: 200, outcome: 'done' }) as never, (severity, message) => void logs.push({ severity, message }), async () => {
+      throw new Error('firestore unavailable');
+    });
+    const res = await app.request('/sweep', { method: 'POST' });
+    expect(res.status).toBe(500);
+    expect(ErrorBody.parse(await res.json()).error.code).toBe('internal');
+    expect(logs).toMatchObject([{ severity: 'ERROR', message: 'sweep: failed' }]);
+  });
+
+  it('has no /sweep when the worker is built without one', async () => {
+    const app = createWorkerApp(async () => ({ status: 200, outcome: 'done' }) as never, () => {});
+    expect((await app.request('/sweep', { method: 'POST' })).status).toBe(404);
   });
 });
 

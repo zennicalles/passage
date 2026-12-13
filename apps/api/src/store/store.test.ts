@@ -136,6 +136,24 @@ describe.skipIf(!emulator)('store on the Firestore emulator', { timeout: 30_000 
       expect(lines).toEqual([]);
     });
 
+    it('the scheduled sweep fails stale tasks nobody reads, batch after batch until none is left, and leaves fresh ones', async () => {
+      const { lines, log } = logged();
+      // Batches of 2 and 5 stale tasks: two full batches and a short one, so the sweep must go round three times.
+      const { store, clock } = setup({ log, sweepBatch: 2 });
+      const stale: string[] = [];
+      for (let i = 0; i < 5; i++) stale.push(await createdId(store, randomUUID(), `client-${i}`));
+      clock.t += 31 * 60_000;
+      const fresh = await createdId(store, randomUUID(), 'fresh');
+      expect(await store.sweepStaleTasks()).toBe(5);
+      expect((await store.getTasksByIds([...stale, fresh])).map((t) => t.status)).toEqual([...stale.map(() => 'failed'), 'queued']);
+      expect((await store.readDay(dayOf(T0)))?.reservedUsd).toBeCloseTo(0.4, 9);
+      expect(lines.filter((l) => l.fields.via === 'sweep').map((l) => l.fields.taskId).sort()).toEqual([...stale].sort());
+      expect(lines.filter((l) => l.fields.via !== 'sweep')).toEqual([]);
+      // Nothing left: the next sweep repairs nothing and logs nothing.
+      expect(await store.sweepStaleTasks()).toBe(0);
+      expect(lines).toHaveLength(5);
+    });
+
     it('a stale running task found by a claim, a page read or a create is reported too, each by where it was found', async () => {
       const { lines, log } = logged();
       const { store, clock } = setup({ log, dailyCapUsd: 0.4 });

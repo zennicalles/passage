@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
     "questions:validate": "node src/questions/validate.ts",
     "questions:check-ids": "node src/questions/check-ids.ts",
     "questions:split": "node src/questions/split.ts",
