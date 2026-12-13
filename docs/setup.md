@@ -22,9 +22,10 @@ curl localhost:8080/health                    # 200; any other route needs Autho
 pnpm --filter web dev
 
 # 4. Checks.
-pnpm test                                     # unit and contract tests; no network, no keys; skips the emulator tests, saying so
-pnpm --filter web test                        # the website's own tests, under its own config
-pnpm test:store                               # store, worker and API tests on the Firestore emulator
+pnpm test                                     # every unit and contract test, the website's too; without a Firestore emulator it skips the store, API and worker tests, and its last line says how many
+pnpm --filter web test                        # the website's tests alone
+pnpm test:store                               # starts the Firestore emulator and runs every test against it, none skipped
+pnpm typecheck                                # every package, the website and evals included
 pnpm verify:clean                             # a fresh clone of HEAD: install, typecheck, lint, every test, bundle check (see below)
 ```
 
