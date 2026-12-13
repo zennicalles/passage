@@ -900,3 +900,24 @@ limit (above, "Designs are not weighed against each other in the answer").
 - The design count was 0 in every report of both arms. The tuning questions with randomised evidence (Q1, Q2, Q5, Q7)
   cited no observational source in the headline or answer in either arm, as the free check before the rule suggested.
 
+
+## Not shipped: a study-label check (counted 13 Dec, free; no model call)
+
+**Why.** In the regenerated dexamethasone example, a key-studies row is labelled "High vs low dose dexamethasone trial
+(Oklahoma)" but cites only the Spanish trial's paper (PubMed 34916266); "Oklahoma" is in another held source (the
+University of Oklahoma trial, NCT04707534) that the report does not cite. The question was whether code could catch
+such a label.
+
+**The count (label-check.mjs, which states both forms exactly).** Over the saved tuning runs in the writer's run
+backups and the published examples, old and new (239 files, 234 readable reports, 935 table rows; no held-out run):
+- Broad form (every distinguishing word of the label is in a source the row cites, searched whole): fires on 94 rows
+  (10%). Most are correct labels written differently from the source (UK and US spelling, a trademark sign, formula
+  subscripts, an en dash, "Danish" for "Denmark") or a descriptive word the writer added. 26 are "ARIC" on the Cohen
+  2006 row: a correct name that came from the model's memory, not the source.
+- Narrow form (a Capitalised word of the label, a place or surname, that is not in the cited sources but is in another
+  held source): fires on 2 rows, the Oklahoma row and an old W4 run's "PROSPER R46L analysis (Sun et al, 2008)", whose
+  cited paper is Polisecki et al. 2008 ("Sun" is an author of another held source).
+
+**Caveats.** The narrow form was fitted on these same rows after the broad form's fires were seen, so its 2 of 2 is
+in-sample. That both are real mislabels is my reading against each source's title and authors, not a blind one. It
+cannot catch a wrong name that appears in no held source. It is kept as one next-steps line, not built.
