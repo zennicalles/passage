@@ -947,3 +947,22 @@ the four W11 replays of the earlier task's evidence).
 
 **Caveat.** 72 read, by the writer, not blind: the 1 in 72 is my reading of my own writer's output, and only blind
 readers could count this class properly. The counts of candidates and fires are evals' claim `writer-subgroup-check`. The disclosure of the example's headline sits beside its link in the README.
+
+## Known code faults in the key-studies table (found 14 Dec in the final examples; not fixed)
+
+Report-rendering code is frozen after the final example remake, so that the live examples match the code that made
+them. These two faults are named here, and in docs/limitations.md, instead of fixed.
+
+1. **A platform trial's registry record fills the design cell of every row it backs.** In the dexamethasone example
+   (fdcm4vefexalgpchfaxv) all three RECOVERY rows read "Phase 3, 70,000 planned; Pneumonia": the whole platform's
+   planned enrolment and its registry condition. The comparisons in those rows randomised 6,425, 477 and 1,272
+   patients (their papers' passages).
+2. **A registry intervention with no dose or comparator fills the intervention cell as it stands.** The same
+   example's CoDEX row reads only "Dexamethasone"; its paper states intravenous dexamethasone plus standard care
+   against standard care alone.
+
+**Next step (not done).** In `registryCells` (src/write.ts): when one registry record backs more than one row, or the
+record is a platform trial, show the population the row's paper gives and leave the registry's enrolment and
+condition out; when the registry intervention names no comparator, keep the comparator the row's paper gives.
+Estimate: about an hour of code and tests, then a verify. The examples would need one more remake to show it, so the
+README would say which code made them until then.
