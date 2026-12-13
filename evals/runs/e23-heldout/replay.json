@@ -1,0 +1,81 @@
+{
+ "about": "Round 1 search lists of the 13 held-out questions x 3 settings, replayed from the held-out run ledgers by evals/src/run/heldout-replay.ts with empty searches and no paid call, before (main) and after the question-kind step. Each hash is sha256 (first 16 hex) of one list; equal hashes are byte-identical queries, families and sources.",
+ "before": {
+  "commit": "2cb06f01f8dd",
+  "searches": 283,
+  "kindCalls": 0
+ },
+ "after": {
+  "commit": "90c8f15ecbc0",
+  "searches": 283,
+  "kindCalls": 39
+ },
+ "identical": true,
+ "hashes": {
+  "q02": {
+   "control": "959ef9372d7e3f41",
+   "off": "fcce2bf62286099c",
+   "on": "2554eeb83cd5b455"
+  },
+  "q03": {
+   "control": "59dce4cd9bb45610",
+   "off": "865abd242f6d73ec",
+   "on": "29c2ec19d3f81f4f"
+  },
+  "q05": {
+   "control": "2d1de7da7fd5d6bd",
+   "off": "86a47177043c5bdd",
+   "on": "6d7cf45842254470"
+  },
+  "q06": {
+   "control": "faf40d93c540b9e6",
+   "off": "c6964c8c1ac2a254",
+   "on": "70c45f500da4410f"
+  },
+  "q08": {
+   "control": "9eaf6c046741ab3a",
+   "off": "723d368235b6e1f3",
+   "on": "859c40a0c7bee637"
+  },
+  "q13": {
+   "control": "24d86af131cc4082",
+   "off": "e24a6c3f11c962b1",
+   "on": "70db1cca38c3a69b"
+  },
+  "q22": {
+   "control": "50839cf636d49141",
+   "off": "1e81d7a993cae507",
+   "on": "5712d95700fe3aca"
+  },
+  "q24": {
+   "control": "fabee55433a74af7",
+   "off": "6cda9fbc649b0e24",
+   "on": "6289b201f0244cab"
+  },
+  "q28": {
+   "control": "272162e14f27184a",
+   "off": "11b762ab9126b703",
+   "on": "3a0e39b9bacb2b66"
+  },
+  "q29": {
+   "control": "adc6fbeef0a59a6c",
+   "off": "dd9c4bb972261de4",
+   "on": "65aa408a98420054"
+  },
+  "q30": {
+   "control": "2654a6c477b335db",
+   "off": "09cfabb7aaaee6c9",
+   "on": "01eea6f9da29233d"
+  },
+  "q36": {
+   "control": "ba9dfbb523c30e36",
+   "off": "5284955a8f0a1a10",
+   "on": "f017caaf91b162b5"
+  },
+  "q40": {
+   "control": "53c3fa215761d70f",
+   "off": "b7617cca8c3d8fbe",
+   "on": "ef37f1a4c61b05f6"
+  }
+ }
+}
