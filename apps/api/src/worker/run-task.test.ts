@@ -231,6 +231,27 @@ describe.skipIf(!emulator)('worker runTask', { timeout: 30_000 }, () => {
     expect((await store.readTaskDoc(taskId))?.budget.possiblyChargedUsd).toBe(0);
   });
 
+  it('lets the pipeline read its own ledger, so a resumed task can tell what an earlier attempt recorded', async () => {
+    const seen: unknown[][] = [];
+    const pipeline: RunPipeline = async (ctx) => {
+      seen.push(await Promise.all(['probe-1-00', 'search-1-00', 'never-1-00'].map((k) => ctx.stepState!(k))));
+      await ctx.progress.questionKind?.({ kind: 'non_clinical', by: 'model' });
+      await ctx.runStep({ key: 'probe-1-00', kind: 'code', worstCaseUsd: 0, run: async () => ({ value: 'kept', costUsd: 0 }) });
+      return stubPipeline(ctx);
+    };
+    const faults = faultOnce('afterLedgerCommit', (step) => step === 'search-1-00');
+    const { store, deps, time, taskId } = await setup({ pipeline, faults });
+    await expect(runTask(deps, taskId)).rejects.toThrow('simulated crash');
+    // The kind is on the task while it runs, before any result.
+    expect((await store.getTask(taskId))!.progress.questionKind).toEqual({ kind: 'non_clinical', by: 'model' });
+    time.t += LEASE_MS + 1;
+    expect(await runTask(deps, taskId)).toEqual({ status: 200, outcome: 'complete' });
+    expect(seen).toEqual([
+      [undefined, undefined, undefined],
+      ['done', 'done', undefined],
+    ]);
+  });
+
   it('after a kill during the writer call, the restart re-runs only the writer and counts the lost call', async () => {
     const faults = faultOnce('afterPaidCall', (step) => step === 'write-1-00');
     const { store, deps, fake, model, time, taskId } = await setup({ faults });

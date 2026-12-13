@@ -5,7 +5,7 @@ import type { FailedReason, Stage } from './lists.ts';
 import type { ModelClient, ValyuClient } from './providers.ts';
 import type { TaskOptions } from './request.ts';
 import type { Source } from './source.ts';
-import type { PlanItem, Report, SearchRecord } from './task.ts';
+import type { PlanItem, QuestionKind, Report, SearchRecord } from './task.ts';
 import type { z } from 'zod';
 
 export interface StepSpec<T> {
@@ -22,6 +22,11 @@ export interface StepSpec<T> {
   optional?: boolean;
   /** The writer's money is set aside when the task starts; its steps draw on that, not on what research left. */
   fromWriterReserve?: boolean;
+  /**
+   * false: a paid step that does not count toward the task's paid-call limit (maxSteps). Its money still reserves
+   * and counts against the cap like any other. For the question-kind call, so the clinical path's calls are unchanged.
+   */
+  countsTowardStepLimit?: false;
   /** Does the work. The value must survive JSON (it is saved and replayed). Return what the attempt really cost. */
   run(signal: AbortSignal): Promise<{ value: T; costUsd: number }>;
 }
@@ -52,13 +57,23 @@ export interface ProgressSink {
   search(record: SearchRecord): Promise<void>;
   /** How many steps the task now expects to run (set once the plan exists, raised if a follow-up round is added). */
   totalSteps?(total: number): Promise<void>;
+  /** The question's kind, once known (before the plan is used, so an early failure still shows it). */
+  questionKind?(kind: QuestionKind): Promise<void>;
 }
+
+/** A step's record in the task's ledger: absent if it never began. */
+export type StepState = 'done' | 'pending' | 'failed';
 
 export interface PipelineContext {
   taskId: string;
   question: string;
   options: TaskOptions;
   runStep: RunStep;
+  /**
+   * Reads a step's record without running it, so the pipeline can tell a fresh task from a resumed one. The worker
+   * always sets it. Absent only where every task starts on an empty ledger (in-process runs), so absent = undefined.
+   */
+  stepState?(key: string): Promise<StepState | undefined>;
   valyu: ValyuClient;
   model: ModelClient;
   progress: ProgressSink;

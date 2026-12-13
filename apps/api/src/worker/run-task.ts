@@ -102,6 +102,7 @@ function progressSink(store: Store, taskId: string, generation: number): Progres
     stage: (stage, message) => store.updateProgress(taskId, generation, (p) => ({ ...p, stage, message })),
     plan: (items) => store.updateProgress(taskId, generation, (p) => ({ ...p, plan: items })),
     totalSteps: (total) => store.updateProgress(taskId, generation, (p) => ({ ...p, totalSteps: total })),
+    questionKind: (questionKind) => store.updateProgress(taskId, generation, (p) => ({ ...p, questionKind })),
     search: (record: SearchRecord) =>
       store.updateProgress(taskId, generation, (p) => {
         const searches = p.searches.some((s) => s.id === record.id) ? p.searches.map((s) => (s.id === record.id ? record : s)) : [...p.searches, record];
@@ -236,6 +237,8 @@ export async function runTask(deps: WorkerDeps, taskId: string): Promise<RunAnsw
       question: task.question,
       options: task.options,
       runStep: createRunStep({ ledger, owner: String(generation), signal: abort.signal, clock, faults }),
+      // A resumed task's earlier steps are in this ledger: the pipeline reads them to tell it from a fresh one.
+      stepState: async (key) => (await ledger.read(key))?.status,
       valyu: deps.valyu,
       model: deps.model,
       progress: progressSink(store, taskId, generation),

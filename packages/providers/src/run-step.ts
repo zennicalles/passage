@@ -76,6 +76,7 @@ export function createRunStep(config: RunStepConfig): RunStep {
         reserveUsd: paid ? spec.worstCaseUsd : 0,
         optional: spec.optional ?? false,
         fromWriterReserve: spec.fromWriterReserve ?? false,
+        ...(spec.countsTowardStepLimit === false ? { countsTowardStepLimit: false } : {}),
       });
       if (!begun.started) {
         if (!lastFailure) return { status: 'skipped', reason: begun.reason };

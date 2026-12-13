@@ -48,6 +48,8 @@ export interface BeginRequest {
   reserveUsd: number;
   optional: boolean;
   fromWriterReserve: boolean;
+  /** false: outside the paid-call limit (see StepSpec.countsTowardStepLimit). Absent = counted. */
+  countsTowardStepLimit?: boolean;
 }
 
 export interface StepLedger {
