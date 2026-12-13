@@ -89,6 +89,10 @@ here is fixed: the examples are single runs, published as they came.
   `docs/experiments/writer.md`; it is not made.
 - Check artefact: the headline's dose is flagged as not found because its citation leaves out the passage that
   states it.
+- Trial flag, sentence right: the limits sentence that RECOVERY was open-label, had no placebo group or defined
+  standard of care, and had high control-group mortality cites only a 2023 cohort paper, which says exactly that;
+  the page flags it because it names a trial without citing the trial's own record or paper, and the sentence
+  attributes it to "a 2023 paper" as it should.
 - Unclear: a meta-analysis sentence gives event counts without saying they are serious adverse events; and the
   passage's "no evidence of other later emerging harms" becomes "no other later emerging harms found".
 - Not a fault: HIGHLOWDEXA is listed under "Registry records with no results posted" while its paper is in the table;

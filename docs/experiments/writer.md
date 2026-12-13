@@ -948,7 +948,7 @@ the four W11 replays of the earlier task's evidence).
 **Caveat.** 72 read, by the writer, not blind: the 1 in 72 is my reading of my own writer's output, and only blind
 readers could count this class properly. The counts of candidates and fires are evals' claim `writer-subgroup-check`. The disclosure of the example's headline sits beside its link in the README.
 
-## Known code faults in the key-studies table (found 14 Dec in the final examples; not fixed)
+## Known code faults in the key-studies table (found 13 Dec in the final examples; not fixed)
 
 Report-rendering code is frozen after the final example remake, so that the live examples match the code that made
 them. These two faults are named here, and in docs/limitations.md, instead of fixed.
