@@ -6,7 +6,7 @@
 // tests that pin a real report's details do not change with them), sample-partial (stopped early),
 // sample-nothing (nothing found: completed/no_evidence) and sample-failed (a simulated provider failure).
 
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import { fileURLToPath } from 'node:url';
@@ -44,6 +44,8 @@ async function readJson(req: IncomingMessage): Promise<unknown> {
 }
 
 // Same rule as the real API: the id comes from the client id and the idempotency key, so a replay finds the task.
+const OPAQUE_KEY = /^[A-Za-z0-9._:-]{1,128}$/;
+
 function taskIdFor(clientId: string, idempotencyKey: string): string {
   return createHash('sha256').update(`${clientId}:${idempotencyKey}`).digest('hex').slice(0, 20);
 }
@@ -116,10 +118,12 @@ export function createFakeBackend(opts: FakeOptions): Server {
     if (req.method === 'POST' && url.pathname === '/tasks') {
       const checked = validate(await readJson(req));
       if (!checked.ok) return sendError(res, 400, 'validation_failed', checked.message);
-      // Same order and words as the real API: the key is required, checked after the body and before anything else.
-      const key = req.headers['idempotency-key'];
-      if (typeof key !== 'string' || key === '') {
-        return sendError(res, 400, 'validation_failed', 'Send an Idempotency-Key header (a UUID works). Sending the request again with the same key returns the same task.');
+      // Same order and words as the real API: the key is optional; one that is sent must be well formed, checked
+      // after the body and before anything else. Without a key, every POST starts a new task.
+      const sent = req.headers['idempotency-key'];
+      const key = typeof sent === 'string' ? sent : undefined;
+      if (key !== undefined && !OPAQUE_KEY.test(key)) {
+        return sendError(res, 400, 'validation_failed', 'Idempotency-Key must be 1-128 letters, digits or ._:- (a UUID works).');
       }
       const simulate = checked.request.options?.simulateFailure;
       if (simulate !== undefined) {
@@ -129,7 +133,7 @@ export function createFakeBackend(opts: FakeOptions): Server {
       if (opts.dailyCapReached) {
         return send(res, 429, { error: { code: 'daily_cap_reached', message: 'Today\'s research budget is used up. Try again tomorrow.', retryAfterSeconds: 3600 } });
       }
-      const id = taskIdFor(clientId ?? '', key);
+      const id = taskIdFor(clientId ?? '', key ?? randomUUID());
       const existing = tasks.get(id);
       if (existing) {
         const same = JSON.stringify(existing.request) === JSON.stringify(checked.request);
