@@ -84,7 +84,9 @@ vercel() { npx -y vercel@latest "$@"; }
 # version of the checker, runs the check now (a few minutes); a failed one stops the deploy. The commit must also be on
 # origin/main already: only pushed commits are deployed.   require_verified <full sha>
 require_verified() {
-  local ref="$1" commit record own
+  local ref="$1" commit record own free_mb
+  free_mb="$(node -e 'const s=require("fs").statfsSync(require("os").tmpdir());console.log(Math.floor(s.bavail*s.bsize/1e6))')"
+  [ "$free_mb" -ge 700 ] || { echo "Only $free_mb MB free on this machine (at least 700 MB needed): not deploying. Free some space first." >&2; exit 1; }
   commit="$(git rev-parse --short=12 "$ref")"
   git merge-base --is-ancestor "$ref" origin/main \
     || { echo "$commit is not on origin/main: only pushed commits are deployed. Push it first." >&2; exit 1; }

@@ -31,10 +31,17 @@ function freePort() {
   });
 }
 
-export function stop(child) {
-  if (child.exitCode !== null) return;
-  if (isWindows) spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
-  else process.kill(-child.pid, 'SIGTERM');
+export function stop(child, port) {
+  if (child.exitCode === null) {
+    if (isWindows) spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
+    else process.kill(-child.pid, 'SIGTERM');
+  }
+  // On Windows the launcher (cmd, gcloud, python) can exit before the Java process it started, which then has no
+  // parent and survives the tree kill above. Stop the emulator on this port by its command line as well.
+  if (isWindows && port) {
+    const find = `Get-CimInstance Win32_Process -Filter "Name='java.exe'" | Where-Object { $_.CommandLine -like '*cloud-firestore-emulator*' -and $_.CommandLine -match '--port=${port}(\\s|$)' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }`;
+    spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', find], { stdio: 'ignore' });
+  }
 }
 
 export async function startEmulator(purpose) {
@@ -89,7 +96,7 @@ while (!exited && Date.now() < deadline) {
   await new Promise((r) => setTimeout(r, 250));
 }
 const cleanUp = () => {
-  stop(emulator);
+  stop(emulator, port);
   try {
     rmSync(logDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   } catch {
