@@ -350,16 +350,15 @@ export function buildClaims(): Claim[] {
   const hr = json<{ readers: Record<'a' | 'b' | 'c', Reader>; n: number; agree: number; agreement: { rate: number; range: [number, number] }; kappa: { value: number }; splits: number; unanswered: number }>('runs/heldout-final-readers/agreement.json');
   const hplan = json<{ pairs: number; second: number }>('runs/heldout-final/plan.json');
   if (hr.readers.a.asked !== hplan.pairs || hr.readers.b.asked !== hplan.second || hr.readers.a.answered !== hw.supported.n) throw new Error('heldout-readers: the reader counts do not match the plan and the tally');
-  const share = Math.round((100 * hplan.second) / hplan.pairs);
   const rng = hr.agreement.range.map((x) => Math.round(x * 100));
   add({ id: 'heldout-readers',
-    statement: `On the held-out reports a second blind reader read a seeded ${share}% of the cited sentences (${hplan.second}); where both answered, the two agreed on ${hr.agree} of ${hr.n} (${Math.round(hr.agreement.rate * 100)}%, ${rng[0]} to ${rng[1]}; kappa ${hr.kappa.value.toFixed(2)}), and a third reader settled the ${hr.splits} splits. Every other sentence keeps the first reader's label`,
+    statement: `On the held-out reports a second blind reader read a seeded sample of ${hplan.second} of the ${hplan.pairs} cited sentences; where both answered, the two agreed on ${hr.agree} of ${hr.n} (${Math.round(hr.agreement.rate * 100)}%, ${rng[0]} to ${rng[1]}; kappa ${hr.kappa.value.toFixed(2)}), and a third reader settled the ${hr.splits} splits. Every other sentence keeps the first reader's label`,
     value: `${hr.agree}/${hr.n} agreed; ${hr.splits} settled by a third`,
     run: 'evals/runs/heldout-final-readers (agreement.json, labels.jsonl) and evals/runs/heldout-final (plan.json)',
     countedOn: `the ${hplan.pairs} cited sentences of the 13 held-out reports; the second reader on ${hplan.second} of them`,
     countedBy: 'blind readers',
     limit: `All three readers are the same model (${hr.readers.a.model}), so agreement between them shows consistency, not independent judgement. ${hplan.pairs - hplan.second} sentences had one reader only. The third reader was also asked the ${hr.unanswered} the second left unanswered.` },
-  [String(share) + '%', String(hplan.second), String(hr.agree), String(hr.n), `${Math.round(hr.agreement.rate * 100)}%`, String(rng[0]), String(rng[1]), hr.kappa.value.toFixed(2), String(hr.splits), String(hplan.pairs), String(hplan.pairs - hplan.second), String(hr.unanswered)]);
+  [String(hplan.second), String(hr.agree), String(hr.n), `${Math.round(hr.agreement.rate * 100)}%`, String(rng[0]), String(rng[1]), hr.kappa.value.toFixed(2), String(hr.splits), String(hplan.pairs), String(hplan.pairs - hplan.second), String(hr.unanswered)]);
 
   add({ id: 'heldout-studies-cited',
     statement: `Of the ${hw.studies.found} expected studies among the held-out reports' sources, the reports cite ${hw.studies.citedOfFound}${missed.length ? `; not cited: ${missed.join(', ')}` : ''}`,

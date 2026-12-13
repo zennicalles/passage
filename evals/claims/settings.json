@@ -402,6 +402,12 @@
    "figure": "288",
    "phrase": "288 a day",
    "why": "the stale-task sweep's schedule, every 5 minutes (infra/deploy.sh), a setting"
+  },
+  {
+   "file": "docs/evaluation.md",
+   "figure": "30%",
+   "phrase": "seeded 30%",
+   "why": "the share of cited sentences drawn for a second reader (src/writer/heldout-score.ts), a design setting"
   }
  ]
 }
