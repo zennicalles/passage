@@ -38,7 +38,6 @@ export function fill(site: Record<string, unknown>): Record<string, unknown> {
       const c = s(m);
       return { model: c.model, caught: c.score.caught, falseAlarms: c.score.falseAlarms, invalidQuotes: c.score.quotesNotFound, costUsd: Math.round(c.costUsd * 1000) / 1000 };
     }),
-    handCheck: null,
     invalidQuotes: { k: chosen.score.quotesNotFound, n: chosen.score.caught.n + chosen.score.falseAlarms.n },
   };
   const agreement = json<{ n: number; agreement: Rate; kappa: { value: number; range: [number, number] } }>(`runs/${READERS}/agreement.json`);
@@ -52,10 +51,10 @@ export function fill(site: Record<string, unknown>): Record<string, unknown> {
     judgeFalseAlarms: vs.falseAlarmsOnReaderSupported,
   };
   const selfAgreement = { runs: vs.judgeRuns, changed: vs.sentencesChangedBetweenRuns, verdictCounted: vs.verdictCounted };
-  const provisional = {
-    ...(site.provisional as Record<string, string> | undefined),
-    judge: 'Judge prompt version 1; the judge will be re-measured if its prompt changes, and a table never mixes versions.',
-    blindReaders: `The first batch of ${agreement.n} real report sentences, from three of the pipeline's tuning questions (not the scored set); more batches follow.`,
+  const notes = {
+    ...(site.notes as Record<string, string> | undefined),
+    judge: 'Judge prompt version 1, the only version measured; a table never mixes versions.',
+    blindReaders: `${agreement.n} real report sentences from three of the pipeline's tuning questions (not the scored set).`,
   };
   const reliability = json<unknown[]>('runs/reliability.json');
   const qs = json<{ questions: { expected: unknown[] }[] }>('questions/questions.json').questions;
@@ -65,7 +64,7 @@ export function fill(site: Record<string, unknown>): Record<string, unknown> {
     nQuestions: qs.length, nDev: split.dev.length, nHeldOut: split.heldOut.length,
     nStudies: qs.reduce((n, q) => n + q.expected.length, 0), nReachable: reach.filter((r) => r.reachable).length,
   };
-  return { ...site, questionSet, provisional, judge: { ...judge, selfAgreement }, blindReaders, reliability };
+  return { ...site, questionSet, notes, judge: { ...judge, selfAgreement }, blindReaders, reliability };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

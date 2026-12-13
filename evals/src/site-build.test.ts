@@ -19,6 +19,14 @@ describe('site/evals.json, the evals page\'s data', () => {
     expect(committed.cost.runModelUsd).toBeGreaterThan(0);
   });
 
+  it('holds no placeholder: no provisional block, no unmeasured section left empty, no waiting text', () => {
+    const raw = JSON.parse(readFileSync(root(SITE_FILE), 'utf8')) as Record<string, unknown>;
+    expect(Object.keys(raw).filter((k) => ['provisional', 'rubric', 'expertReview'].includes(k))).toEqual([]);
+    expect(raw.judge && 'handCheck' in (raw.judge as object)).toBe(false);
+    const text = readFileSync(root(SITE_FILE), 'utf8');
+    expect(text.match(/not measured|not done yet|provisional|after the report shape|more batches follow/gi) ?? []).toEqual([]);
+  });
+
   it('is exactly what the build makes from the committed runs (rebuild: node --conditions=source src/site-build.ts)', () => {
     expect(committed).toEqual(buildSite());
   });

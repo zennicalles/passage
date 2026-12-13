@@ -1,6 +1,6 @@
 // The /evals sections that compare whole systems: harness against harness, ours against Valyu's own product,
 // plus the checker's candidates, the blind readers and one model's expert review.
-// Every number is shown with its range; a null is "not measured", never a zero.
+// Every number is shown with its range; a null is "not measured", never a zero, and a column nobody measured is left out.
 import type { EvalsSite } from 'evals/site';
 import { metricLabel, pct, pctRange, pts, ptsRange, usd } from '@/lib/evals-format';
 
@@ -10,12 +10,11 @@ type Scores = Harness['rows'][number]['scores'];
 type MetricComparison = Harness['comparisons'][number];
 type Rate = { k: number; n: number; rate: number; range: [number, number] };
 
-/** The words for an empty cell. A row whose figures wait on the final report shape says so (the site file's `provisional` field). */
-export const PENDING_CELL = 'Measured after the report shape is final.';
-const NotRun = ({ pending }: { pending?: boolean }) => <span className="text-faint">{pending ? PENDING_CELL : 'not measured'}</span>;
+/** A cell with no figure, in a column other rows fill: a dash, read out as "not measured". */
+const NotRun = () => <><span aria-hidden className="text-faint">—</span><span className="sr-only">not measured</span></>;
 
-function RateCell({ r, pending }: { r: Rate | null; pending?: boolean }) {
-  if (!r) return <NotRun pending={pending} />;
+function RateCell({ r }: { r: Rate | null }) {
+  if (!r) return <NotRun />;
   return (
     <>
       <span className="font-mono text-ink">{pct(r.rate)}</span>
@@ -24,47 +23,32 @@ function RateCell({ r, pending }: { r: Rate | null; pending?: boolean }) {
   );
 }
 
-const SCORE_COLUMNS: { key: keyof Scores | 'cost' | 'time'; head: string; cell: (s: Scores, pending?: boolean) => React.ReactNode }[] = [
-  { key: 'studiesFound', head: 'Expected studies found', cell: (s, p) => <RateCell r={s.studiesFound} pending={p} /> },
-  { key: 'supportedShare', head: 'Sentences supported', cell: (s, p) => <RateCell r={s.supportedShare} pending={p} /> },
-  { key: 'newestEvidence', head: 'Newest key study cited', cell: (s, p) => <RateCell r={s.newestEvidence} pending={p} /> },
-  { key: 'rubric', head: 'Rubric met', cell: (s, p) => s.rubric
+const SCORE_COLUMNS: { key: keyof Scores | 'cost' | 'time'; head: string; cell: (s: Scores) => React.ReactNode }[] = [
+  { key: 'studiesFound', head: 'Expected studies found', cell: (s) => <RateCell r={s.studiesFound} /> },
+  { key: 'supportedShare', head: 'Sentences supported', cell: (s) => <RateCell r={s.supportedShare} /> },
+  { key: 'newestEvidence', head: 'Newest key study cited', cell: (s) => <RateCell r={s.newestEvidence} /> },
+  { key: 'rubric', head: 'Rubric met', cell: (s) => s.rubric
       ? <><span className="font-mono text-ink">{pct(s.rubric.value)}</span><span className="block font-mono text-xs text-muted" title="95% range">{pctRange(s.rubric.range)}</span></>
-      : <NotRun pending={p} /> },
-  { key: 'cost', head: 'Mean cost / question', cell: (s, p) => s.meanCostUsd === null ? <NotRun pending={p} /> : <span className="font-mono">{usd(s.meanCostUsd)}</span> },
-  { key: 'time', head: 'Mean time', cell: (s, p) => s.meanSecs === null ? <NotRun pending={p} /> : <span className="font-mono">{Math.round(s.meanSecs)} s</span> },
+      : <NotRun /> },
+  { key: 'cost', head: 'Mean cost / question', cell: (s) => s.meanCostUsd == null ? <NotRun /> : <span className="font-mono">{usd(s.meanCostUsd)}</span> },
+  { key: 'time', head: 'Mean time', cell: (s) => s.meanSecs == null ? <NotRun /> : <span className="font-mono">{Math.round(s.meanSecs)} s</span> },
   { key: 'failed', head: 'Failed', cell: (s) => <span className={`font-mono ${s.failed.k > 0 ? 'text-warn' : ''}`}>{s.failed.k}/{s.failed.n}</span> },
 ];
 
 const FIELD: Record<string, keyof Scores> = { cost: 'meanCostUsd', time: 'meanSecs' };
-const isEmpty = (s: Scores, key: string) => s[FIELD[key] ?? (key as keyof Scores)] === null;
+const isEmpty = (s: Scores, key: string) => s[FIELD[key] ?? (key as keyof Scores)] == null;
 
-/** A row's cells. On a row still waiting for the report shape, neighbouring empty cells become one, said once. */
-function cells(s: Scores, pending?: boolean): React.ReactNode[] {
-  const out: React.ReactNode[] = [];
-  for (let i = 0; i < SCORE_COLUMNS.length; i++) {
-    const c = SCORE_COLUMNS[i]!;
-    if (pending && isEmpty(s, c.key)) {
-      let span = 1;
-      while (i + span < SCORE_COLUMNS.length && isEmpty(s, SCORE_COLUMNS[i + span]!.key)) span++;
-      out.push(<td key={c.key} colSpan={span} data-pending className="py-2 pr-3 text-center"><NotRun pending /></td>);
-      i += span - 1;
-    } else {
-      out.push(<td key={c.key} className="py-2 pr-3">{c.cell(s, pending)}</td>);
-    }
-  }
-  return out;
-}
-
-export function ScoresTable({ caption, rows }: { caption: string; rows: { id: string; label: string; detail?: string; scores: Scores; pending?: boolean }[] }) {
+export function ScoresTable({ caption, rows }: { caption: string; rows: { id: string; label: string; detail?: string; scores: Scores }[] }) {
+  // A column no row measured is left out rather than filled with blanks.
+  const columns = SCORE_COLUMNS.filter((c) => rows.some((r) => !isEmpty(r.scores, c.key)));
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[48rem] text-sm [font-variant-numeric:tabular-nums]">
+      <table className="w-full min-w-[36rem] text-sm [font-variant-numeric:tabular-nums]">
         <caption className="sr-only">{caption}</caption>
         <thead className="text-left text-xs text-muted">
           <tr>
             <th scope="col" className="py-1 pr-3 font-normal">System</th>
-            {SCORE_COLUMNS.map((c) => <th key={c.key} scope="col" className="py-1 pr-3 font-normal">{c.head}</th>)}
+            {columns.map((c) => <th key={c.key} scope="col" className="py-1 pr-3 font-normal">{c.head}</th>)}
           </tr>
         </thead>
         <tbody className="divide-y divide-rule">
@@ -74,7 +58,7 @@ export function ScoresTable({ caption, rows }: { caption: string; rows: { id: st
                 {r.label}
                 {r.detail && <span className="block font-mono text-xs text-muted">{r.detail}</span>}
               </th>
-              {cells(r.scores, r.pending)}
+              {columns.map((c) => <td key={c.key} data-column={c.key} className="py-2 pr-3">{c.cell(r.scores)}</td>)}
             </tr>
           ))}
         </tbody>
@@ -136,14 +120,13 @@ const PIPELINE: Record<Harness['rows'][number]['pipeline'], string> = {
   fixed: 'fixed pipeline', agent_one_tool: 'agent loop, one tool', agent_many_tools: 'agent loop, several tools', agent_code: 'agent loop, writes code',
 };
 
-/** pending: the site file's `provisional` field is set for this section, so empty cells wait on the final report shape. */
-export function HarnessSection({ harness, pending = false }: { harness: Harness; pending?: boolean }) {
+export function HarnessSection({ harness }: { harness: Harness }) {
   const name = (id: string) => harness.rows.find((r) => r.id === id)?.label ?? id;
   return (
     <>
       <ScoresTable
         caption={`Harnesses compared on ${harness.nQuestions} questions`}
-        rows={harness.rows.map((r) => ({ id: r.id, label: r.label, detail: `${PIPELINE[r.pipeline]} · writer: ${r.writer}`, scores: r.scores, pending }))}
+        rows={harness.rows.map((r) => ({ id: r.id, label: r.label, detail: `${PIPELINE[r.pipeline]} · writer: ${r.writer}`, scores: r.scores }))}
       />
       <p className="text-xs text-muted">
         {harness.nQuestions} {harness.split === 'dev' ? 'questions used while building (the choice was made on these)' : 'held-out questions, not seen while building'}.
@@ -155,7 +138,7 @@ export function HarnessSection({ harness, pending = false }: { harness: Harness;
   );
 }
 
-export function OutsideSection({ outside, pending = false }: { outside: Outside; pending?: boolean }) {
+export function OutsideSection({ outside }: { outside: Outside }) {
   const name = (id: string) => (id === 'ours' ? outside.ours.label : id === 'theirs' ? outside.theirs.label : id);
   const differs = outside.metrics.filter((m) => !m.sameMethod);
   return (
@@ -166,8 +149,7 @@ export function OutsideSection({ outside, pending = false }: { outside: Outside;
       </p>
       <ScoresTable
         caption={`This system and ${outside.product} on ${outside.nQuestions} questions`}
-        // Only our row waits on the report shape; theirs is final as run, so its gaps stay "not measured".
-        rows={[{ id: 'theirs', label: outside.theirs.label, scores: outside.theirs.scores }, { id: 'ours', label: outside.ours.label, scores: outside.ours.scores, pending }]}
+        rows={[{ id: 'theirs', label: outside.theirs.label, scores: outside.theirs.scores }, { id: 'ours', label: outside.ours.label, scores: outside.ours.scores }]}
       />
       {differs.length > 0 && (
         <div className="space-y-1 text-sm">

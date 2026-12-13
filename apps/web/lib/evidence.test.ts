@@ -44,6 +44,14 @@ describe('passage text for reading', () => {
     expect(passageForReading('ranked #1 overall; P<0.05* for both')).toBe('ranked #1 overall; P<0.05* for both');
     expect(passageForReading("Fig S1).\n<FG id='Fig1'>\nFigure 1\n<F href='Fig1.jpg'>\nPatients with critical COVID-19\n</F>\n</FG>")).toBe('Fig S1).\n\nFigure 1\n\nPatients with critical COVID-19');
     expect(passageForReading('Lucian Pascut](#auth-Aff4)[4](#Aff4), - [Ion Errea](#auth-Ion)')).toBe('Lucian Pascut, - Ion Errea');
+  });
+
+  it('keeps the words of a link with no address and of italics, but not a footnote or significance mark', () => {
+    expect(passageForReading('so the [material were not a result of superconductivity]() at all')).toBe('so the material were not a result of superconductivity at all');
+    expect(passageForReading('an empty []() link')).toBe('an empty link');
+    expect(passageForReading('as reported before *16, 17*. The sample')).toBe('as reported before 16, 17. The sample');
+    expect(passageForReading('HR 0.80* and 1.2* (p<0.05*); x * y * z; Table 2*')).toBe('HR 0.80* and 1.2* (p<0.05*); x * y * z; Table 2*');
+    expect(passageForReading('S cm<sup>-1</sup> at 10<sup>-3</sup>')).toBe('S cm<sup>-1</sup> at 10<sup>-3</sup>');
     expect(passageForReading('Courtesy of the Committee.](https://image.example.org/a.jpg) The white paper')).toBe('Courtesy of the Committee. The white paper');
     expect(passageForReading("but it's not. **The current evidence shows")).toBe("but it's not. The current evidence shows");
     expect(passageForReading('populations of HF patients. 2## Methods We report 3.3.1#### Vomiting All')).toBe('populations of HF patients. 2 Methods We report 3.3.1 Vomiting All');

@@ -1,10 +1,9 @@
 {
  "placeholder": false,
- "provisional": {
+ "notes": {
   "retrieval": "Named-study search found 17, 17, 17 of 18 in its 3 repeats; every other arm ran once.",
-  "outside": "Report-quality measures for ours are measured after the report shape is final.",
-  "judge": "Judge prompt version 1; the judge will be re-measured if its prompt changes, and a table never mixes versions.",
-  "blindReaders": "The first batch of 91 real report sentences, from three of the pipeline's tuning questions (not the scored set); more batches follow."
+  "judge": "Judge prompt version 1, the only version measured; a table never mixes versions.",
+  "blindReaders": "91 real report sentences from three of the pipeline's tuning questions (not the scored set)."
  },
  "runId": "heldout-1",
  "commit": "09da69991bed",
@@ -837,7 +836,6 @@
     "costUsd": 0.835
    }
   ],
-  "handCheck": null,
   "invalidQuotes": {
    "k": 0,
    "n": 297
@@ -856,7 +854,6 @@
    "verdictCounted": "majority of three"
   }
  },
- "rubric": null,
  "blindReaders": {
   "model": "claude-fable-5-2",
   "nSentences": 91,
@@ -984,8 +981,8 @@
     "supportedShare": null,
     "rubric": null,
     "newestEvidence": null,
-    "meanCostUsd": null,
-    "meanSecs": null,
+    "meanCostUsd": 0.0759,
+    "meanSecs": 140,
     "failed": {
      "k": 0,
      "n": 13
@@ -1019,7 +1016,7 @@
    {
     "name": "Report form",
     "sameMethod": false,
-    "note": "Theirs: 11 of 13 reports carry a table; 182 of 182 sources come with an excerpt and 114 link to the passage itself. Ours: Measured after the report shape is final.",
+    "note": "Theirs: 11 of 13 reports carry a table; 182 of 182 sources come with an excerpt and 114 link to the passage itself. Ours: 13 of 13 reports carry a key-studies table (35 rows in all), and every citation opens the passage it cites.",
     "comparison": null
    },
    {
@@ -1037,20 +1034,19 @@
    {
     "name": "Supported sentences",
     "sameMethod": false,
-    "note": "Ours: Measured after the report shape is final. Theirs were judged against the full cited pages (cut to 12,000 characters), not the excerpts, so the two will not be compared on one scale.",
+    "note": "Ours: blind readers marked 547 of 615 cited sentences supported, each read against the passages it cites. Theirs were judged against the full cited pages (cut to 12,000 characters), not the excerpts, so the two are not on one scale.",
     "comparison": null
    },
    {
     "name": "Time and cost per report",
     "sameMethod": false,
-    "note": "Theirs: median 197 s and $0.156 a report at Valyu's price. Ours, on the deployed service over 20 development questions: median 76 s and $0.066 a completed task; held-out cost measured after the report shape is final.",
+    "note": "Theirs: median 197 s and $0.156 a report at Valyu's price. Ours, on the deployed service over 20 development questions: median 76 s and $0.066 a completed task. Ours on the held-out questions: retrieval $0.058 and 47 s, then writing $0.018 and 93 s a report, measured as two runs on the same evidence.",
     "comparison": null
    }
   ],
   "shows": "How a fixed, cited pipeline and Valyu's own research product fare on the same held-out questions, measure by measure.",
   "doesNotShow": "Which is better overall: theirs is built for a broader job, in its own time and output form, and was run once in its fast mode."
  },
- "expertReview": null,
  "reliability": [
   {
    "fault": "1. response lost after Valyu charged for it",
@@ -1229,8 +1225,8 @@
   "perTaskMaxUsd": 0.099
  },
  "limits": [
-  "18 studies only, so the intervals of named-study search and the extra-searches control overlap; one repeat for every arm but named-study search; our arms are counted on the sources the pipeline kept, the plain search on its raw results; our questions and our scorer. No held-out plan searches preprints (every saved plan read), so the later preprints search for named studies leaves these results unchanged. One finding from these held-out search logs was passed on to retrieval development: on the CRISPR question the named-study search had sent each paper's name with \"trial\" appended. It was decided then that these figures stand and that the named-search wording does not change before hand-in; the wording code is the same at the measured version and the shipped one (the planner's own query, or the name plus \"trial\"), and the only search added since, the preprints search, runs on no held-out plan.",
-  "Run as an outside benchmark only; it wrote no part of any report. Cost is Valyu's price (0.156 USD a report), not a raw API cost; 1 of 7 misses was false on hand check.",
-  "Development questions the pipeline was tuned on, so not a held-out figure; one run each. The task that did not complete (1 no_sources) is the invented-drug question, which now ends as a completed \"nothing found\" result. Raw run not in the repository: the task views and ledger steps exported from the deployed service (the views carry sources' passages). The figures are read from the committed files named in run, which src/run/score-deployed.ts and src/run/scaling-inputs.ts made from them."
+  "Finding the studies (held-out questions): 18 studies only, so the intervals of named-study search and the extra-searches control overlap; one repeat for every arm but named-study search; our arms are counted on the sources the pipeline kept, the plain search on its raw results; our questions and our scorer. No held-out plan searches preprints (every saved plan read), so the later preprints search for named studies leaves these results unchanged. One finding from these held-out search logs was passed on to retrieval development: on the CRISPR question the named-study search had sent each paper's name with \"trial\" appended. It was decided then that these figures stand and that the named-search wording does not change before hand-in; the wording code is the same at the measured version and the shipped one (the planner's own query, or the name plus \"trial\"), and the only search added since, the preprints search, runs on no held-out plan.",
+  "Against Valyu DeepResearch: Run as an outside benchmark only; it wrote no part of any report. Cost is Valyu's price (0.156 USD a report), not a raw API cost; 1 of 7 misses was false on hand check.",
+  "The deployed run (development questions): Development questions the pipeline was tuned on, so not a held-out figure; one run each. The task that did not complete (1 no_sources) is the invented-drug question, which now ends as a completed \"nothing found\" result. Raw run not in the repository: the task views and ledger steps exported from the deployed service (the views carry sources' passages). The figures are read from the committed files named in run, which src/run/score-deployed.ts and src/run/scaling-inputs.ts made from them."
  ]
 }

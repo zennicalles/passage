@@ -28,9 +28,17 @@ describe('evidence details on the page', () => {
     const out = text(<NamedStudies task={withFake} onPassage={() => {}} />);
     expect(out).toContain('Studies it set out to find (4)');
     expect(out).toContain('TRIAL-X Found and cited');
-    expect(out).toContain('LONG-X Searched, not found');
+    expect(out).toContain('LONG-X Own report not held');
     expect(out).toContain('expected paper: Long-term outcomes of drug X in condition Z');
     expect(out).toContain('EXTEND-Z Not searched: skipped near the cost cap');
+  });
+
+  it('explains the planning step\'s names only when one of them was not found', () => {
+    const plan = REPORT.namedStudies!.map((st) => (st.name === 'LONG-X' ? { ...st, origin: 'plan' as const } : st));
+    const followUp = REPORT.namedStudies!.map((st) => (st.status === 'not_found' ? { ...st, origin: 'follow_up' as const } : st));
+    const note = 'names studies from what the model already knows, before any search';
+    expect(text(<NamedStudies task={{ ...withFake, report: { ...REPORT, namedStudies: plan } } as TaskView} />)).toContain(note);
+    expect(text(<NamedStudies task={{ ...withFake, report: { ...REPORT, namedStudies: followUp } } as TaskView} />)).not.toContain(note);
   });
 
   it('lists what was found writing about a study apart from its own report, each opening its passage', () => {
@@ -39,7 +47,7 @@ describe('evidence details on the page', () => {
     const html = renderToStaticMarkup(<NamedStudies task={task} onPassage={() => {}} />);
     expect(html.match(/data-related-sources/g)).toHaveLength(1);
     const out = text(<NamedStudies task={task} onPassage={() => {}} />);
-    expect(out).toContain('LONG-X Searched, not found');
+    expect(out).toContain('LONG-X Own report not held');
     expect(out).toContain('Found writing about it, not its own report: Longer follow-up of drug X: a preprint');
     expect(renderToStaticMarkup(<NamedStudies task={withFake} onPassage={() => {}} />)).not.toContain('data-related-sources');
   });

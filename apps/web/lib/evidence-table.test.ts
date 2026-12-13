@@ -1,7 +1,7 @@
 import { TaskView } from '@research-service/shared';
 import { describe, expect, it } from 'vitest';
 import pcsk9 from '../fake-backend/examples/pcsk9.json';
-import { citationsPerSentence, citedKinds, citedSourceCount, cleanTitle, evidenceRows, reportSentences, shortDate, splitSources, trialName, trialResults } from './evidence-table';
+import { citationsPerSentence, citedKinds, citedSourceCount, cleanTitle, evidenceRows, listPassageIds, reportSentences, shortDate, sourceNumbers, splitSources, trialName, trialResults } from './evidence-table';
 
 const real = TaskView.parse(pcsk9);
 const trial = (over: Record<string, unknown>) => ({ kind: 'trial' as const, nctId: 'NCT00000001', phase: 'PHASE3', ...over });
@@ -129,5 +129,35 @@ describe('the line under the title and the folded Sources list', () => {
       body: '## Answer\n\nYes [P1](https://x.org).', sources: '## Sources\n\n1. [t](https://x.org).',
     });
     expect(splitSources('## Answer\n\nYes.')).toEqual({ body: '## Answer\n\nYes.' });
+  });
+});
+
+describe('source numbers from the report\'s own Sources list', () => {
+  const list = [
+    '## Sources',
+    '',
+    '1. [A trial paper](https://x.org/1). NEJM, 2021. Cited as P105, P106, P107. Linked to RECOVERY, NCT04381936.',
+    '2. [A review. With a full stop in its title](https://x.org/2). PubMed, 2022. Cited as P24, P25.',
+    '3. [A registry record](https://x.org/3). ClinicalTrials.gov NCT04381936, 2020. Cited as P82.',
+  ].join('\n');
+
+  it('maps each cited passage to its numbered source and finds the first source with several passages', () => {
+    const n = sourceNumbers(list);
+    expect(n.total).toBe(3);
+    expect(n.byPassage.get('P106')).toBe(1);
+    expect(n.byPassage.get('P25')).toBe(2);
+    expect(n.byPassage.get('P82')).toBe(3);
+    expect(n.example).toEqual({ n: 1, ids: ['P105', 'P106', 'P107'] });
+  });
+
+  it('gives no example when every source is cited by one passage, and nothing without a list', () => {
+    expect(sourceNumbers('## Sources\n\n1. [x](https://x.org). Cited as P3.').example).toBeUndefined();
+    expect(sourceNumbers(undefined)).toEqual({ byPassage: new Map(), total: 0, example: undefined });
+  });
+
+  it('lists passage ids in words', () => {
+    expect(listPassageIds(['P24', 'P25'])).toBe('P24 and P25');
+    expect(listPassageIds(['P105', 'P106', 'P107'])).toBe('P105, P106 and P107');
+    expect(listPassageIds(['P1', 'P5', 'P9', 'P12', 'P20'])).toBe('P1, P5 and 3 more');
   });
 });

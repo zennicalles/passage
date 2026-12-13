@@ -50,7 +50,21 @@ describe('Report renders model text safely', () => {
 describe('citations inside a Markdown table', () => {
   it('render as citations in their cells, like any other', () => {
     const out = html('| Study | Result |\n|---|---|\n| TRIAL-X [P6](https://x.org/a) | 8.1% vs 11.4% [P1](https://x.org/b) |');
-    expect(out).toMatch(/<td>TRIAL-X <a[^>]*class="citation"[^>]*data-passage="P6"/);
-    expect(out).toMatch(/<td>8\.1% vs 11\.4% <a[^>]*class="citation"[^>]*data-passage="P1"/);
+    expect(out).toMatch(/<td data-label="Study">TRIAL-X <a[^>]*class="citation"[^>]*data-passage="P6"/);
+    expect(out).toMatch(/<td data-label="Result">8\.1% vs 11\.4% <a[^>]*class="citation"[^>]*data-passage="P1"/);
+  });
+
+  it('labels each table cell with its column heading, for the card layout on a phone', () => {
+    const out = html('| Study | Design | Primary result |\n|---|---|---|\n| RECOVERY | RCT | 22.9% vs 25.7% |');
+    expect(out).toContain('<td data-label="Study">RECOVERY</td>');
+    expect(out).toContain('<td data-label="Primary result">22.9% vs 25.7%</td>');
+    expect(out).not.toContain('<th data-label');
+  });
+
+  it('adds the citation\'s source to its spoken label and tooltip when the page knows it', () => {
+    const out = renderToStaticMarkup(<Report markdown="Claim [P6](https://x.org/a)." sourceOf={(id) => (id === 'P6' ? 'source 2 of 5' : undefined)} />);
+    expect(out).toContain('aria-label="Evidence P6, source 2 of 5"');
+    expect(out).toContain('title="Passage P6, source 2 of 5"');
+    expect(html('Claim [P6](https://x.org/a).')).toContain('aria-label="Evidence P6"');
   });
 });

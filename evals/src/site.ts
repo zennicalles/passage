@@ -54,8 +54,10 @@ const Caveat = { shows: z.string(), doesNotShow: z.string() };
 
 export const EvalsSite = z.object({
   placeholder: z.boolean(),                 // true until a real run wrote this file: the page must show a banner
-  // Sections whose numbers are real but not final, with the reason in one plain sentence (absent = final).
+  // Superseded by notes: the built file no longer carries it (a test checks), kept optional for older files.
   provisional: z.record(z.string(), z.string()).optional(),
+  // One plain note per section on how its numbers were made (repeats, prompt version, which sentences were read).
+  notes: z.record(z.string(), z.string()).optional(),
   runId: z.string(), commit: z.string(), ranAt: z.string(),
   // The clipped run folder the site serves ("/evals-runs/<runId>/", with an index.json listing its files), and the
   // exact command that rebuilds this file's numbers from the full run folder at $0. null for a placeholder.
@@ -80,13 +82,15 @@ export const EvalsSite = z.object({
     // Every model tried on the planted set, with the same prompt and settings; the judge is chosen from these by
     // catch rate and false alarms, not price.
     candidates: z.array(z.object({ model: z.string(), caught: Rate, falseAlarms: Rate, invalidQuotes: z.number().int(), costUsd: z.number() })),
-    handCheck: z.object({ checkedBy: z.string(), flagsWrong: Rate, passesWrong: Rate }).nullable(),
+    // Absent: no hand check of the judge's flags was made.
+    handCheck: z.object({ checkedBy: z.string(), flagsWrong: Rate, passesWrong: Rate }).nullable().optional(),
     invalidQuotes: z.object({ k: z.number().int(), n: z.number().int() }),
     // The same judge run several times on the same real sentences: how many sentences changed verdict between runs.
     // Above ~5%, the verdict counted is the majority of three.
     selfAgreement: z.object({ runs: z.number().int(), changed: Rate, verdictCounted: z.string() }).nullable().optional(),
   }).nullable(),
-  rubric: z.object({ judgeModel: z.string(), meanScore: z.number(), range: Range, meanReportChars: z.number() }).nullable(),
+  // Absent: no rubric scoring was run.
+  rubric: z.object({ judgeModel: z.string(), meanScore: z.number(), range: Range, meanReportChars: z.number() }).nullable().optional(),
   // Real report sentences labelled by two readers of a larger model, blind to the system and to each other;
   // a third reader settles splits. The planted faults stay the only ground truth no model wrote.
   blindReaders: z.object({
@@ -121,7 +125,7 @@ export const EvalsSite = z.object({
     model: z.string(), nReports: z.number().int(),
     objections: z.array(z.object({ theme: z.string(), count: z.number().int(), example: z.string() })),
     sentToResearch: z.boolean(),
-  }).nullable(),
+  }).nullable().optional(),  // absent: no domain review was run
   reliability: z.array(z.object({ fault: z.string(), expected: z.string(), got: z.string().nullable(), fired: z.boolean(), passed: z.boolean() })),
   cost: z.object({ runValyuUsd: z.number(), runModelUsd: z.number(), spentAsOf: z.string().optional(), perTaskMeanUsd: z.number().nullable(), perTaskMaxUsd: z.number().nullable() }),
   limits: z.array(z.string()),

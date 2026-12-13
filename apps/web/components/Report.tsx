@@ -9,6 +9,34 @@ import { safeUrl } from '@/lib/safe-url';
 
 export const CITATION_TEXT = /^P\d+$/;
 
+interface HastNode { type: string; tagName?: string; value?: string; properties?: Record<string, unknown>; children?: HastNode[] }
+
+const hastText = (node: HastNode): string => node.type === 'text' ? node.value ?? '' : (node.children ?? []).map(hastText).join('');
+
+/** Gives every table cell its column's heading as data-label, so on a phone a wide table can show each row as a card
+ *  ("Primary result: ...") instead of hiding columns off the side. Runs after sanitizing, which would drop it. */
+function labelTableCells() {
+  return (tree: unknown) => {
+    const walk = (node: HastNode) => {
+      if (node.tagName === 'table') {
+        const rows: HastNode[] = [];
+        const collect = (n: HastNode) => { if (n.tagName === 'tr') rows.push(n); else n.children?.forEach(collect); };
+        collect(node);
+        const cells = (row: HastNode) => (row.children ?? []).filter((c) => c.tagName === 'th' || c.tagName === 'td');
+        const head = rows.find((row) => cells(row).every((c) => c.tagName === 'th'));
+        const labels = head ? cells(head).map((c) => hastText(c).trim()) : [];
+        for (const row of rows) {
+          if (row === head) continue;
+          cells(row).forEach((cell, i) => { if (labels[i]) cell.properties = { ...cell.properties, dataLabel: labels[i] }; });
+        }
+        return;
+      }
+      node.children?.forEach(walk);
+    };
+    walk(tree as HastNode);
+  };
+}
+
 function textOf(children: React.ReactNode): string {
   return Array.isArray(children) ? children.map(textOf).join('') : typeof children === 'string' ? children : '';
 }
@@ -16,9 +44,11 @@ function textOf(children: React.ReactNode): string {
 export interface ReportProps {
   markdown: string;
   onCitation?: (passageId: string) => void;
+  /** "source 1 of 13" for a passage id, added to a citation's tooltip and spoken label. */
+  sourceOf?: (passageId: string) => string | undefined;
 }
 
-export function Report({ markdown, onCitation }: ReportProps) {
+export function Report({ markdown, onCitation, sourceOf }: ReportProps) {
   // Kept stable across renders: a new components object makes react-markdown remount every link,
   // which drops keyboard focus each time the evidence panel opens.
   const components = useMemo<Components>(() => ({
@@ -26,12 +56,14 @@ export function Report({ markdown, onCitation }: ReportProps) {
       const text = textOf(children);
       const link = { href, target: '_blank', rel: 'noopener noreferrer nofollow' } as const;
       if (!CITATION_TEXT.test(text)) return <a {...link}>{children}</a>;
+      const source = sourceOf?.(text);
       return (
         <a
           {...link}
           className="citation"
           data-passage={text}
-          aria-label={`Evidence ${text}`}
+          aria-label={source ? `Evidence ${text}, ${source}` : `Evidence ${text}`}
+          title={source ? `Passage ${text}, ${source}` : undefined}
           onClick={(event) => {
             // A plain click opens the passage beside the report; a new-tab click follows the link to the source.
             if (!onCitation || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
@@ -43,11 +75,11 @@ export function Report({ markdown, onCitation }: ReportProps) {
         </a>
       );
     },
-  }), [onCitation]);
+  }), [onCitation, sourceOf]);
   const body = useMemo(() => (
     <Markdown
       remarkPlugins={[remarkGfm]}
-      rehypePlugins={[rehypeSanitize]}
+      rehypePlugins={[rehypeSanitize, labelTableCells]}
       skipHtml
       disallowedElements={['img']}
       unwrapDisallowed
