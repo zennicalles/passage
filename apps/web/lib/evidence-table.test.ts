@@ -1,6 +1,6 @@
 import { TaskView } from '@research-service/shared';
 import { describe, expect, it } from 'vitest';
-import pcsk9 from '../fake-backend/examples/pcsk9.json';
+import pcsk9 from '../fake-backend/fixtures/pcsk9.json';
 import { citationsPerSentence, citedKinds, citedSourceCount, cleanTitle, evidenceRows, listPassageIds, reportSentences, shortDate, sourceNumbers, splitSources, trialName, trialResults } from './evidence-table';
 
 const real = TaskView.parse(pcsk9);

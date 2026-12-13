@@ -54,8 +54,8 @@ describe('SourceCard', () => {
 
 describe('SourceCard on real sources (parsed from saved Valyu responses)', async () => {
   const { Source } = await import('@research-service/shared');
-  const { default: otherKinds } = await import('../fake-backend/examples/other-kinds.json');
-  const { default: pcsk9 } = await import('../fake-backend/examples/pcsk9.json');
+  const { default: otherKinds } = await import('../fake-backend/fixtures/other-kinds.json');
+  const { default: pcsk9 } = await import('../fake-backend/fixtures/pcsk9.json');
   const real = [...(otherKinds as unknown[]), ...(pcsk9 as { sources: unknown[] }).sources].map((s) => Source.parse(s));
 
   it.each(real.map((s) => [`${s.card.kind}: ${s.title.slice(0, 50)}`, s] as const))('renders %s cleanly', (_name, source) => {
