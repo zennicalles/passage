@@ -291,10 +291,17 @@ sources, their metadata and which passages the report cites) and `report.md` (th
 
 The home page links four example tasks, made once on the final version: dexamethasone (`fdcm4vefexalgpchfaxv`),
 LK-99 (`yhszzxkvvvdikp4525tz`), an invented drug, nothing found (`hscpa7ug2eovfow2s3ov`), and a simulated provider
-failure (`fdnipsci5dxluxzawumb`). Each is a single run, published whatever it showed. I remade the examples twice,
-because the code that lays out the report changed; the sets before stay openable, and their faults (a headline that
-gives the overall figure to two subgroups, a wrong table label) are listed with them in
-[docs/system.md](docs/system.md#example-output).
+failure (`fdnipsci5dxluxzawumb`). Each is a single unselected run, published as it came. Whenever the code that lays out the report
+changed, the examples were made again the same way; every earlier set stays openable
+([ids](docs/system.md#example-output)).
+
+**Two faults to know before clicking**, on my reading of each sentence against its passages. The dexamethasone
+answer states the higher-dose RECOVERY results against "usual care" without saying that most usual-care patients
+already had the standard low dose, and calls that comparison "a separate RECOVERY trial" when it is part of the
+same trial. And three of its table rows show the whole RECOVERY platform's planned enrolment and condition, taken by
+code from its one registry record, in place of each comparison's own size: a code fault. In the LK-99 example, the
+gaps list says the Max Planck single-crystal study's own report was not found, while the report cites a web article
+on its result. Every fault found is listed in [docs/limitations.md](docs/limitations.md#the-final-examples-faults).
 
 ## Local setup, environment variables, tests and deploy
 

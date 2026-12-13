@@ -11,9 +11,8 @@ The README lists the three a user is most likely to meet and the examples' fault
   ([why](../README.md#task-3-research-orchestration)).
 - **A named study is found only if the model recalls its paper's title.** A wrong title means "not found", which the
   gaps section shows (LK-99, one run each way). A study the model gives no title for (often an author-style name)
-  gets no title search, and a web copy of its paper is not recognised as its own report: the LK-99 example from the set
-  before (`llpmcphnuchuenxo6kec`) lists the Matter paper on a Cu2S transition as "own report not found" while its headline cites that paper's arXiv
-  copy and journal page, held as web pages.
+  gets no title search, and a web copy of its paper is not recognised as its own report: the final LK-99 example lists
+  the Max Planck single-crystal study as "own report not found" while the report cites a web article on its result.
 - **A result can be cited to a review rather than the study's own paper,** when the study's own text that reached
   the writer does not state it: 6 of 35 held-out table rows <!-- claim: heldout-w10 -->. Paywalled journals give
   the abstract only, so a report rests on the abstract and the registry record, not the full paper.
@@ -71,3 +70,40 @@ The README lists the three a user is most likely to meet and the examples' fault
 - A real SIGTERM during a request was tested in process, not live.
 - A task no worker ever starts is failed as timed out 30 minutes after creation when it is next read, listed or
   needed for budget, not on a schedule; a scheduled sweep would do it unprompted.
+
+## The final examples' faults
+
+On my reading of every sentence and table cell of the four final examples against the passages they cite. Nothing
+here is fixed: the examples are single runs, published as they came.
+
+**Dexamethasone (`fdcm4vefexalgpchfaxv`).** The headline's figures sit with their own patient groups.
+- Wrong or misleading: the higher-dose RECOVERY results (in the answer, the second table row and a limits sentence)
+  are stated against "usual care" without saying that most usual-care patients already had the standard low dose, so
+  a dose comparison can read as steroid against none; the third table row does say it.
+- Wrong: the answer calls the higher-dose comparison "a separate RECOVERY trial"; it is part of the same trial, under
+  the same registration.
+- Understated: a sentence on a veterans' cohort says "no mortality benefit" for patients on no oxygen, where the
+  paper reports a higher risk of death for them; the next sentence's "evidence of potential harm" only partly
+  covers it.
+- Code-filled cells: the design cell of all three RECOVERY rows gives the whole platform trial's planned enrolment
+  and registered condition, from its one registry record, not each comparison's own size; CoDEX's intervention cell
+  gives only the drug's name, from its registry record, with no dose or comparator. The fix is a named next step in
+  `docs/experiments/writer.md`; it is not made.
+- Check artefact: the headline's dose is flagged as not found because its citation leaves out the passage that
+  states it.
+- Unclear: a meta-analysis sentence gives event counts without saying they are serious adverse events; and the
+  passage's "no evidence of other later emerging harms" becomes "no other later emerging harms found".
+- Not a fault: HIGHLOWDEXA is listed under "Registry records with no results posted" while its paper is in the table;
+  the paper does not name the trial, and the note under that heading covers this case.
+
+**LK-99 (`yhszzxkvvvdikp4525tz`).**
+- Check artefact: the number check flags a correct resistivity twice, because the provider's text lost the
+  superscript of its power of ten.
+- Citation gap: one table row's description of the samples is cited to two passages that do not say it; a third
+  passage of the same source does.
+- Unclear: a limits sentence opens "Sample 1 showed…" without naming whose samples they are; the gaps list gives the
+  Max Planck single-crystal study as "own report not found", which is true, without saying that a web article on its
+  result is cited.
+
+**Nothing found (`hscpa7ug2eovfow2s3ov`)** reads as it should. **The failure (`fdnipsci5dxluxzawumb`)** is the
+simulated-failure page.
