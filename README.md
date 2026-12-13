@@ -498,7 +498,7 @@ source reach the writer by content rather than position ([more](docs/experiments
 
 ## Example output
 
-From the final dexamethasone task, `fprjqda6xiuwwwhcocob`, in `evals/examples/fprjqda6xiuwwwhcocob/`:
+From the final dexamethasone task, `76krjh3eujdwznyoc63d`, in `evals/examples/76krjh3eujdwznyoc63d/`:
 - `queries.json`: every Valyu search in the order run, with its sub-question or named study, family, datasets,
   settings, result count, cost and time, and the results it returned (title, URL, and which source each became);
 - `sources.json`: the selected sources with their metadata (kind, dataset, DOI, PMID, PMCID or NCT number, date,
@@ -511,13 +511,20 @@ ledger stores each search's response, not its request, so the settings shown are
 commit sends (the script refuses to run if that code has changed), not a record of the request itself.
 
 The home page links four example tasks, each one unselected run on the final version: dexamethasone
-(`fprjqda6xiuwwwhcocob`), LK-99 (`azdkv4ihkuqelwzmi6n6`), an invented drug, nothing found
-(`xzrsarkd7kzu6hv7lg4s`), and a simulated provider failure (`gmpheg4p53qqy7pn5da6`). The same questions on the
-version before (`iyaqettk6kvvayqptolu`, `kailtu6loeaqlckvsxtm`) show run-to-run variation in the plan and the
-recalled title: that dexamethasone run named and cited COVID STEROID 2 and the prospective meta-analysis in a four-row
-table, where the final run's plan named CAPE COD (a pneumonia trial) instead and its answer leans on a 2022 review
-that pooled cohort studies with trials; the final LK-99 run recalled the original preprint's title and cites it,
-the earlier one did not. Neither set is typical.
+(`76krjh3eujdwznyoc63d`), LK-99 (`llpmcphnuchuenxo6kec`), an invented drug, nothing found
+(`qy7wmch6i53unwkhry7i`), and a simulated provider failure (`i4q4vulggehg3hxzlchi`). I remade the examples once,
+because the code that lays out the report changed after the set before was made; each is a single run, published
+whatever it showed. The set before stays openable: dexamethasone (`fprjqda6xiuwwwhcocob`), LK-99
+(`azdkv4ihkuqelwzmi6n6`), nothing found (`xzrsarkd7kzu6hv7lg4s`) and the failure (`gmpheg4p53qqy7pn5da6`), with
+`evals/examples/fprjqda6xiuwwwhcocob/` beside the new folder. What differed between the two sets is run-to-run
+variation in the plan: the earlier dexamethasone run's plan named CAPE COD (a pneumonia trial), and its answer set a
+2022 meta-analysis that pools cohort studies beside RECOVERY ([Known limitations](#known-limitations)); the final
+run's plan named RECOVERY, CoDEX and the prospective meta-analysis of randomised trials, all found and cited, and it
+puts its one cohort study under its own "Observational data" heading. The earlier LK-99 report had the original
+claim as its only key study; the final one adds five later studies to its table. Each final report has a fault of
+its own, also under Known limitations: a study label the model got wrong, and a gaps entry for a paper the report
+cites through other copies. An older set (`iyaqettk6kvvayqptolu`, `kailtu6loeaqlckvsxtm`) shows the LK-99 title
+recall failing. Neither set is typical.
 
 ## Local setup, environment variables, tests and deploy
 
@@ -578,7 +585,9 @@ Also: `apps/web/lib/backend.ts` (the only file with the backend key), `apps/web/
   ([why](#task-3-research-orchestration)).
 - **A named study is found only if the model recalls its paper's title.** A wrong title means "not found", which the
   gaps section shows (LK-99, one run each way). A study the model gives no title for (often an author-style name)
-  gets no title search, and a web copy of its paper is not recognised as its own report.
+  gets no title search, and a web copy of its paper is not recognised as its own report: the final LK-99 example
+  lists the Matter paper on a Cu2S transition as "own report not found" while its headline cites that paper's arXiv
+  copy and journal page, held as web pages.
 - **A result can be cited to a review rather than the study's own paper,** when the study's own text that reached
   the writer does not state it: 6 of 35 held-out table rows <!-- claim: heldout-w10 -->. Paywalled journals give
   the abstract only, so a report rests on the abstract and the registry record, not the full paper.
@@ -596,10 +605,15 @@ Also: `apps/web/lib/backend.ts` (the only file with the backend key), `apps/web/
   <!-- claim: writer-full-set -->, and gives more number flags <!-- claim: writer-number-flags -->.
 - Its weakest section is "Where the studies differ": 78 of 99 sentences supported, 19 partly, 1 not
   <!-- claim: writer-limits -->.
-- The writer is not told to rank randomised above observational evidence. In the published dexamethasone example
-  the answer set a 2022 meta-analysis that pools cohort studies beside RECOVERY without weighing them. Four replays of
+- The writer is not told to rank randomised above observational evidence. In the dexamethasone example from the set
+  before (`fprjqda6xiuwwwhcocob`, still openable), the answer set a 2022 meta-analysis that pools cohort studies beside RECOVERY without weighing them. Four replays of
   that task's evidence at the shipped prompt did not repeat it <!-- claim: writer-evidence-rule -->, but nothing in the prompt or code prevents it. A rule to
   prevent it was tested and failed its pre-set clauses, so it is not shipped.
+- A study's label in the key-studies table is written by the model, and no code check reads its words. The final
+  dexamethasone example labels the high-against-low-dose trial whose paper it cites "(Oklahoma)", the site of a
+  different trial among the sources that the report does not cite. The same trial's registry record (HIGHLOWDEXA,
+  whose lead sponsor is the paper's first author, with the same doses and the same day for its primary outcome) is listed under completed
+  trials with no results posted, because the paper does not print the registry number (see Finding the evidence).
 - A summary claim can rest on news coverage of a report the search did not return; the source list shows it.
 - Titles are shown as the provider gives them, so a title cut short stays cut; a named study's name is clipped at
   80 characters.
