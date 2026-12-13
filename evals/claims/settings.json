@@ -76,18 +76,6 @@
   {
    "file": "README.md",
    "figure": "503",
-   "phrase": "Retry-After",
-   "why": "an HTTP status code of the API"
-  },
-  {
-   "file": "README.md",
-   "figure": "503",
-   "phrase": "lease conflicts",
-   "why": "an HTTP status code of the API"
-  },
-  {
-   "file": "README.md",
-   "figure": "503",
    "phrase": "503 otherwise",
    "why": "an HTTP status code of the API"
   },
@@ -101,12 +89,6 @@
    "file": "README.md",
    "figure": "304",
    "phrase": "answers 304",
-   "why": "an HTTP status code of the API"
-  },
-  {
-   "file": "README.md",
-   "figure": "304",
-   "phrase": "304 on a running task",
    "why": "an HTTP status code of the API"
   },
   {
@@ -153,12 +135,6 @@
   },
   {
    "file": "README.md",
-   "figure": "$0.50",
-   "phrase": "per million input / output tokens",
-   "why": "the model's list price, read on the provider's pricing page"
-  },
-  {
-   "file": "README.md",
    "figure": "$5",
    "phrase": "day budget",
    "why": "the daily spend cap, a setting"
@@ -180,18 +156,6 @@
    "figure": "$5",
    "phrase": "$5 a day",
    "why": "the daily spend cap, a setting"
-  },
-  {
-   "file": "README.md",
-   "figure": "$5",
-   "phrase": "per $5",
-   "why": "the daily spend cap, a setting"
-  },
-  {
-   "file": "README.md",
-   "figure": "80%",
-   "phrase": "80% of research",
-   "why": "a budget threshold, a setting"
   },
   {
    "file": "README.md",
@@ -258,6 +222,174 @@
    "figure": "429",
    "phrase": "daily_cap_reached",
    "why": "an HTTP status code of the API"
+  },
+  {
+   "file": "docs/research.md",
+   "figure": "$0.40",
+   "phrase": "cap",
+   "why": "the per-task spend cap, a setting"
+  },
+  {
+   "file": "docs/research.md",
+   "figure": "429",
+   "phrase": "retries 429",
+   "why": "HTTP status a supplier returns"
+  },
+  {
+   "file": "docs/research.md",
+   "figure": "402",
+   "phrase": "a 402 and a 500",
+   "why": "HTTP status codes a supplier returns"
+  },
+  {
+   "file": "docs/research.md",
+   "figure": "500",
+   "phrase": "a 402 and a 500",
+   "why": "HTTP status codes a supplier returns"
+  },
+  {
+   "file": "docs/research.md",
+   "figure": "5.5",
+   "phrase": "Haiku 5.5",
+   "why": "the model's version"
+  },
+  {
+   "file": "docs/research.md",
+   "figure": "$0.50",
+   "phrase": "per million input / output tokens",
+   "why": "the model's list price, read on the provider's pricing page"
+  },
+  {
+   "file": "docs/research.md",
+   "figure": "$5",
+   "phrase": "day budget",
+   "why": "the daily spend cap, a setting"
+  },
+  {
+   "file": "docs/system.md",
+   "figure": "$0.40",
+   "phrase": "cap",
+   "why": "the per-task spend cap, a setting"
+  },
+  {
+   "file": "docs/system.md",
+   "figure": "$0.40",
+   "phrase": "full $0.40",
+   "why": "the per-task spend cap, reserved in full at admission"
+  },
+  {
+   "file": "docs/system.md",
+   "figure": "429",
+   "phrase": "free retries",
+   "why": "HTTP status a supplier returns"
+  },
+  {
+   "file": "docs/system.md",
+   "figure": "429",
+   "phrase": "answers 429",
+   "why": "an HTTP status code of the API"
+  },
+  {
+   "file": "docs/system.md",
+   "figure": "503",
+   "phrase": "Retry-After",
+   "why": "an HTTP status code of the API"
+  },
+  {
+   "file": "docs/system.md",
+   "figure": "304",
+   "phrase": "answers 304",
+   "why": "an HTTP status code of the API"
+  },
+  {
+   "file": "docs/system.md",
+   "figure": "529",
+   "phrase": "free retries",
+   "why": "HTTP status a supplier returns"
+  },
+  {
+   "file": "docs/system.md",
+   "figure": "5.5",
+   "phrase": "Haiku 5.5",
+   "why": "the model's version"
+  },
+  {
+   "file": "docs/system.md",
+   "figure": "$5",
+   "phrase": "$5 in one transaction",
+   "why": "the daily spend cap, a setting"
+  },
+  {
+   "file": "docs/system.md",
+   "figure": "80%",
+   "phrase": "80% of research",
+   "why": "a budget threshold, a setting"
+  },
+  {
+   "file": "docs/system.md",
+   "figure": "1.28",
+   "phrase": "credits",
+   "why": "Valyu's price per result, in credits, from its pricing"
+  },
+  {
+   "file": "docs/system.md",
+   "figure": "0.05",
+   "phrase": "credits",
+   "why": "Valyu's price per result, in credits, from its pricing"
+  },
+  {
+   "file": "docs/system.md",
+   "figure": "350",
+   "phrase": "model 60–350 s",
+   "why": "a timeout setting: the model call's limit, max(60 s, 30 s + 10 ms a token) at the writer's 32,000-token output limit"
+  },
+  {
+   "file": "docs/scaling.md",
+   "figure": "$0.40",
+   "phrase": "full $0.40",
+   "why": "the per-task spend cap, reserved in full at admission"
+  },
+  {
+   "file": "docs/scaling.md",
+   "figure": "429",
+   "phrase": "429 rate",
+   "why": "HTTP status a supplier returns, as a metric to watch"
+  },
+  {
+   "file": "docs/scaling.md",
+   "figure": "503",
+   "phrase": "lease conflicts",
+   "why": "an HTTP status code of the API"
+  },
+  {
+   "file": "docs/scaling.md",
+   "figure": "304",
+   "phrase": "304 on a running task",
+   "why": "an HTTP status code of the API"
+  },
+  {
+   "file": "docs/scaling.md",
+   "figure": "$5",
+   "phrase": "$5 day cap",
+   "why": "the daily spend cap, a setting"
+  },
+  {
+   "file": "docs/scaling.md",
+   "figure": "95",
+   "phrase": "p95",
+   "why": "a percentile name (p95), not a figure"
+  },
+  {
+   "file": "docs/limitations.md",
+   "figure": "$0.40",
+   "phrase": "full $0.40",
+   "why": "the per-task spend cap, reserved in full at admission"
+  },
+  {
+   "file": "docs/limitations.md",
+   "figure": "$5",
+   "phrase": "per $5",
+   "why": "the daily spend cap, a setting"
   }
  ]
 }
