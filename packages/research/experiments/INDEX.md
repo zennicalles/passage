@@ -452,6 +452,59 @@ registry and by "<name> trial". The live LK-99 example ran two empty registry se
 
 ## Finished
 
+### E23: the question read as clinical or not (13 Dec). NOT SHIPPED (clause 2 and the cost half of clause 3 failed)
+
+The rule, the prompt and the five clauses are under "Planned" above, fixed before any run. The change and its scripts
+are kept at tag `record/337ee5b` (not on main): `runs/e23/classify.ts` (clause 1), `run.ts` and `score.ts` (clauses
+2 and 3; `run.ts` and `score.ts` are also here). The scored result, counts, IDs and costs only:
+`runs/e23/score-summary.json`. Money: Valyu $0.47 of the $0.60 allowed, model about $0.06.
+- **Clause 1, clinical never read as non-clinical: pass.** Tuning and dev, at bcb9ef9, prompt `d340dbc9a24d`: 32
+  of 32 hand-clinical texts read clinical, no fallbacks ($0.0025). Held-out, run by the evaluation on the question
+  set's own kinds (counts only; `evals/runs/e23-heldout/classify.json` at tag `record/90c8f15`): 12 of 12 clinical
+  read clinical. Reported, not a clause: hand non-clinical read non_clinical 7 of 9 (Q9 and q39 read clinical) and
+  0 of 1 held-out. "If in doubt, clinical" decides those.
+- **Clause 2, key records held, summed over 2 repeats, not below the saved before arm: fail, 12 against 15.**
+  After arm: `run.ts` at 337ee5b, arm on, retrieval only, 2 repeats of 6 questions. Before arm: the saved runs the
+  rule names. Per question, before then after, each as repeat 1 + repeat 2:
+
+  | question | key records | before | after |
+  |---|---|---|---|
+  | Q3 perovskite stability | 3 (evaluation's) | 1 + 1 | 1 + 0 |
+  | Q4 sulfide electrolytes | 3 (evaluation's) | 1 + 1 | 1 + 1 |
+  | Q9 AlphaFold docking (read clinical: today's path) | 2 (evaluation's) | 2 + 2 | 2 + 2 |
+  | Q12 lithium-metal anode patents | none | 0 + 0 | 0 + 0 |
+  | Q13 speculative decoding | 2 (arXiv) | 2 + 2 | 1 + 0 |
+  | LK-99 (dev q33) | 3 (arXiv) | 2 + 1 | 2 + 2 |
+  | **sum** | | **8 + 7 = 15** | **7 + 5 = 12** |
+
+  Four key records were lost (Q13 three, Q3 one) and one gained (LK-99). Checked in the saved responses, by each
+  result's own arXiv or DOI identity (not by mention in a passage):
+  - Two were returned and then not kept: in Q13 repeat 2 the forced preprint searches returned both papers
+    (arXiv 2211.17192 and 2302.01318, by their own titles) and selection kept neither. Why selection dropped them
+    is not checked.
+  - Two were never returned: Q13 repeat 1 (2211.17192) and Q3 repeat 2 (the stability consensus statement,
+    10.1038/s41560-019-0529-5). Before, each came from a web search; after, forcing preprints into the six-search
+    plan left fewer web searches, and the query that had found the consensus statement ran on PubMed instead.
+- **Clause 3: no trials search and no code-added "trial" on a question read as non-clinical: pass** (0 of the 10
+  such runs; Q9, read clinical, kept its registry searches and "trial" queries). **Mean Valyu cost per run not
+  higher: fail,** $0.0323 after against $0.0294 before (12 runs each).
+- **Clause 4, clinical path unchanged: pass.** The evaluation replayed the 13 saved held-out plans through retrieval
+  for off, control and on, at main 2cb06f0 and at 90c8f15: 39 of 39 search lists (283 round-1 searches)
+  byte-identical (`evals/runs/e23-heldout/replay.json`).
+- **Clause 5, one ledger step with fallback and resume: pass.** Six tests on research-26 (new task, clinical
+  answer, unreadable answer, full resume, a crash on either side of the plan step); the engine's review of the three
+  resume cases.
+- **LK-99 in plain words.** Before (the shipped example and the earlier task): the registry was searched 2 and 3
+  times, always empty, with 3 and 4 queries ending in "trial" (one of them "…(Lee, K trial"), and 2 then 1 of the 3
+  key preprints were held. After: no registry search and no "trial" query; 11 and 9 searches over arXiv, PubMed and
+  the web; 2 of 3 key preprints both times (2307.12008, 2308.04353); $0.018 and $0.016.
+- **So:** for the superconductor question the change did what it was for. Across the six questions it held fewer
+  key records (Q13 and Q3), cost slightly more, and so failed the rule set beforehand. No second wording, as
+  written in the rule.
+- **Next to try, not measured:** add preprints without taking a web search (a seventh search, with its own cost and
+  measurement), and find out why selection dropped two returned arXiv papers in Q13. Either alone may not recover
+  all four.
+
 ### Registry records with no results posted: does a search by acronym and number find the paper? (13 Dec, probe)
 
 A live dexamethasone report lists COVIDSTEROID2 (NCT04509973) and HIGHLOWDEXA (NCT04726098) as completed with no
