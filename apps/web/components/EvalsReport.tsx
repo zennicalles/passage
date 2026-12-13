@@ -28,19 +28,13 @@ function outcomeWords(code: string): string {
   return STOP_REASON_LABEL[code as StopReason] ?? code.replaceAll('_', ' ');
 }
 
-function NotMeasured({ what }: { what: string }) {
-  return <p className="rounded border border-dashed border-rule p-4 text-sm text-muted">{what}: not measured yet.</p>;
-}
-
-function SectionHead({ id, title, provisional, children }: { id: string; title: string; provisional?: string; children?: React.ReactNode }) {
+/** A section's heading, what it asks, and the site file's note for it (a plain fact about how it was run), if any. */
+function SectionHead({ id, title, note, children }: { id: string; title: string; note?: string; children?: React.ReactNode }) {
   return (
     <div className="space-y-1">
-      <h2 id={id} className="font-serif text-xl">
-        {title}
-        {provisional && <span className="ml-3 align-middle rounded-full border border-rule-strong px-2 py-0.5 font-sans text-xs font-semibold text-ink">Provisional</span>}
-      </h2>
+      <h2 id={id} className="font-serif text-xl">{title}</h2>
       {children && <p className="max-w-prose text-sm text-muted">{children}</p>}
-      {provisional && <p data-provisional={id} className="max-w-prose text-sm italic text-ink">{provisional}</p>}
+      {note && <p data-note={id} className="max-w-prose text-sm text-muted">{note}</p>}
     </div>
   );
 }
@@ -217,9 +211,7 @@ function Judge({ judge }: { judge: NonNullable<EvalsSite['judge']> }) {
         </tbody>
       </table>
       <p className="text-sm text-muted">
-        {judge.handCheck
-          ? <>Checked by hand ({judge.handCheck.checkedBy}): {judge.handCheck.flagsWrong.k} of {judge.handCheck.flagsWrong.n} flags were wrong; {judge.handCheck.passesWrong.k} of {judge.handCheck.passesWrong.n} passes were wrong. </>
-          : <>Hand check: not done yet. </>}
+        {judge.handCheck && <>Checked by hand ({judge.handCheck.checkedBy}): {judge.handCheck.flagsWrong.k} of {judge.handCheck.flagsWrong.n} flags were wrong; {judge.handCheck.passesWrong.k} of {judge.handCheck.passesWrong.n} passes were wrong. </>}
         It flagged {judge.falseAlarms.k} of {judge.falseAlarms.n} clean sentences by mistake ({pct(judge.falseAlarms.rate)}, range {pct(judge.falseAlarms.range[0])}–{pct(judge.falseAlarms.range[1])}).
         {judge.selfAgreement && (
           <> Run {judge.selfAgreement.runs} times on the same sentences, it changed its verdict on {judge.selfAgreement.changed.k} of {judge.selfAgreement.changed.n} ({pct(judge.selfAgreement.changed.rate)}, range {pct(judge.selfAgreement.changed.range[0])}–{pct(judge.selfAgreement.changed.range[1])}), so the verdict that counts is the {judge.selfAgreement.verdictCounted}.</>
@@ -231,22 +223,14 @@ function Judge({ judge }: { judge: NonNullable<EvalsSite['judge']> }) {
   );
 }
 
-/** Whether any section holds a measured result, so the banner never claims "nothing has run" above real numbers. */
-function anyMeasured(site: EvalsSite): boolean {
-  return [site.retrieval, site.judge, site.rubric, site.blindReaders, site.harness, site.outside, site.expertReview].some((s) => s !== null)
-    || site.reliability.length > 0;
-}
-
 export function EvalsReport({ site, runFiles = null }: { site: EvalsSite; runFiles?: RunFile[] | null }) {
   const { retrieval, judge, rubric } = site;
+  // A section shows only once it has a result: nothing on this page waits for a run that has not happened.
+  const note = (id: string) => site.notes?.[id];
   return (
     <article className="space-y-10">
       {site.placeholder && (
-        <p role="note" className="card p-3 text-sm">
-          {anyMeasured(site)
-            ? <><strong>Evaluation in progress.</strong> The sections with numbers come from real runs; the rest say “not measured yet” until their run is done.</>
-            : <><strong>No evaluation has run yet.</strong> This page shows the layout and what will be measured; every result below reads “not measured yet” until a real run writes it.</>}
-        </p>
+        <p role="note" className="card p-3 text-sm"><strong>Layout preview.</strong> The numbers on this page are invented; no evaluation wrote them.</p>
       )}
       <header className="space-y-2">
         <h1 className="font-serif text-3xl">How we know it works</h1>
@@ -258,88 +242,96 @@ export function EvalsReport({ site, runFiles = null }: { site: EvalsSite; runFil
         {!site.placeholder && <p className="font-mono text-xs text-faint">run {site.runId} · commit {site.commit.slice(0, 7)} · {site.ranAt.slice(0, 10)}</p>}
       </header>
 
-      <section aria-labelledby="retrieval" className="space-y-5">
-        <SectionHead id="retrieval" provisional={site.provisional?.retrieval} title="Does it find the studies that matter?">
-          Four ways of searching in the product's design, run on the same questions, and a model loop measured beside them for
-          comparison. The question is whether aiming the extra searches at studies the sources name finds more than the same
-          number of extra searches that are not aimed.
-        </SectionHead>
-        {retrieval ? (
-          <>
-            <ArmsTable retrieval={retrieval} />
-            <Comparisons retrieval={retrieval} />
-            <Origins retrieval={retrieval} />
-            <FollowUpFinds retrieval={retrieval} />
-            <PerQuestion retrieval={retrieval} />
-          </>
-        ) : <NotMeasured what="Studies found" />}
-      </section>
+      {retrieval && (
+        <section aria-labelledby="retrieval" className="space-y-5">
+          <SectionHead id="retrieval" note={note('retrieval')} title="Does it find the studies that matter?">
+            Four ways of searching in the product's design, run on the same questions, and a model loop measured beside them for
+            comparison. The question is whether aiming the extra searches at studies the sources name finds more than the same
+            number of extra searches that are not aimed.
+          </SectionHead>
+          <ArmsTable retrieval={retrieval} />
+          <Comparisons retrieval={retrieval} />
+          <Origins retrieval={retrieval} />
+          <FollowUpFinds retrieval={retrieval} />
+          <PerQuestion retrieval={retrieval} />
+        </section>
+      )}
 
-      <section aria-labelledby="judge" className="space-y-5">
-        <SectionHead id="judge" provisional={site.provisional?.judge} title="Does the checker catch wrong claims?">
-          We plant faults in correct reports (a flipped finding, a changed number, a claim the passage does not make) and count how many the checker flags.
-        </SectionHead>
-        {judge ? <Judge judge={judge} /> : <NotMeasured what="Checker accuracy" />}
-      </section>
+      {judge && (
+        <section aria-labelledby="judge" className="space-y-5">
+          <SectionHead id="judge" note={note('judge')} title="Does the checker catch wrong claims?">
+            We plant faults in correct reports (a flipped finding, a changed number, a claim the passage does not make) and count how many the checker flags.
+          </SectionHead>
+          <Judge judge={judge} />
+        </section>
+      )}
 
-      <section aria-labelledby="readers" className="space-y-3">
-        <SectionHead id="readers" provisional={site.provisional?.blindReaders} title="Do independent readers agree with the checker?">
-          Planted faults are artificial, so real sentences from real reports were also read blind.
-        </SectionHead>
-        {site.blindReaders ? <BlindReaders readers={site.blindReaders} /> : <NotMeasured what="Blind reading" />}
-      </section>
+      {site.blindReaders && (
+        <section aria-labelledby="readers" className="space-y-3">
+          <SectionHead id="readers" note={note('blindReaders')} title="Do independent readers agree with the checker?">
+            Planted faults are artificial, so real sentences from real reports were also read blind.
+          </SectionHead>
+          <BlindReaders readers={site.blindReaders} />
+        </section>
+      )}
 
-      <section aria-labelledby="rubric" className="space-y-3">
-        <SectionHead id="rubric" provisional={site.provisional?.rubric} title="Are the reports good answers?">Each report scored against criteria written with its question.</SectionHead>
-        {rubric ? (
+      {rubric && (
+        <section aria-labelledby="rubric" className="space-y-3">
+          <SectionHead id="rubric" note={note('rubric')} title="Are the reports good answers?">Each report scored against criteria written with its question.</SectionHead>
           <p className="text-sm">Mean score <span className="font-mono">{pct(rubric.meanScore)}</span> (95% range {pct(rubric.range[0])}–{pct(rubric.range[1])}), reports of about {Math.round(rubric.meanReportChars / 100) * 100} characters. Scored by <span className="font-mono">{rubric.judgeModel}</span>.</p>
-        ) : <NotMeasured what="Report quality" />}
-      </section>
+        </section>
+      )}
 
-      <section aria-labelledby="harness" className="space-y-5">
-        <SectionHead id="harness" provisional={site.provisional?.harness} title="Would an agent loop do better than a fixed pipeline?">
-          The same questions through a fixed pipeline and through agent loops with one tool and with several, with a smaller and a larger model writing.
-        </SectionHead>
-        {site.harness ? <HarnessSection harness={site.harness} pending={!!site.provisional?.harness} /> : <NotMeasured what="Harness comparison" />}
-      </section>
+      {site.harness && (
+        <section aria-labelledby="harness" className="space-y-5">
+          <SectionHead id="harness" note={note('harness')} title="Would an agent loop do better than a fixed pipeline?">
+            The same questions through a fixed pipeline and through agent loops with one tool and with several, with a smaller and a larger model writing.
+          </SectionHead>
+          <HarnessSection harness={site.harness} />
+        </section>
+      )}
 
-      <section aria-labelledby="outside" className="space-y-5">
-        <SectionHead id="outside" provisional={site.provisional?.outside} title="Against Valyu’s own research product">
-          An outside reference point, not a contest: a different product built for a broader job.
-        </SectionHead>
-        {site.outside ? <OutsideSection outside={site.outside} pending={!!site.provisional?.outside} /> : <NotMeasured what="Outside comparison" />}
-      </section>
+      {site.outside && (
+        <section aria-labelledby="outside" className="space-y-5">
+          <SectionHead id="outside" note={note('outside')} title="Against Valyu’s own research product">
+            An outside reference point, not a contest: a different product built for a broader job.
+          </SectionHead>
+          <OutsideSection outside={site.outside} />
+        </section>
+      )}
 
-      <section aria-labelledby="review" className="space-y-3">
-        <SectionHead id="review" provisional={site.provisional?.expertReview} title="What a domain reviewer objects to" />
-        {site.expertReview ? <ExpertReview review={site.expertReview} /> : <NotMeasured what="Expert review" />}
-      </section>
+      {site.expertReview && (
+        <section aria-labelledby="review" className="space-y-3">
+          <SectionHead id="review" note={note('expertReview')} title="What a domain reviewer objects to" />
+          <ExpertReview review={site.expertReview} />
+        </section>
+      )}
 
-      <section aria-labelledby="reliability" className="space-y-3">
-        <SectionHead id="reliability" provisional={site.provisional?.reliability} title="Does it survive faults?">Faults injected into a running system, and what it did.</SectionHead>
-        {site.reliability.length === 0 ? <NotMeasured what="Fault injection" /> : (
+      {site.reliability.length > 0 && (
+        <section aria-labelledby="reliability" className="space-y-3">
+          <SectionHead id="reliability" note={note('reliability')} title="Does it survive faults?">Faults injected into a running system, and what it did.</SectionHead>
           <div className="overflow-x-auto">
-          <table className="w-full min-w-[32rem] text-sm">
-            <thead className="text-left text-xs text-muted"><tr><th className="py-1 font-normal">Fault</th><th className="py-1 font-normal">Expected</th><th className="py-1 font-normal">Happened</th><th className="py-1 font-normal">Result</th></tr></thead>
-            <tbody className="divide-y divide-rule">
-              {site.reliability.map((r) => (
-                <tr key={r.fault} data-passed={r.passed}>
-                  <td className="py-1.5 pr-3 font-mono text-xs">{r.fault.replaceAll('_', ' ')}</td>
-                  <td className="py-1.5 pr-3">{outcomeWords(r.expected)}</td>
-                  <td className="py-1.5 pr-3">{r.got ? outcomeWords(r.got) : <span className="text-faint">{r.fired ? 'nothing recorded' : 'fault did not fire'}</span>}</td>
-                  <td className="py-1.5">{r.passed ? '✓ Passed' : <><span aria-hidden className="alert-dot" />Failed</>}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+            <table className="w-full min-w-[32rem] text-sm">
+              <thead className="text-left text-xs text-muted"><tr><th className="py-1 font-normal">Fault</th><th className="py-1 font-normal">Expected</th><th className="py-1 font-normal">Happened</th><th className="py-1 font-normal">Result</th></tr></thead>
+              <tbody className="divide-y divide-rule">
+                {site.reliability.map((r) => (
+                  <tr key={r.fault} data-passed={r.passed}>
+                    <td className="py-1.5 pr-3 font-mono text-xs">{r.fault.replaceAll('_', ' ')}</td>
+                    <td className="py-1.5 pr-3">{outcomeWords(r.expected)}</td>
+                    <td className="py-1.5 pr-3">{r.got ? outcomeWords(r.got) : <span className="text-faint">{r.fired ? 'nothing recorded' : 'fault did not fire'}</span>}</td>
+                    <td className="py-1.5">{r.passed ? '✓ Passed' : <><span aria-hidden className="alert-dot" />Failed</>}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-        )}
-      </section>
+        </section>
+      )}
 
       <section aria-labelledby="cost" className="space-y-3">
-        <SectionHead id="cost" provisional={site.provisional?.cost} title="What it costs" />
+        <SectionHead id="cost" note={note('cost')} title="What it costs" />
         <p className="text-sm">
-          {site.cost.perTaskMeanUsd === null ? 'Cost per question: not measured yet.' : <>A question costs <span className="font-mono">{usd(site.cost.perTaskMeanUsd)}</span> on average, at most <span className="font-mono">{usd(site.cost.perTaskMaxUsd ?? site.cost.perTaskMeanUsd)}</span>.</>}{' '}
+          {site.cost.perTaskMeanUsd != null && <>A question costs <span className="font-mono">{usd(site.cost.perTaskMeanUsd)}</span> on average, at most <span className="font-mono">{usd(site.cost.perTaskMaxUsd ?? site.cost.perTaskMeanUsd)}</span>.</>}{' '}
           {site.cost.spentAsOf ? `As of ${dayDate(site.cost.spentAsOf)}, this evaluation had spent ` : 'This evaluation run spent '}<span className="font-mono">{usd(site.cost.runValyuUsd)}</span> on search and <span className="font-mono">{usd(site.cost.runModelUsd)}</span> on the model.
         </p>
       </section>

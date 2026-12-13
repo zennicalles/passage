@@ -85,11 +85,12 @@ test('the code checks flag a number that is not in its cited passage', async ({ 
   await expect(checks.locator('.font-mono', { hasText: '3.8%' })).toBeVisible();
 });
 
-test('the evals page renders from the site file, saying plainly what is not measured yet', async ({ page }) => {
+test('the evals page renders from the site file, with no placeholder left on it', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'How we know it works' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'How we know it works' })).toBeVisible();
-  await expect(page.getByText(/not measured yet/).first()).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Does it find the studies that matter?' })).toBeVisible();
+  await expect(page.locator('main')).not.toContainText(/not measured yet|not done yet|Provisional|after the report shape/);
 });
 
 test('a report that stopped early says so in the badge and above the report', async ({ page }) => {

@@ -14,29 +14,31 @@ describe('EvalsReport', () => {
 
   const NOTHING_RUN = { retrieval: null, judge: null, rubric: null, blindReaders: null, harness: null, outside: null, expertReview: null, reliability: [], limits: [] };
 
-  it('while nothing has run: shows a banner and no result numbers', () => {
-    const out = text(EvalsSite.parse({ ...placeholder, placeholder: true, ...NOTHING_RUN }));
-    expect(out).toContain('No evaluation has run yet');
-    expect(out.match(/not measured yet/g)!.length).toBeGreaterThanOrEqual(8);
-    expect(out).not.toMatch(/\d+%/);
+  it('a section with no result is left out, not shown as a placeholder', () => {
+    const out = text(EvalsSite.parse({ ...placeholder, placeholder: false, ...NOTHING_RUN, blindReaders: SAMPLE_SITE.blindReaders }));
+    expect(out).toContain('Do independent readers agree with the checker?');
+    for (const gone of ['Does it find the studies that matter?', 'Does the checker catch wrong claims?', 'Are the reports good answers?', 'Does it survive faults?']) expect(out).not.toContain(gone);
+    expect(out).not.toMatch(/not measured yet|not done yet|Provisional|after the report shape/);
   });
 
-  it('while some sections are measured and others not: the banner does not claim nothing has run', () => {
-    const out = text(EvalsSite.parse({ ...placeholder, placeholder: true, ...NOTHING_RUN, blindReaders: SAMPLE_SITE.blindReaders }));
-    expect(out).toContain('Evaluation in progress');
-    expect(out).not.toContain('No evaluation has run yet');
+  it('the committed site file renders with no placeholder words', () => {
+    const out = text(EvalsSite.parse(placeholder));
+    expect(out).not.toMatch(/not measured yet|not done yet|Provisional|after the report shape|more batches follow|Layout preview/);
+  });
+
+  it('a layout preview says its numbers are invented', () => {
+    expect(text(EvalsSite.parse({ ...placeholder, placeholder: true }))).toContain('The numbers on this page are invented');
   });
 
   it('with results: every arm, the verdicts, and the follow-up finds', () => {
     expect(EvalsSite.safeParse(SAMPLE_SITE).success).toBe(true);
     const out = text(SAMPLE_SITE);
-    expect(out).not.toContain('No evaluation has run yet');
     for (const name of ['One plain search', 'Pipeline, named-study search off', 'Extra searches, not by name', 'Pipeline with named-study search']) expect(out).toContain(name);
     expect(out).toContain('The range includes zero: 40 questions cannot tell these two apart');
     expect(out).toContain('Pipeline, named-study search off found more');
     expect(out).toContain('SAMPLE-TRIAL');
-    expect(out).toContain('Hand check: not done yet');
-    expect(out).toContain('Report quality: not measured yet');
+    expect(out).not.toContain('Hand check');
+    expect(out).not.toContain('Are the reports good answers?');
   });
 
   it('harness and outside comparisons: one table each, ranges, caveats, and the not-like-for-like notes', () => {
@@ -51,6 +53,9 @@ describe('EvalsReport', () => {
     expect(out).not.toContain('SAMPLE: same identity match on cited sources.'); // sameMethod true does not
     expect(out.match(/What this shows/g)).toHaveLength(2);
     expect(out).toContain('not measured'); // a null score is never a zero
+    // A column some rows measured stays, with a dash for the rest; one no row measured is left out.
+    expect(out).toContain('Rubric met');
+    expect(text(EvalsSite.parse(placeholder))).not.toContain('Rubric met');
   });
 
   it('the checker candidates, blind readers and the review labelled as one model’s', () => {
@@ -68,16 +73,17 @@ describe('EvalsReport', () => {
     expect(html).toContain(SAMPLE_SITE.rerun!);
   });
 
-  it('marks each section the site file calls provisional, with its own sentence, and prints the checker’s repeatability', () => {
+  it('prints the site file’s note under its section, with no badge, and the checker’s repeatability', () => {
     const site = EvalsSite.parse({
       ...SAMPLE_SITE,
-      provisional: { judge: 'Prompt version 1.' },
+      notes: { judge: 'Prompt version 1.' },
       judge: { ...SAMPLE_SITE.judge!, selfAgreement: { runs: 3, changed: { k: 7, n: 91, rate: 0.077, range: [0.038, 0.15] }, verdictCounted: 'majority of three' } },
       blindReaders: { ...SAMPLE_SITE.blindReaders!, judgeCaught: { k: 11, n: 14, rate: 0.79, range: [0.52, 0.92] }, judgeFalseAlarms: { k: 7, n: 77, rate: 0.09, range: [0.045, 0.18] } },
     });
     const html = renderToStaticMarkup(<EvalsReport site={site} />);
-    expect(html).toContain('data-provisional="judge"');
-    expect(html.match(/data-provisional=/g)).toHaveLength(1);
+    expect(html).toContain('data-note="judge"');
+    expect(html.match(/data-note=/g)).toHaveLength(1);
+    expect(html).not.toContain('Provisional');
     const out = text(site);
     expect(out).toContain('Prompt version 1.');
     expect(out).toMatch(/changed its verdict on 7 of 91/);
