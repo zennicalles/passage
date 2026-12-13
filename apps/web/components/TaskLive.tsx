@@ -19,7 +19,7 @@ import { EvidencePanel } from './EvidencePanel';
 import { EvidenceTable, type OpenTarget } from './EvidenceTable';
 import { FailedPanel } from './FailedPanel';
 import { ProgressSteps } from './ProgressSteps';
-import { Report } from './Report';
+import { citationCounts, Report } from './Report';
 import { ReportSkeleton } from './ReportSkeleton';
 import { CostLines } from './CostLines';
 import { NamedStudies } from './NamedStudies';
@@ -155,11 +155,12 @@ export function TaskLive({ initial }: { initial: TaskView }) {
     setOpen({ ...open }); // re-mark the sentence at the new place
   }, [open]);
 
-  const [citedCount, setCitedCount] = useState(0);
-  useEffect(() => { setCitedCount(open ? citationLinks(open.id).length : 0); }, [open]);
-
   // A citation names its passage (P105); its source's number comes from the report's own numbered Sources list.
-  const numbers = useMemo(() => sourceNumbers(splitSources(task.report?.markdown ?? '').sources), [task.report?.markdown]);
+  // Both, and how often a passage is cited, are read from the report's text while rendering, not from the page's links
+  // after it loads: counted after load, the first HTML said "Cited 0 times" until the page had hydrated.
+  const reportParts = useMemo(() => splitSources(task.report?.markdown ?? ''), [task.report?.markdown]);
+  const numbers = useMemo(() => sourceNumbers(reportParts.sources), [reportParts]);
+  const counts = useMemo(() => citationCounts(reportParts.body), [reportParts]);
   const sourceOf = useCallback((id: string) => {
     const n = numbers.byPassage.get(id);
     return n ? `source ${n} of ${numbers.total}` : undefined;
@@ -169,7 +170,7 @@ export function TaskLive({ initial }: { initial: TaskView }) {
     <EvidencePanel
       passageId={open.id}
       hit={index.get(open.id)}
-      citedCount={citedCount}
+      citedCount={counts.get(open.id) ?? 0}
       asOf={new Date(task.finishedAt ?? task.createdAt)}
       trialNames={trialNames}
       takeFocus={open.byReader && wide}
@@ -182,7 +183,7 @@ export function TaskLive({ initial }: { initial: TaskView }) {
   const rows = useMemo(() => (task.status === 'completed' ? evidenceRows(task) : []), [task]);
   const cited = citedSourceCount(rows);
   const took = duration(task); // the same words as the home page's cards: "15 s", "3 min"
-  const parts = useMemo(() => splitSources(task.report?.markdown ?? ''), [task.report?.markdown]);
+  const parts = reportParts;
   // The new report shape opens with its headline finding in bold: that line leads, so the question steps back.
   const headlineFirst = task.status === 'completed' && /^\s*\*\*/.test(parts.body);
   const trials = rows.filter((r) => r.source.card.kind === 'trial').length;

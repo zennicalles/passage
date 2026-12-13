@@ -9,6 +9,14 @@ import { safeUrl } from '@/lib/safe-url';
 
 export const CITATION_TEXT = /^P\d+$/;
 
+/** How many citations of each passage the Markdown holds: the links rendered as citations, counted from the text
+ *  itself, so the number is right in the first HTML and never waits for the page to count its own links. */
+export function citationCounts(markdown: string): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const [, id] of markdown.matchAll(/\[(P\d+)\]\(/g)) counts.set(id!, (counts.get(id!) ?? 0) + 1);
+  return counts;
+}
+
 interface HastNode { type: string; tagName?: string; value?: string; properties?: Record<string, unknown>; children?: HastNode[] }
 
 const hastText = (node: HastNode): string => node.type === 'text' ? node.value ?? '' : (node.children ?? []).map(hastText).join('');
