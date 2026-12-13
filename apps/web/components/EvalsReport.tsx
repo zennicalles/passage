@@ -198,7 +198,7 @@ function Judge({ judge }: { judge: NonNullable<EvalsSite['judge']> }) {
     <div className="space-y-3">
       <table className="w-full text-sm">
         <caption className="sr-only">Planted faults the checker caught</caption>
-        <thead className="text-left text-xs text-muted"><tr><th className="py-1 font-normal">Planted fault</th><th className="w-[40%] py-1 font-normal">Caught (0–100%)</th><th className="py-1 text-right font-normal">Caught</th><th className="py-1 text-right font-normal">Unsure</th></tr></thead>
+        <thead className="text-left text-xs text-muted"><tr><th className="py-1 font-normal">Planted fault</th><th className="w-[40%] py-1 font-normal">Caught (0–100%)</th><th className="py-1 text-right font-normal">Caught</th><th className="py-1 text-right font-normal">As “partly”</th></tr></thead>
         <tbody className="divide-y divide-rule">
           {[...judge.misses.map((m) => ({ ...m, label: m.faultType.replaceAll('_', ' '), pooled: false })), { ...judge.pooled, label: 'All planted faults', faultType: 'pooled', unsure: undefined, pooled: true }].map((m) => (
             <tr key={m.faultType} className={m.pooled ? 'font-semibold' : ''}>
@@ -210,6 +210,7 @@ function Judge({ judge }: { judge: NonNullable<EvalsSite['judge']> }) {
           ))}
         </tbody>
       </table>
+      <p className="text-xs text-muted">As “partly”: of the faults caught, how many the checker marked as partly supported rather than not supported. Both count as caught.</p>
       <p className="text-sm text-muted">
         {judge.handCheck && <>Checked by hand ({judge.handCheck.checkedBy}): {judge.handCheck.flagsWrong.k} of {judge.handCheck.flagsWrong.n} flags were wrong; {judge.handCheck.passesWrong.k} of {judge.handCheck.passesWrong.n} passes were wrong. </>}
         It flagged {judge.falseAlarms.k} of {judge.falseAlarms.n} clean sentences by mistake ({pct(judge.falseAlarms.rate)}, range {pct(judge.falseAlarms.range[0])}–{pct(judge.falseAlarms.range[1])}).
@@ -239,7 +240,7 @@ export function EvalsReport({ site, runFiles = null }: { site: EvalsSite; runFil
           studies a good answer should find, written before any run: {site.questionSet.nStudies} studies, of which {site.questionSet.nReachable} are in the
           sources the system can search.
         </p>
-        {!site.placeholder && <p className="font-mono text-xs text-faint">run {site.runId} · commit {site.commit.slice(0, 7)} · {site.ranAt.slice(0, 10)}</p>}
+        {!site.placeholder && <p className="font-mono text-xs text-faint">measured at commit {site.commit.slice(0, 7)} · {dayDate(site.ranAt.slice(0, 10))}</p>}
       </header>
 
       {retrieval && (

@@ -24,6 +24,8 @@ describe('EvalsReport', () => {
   it('the committed site file renders with no placeholder words', () => {
     const out = text(EvalsSite.parse(placeholder));
     expect(out).not.toMatch(/not measured yet|not done yet|Provisional|after the report shape|more batches follow|Layout preview/);
+    expect(out).not.toMatch(/\bUnsure\b|heldout-|\brun heldout/);
+    expect(out).toContain('As “partly”: of the faults caught');
   });
 
   it('a layout preview says its numbers are invented', () => {

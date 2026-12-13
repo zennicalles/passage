@@ -205,6 +205,8 @@
   border-radius: 9999px; border: 1px solid var(--rule-strong); color: var(--muted); background: var(--panel);
   font-variant-numeric: tabular-nums; transition: background-color 150ms var(--ease-soft), border-color 150ms var(--ease-soft), color 150ms var(--ease-soft); }
 .report a.citation:hover { border-color: var(--ink); color: var(--ink); }
+/* In a table the text is smaller, so 0.66em made a mark about 9 px: too small to read or tap. It keeps the body's size. */
+.report table a.citation { font-size: calc(var(--report-size) * 0.66); }
 
 /* The sentence a citation backs, while its passage is open (CSS Custom Highlight API): the gold tie. */
 ::highlight(cited) { background-color: var(--mark); text-decoration: underline 2px var(--gold); text-underline-offset: 0.3em; }
