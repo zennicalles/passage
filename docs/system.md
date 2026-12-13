@@ -22,6 +22,9 @@ before the next step starts.
   (a create repairs stale tasks before it refuses). Each repair logs a warning to alert on. A scheduled sweep (Cloud
   Scheduler calling the worker's `/sweep` every five minutes, set up by `infra/deploy.sh`) does the same for tasks
   nobody reads, so a stuck task is failed and its budget returned within minutes of its 30-minute wall clock.
+  Seen live on 13 Dec: a task created with the queue paused and never read (`i7srr4pc7yiayxmfe5l3`) was failed as
+  `timeout` by the scheduled sweep, which logged the repair and returned the task's reserved budget; when the queue
+  resumed, the held message found the task already final and spent nothing.
 
 | The brief asks | How | Shown by |
 |---|---|---|
