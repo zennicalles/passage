@@ -210,7 +210,7 @@
    "run": "evals/runs/deployed-run-1 (scores.json, from the task views read by GET /tasks/<id>)",
    "countedOn": "20 development questions (tuning set), one task each",
    "countedBy": "code",
-   "limit": "Development questions the pipeline was tuned on, so not a held-out figure; one run each. The task that did not complete (1 no_sources) is the invented-drug question, which now ends as a completed \"nothing found\" result. Raw run not in the repository: the task views and ledger steps exported from the deployed service (the views carry sources' passages). The figures are read from the committed files named in run, which src/run/score-deployed.ts and src/run/scaling-inputs.ts made from them.",
+   "limit": "Development questions the pipeline was tuned on, so not a held-out figure; one run each. The task that did not complete (it found no usable sources) is the invented-drug question, which now ends as a completed \"nothing found\" result. Raw run not in the repository: the task views and ledger steps exported from the deployed service (the views carry sources' passages). The figures are read from the committed files named in run, which src/run/score-deployed.ts and src/run/scaling-inputs.ts made from them.",
    "figures": [
     "20",
     "19",
