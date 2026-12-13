@@ -1,5 +1,5 @@
 {
- "about": "Round 1 search lists of the 13 held-out questions x 3 settings, replayed from the held-out run ledgers by evals/src/run/heldout-replay.ts with empty searches and no paid call, before (main) and after the question-kind step. Each hash is sha256 (first 16 hex) of one list; equal hashes are byte-identical queries, families and sources.",
+ "about": "NOT SHIPPED: the question-kind step (after.commit, kept at tag record/90c8f15) failed its recall clause, so it is not in the product. Round 1 search lists of the 13 held-out questions x 3 settings, replayed from the held-out run ledgers by evals/src/run/heldout-replay.ts with empty searches and no paid call, before (main) and after the question-kind step. Each hash is sha256 (first 16 hex) of one list; equal hashes are byte-identical queries, families and sources.",
  "before": {
   "commit": "2cb06f01f8dd",
   "searches": 283,
