@@ -42,11 +42,10 @@ export function EvidenceTable({ task, openSourceId, onOpen, bare = false }: {
         <p className="text-xs text-faint">{citedSourceCount(rows)} sources cited{trials ? ` · ${trials} trial${trials === 1 ? '' : 's'}` : ''}</p>
       </div>
       <div className="overflow-x-auto rounded-lg border border-rule">
-        <table className="w-full min-w-[40rem] border-collapse text-[0.8125rem] leading-snug [font-variant-numeric:tabular-nums]">
+        <table className="w-full min-w-[36rem] border-collapse text-[0.8125rem] leading-snug [font-variant-numeric:tabular-nums]">
           <thead className="border-b border-rule bg-sunk text-left text-[0.6875rem] uppercase tracking-wide text-muted">
             <tr>
               <th scope="col" className="px-3 py-2 font-semibold">Source</th>
-              <th scope="col" className="px-3 py-2 font-semibold">Kind</th>
               <th scope="col" className="px-3 py-2 font-semibold">Phase · size</th>
               <th scope="col" className="px-3 py-2 font-semibold">Status</th>
               <th scope="col" className="px-3 py-2 font-semibold">Date</th>
@@ -75,7 +74,10 @@ export function EvidenceTable({ task, openSourceId, onOpen, bare = false }: {
                     >
                       {row.name}
                     </button>
-                    {row.detail && <span className="mt-0.5 block truncate font-mono text-[0.6875rem] text-muted">{row.detail}</span>}
+                    <span className="mt-0.5 flex min-w-0 items-center gap-1.5 text-[0.6875rem] text-muted">
+                      <KindIcon kind={kind} /><span className="whitespace-nowrap">{tierLabel(row.source, true)}</span>
+                      {row.detail && <span className="truncate font-mono">· {row.detail}</span>}
+                    </span>
                     {row.source.card.kind === 'trial' && flagsByNct.get(row.source.card.nctId) ? (
                       <span data-trial-flag className="mt-1 block text-xs text-warn">
                         <span aria-hidden className="alert-dot" />Named in {flagsByNct.get(row.source.card.nctId)} sentence{flagsByNct.get(row.source.card.nctId) === 1 ? '' : 's'} that
@@ -100,9 +102,6 @@ export function EvidenceTable({ task, openSourceId, onOpen, bare = false }: {
                       </ul>
                     )}
                   </th>
-                  <td className="whitespace-nowrap px-3 py-2.5 text-muted">
-                    <span className="inline-flex items-center gap-1.5"><KindIcon kind={kind} />{tierLabel(row.source, true)}</span>
-                  </td>
                   <td className="px-3 py-2.5">
                     {row.phase || row.size ? (
                       <>
