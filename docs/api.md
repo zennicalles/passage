@@ -8,10 +8,12 @@ Every route but `/health` needs `Authorization: Bearer <key>`. Errors are
 `{ "error": { "code", "message", "retryAfterSeconds"? } }`; switch on `code`.
 
 ```bash
-# Create: 202 with a queued task. The same Idempotency-Key returns the same task (200).
+# Create: 202 with a queued task.
 curl -sS -X POST "$API/tasks" -H "Authorization: Bearer $KEY" -H 'Content-Type: application/json' \
-  -H "Idempotency-Key: $(uuidgen)" \
   -d '{"question":"What did the phase 3 trials of semaglutide show for cardiovascular outcomes?","options":{"dateRange":{"from":"2018-01-01"}}}'
+# Recommended: an Idempotency-Key header is optional, and the same key returns the same task (200).
+curl -sS -X POST "$API/tasks" -H "Authorization: Bearer $KEY" -H 'Content-Type: application/json' \
+  -H "Idempotency-Key: $(uuidgen)" -d '{"question":"Do PCSK9 inhibitors reduce cardiovascular events?"}'
 # Poll: status, progress (stage, steps done of total), cost so far, then the report and sources, or the failure.
 curl -sS "$API/tasks/<task id>" -H "Authorization: Bearer $KEY"
 curl -sS "$API/tasks?ids=<id1>,<id2>" -H "Authorization: Bearer $KEY"   # several at once
@@ -21,12 +23,15 @@ curl -sS "$API/health"                                                  # ?deep=
 | Answer | When |
 |---|---|
 | 202 / 200 `{task}` | created / the same Idempotency-Key sent again |
-| 400 `validation_failed`, `simulation_disabled` | bad body; a simulated failure asked for while the server does not allow it |
+| 400 `validation_failed`, `simulation_disabled` | bad body or a malformed Idempotency-Key; a simulated failure asked for while the server does not allow it |
 | 401 `unauthorized` | missing or wrong key |
 | 409 `idempotency_conflict` | same Idempotency-Key, different question or options |
 | 429 `daily_cap_reached` / `too_many_running` | the day's budget is spent / 2 tasks already running for this client (a courtesy limit; the day budget is the guard) |
-| 503 `enqueue_failed` | saved but not queued: send the same request again |
+| 503 `enqueue_failed` | the task could not be queued. With an Idempotency-Key, send the same request again and that task is queued. Without one, the task (its id is in the error) has already been failed unstarted, nothing was spent, and a resend makes a new task |
 | 304 | `If-None-Match` equals the task's version: nothing changed |
+
+The header is recommended because it makes any resend safe: after a lost response or a failed enqueue, the same key
+returns the same task instead of making a second one.
 
 `GET /tasks/:id` says when to poll next (`pollAfterMs`: 2 s, 4 s after 20 s, 8 s after 3 min, 0 once final).
 `options.simulateFailure` (`provider_error`, `timeout`, `no_sources`, `worker_crash`) works only when the server

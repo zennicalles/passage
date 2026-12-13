@@ -15,7 +15,7 @@ patients to two subgroups ([limits](#known-limitations)).
 ```bash
 API=https://api-swvnonoweq-ew.a.run.app; KEY=<reviewer key>
 curl -sS -X POST "$API/tasks" -H "Authorization: Bearer $KEY" -H 'Content-Type: application/json' \
-  -H "Idempotency-Key: $(uuidgen)" -d '{"question":"Do PCSK9 inhibitors reduce cardiovascular events?"}'
+  -d '{"question":"Do PCSK9 inhibitors reduce cardiovascular events?"}'
 curl -sS "$API/tasks/<task id from the first reply>" -H "Authorization: Bearer $KEY"
 ```
 
@@ -97,8 +97,8 @@ fault" you can make the worker crash mid-task and watch it recover, watch a task
 a search that finds nothing end as a completed "Nothing found" result; these start real tasks, so they need the code
 too.
 
-**With the API:** the two calls under Start here. Every route but `/health` needs `Authorization: Bearer <key>`;
-the same Idempotency-Key returns the same task. An error is `{ "error": { "code", "message", "retryAfterSeconds"? } }`; switch on `code` (for
+**With the API:** the two calls under Start here. Every route but `/health` needs `Authorization: Bearer <key>`.
+An `Idempotency-Key` header is optional and recommended: the same key returns the same task, so a resend is safe. An error is `{ "error": { "code", "message", "retryAfterSeconds"? } }`; switch on `code` (for
 example 429 `daily_cap_reached` when the day's budget is spent). Every status code and the polling pace: [docs/api.md](docs/api.md).
 
 ## Retrieval strategy
