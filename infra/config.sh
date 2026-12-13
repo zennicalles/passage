@@ -81,10 +81,13 @@ vercel() { npx -y vercel@latest "$@"; }
 
 # Deploy only a commit that passed `pnpm verify:clean` with its own checker: the record must exist, say passed, and
 # name as checker the git hash of scripts/verify-clean.mjs at that commit. A missing record, or one made by another
-# version of the checker, runs the check now (a few minutes); a failed one stops the deploy.   require_verified <full sha>
+# version of the checker, runs the check now (a few minutes); a failed one stops the deploy. The commit must also be on
+# origin/main already: only pushed commits are deployed.   require_verified <full sha>
 require_verified() {
   local ref="$1" commit record own
   commit="$(git rev-parse --short=12 "$ref")"
+  git merge-base --is-ancestor "$ref" origin/main \
+    || { echo "$commit is not on origin/main: only pushed commits are deployed. Push it first." >&2; exit 1; }
   export VERIFY_RECORD_DIR="${VERIFY_RECORD_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/research-service/verify}"
   record="$VERIFY_RECORD_DIR/$ref.json"
   own="$(git rev-parse --verify --quiet "$ref:scripts/verify-clean.mjs")" || { echo "$commit has no scripts/verify-clean.mjs: not deploying." >&2; exit 1; }
