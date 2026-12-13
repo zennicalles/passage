@@ -28,7 +28,7 @@ say "APIs"
 gcloud services enable \
   cloudresourcemanager.googleapis.com iam.googleapis.com billingbudgets.googleapis.com \
   run.googleapis.com cloudtasks.googleapis.com firestore.googleapis.com storage.googleapis.com \
-  secretmanager.googleapis.com \
+  secretmanager.googleapis.com cloudscheduler.googleapis.com \
   cloudbuild.googleapis.com artifactregistry.googleapis.com logging.googleapis.com monitoring.googleapis.com
 
 # ---------- 3. Budget alert ----------

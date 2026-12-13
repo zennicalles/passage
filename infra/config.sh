@@ -15,13 +15,14 @@ export CLOUDSDK_CORE_PROJECT="$PROJECT"
 export CLOUDSDK_CORE_DISABLE_PROMPTS=1
 
 # Service account names must be 6 to 30 characters.
-SA_NAMES="research-api research-worker tasks-invoker image-builder evals-reader"
+SA_NAMES="research-api research-worker tasks-invoker image-builder evals-reader stale-sweeper"
 SA_DOMAIN="$PROJECT.iam.gserviceaccount.com"
 API_SA="research-api@$SA_DOMAIN"
 WORKER_SA="research-worker@$SA_DOMAIN"
 INVOKER_SA="tasks-invoker@$SA_DOMAIN"
 BUILDER_SA="image-builder@$SA_DOMAIN"
 EVALS_SA="evals-reader@$SA_DOMAIN"
+SWEEPER_SA="stale-sweeper@$SA_DOMAIN"   # Cloud Scheduler calls the worker's /sweep as this account
 
 QUEUE="research"
 REPO="valyu"
