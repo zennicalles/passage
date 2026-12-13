@@ -1,8 +1,8 @@
 // Fault rows that need the worker: the API's runTask and task store on the Firestore emulator, running the research package's
 // real pipeline (not a stub) against the providers package's fake Valyu and a scripted model. Each test first proves its fault
 // fired, then checks the outcome, and every finished task's view must pass the same code checks as a real report.
-// Needs the Firestore emulator: start one, then `FIRESTORE_EMULATOR_HOST=<host:port> npx vitest run
-// evals/src/faults/worker-faults.test.ts` (from app/), or run `pnpm verify:clean`, which starts one. No row depends
+// Needs the Firestore emulator: `pnpm test:store evals/src/faults/worker-faults.test.ts` (from app/) starts one and
+// runs these rows; `pnpm test:store` and `pnpm verify:clean` run them with the whole suite. No row depends
 // on machine speed: row 18 proves its cap by elapsed time, and the client timeout (10 s) is far above any step here.
 import { randomUUID } from 'node:crypto';
 import { Firestore } from '@google-cloud/firestore';
