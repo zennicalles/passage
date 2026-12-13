@@ -2,7 +2,7 @@
 // API, worker and worker-fault tests run too, none skipped) against it, and stops it. A path narrows it, e.g.
 // `pnpm test:store apps/api/src`.
 // Needs the Google Cloud CLI with the emulator component (`gcloud components install cloud-firestore-emulator`)
-// and Java 21+ (on PATH, or JAVA_HOME). Extra arguments go to vitest.
+// and Java 25+ (older gcloud releases accept 21; on PATH, or JAVA_HOME). Extra arguments go to vitest.
 import { spawnSync } from 'node:child_process';
 import { isWindows, startEmulator } from './emulator.mjs';
 
