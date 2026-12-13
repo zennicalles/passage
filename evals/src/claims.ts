@@ -524,6 +524,19 @@ export function buildClaims(): Claim[] {
     limit: `Tuning questions. The first run failed its number-flag clause (${w10.firstRun.old.flagsNeither} to ${w10.firstRun.new.flagsNeither}, one more allowed); a repeat on the one question where they rose, under a rule fixed before it, settled it. Four of the five flags were figures the writer worked out, not copied.` },
   [w10.ownReportCited.old, w10.ownReportCited.new, w10.ownReportCited.of, w10.firstRun.old.flagsNeither, w10.firstRun.new.flagsNeither, w10.firstRun.old.reAsked, w10.firstRun.new.reAsked, w10.firstRun.old.reports, fmt(mean(w10.q5.old)), fmt(mean(w10.q5.new))].map(String));
 
+  // W11: a rule that randomised evidence leads the answer. Tested once against clauses fixed before the runs; not shipped.
+  type W11Arm = { replayCount: number; replaysWithPooledMetaInAnswer: number; tuningCount: number; q4AnswerChars: number; q9AnswerChars: number; reAsked: number; firstCutOff: number; neither: number };
+  const w11 = json<Record<'A' | 'B', W11Arm>>('runs/w11/code.json');
+  const q4Rise = `${(((w11.B.q4AnswerChars - w11.A.q4AnswerChars) / w11.A.q4AnswerChars) * 100).toFixed(1)}%`;
+  add({ id: 'writer-evidence-rule',
+    statement: `A rule that randomised evidence leads the answer was tested once and not shipped: at the shipped prompt, ${w11.A.replaysWithPooledMetaInAnswer} of 4 replays of the published dexamethasone task's evidence put the meta-analysis that pools cohort studies in the headline or answer, so the rule had nothing to remove; it also lengthened one answer by ${q4Rise} and raised re-asks from ${w11.A.reAsked} to ${w11.B.reAsked} of 6 and numbers the report checker found in no passage from ${w11.A.neither} to ${w11.B.neither}`,
+    value: `published task: ${w11.A.replaysWithPooledMetaInAnswer} of 4 shipped-prompt replays; observational answer sentences beside randomised ${w11.A.replayCount}→${w11.B.replayCount} (replays), ${w11.A.tuningCount}→${w11.B.tuningCount} (tuning)`,
+    run: 'evals/runs/w11 (code.json, recounted by src/writer/w11.ts from the slim copies in evals/runs/writer-slim/w11)',
+    countedOn: 'six tuning questions (Q1, Q2, Q4, Q5, Q7, Q9) one run per arm, and four replays per arm of the published dexamethasone task\'s saved evidence (writer only, no searches)',
+    countedBy: 'code',
+    limit: 'Blind readers were not run: the clauses fixed before the runs had already decided that the rule does not ship, so no reader result could change it. Single runs per question; the length, re-ask and flag margins are within what one run can vary by. The four replays are of the task the rule was written from, so they are in-sample; the published report came from one earlier run, and why it differed is not measured.' },
+  ['0', '4', '6', q4Rise, String(w11.A.reAsked), String(w11.B.reAsked), String(w11.A.neither), String(w11.B.neither), String(w11.A.replaysWithPooledMetaInAnswer)]);
+
   // W4b: numbers not found added to the one re-ask. Not kept.
   const w4b = json<Record<'W4' | 'W4b', E11Code & { numberFlags: { flags: number } }>>('runs/w4b/code.json');
   const pctOf = (k: number, n: number) => Math.round((k / n) * 100);

@@ -1,0 +1,22 @@
+{
+ "A": {
+  "replayCount": 0,
+  "replaysWithPooledMetaInAnswer": 0,
+  "tuningCount": 0,
+  "q4AnswerChars": 494,
+  "q9AnswerChars": 691,
+  "reAsked": 1,
+  "firstCutOff": 0,
+  "neither": 1
+ },
+ "B": {
+  "replayCount": 0,
+  "replaysWithPooledMetaInAnswer": 0,
+  "tuningCount": 0,
+  "q4AnswerChars": 595,
+  "q9AnswerChars": 685,
+  "reAsked": 2,
+  "firstCutOff": 0,
+  "neither": 4
+ }
+}
