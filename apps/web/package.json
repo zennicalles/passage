@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
     "dev": "next dev --port 3000",
     "build": "node scripts/copy-eval-runs.mjs && next build",
     "start": "next start --port 3000",

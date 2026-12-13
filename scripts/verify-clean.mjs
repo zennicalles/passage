@@ -200,7 +200,7 @@ async function inner(dir) {
     const webReport = join(dir, 'vitest-web-report.json');
     const vitest = (out) => ['exec', 'vitest', 'run', '--maxWorkers', '4', '--reporter=dot', '--reporter=json', `--outputFile.json=${out}`];
     const [tests, webTests] = await Promise.all([
-      run('pnpm', vitest(report), { ...emulator.env, FIRESTORE_EMULATOR_HOST: emulator.host }),
+      run('pnpm', [...vitest(report), '--project', 'workspace'], { ...emulator.env, FIRESTORE_EMULATOR_HOST: emulator.host }),
       run('pnpm', ['--filter', 'web', ...vitest(webReport)]),
     ]);
     emulator.stop();

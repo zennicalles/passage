@@ -44,7 +44,8 @@ describe('listenForFetch', () => {
     const besideRefused = await Promise.all(beside.map(fetchRefuses));
     expect(listed.filter((_, i) => !refused[i])).toEqual([]);
     expect(beside.filter((_, i) => besideRefused[i])).toEqual([]);
-  });
+    // About 250 fetches: well under a second on an idle machine, several seconds beside other test runs.
+  }, 30_000);
 
   it('gives a blocked port back and listens again until it has one fetch accepts', async () => {
     const { server, handedOut } = scriptedServer([6000, 10080, 41234]);
