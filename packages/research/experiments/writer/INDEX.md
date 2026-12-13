@@ -904,7 +904,7 @@ limit (above, "Designs are not weighed against each other in the answer").
 ## Not shipped: a study-label check (counted 13 Dec, free; no model call)
 
 **Why.** In the regenerated dexamethasone example, a key-studies row is labelled "High vs low dose dexamethasone trial
-(Oklahoma)" but cites only the Spanish trial's paper (PubMed 34916266); "Oklahoma" is in another held source (the
+(Oklahoma)" but cites only a high- against low-dose trial's paper (PubMed 34916266) that names no place; "Oklahoma" is in another held source (the
 University of Oklahoma trial, NCT04707534) that the report does not cite. The question was whether code could catch
 such a label.
 
