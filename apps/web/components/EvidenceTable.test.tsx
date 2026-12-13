@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { TaskView } from '@research-service/shared';
 import { describe, expect, it } from 'vitest';
-import pcsk9 from '../fake-backend/examples/pcsk9.json';
+import pcsk9 from '../fake-backend/fixtures/pcsk9.json';
 import type { Source } from '@/lib/contract';
 import { EvidenceTable } from './EvidenceTable';
 import { SourceCard } from './SourceCard';

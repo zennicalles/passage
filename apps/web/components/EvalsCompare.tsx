@@ -129,7 +129,7 @@ export function HarnessSection({ harness }: { harness: Harness }) {
         rows={harness.rows.map((r) => ({ id: r.id, label: r.label, detail: `${PIPELINE[r.pipeline]} · writer: ${r.writer}`, scores: r.scores }))}
       />
       <p className="text-xs text-muted">
-        {harness.nQuestions} {harness.split === 'dev' ? 'questions used while building (the choice was made on these)' : 'held-out questions, not seen while building'}.
+        {harness.nQuestions} {harness.split === 'dev' ? 'questions used while building (the choice was made on these)' : 'held-out questions, kept out of all tuning until the pipeline was pinned; after their first scoring they informed three later fixes (see the README)'}.
         Same questions, same scoring code for every row.
       </p>
       <MetricComparisons comparisons={harness.comparisons} nameOf={name} />

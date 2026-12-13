@@ -40,7 +40,9 @@ export default async function Home() {
         <p className="max-w-2xl text-[1.0625rem] leading-relaxed text-muted">
           Ask a scientific question. {PRODUCT_NAME} searches papers, preprints, clinical trials, patents, drug labels,
           compound records and the web, and writes a short report with a citation on every claim. Click one to read
-          the passage it rests on.
+          the passage it rests on.{' '}
+          {/* On a phone the form is several screens below the examples: this jumps to it without moving them. */}
+          <a href="#ask" data-jump-to-ask className="whitespace-nowrap font-medium text-ink underline decoration-rule-strong underline-offset-[3px] lg:hidden">Ask your own ↓</a>
         </p>
       </section>
       <ExampleRow tasks={examples} />
