@@ -6,7 +6,8 @@ import { cleanTitle } from '@/lib/evidence-table';
 const STATUS: Record<NamedStudy['status'], { label: string; tone: string }> = {
   found_cited: { label: 'Found and cited', tone: 'text-ok' },
   found_not_cited: { label: 'Found, not cited', tone: 'text-muted' },
-  not_found: { label: 'Searched, not found', tone: 'text-warn' },
+  // Quiet, not a warning: a name can be wrong, and a search may have returned the report that selection then dropped.
+  not_found: { label: 'Own report not held', tone: 'text-muted' },
   not_searched: { label: 'Not searched', tone: 'text-faint' },
 };
 
@@ -36,6 +37,13 @@ export function NamedStudies({ task, onPassage }: { task: TaskView; onPassage?: 
   return (
     <div aria-label="Studies it set out to find" role="group" className="space-y-2">
       <h3 className="text-sm font-medium">Studies it set out to find <span className="font-normal text-muted">({studies.length})</span></h3>
+      {studies.some((s) => s.status === 'not_found' && s.origin === 'plan') && (
+        // The report's own note under its gaps list, word for word, shown on the same condition.
+        <p className="text-xs text-muted">
+          The planning step names studies from what the model already knows, before any search, so it can name one that is
+          wrong or off the question. A study it names only by its authors may still be cited above under its paper's title.
+        </p>
+      )}
       <ul className="divide-y divide-rule rounded border border-rule text-sm">
         {studies.map((study) => {
           const status = STATUS[study.status];
