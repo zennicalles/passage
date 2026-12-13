@@ -149,6 +149,12 @@ export function plainMath(title: string): string {
     .replace(/\$/g, '');
 }
 
+/** The same, for the link texts of a Markdown list (the report's numbered Sources): for display only, so the page
+ *  shows a title one way wherever it appears. The Markdown the API returns, and its copy, keep the provider's title. */
+export function plainMathInLinks(markdown: string): string {
+  return markdown.replace(/\[([^\]]*)\]\(/g, (_, text: string) => `[${plainMath(text)}](`);
+}
+
 /** How many sources the report cites: each row's own source when cited, plus the papers listed under it. */
 export function citedSourceCount(rows: EvidenceRow[]): number {
   return rows.reduce((n, r) => n + (r.ownCited ? 1 : 0) + r.reportedIn.length, 0);

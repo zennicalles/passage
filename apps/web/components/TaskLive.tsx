@@ -9,7 +9,7 @@ import type { TaskView } from '@/lib/contract';
 import { indexPassages } from '@/lib/evidence';
 import { describeRange } from '@/lib/date-range';
 import { duration } from '@/lib/example-state';
-import { citedKinds, citedSourceCount, evidenceRows, listPassageIds, shortDate, sourceNumbers, splitSources, trialNamesByNct } from '@/lib/evidence-table';
+import { citedKinds, citedSourceCount, evidenceRows, listPassageIds, plainMathInLinks, shortDate, sourceNumbers, splitSources, trialNamesByNct } from '@/lib/evidence-table';
 import { formatUsd } from '@/lib/labels';
 import { citedSentenceRange, markCited } from '@/lib/sentence';
 import { usePolledTask } from '@/lib/use-polled-task';
@@ -236,7 +236,7 @@ export function TaskLive({ initial }: { initial: TaskView }) {
       {task.status === 'completed' && task.report && task.outcome === 'no_evidence' && (
         // Nothing found is a result, not a failure. Code wrote the report; there are no sources, so no table and no panel.
         <div data-nothing-found className="max-w-[44rem] space-y-8">
-          <Report markdown={task.report.markdown} onCitation={openPassage} />
+          <Report markdown={plainMathInLinks(task.report.markdown)} onCitation={openPassage} />
           <NotFoundList task={task} />
           <CostLines task={task} />
         </div>
@@ -273,7 +273,7 @@ export function TaskLive({ initial }: { initial: TaskView }) {
                           <span className="inline-block text-faint transition-transform group-open:rotate-90">›</span>{' '}
                           <span className="underline decoration-rule-strong underline-offset-[3px]">The numbered list, as written at the end of the report</span>
                         </summary>
-                        <div className="mt-3"><Report markdown={parts.sources} /></div>
+                        <div className="mt-3"><Report markdown={plainMathInLinks(parts.sources)} /></div>
                       </details>
                     )}
                   </div>

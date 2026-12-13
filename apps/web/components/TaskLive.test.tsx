@@ -19,3 +19,14 @@ describe('task page as first sent, before any script runs', () => {
     expect(Number(said)).toBe(onPage);
   });
 });
+
+describe('a title in TeX reads the same everywhere on the page', () => {
+  const lk99 = reports.find((t) => t.report!.markdown.includes('Pb$_{10-x}$'));
+  it('the saved LK-99 report has TeX titles in its Sources list, and the page shows none of them raw', () => {
+    expect(lk99).toBeDefined();
+    const shown = renderToStaticMarkup(<TaskLive initial={lk99!} />).replace(/<[^>]+>/g, ' ');
+    expect(shown).not.toMatch(/\$_\{|\$_[a-z0-9]/);
+    expect(shown).toContain('Pb₁₀₋ₓCuₓ(PO₄)₆O');
+    expect(lk99!.report!.markdown).toContain('Pb$_{10-x}$Cu$_x$'); // the report itself, as returned and copied, is untouched
+  });
+});
