@@ -1,0 +1,2722 @@
+{
+ "taskId": "fdcm4vefexalgpchfaxv",
+ "sources": 33,
+ "cited": 19,
+ "citedPassages": 36,
+ "namedStudies": [
+  {
+   "name": "RECOVERY",
+   "origin": "plan",
+   "status": "found_cited",
+   "sourceIds": [
+    "S1",
+    "S3",
+    "S19",
+    "S23"
+   ],
+   "relatedSourceIds": []
+  },
+  {
+   "name": "CoDEX",
+   "origin": "plan",
+   "status": "found_cited",
+   "sourceIds": [
+    "S24",
+    "S27",
+    "S31"
+   ],
+   "relatedSourceIds": []
+  },
+  {
+   "name": "Sterne meta-analysis corticosteroids COVID-19",
+   "origin": "plan",
+   "status": "found_cited",
+   "sourceIds": [
+    "S6"
+   ],
+   "relatedSourceIds": []
+  }
+ ],
+ "sourceList": [
+  {
+   "id": "S1",
+   "title": "Higher dose corticosteroids in hospitalised COVID-19 patients requiring ventilatory support (RECOVERY): a randomised, controlled, open-label, platform trial",
+   "kind": "paper",
+   "tier": "trial_linked_paper",
+   "family": "papers",
+   "dataset": "valyu/valyu-pubmed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC11872607",
+   "ids": {
+    "doi": "10.1016/j.eclinm.2025.103080",
+    "pmid": "40036152",
+    "pmcid": "PMC11872607",
+    "nct": "NCT04381936"
+   },
+   "publicationDate": "2025-02-12",
+   "citationCount": 3,
+   "foundBy": [
+    "search-1-00",
+    "search-1-06"
+   ],
+   "cited": true,
+   "citedPassages": [
+    "P2",
+    "P3",
+    "P4"
+   ],
+   "namedStudyOwn": [
+    "RECOVERY"
+   ],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "paper",
+    "authors": [
+     ""
+    ],
+    "citation": "(2025). Higher dose corticosteroids in hospitalised COVID-19 patients requiring ventilatory support (RECOVERY): a randomised, controlled, open-label, platform trial.https://doi.org/10.1016/j.eclinm.2025.103080",
+    "publicationDate": "2025-02-12",
+    "doi": "10.1016/j.eclinm.2025.103080",
+    "pmid": "40036152",
+    "pmcid": "PMC11872607",
+    "citationCount": 3
+   },
+   "passages": [
+    {
+     "id": "P1",
+     "order": 0,
+     "cited": false,
+     "text": "<TB>\n\n# Research in context\n\n## Evidence before this study\nWe searched MEDLINE, Embase, MexRxiv and the WHO International Clinical Trials Registry Platform between Sept 1, 2019, and May 20, 2024 for randomised controlled trials comparing the effect of different doses of systemic corticosteroids in p…"
+    },
+    {
+     "id": "P2",
+     "order": 1,
+     "cited": true,
+     "text": "We identified eleven relevant randomised trials with results available that assessed different doses of corticosteroids in hospitalised COVID-19 patients, at least some of whom were receiving ventilatory support at randomisation: six assessed higher dose dexamethasone (12-24 mg per day) and five ass…"
+    },
+    {
+     "id": "P3",
+     "order": 2,
+     "cited": true,
+     "text": "All but one of the trials found no statistically significant difference in mortality between the treatment groups.\n\n## Added value of this study\nThe Randomised Evaluation of COVID-19 Therapy (RECOVERY) trial is the largest randomised trial of the effect of different doses of corticosteroids in patie…"
+    },
+    {
+     "id": "P4",
+     "order": 3,
+     "cited": true,
+     "text": "86 (37%) of 231 patients in the usual care group (rate ratio 0.87; 95% CI 0.64-1.33; p = 0.37).\n\n## Implications of all the available evidence\nAmong hospitalised patients with COVID-19 who require oxygen or ventilatory support, low dose corticosteroids reduce the risk of death. The currently availab…"
+    },
+    {
+     "id": "P5",
+     "order": 4,
+     "cited": false,
+     "text": "## Introduction\nThe RECOVERY trial has previously shown that the use of corticosteroids (using dexamethasone 6 mg once daily for ten days or until discharge if sooner) reduces the risk of death in patients admitted to hospital with COVID-19 and clinical hypoxia.1 Subsequent findings that additional …"
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "title": "Effect of high versus low dose of dexamethasone on clinical worsening in patients hospitalised with moderate or severe COVID-19 pneumonia: an open-label, randomised clinical trial.",
+   "kind": "paper",
+   "tier": "journal_paper",
+   "family": "papers",
+   "dataset": "valyu/valyu-pubmed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34916266",
+   "ids": {
+    "doi": "10.1183/13993003.02518-2021",
+    "pmid": "34916266",
+    "pmcid": "PMC8678498",
+    "nct": null
+   },
+   "publicationDate": "2022-08-01",
+   "citationCount": 71,
+   "foundBy": [
+    "search-1-00",
+    "search-1-06"
+   ],
+   "cited": true,
+   "citedPassages": [
+    "P6",
+    "P7"
+   ],
+   "namedStudyOwn": [],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Manuel Taboada",
+     "Nuria Rodríguez",
+     "Pablo Manuel Varela",
+     "María Teresa Rodríguez",
+     "Romina Abelleira",
+     "Amara González",
+     "Ana Casal",
+     "José Antonio Díaz Peromingo",
+     "Adriana Lama",
+     "María Jesús Domínguez",
+     "Carlos Rábade",
+     "Emilio Manuel Páez",
+     "Vanessa Riveiro",
+     "Hadrián Pernas",
+     "María Del Carmen Beceiro",
+     "Valentín Caruezo",
+     "Alberto Naveira",
+     "Agustín Cariñena",
+     "Teresa Cabaleiro",
+     "Ana Estany-Gestal",
+     "Irene Zarra",
+     "Antonio Pose",
+     "Luis Valdés",
+     "Julián Álvarez-Escudero"
+    ],
+    "citation": "Manuel Taboada et al. (2022). Effect of high versus low dose of dexamethasone on clinical worsening in patients hospitalised with moderate or severe COVID-19 pneumonia: an open-label, randomised clinical trial.https://doi.org/10.1183/13993003.02518-2021",
+    "publicationDate": "2022-08-01",
+    "doi": "10.1183/13993003.02518-2021",
+    "pmid": "34916266",
+    "pmcid": "PMC8678498",
+    "citationCount": 71
+   },
+   "passages": [
+    {
+     "id": "P6",
+     "order": 0,
+     "cited": true,
+     "text": "BACKGROUND: Low-dose dexamethasone demonstrated clinical improvement in patients with coronavirus disease 2019 (COVID-19) needing oxygen therapy; however, evidence on the efficacy of high-dose dexamethasone is limited.\n\nMETHODS: We performed a randomised, open-label, controlled trial involving hospi…"
+    },
+    {
+     "id": "P7",
+     "order": 1,
+     "cited": true,
+     "text": "RESULTS: A total of 200 patients (mean±sd age 64±14 years; 62% male) were enrolled. 32 (31.4%) out of 102 patients enrolled in the low-dose group and 16 (16.3%) out of 98 in the high-dose group showed clinical worsening within 11 days since randomisation (rate ratio 0.427, 95% CI 0.216-0.842; p=0.01…"
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "title": "Higher dose corticosteroids in patients admitted to hospital with COVID-19 who are hypoxic but not requiring ventilatory support (RECOVERY): a randomised, controlled, open-label, platform trial.",
+   "kind": "paper",
+   "tier": "trial_linked_paper",
+   "family": "papers",
+   "dataset": "valyu/valyu-pubmed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37060915",
+   "ids": {
+    "doi": "10.1016/S0140-6736(23)00510-X",
+    "pmid": "37060915",
+    "pmcid": "PMC10156147",
+    "nct": "NCT04381936"
+   },
+   "publicationDate": "2023-05-06",
+   "citationCount": 132,
+   "foundBy": [
+    "search-1-00",
+    "search-1-04",
+    "search-1-06"
+   ],
+   "cited": true,
+   "citedPassages": [
+    "P9",
+    "P10",
+    "P11"
+   ],
+   "namedStudyOwn": [
+    "RECOVERY"
+   ],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "RECOVERY Collaborative Group. Electronic address: recoverytrial@ndph.ox.ac.uk",
+     "RECOVERY Collaborative Group"
+    ],
+    "citation": "RECOVERY Collaborative Group. Electronic address: recoverytrial@ndph.ox.ac.uk & RECOVERY Collaborative Group (2023). Higher dose corticosteroids in patients admitted to hospital with COVID-19 who are hypoxic but not requiring ventilatory support (RECOVERY): a randomised, controlled, open-label, plat…",
+    "publicationDate": "2023-05-06",
+    "doi": "10.1016/S0140-6736(23)00510-X",
+    "pmid": "37060915",
+    "pmcid": "PMC10156147",
+    "citationCount": 132
+   },
+   "passages": [
+    {
+     "id": "P8",
+     "order": 0,
+     "cited": false,
+     "text": "BACKGROUND: Low-dose corticosteroids have been shown to reduce mortality for patients with COVID-19 requiring oxygen or ventilatory support (non-invasive mechanical ventilation, invasive mechanical ventilation, or extracorporeal membrane oxygenation). We evaluated the use of a higher dose of cortico…"
+    },
+    {
+     "id": "P9",
+     "order": 1,
+     "cited": true,
+     "text": "Eligible and consenting adult patients with clinical evidence of hypoxia (ie, receiving oxygen or with oxygen saturation <92% on room air) were randomly allocated (1:1) to either usual care with higher dose corticosteroids (dexamethasone 20 mg once daily for 5 days followed by 10 mg dexamethasone on…"
+    },
+    {
+     "id": "P10",
+     "order": 2,
+     "cited": true,
+     "text": "The RECOVERY trial is registered with ISRCTN (50189673) and ClinicalTrials.gov (NCT04381936).\n\nFINDINGS: Between May 25, 2021, and May 13, 2022, 1272 patients with COVID-19 and hypoxia receiving no oxygen (eight [1%]) or simple oxygen only (1264 [99%]) were randomly allocated to receive usual care p…"
+    },
+    {
+     "id": "P11",
+     "order": 3,
+     "cited": true,
+     "text": "There was also an excess of pneumonia reported to be due to non-COVID infection (64 cases [10%] vs 37 cases [6%]; absolute difference 3·7% [95% CI 0·7-6·6]) and an increase in hyperglycaemia requiring increased insulin dose (142 [22%] vs 87 [14%]; absolute difference 7·4% [95% CI 3·2-11·5]).\n\nINTERP…"
+    }
+   ]
+  },
+  {
+   "id": "S4",
+   "title": "Low-dose versus high-dose dexamethasone for hospitalized patients with COVID-19 pneumonia: A randomized clinical trial Dexamethasone for COVID-19 pneumonia",
+   "kind": "paper",
+   "tier": "trial_linked_paper",
+   "family": "papers",
+   "dataset": "valyu/valyu-pubmed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC9529091",
+   "ids": {
+    "doi": "10.1371/journal.pone.0275217",
+    "pmid": "36190994",
+    "pmcid": "PMC9529091",
+    "nct": "NCT04707534"
+   },
+   "publicationDate": "2022-10-03",
+   "citationCount": 43,
+   "foundBy": [
+    "search-1-00"
+   ],
+   "cited": false,
+   "citedPassages": [],
+   "namedStudyOwn": [],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Huimin Wu",
+     "Salim Daouk",
+     "Jad Kebbe",
+     "Fawad Chaudry",
+     "Jarrod Harper",
+     "Brent Brown",
+     "Davor Plavec"
+    ],
+    "citation": "Huimin Wu et al. (2022). Low-dose versus high-dose dexamethasone for hospitalized patients with COVID-19 pneumonia: A randomized clinical trial Dexamethasone for COVID-19 pneumonia.https://doi.org/10.1371/journal.pone.0275217",
+    "publicationDate": "2022-10-03",
+    "doi": "10.1371/journal.pone.0275217",
+    "pmid": "36190994",
+    "pmcid": "PMC9529091",
+    "citationCount": 43
+   },
+   "passages": [
+    {
+     "id": "P12",
+     "order": 0,
+     "cited": false,
+     "text": "## Background\nDexamethasone is the recommended treatment for patients with severe or critical coronavirus disease 2019 (COVID-19) [1]. Multiple clinical trials reported the benefit of administering systemic corticosteroids in hospitalized patients with COVID-19 [2]. In the RECOVERY trial, dexamethas…"
+    },
+    {
+     "id": "P13",
+     "order": 1,
+     "cited": false,
+     "text": "A higher dose of glucocorticoids has been used for non-COVID-19 acute respiratory distress syndrome (ARDS) [6]. A dose-response glucocorticoid effect on biomarkers of glucocorticoid receptor agonism has been observed in pharmacodynamic studies [7]. However, higher doses of glucocorticoids increase t…"
+    },
+    {
+     "id": "P14",
+     "order": 2,
+     "cited": false,
+     "text": "Eligible participants were patients older than 18 years with PCR-confirmed COVID-19 infection on admission, needing supplemental oxygen administered via nasal cannula, face mask, high-flow nasal cannula, or positive pressure ventilation (noninvasive or invasive). Patients were excluded if they had b…"
+    },
+    {
+     "id": "P15",
+     "order": 3,
+     "cited": false,
+     "text": "The study was registered on clinialtrials.gov (ID: NCT04707534; registered January 13, 2021) and approved by the University of Oklahoma Health Sciences Center Institutional Review Board (IRB #:12927). Informed consent was obtained from participants or legally authorized representatives.\n\n### Study d…"
+    },
+    {
+     "id": "P16",
+     "order": 4,
+     "cited": false,
+     "text": "The randomization sequence was generated using STATA 16 and uploaded into a secure web-based system (REDCap). REDCap assigned the treatment groups using the randomization sequence after the investigators entered the OSCIs in REDCap. The investigators did not know the randomization sequence until the…"
+    }
+   ]
+  },
+  {
+   "id": "S5",
+   "title": "Dexamethasone in hospitalised COVID-19 patients not on intensive respiratory support.",
+   "kind": "paper",
+   "tier": "journal_paper",
+   "family": "papers",
+   "dataset": "valyu/valyu-pubmed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34824060",
+   "ids": {
+    "doi": "10.1183/13993003.02532-2021",
+    "pmid": "34824060",
+    "pmcid": "PMC8841623",
+    "nct": null
+   },
+   "publicationDate": "2022-07-01",
+   "citationCount": 89,
+   "foundBy": [
+    "search-1-00"
+   ],
+   "cited": true,
+   "citedPassages": [
+    "P17",
+    "P18"
+   ],
+   "namedStudyOwn": [],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Kristina Crothers",
+     "Rian DeFaccio",
+     "Janet Tate",
+     "Patrick R Alba",
+     "Matthew Bidwell Goetz",
+     "Barbara Jones",
+     "Joseph T King Jr",
+     "Vincent Marconi",
+     "Michael E Ohl",
+     "Christopher T Rentsch",
+     "Maria C Rodriguez-Barradas",
+     "Shahida Shahrir",
+     "Amy C Justice",
+     "Kathleen M Akgün",
+     "Veterans Aging Cohort Study Clinical COVID-19 Working Group"
+    ],
+    "citation": "Kristina Crothers et al. (2022). Dexamethasone in hospitalised COVID-19 patients not on intensive respiratory support.https://doi.org/10.1183/13993003.02532-2021",
+    "publicationDate": "2022-07-01",
+    "doi": "10.1183/13993003.02532-2021",
+    "pmid": "34824060",
+    "pmcid": "PMC8841623",
+    "citationCount": 89
+   },
+   "passages": [
+    {
+     "id": "P17",
+     "order": 0,
+     "cited": true,
+     "text": "BACKGROUND: Dexamethasone decreases mortality in coronavirus disease 2019 (COVID-19) patients on intensive respiratory support (IRS) but is of uncertain benefit if less severely ill. We determined whether early (within 48 h) dexamethasone was associated with mortality in patients hospitalised with C…"
+    },
+    {
+     "id": "P18",
+     "order": 1,
+     "cited": true,
+     "text": "Of these, 3514 out of 9450 (34%) patients on no oxygen received dexamethasone and 1042 (11%) died; 4472 out of 5954 (75%) patients on low-flow nasal cannula (NC) only received dexamethasone and 857 (14%) died. In IPTW stratified models, patients on no oxygen who received dexamethasone experienced 76…"
+    }
+   ]
+  },
+  {
+   "id": "S6",
+   "title": "Association Between Administration of Systemic Corticosteroids and Mortality Among Critically Ill Patients With COVID-19: A Meta-analysis.",
+   "kind": "paper",
+   "tier": "journal_paper",
+   "family": "papers",
+   "dataset": "valyu/valyu-pubmed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32876694",
+   "ids": {
+    "doi": "10.1001/jama.2020.17023",
+    "pmid": "32876694",
+    "pmcid": "PMC7489434",
+    "nct": null
+   },
+   "publicationDate": "2020-10-06",
+   "citationCount": 2355,
+   "foundBy": [
+    "search-1-01",
+    "search-1-12",
+    "search-1-13"
+   ],
+   "cited": true,
+   "citedPassages": [
+    "P19",
+    "P21",
+    "P22"
+   ],
+   "namedStudyOwn": [
+    "Sterne meta-analysis corticosteroids COVID-19"
+   ],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "WHO Rapid Evidence Appraisal for COVID-19 Therapies (REACT) Working Group",
+     "Jonathan A C Sterne",
+     "Srinivas Murthy",
+     "Janet V Diaz",
+     "Arthur S Slutsky",
+     "Jesús Villar",
+     "Derek C Angus",
+     "Djillali Annane",
+     "Luciano Cesar Pontes Azevedo",
+     "Otavio Berwanger",
+     "Alexandre B Cavalcanti",
+     "Pierre-Francois Dequin",
+     "Bin Du",
+     "Jonathan Emberson",
+     "David Fisher",
+     "Bruno Giraudeau",
+     "Anthony C Gordon",
+     "Anders Granholm",
+     "Cameron Green",
+     "Richard Haynes",
+     "Nicholas Heming",
+     "Julian P T Higgins",
+     "Peter Horby",
+     "Peter Jüni",
+     "Martin J Landray",
+     "Amelie Le Gouge",
+     "Marie Leclerc",
+     "Wei Shen Lim",
+     "Flávia R Machado",
+     "Colin McArthur",
+     "Ferhat Meziani",
+     "Morten Hylander Møller",
+     "Anders Perner",
+     "Marie Warrer Petersen",
+     "Jelena Savovic",
+     "Bruno Tomazini",
+     "Viviane C Veiga",
+     "Steve Webb",
+     "John C Marshall"
+    ],
+    "citation": "WHO Rapid Evidence Appraisal for COVID-19 Therapies (REACT) Working Group et al. (2020). Association Between Administration of Systemic Corticosteroids and Mortality Among Critically Ill Patients With COVID-19: A Meta-analysis.https://doi.org/10.1001/jama.2020.17023",
+    "publicationDate": "2020-10-06",
+    "doi": "10.1001/jama.2020.17023",
+    "pmid": "32876694",
+    "pmcid": "PMC7489434",
+    "citationCount": 2355
+   },
+   "passages": [
+    {
+     "id": "P19",
+     "order": 0,
+     "cited": true,
+     "text": "Importance: Effective therapies for patients with coronavirus disease 2019 (COVID-19) are needed, and clinical trial data have demonstrated that low-dose dexamethasone reduced mortality in hospitalized patients with COVID-19 who required respiratory support.\n\nObjective: To estimate the association b…"
+    },
+    {
+     "id": "P20",
+     "order": 1,
+     "cited": false,
+     "text": "Risk of bias was assessed using the Cochrane Risk of Bias Assessment Tool. Inconsistency among trial results was assessed using the I2 statistic. The primary analysis was an inverse variance-weighted fixed-effect meta-analysis of overall mortality, with the association between the intervention and m…"
+    },
+    {
+     "id": "P21",
+     "order": 2,
+     "cited": true,
+     "text": "A secondary outcome was investigator-defined serious adverse events.\n\nResults: A total of 1703 patients (median age, 60 years [interquartile range, 52-68 years]; 488 [29%] women) were included in the analysis. Risk of bias was assessed as \"low\" for 6 of the 7 mortality results and as \"some concerns\"…"
+    },
+    {
+     "id": "P22",
+     "order": 3,
+     "cited": true,
+     "text": "The fixed-effect summary OR for the association with mortality was 0.64 (95% CI, 0.50-0.82; P < .001) for dexamethasone compared with usual care or placebo (3 trials, 1282 patients, and 527 deaths), the OR was 0.69 (95% CI, 0.43-1.12; P = .13) for hydrocortisone (3 trials, 374 patients, and 94 death…"
+    }
+   ]
+  },
+  {
+   "id": "S7",
+   "title": "Effect of corticosteroid therapy on mortality in COVID-19 patients-A systematic review and meta-analysis.",
+   "kind": "paper",
+   "tier": "journal_paper",
+   "family": "papers",
+   "dataset": "valyu/valyu-pubmed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35971278",
+   "ids": {
+    "doi": "10.1002/rmv.2386",
+    "pmid": "35971278",
+    "pmcid": "PMC9538928",
+    "nct": null
+   },
+   "publicationDate": "2022-09-01",
+   "citationCount": 31,
+   "foundBy": [
+    "search-1-01"
+   ],
+   "cited": true,
+   "citedPassages": [
+    "P23",
+    "P24"
+   ],
+   "namedStudyOwn": [],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Chirag Patel",
+     "Krupanshu Parmar",
+     "Dipanshi Patel",
+     "Sandip Patel",
+     "Devang Sheth",
+     "Jayesh V Beladiya"
+    ],
+    "citation": "Chirag Patel et al. (2022). Effect of corticosteroid therapy on mortality in COVID-19 patients-A systematic review and meta-analysis.https://doi.org/10.1002/rmv.2386",
+    "publicationDate": "2022-09-01",
+    "doi": "10.1002/rmv.2386",
+    "pmid": "35971278",
+    "pmcid": "PMC9538928",
+    "citationCount": 31
+   },
+   "passages": [
+    {
+     "id": "P23",
+     "order": 0,
+     "cited": true,
+     "text": "The effect of corticosteroid therapy is still controversial on prevention of mortality in coronavirus disease-2019 (COVID-19). The objective of this study is to investigate the effect of corticosteroids on mortality. This systematic review was performed as per preferred reporting items for systemati…"
+    },
+    {
+     "id": "P24",
+     "order": 1,
+     "cited": true,
+     "text": "A total 43 studies were included, having sample size of 96,852 patients. Amongst them, 19,426 and 77,426 patients received corticosteroid therapy (intervention group) or standard treatment without corticosteroid (control group), respectively. Mortality observed in the intervention and control group …"
+    }
+   ]
+  },
+  {
+   "id": "S8",
+   "title": "Systemic corticosteroids for COVID-19.",
+   "kind": "paper",
+   "tier": "journal_paper",
+   "family": "papers",
+   "dataset": "valyu/valyu-pubmed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34942049",
+   "ids": {
+    "doi": "10.1111/acem.14432",
+    "pmid": "34942049",
+    "pmcid": null,
+    "nct": null
+   },
+   "publicationDate": "2022-02-01",
+   "citationCount": 1,
+   "foundBy": [
+    "search-1-01",
+    "search-1-12"
+   ],
+   "cited": true,
+   "citedPassages": [
+    "P26"
+   ],
+   "namedStudyOwn": [],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Kenneth Lu",
+     "Richard W Leno",
+     "Selwena R Brewster"
+    ],
+    "citation": "Kenneth Lu et al. (2022). Systemic corticosteroids for COVID-19.https://doi.org/10.1111/acem.14432",
+    "publicationDate": "2022-02-01",
+    "doi": "10.1111/acem.14432",
+    "pmid": "34942049",
+    "citationCount": 1
+   },
+   "passages": [
+    {
+     "id": "P25",
+     "order": 0,
+     "cited": false,
+     "text": "The novel coronavirus-19 emerged in late 2019 and has resulted in a global pandemic with over 5.2 million deaths to date.1 A systemic inflammatory response with excessive release of cytokines and other inflammatory mediators can lead to lung injury and low oxygen levels (hypoxia).2 The RECOVERY tria…"
+    },
+    {
+     "id": "P26",
+     "order": 1,
+     "cited": true,
+     "text": "The Cochrane systematic review and meta-analysis discussed here evaluates the effect of systemic corticosteroids in COVID-19 patients.4 It included 11 randomized controlled trials (RCTs) comprising 8,075 participants diagnosed with COVID-19. Of these participants, 3,072 were randomized to receive sy…"
+    },
+    {
+     "id": "P27",
+     "order": 2,
+     "cited": false,
+     "text": "The meta-analysis found that all-cause mortality was decreased in the systemic corticosteroids plus standard care arm compared to standard care alone (relative risk [RR] = 0.89, 95% confidence interval [CI] = 0.8 to 1.00, absolute risk difference [ARD] = 3%, NNT = 33, nine RCTs, n = 7,930, median fo…"
+    },
+    {
+     "id": "P28",
+     "order": 3,
+     "cited": false,
+     "text": "Because of the high risk of bias, heterogeneous definitions, and underreporting, the authors of the meta-analysis were uncertain about the size and direction of the effect when assessing harm outcomes. Given that the upper limit of the 95% CI for the reported relative risk of death (all-cause mortal…"
+    },
+    {
+     "id": "P29",
+     "order": 4,
+     "cited": false,
+     "text": "A subgroup analysis in the RECOVERY trial suggested that dexamethasone, when given to nonventilated patients, reduced the progression to invasive mechanical ventilation. However, the Cochrane meta-analysis did not reach the same conclusion. Moreover, because none of the trials enrolled asymptomatic,…"
+    }
+   ]
+  },
+  {
+   "id": "S9",
+   "title": "Corticosteroids showed more efficacy in treating hospitalized patients with COVID-19 than standard care but the effect is minimal: A systematic review and meta-analysis",
+   "kind": "paper",
+   "tier": "journal_paper",
+   "family": "papers",
+   "dataset": "valyu/valyu-pubmed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC9352924",
+   "ids": {
+    "doi": "10.3389/fpubh.2022.847695",
+    "pmid": "35937252",
+    "pmcid": "PMC9352924",
+    "nct": null
+   },
+   "publicationDate": "2022-07-22",
+   "citationCount": 6,
+   "foundBy": [
+    "search-1-01",
+    "search-1-12"
+   ],
+   "cited": true,
+   "citedPassages": [
+    "P30"
+   ],
+   "namedStudyOwn": [],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Jixin Liu",
+     "Jing Dong",
+     "Yage Yu",
+     "Xinna Yang",
+     "Juan Shu",
+     "Hairong Bao"
+    ],
+    "citation": "Jixin Liu et al. (2022). Corticosteroids showed more efficacy in treating hospitalized patients with COVID-19 than standard care but the effect is minimal: A systematic review and meta-analysis.https://doi.org/10.3389/fpubh.2022.847695",
+    "publicationDate": "2022-07-22",
+    "doi": "10.3389/fpubh.2022.847695",
+    "pmid": "35937252",
+    "pmcid": "PMC9352924",
+    "citationCount": 6
+   },
+   "passages": [
+    {
+     "id": "P30",
+     "order": 0,
+     "cited": true,
+     "text": "## Discussion\nThe results of this systematic review and meta-analysis were different from those of previous studies. First, compared with standard care, corticosteroids do not reduce the mortality of hospitalized patients with COVID-19 within 28 days. Second, compared to the usual care group, the ne…"
+    },
+    {
+     "id": "P31",
+     "order": 1,
+     "cited": false,
+     "text": "Patients with severe new coronary pneumonia treated with systemic corticosteroids (dexamethasone, hydrocortisone, or methylprednisolone) had a 28-day all-cause death rate that decreased by 20% compared to patients undergoing standard treatment or placebo (20).\n\nDifferent results were found in this s…"
+    },
+    {
+     "id": "P32",
+     "order": 2,
+     "cited": false,
+     "text": "However, the clinical guidelines issued by the World Health Organization on January 28, 2020, recommend that unless otherwise specified, corticosteroids should not be used for people who are not severely infected with the new coronavirus (25). Patients with new coronary pneumonia develop acute lung …"
+    },
+    {
+     "id": "P33",
+     "order": 3,
+     "cited": false,
+     "text": "Similar results were found in the RECOVERY trial, in which there was no indication that dexamethasone offered any advantage to patients who did not provide respiratory assistance at the time of randomization (11).\n\nAlthough this meta-analysis and previous studies have shown that corticosteroids have…"
+    },
+    {
+     "id": "P34",
+     "order": 4,
+     "cited": false,
+     "text": "Several *in vitro* studies have shown that the dexamethasone and prednisolone are not directly acting as a potent antiviral, but used to minimize the cytokine storm in severe cases (27). Therefore, their impact may be not clear in RCTs including mild-to-moderate COVID-19 cases.\n\nThis meta-analysis h…"
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "title": "Pulmonary dysfunction severity may impact optimal dexamethasone dosing in patients with COVID-19.",
+   "kind": "paper",
+   "tier": "journal_paper",
+   "family": "papers",
+   "dataset": "valyu/valyu-pubmed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38309309",
+   "ids": {
+    "doi": "10.1016/j.jinf.2024.01.013",
+    "pmid": "38309309",
+    "pmcid": null,
+    "nct": null
+   },
+   "publicationDate": "2024-03-01",
+   "citationCount": 0,
+   "foundBy": [
+    "search-1-01"
+   ],
+   "cited": true,
+   "citedPassages": [
+    "P35",
+    "P36"
+   ],
+   "namedStudyOwn": [],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Kuo-Chuan Hung",
+     "I-Wen Chen",
+     "Cheuk-Kwan Sun"
+    ],
+    "citation": "Kuo-Chuan Hung et al. (2024). Pulmonary dysfunction severity may impact optimal dexamethasone dosing in patients with COVID-19.https://doi.org/10.1016/j.jinf.2024.01.013",
+    "publicationDate": "2024-03-01",
+    "doi": "10.1016/j.jinf.2024.01.013",
+    "pmid": "38309309",
+    "citationCount": 0
+   },
+   "passages": [
+    {
+     "id": "P35",
+     "order": 0,
+     "cited": true,
+     "text": "Dear Editor, We read with interest the article by Snow et al. titled \"Effect of dexamethasone dose on outcomes in acute COVID-19 disease: A systematic review and meta-analysis\" published in the Journal of Infection1Snow T.A.C. Arulkumaran N. Singer M. Choi S.H. Effect of dexamethasone dose on outcom…"
+    },
+    {
+     "id": "P36",
+     "order": 1,
+     "cited": true,
+     "text": "2023; 87: 490-497Abstract Full Text Full Text PDF Scopus (0) Google Scholar. They found no significant difference in 28-day mortality between the high-dose and low-dose groups (OR 1.20, 95% confidence interval: 0.86-1.67, p=0.29; I2=63%)1Snow T.A.C. Arulkumaran N. Singer M. Choi S.H. Effect of dexam…"
+    },
+    {
+     "id": "P37",
+     "order": 2,
+     "cited": false,
+     "text": "Effect of dexamethasone dose on outcomes in acute COVID-19 disease: A systematic review and meta-analysis.The Journal of infection. 2023; 87: 490-497Abstract Full Text Full Text PDF Scopus (0) Google Scholar contributes significantly to our understanding of COVID-19 treatment and will undoubtedly in…"
+    },
+    {
+     "id": "P38",
+     "order": 3,
+     "cited": false,
+     "text": "Choi S.H. Effect of dexamethasone dose on outcomes in acute COVID-19 disease: A systematic review and meta-analysis.The Journal of infection. 2023; 87: 490-497Abstract Full Text Full Text PDF Scopus (0) Google Scholar that ruled out significant influences of factors such as the proportion of male pa…"
+    },
+    {
+     "id": "P39",
+     "order": 4,
+     "cited": false,
+     "text": "2023; 87: 490-497Abstract Full Text Full Text PDF Scopus (0) Google Scholar encompassed a diverse patient population with varying levels of pulmonary dysfunction, including those needing only oxygen via a nasal cannula or open mask, those requiring noninvasive ventilation methods (e.g., the use of C…"
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "title": "Coronavirus disease (COVID-19): Corticosteroids, including dexamethasone",
+   "kind": "web",
+   "tier": "web",
+   "family": "web",
+   "dataset": "web",
+   "url": "https://who.int/news-room/q-a-detail/q-a-dexamethasone-and-covid-19",
+   "ids": {
+    "doi": null,
+    "pmid": null,
+    "pmcid": null,
+    "nct": null
+   },
+   "publicationDate": "2020-07-25",
+   "citationCount": null,
+   "foundBy": [
+    "search-1-02"
+   ],
+   "cited": true,
+   "citedPassages": [
+    "P40"
+   ],
+   "namedStudyOwn": [],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "web",
+    "domain": "who.int",
+    "pageDate": "2020-07-25",
+    "pageDateUnreliable": true
+   },
+   "passages": [
+    {
+     "id": "P40",
+     "order": 0,
+     "cited": true,
+     "text": "# Coronavirus disease (COVID-19): Corticosteroids, including dexamethasone\n\n23 April 2025 | Questions and answers\n\nI have COVID-19, should I be prescribed corticosteroids like dexamethasone?\n\nCorticosteroids are lifesaving medicines recommended for patients with severe or critical COVID-19*. They sh…"
+    },
+    {
+     "id": "P41",
+     "order": 1,
+     "cited": false,
+     "text": "For more information, see [](https://who.int/publications/i/item/WHO-2019-nCoV-therapeutics-2023.2)[Therapeutics and COVID-19: Living guideline, 10 November 2023](https://who.int/publications/i/item/WHO-2019-nCoV-therapeutics-2023.2).\n\n[](https://www.bmj.com/content/370/bmj.m3379)\n\nWhat are corticos…"
+    },
+    {
+     "id": "P42",
+     "order": 2,
+     "cited": false,
+     "text": "Current evidence comes from the combined results of 8 clinical trials, utilizing data from 7000 patients with low oxygen levels, which show that dexamethasone (or other corticosteroids) reduces COVID-19 deaths. Data from these studies show that deaths are reduced by 20% when patients with severe COV…"
+    },
+    {
+     "id": "P43",
+     "order": 3,
+     "cited": false,
+     "text": "WHO recommends that only patients who have severe or critical COVID-19 receive corticosteroids.\n\nIs dexamethasone prequalified by WHO?\n\nYes, WHO has prequalified dexamethasone solution for injection. It is produced by 3 manufacturers for use in treating COVID-19 illness. Prequalification means that …"
+    },
+    {
+     "id": "P44",
+     "order": 4,
+     "cited": false,
+     "text": "Certain patients should be monitored closely when receiving corticosteroids since they are at increased risk of developing complications. These include people with diabetes, cancer, open wounds following traumatic injuries, severe burns or malnourishment. Patients taking immunosuppressants/immunomod…"
+    }
+   ]
+  },
+  {
+   "id": "S12",
+   "title": "COPreDex: Comparison Between Prednisolone and Dexamethasone on Mortality in Patients on Oxygen Therapy, with CoViD-19",
+   "kind": "trial",
+   "tier": "registry_record",
+   "family": "trials",
+   "dataset": "valyu/valyu-clinical-trials",
+   "url": "https://clinicaltrials.gov/study/NCT04765371",
+   "ids": {
+    "doi": null,
+    "pmid": null,
+    "pmcid": null,
+    "nct": "NCT04765371"
+   },
+   "publicationDate": "2021-02-21",
+   "citationCount": null,
+   "foundBy": [
+    "search-1-03",
+    "search-1-11"
+   ],
+   "cited": true,
+   "citedPassages": [
+    "P45"
+   ],
+   "namedStudyOwn": [],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "trial",
+    "nctId": "NCT04765371",
+    "acronym": "COPreDex",
+    "phase": "PHASE3",
+    "overallStatus": "COMPLETED",
+    "enrollmentCount": 89,
+    "enrollmentType": "actual",
+    "startDate": "2021-03-03",
+    "completionDate": "2022-02-10",
+    "conditions": "Coronavirus Infection",
+    "interventions": [
+     {
+      "type": "DRUG",
+      "name": "DEXAMETHASONE",
+      "description": "Patients will take 60 mg per day of Prednisolone (40 mg morning and 20 md evening) between D1 to D10",
+      "armGroupLabels": "DEXAMETHASONE Arm"
+     },
+     {
+      "type": "DRUG",
+      "name": "PREDNISOLONE",
+      "description": "Patients will take 60 mg per day of Prednisolone (40 mg morning and 20 md evening) between D1 to D10",
+      "armGroupLabels": "PREDNISOLONE Arm"
+     }
+    ],
+    "primaryOutcomes": [
+     {
+      "measure": "Mortality assessment at D28",
+      "timeFrame": "At Day 28",
+      "description": "Assessment of vital status at D28 in Dexamethason arms vs Prednisolone arms"
+     }
+    ],
+    "leadSponsor": "Hôpital NOVO",
+    "registryNote": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "passages": [
+    {
+     "id": "P45",
+     "order": 0,
+     "cited": true,
+     "text": "Title: Comparison Between Prednisolone and Dexamethasone on D28 Mortality in Patients on Oxygen Therapy, with CoViD-19: Multicenter, Randomized, Open-label Non-inferiority Study\nShort title: Comparison Between Prednisolone and Dexamethasone on Mortality in Patients on Oxygen Therapy, with CoViD-19\nA…"
+    },
+    {
+     "id": "P46",
+     "order": 1,
+     "cited": false,
+     "text": "Description: Low-dose glucocorticoid treatment is the only medication showing a significant reduction in mortality in cases of COVID-19 pneumonia requiring oxygen supplementation or ventilatory support.\n\nIntravenous or oral dexamethasone are well evaluated in randomized study but other oral corticos…"
+    },
+    {
+     "id": "P47",
+     "order": 2,
+     "cited": false,
+     "text": "Interventions:\n- DRUG DEXAMETHASONE (arms: DEXAMETHASONE Arm) Patients will take 60 mg per day of Prednisolone (40 mg morning and 20 md evening) between D1 to D10\n- DRUG PREDNISOLONE (arms: PREDNISOLONE Arm) Patients will take 60 mg per day of Prednisolone (40 mg morning and 20 md evening) between D…"
+    },
+    {
+     "id": "P48",
+     "order": 3,
+     "cited": false,
+     "text": "* Number of oxygen therapy days,\n* Number of patients requiring oxygen therapy increase (High-Flow Oxygen Therapy, CPAP/BIPAP, mechanical ventilation, ECMO)\n* Number of hospital days\n* Number of patient admitted in Resuscitation Unit /Intensive care Unit\n* Number of patient with organic damage other…"
+    },
+    {
+     "id": "P49",
+     "order": 4,
+     "cited": false,
+     "text": "Items, considered for comparison, are listed below :\n\n* Oxygen saturation rate,\n* Oxygen flow,\n* Respiratory rate\n- Assessment of patient satisfaction towards the treatment (time frame: At Day 28) Assessment of patient satisfaction with a satisfaction questionnaire (Likert-type scale) For each item,…"
+    },
+    {
+     "id": "P50",
+     "order": 5,
+     "cited": false,
+     "text": "For item of mobility, autonomy and current activities, patient ticks : I have no problem, I have some problems or I am I am unable to do For item of pain and anxiety/depression, patient ticks : no, moderate or severe\n- Comparison betwween D1 and D28 of adverse events and adverse effects between rand…"
+    },
+    {
+     "id": "P51",
+     "order": 6,
+     "cited": false,
+     "text": "* Patient ≥ 18 years old\n* Patient with SARS-CoV-2 pneumopathy documented by nasopharyngeal or bronchoalveolar lavage fluid RT-PCR or any documented clinical symptoms support by CT scan\n* Patient with SpaO2 ≤ 94 % in room air (90% for patient with respiratory failure) and requiring an oxygen therapy…"
+    },
+    {
+     "id": "P52",
+     "order": 7,
+     "cited": false,
+     "text": "* Patient with corticosteroids as background treatment (≥ 10 mg equivalent)\n* Patient under supplemental oxygen > 6 L/min\n* Immunocompromised patient (AIDS, bone marrow or solid organ transplants, etc.)\n* Patient who received a corticosteroid dose within 3 days for Covid-19\n* Medical history of hype…"
+    }
+   ]
+  },
+  {
+   "id": "S13",
+   "title": "RCT on the Efficacy of Dexamethasone Versus Methyl Prednisolone in Covid-19 Infected Patients With High Oxygen Flow",
+   "kind": "trial",
+   "tier": "registry_record",
+   "family": "trials",
+   "dataset": "valyu/valyu-clinical-trials",
+   "url": "https://clinicaltrials.gov/study/NCT05062681",
+   "ids": {
+    "doi": null,
+    "pmid": null,
+    "pmcid": null,
+    "nct": "NCT05062681"
+   },
+   "publicationDate": "2021-09-30",
+   "citationCount": null,
+   "foundBy": [
+    "search-1-03"
+   ],
+   "cited": false,
+   "citedPassages": [],
+   "namedStudyOwn": [],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "trial",
+    "nctId": "NCT05062681",
+    "phase": "PHASE4",
+    "overallStatus": "UNKNOWN",
+    "enrollmentCount": 60,
+    "enrollmentType": "estimated",
+    "startDate": "2021-09-15",
+    "completionDate": "2021-12-15",
+    "conditions": "COVID-19 Pandemic",
+    "interventions": [
+     {
+      "type": "DRUG",
+      "name": "Dexamethasone",
+      "description": "Patients will receive dexamethasone 8 mg q12hours",
+      "armGroupLabels": "Dexamethasone group"
+     },
+     {
+      "type": "DRUG",
+      "name": "Methylprednisolone",
+      "description": "Patients will receive 1mg/kg/day in 2 divided doses over 30 minutes",
+      "armGroupLabels": "methylprednisolone group"
+     }
+    ],
+    "primaryOutcomes": [
+     {
+      "measure": "28 days in hospital mortality",
+      "timeFrame": "28 days",
+      "description": "all patients who will die in 28 days from the start of treatment"
+     }
+    ],
+    "leadSponsor": "Cairo University",
+    "registryNote": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "passages": [
+    {
+     "id": "P53",
+     "order": 0,
+     "cited": false,
+     "text": "Title: Randomized Controlled Trial on the Efficacy of Dexamethasone Versus Methyl Prednisolone in Covid-19 Infected Patients With High Oxygen Flow\nShort title: RCT on the Efficacy of Dexamethasone Versus Methyl Prednisolone in Covid-19 Infected Patients With High Oxygen Flow\nRegistry ID: NCT05062681…"
+    },
+    {
+     "id": "P54",
+     "order": 1,
+     "cited": false,
+     "text": "Summary: This study aims to evaluate the therapeutic activity and side effects of 16 mg/day dexamethasone in comparison to equivalent dose of MP (1mg/kg/day)for the management of COVID-19 infected patients.Moreover, and according to the importance of the IL-6/STAT-3 in triggering the inflammatory ca…"
+    },
+    {
+     "id": "P55",
+     "order": 2,
+     "cited": false,
+     "text": "Secondary outcomes:\n- WHO clinical progression scale (time frame: 10 days) WHO clinical progression scale\n- Adverse events related to steroids (time frame: 10 days) incidence of infection or hyperglycemia\n- Duration of ICU stay (time frame: 10 days) Duration of ICU stay\n- Duration of high oxygen sup…"
+    },
+    {
+     "id": "P56",
+     "order": 3,
+     "cited": false,
+     "text": "* 1- Underlying disease requiring chronic corticosteroids 2- Any dose of dexamethasone during the present hospital stay for COVID-19 for ≥5 days before enrollment 3- Systemic corticosteroids during present hospital stay for conditions other than COVID-19 (e.g. septic shock) 4-Any contraindication fo…"
+    }
+   ]
+  },
+  {
+   "id": "S14",
+   "title": "Dexamethasone and COVID-19 Inpatient Mortality",
+   "kind": "trial",
+   "tier": "registry_record",
+   "family": "trials",
+   "dataset": "valyu/valyu-clinical-trials",
+   "url": "https://clinicaltrials.gov/study/NCT04926571",
+   "ids": {
+    "doi": null,
+    "pmid": null,
+    "pmcid": null,
+    "nct": "NCT04926571"
+   },
+   "publicationDate": "2021-06-15",
+   "citationCount": null,
+   "foundBy": [
+    "search-1-03",
+    "search-1-11"
+   ],
+   "cited": false,
+   "citedPassages": [],
+   "namedStudyOwn": [],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "trial",
+    "nctId": "NCT04926571",
+    "overallStatus": "COMPLETED",
+    "enrollmentCount": 14105,
+    "enrollmentType": "actual",
+    "startDate": "2020-04-01",
+    "completionDate": "2021-08-27",
+    "conditions": "Coronavirus",
+    "interventions": [
+     {
+      "type": "DRUG",
+      "name": "Dexamethasone Oral",
+      "description": "New users of Dexamethasone",
+      "armGroupLabels": "Dexamethasone versus methylprednisolone active comparator, Dexamethasone versus non-users of corticosteroids, Dexamethasone versus non-users of dexamethasone"
+     }
+    ],
+    "primaryOutcomes": [
+     {
+      "measure": "Mortality",
+      "timeFrame": "28 days",
+      "description": "Mortality within 28 days of admission"
+     }
+    ],
+    "leadSponsor": "Aetion, Inc.",
+    "registryNote": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "passages": [
+    {
+     "id": "P57",
+     "order": 0,
+     "cited": false,
+     "text": "Title: Effect of Dexamethasone on Inpatient Mortality Among Hospitalized COVID-19 Patients\nShort title: Dexamethasone and COVID-19 Inpatient Mortality\nRegistry ID: NCT04926571\nStatus: COMPLETED\nStudy type: OBSERVATIONAL\nEnrollment: 14105 actual\nStart date: 2020-04-01\nCompletion date: 2021-08-27\nCond…"
+    },
+    {
+     "id": "P58",
+     "order": 1,
+     "cited": false,
+     "text": "Description: This is a non-randomized, non-interventional study that is part of a research collaboration agreement between the US Food and Drug Administration (FDA) and Aetion to use real-world data to advance the understanding and the natural history of COVID-19 in specific patient populations, as …"
+    },
+    {
+     "id": "P59",
+     "order": 2,
+     "cited": false,
+     "text": "Interventions:\n- DRUG Dexamethasone Oral (arms: Dexamethasone versus methylprednisolone active comparator, Dexamethasone versus non-users of corticosteroids, Dexamethasone versus non-users of dexamethasone) New users of Dexamethasone\n\nPrimary outcomes:\n- Mortality (time frame: 28 days) Mortality wit…"
+    },
+    {
+     "id": "P60",
+     "order": 3,
+     "cited": false,
+     "text": "* No interaction with the healthcare system (medical encounter) in the 183 days prior to and including hospital admission (Day -183 to Day 0) to minimize the potential for misclassification of baseline covariates and/or new use\n* No age or sex recorded in the 183 days prior to and including hospital…"
+    }
+   ]
+  },
+  {
+   "id": "S15",
+   "title": "Dexamethasone in the management of covid -19.",
+   "kind": "paper",
+   "tier": "journal_paper",
+   "family": "papers",
+   "dataset": "valyu/valyu-pubmed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32620554",
+   "ids": {
+    "doi": "10.1136/bmj.m2648",
+    "pmid": "32620554",
+    "pmcid": null,
+    "nct": null
+   },
+   "publicationDate": "2020-07-03",
+   "citationCount": 212,
+   "foundBy": [
+    "search-1-04",
+    "search-1-06"
+   ],
+   "cited": false,
+   "citedPassages": [],
+   "namedStudyOwn": [],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Raymond M Johnson",
+     "Joseph M Vinetz"
+    ],
+    "citation": "Raymond M Johnson & Joseph M Vinetz (2020). Dexamethasone in the management of covid -19.https://doi.org/10.1136/bmj.m2648",
+    "publicationDate": "2020-07-03",
+    "doi": "10.1136/bmj.m2648",
+    "pmid": "32620554",
+    "citationCount": 212
+   },
+   "passages": [
+    {
+     "id": "P61",
+     "order": 0,
+     "cited": false,
+     "text": "On 16 June, investigators on the covid-19 RECOVERY trial revealed in a press release 1 that participants with severe covid-19 (2104) given 6 mg dexamethasone once daily had an 8-26% lower mortality than 4321 participants given standard care. Changes in the NHS covid-19 treatment protocol were soon a…"
+    }
+   ]
+  },
+  {
+   "id": "S16",
+   "title": "Comparative Effectiveness of Dexamethasone in Treatment of Hospitalized COVID-19 Patients during the First Year of the Pandemic: The N3C Data Repository.",
+   "kind": "paper",
+   "tier": "journal_paper",
+   "family": "papers",
+   "dataset": "valyu/valyu-pubmed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36324806",
+   "ids": {
+    "doi": "10.1101/2022.10.22.22281373",
+    "pmid": "36324806",
+    "pmcid": null,
+    "nct": null
+   },
+   "publicationDate": "2022-10-24",
+   "citationCount": 1,
+   "foundBy": [
+    "search-1-04"
+   ],
+   "cited": false,
+   "citedPassages": [],
+   "namedStudyOwn": [],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Richard Zhou",
+     "Kaitlyn E Johnson",
+     "Justin F Rousseau",
+     "Paul J Rathouz",
+     "N3C Consortium"
+    ],
+    "citation": "Richard Zhou et al. (2022). Comparative Effectiveness of Dexamethasone in Treatment of Hospitalized COVID-19 Patients during the First Year of the Pandemic: The N3C Data Repository.https://doi.org/10.1101/2022.10.22.22281373",
+    "publicationDate": "2022-10-24",
+    "doi": "10.1101/2022.10.22.22281373",
+    "pmid": "36324806",
+    "citationCount": 1
+   },
+   "passages": [
+    {
+     "id": "P62",
+     "order": 0,
+     "cited": false,
+     "text": "Background: Dexamethasone, a widely available glucocorticoid, was approved for use in hospitalized COVID-19 patients early in the pandemic based on the RECOVERY trial; however, evidence is still needed to support its real-world effectiveness in patients with a wide range of comorbidities and in dive…"
+    },
+    {
+     "id": "P63",
+     "order": 1,
+     "cited": false,
+     "text": "Primary outcome was in-hospital death; secondary outcome was combined in-hospital death and severe outcome as defined by use of ECMO or mechanical ventilation during stay. Missing data were imputed with single imputation. Matching of dexamethasone-treated patients to non-dexamethasone-treated contro…"
+    },
+    {
+     "id": "P64",
+     "order": 2,
+     "cited": false,
+     "text": "Results: Regression analysis revealed a statistically significant association between dexamethasone use and reduced risk of in-hospital mortality for those not receiving remdesivir (OR=0.77, 95% CI:0.62 to 0.95, p=0.017), and a borderline statistically significant risk for those receiving remdesivir…"
+    }
+   ]
+  },
+  {
+   "id": "S17",
+   "title": "Dexamethasone for Inpatients With COVID-19 in a National Cohort Dexamethasone for Inpatients With COVID-19 in a National Cohort Dexamethasone for Inpatients With COVID-19 in a National Cohort",
+   "kind": "paper",
+   "tier": "journal_paper",
+   "family": "papers",
+   "dataset": "valyu/valyu-pubmed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC10111178",
+   "ids": {
+    "doi": "10.1001/jamanetworkopen.2023.8516",
+    "pmid": "37067800",
+    "pmcid": "PMC10111178",
+    "nct": null
+   },
+   "publicationDate": "2023-04-17",
+   "citationCount": 29,
+   "foundBy": [
+    "search-1-04"
+   ],
+   "cited": true,
+   "citedPassages": [
+    "P66"
+   ],
+   "namedStudyOwn": [],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Ahmad Mourad",
+     "Dylan Thibault",
+     "Thomas L. Holland",
+     "Siyun Yang",
+     "Allison R. Young",
+     "Shanna A. Arnold Egloff",
+     "Laine E. Thomas"
+    ],
+    "citation": "Ahmad Mourad et al. (2023). Dexamethasone for Inpatients With COVID-19 in a National Cohort Dexamethasone for Inpatients With COVID-19 in a National Cohort Dexamethasone for Inpatients With COVID-19 in a National Cohort.https://doi.org/10.1001/jamanetworkopen.2023.8516",
+    "publicationDate": "2023-04-17",
+    "doi": "10.1001/jamanetworkopen.2023.8516",
+    "pmid": "37067800",
+    "pmcid": "PMC10111178",
+    "citationCount": 29
+   },
+   "passages": [
+    {
+     "id": "P65",
+     "order": 0,
+     "cited": false,
+     "text": "## Introduction\nDespite millions of deaths globally from COVID-19 and thousands of trials exploring novel and repurposed drugs, few effective therapeutics are available to hospitalized patients with COVID-19.1 The National Institutes of Health COVID-19 treatment guidelines1 currently recommend using…"
+    },
+    {
+     "id": "P66",
+     "order": 1,
+     "cited": true,
+     "text": "This recommendation is largely based on the practice-changing results of the Randomized Evaluation of COVID-19 Therapy (RECOVERY) trial.2 In the RECOVERY study, administration of 6 mg of dexamethasone daily for up to 10 days was associated with a reduction in 28-day mortality in patients receiving o…"
+    },
+    {
+     "id": "P67",
+     "order": 2,
+     "cited": false,
+     "text": "Several other smaller clinical trials3,4,5 examining dexamethasone, as well as other systemic corticosteroids, did find a benefit but reported different effect sizes. Furthermore, we still lack a more detailed understanding of the outcomes of dexamethasone treatment in certain patient subgroups. Giv…"
+    }
+   ]
+  },
+  {
+   "id": "S18",
+   "title": "Are intravenous corticosteroid pulses superior to low dose corticosteroids in patients with severe COVID-19?",
+   "kind": "paper",
+   "tier": "journal_paper",
+   "family": "papers",
+   "dataset": "valyu/valyu-pubmed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35777764",
+   "ids": {
+    "doi": "10.1183/13993003.01220-2022",
+    "pmid": "35777764",
+    "pmcid": "PMC9248174",
+    "nct": null
+   },
+   "publicationDate": "2022-10-01",
+   "citationCount": 0,
+   "foundBy": [
+    "search-1-04"
+   ],
+   "cited": false,
+   "citedPassages": [],
+   "namedStudyOwn": [],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Viviane Cordeiro Veiga",
+     "Alexandre Biasi Cavalcanti"
+    ],
+    "citation": "Viviane Cordeiro Veiga & Alexandre Biasi Cavalcanti (2022). Are intravenous corticosteroid pulses superior to low dose corticosteroids in patients with severe COVID-19?.https://doi.org/10.1183/13993003.01220-2022",
+    "publicationDate": "2022-10-01",
+    "doi": "10.1183/13993003.01220-2022",
+    "pmid": "35777764",
+    "pmcid": "PMC9248174",
+    "citationCount": 0
+   },
+   "passages": [
+    {
+     "id": "P68",
+     "order": 0,
+     "cited": false,
+     "text": "Corticosteroids were the first drugs proven to reduce mortality in Covid-19. In June 2020, the RECOVERY group announced the results of their seminal trial showing dexamethasone 6 mg per day was able to reduce 28-day mortality in hospitalized patients with Covid needing supplemental oxygen or mechani…"
+    }
+   ]
+  },
+  {
+   "id": "S19",
+   "title": "RECOVERY: Randomised Evaluation of COVID-19 Therapy",
+   "kind": "trial",
+   "tier": "registry_record",
+   "family": "trials",
+   "dataset": "valyu/valyu-clinical-trials",
+   "url": "https://clinicaltrials.gov/study/NCT04381936",
+   "ids": {
+    "doi": null,
+    "pmid": null,
+    "pmcid": null,
+    "nct": "NCT04381936"
+   },
+   "publicationDate": "2020-05-11",
+   "citationCount": null,
+   "foundBy": [
+    "search-1-05"
+   ],
+   "cited": true,
+   "citedPassages": [
+    "P69",
+    "P71"
+   ],
+   "namedStudyOwn": [
+    "RECOVERY"
+   ],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "trial",
+    "nctId": "NCT04381936",
+    "acronym": "RECOVERY",
+    "phase": "PHASE3",
+    "overallStatus": "RECRUITING",
+    "enrollmentCount": 70000,
+    "enrollmentType": "estimated",
+    "startDate": "2020-03-19",
+    "completionDate": "2028-09-30",
+    "conditions": "Pneumonia",
+    "registryNote": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record.",
+    "incomplete": true
+   },
+   "passages": [
+    {
+     "id": "P69",
+     "order": 0,
+     "cited": true,
+     "text": "Title: Randomised Evaluation of COVID-19 Therapy\nShort title: Randomised Evaluation of COVID-19 Therapy\nAcronym: RECOVERY\nRegistry ID: NCT04381936\nStatus: RECRUITING\nPhase: PHASE3\nStudy type: INTERVENTIONAL\nDesign: RANDOMIZED, FACTORIAL, NONE, TREATMENT\nEnrollment: 70000 estimated\nStart date: 2020-0…"
+    },
+    {
+     "id": "P70",
+     "order": 1,
+     "cited": false,
+     "text": "Community-acquired pneumonia: Corticosteroids (dexamethasone)\n\nDescription: The RECOVERY trial has already shown that:\n\n* Dexamethasone (a type of steroid) reduces the risk of dying for patients hospitalised with COVID-19 receiving oxygen.\n\n* Regeneron's monoclonal antibody combination reduces death…"
+    },
+    {
+     "id": "P71",
+     "order": 2,
+     "cited": true,
+     "text": "* In patients hospitalised for COVID-19 with clinical hypoxia but requiring either no oxygen or simple oxygen only, higher dose corticosteroids significantly increased the risk of death compared to usual care, which included low dose corticosteroids.\n\n* Sotrovimab reduces the risk of death in some p…"
+    },
+    {
+     "id": "P72",
+     "order": 3,
+     "cited": false,
+     "text": "Other treatments tested in RECOVERY did not reduce 6-month mortality.\n\nThe trial also concluded that there is no beneficial effect of hydroxychloroquine, lopinavir-ritonavir, azithromycin, convalescent plasma, colchicine, aspirin, dimethyl fumarate, empagliflozin, molnupiravir, or paxlovid in patien…"
+    },
+    {
+     "id": "P73",
+     "order": 4,
+     "cited": false,
+     "text": "Since then, the progress in COVID-19 treatment has highlighted the need for better evidence for the treatment of pneumonia caused by other pathogens, such as influenza and bacteria, for which therapies are widely used without good evidence of benefit or safety.\n\nELIGIBILITY AND RANDOMISATION: This p…"
+    },
+    {
+     "id": "P74",
+     "order": 5,
+     "cited": false,
+     "text": "For patients for whom not all the trial arms are appropriate or at locations where not all are available, randomisation will be between fewer comparisons.\n\nAll COVID-19 arms of the protocol (Part A to F, and J to L) have now been discontinued with results reported.\n\nThe arms currently open to recrui…"
+    },
+    {
+     "id": "P75",
+     "order": 6,
+     "cited": false,
+     "text": "Part I (Influenza): UK patients any age (≥18 years old in other countries), without suspected or confirmed SARS-CoV-2 infection, and with clinical evidence of hypoxia (i.e. receiving oxygen or with oxygen saturations <92% on room air), randomised to corticosteroids (dexamethasone) vrs no additional …"
+    },
+    {
+     "id": "P76",
+     "order": 7,
+     "cited": false,
+     "text": "The most important task for the DMC will be to assess whether the randomised comparisons in the study have provided evidence on mortality that is strong enough (with a range of uncertainty around the results that is narrow enough) to affect national and global treatment strategies. In such a circums…"
+    }
+   ]
+  },
+  {
+   "id": "S20",
+   "title": "HIGHLOWDEXA: Low or High Dose of Dexamethasone in Patients With Respiratory Failure by COVID-19",
+   "kind": "trial",
+   "tier": "registry_record",
+   "family": "trials",
+   "dataset": "valyu/valyu-clinical-trials",
+   "url": "https://clinicaltrials.gov/study/NCT04726098",
+   "ids": {
+    "doi": null,
+    "pmid": null,
+    "pmcid": null,
+    "nct": "NCT04726098"
+   },
+   "publicationDate": "2021-01-27",
+   "citationCount": null,
+   "foundBy": [
+    "search-1-05"
+   ],
+   "cited": true,
+   "citedPassages": [
+    "P77"
+   ],
+   "namedStudyOwn": [],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "trial",
+    "nctId": "NCT04726098",
+    "acronym": "HIGHLOWDEXA",
+    "phase": "PHASE4",
+    "overallStatus": "COMPLETED",
+    "enrollmentCount": 198,
+    "enrollmentType": "actual",
+    "startDate": "2021-01-15",
+    "completionDate": "2021-08-31",
+    "conditions": "Covid19, Corticosteroids",
+    "interventions": [
+     {
+      "type": "DRUG",
+      "name": "Dexamethasone high dose",
+      "description": "High doses: dexamethasone 20 mg/day 5 days + 10 mg/day 5 days (total 10 days)",
+      "armGroupLabels": "High dose group"
+     },
+     {
+      "type": "DRUG",
+      "name": "Dexamethasone low dose",
+      "description": "Low doses: dexamethasone 6 mg/day 10 days.",
+      "armGroupLabels": "Low dose group"
+     }
+    ],
+    "primaryOutcomes": [
+     {
+      "measure": "Percentage of patients with treatment failure at day 11",
+      "timeFrame": "Day 11 after randomization",
+      "description": "defined as death, need of ICU and extracorporeal membrane oxygenation, need of non-invasive ventilation or nasal high-flow oxygen therapy, or worsening of the condition clinic of the patient during treatment (two of these: need to increase Fraction of inspired oxygen inspired\\>20%, need for fraction…"
+     }
+    ],
+    "leadSponsor": "Manuel Taboada Muñiz",
+    "registryNote": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "passages": [
+    {
+     "id": "P77",
+     "order": 0,
+     "cited": true,
+     "text": "Title: Efficacy of Low or High Dose of Dexamethasone in Patients With Respiratory Failure by COVID-19\nShort title: Low or High Dose of Dexamethasone in Patients With Respiratory Failure by COVID-19\nAcronym: HIGHLOWDEXA\nRegistry ID: NCT04726098\nStatus: COMPLETED\nPhase: PHASE4\nStudy type: INTERVENTION…"
+    },
+    {
+     "id": "P78",
+     "order": 1,
+     "cited": false,
+     "text": "RECOVERY trial showed how the use of dexamethasone 6 mg / day for ten days compared to standard treatment without the use of corticosteroids in hospitalized patients reduced mortality at 28 days (22.9% with dexamethasone vs 25.7% without dexamethasone). In the dexamethasone group, the incidence of m…"
+    },
+    {
+     "id": "P79",
+     "order": 2,
+     "cited": false,
+     "text": "There are two other studies (DEXA-COVID-19 and CoDEX) where they observed benefits of the use of dexamethasone 20 mg / day 5 days, and 10 mg / day 5 days (total 10 days) in patients admitted for respiratory distress syndrome (ARDS) and COVID-19. At present, it is unclear what dose of dexamethasone i…"
+    },
+    {
+     "id": "P80",
+     "order": 3,
+     "cited": false,
+     "text": "Primary outcomes:\n- Percentage of patients with treatment failure at day 11 (time frame: Day 11 after randomization) defined as death, need of ICU and extracorporeal membrane oxygenation, need of non-invasive ventilation or nasal high-flow oxygen therapy, or worsening of the condition clinic of the …"
+    },
+    {
+     "id": "P81",
+     "order": 4,
+     "cited": false,
+     "text": "(time frame: Day 11 after randomization)\n- 28-days mortality (time frame: 28 days after randomization)\n- 90-days mortality (time frame: 90 days after randomization)\n- Clinical status of patients using the World Health Organization 7-point Ordinal Scale for clinical improvement during 10 days of trea…"
+    },
+    {
+     "id": "P82",
+     "order": 5,
+     "cited": false,
+     "text": "Eligibility: Inclusion Criteria:\n\n* Age 18 years or older.\n\n* Hospitalized COVID-19 patients admitted to the Hospital.\n\n* Patients requiring supplemental oxygen. Level 4 using the World Health Organization 7-point Ordinal Scale for clinical improvement\n* Patients requiring corticosteroids (dexametha…"
+    }
+   ]
+  },
+  {
+   "id": "S21",
+   "title": "Glucocorticoid Therapy in Coronavirus Disease COVID-19 Patients",
+   "kind": "trial",
+   "tier": "registry_record",
+   "family": "trials",
+   "dataset": "valyu/valyu-clinical-trials",
+   "url": "https://clinicaltrials.gov/study/NCT04780581",
+   "ids": {
+    "doi": null,
+    "pmid": null,
+    "pmcid": null,
+    "nct": "NCT04780581"
+   },
+   "publicationDate": "2021-03-03",
+   "citationCount": null,
+   "foundBy": [
+    "search-1-05"
+   ],
+   "cited": false,
+   "citedPassages": [],
+   "namedStudyOwn": [],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "trial",
+    "nctId": "NCT04780581",
+    "phase": "PHASE4",
+    "overallStatus": "TERMINATED",
+    "enrollmentCount": 128,
+    "enrollmentType": "actual",
+    "startDate": "2021-02-01",
+    "completionDate": "2021-11-09",
+    "resultsFirstPosted": "2025-01-06",
+    "conditions": "Corona Virus Infection",
+    "interventions": [
+     {
+      "type": "DRUG",
+      "name": "Dexamethasone",
+      "description": "6 mg/24h - 10 days",
+      "armGroupLabels": "RECOVERY"
+     },
+     {
+      "type": "DRUG",
+      "name": "Methylprednisolone",
+      "description": "250 mg/ 24h - 3 days",
+      "armGroupLabels": "BOLUS"
+     }
+    ],
+    "primaryOutcomes": [
+     {
+      "measure": "Mortality Rate",
+      "timeFrame": "28 days",
+      "description": "Mortality rate (percentage) in COVID-19 patients after high-dose methylprednisolone bolus administration versus mortality rate intermediate-dose dexamethasone pattern (RECOVERY trial)"
+     }
+    ],
+    "leadSponsor": "Fundación Instituto de Estudios de Ciencias de la Salud de Castilla y León",
+    "registryNote": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "passages": [
+    {
+     "id": "P83",
+     "order": 0,
+     "cited": false,
+     "text": "Title: MP3-pulses-COVID-19. Methylprednisolone Pulses Versus Dexamethasone According RECOVERY Protocol in Patients With Pneumonia Due to SARS-COV-2 Coronavirus Infection\nShort title: Glucocorticoid Therapy in Coronavirus Disease COVID-19 Patients\nRegistry ID: NCT04780581\nStatus: TERMINATED\nPhase: PH…"
+    },
+    {
+     "id": "P84",
+     "order": 1,
+     "cited": false,
+     "text": "This will allow a better patient outcome, reducing the number of deaths and the need for intubation or admission to the Intensive Care Unit.\n\nInterventions:\n- DRUG Dexamethasone (arms: RECOVERY) 6 mg/24h - 10 days\n- DRUG Methylprednisolone (arms: BOLUS) 250 mg/ 24h - 3 days\n\nPrimary outcomes:\n- Mort…"
+    },
+    {
+     "id": "P85",
+     "order": 2,
+     "cited": false,
+     "text": "Secondary outcomes:\n- Admission in Intensive Unit Care (ICU) (time frame: 28 days) Number of patients who have been admitted to the ICU.\n- Evaluation of Respiratory Support Requirements (time frame: 28 days) * Proportion of patients (number of cases with respiratory support requirement / total numbe…"
+    },
+    {
+     "id": "P86",
+     "order": 3,
+     "cited": false,
+     "text": "(time frame: 28 days) Occurrence of infections, hyperglycaemia, psychotic states or other adverse effects, if applicable\n- Evaluation of Other Immunosuppressors Requirements. (time frame: 28 days) Occurrence of use of other immunosuppressors, if applicable\n- Status According to the World Health Orga…"
+    },
+    {
+     "id": "P87",
+     "order": 4,
+     "cited": false,
+     "text": "Patients in whom CT scans are not performed must have suspected pulmonary involvement by clinical examination with simple compatible or suggestive radiology.\n\n5. Requires supplementary oxygen due to basal saturation ≤ 93% (with ambient O2, 21%)\n\nExclusion Criteria:\n\n1. The patient's situation is so …"
+    },
+    {
+     "id": "P88",
+     "order": 5,
+     "cited": false,
+     "text": "The patient is or has been treated in the 2 weeks prior to randomisation with glucocorticoids or inflammation modifying drugs, both conventional (thiopurines, cyclophosphamide, cyclosporine, tacrolimus), leflunomide, methotrexate, mycophenolate mofetil/mycophenolic acid, sulfasalazine, hydroxychloro…"
+    },
+    {
+     "id": "P89",
+     "order": 6,
+     "cited": false,
+     "text": "Hypersensitivity to any of the active ingredients or to any of the excipients included in its formulation.\n\n8. Untreated systemic infections not caused by COVID-19.\n\n9. Active stomach or duodenal ulcer.\n\n10. Recent vaccination with live vaccines.\n\n11. Other infection or disease that explains the lun…"
+    }
+   ]
+  },
+  {
+   "id": "S22",
+   "title": "Treatment effect modifiers in hospitalised patients with COVID-19 receiving remdesivir and dexamethasone.",
+   "kind": "paper",
+   "tier": "journal_paper",
+   "family": "papers",
+   "dataset": "valyu/valyu-pubmed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36905638",
+   "ids": {
+    "doi": "10.1080/23744235.2023.2187081",
+    "pmid": "36905638",
+    "pmcid": null,
+    "nct": null
+   },
+   "publicationDate": "2023-05-01",
+   "citationCount": 7,
+   "foundBy": [
+    "search-1-06"
+   ],
+   "cited": false,
+   "citedPassages": [],
+   "namedStudyOwn": [],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Cæcilie Leding",
+     "Jacob Bodilsen",
+     "Christian Brieghel",
+     "Zitta Barrella Harboe",
+     "Marie Helleberg",
+     "Claire Holm",
+     "Simone Bastrup Israelsen",
+     "Janne Jensen",
+     "Tomas Østergaard Jensen",
+     "Isik Somuncu Johansen",
+     "Stine Johnsen",
+     "Ole Kirk",
+     "Birgitte Lindegaard",
+     "Christian Niels Meyer",
+     "Rajesh Mohey",
+     "Lars Pedersen",
+     "Henrik Nielsen",
+     "Stig Lønberg Nielsen",
+     "Lars Haukali Omland",
+     "Daria Podlekareva",
+     "Pernille Ravn",
+     "Jonathan Starling",
+     "Merete Storgaard",
+     "Christian Søborg",
+     "Ole Schmeltz Søgaard",
+     "Torben Tranborg",
+     "Lothar Wiese",
+     "Signe Heide Westring Worm",
+     "Hanne Rolighed Christensen",
+     "Thomas Benfield"
+    ],
+    "citation": "Cæcilie Leding et al. (2023). Treatment effect modifiers in hospitalised patients with COVID-19 receiving remdesivir and dexamethasone.https://doi.org/10.1080/23744235.2023.2187081",
+    "publicationDate": "2023-05-01",
+    "doi": "10.1080/23744235.2023.2187081",
+    "pmid": "36905638",
+    "citationCount": 7
+   },
+   "passages": [
+    {
+     "id": "P90",
+     "order": 0,
+     "cited": false,
+     "text": "BACKGROUND: The combined effectiveness of remdesivir and dexamethasone in subgroups of hospitalised patients with COVID-19 is poorly investigated.\n\nMETHODS: In this nationwide retrospective cohort study, we included 3826 patients with COVID-19 hospitalised between February 2020 and April 2021. The p…"
+    },
+    {
+     "id": "P91",
+     "order": 1,
+     "cited": false,
+     "text": "RESULTS: Odds ratio for progression to invasive mechanical ventilation and 30-day mortality in individuals treated with remdesivir and dexamethasone compared to treatment with standard of care alone was 0.46 (95% confidence interval, 0.37-0.57) and 0.47 (95% confidence interval, 0.39-0.56), respecti…"
+    }
+   ]
+  },
+  {
+   "id": "S23",
+   "title": "Dexamethasone in Hospitalized Patients with Covid-19.",
+   "kind": "paper",
+   "tier": "trial_linked_paper",
+   "family": "papers",
+   "dataset": "valyu/valyu-pubmed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32678530",
+   "ids": {
+    "doi": "10.1056/NEJMoa2021436",
+    "pmid": "32678530",
+    "pmcid": "PMC7383595",
+    "nct": "NCT04381936"
+   },
+   "publicationDate": "2021-02-25",
+   "citationCount": 10099,
+   "foundBy": [
+    "search-1-07"
+   ],
+   "cited": true,
+   "citedPassages": [
+    "P92",
+    "P93",
+    "P94"
+   ],
+   "namedStudyOwn": [
+    "RECOVERY"
+   ],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "RECOVERY Collaborative Group",
+     "Peter Horby",
+     "Wei Shen Lim",
+     "Jonathan R Emberson",
+     "Marion Mafham",
+     "Jennifer L Bell",
+     "Louise Linsell",
+     "Natalie Staplin",
+     "Christopher Brightling",
+     "Andrew Ustianowski",
+     "Einas Elmahi",
+     "Benjamin Prudon",
+     "Christopher Green",
+     "Timothy Felton",
+     "David Chadwick",
+     "Kanchan Rege",
+     "Christopher Fegan",
+     "Lucy C Chappell",
+     "Saul N Faust",
+     "Thomas Jaki",
+     "Katie Jeffery",
+     "Alan Montgomery",
+     "Kathryn Rowan",
+     "Edmund Juszczak",
+     "J Kenneth Baillie",
+     "Richard Haynes",
+     "Martin J Landray"
+    ],
+    "citation": "RECOVERY Collaborative Group et al. (2021). Dexamethasone in Hospitalized Patients with Covid-19.https://doi.org/10.1056/NEJMoa2021436",
+    "publicationDate": "2021-02-25",
+    "doi": "10.1056/NEJMoa2021436",
+    "pmid": "32678530",
+    "pmcid": "PMC7383595",
+    "citationCount": 10099
+   },
+   "passages": [
+    {
+     "id": "P92",
+     "order": 0,
+     "cited": true,
+     "text": "BACKGROUND: Coronavirus disease 2019 (Covid-19) is associated with diffuse lung damage. Glucocorticoids may modulate inflammation-mediated lung injury and thereby reduce progression to respiratory failure and death.\n\nMETHODS: In this controlled, open-label trial comparing a range of possible treatme…"
+    },
+    {
+     "id": "P93",
+     "order": 1,
+     "cited": true,
+     "text": "Overall, 482 patients (22.9%) in the dexamethasone group and 1110 patients (25.7%) in the usual care group died within 28 days after randomization (age-adjusted rate ratio, 0.83; 95% confidence interval [CI], 0.75 to 0.93; P<0.001). The proportional and absolute between-group differences in mortalit…"
+    },
+    {
+     "id": "P94",
+     "order": 2,
+     "cited": true,
+     "text": "14.0%; rate ratio, 1.19; 95% CI, 0.92 to 1.55).\n\nCONCLUSIONS: In patients hospitalized with Covid-19, the use of dexamethasone resulted in lower 28-day mortality among those who were receiving either invasive mechanical ventilation or oxygen alone at randomization but not among those receiving no re…"
+    }
+   ]
+  },
+  {
+   "id": "S24",
+   "title": "CoDEX: COVID-19-associated ARDS Treated With Dexamethasone: Alliance Covid-19 Brasil III",
+   "kind": "trial",
+   "tier": "registry_record",
+   "family": "trials",
+   "dataset": "valyu/valyu-clinical-trials",
+   "url": "https://clinicaltrials.gov/study/NCT04327401",
+   "ids": {
+    "doi": null,
+    "pmid": null,
+    "pmcid": null,
+    "nct": "NCT04327401"
+   },
+   "publicationDate": "2020-03-31",
+   "citationCount": null,
+   "foundBy": [
+    "search-1-08"
+   ],
+   "cited": true,
+   "citedPassages": [
+    "P95"
+   ],
+   "namedStudyOwn": [
+    "CoDEX"
+   ],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "trial",
+    "nctId": "NCT04327401",
+    "acronym": "CoDEX",
+    "phase": "PHASE3",
+    "overallStatus": "TERMINATED",
+    "enrollmentCount": 299,
+    "enrollmentType": "actual",
+    "startDate": "2020-04-13",
+    "completionDate": "2020-07-22",
+    "conditions": "Coronavirus Infection, Pneumonia, Viral, Acute Respiratory Distress Syndrome",
+    "interventions": [
+     {
+      "type": "DRUG",
+      "name": "Dexamethasone",
+      "description": "Dexamethasone administration for 10 consecutive days after randomization.",
+      "armGroupLabels": "Intervention group"
+     }
+    ],
+    "primaryOutcomes": [
+     {
+      "measure": "Ventilator-free days",
+      "timeFrame": "28 days after randomization",
+      "description": "Ventilator-free days, defined as alive and free from mechanical ventilation, at 28 days after randomization."
+     }
+    ],
+    "leadSponsor": "Hospital Sirio-Libanes",
+    "registryNote": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "passages": [
+    {
+     "id": "P95",
+     "order": 0,
+     "cited": true,
+     "text": "Title: COVID-19-associated ARDS Treated With DEXamethasone: an Open-label, Randomized, Controlled Trial: CoDEX (Alliance Covid-19 Brasil III)\nShort title: COVID-19-associated ARDS Treated With Dexamethasone: Alliance Covid-19 Brasil III\nAcronym: CoDEX\nRegistry ID: NCT04327401\nStatus: TERMINATED\nPhas…"
+    },
+    {
+     "id": "P96",
+     "order": 1,
+     "cited": false,
+     "text": "Corticosteroids have been tested in deferent scenarios of ARDS, including viral pneumonia, and the early use of dexamethasone is safe and appears to reduce the duration of mechanical ventilation in ARDS patients. Nevertheless, no large, randomized, controlled trial was performed evaluating the role …"
+    },
+    {
+     "id": "P97",
+     "order": 2,
+     "cited": false,
+     "text": "Estimates show around 5% of all patients develop Acute Respiratory Distress Syndrome (ARDS), which due to its severity, consumes most Intensive Care Units (ICU) resources and is the leading mortality cause in this population. Given its burden, therapies that reduce the duration of mechanical ventila…"
+    },
+    {
+     "id": "P98",
+     "order": 3,
+     "cited": false,
+     "text": "However, the retrospective nature of data, small sample size (31 patients), and no protocol for corticosteroids administration undermine its results. Therefore, the present study will evaluate the effectiveness of dexamethasone compared to control (no corticosteroids) in ventilator-free days at 28 d…"
+    },
+    {
+     "id": "P99",
+     "order": 4,
+     "cited": false,
+     "text": "Secondary outcomes:\n- Evaluation of the clinical status (time frame: 15 days after randomization) Evaluation of the clinical status of patients on the 15th day after randomization defined by the 6-point Ordinal Scale, this scale ranges from 1 (Not hospitalized) to 6 (Death) with higher scores meanin…"
+    },
+    {
+     "id": "P100",
+     "order": 5,
+     "cited": false,
+     "text": "* Probable or confirmed infection by SARS-CoV2\n* Intubated and mechanically ventilated\n* Moderate/severe ARDS defined by the Berlin criteria (PaO2/FiO2 ≤200mmHg with PEEP ≥5cmH20)\n* Onset of moderate/severe ARDS in less than 48 hours before randomization\n\nExclusion Criteria:\n\n* Pregnancy or active l…"
+    }
+   ]
+  },
+  {
+   "id": "S25",
+   "title": "COVIDICUS: Dexamethasone and Oxygen Support Strategies in ICU Patients With Covid-19 Pneumonia",
+   "kind": "trial",
+   "tier": "registry_record",
+   "family": "trials",
+   "dataset": "valyu/valyu-clinical-trials",
+   "url": "https://clinicaltrials.gov/study/NCT04344730",
+   "ids": {
+    "doi": null,
+    "pmid": null,
+    "pmcid": null,
+    "nct": "NCT04344730"
+   },
+   "publicationDate": "2020-04-14",
+   "citationCount": null,
+   "foundBy": [
+    "search-1-08"
+   ],
+   "cited": false,
+   "citedPassages": [],
+   "namedStudyOwn": [],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "trial",
+    "nctId": "NCT04344730",
+    "acronym": "COVIDICUS",
+    "phase": "NA",
+    "overallStatus": "UNKNOWN",
+    "enrollmentCount": 550,
+    "enrollmentType": "actual",
+    "startDate": "2020-04-10",
+    "completionDate": "2021-12-31",
+    "conditions": "Acute Hypoxemic Respiratory Failure, COVID-19",
+    "interventions": [
+     {
+      "type": "DRUG",
+      "name": "Dexamethasone injection",
+      "description": "Box of 10 DEXAMETHASONE 20 mg / 5 ml, solution for injection in ampoule of 5mL. Each allocated box contains complete treatment from D1 to D10 for one patient.",
+      "armGroupLabels": "CPAP 2, HFNO 2, Standard oxygen 2, mechanically ventilated 2"
+     },
+     {
+      "type": "DRUG",
+      "name": "placebo",
+      "description": "Box of 10 NaCl 0,9% , solution for injection in ampoule of 5mL. Each allocated box contains complete treatment from D1 to D10 for one patient.",
+      "armGroupLabels": "CPAP 1, HFNO 1, Standard oxygen 1, mechanically ventilated 1"
+     },
+     {
+      "type": "PROCEDURE",
+      "name": "conventional oxygen",
+      "description": "The oxygen flow will be adjusted to maintain an oxygen saturation level of 92% or more, as measured by means of pulse oximetry (SpO2)",
+      "armGroupLabels": "Standard oxygen 1, Standard oxygen 2"
+     },
+     {
+      "type": "PROCEDURE",
+      "name": "CPAP",
+      "description": "Patients assigned to the CPAP plus oxygen group will receive periods of CPAP in addition to the standard treatment.The oxygen flow will be adjusted to maintain an oxygen saturation level of 92% or more, as measured by means of pulse oximetry (SpO2)",
+      "armGroupLabels": "CPAP 1, CPAP 2"
+     },
+     {
+      "type": "PROCEDURE",
+      "name": "HFNO",
+      "description": "TIn the high-flow-nasal cannula group, oxygen will be delivered through a heated humidifier (Airvo-2, Fisher and Paykel Healthcare) and applied continuously through large-bore binasal prongs, with a gas flow rate of 30 liters per minute and adjusted based on the clinical response. FiO2 will be adjus…",
+      "armGroupLabels": "HFNO 1, HFNO 2"
+     },
+     {
+      "type": "PROCEDURE",
+      "name": "mechanical ventilation",
+      "description": "The oxygen flow will be adjusted to maintain an oxygen saturation level of 92% or more, as measured by means of pulse oximetry (SpO2)",
+      "armGroupLabels": "mechanically ventilated 1, mechanically ventilated 2"
+     }
+    ],
+    "primaryOutcomes": [
+     {
+      "measure": "The time-to-death from all causes",
+      "timeFrame": "day-60",
+      "description": "The time-to-death from all causes within the first 60 days after randomization."
+     },
+     {
+      "measure": "The time to need for mechanical ventilation (MV)",
+      "timeFrame": "day-28.",
+      "description": "the time to need for mechanical ventilation (MV), as defined by any of the 3 criteria for intubation within the first 28 days after randomization."
+     }
+    ],
+    "leadSponsor": "Assistance Publique - Hôpitaux de Paris",
+    "registryNote": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "passages": [
+    {
+     "id": "P101",
+     "order": 0,
+     "cited": false,
+     "text": "Title: Dexamethasone and Oxygen Support Strategies in ICU Patients With Covid-19 pneumonia_COVIDICUS\nShort title: Dexamethasone and Oxygen Support Strategies in ICU Patients With Covid-19 Pneumonia\nAcronym: COVIDICUS\nRegistry ID: NCT04344730\nStatus: UNKNOWN\nPhase: NA\nStudy type: INTERVENTIONAL\nDesig…"
+    },
+    {
+     "id": "P102",
+     "order": 1,
+     "cited": false,
+     "text": "The second hypothesis is that, in the subset of patients free of mechanical ventilation at admission, either Continuous Positive Airway Pressure (CPAP) or High-Flow Nasal Oxygen (HFNO) allows to reduce intubation rate safely during COVID-19 related acute hypoxemic respiratory failure.\n\nDescription: …"
+    },
+    {
+     "id": "P103",
+     "order": 2,
+     "cited": false,
+     "text": "Additional funding will be searched for these analyses (submitted for ANR call).\n\nA metanalysis on individual data will be performed using patients enrolled in the 3 PHRC flash exploring the activity of corticosteroids.\n\nInterventions:\n- DRUG Dexamethasone injection (arms: CPAP 2, HFNO 2, Standard o…"
+    },
+    {
+     "id": "P104",
+     "order": 3,
+     "cited": false,
+     "text": "Each allocated box contains complete treatment from D1 to D10 for one patient.\n- PROCEDURE conventional oxygen (arms: Standard oxygen 1, Standard oxygen 2) The oxygen flow will be adjusted to maintain an oxygen saturation level of 92% or more, as measured by means of pulse oximetry (SpO2)\n- PROCEDUR…"
+    },
+    {
+     "id": "P105",
+     "order": 4,
+     "cited": false,
+     "text": "FiO2 will be adjusted for the target SpO2\n- PROCEDURE mechanical ventilation (arms: mechanically ventilated 1, mechanically ventilated 2) The oxygen flow will be adjusted to maintain an oxygen saturation level of 92% or more, as measured by means of pulse oximetry (SpO2)\n\nPrimary outcomes:\n- The tim…"
+    },
+    {
+     "id": "P106",
+     "order": 5,
+     "cited": false,
+     "text": "Secondary outcomes:\n- The viral load in the respiratory tract (time frame: day-10) The cycle threshold for SARS-CoV-2 PCR at baseline, day 7+/-1 and day 10 +/- in samples of the same origin (preferably subglottic i.e. bronchoalveolar lavage or tracheal aspiration, otherwise nasopharyngeal swab)\n- Nu…"
+    },
+    {
+     "id": "P107",
+     "order": 6,
+     "cited": false,
+     "text": "(min = 0 for normal status max = 24 for worse status)\n- Number of days alive without renal replacement therapy (time frame: day-28) to compare the exposition to renal replacement therapy\n- Lengths of ICU-stay (time frame: day-60) To compare the lengths of ICU\n- Lengths of hospital-stay (time frame: …"
+    },
+    {
+     "id": "P108",
+     "order": 7,
+     "cited": false,
+     "text": "Eligibility: Inclusion Criteria:\n\n1. Age ≥ 18 years\n2. Admitted to ICU within 48 hours\n3. Confirmed or highly suspected COVID-19 infection\n4. Acute hypoxemic respiratory failure (PaO2 <70 mmHg or SpO2<90% on room air or tachypnea>30/min or labored breathing or respiratory distress; need for oxygen f…"
+    }
+   ]
+  },
+  {
+   "id": "S26",
+   "title": "EARLYDEXCoV2: DEXamethasone EARLY Administration in Hospitalized Patients With Covid-19 Pneumonia",
+   "kind": "trial",
+   "tier": "registry_record",
+   "family": "trials",
+   "dataset": "valyu/valyu-clinical-trials",
+   "url": "https://clinicaltrials.gov/study/NCT04836780",
+   "ids": {
+    "doi": null,
+    "pmid": null,
+    "pmcid": null,
+    "nct": "NCT04836780"
+   },
+   "publicationDate": "2021-04-08",
+   "citationCount": null,
+   "foundBy": [
+    "search-1-08"
+   ],
+   "cited": false,
+   "citedPassages": [],
+   "namedStudyOwn": [],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "trial",
+    "nctId": "NCT04836780",
+    "acronym": "EARLYDEXCoV2",
+    "phase": "PHASE3",
+    "overallStatus": "UNKNOWN",
+    "enrollmentCount": 126,
+    "enrollmentType": "estimated",
+    "startDate": "2021-06-10",
+    "completionDate": "2023-02-28",
+    "conditions": "COVID-19, Acute Respiratory Distress Syndrome, Pneumonia, Viral",
+    "interventions": [
+     {
+      "type": "DRUG",
+      "name": "Dexamethasone",
+      "description": "Dexamethasone base 6 mg once daily for seven days",
+      "armGroupLabels": "Dexamethasone, Standard of care"
+     }
+    ],
+    "registryNote": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record.",
+    "incomplete": true
+   },
+   "passages": [
+    {
+     "id": "P109",
+     "order": 0,
+     "cited": false,
+     "text": "Title: DEXamethasone EARLY Administration in Hospitalized Patients With Covid-19 Pneumonia and High Risk of Developing Acute Respiratory Distress Syndrome\nShort title: DEXamethasone EARLY Administration in Hospitalized Patients With Covid-19 Pneumonia\nAcronym: EARLYDEXCoV2\nRegistry ID: NCT04836780\nS…"
+    },
+    {
+     "id": "P110",
+     "order": 1,
+     "cited": false,
+     "text": "This is a prospective, multicenter, phase 4, parallel-group, randomized and controlled trial that is open-label to investigators, participants and clinical outcome assessors.\n\nEligible participants include adults (age 18 years or older), diagnosed with SARS-CoV-2 infection, evidence of infiltrates o…"
+    },
+    {
+     "id": "P111",
+     "order": 2,
+     "cited": false,
+     "text": "Exclusion criteria include patients with a history of allergy to dexamethasone, pregnant or lactating women, oral or inhaled corticosteroids treatment within 15 days before randomization, immunosuppressive agent or cytotoxic drug therapy within 30 days before randomization, neutropenia <1000 cells/µ…"
+    },
+    {
+     "id": "P112",
+     "order": 3,
+     "cited": false,
+     "text": "The primary endpoint is to prevent of development of moderate ARDS. Based on the Berlin criteria, moderate ARDS is defined by a PaO2/FiO2 ratio >100 mmHg and ≤200 mmHg.\n\nStudy participants will be randomized in a 1:1 ratio to receive dexamethasone versus standard of care using a randomization platfo…"
+    },
+    {
+     "id": "P113",
+     "order": 4,
+     "cited": false,
+     "text": "Dexamethasone, with immunomodulatory properties, decrease mortality in critically ill patients with COVID-19. However, the benefits in patients without hypoxia remain unknown. We hypothesize that early administration of dexamethasone in hospitalized adult patients with COVID-19 pneumonia without hyp…"
+    },
+    {
+     "id": "P114",
+     "order": 5,
+     "cited": false,
+     "text": "One enrolled, the participants will be randomised to receive oral or intravenous dexamethasone base at a dose of 6 mg once daily for 7 days or standard of care once enrolled. The primary outcome is the development of moderate-severe ARDS in patients with COVID-19 pneumonia without hypoxia on admissi…"
+    },
+    {
+     "id": "P115",
+     "order": 6,
+     "cited": false,
+     "text": "The secondary endpoints are: All-cause mortality for 28 days after randomization, intensive Care Unit (ICU) or Intermediate Respiratory Care Unit (IRCU) transfer for 28 days after randomization, clinical status of the patient using the ordinal scale of the WHO, SOFA on admission, and 4 and 7 days af…"
+    },
+    {
+     "id": "P116",
+     "order": 7,
+     "cited": false,
+     "text": "However, adverse events (AE) and serious adverse events (SAE) must be observed and followed in accordance with the good clinical practice guidelines issued by the European Medicine Agency (EMA).AE and SAE will be recorded for 7 days of observation from enrolment. Either may occur during a subject's …"
+    }
+   ]
+  },
+  {
+   "id": "S27",
+   "title": "COVID-19-associated ARDS treated with DEXamethasone (CoDEX): study design and rationale for a randomized trial Síndrome do desconforto respiratório agudo associada à COVID-19 tratada com DEXametasona (CoDEX): delineamento e justificativa de um estudo randomizado",
+   "kind": "paper",
+   "tier": "trial_linked_paper",
+   "family": "papers",
+   "dataset": "valyu/valyu-pubmed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC7595716",
+   "ids": {
+    "doi": "10.5935/0103-507X.20200063",
+    "pmid": "33053024",
+    "pmcid": "PMC7595716",
+    "nct": "NCT04327401"
+   },
+   "publicationDate": "2020-06-18",
+   "citationCount": 49,
+   "foundBy": [
+    "search-1-09"
+   ],
+   "cited": false,
+   "citedPassages": [],
+   "namedStudyOwn": [
+    "CoDEX"
+   ],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Bruno Martins Tomazini",
+     "Israel Silva Maia",
+     "Flavia Regina Bueno",
+     "Maria Vitoria Aparecida Oliveira Silva",
+     "Franca Pellison Baldassare",
+     "Eduardo Leite Vieira Costa",
+     "Ricardo Antonio Bonifácio Moura",
+     "Michele Ouriques Honorato",
+     "André Nathan Costa",
+     "Alexandre Biasi Cavalcanti",
+     "Regis Goulart Rosa",
+     "Álvaro Avezum",
+     "Viviane Cordeiro Veiga",
+     "Renato Delascio Lopes",
+     "Lucas Petri Damiani",
+     "Flávia Ribeiro Machado",
+     "Otavio Berwanger",
+     "Luciano César Pontes de Azevedo",
+     ""
+    ],
+    "citation": "Bruno Martins Tomazini et al. (2020). COVID-19-associated ARDS treated with DEXamethasone (CoDEX): study design and rationale for a randomized trial Síndrome do desconforto respiratório agudo associada à COVID-19 tratada com DEXametasona (CoDEX): delineamento e justificativa de um estudo randomizado…",
+    "publicationDate": "2020-06-18",
+    "doi": "10.5935/0103-507X.20200063",
+    "pmid": "33053024",
+    "pmcid": "PMC7595716",
+    "citationCount": 49
+   },
+   "passages": [
+    {
+     "id": "P117",
+     "order": 0,
+     "cited": false,
+     "text": "## METHODS\nThe COVID-19-associated ARDS treated with DEXamethasone: CoDEX is a pragmatic, prospective, randomized, stratified, multicenter, open-label, superiority, controlled trial including 350 patients with moderate or severe ARDS due to confirmed or probable COVID-19 in 51 intensive care units (…"
+    },
+    {
+     "id": "P118",
+     "order": 1,
+     "cited": false,
+     "text": "Ventilator-free days (VFD) is defined as being free from invasive mechanical ventilation for at least 48 hours (successful extubation).(18) If the patient is re-intubated within 48 hours of the extubation it will be treated as zero VFD; if re-intubated after 48 hours, the 48 hours period will be cou…"
+    },
+    {
+     "id": "P119",
+     "order": 2,
+     "cited": false,
+     "text": "Secondary objectives are to evaluate the effect of dexamethasone treatment plus standard treatment versus standard treatment alone on the following: all-cause mortality rates at 28 days after randomization; clinical status of patients at 15 days after randomization using the WHO 6-point Ordinal Scal…"
+    },
+    {
+     "id": "P120",
+     "order": 3,
+     "cited": false,
+     "text": "### Eligibility criteria\nWe will include critically ill patients with ARDS due to confirmed or probable COVID-19 admitted to the ICU. Probable COVID-19 is defined by the presence of symptoms, which are contemplated in the inclusion criteria, travel or residence in a city where community transmission…"
+    },
+    {
+     "id": "P121",
+     "order": 4,
+     "cited": false,
+     "text": "The rationale for this modification was due to most centers receiving patients intubated in the ICU already with ARDS diagnosis and more than 24 hours of mechanical ventilation, which shortened the time window for recruitment. Additionally, given the widespread use of corticosteroids before ICU admi…"
+    },
+    {
+     "id": "P122",
+     "order": 5,
+     "cited": false,
+     "text": "Each patient must fulfil all the following inclusion criteria to be eligible for enrolment: age ≥18 years old, probable or confirmed infection by SARS-CoV-2, intubated and mechanically ventilated, moderate or severe ARDS according to Berlin criteria(20) ([t2]), and onset of moderate or severe ARDS i…"
+    },
+    {
+     "id": "P123",
+     "order": 6,
+     "cited": false,
+     "text": "## INTRODUCTION\nIn early March 2020, the World Health Organization (WHO) declared the outbreak of a new coronavirus a pandemic.(1) This coronavirus, later named severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2), elicited an outburst of severe viral pneumonia (coronavirus disease 2019 - CO…"
+    },
+    {
+     "id": "P124",
+     "order": 7,
+     "cited": false,
+     "text": "Current guidelines recommend against using corticosteroids in patients with COVID-19 outside clinical trials.(13,14)\nFurthermore, evidence suggests that patients with severe COVID-19 might have a hyperinflammatory state known as cytokine storm. The cytokine profile in these patients resembles the on…"
+    }
+   ]
+  },
+  {
+   "id": "S28",
+   "title": "Effects of two different dexamethasone dosing regimens on ventilator-free days and long-term mortality in COVID-19 patients with moderate-to-severe ARDS: the REMED randomized clinical trial.",
+   "kind": "paper",
+   "tier": "trial_linked_paper",
+   "family": "papers",
+   "dataset": "valyu/valyu-pubmed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39710693",
+   "ids": {
+    "doi": "10.1186/s40001-024-02215-6",
+    "pmid": "39710693",
+    "pmcid": "PMC11664838",
+    "nct": "NCT04663555"
+   },
+   "publicationDate": "2024-12-23",
+   "citationCount": 4,
+   "foundBy": [
+    "search-1-09"
+   ],
+   "cited": true,
+   "citedPassages": [
+    "P125",
+    "P126",
+    "P127"
+   ],
+   "namedStudyOwn": [],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Jan Maláska",
+     "Jan Stašek",
+     "Jan Máca",
+     "Martin Kutěj",
+     "František Duška",
+     "Petr Kafka",
+     "Olga Klementová",
+     "Lenka Doubravská",
+     "Jan Hruda",
+     "Marek Fencl",
+     "Tomáš Gabrhelík",
+     "Libor Číž",
+     "Jan Zatloukal",
+     "Jiří Pouska",
+     "Pavel Novotný",
+     "Martin Balík",
+     "Regina Demlová",
+     "Jana Kubátová",
+     "Jana Vinklerová",
+     "Karolína Grodová",
+     "Radka Štěpánová",
+     "Adam Svobodník",
+     "Milan Kratochvíl",
+     "Jozef Klučka",
+     "Petr Štourač",
+     "Mervyn Singer",
+     "REMED Study Group"
+    ],
+    "citation": "Jan Maláska et al. (2024). Effects of two different dexamethasone dosing regimens on ventilator-free days and long-term mortality in COVID-19 patients with moderate-to-severe ARDS: the REMED randomized clinical trial.https://doi.org/10.1186/s40001-024-02215-6",
+    "publicationDate": "2024-12-23",
+    "doi": "10.1186/s40001-024-02215-6",
+    "pmid": "39710693",
+    "pmcid": "PMC11664838",
+    "citationCount": 4
+   },
+   "passages": [
+    {
+     "id": "P125",
+     "order": 0,
+     "cited": true,
+     "text": "BACKGROUND: Dexamethasone 6 mg in patients with severe COVID-19 has been shown to decrease mortality and morbidity. The effects of higher doses of corticosteroid, that would further increase anti-inflammatory effects, are uncertain. The objective of our study was to assess the effect of 20 mg dexame…"
+    },
+    {
+     "id": "P126",
+     "order": 1,
+     "cited": true,
+     "text": "The five secondary outcomes were 60-day mortality, C-reactive protein dynamics, 14-day WHO (World Health Organization) Clinical Progression Scale score, adverse events and 90-day Barthel index. The long-term outcomes were 180- and 360-day mortality and the Barthel index. The planned sample size was …"
+    },
+    {
+     "id": "P127",
+     "order": 2,
+     "cited": true,
+     "text": "The mean number of 28-day ventilator-free days was 8.9 (± 11.5) days for high-dose dexamethasone and 8.0 (± 10.7) days for standard-dose dexamethasone, with an absolute difference of + 0.81 days (95% CI - 2.12-3.73 days). None of the prespecified secondary outcomes, including adverse events, differe…"
+    }
+   ]
+  },
+  {
+   "id": "S29",
+   "title": "Effect of EARLY administration of DEXamethasone in patients with COVID-19 pneumonia without acute hypoxemic respiratory failure and risk of development of acute respiratory distress syndrome (EARLY-DEX COVID-19): study protocol for a randomized controlled trial",
+   "kind": "paper",
+   "tier": "trial_linked_paper",
+   "family": "papers",
+   "dataset": "valyu/valyu-pubmed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC9479245",
+   "ids": {
+    "doi": "10.1186/s13063-022-06722-x",
+    "pmid": "36109825",
+    "pmcid": "PMC9479245",
+    "nct": "NCT04836780"
+   },
+   "publicationDate": "2022-09-15",
+   "citationCount": 3,
+   "foundBy": [
+    "search-1-09"
+   ],
+   "cited": false,
+   "citedPassages": [],
+   "namedStudyOwn": [],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Anabel Franco-Moreno",
+     "María Soledad Acedo-Gutiérrez",
+     "Nicolás Labrador-San Martín",
+     "Clara Hernández-Blanco",
+     "Celia Rodríguez-Olleros",
+     "Fátima Ibáñez-Estéllez",
+     "Ana Suárez-Simón",
+     "Mateo Balado-Rico",
+     "Ana Rocío Romero-Paternina",
+     "David Alonso-Menchén",
+     "Belén Escolano-Fernández",
+     "Esther Piniella-Ruiz",
+     "Ester Alonso-Monge",
+     "Helena Notario-Leo",
+     "Carlos Bibiano-Guillén",
+     "Gabriela Peña-Lillo",
+     "Armando Antiqueira-Pérez",
+     "Rodolfo Romero-Pareja",
+     "Noemí Cabello-Clotet",
+     "Vicente Estrada-Pérez",
+     "Jesús Troya-García",
+     "María de Carranza-López",
+     "Ismael Escobar-Rodríguez",
+     "Nacho Vallejo-Maroto",
+     "Juan Torres-Macho"
+    ],
+    "citation": "Anabel Franco-Moreno et al. (2022). Effect of EARLY administration of DEXamethasone in patients with COVID-19 pneumonia without acute hypoxemic respiratory failure and risk of development of acute respiratory distress syndrome (EARLY-DEX COVID-19): study protocol for a randomized controlled trial.ht…",
+    "publicationDate": "2022-09-15",
+    "doi": "10.1186/s13063-022-06722-x",
+    "pmid": "36109825",
+    "pmcid": "PMC9479245",
+    "citationCount": 3
+   },
+   "passages": [
+    {
+     "id": "P128",
+     "order": 0,
+     "cited": false,
+     "text": "## Background\nPatients with coronavirus disease 2019 (COVID-19) infection are at risk of developing pneumonia, acute respiratory distress syndrome (ARDS), multi-organ failure, septic shock, and death. ARDS is a consequence of an alveolar injury producing diffuse alveolar damage. Cytokine storm is in…"
+    },
+    {
+     "id": "P129",
+     "order": 1,
+     "cited": false,
+     "text": "Corticosteroids such as dexamethasone inhibit the host’s excessive inflammatory response via its anti-inflammatory properties. Based on the Guidelines of the Society of Critical Care Medicine/European Society of Intensive Care Medicine (SCCM/ESICM), the use of systemic glucocorticoid therapy in ARDS…"
+    },
+    {
+     "id": "P130",
+     "order": 2,
+     "cited": false,
+     "text": "In addition, the disease resolution is faster with early initiation of glucocorticoid (< 7 days) compared with late initiation.\n\nCurrent COVID-19 Treatment Guidelines recommend the use of dexamethasone in patients who require respiratory support [11-14]. Results from the Randomized Evaluation of COV…"
+    },
+    {
+     "id": "P131",
+     "order": 3,
+     "cited": false,
+     "text": "Similarly, in a prospective meta-analysis that pooled data from seven randomized clinical trials of critically ill patients with COVID-19, systemic corticosteroid administration was associated with lower 28-day all-cause mortality compared with usual care or placebo [16].\n\nAn increase in inflammator…"
+    },
+    {
+     "id": "P132",
+     "order": 4,
+     "cited": false,
+     "text": "Finally, a lymphocyte count lower than 0.95 × 109/L is associated with a risk of death compared to patients with lymphocyte counts greater than 0.95 × 109/L (OR, 7.27; 95% CI, 1.10-48.25) [21].\n\nAs mentioned above, in the RECOVERY trial, dexamethasone did not reduce mortality in patients with SARS-C…"
+    }
+   ]
+  },
+  {
+   "id": "S30",
+   "title": "Effect of early administration of dexamethasone in patients with COVID-19 pneumonia without acute hypoxemic respiratory failure and risk of development of acute respiratory distress syndrome: EARLY-DEX COVID-19 trial",
+   "kind": "paper",
+   "tier": "trial_linked_paper",
+   "family": "papers",
+   "dataset": "valyu/valyu-pubmed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/PMC11290468",
+   "ids": {
+    "doi": "10.3389/fmed.2024.1385833",
+    "pmid": "39086948",
+    "pmcid": "PMC11290468",
+    "nct": "NCT04836780"
+   },
+   "publicationDate": "2024-07-17",
+   "citationCount": 1,
+   "foundBy": [
+    "search-1-09"
+   ],
+   "cited": false,
+   "citedPassages": [],
+   "namedStudyOwn": [],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Anabel Franco-Moreno",
+     "María Soledad Acedo-Gutiérrez",
+     "Miguel Ángel Casado-Suela",
+     "Nicolás Labrador-San Martín",
+     "María de Carranza-López",
+     "Fátima Ibáñez-Estéllez",
+     "Clara Hernández-Blanco",
+     "José Jiménez-Torres",
+     "Ignacio Vallejo-Maroto",
+     "Rodolfo Romero-Pareja",
+     "Gabriela Peña-Lillo",
+     "Ismael Escobar-Rodríguez",
+     "Juan Torres-Macho",
+     ""
+    ],
+    "citation": "Anabel Franco-Moreno et al. (2024). Effect of early administration of dexamethasone in patients with COVID-19 pneumonia without acute hypoxemic respiratory failure and risk of development of acute respiratory distress syndrome: EARLY-DEX COVID-19 trial.https://doi.org/10.3389/fmed.2024.1385833",
+    "publicationDate": "2024-07-17",
+    "doi": "10.3389/fmed.2024.1385833",
+    "pmid": "39086948",
+    "pmcid": "PMC11290468",
+    "citationCount": 1
+   },
+   "passages": [
+    {
+     "id": "P133",
+     "order": 0,
+     "cited": false,
+     "text": "## Introduction\nCorticosteroids are the cornerstone of treatment in hospitalized patients with coronavirus disease (COVID-19) and respiratory failure. Its administration has been associated with clinical advantages, including a reduction in mortality rates. This infection can precipitate a cytokine …"
+    },
+    {
+     "id": "P134",
+     "order": 1,
+     "cited": false,
+     "text": "In the Randomized Evaluation of COVid-19 thERapY (RECOVERY) trial, daily use of 6 mg dexamethasone for ten days resulted in lower 28-day mortality in patients hospitalized with COVID-19 who were receiving supplemental oxygen or invasive mechanical ventilation, but not among those receiving no respir…"
+    },
+    {
+     "id": "P135",
+     "order": 2,
+     "cited": false,
+     "text": "Available data provide evidence for the differentiation of severe and non-severe cases of COVID-19 based on these biomarkers, including lymphocyte count, lactate dehydrogenase (LDH) and C-reactive protein (CRP) ([9]). In patients with COVID-19, elevated LDH increases mortality (13). For each 100-uni…"
+    },
+    {
+     "id": "P136",
+     "order": 3,
+     "cited": false,
+     "text": "In this regard, the RECOVERY trial did not differentiate among patients with and without elevated inflammatory parameters who did not require oxygen.\n\nWe postulated that dexamethasone in patients at high risk of ARDS development based on inflammatory biomarkers of disease progression could help to c…"
+    }
+   ]
+  },
+  {
+   "id": "S31",
+   "title": "Effect of Dexamethasone on Days Alive and Ventilator-Free in Patients With Moderate or Severe Acute Respiratory Distress Syndrome and COVID-19: The CoDEX Randomized Clinical Trial.",
+   "kind": "paper",
+   "tier": "trial_linked_paper",
+   "family": "papers",
+   "dataset": "valyu/valyu-pubmed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32876695",
+   "ids": {
+    "doi": "10.1001/jama.2020.17021",
+    "pmid": "32876695",
+    "pmcid": "PMC7489411",
+    "nct": "NCT04327401"
+   },
+   "publicationDate": "2020-10-06",
+   "citationCount": 1302,
+   "foundBy": [
+    "search-1-10"
+   ],
+   "cited": true,
+   "citedPassages": [
+    "P137",
+    "P139",
+    "P140"
+   ],
+   "namedStudyOwn": [
+    "CoDEX"
+   ],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Bruno M Tomazini",
+     "Israel S Maia",
+     "Alexandre B Cavalcanti",
+     "Otavio Berwanger",
+     "Regis G Rosa",
+     "Viviane C Veiga",
+     "Alvaro Avezum",
+     "Renato D Lopes",
+     "Flavia R Bueno",
+     "Maria Vitoria A O Silva",
+     "Franca P Baldassare",
+     "Eduardo L V Costa",
+     "Ricardo A B Moura",
+     "Michele O Honorato",
+     "Andre N Costa",
+     "Lucas P Damiani",
+     "Thiago Lisboa",
+     "Letícia Kawano-Dourado",
+     "Fernando G Zampieri",
+     "Guilherme B Olivato",
+     "Cassia Righy",
+     "Cristina P Amendola",
+     "Roberta M L Roepke",
+     "Daniela H M Freitas",
+     "Daniel N Forte",
+     "Flávio G R Freitas",
+     "Caio C F Fernandes",
+     "Livia M G Melro",
+     "Gedealvares F S Junior",
+     "Douglas Costa Morais",
+     "Stevin Zung",
+     "Flávia R Machado",
+     "Luciano C P Azevedo",
+     "COALITION COVID-19 Brazil III Investigators"
+    ],
+    "citation": "Bruno M Tomazini et al. (2020). Effect of Dexamethasone on Days Alive and Ventilator-Free in Patients With Moderate or Severe Acute Respiratory Distress Syndrome and COVID-19: The CoDEX Randomized Clinical Trial.https://doi.org/10.1001/jama.2020.17021",
+    "publicationDate": "2020-10-06",
+    "doi": "10.1001/jama.2020.17021",
+    "pmid": "32876695",
+    "pmcid": "PMC7489411",
+    "citationCount": 1302
+   },
+   "passages": [
+    {
+     "id": "P137",
+     "order": 0,
+     "cited": true,
+     "text": "Importance: Acute respiratory distress syndrome (ARDS) due to coronavirus disease 2019 (COVID-19) is associated with substantial mortality and use of health care resources. Dexamethasone use might attenuate lung injury in these patients.\n\nObjective: To determine whether intravenous dexamethasone inc…"
+    },
+    {
+     "id": "P138",
+     "order": 1,
+     "cited": false,
+     "text": "Interventions: Twenty mg of dexamethasone intravenously daily for 5 days, 10 mg of dexamethasone daily for 5 days or until ICU discharge, plus standard care (n =151) or standard care alone (n = 148).\n\nMain Outcomes and Measures: The primary outcome was ventilator-free days during the first 28 days, …"
+    },
+    {
+     "id": "P139",
+     "order": 2,
+     "cited": true,
+     "text": "Patients randomized to the dexamethasone group had a mean 6.6 ventilator-free days (95% CI, 5.0-8.2) during the first 28 days vs 4.0 ventilator-free days (95% CI, 2.9-5.4) in the standard care group (difference, 2.26; 95% CI, 0.2-4.38; P = .04). At 7 days, patients in the dexamethasone group had a m…"
+    },
+    {
+     "id": "P140",
+     "order": 3,
+     "cited": true,
+     "text": "Thirty-three patients (21.9%) in the dexamethasone group vs 43 (29.1%) in the standard care group experienced secondary infections, 47 (31.1%) vs 42 (28.3%) needed insulin for glucose control, and 5 (3.3%) vs 9 (6.1%) experienced other serious adverse events.\n\nConclusions and Relevance: Among patien…"
+    }
+   ]
+  },
+  {
+   "id": "S32",
+   "title": "Short Term Corticosteroids in SARS-CoV2 Patients",
+   "kind": "trial",
+   "tier": "registry_record",
+   "family": "trials",
+   "dataset": "valyu/valyu-clinical-trials",
+   "url": "https://clinicaltrials.gov/study/NCT04445506",
+   "ids": {
+    "doi": null,
+    "pmid": null,
+    "pmcid": null,
+    "nct": "NCT04445506"
+   },
+   "publicationDate": "2020-06-24",
+   "citationCount": null,
+   "foundBy": [
+    "search-1-11"
+   ],
+   "cited": false,
+   "citedPassages": [],
+   "namedStudyOwn": [],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "trial",
+    "nctId": "NCT04445506",
+    "overallStatus": "COMPLETED",
+    "enrollmentCount": 50,
+    "enrollmentType": "actual",
+    "startDate": "2020-04-01",
+    "completionDate": "2020-05-31",
+    "conditions": "Corticosteroids, Covid19, SARS-CoV 2, Steroids, Dexamethasone",
+    "interventions": [
+     {
+      "type": "DRUG",
+      "name": "Dexamethasone",
+      "description": "4mg dexamethasone was given to some patients three times daily for 2 days, 2 times daily for 2 days, once daily for 2 days.",
+      "armGroupLabels": "SARS-CoV2 patients that received dexamethasone"
+     }
+    ],
+    "primaryOutcomes": [
+     {
+      "measure": "Effect on transfers to ICU and escalation of care needing mechanical ventilation",
+      "timeFrame": "2 months"
+     }
+    ],
+    "leadSponsor": "The Miriam Hospital",
+    "registryNote": "Data from ClinicalTrials.gov, reformatted by Valyu; may not reflect the registry's current record."
+   },
+   "passages": [
+    {
+     "id": "P141",
+     "order": 0,
+     "cited": false,
+     "text": "Title: The Effect of the Short-term Use of Systemic Corticosteroids in COVID-19 Patients in Regard to Hospital Length of Stay, Morbidly and/or Mortality.\n\nShort title: Short Term Corticosteroids in SARS-CoV2 Patients\nRegistry ID: NCT04445506\nStatus: COMPLETED\nStudy type: OBSERVATIONAL\nEnrollment: 50…"
+    },
+    {
+     "id": "P142",
+     "order": 1,
+     "cited": false,
+     "text": "Primary outcomes:\n- Effect on transfers to ICU and escalation of care needing mechanical ventilation (time frame: 2 months)\n\nSecondary outcomes:\n- Effect on length of stay (time frame: 2 months)\n- Change in CRP levels (time frame: 2 months)\n\nEligibility: Inclusion Criteria:\n\n1. Moderate disease with…"
+    },
+    {
+     "id": "P143",
+     "order": 2,
+     "cited": false,
+     "text": "All patients on other treatment modalities- Remdesivir and/or Convalescent plasma who showed evidence of clinical improvement as per decrease in CRP levels and/or oxygen requirements were excluded.\n\n2. Patient with associated COPD exacerbation who would benefit from the use of steroids.\n\n3. Patients…"
+    }
+   ]
+  },
+  {
+   "id": "S33",
+   "title": "Effects of different corticosteroid therapy on severe COVID-19 patients: a meta-analysis of randomized controlled trials.",
+   "kind": "paper",
+   "tier": "journal_paper",
+   "family": "papers",
+   "dataset": "valyu/valyu-pubmed",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34541972",
+   "ids": {
+    "doi": "10.1080/17476348.2021.1983429",
+    "pmid": "34541972",
+    "pmcid": "PMC8500308",
+    "nct": null
+   },
+   "publicationDate": "2022-01-01",
+   "citationCount": 14,
+   "foundBy": [
+    "search-1-12"
+   ],
+   "cited": true,
+   "citedPassages": [
+    "P144"
+   ],
+   "namedStudyOwn": [],
+   "namedStudyRelated": [],
+   "card": {
+    "kind": "paper",
+    "authors": [
+     "Jiayuan Tu",
+     "Xiaoqiao Mo",
+     "Xiangda Zhang",
+     "Jing Xun",
+     "Xueshun Chen",
+     "Yun Liu",
+     "Wenhua Jing",
+     "Tian Xie"
+    ],
+    "citation": "Jiayuan Tu et al. (2022). Effects of different corticosteroid therapy on severe COVID-19 patients: a meta-analysis of randomized controlled trials.https://doi.org/10.1080/17476348.2021.1983429",
+    "publicationDate": "2022-01-01",
+    "doi": "10.1080/17476348.2021.1983429",
+    "pmid": "34541972",
+    "pmcid": "PMC8500308",
+    "citationCount": 14
+   },
+   "passages": [
+    {
+     "id": "P144",
+     "order": 0,
+     "cited": true,
+     "text": "BACKGROUND: To assess the efficacy and safety of corticosteroids in COVID-19 patients compared with standard care or placebo.\n\nMETHODS: Electronic databases were searched to identify relevant studies. The mortality, adverse events, and other data from studies were pooled for statistical analysis.\n\nR…"
+    },
+    {
+     "id": "P145",
+     "order": 1,
+     "cited": false,
+     "text": "The survival benefit was observed in a low dosage of corticosteroids (RR: 0.90; CI: 0.84-0.97) and dexamethasone (RR: 0.90; 95% CI: 0.79-1.04). There was no difference in the rates of adverse events (RR: 1.13; CI: 0.58, 2.20) and secondary infections (RR: 0.87; CI: 0.66, 1.15).\n\nCONCLUSION: Corticos…"
+    }
+   ]
+  }
+ ]
+}

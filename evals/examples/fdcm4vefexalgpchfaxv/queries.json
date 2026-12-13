@@ -1,0 +1,788 @@
+{
+ "taskId": "fdcm4vefexalgpchfaxv",
+ "question": "Does dexamethasone reduce mortality in patients hospitalised with COVID-19?",
+ "taskCommit": "fe9ee85",
+ "builtAt": "fe9ee85550fd",
+ "settingsFrom": "searchOptions in packages/research/src/families.ts, identical at fe9ee85 and fe9ee85550fd; the ledger stores responses, not requests",
+ "dateRange": null,
+ "searches": 14,
+ "results": 50,
+ "valyuUsd": 0.073437,
+ "searchList": [
+  {
+   "order": 1,
+   "id": "search-1-00",
+   "round": 1,
+   "family": "papers",
+   "datasets": [
+    "valyu/valyu-pubmed"
+   ],
+   "settings": {
+    "includedSources": [
+     "valyu/valyu-pubmed"
+    ],
+    "maxNumResults": 5,
+    "responseLength": 4000,
+    "includeAbstracts": true
+   },
+   "query": "dexamethasone hospitalised COVID-19 28-day mortality randomised trial",
+   "for": {
+    "id": "q1",
+    "question": "Do randomised trials show that dexamethasone lowers mortality in hospitalised COVID-19 patients?"
+   },
+   "status": "done",
+   "resultCount": 5,
+   "costUsd": 0.0015625,
+   "ms": 4142,
+   "attempts": 1,
+   "warnings": [],
+   "valyuTxId": "tx_8e03901b-f606-45f0-9836-c0c943e5eb59",
+   "results": [
+    {
+     "title": "Higher dose corticosteroids in hospitalised COVID-19 patients requiring ventilatory support (RECOVERY): a randomised, controlled, open-label, platform trial",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC11872607",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2025-02-12",
+     "keptAs": "S1"
+    },
+    {
+     "title": "Effect of high versus low dose of dexamethasone on clinical worsening in patients hospitalised with moderate or severe COVID-19 pneumonia: an open-label, randomised clinical trial.",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34916266",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2022-08-01",
+     "keptAs": "S2"
+    },
+    {
+     "title": "Higher dose corticosteroids in patients admitted to hospital with COVID-19 who are hypoxic but not requiring ventilatory support (RECOVERY): a randomised, controlled, open-label, platform trial.",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37060915",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2023-05-06",
+     "keptAs": "S3"
+    },
+    {
+     "title": "Low-dose versus high-dose dexamethasone for hospitalized patients with COVID-19 pneumonia: A randomized clinical trial Dexamethasone for COVID-19 pneumonia",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC9529091",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2022-10-03",
+     "keptAs": "S4"
+    },
+    {
+     "title": "Dexamethasone in hospitalised COVID-19 patients not on intensive respiratory support.",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34824060",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2022-07-01",
+     "keptAs": "S5"
+    }
+   ]
+  },
+  {
+   "order": 2,
+   "id": "search-1-01",
+   "round": 1,
+   "family": "papers",
+   "datasets": [
+    "valyu/valyu-pubmed"
+   ],
+   "settings": {
+    "includedSources": [
+     "valyu/valyu-pubmed"
+    ],
+    "maxNumResults": 5,
+    "responseLength": 4000,
+    "includeAbstracts": true
+   },
+   "query": "corticosteroids dexamethasone COVID-19 mortality meta-analysis",
+   "for": {
+    "id": "q2",
+    "question": "What do pooled meta-analyses of corticosteroid trials estimate for dexamethasone and mortality in COVID-19?"
+   },
+   "status": "done",
+   "resultCount": 5,
+   "costUsd": 0.0015625,
+   "ms": 3339,
+   "attempts": 1,
+   "warnings": [],
+   "valyuTxId": "tx_50d8b58c-945e-4f6b-86f1-2d506484d6e9",
+   "results": [
+    {
+     "title": "Association Between Administration of Systemic Corticosteroids and Mortality Among Critically Ill Patients With COVID-19: A Meta-analysis.",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32876694",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2020-10-06",
+     "keptAs": "S6"
+    },
+    {
+     "title": "Effect of corticosteroid therapy on mortality in COVID-19 patients-A systematic review and meta-analysis.",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35971278",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2022-09-01",
+     "keptAs": "S7"
+    },
+    {
+     "title": "Systemic corticosteroids for COVID-19.",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34942049",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2022-02-01",
+     "keptAs": "S8"
+    },
+    {
+     "title": "Corticosteroids showed more efficacy in treating hospitalized patients with COVID-19 than standard care but the effect is minimal: A systematic review and meta-analysis",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC9352924",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2022-07-22",
+     "keptAs": "S9"
+    },
+    {
+     "title": "Pulmonary dysfunction severity may impact optimal dexamethasone dosing in patients with COVID-19.",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38309309",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2024-03-01",
+     "keptAs": "S10"
+    }
+   ]
+  },
+  {
+   "order": 3,
+   "id": "search-1-02",
+   "round": 1,
+   "family": "web",
+   "datasets": [
+    "web"
+   ],
+   "settings": {
+    "searchType": "web",
+    "maxNumResults": 5,
+    "responseLength": 4000,
+    "sourceBiases": {
+     "nejm.org": 5,
+     "thelancet.com": 5,
+     "jamanetwork.com": 5,
+     "pubmed.ncbi.nlm.nih.gov": 4,
+     "nature.com": 3
+    }
+   },
+   "query": "WHO guideline corticosteroids dexamethasone COVID-19 recommendation",
+   "for": {
+    "id": "q3",
+    "question": "What do current clinical guidelines recommend about dexamethasone for hospitalised COVID-19 patients?"
+   },
+   "status": "done",
+   "resultCount": 5,
+   "costUsd": 0.003125,
+   "ms": 5909,
+   "attempts": 1,
+   "warnings": [],
+   "valyuTxId": "tx_8f1afff8-a8a0-40ca-8944-9a336c570973",
+   "results": [
+    {
+     "title": "Corticosteroids for COVID-19",
+     "url": "https://bhekisisa.org/wp-content/uploads/2020/09/4088ee72-who-corticosteroids-for-covid-19.pdf",
+     "dataset": "web",
+     "publicationDate": "2020-09-02",
+     "keptAs": null
+    },
+    {
+     "title": "Coronavirus disease (COVID-19): Corticosteroids, including dexamethasone",
+     "url": "https://who.int/news-room/q-a-detail/q-a-dexamethasone-and-covid-19",
+     "dataset": "web",
+     "publicationDate": "2020-07-25",
+     "keptAs": "S11"
+    },
+    {
+     "title": "WHO updates clinical care guidance with corticosteroid recommendations",
+     "url": "https://www.who.int/news-room/feature-stories/detail/who-updates-clinical-care-guidance-with-corticosteroid-recommendations",
+     "dataset": "web",
+     "publicationDate": "2020-09-02",
+     "keptAs": null
+    },
+    {
+     "title": "A living WHO guideline on drugs for COVID-19 released",
+     "url": "https://medicaldialogues.in/medicine/guidelines/a-living-who-guideline-on-drugs-for-covid-19-released-69466",
+     "dataset": "web",
+     "publicationDate": "2020-09-11",
+     "keptAs": null
+    },
+    {
+     "title": "Meta-Analysis of Glucocorticoids for Covid-19 Patients Not Receiving Oxygen | NEJM Evidence",
+     "url": "https://evidence.nejm.org/doi/full/10.1056/EVIDoa2200283",
+     "dataset": "web",
+     "publicationDate": "2023-04-18",
+     "keptAs": null
+    }
+   ]
+  },
+  {
+   "order": 4,
+   "id": "search-1-03",
+   "round": 1,
+   "family": "trials",
+   "datasets": [
+    "valyu/valyu-clinical-trials"
+   ],
+   "settings": {
+    "includedSources": [
+     "valyu/valyu-clinical-trials"
+    ],
+    "maxNumResults": 3,
+    "responseLength": 12000
+   },
+   "query": "dexamethasone hospitalised COVID-19 mortality randomised trial registry",
+   "for": {
+    "id": "q4",
+    "question": "Which registered or ongoing trials test dexamethasone for mortality in hospitalised COVID-19?"
+   },
+   "status": "done",
+   "resultCount": 3,
+   "costUsd": 0.015,
+   "ms": 1673,
+   "attempts": 1,
+   "warnings": [],
+   "valyuTxId": "tx_68813217-7bf1-4518-8b3b-7c197730f27c",
+   "results": [
+    {
+     "title": "Comparison Between Prednisolone and Dexamethasone on D28 Mortality in Patients on Oxygen Therapy, with CoViD-19: Multicenter, Randomized, Open-label Non-inferiority Study",
+     "url": "https://clinicaltrials.gov/study/NCT04765371",
+     "dataset": "valyu/valyu-clinical-trials",
+     "publicationDate": "2021-02-21",
+     "keptAs": "S12"
+    },
+    {
+     "title": "Randomized Controlled Trial on the Efficacy of Dexamethasone Versus Methyl Prednisolone in Covid-19 Infected Patients With High Oxygen Flow",
+     "url": "https://clinicaltrials.gov/study/NCT05062681",
+     "dataset": "valyu/valyu-clinical-trials",
+     "publicationDate": "2021-09-30",
+     "keptAs": "S13"
+    },
+    {
+     "title": "Effect of Dexamethasone on Inpatient Mortality Among Hospitalized COVID-19 Patients",
+     "url": "https://clinicaltrials.gov/study/NCT04926571",
+     "dataset": "valyu/valyu-clinical-trials",
+     "publicationDate": "2021-06-15",
+     "keptAs": "S14"
+    }
+   ]
+  },
+  {
+   "order": 5,
+   "id": "search-1-04",
+   "round": 1,
+   "family": "papers",
+   "datasets": [
+    "valyu/valyu-pubmed"
+   ],
+   "settings": {
+    "includedSources": [
+     "valyu/valyu-pubmed"
+    ],
+    "maxNumResults": 5,
+    "responseLength": 4000,
+    "includeAbstracts": true
+   },
+   "query": "RECOVERY dexamethasone COVID-19 mortality results",
+   "for": {
+    "id": "q1",
+    "question": "Do randomised trials show that dexamethasone lowers mortality in hospitalised COVID-19 patients?"
+   },
+   "status": "done",
+   "resultCount": 5,
+   "costUsd": 0.0015625,
+   "ms": 3260,
+   "attempts": 1,
+   "warnings": [],
+   "valyuTxId": "tx_432d4240-5c5a-43b7-b977-0faa5be258e8",
+   "results": [
+    {
+     "title": "Higher dose corticosteroids in patients admitted to hospital with COVID-19 who are hypoxic but not requiring ventilatory support (RECOVERY): a randomised, controlled, open-label, platform trial.",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37060915",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2023-05-06",
+     "keptAs": "S3"
+    },
+    {
+     "title": "Dexamethasone in the management of covid -19.",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32620554",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2020-07-03",
+     "keptAs": "S15"
+    },
+    {
+     "title": "Comparative Effectiveness of Dexamethasone in Treatment of Hospitalized COVID-19 Patients during the First Year of the Pandemic: The N3C Data Repository.",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36324806",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2022-10-24",
+     "keptAs": "S16"
+    },
+    {
+     "title": "Dexamethasone for Inpatients With COVID-19 in a National Cohort Dexamethasone for Inpatients With COVID-19 in a National Cohort Dexamethasone for Inpatients With COVID-19 in a National Cohort",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC10111178",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2023-04-17",
+     "keptAs": "S17"
+    },
+    {
+     "title": "Are intravenous corticosteroid pulses superior to low dose corticosteroids in patients with severe COVID-19?",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/35777764",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2022-10-01",
+     "keptAs": "S18"
+    }
+   ]
+  },
+  {
+   "order": 6,
+   "id": "search-1-05",
+   "round": 1,
+   "family": "trials",
+   "datasets": [
+    "valyu/valyu-clinical-trials"
+   ],
+   "settings": {
+    "includedSources": [
+     "valyu/valyu-clinical-trials"
+    ],
+    "maxNumResults": 3,
+    "responseLength": 12000
+   },
+   "query": "RECOVERY trial dexamethasone hospitalised COVID-19 mortality",
+   "for": {
+    "namedStudy": "RECOVERY"
+   },
+   "status": "done",
+   "resultCount": 3,
+   "costUsd": 0.015,
+   "ms": 695,
+   "attempts": 1,
+   "warnings": [],
+   "valyuTxId": "tx_f6edb945-e967-4900-b8ca-49ff253195b6",
+   "results": [
+    {
+     "title": "Randomised Evaluation of COVID-19 Therapy",
+     "url": "https://clinicaltrials.gov/study/NCT04381936",
+     "dataset": "valyu/valyu-clinical-trials",
+     "publicationDate": "2020-05-11",
+     "keptAs": "S19"
+    },
+    {
+     "title": "Efficacy of Low or High Dose of Dexamethasone in Patients With Respiratory Failure by COVID-19",
+     "url": "https://clinicaltrials.gov/study/NCT04726098",
+     "dataset": "valyu/valyu-clinical-trials",
+     "publicationDate": "2021-01-27",
+     "keptAs": "S20"
+    },
+    {
+     "title": "MP3-pulses-COVID-19. Methylprednisolone Pulses Versus Dexamethasone According RECOVERY Protocol in Patients With Pneumonia Due to SARS-COV-2 Coronavirus Infection",
+     "url": "https://clinicaltrials.gov/study/NCT04780581",
+     "dataset": "valyu/valyu-clinical-trials",
+     "publicationDate": "2021-03-03",
+     "keptAs": "S21"
+    }
+   ]
+  },
+  {
+   "order": 7,
+   "id": "search-1-06",
+   "round": 1,
+   "family": "papers",
+   "datasets": [
+    "valyu/valyu-pubmed"
+   ],
+   "settings": {
+    "includedSources": [
+     "valyu/valyu-pubmed"
+    ],
+    "maxNumResults": 5,
+    "responseLength": 4000,
+    "includeAbstracts": true
+   },
+   "query": "RECOVERY trial dexamethasone hospitalised COVID-19 mortality",
+   "for": {
+    "namedStudy": "RECOVERY"
+   },
+   "status": "done",
+   "resultCount": 5,
+   "costUsd": 0.0015625,
+   "ms": 261,
+   "attempts": 1,
+   "warnings": [],
+   "valyuTxId": "tx_f10e8894-a8b8-481b-99f5-0ccf0e448a66",
+   "results": [
+    {
+     "title": "Higher dose corticosteroids in patients admitted to hospital with COVID-19 who are hypoxic but not requiring ventilatory support (RECOVERY): a randomised, controlled, open-label, platform trial.",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37060915",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2023-05-06",
+     "keptAs": "S3"
+    },
+    {
+     "title": "Dexamethasone in the management of covid -19.",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32620554",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2020-07-03",
+     "keptAs": "S15"
+    },
+    {
+     "title": "Higher dose corticosteroids in hospitalised COVID-19 patients requiring ventilatory support (RECOVERY): a randomised, controlled, open-label, platform trial",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC11872607",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2025-02-12",
+     "keptAs": "S1"
+    },
+    {
+     "title": "Effect of high versus low dose of dexamethasone on clinical worsening in patients hospitalised with moderate or severe COVID-19 pneumonia: an open-label, randomised clinical trial.",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34916266",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2022-08-01",
+     "keptAs": "S2"
+    },
+    {
+     "title": "Treatment effect modifiers in hospitalised patients with COVID-19 receiving remdesivir and dexamethasone.",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36905638",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2023-05-01",
+     "keptAs": "S22"
+    }
+   ]
+  },
+  {
+   "order": 8,
+   "id": "search-1-07",
+   "round": 1,
+   "family": "papers",
+   "datasets": [
+    "valyu/valyu-pubmed"
+   ],
+   "settings": {
+    "includedSources": [
+     "valyu/valyu-pubmed"
+    ],
+    "maxNumResults": 5,
+    "responseLength": 4000,
+    "includeAbstracts": true
+   },
+   "query": "Dexamethasone in Hospitalized Patients with Covid-19",
+   "for": {
+    "namedStudy": "RECOVERY"
+   },
+   "status": "done",
+   "resultCount": 1,
+   "costUsd": 0.0003125,
+   "ms": 174,
+   "attempts": 1,
+   "warnings": [],
+   "valyuTxId": "tx_46e9309b-7f52-447f-bc1b-2118bc4ecdb6",
+   "results": [
+    {
+     "title": "Dexamethasone in Hospitalized Patients with Covid-19.",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32678530",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2021-02-25",
+     "keptAs": "S23"
+    }
+   ]
+  },
+  {
+   "order": 9,
+   "id": "search-1-08",
+   "round": 1,
+   "family": "trials",
+   "datasets": [
+    "valyu/valyu-clinical-trials"
+   ],
+   "settings": {
+    "includedSources": [
+     "valyu/valyu-clinical-trials"
+    ],
+    "maxNumResults": 3,
+    "responseLength": 12000
+   },
+   "query": "CoDEX dexamethasone COVID-19 ARDS mortality trial",
+   "for": {
+    "namedStudy": "CoDEX"
+   },
+   "status": "done",
+   "resultCount": 3,
+   "costUsd": 0.015,
+   "ms": 1242,
+   "attempts": 1,
+   "warnings": [],
+   "valyuTxId": "tx_afa21558-2a2d-4cce-90f3-4433de6d2d92",
+   "results": [
+    {
+     "title": "COVID-19-associated ARDS Treated With DEXamethasone: an Open-label, Randomized, Controlled Trial: CoDEX (Alliance Covid-19 Brasil III)",
+     "url": "https://clinicaltrials.gov/study/NCT04327401",
+     "dataset": "valyu/valyu-clinical-trials",
+     "publicationDate": "2020-03-31",
+     "keptAs": "S24"
+    },
+    {
+     "title": "Dexamethasone and Oxygen Support Strategies in ICU Patients With Covid-19 pneumonia_COVIDICUS",
+     "url": "https://clinicaltrials.gov/study/NCT04344730",
+     "dataset": "valyu/valyu-clinical-trials",
+     "publicationDate": "2020-04-14",
+     "keptAs": "S25"
+    },
+    {
+     "title": "DEXamethasone EARLY Administration in Hospitalized Patients With Covid-19 Pneumonia and High Risk of Developing Acute Respiratory Distress Syndrome",
+     "url": "https://clinicaltrials.gov/study/NCT04836780",
+     "dataset": "valyu/valyu-clinical-trials",
+     "publicationDate": "2021-04-08",
+     "keptAs": "S26"
+    }
+   ]
+  },
+  {
+   "order": 10,
+   "id": "search-1-09",
+   "round": 1,
+   "family": "papers",
+   "datasets": [
+    "valyu/valyu-pubmed"
+   ],
+   "settings": {
+    "includedSources": [
+     "valyu/valyu-pubmed"
+    ],
+    "maxNumResults": 5,
+    "responseLength": 4000,
+    "includeAbstracts": true
+   },
+   "query": "CoDEX dexamethasone COVID-19 ARDS mortality trial",
+   "for": {
+    "namedStudy": "CoDEX"
+   },
+   "status": "done",
+   "resultCount": 5,
+   "costUsd": 0.0015625,
+   "ms": 3146,
+   "attempts": 1,
+   "warnings": [],
+   "valyuTxId": "tx_e6856104-ad22-403f-8e73-b8014ef72457",
+   "results": [
+    {
+     "title": "COVID-19-associated ARDS treated with DEXamethasone (CoDEX): study design and rationale for a randomized trial Síndrome do desconforto respiratório agudo associada à COVID-19 tratada com DEXametasona (CoDEX): delineamento e justificativa de um estudo randomizado",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC7595716",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2020-06-18",
+     "keptAs": "S27"
+    },
+    {
+     "title": "COVID-19-associated ARDS treated with DEXamethasone (CoDEX): study design and rationale for a randomized trial Síndrome do desconforto respiratório agudo associada à COVID-19 tratada com DEXametasona (CoDEX): delineamento e justificativa de um estudo randomizado",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC7595716",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2020-06-18",
+     "keptAs": "S27"
+    },
+    {
+     "title": "Effects of two different dexamethasone dosing regimens on ventilator-free days and long-term mortality in COVID-19 patients with moderate-to-severe ARDS: the REMED randomized clinical trial.",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39710693",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2024-12-23",
+     "keptAs": "S28"
+    },
+    {
+     "title": "Effect of EARLY administration of DEXamethasone in patients with COVID-19 pneumonia without acute hypoxemic respiratory failure and risk of development of acute respiratory distress syndrome (EARLY-DEX COVID-19): study protocol for a randomized controlled trial",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC9479245",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2022-09-15",
+     "keptAs": "S29"
+    },
+    {
+     "title": "Effect of early administration of dexamethasone in patients with COVID-19 pneumonia without acute hypoxemic respiratory failure and risk of development of acute respiratory distress syndrome: EARLY-DEX COVID-19 trial",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC11290468",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2024-07-17",
+     "keptAs": "S30"
+    }
+   ]
+  },
+  {
+   "order": 11,
+   "id": "search-1-10",
+   "round": 1,
+   "family": "papers",
+   "datasets": [
+    "valyu/valyu-pubmed"
+   ],
+   "settings": {
+    "includedSources": [
+     "valyu/valyu-pubmed"
+    ],
+    "maxNumResults": 5,
+    "responseLength": 4000,
+    "includeAbstracts": true
+   },
+   "query": "Effect of Dexamethasone on Days Alive and Ventilator-Free in Patients With Moderate or Severe Acute Respiratory Distress Syndrome and COVID-19: The CoDEX Randomized Clinical Trial",
+   "for": {
+    "namedStudy": "CoDEX"
+   },
+   "status": "done",
+   "resultCount": 1,
+   "costUsd": 0.0003125,
+   "ms": 166,
+   "attempts": 1,
+   "warnings": [],
+   "valyuTxId": "tx_bd9ed6c2-0350-47e4-9801-3cd971cbf465",
+   "results": [
+    {
+     "title": "Effect of Dexamethasone on Days Alive and Ventilator-Free in Patients With Moderate or Severe Acute Respiratory Distress Syndrome and COVID-19: The CoDEX Randomized Clinical Trial.",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32876695",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2020-10-06",
+     "keptAs": "S31"
+    }
+   ]
+  },
+  {
+   "order": 12,
+   "id": "search-1-11",
+   "round": 1,
+   "family": "trials",
+   "datasets": [
+    "valyu/valyu-clinical-trials"
+   ],
+   "settings": {
+    "includedSources": [
+     "valyu/valyu-clinical-trials"
+    ],
+    "maxNumResults": 3,
+    "responseLength": 12000
+   },
+   "query": "Sterne meta-analysis corticosteroids COVID-19 mortality dexamethasone",
+   "for": {
+    "namedStudy": "Sterne meta-analysis corticosteroids COVID-19"
+   },
+   "status": "done",
+   "resultCount": 3,
+   "costUsd": 0.015,
+   "ms": 1182,
+   "attempts": 1,
+   "warnings": [],
+   "valyuTxId": "tx_a8e4ebfb-b66d-4873-a941-b3867fa3b5cd",
+   "results": [
+    {
+     "title": "Effect of Dexamethasone on Inpatient Mortality Among Hospitalized COVID-19 Patients",
+     "url": "https://clinicaltrials.gov/study/NCT04926571",
+     "dataset": "valyu/valyu-clinical-trials",
+     "publicationDate": "2021-06-15",
+     "keptAs": "S14"
+    },
+    {
+     "title": "The Effect of the Short-term Use of Systemic Corticosteroids in COVID-19 Patients in Regard to Hospital Length of Stay, Morbidly and/or Mortality.",
+     "url": "https://clinicaltrials.gov/study/NCT04445506",
+     "dataset": "valyu/valyu-clinical-trials",
+     "publicationDate": "2020-06-24",
+     "keptAs": "S32"
+    },
+    {
+     "title": "Comparison Between Prednisolone and Dexamethasone on D28 Mortality in Patients on Oxygen Therapy, with CoViD-19: Multicenter, Randomized, Open-label Non-inferiority Study",
+     "url": "https://clinicaltrials.gov/study/NCT04765371",
+     "dataset": "valyu/valyu-clinical-trials",
+     "publicationDate": "2021-02-21",
+     "keptAs": "S12"
+    }
+   ]
+  },
+  {
+   "order": 13,
+   "id": "search-1-12",
+   "round": 1,
+   "family": "papers",
+   "datasets": [
+    "valyu/valyu-pubmed"
+   ],
+   "settings": {
+    "includedSources": [
+     "valyu/valyu-pubmed"
+    ],
+    "maxNumResults": 5,
+    "responseLength": 4000,
+    "includeAbstracts": true
+   },
+   "query": "Sterne meta-analysis corticosteroids COVID-19 mortality dexamethasone",
+   "for": {
+    "namedStudy": "Sterne meta-analysis corticosteroids COVID-19"
+   },
+   "status": "done",
+   "resultCount": 5,
+   "costUsd": 0.0015625,
+   "ms": 3141,
+   "attempts": 1,
+   "warnings": [],
+   "valyuTxId": "tx_6f872f6d-3c69-4d31-9ff4-f378518f2861",
+   "results": [
+    {
+     "title": "Association Between Administration of Systemic Corticosteroids and Mortality Among Critically Ill Patients With COVID-19: A Meta-analysis.",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32876694",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2020-10-06",
+     "keptAs": "S6"
+    },
+    {
+     "title": "Corticosteroid use in COVID-19 patients: a systematic review and meta-analysis on clinical outcomes",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC7735177",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2020-12-14",
+     "keptAs": null
+    },
+    {
+     "title": "Systemic corticosteroids for COVID-19.",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34942049",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2022-02-01",
+     "keptAs": "S8"
+    },
+    {
+     "title": "Effects of different corticosteroid therapy on severe COVID-19 patients: a meta-analysis of randomized controlled trials.",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34541972",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2022-01-01",
+     "keptAs": "S33"
+    },
+    {
+     "title": "Corticosteroids showed more efficacy in treating hospitalized patients with COVID-19 than standard care but the effect is minimal: A systematic review and meta-analysis",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/PMC9352924",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2022-07-22",
+     "keptAs": "S9"
+    }
+   ]
+  },
+  {
+   "order": 14,
+   "id": "search-1-13",
+   "round": 1,
+   "family": "papers",
+   "datasets": [
+    "valyu/valyu-pubmed"
+   ],
+   "settings": {
+    "includedSources": [
+     "valyu/valyu-pubmed"
+    ],
+    "maxNumResults": 5,
+    "responseLength": 4000,
+    "includeAbstracts": true
+   },
+   "query": "Association Between Administration of Systemic Corticosteroids and Mortality Among Critically Ill Patients With COVID-19: A Meta-analysis",
+   "for": {
+    "namedStudy": "Sterne meta-analysis corticosteroids COVID-19"
+   },
+   "status": "done",
+   "resultCount": 1,
+   "costUsd": 0.0003125,
+   "ms": 166,
+   "attempts": 1,
+   "warnings": [],
+   "valyuTxId": "tx_042f270c-8755-4700-8752-5fabd3c92827",
+   "results": [
+    {
+     "title": "Association Between Administration of Systemic Corticosteroids and Mortality Among Critically Ill Patients With COVID-19: A Meta-analysis.",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32876694",
+     "dataset": "valyu/valyu-pubmed",
+     "publicationDate": "2020-10-06",
+     "keptAs": "S6"
+    }
+   ]
+  }
+ ]
+}
