@@ -1,6 +1,6 @@
 # Known limitations, in full
 
-The README lists the three a user is most likely to meet and the live examples' faults; this file keeps every limitation.
+The README lists the three a user is most likely to meet and the examples' faults; this file keeps every limitation.
 
 ## Known limitations
 
@@ -11,8 +11,8 @@ The README lists the three a user is most likely to meet and the live examples' 
   ([why](../README.md#task-3-research-orchestration)).
 - **A named study is found only if the model recalls its paper's title.** A wrong title means "not found", which the
   gaps section shows (LK-99, one run each way). A study the model gives no title for (often an author-style name)
-  gets no title search, and a web copy of its paper is not recognised as its own report: the final LK-99 example
-  lists the Matter paper on a Cu2S transition as "own report not found" while its headline cites that paper's arXiv
+  gets no title search, and a web copy of its paper is not recognised as its own report: the LK-99 example from the set
+  before (`llpmcphnuchuenxo6kec`) lists the Matter paper on a Cu2S transition as "own report not found" while its headline cites that paper's arXiv
   copy and journal page, held as web pages.
 - **A result can be cited to a review rather than the study's own paper,** when the study's own text that reached
   the writer does not state it: 6 of 35 held-out table rows <!-- claim: heldout-w10 -->. Paywalled journals give
@@ -29,8 +29,8 @@ The README lists the three a user is most likely to meet and the live examples' 
 - A trial's paper is linked to its registry record only when the paper prints the registry number, so a trial can
   appear twice; a registry record of another study whose title names the trial is still accepted as its own; and a
   platform trial such as RECOVERY counts as found without saying which of its comparisons was found.
-- "Completed trials with no results posted" means only that the registry posts none, not that the trial is
-  unpublished. A search by a listed trial's acronym and registry number was tried once: for COVIDSTEROID2 it returned
+- "Registry records with no results posted" means only that the registry posts none, not that the trial is
+  unpublished; the report says so under that heading. A search by a listed trial's acronym and registry number was tried once: for COVIDSTEROID2 it returned
   the trial's protocol, not its results paper, so it cannot tell a published trial from an unpublished one.
 
 **Writing the report**
@@ -43,17 +43,18 @@ The README lists the three a user is most likely to meet and the live examples' 
   that task's evidence at the shipped prompt did not repeat it <!-- claim: writer-evidence-rule -->, but nothing in the prompt or code prevents it. A rule to
   prevent it was tested and failed its pre-set clauses, so it is not shipped.
 - A right number can be attached to the wrong group. The number check passes when the figure is in the cited
-  passage, and no code check reads which patients it is said of: the final dexamethasone headline gives RECOVERY's
+  passage, and no code check reads which patients it is said of: the dexamethasone headline in the set before
+  (`76krjh3eujdwznyoc63d`) gives RECOVERY's
   rate ratio for all patients as the figure for those on ventilation or oxygen. It is the kind of sentence the blind
   readers mark "partly supported". I read all 72 saved headline and answer sentences that pair a ratio with a
   patient group, and 1 gives the overall figure to a subgroup <!-- claim: writer-subgroup-check -->. A check by proximity would fire on 57 of the
   72, all but one on right sentences, and a prompt line would restate a rule the prompt already has, so neither is
   shipped; the reading was not blind.
-- A study's label in the key-studies table is written by the model, and no code check reads its words. The final
+- A study's label in the key-studies table is written by the model, and no code check reads its words. The same
   dexamethasone example labels the high-against-low-dose trial whose paper it cites "(Oklahoma)", the site of a
   different trial among the sources that the report does not cite. The same trial's registry record (HIGHLOWDEXA,
   whose lead sponsor is the paper's first author, with the same doses and the same day for its primary outcome) is listed under completed
-  trials with no results posted, because the paper does not print the registry number (see Finding the evidence).
+  trials with no results posted (the heading then), because the paper does not print the registry number (see Finding the evidence).
 - A summary claim can rest on news coverage of a report the search did not return; the source list shows it.
 - A title cut short by the provider stays cut. The report as the API returns it keeps the provider's title as given;
   the site shows arXiv TeX as sub- and superscripts but cannot restore the missing end. A named study's name is

@@ -76,8 +76,10 @@ Numbers are checked but never re-asked: a number not found in the passages the s
 with where else the same source has it, or the trial name it belongs to.
 
 Code, not the model, writes the as-of line ("Searched on …", the newest evidence found and cited), "Gaps in the
-evidence" (completed trials with no results posted, with the months since completion, listed apart when the task holds the
-trial's own paper and say whether it is cited; and named studies not found) and the numbered Sources list.
+evidence" (registry records with no results posted: trials marked complete on ClinicalTrials.gov with none posted there,
+with the months since, and a note that their results may still be in a paper the search did not return; where a held
+paper states the trial's registration number, the line says whether that paper is cited, never that results were
+published; and named studies not found) and the numbered Sources list.
 
 ## Model choice and limits per task
 
