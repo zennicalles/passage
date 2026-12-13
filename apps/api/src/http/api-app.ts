@@ -26,6 +26,8 @@ type Vars = { Variables: { keyName: string; clientId: string } };
 const MAX_BODY_BYTES = 16_384;
 const OPAQUE = /^[A-Za-z0-9._:-]{1,128}$/;
 
+const NOT_STARTED = 'The task could not be queued, so it was not started and nothing was spent. Send the request again. An Idempotency-Key header makes a resend safe: the same key returns the same task.';
+
 function fail(c: Context, status: 400 | 401 | 404 | 409 | 429 | 500 | 503, code: ErrorCode, message: string, retryAfterSeconds?: number) {
   if (retryAfterSeconds) c.header('Retry-After', String(retryAfterSeconds));
   const body: ErrorBody = { error: { code, message, ...(retryAfterSeconds ? { retryAfterSeconds } : {}) } };
@@ -83,19 +85,17 @@ export function createApiApp(deps: ApiDeps): Hono<Vars> {
       const where = issue.path.length ? `${issue.path.join('.')}: ` : '';
       return fail(c, 400, 'validation_failed', `${where}${issue.message}`);
     }
-    // The key is required: it is what makes sending the request again safe, after a lost response or a 503 below.
-    // Without one, every resend would be a new task, and the first would hold its share of the day's budget until
-    // it timed out unread.
+    // The key is optional, as the plain request the brief describes has none, and recommended: with it a resend after
+    // a lost response or a 503 returns the same task instead of making a second one.
     const idempotencyKey = c.req.header('Idempotency-Key');
-    if (idempotencyKey === undefined) return fail(c, 400, 'validation_failed', 'Send an Idempotency-Key header (a UUID works). Sending the request again with the same key returns the same task.');
-    if (!OPAQUE.test(idempotencyKey)) return fail(c, 400, 'validation_failed', 'Idempotency-Key must be 1-128 letters, digits or ._:- (a UUID works).');
+    if (idempotencyKey !== undefined && !OPAQUE.test(idempotencyKey)) return fail(c, 400, 'validation_failed', 'Idempotency-Key must be 1-128 letters, digits or ._:- (a UUID works).');
     if (parsed.data.options?.simulateFailure && !deps.allowSimulatedFailures) {
       return fail(c, 400, 'simulation_disabled', 'Simulated failures are turned off on this server.');
     }
 
     const outcome = await store.createTask({
       clientId: c.get('clientId'),
-      idempotencyKey,
+      ...(idempotencyKey ? { idempotencyKey } : {}),
       question: parsed.data.question,
       ...(parsed.data.options ? { options: parsed.data.options } : {}),
     });
@@ -115,7 +115,17 @@ export function createApiApp(deps: ApiDeps): Hono<Vars> {
             await queue.enqueue(outcome.task.id);
           } catch (error) {
             log('ERROR', 'enqueue failed', { taskId: outcome.task.id, error: errorName(error), httpStatus: error instanceof EnqueueFailed ? error.httpStatus : undefined });
-            return fail(c, 503, 'enqueue_failed', 'The task was saved but could not be queued. Send the same request again (same Idempotency-Key).', 5);
+            // With a key, the same request again finds this task and queues it.
+            if (idempotencyKey) return fail(c, 503, 'enqueue_failed', 'The task was saved but could not be queued. Send the same request again with the same Idempotency-Key, and that task is queued.', 5);
+            // Without one, a resend would be a new task: this one is failed now, so nothing holds the day's budget.
+            // If a worker already has it, the enqueue got through after all, and the task is answered as created.
+            if (await store.failUnqueued(outcome.task.id)) {
+              c.header('Retry-After', '5');
+              const body: ErrorBody = {
+                error: { code: 'enqueue_failed', message: NOT_STARTED, retryAfterSeconds: 5, taskId: outcome.task.id },
+              };
+              return c.json(body, 503);
+            }
           }
         }
         c.header('Location', `/tasks/${outcome.task.id}`);
