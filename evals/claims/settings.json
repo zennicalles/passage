@@ -398,16 +398,10 @@
    "why": "the stale-task sweep's schedule, every 5 minutes (infra/deploy.sh), a setting"
   },
   {
-   "file": "README.md",
-   "figure": "$0.10",
-   "phrase": "$0.10 per job",
-   "why": "Cloud Scheduler's list price per job, from Google's pricing page read 13 Dec 2026"
-  },
-  {
-   "file": "README.md",
-   "figure": "31",
-   "phrase": "per 31 days",
-   "why": "the period Cloud Scheduler's list price is stated for, from Google's pricing page read 13 Dec 2026"
+   "file": "docs/system.md",
+   "figure": "288",
+   "phrase": "288 a day",
+   "why": "the stale-task sweep's schedule, every 5 minutes (infra/deploy.sh), a setting"
   }
  ]
 }
