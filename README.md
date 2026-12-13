@@ -365,5 +365,7 @@ was not blind. A check by proximity would fire on 57 of the 72, all but one on r
 
 Also: the writer is not told to rank randomised above observational evidence, and no code check reads which
 patients a figure is said of or the words of a study's label; the live examples show both ([example
-output](#example-output)). Papers, trials and web are searched on every
-question, a physics one included. The held-out set informed three later fixes, so later figures on it are labelled a check.
+output](#example-output)). Papers, the trial registry and the web are searched
+on every question, a physics one included. A step that read each question as clinical or not, and searched
+preprints in place of the registry for the rest, was tried and failed the rule I set before its run: it gained on
+LK-99 and lost key papers on two other questions, so it is not shipped ([figures](docs/experiments.md#retrieval)). The held-out set informed three later fixes, so later figures on it are labelled a check.

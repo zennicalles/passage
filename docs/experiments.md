@@ -62,7 +62,13 @@ searched on every question; the rest only when the plan asks.
 | The same, by title or arXiv ID only where the plan searches preprints, keeping only the study itself (E20b) | 6 searches, 3 sources kept, none lost, no expected record changed; no gain on tuning, so it rests on a direct probe and one live example <!-- claim: retrieval-preprints --> | yes |
 | The title comparison reads through LaTeX, tags and dashes; a correction notice is never the paper (E21) | 0 of 2,095 title decisions change on the 20 saved tuning runs <!-- claim: retrieval-e21 --> | yes |
 | A study's own report told apart from a source that only names it (E22) | 7 of 64 named-study labels change (5 found to not found, each with related sources held; 2 not found to found); of 114 own matches, 35 become related, 3 are gained, none is lost outright <!-- claim: retrieval-e22 --> | yes |
+| Reading each question as clinical or not, and searching preprints in place of the trial registry when it is not (E23) | on the six questions outside medicine, key records held over two repeats: 12 with it against 15 without, at slightly higher cost; it gained on LK-99 and lost on two others. On the held-out questions it read all 12 clinical ones as clinical, and the one outside medicine as clinical too, under its in-doubt rule <!-- claim: retrieval-e23 --> | no: failed its rule |
 | Keeping papers named in the planner's own query as the study's own | not built: designed on one example (LK-99), it could produce a wrong "found" | no |
+
+**Why the clinical-or-not step lost.** Forcing preprints into the plan's searches cost web searches that had found
+two key papers, and selection dropped two more that the preprint searches did return. The next version would add preprints
+to the plan rather than take a web search's place, and find out why selection dropped two key papers the preprint
+searches had returned.
 
 **The preprint search and the LK-99 example.** Named searches used to go only to the trial registry and PubMed, so
 on the LK-99 question every named study was "not found", while a direct probe showed Valyu returns the original
