@@ -1,7 +1,7 @@
 import { Report, Source, type NamedStudy, type WrittenSentence } from '@research-service/shared';
 import { describe, expect, it } from 'vitest';
 import { checkSentences, numbersIn } from './check.ts';
-import { asOfLine, buildReport, cleanTitle, markdownUrl, PLAN_NAMES_NOTE, renderMarkdown, shownName, sourcesTitle, trialRecordName } from './render.ts';
+import { asOfLine, buildReport, cleanTitle, markdownUrl, PLAN_NAMES_NOTE, REGISTRY_NO_RESULTS_NOTE, renderMarkdown, shownName, sourcesTitle, trialRecordName } from './render.ts';
 import { selectSources } from './select.ts';
 import { searchesFor } from './test-support/fixtures.ts';
 
@@ -178,12 +178,24 @@ describe('renderMarkdown', () => {
     const out = renderMarkdown({ headings: [''], sources: [...sources, noResults, unnamed, big, recruiting, observational, withResults], sentences: [sentence('One.', ['P1'])], searchedAt });
     const section = out.slice(out.indexOf('## Gaps in the evidence'), out.indexOf('## Sources'));
     expect(section).toBe(
-      '## Gaps in the evidence\n\n### Completed trials with no results posted\n\n' +
-        '- BIGTRIAL (NCT04000000): phase 3, 45,456 enrolled, completed March 2024, no results posted 33 months later [P23](https://clinicaltrials.gov/study/NCT04000000).\n' +
-        '- DAPA-VO2 (NCT04197635): phase 4, 74 enrolled, completed August 2021, no results posted 63 months later [P20](https://clinicaltrials.gov/study/NCT04197635).\n\n' +
-        '3 other registered studies found have no results posted either: not yet completed, observational, or of unstated type.\n\n',
+      `## Gaps in the evidence\n\n### Registry records with no results posted\n\n${REGISTRY_NO_RESULTS_NOTE}\n\n` +
+        '- BIGTRIAL (NCT04000000): phase 3, 45,456 enrolled, completed March 2024, no results posted on the registry 33 months later [P23](https://clinicaltrials.gov/study/NCT04000000).\n' +
+        '- DAPA-VO2 (NCT04197635): phase 4, 74 enrolled, completed August 2021, no results posted on the registry 63 months later [P20](https://clinicaltrials.gov/study/NCT04197635).\n\n' +
+        '3 other registry records found have no results posted either: not yet completed, observational, or of unstated type.\n\n',
     );
     expect(out.indexOf('## Gaps in the evidence')).toBeGreaterThan(out.indexOf('One'));
+  });
+
+  it('says when another held source names a trial with no posted results: its NCT id anywhere, its acronym in a title, or as the registry writes it in a passage', () => {
+    const byNct = source('S50', 'https://pubmed.ncbi.nlm.nih.gov/50', 'Dose comparison review', [['P50', 'Background.'], ['P51', 'One trial (NCT04000000) is ongoing.']], { tier: 'journal_paper' });
+    const byTitle = source('S52', 'https://example.org/52', 'Design of the DAPA-VO2 trial', [['P52', 'Methods.']], { tier: 'web' });
+    const ordinary = source('S53', 'https://pubmed.ncbi.nlm.nih.gov/53', 'Recovery after illness', [['P53', 'Patients wrote bigtrial notes and Dapa-vo2 tallies.']], { tier: 'journal_paper' });
+    const named = renderMarkdown({ headings: [''], sources: [...sources, noResults, big, byNct, byTitle], sentences: [sentence('One.', ['P1'])], searchedAt });
+    expect(named).toContain('no results posted on the registry 33 months later [P23](https://clinicaltrials.gov/study/NCT04000000); a held source names it: [P51](https://pubmed.ncbi.nlm.nih.gov/50).');
+    expect(named).toContain('no results posted on the registry 63 months later [P20](https://clinicaltrials.gov/study/NCT04197635); a held source names it: [P52](https://example.org/52).');
+    const plain = renderMarkdown({ headings: [''], sources: [...sources, noResults, big, ordinary], sentences: [sentence('One.', ['P1'])], searchedAt });
+    expect(plain).not.toContain('a held source names it');
+    expect(plain).not.toContain('a paper stating');
   });
 
   it('says by code when a completed trial with no posted results has its own paper held: cited, or held and not cited', () => {
@@ -192,9 +204,9 @@ describe('renderMarkdown', () => {
     const out = renderMarkdown({ headings: [''], sources: [...sources, noResults, big, unnamed, paper, bigPaper], sentences: [sentence('One.', ['P1']), sentence('Days alive rose.', ['P40'])], searchedAt });
     const section = out.slice(out.indexOf('## Gaps in the evidence'), out.indexOf('## Sources'));
     expect(section).toContain('### Completed trials with a paper but no results posted to the registry\n\n' +
-      '- BIGTRIAL (NCT04000000): phase 3, 45,456 enrolled, completed March 2024, a linked paper is held but not cited; no results posted to the registry [P23](https://clinicaltrials.gov/study/NCT04000000).\n' +
-      '- DAPA-VO2 (NCT04197635): phase 4, 74 enrolled, completed August 2021, results published (cited as P40), not posted to the registry [P20](https://clinicaltrials.gov/study/NCT04197635).');
-    expect(section).not.toContain('### Completed trials with no results posted\n');
+      '- BIGTRIAL (NCT04000000): phase 3, 45,456 enrolled, completed March 2024, a paper stating its registration number is held but not cited; no results posted to the registry [P23](https://clinicaltrials.gov/study/NCT04000000).\n' +
+      '- DAPA-VO2 (NCT04197635): phase 4, 74 enrolled, completed August 2021, a paper stating its registration number is cited (P40); no results posted to the registry [P20](https://clinicaltrials.gov/study/NCT04197635).');
+    expect(section).not.toContain('### Registry records with no results posted\n');
     expect(section).not.toContain('months later');
   });
 
@@ -210,7 +222,7 @@ describe('renderMarkdown', () => {
       namedStudies: [study('EMPEROR-Preserved', 'not_found', ['search-1-02', 'search-1-03'], 'Empagliflozin in Heart Failure with a Preserved Ejection Fraction'), study('DELIVER', 'found_not_cited', ['search-1-04']), study('PRESERVED-HF', 'not_searched', [])],
     });
     const section = out.slice(out.indexOf('## Gaps in the evidence'), out.indexOf('## Sources'));
-    expect(section).toContain('### Completed trials with no results posted\n\n- DAPA-VO2');
+    expect(section).toContain(`### Registry records with no results posted\n\n${REGISTRY_NO_RESULTS_NOTE}\n\n- DAPA-VO2`);
     expect(section).toContain(`### Named studies whose own report was not found\n\n${PLAN_NAMES_NOTE}\n\n- EMPEROR-Preserved ("Empagliflozin in Heart Failure with a Preserved Ejection Fraction"): expected by the plan; its own report is not among the sources held (2 searches by name).`);
     expect(section.indexOf('### Completed')).toBeLessThan(section.indexOf('### Named'));
     expect(section).not.toMatch(/DELIVER|PRESERVED-HF/);
