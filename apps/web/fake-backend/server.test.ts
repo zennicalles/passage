@@ -30,11 +30,17 @@ beforeEach(async () => { clock = 1_000_000; await start(); });
 afterEach(() => new Promise<void>((resolve) => server.close(() => resolve())));
 
 describe('fake backend', () => {
-  it('refuses a new task without an Idempotency-Key, as the real API does, and stores nothing', async () => {
-    const res = await fetch(`${base}/tasks`, { method: 'POST', headers: { ...auth, 'x-client-id': 'c0' }, body: JSON.stringify({ question: 'Does drug X reduce outcome Y?' }) });
+  it('takes a new task without an Idempotency-Key, as the real API does: each such POST is a new task', async () => {
+    const plain = () => fetch(`${base}/tasks`, { method: 'POST', headers: { ...auth, 'x-client-id': 'c0' }, body: JSON.stringify({ question: 'Does drug X reduce outcome Y?' }) });
+    const a = await plain();
+    const b = await plain();
+    expect([a.status, b.status]).toEqual([202, 202]);
+    expect((await a.json()).task.id).not.toBe((await b.json()).task.id);
+  });
+  it('refuses a malformed Idempotency-Key with the real API\'s words', async () => {
+    const res = await post({ question: 'Does drug X reduce outcome Y?' }, { 'idempotency-key': 'has spaces in it' });
     expect(res.status).toBe(400);
-    expect(await res.json()).toEqual({ error: { code: 'validation_failed', message: 'Send an Idempotency-Key header (a UUID works). Sending the request again with the same key returns the same task.' } });
-    expect((await (await get('/tasks', { 'x-client-id': 'c0' })).json()).tasks).toEqual([]);
+    expect(await res.json()).toEqual({ error: { code: 'validation_failed', message: 'Idempotency-Key must be 1-128 letters, digits or ._:- (a UUID works).' } });
   });
 
   it('answers health without a key', async () => {
