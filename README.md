@@ -157,7 +157,8 @@ as `ANTHROPIC_API_KEY`, never logged ([in full](docs/research.md#model-choice-an
 One queue message runs one whole task in one worker request, and everything the worker learns is written to
 Firestore before the next step. The worker claims a task under a lease and a generation; each paid step is recorded
 in a ledger keyed by its position, so a finished step never runs twice; the final commit is one transaction; a task
-stuck past its 30-minute wall clock is failed and its budget returned when anything touches it
+stuck past its 30-minute wall clock is failed and its budget returned when anything touches it,
+or within minutes by a scheduled sweep
 ([in full](docs/system.md#reliability)).
 
 | The brief asks | How | Shown by |
@@ -190,6 +191,7 @@ counts priced at list by my code.
 | Cloud Run worker | about $0.0018 a task, mean <!-- claim: deployed-run-per-task --> |
 | Cloud Run api | pennies at today's use. No warm instance is kept, so the first request after an idle spell waits for a cold start (about 3.7 s); one warm instance would cost $0.32 a day at list price |
 | Cloud Tasks, Firestore, Secret Manager | inside the free tiers |
+| Cloud Scheduler sweep | every 5 minutes (288 a day), each call waking the worker for a short request. Cloud Scheduler's list price is $0.10 per job per 31 days, with 3 jobs free per billing account (Google's pricing page, read 13 Dec 2026). The worker's cost over a full day of sweeps is not measured yet, so its cost with no tasks is small but no longer exactly zero |
 | Artifact Registry, Cloud Build | pennies |
 | Vercel Hobby | free (1M function calls a month) |
 | Valyu Search | about $0.05 a task; trials and patents cost most per result (0.8 and 1.28 credits against 0.05 for PubMed) |

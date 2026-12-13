@@ -19,9 +19,9 @@ before the next step starts.
   task was saved but never queued (`enqueue_failed`) and the request was never sent again. Every task has a 30-minute
   wall clock. Past it, a stuck task is failed as `timeout` and its share of the day's budget goes back as soon as
   anything touches it: a read of the task, any list that shows it, a worker's claim, or a new task that needs the room
-  (a create repairs stale tasks before it refuses). Each repair logs a warning to alert on. A task nobody reads stays
-  unfinished in storage; that costs nothing and blocks nothing. Production would add a scheduled sweep (Cloud
-  Scheduler calling the same repair every few minutes) to close that too.
+  (a create repairs stale tasks before it refuses). Each repair logs a warning to alert on. A scheduled sweep (Cloud
+  Scheduler calling the worker's `/sweep` every five minutes, set up by `infra/deploy.sh`) does the same for tasks
+  nobody reads, so a stuck task is failed and its budget returned within minutes of its 30-minute wall clock.
 
 | The brief asks | How | Shown by |
 |---|---|---|
@@ -76,6 +76,7 @@ compute seconds × Cloud Run's per-second rate (an estimate). Every paid step ke
 | Cloud Run worker | about $0.0018 a task, mean <!-- claim: deployed-run-per-task --> |
 | Cloud Run api | pennies at today's use. No warm instance is kept, so the first request after an idle spell waits for a cold start (about 3.7 s); one warm instance would cost $0.32 a day at list price |
 | Cloud Tasks, Firestore, Secret Manager | inside the free tiers |
+| Cloud Scheduler sweep | every 5 minutes (288 a day), each call waking the worker for a short request. Cloud Scheduler's list price is $0.10 per job per 31 days, with 3 jobs free per billing account (Google's pricing page, read 13 Dec 2026). The worker's cost over a full day of sweeps is not measured yet, so its cost with no tasks is small but no longer exactly zero |
 | Artifact Registry, Cloud Build | pennies |
 | Vercel Hobby | free (1M function calls a month) |
 | Valyu Search | about $0.05 a task; trials and patents cost most per result (0.8 and 1.28 credits against 0.05 for PubMed) |
