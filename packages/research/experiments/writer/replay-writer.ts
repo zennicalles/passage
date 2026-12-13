@@ -6,7 +6,7 @@
 //     [--dry] [--effort low|medium|high] [--max-tokens 24000] [--number-reask] [--old-trim] [--allow-dirty] [--named-from <dir>] [--design-rule] [--sources-from <runs dir>]
 //     [--model claude-sonnet-5-5]
 //
-// Key: ANTHROPIC_API_KEY from the environment, or else from the .env beside app/. Never printed, written or logged.
+// Key: ANTHROPIC_API_KEY from the environment (node --env-file=<your .env>). Never printed, written or logged.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createAnthropicClient } from '@research-service/providers';
@@ -15,6 +15,7 @@ import type { ModelClient, ModelRequest, ModelResponse, NamedStudy, PipelineCont
 import { commitGuard } from '../../../../scripts/commit-guard.mjs';
 import { PROMPT_HASHES } from '../../src/prompts.ts';
 import { WRITER_CALL, writeReport } from '../../src/write.ts';
+import { DESIGN_RULE_HASH, DESIGN_RULE_SYSTEM, numberProblems, oldTrim } from './arms.ts';
 
 const argv = process.argv.slice(2);
 const OPTIONS = ['--effort', '--max-tokens', '--sources-from', '--model', '--named-from'];
@@ -37,11 +38,11 @@ const dry = argv.includes('--dry');
 if (effort) WRITER_CALL.thinkingLevel = effort;
 if (maxTokens) WRITER_CALL.maxOutputTokens = Number(maxTokens);
 // --number-reask reproduces W4b (numbers not found also ask for the re-ask; not kept).
-if (argv.includes('--number-reask')) WRITER_CALL.numbersInReask = true;
+if (argv.includes('--number-reask')) WRITER_CALL.extraProblems = numberProblems;
 // --old-trim reproduces the input trim before W8 (found named studies get no priority).
-if (argv.includes('--old-trim')) WRITER_CALL.oldTrim = true;
+if (argv.includes('--old-trim')) WRITER_CALL.namedForTrim = oldTrim;
 // --design-rule runs the writer with the rule on weighing designs added (experiment arm).
-if (argv.includes('--design-rule')) WRITER_CALL.designRule = true;
+if (argv.includes('--design-rule')) WRITER_CALL.system = DESIGN_RULE_SYSTEM;
 const [runsDir, outDir, label, ...ids] = args;
 if (!runsDir || !outDir || !label || !ids.length) throw new Error('usage: replay-writer.ts <runs dir> <out dir> <label> Q2-A-r1 ...');
 
@@ -51,11 +52,9 @@ const { label: commit } = commitGuard({ ignore: ['packages/research/experiments/
 const WRITER_RESERVE_USD = 0.1;
 
 function envKey(name: string): string {
-  if (process.env[name]) return process.env[name];
-  const env = readFileSync(new URL('../../../../../.env', import.meta.url), 'utf8');
-  const line = env.split(/\r?\n/).find((l) => l.startsWith(`${name}=`));
-  if (!line) throw new Error(`${name} is not set`);
-  return line.slice(name.length + 1).trim();
+  const value = process.env[name];
+  if (!value) throw new Error(`${name} is not set: run with node --env-file=<your .env>`);
+  return value;
 }
 
 interface Call {
@@ -102,7 +101,7 @@ const FAMILY_OF: Record<string, SearchRecord['family']> = { 'valyu/valyu-pubmed'
 
 const model = dry ? undefined : createAnthropicClient({ apiKey: envKey('ANTHROPIC_API_KEY'), ...(modelId ? { model: modelId } : {}) });
 mkdirSync(outDir, { recursive: true });
-process.stdout.write(`${label}: writer ${PROMPT_HASHES.writer}${modelId ? `, model ${modelId}` : ''}${effort ? `, effort ${effort}` : ''}${maxTokens ? `, max ${maxTokens} tokens` : ''}${WRITER_CALL.numbersInReask ? ', numbers in the re-ask' : ''}${WRITER_CALL.oldTrim ? ', old trim' : ''}${WRITER_CALL.designRule ? `, design rule ${PROMPT_HASHES.writerDesignRule}` : ''}${namedFrom ? `, named studies from ${namedFrom}` : ''}, ${ids.length} reports, worst case about $${(ids.length * 2 * 0.06).toFixed(2)}\n`);
+process.stdout.write(`${label}: writer ${PROMPT_HASHES.writer}${modelId ? `, model ${modelId}` : ''}${effort ? `, effort ${effort}` : ''}${maxTokens ? `, max ${maxTokens} tokens` : ''}${WRITER_CALL.extraProblems ? ', numbers in the re-ask' : ''}${WRITER_CALL.namedForTrim ? ', old trim' : ''}${WRITER_CALL.system ? `, design rule ${DESIGN_RULE_HASH}` : ''}${namedFrom ? `, named studies from ${namedFrom}` : ''}, ${ids.length} reports, worst case about $${(ids.length * 2 * 0.06).toFixed(2)}\n`);
 // Every input is checked before any model call goes out: a missing file must not kill calls already in flight.
 const missing = ids.filter((id) => {
   try {

@@ -31,6 +31,8 @@ export interface ReservationRequest {
   optional: boolean;
   fromWriterReserve: boolean;
   paid: boolean;
+  /** false: a paid step outside the paid-call limit (the question-kind call). Its money counts all the same. */
+  countsTowardStepLimit?: boolean;
 }
 
 export const WRAP_UP_SHARE = 0.8;
@@ -61,7 +63,8 @@ export function committedUsd(s: BudgetState): number {
 /** May this step start? If so, the state after reserving its worst case. */
 export function reserve(s: BudgetState, r: ReservationRequest): { ok: true; state: BudgetState } | { ok: false; reason: SkipReason } {
   if (r.optional && wrapUpReached(s)) return { ok: false, reason: 'wrap_up' };
-  if (r.paid) {
+  const counted = r.paid && r.countsTowardStepLimit !== false;
+  if (counted) {
     const keptForWriter = r.fromWriterReserve ? 0 : s.writerStepsLeft;
     if (s.paidSteps + 1 + keptForWriter > s.maxSteps) return { ok: false, reason: 'step_limit' };
   }
@@ -75,7 +78,7 @@ export function reserve(s: BudgetState, r: ReservationRequest): { ok: true; stat
       ...s,
       reservedUsd: s.reservedUsd + r.reserveUsd,
       writerReserveLeftUsd: s.writerReserveLeftUsd - fromReserve,
-      paidSteps: s.paidSteps + (r.paid ? 1 : 0),
+      paidSteps: s.paidSteps + (counted ? 1 : 0),
       writerStepsLeft: r.fromWriterReserve && r.paid ? Math.max(0, s.writerStepsLeft - 1) : s.writerStepsLeft,
     },
   };

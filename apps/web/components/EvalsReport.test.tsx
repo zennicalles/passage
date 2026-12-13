@@ -28,6 +28,18 @@ describe('EvalsReport', () => {
     expect(out).toContain('As “partly”: of the faults caught');
   });
 
+  it('results stay open; supporting detail is folded on the page, each with what it shows and where the full account is', () => {
+    const html = renderToStaticMarkup(<EvalsReport site={EvalsSite.parse(placeholder)} />);
+    const folded = [...html.matchAll(/<details data-folded[\s\S]*?<\/details>/g)].map((m) => m[0]);
+    expect(folded.length).toBeGreaterThanOrEqual(3);
+    for (const f of folded) expect(f).toContain('Full account: docs/evaluation.md');
+    const outside = folded.reduce((h, f) => h.replace(f, ''), html);
+    expect(outside).toContain('Planted faults the checker caught'); // the checker's floor stays open
+    expect(outside).toContain('Share of expected studies found'); // so does the retrieval table
+    expect(outside).toContain('Does it survive faults?');
+    expect(folded.join('')).toContain('How the checker model was chosen');
+  });
+
   it('a layout preview says its numbers are invented', () => {
     expect(text(EvalsSite.parse({ ...placeholder, placeholder: true }))).toContain('The numbers on this page are invented');
   });

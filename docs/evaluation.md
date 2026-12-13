@@ -23,7 +23,7 @@ Expected studies found of 18, on the 13 held-out questions, with the mean retrie
 | Agent loop with one search tool | 17 | $0.055 | 48 s |
 
 Limits, as counted by the evaluation scripts: 18 studies only, so the intervals of named-study search and the
-extra-searches control overlap; one repeat for every arm but named-study search; the pipeline's arms are counted on the sources
+extra-searches control overlap; one run of every setting but named-study search; the pipeline's settings are counted on the sources
 the pipeline kept, the plain search on its raw results; my questions and my scorer. Three identical repeats on 13
 questions are weak evidence of stability and do not cancel the run-to-run variance in the
 [README's limitations](../README.md#known-limitations). The agent loop tied on this set. On a tuning run (an
@@ -166,8 +166,8 @@ The development history was condensed before submission. The run records keep th
 each such state is kept in the repository under the tag `record/` plus the id's first seven characters: a record naming
 `e13539a32219` is checked with `git checkout record/e13539a`, which gives the files that run used.
 `evals/history/commit-map.json` lists every one with its tree and the submitted commit, and a test checks it against git.
-Five early states from the first night are left out, because their working notes named people; the map lists them as not
-in this repository. Three of them are the code behind tuning experiments E3, E12 and E10, and those claims say so. One is
+Five early states are not included in this repository; the map marks them, and the claims that rest on them say so.
+Three of them are the code behind early tuning runs. One is
 the commit of the key records for the tuning questions: the records in `evals/questions/tuning-records.json` are
 unchanged since then (only the file's description line was reworded), so the evidence that they were named before the
 runs they score is the commit time in the map and the start times in the run folders' names.

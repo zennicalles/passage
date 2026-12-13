@@ -72,7 +72,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   }
   const done = rows.filter((r) => r.outcome === 'complete' || r.outcome === 'complete_partial');
   const summary = {
-    ...(tasksFile ? { taskList: tasksFile.replace(/\\/g, '/').replace(/^.*?agents\//, 'agents/') } : {}),
+    ...(tasksFile ? { fromTaskList: true } : {}),
     tasks: rows.length,
     outcomes: rows.reduce<Record<string, number>>((m, r) => ({ ...m, [String(r.outcome)]: (m[String(r.outcome)] ?? 0) + 1 }), {}),
     found: done.reduce((n, r) => n + r.found.length, 0), expected: done.reduce((n, r) => n + r.total, 0),

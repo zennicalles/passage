@@ -32,6 +32,14 @@ export type SearchRecord = z.infer<typeof SearchRecord>;
 export const PlanItem = z.object({ id: z.string(), question: z.string(), family: SourceFamily });
 export type PlanItem = z.infer<typeof PlanItem>;
 
+/**
+ * Whether the question was read as clinical (today's sources: papers, trials, web) or not (preprints in place of
+ * trials). by 'fallback': the classifier failed, refused or was not run (a task resumed from before it existed), so
+ * the clinical path was taken.
+ */
+export const QuestionKind = z.object({ kind: z.enum(['clinical', 'non_clinical']), by: z.enum(['model', 'fallback']) });
+export type QuestionKind = z.infer<typeof QuestionKind>;
+
 export const Progress = z.object({
   stage: Stage,
   /** One plain line, e.g. "Searching clinical trials (3 of 6)". */
@@ -41,6 +49,8 @@ export const Progress = z.object({
   totalSteps: z.number().int().nonnegative().optional(),
   plan: z.array(PlanItem).optional(),
   searches: z.array(SearchRecord),
+  /** Set once the question's kind is known, before the plan is used. */
+  questionKind: QuestionKind.optional(),
 });
 export type Progress = z.infer<typeof Progress>;
 

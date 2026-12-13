@@ -145,7 +145,7 @@ judge on both arms' sentences, supported share is not lower than W4's. The re-as
 report failed; re-ask rate 45% → 90%; mean writer time 46 s → 62 s (rule: at most 60), slowest 96 s → 102 s; cost
 per report $0.0115 → $0.0154; trial flags 46 → 52. The re-ask rewrites the whole report, and the rewrite makes new
 slips about as often as it mends the quoted ones. The judge run was not needed: the code rule already failed. The
-switch stays in the code, off (`WRITER_CALL.numbersInReask`; `replay-writer.ts --number-reask`). Cost $0.31.
+switch lives with the experiments (`arms.ts` `numberProblems`; `replay-writer.ts --number-reask`). Cost $0.31.
 
 ## W5a. The trial's own paper in full text (the retrieval side's E17 passages), measured on the writer side
 
@@ -921,3 +921,26 @@ backups and the published examples, old and new (239 files, 234 readable reports
 **Caveats.** The narrow form was fitted on these same rows after the broad form's fires were seen, so its 2 of 2 is
 in-sample. That both are real mislabels is my reading against each source's title and authors, not a blind one. It
 cannot catch a wrong name that appears in no held source. It is kept as one next-steps line, not built.
+
+## Not shipped: a fix for a figure given to the wrong group (counted 13 Dec, free; no model call)
+
+**Why.** The regenerated dexamethasone example's headline gives RECOVERY's overall rate ratio (0.83) as the figure for
+patients receiving ventilation or oxygen; the passage gives 0.64 and 0.82 for those groups. An outside review suggested
+a prompt line ("a subgroup's figure must be that subgroup's") or a code check that the ratio sits near the group's
+words in the cited passage.
+
+**The count.** Over the same saved reports as the label check (234 reports; tuning runs and examples, no held-out
+run), 72 headline and answer sentences hold a ratio and a group phrase. On my reading, 1 gives the figure to the wrong
+group: the example's headline. On dexamethasone at the shipped prompt that is 1 of 5 runs (the example, and none of
+the four W11 replays of the earlier task's evidence).
+
+**Why neither fix is shipped.**
+- The code check is not sound: with the group's words required within 120 characters of the ratio in the cited
+  passage, it fires on 57 of the 72 (64 at 60 characters), almost all correct sentences: an overall ratio followed by
+  "but not among ...", a trial's population described in the sentence, or several groups in one sentence.
+- The prompt line restates a rule the prompt already has ("Each sentence states what its cited passages state"); a
+  restated line fitted to one sentence is what W11 tested, and its test could show benefit only on the case it came
+  from.
+
+**Caveat.** The 1 in 72 is my own reading of my own writer's output, not a blind one; only blind readers could count
+this class properly. The disclosure of the example's headline sits beside its link in the README.

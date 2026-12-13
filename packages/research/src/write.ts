@@ -15,7 +15,7 @@ import { z } from 'zod';
 import { acronymPattern, citedIds, readerLanguage, sourceYears, trialAcronym, unbackedKinds, type CheckResult } from './check.ts';
 import { buildReport, checkReport, cleanTitle, COLUMN_LABELS, headerPassage, noEvidenceReport, phaseWords, venue, type TableCell, type TableRow } from './render.ts';
 import { PIPELINE_LIMITS, byPriority, generate, key, must, parseJson } from './steps.ts';
-import { TABLE_COLUMNS, WRITER_SYSTEM, WRITER_SYSTEM_DESIGN_RULE, writerPrompt, writerSchema, type TableColumn, type WriterSource } from './write-prompts.ts';
+import { TABLE_COLUMNS, WRITER_SYSTEM, writerPrompt, writerSchema, type TableColumn, type WriterSource } from './write-prompts.ts';
 
 /**
  * The model's default effort. Effort low was tried first (no truncation at 16,000 tokens) but cost support: with the
@@ -27,7 +27,19 @@ import { TABLE_COLUMNS, WRITER_SYSTEM, WRITER_SYSTEM_DESIGN_RULE, writerPrompt, 
 export const WRITER_EFFORT: ModelRequest['thinkingLevel'] = undefined;
 export const WRITER_MAX_OUTPUT_TOKENS = PIPELINE_LIMITS.writerMaxOutputTokens;
 
-export const WRITER_CALL: { maxOutputTokens?: number; thinkingLevel?: ModelRequest['thinkingLevel']; numbersInReask?: boolean; oldTrim?: boolean; designRule?: boolean } = {};
+/**
+ * What an experiment may change in the writer call. Only the replay script sets it (experiments/writer/replay-writer.ts,
+ * with the arms in experiments/writer/arms.ts); the product sets none of it. system replaces the system prompt;
+ * namedForTrim replaces the named studies the input trim puts first; extraProblems adds re-ask problems for a checked
+ * answer, after the product's own, and an answer with any is asked again.
+ */
+export const WRITER_CALL: {
+  maxOutputTokens?: number;
+  thinkingLevel?: ModelRequest['thinkingLevel'];
+  system?: string;
+  namedForTrim?: (named: NamedStudy[]) => NamedStudy[];
+  extraProblems?: (laid: LaidOut, check: CheckResult) => string[];
+} = {};
 
 const clip = (s: string, n: number) => s.replace(/\s+/g, ' ').trim().slice(0, n).trim();
 
@@ -284,7 +296,8 @@ export function without(laid: LaidOut, drop: Set<number>): LaidOut {
 }
 
 /** A sentence as the re-ask quotes it. */
-const quote = (text: string) => `"${text.length > 140 ? `${text.slice(0, 137)}...` : text}"`;
+/** A sentence as the re-ask quotes it, cut at 140 characters. */
+export const quote = (text: string) => `"${text.length > 140 ? `${text.slice(0, 137)}...` : text}"`;
 
 /** A year (1900-2099) standing alone as a number. */
 const YEAR = /^(?:19|20)\d\d$/;
@@ -330,7 +343,7 @@ export function sourceWordProblems(laid: LaidOut, sources: Source[], check?: Che
  * What the re-ask tells the writer was wrong: every failure in one list, so a report never costs more than one extra
  * writer call. The sentences are quoted, since the writer's output has no sentence numbers.
  */
-export function problemsOf(parsedOk: boolean, laid?: LaidOut, check?: CheckResult, numbers = false, sources: Source[] = []): string[] {
+export function problemsOf(parsedOk: boolean, laid?: LaidOut, check?: CheckResult, sources: Source[] = []): string[] {
   if (!parsedOk || !laid) return ['The answer was not valid JSON in the required shape.'];
   const text = (i: number) => quote(laid.sentences[i]?.text ?? '');
   const words = sourceWordProblems(laid, sources, check);
@@ -356,26 +369,11 @@ export function problemsOf(parsedOk: boolean, laid?: LaidOut, check?: CheckResul
       ([i, ws]) =>
         `${text(i)} calls a source "${ws.join('", "')}", which neither its title nor the cited passages say${ws.some((w) => /peer/i.test(w)) ? ' (never call a source peer-reviewed)' : ''}. Describe a source only as its title or passages do, or leave the description out.`,
     ),
-    ...(numbers ? numbersByStatement(check) : []).map(
-      ({ index, numbers: ns, passageIds }) =>
-        `${text(index)} gives ${listNumbers(ns)}, which none of its cited passages (${passageIds.join(', ')}) holds. Cite the passage that holds ${ns.length === 1 ? 'it' : 'them'}, or leave ${ns.length === 1 ? 'it' : 'them'} out.`,
-    ),
   ];
 }
 
-/** Numbers not found, grouped by the sentence (or table row label) they were found in, in sentence order. */
-function numbersByStatement(check?: CheckResult): { index: number; numbers: string[]; passageIds: string[] }[] {
-  const by = new Map<string, { index: number; numbers: string[]; passageIds: string[] }>();
-  for (const n of check?.numbersNotFound ?? []) {
-    const k = `${n.sentenceIndex}\u0000${n.sentence}`;
-    const e = by.get(k) ?? { index: n.sentenceIndex, numbers: [], passageIds: n.passageIds };
-    if (!e.numbers.includes(n.number)) e.numbers.push(n.number);
-    by.set(k, e);
-  }
-  return [...by.values()].sort((a, b) => a.index - b.index);
-}
-
-const listNumbers = (ns: string[]) => (ns.length === 1 ? ns[0]! : `${ns.slice(0, -1).join(', ')} and ${ns.at(-1)}`);
+/** "1, 2 and 3". */
+export const listNumbers = (ns: string[]) => (ns.length === 1 ? ns[0]! : `${ns.slice(0, -1).join(', ')} and ${ns.at(-1)}`);
 
 /** The re-ask after a first answer cut off at the length limit. */
 export const CUT_OFF_PROBLEM =
@@ -428,15 +426,13 @@ export async function writeReport(ctx: PipelineContext, evidence: Evidence, writ
   }
   const { sources, notMentioned } = evidence;
   const searchedAt = evidence.searchedAt ?? new Date().toISOString();
-  // WRITER_CALL.oldTrim reproduces the trim before named studies got priority, for experiments only.
-  const input = writerInput(clip(evidence.question, 2000), notMentioned, sources, WRITER_CALL.oldTrim ? [] : (evidence.namedStudies ?? []));
+  const named = evidence.namedStudies ?? [];
+  const input = writerInput(clip(evidence.question, 2000), notMentioned, sources, WRITER_CALL.namedForTrim ? WRITER_CALL.namedForTrim(named) : named);
   await ctx.progress.stage('writing', `Writing the report from ${input.sources.length} sources`);
   let written: LaidOut | undefined;
   let problems: string[] = [];
-  // Off: numbers not found joining the re-ask cut them only 60 -> 52 on 20 reports while the re-ask rate went
-  // 45% -> 90% and mean writer time 46 -> 62 s (experiments/writer/INDEX.md, "Numbers not found join the one re-ask"). Kept as a switch
-  // for experiments.
-  const numbersInReask = WRITER_CALL.numbersInReask ?? false;
+  // Numbers not found do not join the re-ask: it cut them only 60 -> 52 on 20 reports while the re-ask rate went
+  // 45% -> 90% and mean writer time 46 -> 62 s (experiments/writer/INDEX.md, "Numbers not found join the one re-ask").
   // A first answer cut off at the length limit is asked again at effort low, which bounds the thinking, so the task
   // ends with a report rather than failing after its searches were paid for. Effort low cost support (experiments/writer/INDEX.md, "The new
   // shape, reporting only"), so it is the fallback only, and the report records it.
@@ -444,11 +440,12 @@ export async function writeReport(ctx: PipelineContext, evidence: Evidence, writ
   // A first answer that fitted is a report we hold: if the re-ask is cut off, fails or is unusable, the report is the
   // first answer with the faults the last answer would lose taken out, never a failed task after the searches are paid.
   let firstAnswer: { laid: LaidOut; drop: Set<number> } | undefined;
+  let extra: string[] = [];
   let usedFirst = false;
   for (const attempt of [0, 1]) {
     const effort = fallback ? 'low' : (WRITER_CALL.thinkingLevel ?? WRITER_EFFORT);
     const request: ModelRequest = {
-      system: WRITER_CALL.designRule ? WRITER_SYSTEM_DESIGN_RULE : WRITER_SYSTEM,
+      system: WRITER_CALL.system ?? WRITER_SYSTEM,
       prompt: writerPrompt({ question: clip(evidence.question, 2000), notMentioned, sources: input.sources, studiesSearchedFor: searchedFor(evidence.namedStudies, input.sources), problems }),
       maxOutputTokens: WRITER_CALL.maxOutputTokens ?? WRITER_MAX_OUTPUT_TOKENS,
       ...(effort ? { thinkingLevel: effort } : {}),
@@ -491,17 +488,16 @@ export async function writeReport(ctx: PipelineContext, evidence: Evidence, writ
       // but, like any number not found, stays flagged if it survives it.
       const words = sourceWordProblems(laid, sources, check);
       const soft = [...emptyCells, ...unread, ...conflicts, ...words.kinds.keys()];
-      // A number no cited passage holds asks for the one re-ask too when the switch is on, but a sentence that still has one after it
-      // stays, flagged, as before: a warning, not a reason to drop the claim.
-      const numbersAsk = (numbersInReask && check.numbersNotFound.length > 0) || words.years.size > 0;
-      if (!fatal.length && (attempt === 1 || (!soft.length && !numbersAsk))) {
+      extra = WRITER_CALL.extraProblems?.(laid, check) ?? [];
+      const asks = extra.length > 0 || words.years.size > 0;
+      if (!fatal.length && (attempt === 1 || (!soft.length && !asks))) {
         // On the last answer the soft faults are taken out: one-source "disagreements", reader-facing slips, uncited cells.
         written = without(laid, new Set(soft));
         break;
       }
       if (attempt === 0) firstAnswer = { laid, drop: new Set([...fatal.map((i) => i.sentenceIndex), ...soft]) };
     }
-    problems = problemsOf(parsed.success, laid, check, numbersInReask, sources);
+    problems = [...problemsOf(parsed.success, laid, check, sources), ...(laid && check ? extra : [])];
   }
   if (!written && firstAnswer) {
     const kept = without(firstAnswer.laid, firstAnswer.drop);

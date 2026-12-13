@@ -2,7 +2,8 @@
 // It copies the real API: the same paths, headers, status codes and bodies, checked against packages/shared.
 // Run: pnpm fake-backend with BACKEND_API_KEY set (and FAKE_PORT, FAKE_TICK_MS, FAKE_ALLOW_SIMULATED_FAILURES).
 // It also serves finished examples by id: the live site's home-page examples (examples/live/, see live-examples.ts),
-// sample-pcsk9 (real data kept as a fixed test fixture, examples/), sample-partial (stopped early),
+// sample-pcsk9 (a test fixture, fixtures/: real data that stays fixed when the examples are republished, so the
+// tests that pin a real report's details do not change with them), sample-partial (stopped early),
 // sample-nothing (nothing found: completed/no_evidence) and sample-failed (a simulated provider failure).
 
 import { createHash } from 'node:crypto';
@@ -74,9 +75,9 @@ export function loadExtraExamples(folders?: string): TaskView[] {
     }));
 }
 
-/** Finished tasks served as they are: real sources and passages from saved Valyu responses (see examples/). */
+/** Finished tasks served as they are: real sources and passages from saved Valyu responses (see fixtures/). */
 export function loadExamples(): TaskView[] {
-  const file = fileURLToPath(new URL('./examples/pcsk9.json', import.meta.url));
+  const file = fileURLToPath(new URL('./fixtures/pcsk9.json', import.meta.url));
   const partial = viewAt({
     id: 'sample-partial', createdAtMs: 0, partial: true,
     request: { question: 'Does drug X reduce outcome Y in adults with condition Z? (an example that stopped early)' },

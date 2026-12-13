@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { ProviderFailure, type StepSpec } from '@research-service/shared';
 import { Crash, faultOnce } from './faults.ts';
-import { createMemoryLedger, createInMemoryRunStep } from './memory-ledger.ts';
+import { createMemoryLedger, createInMemoryRunStep, stepStateFrom } from './memory-ledger.ts';
 import type { Clock } from './pacer.ts';
 import { recordReceipt } from './metering.ts';
 import { createRunStep } from './run-step.ts';
@@ -98,6 +98,35 @@ describe('runStep', () => {
     const step = await ledger.read('search-1-00');
     expect(step).toMatchObject({ status: 'done', attempt: 2, reservationUsd: 0.05, costUsd: 0.02 });
     expect(step!.receipts!.map((r) => r.id ?? r.requestId)).toEqual(['req_1', 'tx_2']);
+  });
+
+  it('runs a paid step marked outside the paid-call limit when the limit is used up, and still charges its money', async () => {
+    const { runStep, ledger } = createInMemoryRunStep({ capUsd: 0.4, maxSteps: 2, writerSteps: 0 });
+    expect((await runStep(search('search-1-00', 0.01, costs(0.01)))).status).toBe('done');
+    const kind = await runStep({ key: 'domain-1-00', kind: 'model', worstCaseUsd: 0.001, countsTowardStepLimit: false, run: costs(0.0003, { kind: 'clinical' }) });
+    expect(kind.status).toBe('done');
+    // Still one paid call counted, so the second counted call fits and a third does not.
+    expect(ledger.state()).toMatchObject({ paidSteps: 1 });
+    expect(ledger.state().spentUsd).toBeCloseTo(0.0103, 9);
+    expect((await runStep(search('search-1-01', 0.01, costs(0.01)))).status).toBe('done');
+    expect(await runStep(search('search-1-02', 0.01, costs(0.01)))).toEqual({ status: 'skipped', reason: 'step_limit' });
+  });
+
+  it('holds an uncounted step to the cap like any other', async () => {
+    const { runStep } = createInMemoryRunStep({ capUsd: 0.04 });
+    const run = costs(0.0003);
+    expect(await runStep({ key: 'domain-1-00', kind: 'model', worstCaseUsd: 0.05, countsTowardStepLimit: false, run })).toEqual({ status: 'skipped', reason: 'cap' });
+    expect(run).not.toHaveBeenCalled();
+  });
+
+  it('reports each step\'s record without running it: done, failed, pending, or never begun', async () => {
+    const ledger = createMemoryLedger({ capUsd: 1 });
+    const runStep = createRunStep({ ledger, owner: 'g1', signal: never, clock: instantClock() });
+    const state = stepStateFrom(ledger);
+    await runStep(search('search-1-00', 0.01, costs(0.01)));
+    await expect(runStep(search('search-1-01', 0.01, vi.fn().mockRejectedValue(new ProviderFailure('valyu', 'rejected', false, 1, 400))))).rejects.toThrow();
+    await ledger.begin({ key: 'plan-1-00', kind: 'model', owner: 'g0', reserveUsd: 0.01, optional: false, fromWriterReserve: false });
+    expect(await Promise.all(['search-1-00', 'search-1-01', 'plan-1-00', 'domain-1-00'].map(state))).toEqual(['done', 'failed', 'pending', undefined]);
   });
 
   it('fails after three attempts, saves the failure, and a replay rethrows it without calling again', async () => {

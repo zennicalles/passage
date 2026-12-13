@@ -39,6 +39,21 @@ function SectionHead({ id, title, note, children }: { id: string; title: string;
   );
 }
 
+/** Supporting detail, closed until asked for: what it shows in one sentence, and where the full account is.
+ *  Nothing is removed from the page, so every number stays checkable; the open sections carry the results. */
+function Folded({ title, shows, docs, children }: { title: string; shows: string; docs: string; children: React.ReactNode }) {
+  return (
+    <details data-folded className="group rounded-lg border border-rule px-3 py-2 text-sm">
+      <summary className="cursor-pointer list-none">
+        <span aria-hidden className="inline-block text-faint transition-transform group-open:rotate-90">›</span>{' '}
+        <span className="font-medium">{title}</span>
+        <span className="mt-0.5 block text-xs text-muted">{shows} Full account: docs/evaluation.md, {docs}.</span>
+      </summary>
+      <div className="mt-3 space-y-3">{children}</div>
+    </details>
+  );
+}
+
 /** A dot with its 95% range on a 0–100% track. Emphasised for the arm the page is about. */
 function RangeTrack({ value, range, strong, label }: { value: number; range: [number, number]; strong: boolean; label: string }) {
   const [lo, hi] = range;
@@ -60,7 +75,7 @@ function ArmsTable({ retrieval }: { retrieval: Retrieval }) {
       <table className="w-full min-w-[36rem] text-sm">
         <caption className="sr-only">Expected studies found, per way of searching</caption>
         <thead className="text-left text-xs text-muted">
-          <tr><th className="py-1 font-normal">Way of searching</th><th className="w-[40%] py-1 font-normal">Share of expected studies found (0–100%)</th><th className="py-1 text-right font-normal">Found</th><th className="whitespace-nowrap py-1 pl-6 text-right font-normal">Cost / question</th><th className="py-1 pl-6 text-right font-normal">Time</th></tr>
+          <tr><th className="py-1 font-normal">Way of searching</th><th className="w-[40%] py-1 font-normal">Share of expected studies found <span className="whitespace-nowrap">(0–100%)</span></th><th className="py-1 text-right font-normal">Found</th><th className="whitespace-nowrap py-1 pl-6 text-right font-normal">Cost / question</th><th className="py-1 pl-6 text-right font-normal">Time</th></tr>
         </thead>
         <tbody className="divide-y divide-rule">
           {arms.map((a) => {
@@ -174,8 +189,11 @@ function FollowUpFinds({ retrieval }: { retrieval: Retrieval }) {
 function PerQuestion({ retrieval }: { retrieval: Retrieval }) {
   const arms = ARM_ORDER.filter((a) => retrieval.arms[a]);
   return (
-    <details className="text-sm">
-      <summary className="cursor-pointer text-muted">Every question ({retrieval.perQuestion.length})</summary>
+    <details data-folded className="text-sm">
+      <summary className="cursor-pointer text-muted">
+        Every question ({retrieval.perQuestion.length}), with what each way of searching found and cost
+        <span className="block text-xs">Full account: docs/evaluation.md, “Retrieval on the held-out questions”.</span>
+      </summary>
       <div className="mt-2 overflow-x-auto">
         <table className="w-full">
           <thead className="text-left text-xs text-muted"><tr><th className="py-1 pr-3 font-normal">Question</th>{arms.map((a) => <th key={a} className="py-1 pr-3 text-right font-normal">{ARM_LABEL[a].name}</th>)}</tr></thead>
@@ -198,7 +216,7 @@ function Judge({ judge }: { judge: NonNullable<EvalsSite['judge']> }) {
     <div className="space-y-3">
       <table className="w-full text-sm">
         <caption className="sr-only">Planted faults the checker caught</caption>
-        <thead className="text-left text-xs text-muted"><tr><th className="py-1 font-normal">Planted fault</th><th className="w-[40%] py-1 font-normal">Caught (0–100%)</th><th className="py-1 text-right font-normal">Caught</th><th className="py-1 text-right font-normal">As “partly”</th></tr></thead>
+        <thead className="text-left text-xs text-muted"><tr><th className="py-1 font-normal">Planted fault</th><th className="w-[40%] py-1 font-normal">Caught <span className="whitespace-nowrap">(0–100%)</span></th><th className="py-1 text-right font-normal">Caught</th><th className="py-1 text-right font-normal">As “partly”</th></tr></thead>
         <tbody className="divide-y divide-rule">
           {[...judge.misses.map((m) => ({ ...m, label: m.faultType.replaceAll('_', ' '), pooled: false })), { ...judge.pooled, label: 'All planted faults', faultType: 'pooled', unsure: undefined, pooled: true }].map((m) => (
             <tr key={m.faultType} className={m.pooled ? 'font-semibold' : ''}>
@@ -219,7 +237,10 @@ function Judge({ judge }: { judge: NonNullable<EvalsSite['judge']> }) {
         )}
         Quotes the checker gave that were not in the passage: {judge.invalidQuotes.k} of {judge.invalidQuotes.n}. Checker model: <span className="font-mono">{judge.model}</span>.
       </p>
-      <JudgeCandidates judge={judge} />
+      <Folded title="How the checker model was chosen" docs="“The citation checker”"
+        shows="Candidate models scored on the same planted faults and clean sentences, with the one chosen and why.">
+        <JudgeCandidates judge={judge} />
+      </Folded>
     </div>
   );
 }
@@ -240,7 +261,12 @@ export function EvalsReport({ site, runFiles = null }: { site: EvalsSite; runFil
           studies a good answer should find, written before any run: {site.questionSet.nStudies} studies, of which {site.questionSet.nReachable} are in the
           sources the system can search.
         </p>
-        {!site.placeholder && <p className="font-mono text-xs text-faint">measured at commit {site.commit.slice(0, 7)} · {dayDate(site.ranAt.slice(0, 10))}</p>}
+        {!site.placeholder && (
+          <p className="text-xs text-faint">
+            Measured {dayDate(site.ranAt.slice(0, 10))} on the code tagged <span className="font-mono">record/{site.commit.slice(0, 7)}</span>,
+            an earlier state kept in the repository (docs/evaluation.md explains the tags).
+          </p>
+        )}
       </header>
 
       {retrieval && (
@@ -272,7 +298,10 @@ export function EvalsReport({ site, runFiles = null }: { site: EvalsSite; runFil
           <SectionHead id="readers" note={note('blindReaders')} title="Do independent readers agree with the checker?">
             Planted faults are artificial, so real sentences from real reports were also read blind.
           </SectionHead>
-          <BlindReaders readers={site.blindReaders} />
+          <Folded title="The readers’ agreement figures" docs="“The reports on the held-out questions”"
+            shows="How often two blind model readers agreed (with kappa), and how the checker compared with their settled labels.">
+            <BlindReaders readers={site.blindReaders} />
+          </Folded>
         </section>
       )}
 
@@ -288,7 +317,10 @@ export function EvalsReport({ site, runFiles = null }: { site: EvalsSite; runFil
           <SectionHead id="harness" note={note('harness')} title="Would an agent loop do better than a fixed pipeline?">
             The same questions through a fixed pipeline and through agent loops with one tool and with several, with a smaller and a larger model writing.
           </SectionHead>
-          <HarnessSection harness={site.harness} />
+          <Folded title="The harness comparison" docs="“Retrieval on the held-out questions”"
+            shows="Scores for each pipeline and writer on the same questions, and the paired differences between them.">
+            <HarnessSection harness={site.harness} />
+          </Folded>
         </section>
       )}
 

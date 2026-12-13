@@ -19,7 +19,7 @@ On the tuning questions, key studies kept of 50 over two repeats: 16 without it,
 ## The before-and-after example in full
 
 Chosen by a rule committed before any per-question result was looked at (`evals/runs/task3-example/`: `RULE.md`,
-`example.json`; first run of each arm) <!-- claim: task3-example -->.
+`example.json`; the first run of each setting) <!-- claim: task3-example -->.
 
 *Does nirmatrelvir with ritonavir prevent hospitalisation or death in high-risk unvaccinated adults with COVID-19?*
 - The plan named EPIC-HR. Round 1 searched it by name ("EPIC-HR nirmatrelvir ritonavir high-risk COVID-19", papers
@@ -81,12 +81,12 @@ papers with their own queries.
 | A rule to cite a study's own source first (part of W7) | on the held-out checks, rows citing a review went from 8 of 62 to 7 of 34 <!-- claim: heldout-after-table-fix -->; the one writer slip is gone, and in every other row no passage of the study's own that reached the writer stated the result, so the rule had nothing to act on | kept, with the table rules |
 | A found named study's sources kept ahead when the writer's input is cut: after trial-linked papers, at most 30% of the input, records and papers before web pages (W8) | two runs on six tuning questions: found named studies cited 21 against 17, and 20 against 16, of 23; numbers found in no cited passage and not a trial's name 4 against 10 over both runs; re-asks 3 against 6 of 12 <!-- claim: writer-w8 -->. See the note below | yes |
 | Demoting author lists and navigation in that cut, by a rule of word statistics (W9) | read by hand, what it marked was largely content: compound records, a registry record's outcome lists, news headlines carrying a result, result fragments. Its code was taken out | no |
-| Own reports first and related sources next in that cut (W10, with E22) | own reports cited 18 of 19 in both arms (the writer's count). The first run failed the number-flag clause by 4 (0 against 5); on that question, four runs an arm under a rule fixed before them gave means of 0.75 and 1.0 <!-- claim: writer-w10 --> | yes |
+| Own reports first and related sources next in that cut (W10, with E22) | own reports cited 18 of 19 in both arms (the writer's count). The first run failed the number-flag clause by 4 (0 against 5); on that question, four runs of each under a rule fixed before them gave means of 0.75 and 1.0 <!-- claim: writer-w10 --> | yes |
 | Numbers not found added to the writer's re-ask (W4b) | flags only from 60 to 52 on 20 reports, while re-asks rose from 9 to 18 (45% to 90%) and mean writing time from 46 s to 62 s <!-- claim: writer-reask-numbers --> | no |
 | More thinking, or a larger model, for the writer (E11) | no better beyond noise on three tuning questions <!-- claim: writer-model-choice --> ([table](../README.md#model-choice-and-limits-per-task)) | no |
 | A support check after writing: fix or drop each unsupported sentence | measured offline as the citation checker; not in the live pipeline, to keep one improvement | no |
 
-**A rule restated after a failed run (W8).** The first run failed the rule as written: numbers not found rose from 1
+**A rule restated after a failed run.** The first run failed the rule as written: numbers not found rose from 1
 to 3 on six reports. The rule was restated after seeing that result, before a second run, for two reasons: one run
 cannot tell such a rise from chance (the unchanged version's own flags went from 1 to 13 between identical runs
 <!-- claim: writer-flag-variance -->), and stating results for more studies checks more numbers. Both runs are
@@ -113,7 +113,7 @@ this is a lean, not a ranking.
 - A named-study query worded for what the study is: trial, paper or patent.
 - A hybrid: the plan, then a loop that knows the user's names.
 - For run-to-run variation, the union of the named studies from two planner calls, measured against a control with
-  the same number of searches. The variation is in the plan, not the search wording (E19 above). A plan cache would
+  the same number of searches. The variation is in the plan, not the search wording (the second-wording test above). A plan cache would
   make a repeat question repeat, a plan that missed included: the product fix for stability, not for the miss.
 - A reranker over a deeper pool, measured by the same rule.
 - Choosing which passages of a long source reach the writer by content rather than position. Today the cut keeps a

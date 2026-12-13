@@ -1,4 +1,4 @@
-import type { DateRange, SourceFamily, ValyuSearchOptions } from '@research-service/shared';
+import type { DateRange, QuestionKind, SourceFamily, ValyuSearchOptions } from '@research-service/shared';
 
 /**
  * Search settings per source family, chosen on the research round's 88 saved searches:
@@ -58,12 +58,7 @@ export function defaultFamilies(kind: QuestionKindName = 'clinical'): readonly S
   return kind === 'non_clinical' ? NON_CLINICAL_FAMILIES : DEFAULT_FAMILIES;
 }
 /** How the question was read: clinical (and every doubt or failure), or clearly outside medicine. */
-export type QuestionKindName = 'clinical' | 'non_clinical';
-/** The kind and how it was reached: the model's answer, or the clinical fallback (a failure, an odd answer, a resume). */
-export interface QuestionKind {
-  kind: QuestionKindName;
-  by: 'model' | 'fallback';
-}
+export type QuestionKindName = QuestionKind['kind'];
 /** Families the planner may route to only when the question names them (patents, labels, compounds). */
 export const ON_REQUEST_FAMILIES: readonly SourceFamily[] = ['preprints', 'patents', 'drug_labels', 'compounds'];
 

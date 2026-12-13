@@ -3,7 +3,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { TaskView } from '@research-service/shared';
 import { describe, expect, it } from 'vitest';
-import pcsk9 from '../fake-backend/examples/pcsk9.json';
+import pcsk9 from '../fake-backend/fixtures/pcsk9.json';
 import { REPORT, SEARCHES, SOURCES } from '../fake-backend/fixtures';
 import type { Source } from '@/lib/contract';
 import { tierLabel } from '@/lib/evidence';

@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { SourceFamily } from '@research-service/shared';
-import { WRITER_SYSTEM, WRITER_SYSTEM_DESIGN_RULE, writerSchema } from './write-prompts.ts';
+import { WRITER_SYSTEM, writerSchema } from './write-prompts.ts';
 
 // Every prompt here is untested against the model until billing opens. Text a user or a web page wrote is always
 // passed as JSON data after the instructions, never spliced into them.
@@ -193,7 +193,8 @@ export const GAP_SCHEMA: Record<string, unknown> = closed({
   required: ['studies'],
 });
 
-const hash = (...parts: string[]) => createHash('sha256').update(parts.join('\u0000')).digest('hex').slice(0, 12);
+/** A prompt's short hash: the first 12 hex characters of SHA-256 over its parts joined by NUL. */
+export const promptHash = (...parts: string[]) => createHash('sha256').update(parts.join('\u0000')).digest('hex').slice(0, 12);
 
 /**
  * Stored with each task and eval run, so a result can be traced to the prompts that made it. Hashes the system
@@ -203,12 +204,10 @@ const hash = (...parts: string[]) => createHash('sha256').update(parts.join('\u0
 export const PROMPT_LAYOUT_VERSION = '1';
 
 export const PROMPT_HASHES = {
-  planner: hash(PROMPT_LAYOUT_VERSION, PLANNER_SYSTEM, JSON.stringify(plannerSchema(['papers']))),
-  plannerStudies: hash(PROMPT_LAYOUT_VERSION, PLANNER_SYSTEM_STUDIES, JSON.stringify(plannerSchema(['papers'], true))),
-  gap: hash(PROMPT_LAYOUT_VERSION, GAP_SYSTEM, JSON.stringify(GAP_SCHEMA)),
-  studyTitles: hash(PROMPT_LAYOUT_VERSION, TITLE_SYSTEM, JSON.stringify(TITLE_SCHEMA)),
-  questionKind: hash(PROMPT_LAYOUT_VERSION, KIND_SYSTEM, JSON.stringify(KIND_SCHEMA)),
-  writer: hash(PROMPT_LAYOUT_VERSION, WRITER_SYSTEM, JSON.stringify(writerSchema(['P1']))),
-  /** The writer with the design rule added: an experiment arm, not shipped. */
-  writerDesignRule: hash(PROMPT_LAYOUT_VERSION, WRITER_SYSTEM_DESIGN_RULE, JSON.stringify(writerSchema(['P1']))),
+  planner: promptHash(PROMPT_LAYOUT_VERSION, PLANNER_SYSTEM, JSON.stringify(plannerSchema(['papers']))),
+  plannerStudies: promptHash(PROMPT_LAYOUT_VERSION, PLANNER_SYSTEM_STUDIES, JSON.stringify(plannerSchema(['papers'], true))),
+  gap: promptHash(PROMPT_LAYOUT_VERSION, GAP_SYSTEM, JSON.stringify(GAP_SCHEMA)),
+  studyTitles: promptHash(PROMPT_LAYOUT_VERSION, TITLE_SYSTEM, JSON.stringify(TITLE_SCHEMA)),
+  questionKind: promptHash(PROMPT_LAYOUT_VERSION, KIND_SYSTEM, JSON.stringify(KIND_SCHEMA)),
+  writer: promptHash(PROMPT_LAYOUT_VERSION, WRITER_SYSTEM, JSON.stringify(writerSchema(['P1']))),
 } as const;

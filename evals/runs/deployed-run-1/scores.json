@@ -1,6 +1,6 @@
 {
  "summary": {
-  "taskList": "agents/handoff/evals-deployed/tasks.json",
+  "fromTaskList": true,
   "tasks": 20,
   "outcomes": {
    "complete": 19,

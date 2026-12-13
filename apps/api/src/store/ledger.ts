@@ -75,11 +75,11 @@ export function createFirestoreLedger(
       });
     },
 
-    async begin({ key, kind, owner, reserveUsd, optional, fromWriterReserve }) {
+    async begin({ key, kind, owner, reserveUsd, optional, fromWriterReserve, countsTowardStepLimit }) {
       return withTaskLock(taskId, () => transaction(db, taskId, async (tx) => {
         const task = await owned(tx);
         const previous = (await tx.get(stepRef(key))).data();
-        const result = reserve(task.budget, { reserveUsd, optional, fromWriterReserve, paid: kind !== 'code' });
+        const result = reserve(task.budget, { reserveUsd, optional, fromWriterReserve, paid: kind !== 'code', countsTowardStepLimit });
         cached = task.budget;
         if (!result.ok) return { started: false as const, reason: result.reason };
         // A new attempt starts a fresh record but keeps the earlier attempts' receipts: every charge stays traceable.

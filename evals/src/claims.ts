@@ -149,10 +149,12 @@ export function buildClaims(): Claim[] {
     .concat(...['baseline', 'off', 'control', 'on', 'loop'].map((a) => [...usd(arm(a).meanCostUsd), `${Math.round(arm(a).meanSecs)} s`, String(Math.round(arm(a).meanSecs))])));
 
   // One run of the deployed service (its own task list only), as the reviewer's key sees each task.
-  type Dep = { summary: { taskList?: string; tasks: number; outcomes: Record<string, number>; found: number; expected: number; tasksWithAFailedCheck: number; costUsd: { total: number; max: number }; wallSecs: { median: number } } };
+  type Dep = { summary: { fromTaskList?: boolean; tasks: number; outcomes: Record<string, number>; found: number; expected: number; tasksWithAFailedCheck: number; costUsd: { total: number; max: number }; wallSecs: { median: number } } };
   const dep = json<Dep>('runs/deployed-run-1/scores.json').summary;
-  if (!dep.taskList) throw new Error('deployed-run: scores.json must come from one run (score-deployed --tasks)');
+  if (!dep.fromTaskList) throw new Error('deployed-run: scores.json must come from one run (score-deployed --tasks)');
   const notDone = Object.entries(dep.outcomes).filter(([o]) => o !== 'complete' && o !== 'complete_partial');
+  const PLAIN_OUTCOME: Record<string, string> = { no_sources: 'it found no usable sources' };
+  for (const [o] of notDone) if (!PLAIN_OUTCOME[o]) throw new Error(`deployed-run: no plain words for the outcome ${o}`);
   const notDoneQs = json<{ rows: { question: string; outcome: string }[] }>('runs/deployed-run-1/scores.json').rows
     .filter((r) => r.outcome !== 'complete' && r.outcome !== 'complete_partial').map((r) => r.question);
   if (notDone.length && JSON.stringify(notDoneQs) !== '["q34"]') throw new Error(`deployed-run: the limit names q34 as the one unfinished task, but it was ${notDoneQs.join(', ')}`);
@@ -160,7 +162,7 @@ export function buildClaims(): Claim[] {
     statement: `One run of ${dep.tasks} tasks on the deployed service: ${dep.outcomes.complete ?? 0} completed and kept ${dep.found} of ${dep.expected} expected studies; ${dep.tasksWithAFailedCheck} failed a code check; $${dep.costUsd.total.toFixed(2)} in all, at most $${dep.costUsd.max.toFixed(2)} a task, median ${Math.round(dep.wallSecs.median)} s`,
     value: `${dep.found}/${dep.expected}; $${dep.costUsd.total.toFixed(2)}`, run: 'evals/runs/deployed-run-1 (scores.json, from the task views read by GET /tasks/<id>)',
     countedOn: `${dep.tasks} development questions (tuning set), one task each`, countedBy: 'code',
-    limit: `Development questions the pipeline was tuned on, so not a held-out figure; one run each.${notDone.length ? ` The task that did not complete (${notDone.map(([o, n]) => `${n} ${o}`).join(', ')}) is the invented-drug question, which now ends as a completed "nothing found" result.` : ''}` },
+    limit: `Development questions the pipeline was tuned on, so not a held-out figure; one run each.${notDone.length ? ` The task that did not complete (${notDone.map(([o]) => PLAIN_OUTCOME[o]).join('; ')}) is the invented-drug question, which now ends as a completed "nothing found" result.` : ''}` },
   [dep.tasks, dep.outcomes.complete ?? 0, dep.found, dep.expected, dep.tasksWithAFailedCheck, Math.round(dep.wallSecs.median)].map(String)
     .concat(usd(dep.costUsd.total), usd(dep.costUsd.max), pct(dep.found / dep.expected)));
 

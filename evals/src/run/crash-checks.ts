@@ -1,7 +1,7 @@
 /* eslint-disable no-console -- a command-line script: its printed lines are task ids and counts */
 // Summarises the live worker_crash checks run on the deployed service, from their exported files:
 // each task's GET /tasks view, all ledgers (steps.json) and the check script's log. Counts and ids only.
-//   node --conditions=source src/run/crash-checks.ts --dir <handoff crash folder> --out <file.json>
+//   node --conditions=source src/run/crash-checks.ts --dir <folder of the exported files> --out <file.json>
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';

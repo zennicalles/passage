@@ -7,6 +7,7 @@ import {
   type ModelRequest,
   type PipelineContext,
   type PipelineResult,
+  type QuestionKind,
   type NamedStudy,
   type SearchRecord,
   type SkipReason,
@@ -16,7 +17,7 @@ import {
   type ValyuSearchResponse,
 } from '@research-service/shared';
 import { z } from 'zod';
-import { defaultFamilies, FAMILY_SEARCH, FOLLOW_UP_SEARCH, searchOptions, type QuestionKind, type QuestionKindName } from './families.ts';
+import { defaultFamilies, FAMILY_SEARCH, FOLLOW_UP_SEARCH, searchOptions, type QuestionKindName } from './families.ts';
 import {
   GAP_SCHEMA,
   GAP_SYSTEM,

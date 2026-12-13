@@ -1,6 +1,6 @@
 // The step ledger in memory: for tests, the evals and runRetrieval in packages/research. Same rules as the Firestore one,
 // because both call the pure functions in budget.ts. It does not survive a restart; that is the Firestore one's job.
-import type { RunStep } from '@research-service/shared';
+import type { RunStep, StepState } from '@research-service/shared';
 import { overChargeOf, release, reserve, settle, wrapUpReached, type BudgetState } from './budget.ts';
 import type { Faults } from './faults.ts';
 import { metered, type LedgerStep, type StepLedger } from './ledger.ts';
@@ -58,8 +58,8 @@ export function createMemoryLedger(config: MemoryLedgerConfig): MemoryLedger {
       budget = release(budget, s.reservedUsd, true);
       s.reservedUsd = 0;
     },
-    begin: async ({ key, kind, owner, reserveUsd, optional, fromWriterReserve }) => {
-      const result = reserve(budget, { reserveUsd, optional, fromWriterReserve, paid: kind !== 'code' });
+    begin: async ({ key, kind, owner, reserveUsd, optional, fromWriterReserve, countsTowardStepLimit }) => {
+      const result = reserve(budget, { reserveUsd, optional, fromWriterReserve, paid: kind !== 'code', countsTowardStepLimit });
       if (!result.ok) return { started: false, reason: result.reason };
       budget = result.state;
       const previous = steps.get(key);
@@ -100,7 +100,7 @@ export function createMemoryLedger(config: MemoryLedgerConfig): MemoryLedger {
 /** runStep without Firestore, for the evals and runRetrieval in packages/research. Same budget and retry rules as the worker. */
 export function createInMemoryRunStep(
   config: MemoryLedgerConfig & { signal?: AbortSignal; clock?: Clock; faults?: Faults; owner?: string },
-): { runStep: RunStep; ledger: MemoryLedger; wrapUpReached: () => boolean } {
+): { runStep: RunStep; ledger: MemoryLedger; wrapUpReached: () => boolean; stepState: (key: string) => Promise<StepState | undefined> } {
   const ledger = createMemoryLedger(config);
   const runStep = createRunStep({
     ledger,
@@ -109,5 +109,10 @@ export function createInMemoryRunStep(
     ...(config.clock ? { clock: config.clock } : {}),
     ...(config.faults ? { faults: config.faults } : {}),
   });
-  return { runStep, ledger, wrapUpReached: () => wrapUpReached(ledger.state()) };
+  return { runStep, ledger, wrapUpReached: () => wrapUpReached(ledger.state()), stepState: stepStateFrom(ledger) };
+}
+
+/** PipelineContext.stepState over any ledger: a step's status, or undefined if it never began. */
+export function stepStateFrom(ledger: Pick<StepLedger, 'read'>): (key: string) => Promise<StepState | undefined> {
+  return async (key) => (await ledger.read(key))?.status;
 }
