@@ -924,7 +924,7 @@
   },
   {
    "id": "writer-subgroup-check",
-   "statement": "In 234 saved reports, 72 headline and answer sentences pair a ratio with a patient group; the report writer, reading them, found 1 that gives the ratio for the wrong group, and a check by proximity, not built, fires on 57 of the 72 (no word of the group within 120 characters of the ratio in the cited passages)",
+   "statement": "In 234 saved reports, 72 headline and answer sentences pair a ratio with a patient group; the report writer, reading them, found 1 that gives the overall figure to a subgroup, and a check by proximity, not built, fires on 57 of the 72 (no word of the group within 120 characters of the ratio in the cited passages)",
    "value": "1 wrong of 72; check fires on 57",
    "run": "evals/runs/subgroup-check (code.json, counted by src/writer/subgroup-check.ts)",
    "countedOn": "every saved writer run and published task view, 234 reports; none held out",

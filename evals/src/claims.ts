@@ -558,7 +558,7 @@ export function buildClaims(): Claim[] {
   const sg = json<{ reports: number; candidates: number; fires: number; window: number }>('runs/subgroup-check/code.json');
   const SG_WRONG = 1; // the report writer's reading of the candidate sentences, not counted by code
   add({ id: 'writer-subgroup-check',
-    statement: `In ${sg.reports} saved reports, ${sg.candidates} headline and answer sentences pair a ratio with a patient group; the report writer, reading them, found ${SG_WRONG} that gives the ratio for the wrong group, and a check by proximity, not built, fires on ${sg.fires} of the ${sg.candidates} (no word of the group within ${sg.window} characters of the ratio in the cited passages)`,
+    statement: `In ${sg.reports} saved reports, ${sg.candidates} headline and answer sentences pair a ratio with a patient group; the report writer, reading them, found ${SG_WRONG} that gives the overall figure to a subgroup, and a check by proximity, not built, fires on ${sg.fires} of the ${sg.candidates} (no word of the group within ${sg.window} characters of the ratio in the cited passages)`,
     value: `${SG_WRONG} wrong of ${sg.candidates}; check fires on ${sg.fires}`,
     run: 'evals/runs/subgroup-check (code.json, counted by src/writer/subgroup-check.ts)',
     countedOn: `every saved writer run and published task view, ${sg.reports} reports; none held out`,
