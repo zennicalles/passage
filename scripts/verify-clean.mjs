@@ -17,7 +17,7 @@
 // Inner mode (set by the outer run; not for direct use): VERIFY_INNER_DIR=<checked-out copy> runs the steps in that
 // copy and writes <copy>/.verify-result.json: { passed, totals }.
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statfsSync, writeFileSync } from 'node:fs';
 import { constants, setPriority, tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,6 +26,7 @@ const isWindows = process.platform === 'win32';
 const started = Date.now();
 const innerDir = process.env.VERIFY_INNER_DIR;
 const RESULT_FILE = '.verify-result.json';
+const MIN_FREE_MB = 700;
 const elapsed = () => {
   const seconds = Math.round((Date.now() - started) / 1000);
   return `${Math.floor(seconds / 60)}m${String(seconds % 60).padStart(2, '0')}s`;
@@ -49,9 +50,23 @@ async function outer() {
     process.exit(2);
   }
   const short = sha.slice(0, 12);
+  // A full run needs room for a clone, its install links, a web build and the emulator's files. On a full disk the
+  // steps fail in confusing ways (git cannot write a commit, tests time out), so stop first and say why.
+  const { bavail, bsize } = statfsSync(tmpdir());
+  const freeMb = Math.floor((bavail * bsize) / 1e6);
+  if (freeMb < MIN_FREE_MB) {
+    process.stderr.write(`verify:clean: only ${freeMb} MB free in ${tmpdir()} (at least ${MIN_FREE_MB} MB needed). Free some space and run it again.\n`);
+    process.exit(2);
+  }
   const dir = mkdtempSync(join(tmpdir(), `verify-${short}-`));
   let child;
-  const cleanUp = () => rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 500 });
+  const cleanUp = () => {
+    try {
+      rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 500 });
+    } catch (error) {
+      process.stderr.write(`verify:clean: could not remove the copy at ${dir} (${error.code ?? error.message}); delete it by hand.\n`);
+    }
+  };
   process.once('SIGINT', () => {
     child?.kill();
     cleanUp();
