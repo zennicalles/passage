@@ -36,7 +36,7 @@ steps() {
 
 say "Create a task whose worker crashes"
 BODY='{"question":"What is the evidence that SGLT2 inhibitors slow the decline of kidney function in chronic kidney disease?","options":{"simulateFailure":"worker_crash"}}'
-CREATED="$(api -X POST "$API_URL/tasks" -H 'Content-Type: application/json' -d "$BODY")"
+CREATED="$(api -X POST "$API_URL/tasks" -H 'Content-Type: application/json' -H "Idempotency-Key: $(node -e 'console.log(crypto.randomUUID())')" -d "$BODY")"
 TASK_ID="$(printf '%s' "$CREATED" | json task.id)"
 [ -n "$TASK_ID" ] || fail "no task id in: $CREATED"
 STARTED="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
