@@ -32,7 +32,7 @@ trial account). Run 0 below used Gemini (`gemini-3.8-flash`), which is no longer
 
 | Prompt | Hash | Where it comes from |
 |---|---|---|
-| planner | `36e402d38d3f` | run 1 (the product's planner) |
+| planner | `36e402d38d3f` | run 1; the product's planner only with named-study search off (FOLLOW_UP_ARM=off) |
 | gap check | `3584440018f1` | run 1 |
 | writer | `e7bf480b9140` | fc42e1a: numbers in plain form, blogs shown last. Not yet measured; first used in E10 and E11 |
 | writer (W4 shape) | `f2c9cb961732` | writer W4: headline, key studies table, evidence and limits by topic, a year only when given; measured in `docs/experiments/writer.md` W4 |
@@ -42,7 +42,7 @@ trial account). Run 0 below used Gemini (`gemini-3.8-flash`), which is no longer
 | writer (W4c final) | `c18c66ba71bd` | writer W4c final: round 3 plus "every detail in a sentence or cell is in a passage it cites; a cell cites a passage naming its study"; the full-set merge test, `docs/experiments/writer.md` W4c |
 | writer (W7) | `4b18b581fe31` | writer W7: the named studies found are passed in (studiesSearchedFor) and each with a result gets a row; randomised trials first, an observational study only where no trial makes the comparison; one row per study; one study gives a one-row table; result cells cite the study's own sources first; an experiment-or-benchmark form for the cells; measured in `docs/experiments/writer.md` W7 |
 | writer (W11 arm, not shipped) | `ec4252c857e5` | writer W7 plus one rule: where randomised evidence on the question's comparison is held, the headline and answer report it, and observational or mixed pooled findings go under limits, named by design; used only with `replay-writer --design-rule`; rule, count and clauses in `docs/experiments/writer.md` W11 |
-| planner naming studies | `85191645b0ff` | E12 arm |
+| planner naming studies | `85191645b0ff` | E12 arm; the product's planner (named-study search on, the default) |
 | planner naming studies with paper titles | `a6ac7aa2d664` | E15 arm (not kept; option removed 12 Dec, with a test that the default search list did not change) |
 | named studies' paper titles, separate call | `6c7e8a0a7470` | E15c (measured as `TITLE_SYSTEM` in `evals/experiments/retrieval/e15b/replay.ts`, same text and schema); product from 12 Dec |
 | named patents by title | `f9d184f2586a` | E16 arm (not kept; code in 12c798b, removed after) |
@@ -663,7 +663,7 @@ Rule as fixed in "Planned" (E18, amended before the run). Code at b232235 (remov
 (script `run.ts`). One deep round-1 run per question (papers 15, web 10, trials 6, patents 9), 11 tuning questions
 plus q41; shallower arms are each planned search cut to its first N.
 
-| Arm | Blind records (of 17) | Landmarks (of 9: Q1, Q2, Q7, q41) | Valyu, round 1, 12 questions |
+| Arm | Blind records (of 17) | Landmarks held (of 11: Q1 1, Q2 4, Q7 3, q41 3) | Valyu, round 1, 12 questions |
 |---|---|---|---|
 | today (5/5/3/3) | 11 | 9 | $0.54 |
 | papers 10 / 15 | 11 / 11 | 9 / 9 | $0.58 / $0.61 |
