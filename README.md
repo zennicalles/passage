@@ -494,7 +494,11 @@ measured against a control with the same number of searches. The variation is in
 wording: a second wording of each search did not steady repeats <!-- claim: tuning-e19 -->. A plan cache would make
 a repeat question repeat, a plan that missed included: it is the product fix for stability, not for the miss. Also a
 named-study query worded for what the study is (trial, paper or patent), and choosing which passages of a long
-source reach the writer by content rather than position ([more](docs/experiments.md#what-i-would-try-next)).
+source reach the writer by content rather than position ([more](docs/experiments.md#what-i-would-try-next)). And
+a code check that the names in a study label (places, authors) appear in the source its row cites: on 935 saved
+key-studies rows in 234 reports, a narrow form flags 2, both mislabels on my reading
+<!-- claim: writer-label-check -->. The form was fitted on these same rows, the reading was not blind, and it cannot
+catch a wrong name found in no held source.
 
 ## Example output
 
