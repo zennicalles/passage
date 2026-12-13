@@ -17,9 +17,11 @@ interface Props {
   takeFocus: boolean;
   onClose: () => void;
   onJumpToNextCitation: () => void;
+  /** "source 1 of 13", from the report's own Sources list. */
+  sourceLabel?: string;
 }
 
-export function EvidencePanel({ passageId, hit, citedCount, asOf, trialNames, takeFocus, onClose, onJumpToNextCitation }: Props) {
+export function EvidencePanel({ passageId, hit, citedCount, asOf, trialNames, takeFocus, onClose, onJumpToNextCitation, sourceLabel }: Props) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { if (takeFocus) heading.current?.focus(); }, [passageId, takeFocus]);
 
@@ -28,6 +30,7 @@ export function EvidencePanel({ passageId, hit, citedCount, asOf, trialNames, ta
       <div className="flex items-baseline justify-between gap-3">
         <h2 ref={heading} tabIndex={-1} className="label">
           Evidence <span className="font-mono text-ink">{passageId}</span>
+          {sourceLabel && <> · <span className="text-ink">{sourceLabel}</span></>}
         </h2>
         <button type="button" onClick={onClose} className="text-sm text-muted hover:text-ink" aria-label="Close evidence (Esc)">Close ✕</button>
       </div>

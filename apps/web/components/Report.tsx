@@ -44,9 +44,11 @@ function textOf(children: React.ReactNode): string {
 export interface ReportProps {
   markdown: string;
   onCitation?: (passageId: string) => void;
+  /** "source 1 of 13" for a passage id, added to a citation's tooltip and spoken label. */
+  sourceOf?: (passageId: string) => string | undefined;
 }
 
-export function Report({ markdown, onCitation }: ReportProps) {
+export function Report({ markdown, onCitation, sourceOf }: ReportProps) {
   // Kept stable across renders: a new components object makes react-markdown remount every link,
   // which drops keyboard focus each time the evidence panel opens.
   const components = useMemo<Components>(() => ({
@@ -54,12 +56,14 @@ export function Report({ markdown, onCitation }: ReportProps) {
       const text = textOf(children);
       const link = { href, target: '_blank', rel: 'noopener noreferrer nofollow' } as const;
       if (!CITATION_TEXT.test(text)) return <a {...link}>{children}</a>;
+      const source = sourceOf?.(text);
       return (
         <a
           {...link}
           className="citation"
           data-passage={text}
-          aria-label={`Evidence ${text}`}
+          aria-label={source ? `Evidence ${text}, ${source}` : `Evidence ${text}`}
+          title={source ? `Passage ${text}, ${source}` : undefined}
           onClick={(event) => {
             // A plain click opens the passage beside the report; a new-tab click follows the link to the source.
             if (!onCitation || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
@@ -71,7 +75,7 @@ export function Report({ markdown, onCitation }: ReportProps) {
         </a>
       );
     },
-  }), [onCitation]);
+  }), [onCitation, sourceOf]);
   const body = useMemo(() => (
     <Markdown
       remarkPlugins={[remarkGfm]}

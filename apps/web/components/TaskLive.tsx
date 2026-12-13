@@ -9,7 +9,7 @@ import type { TaskView } from '@/lib/contract';
 import { indexPassages } from '@/lib/evidence';
 import { describeRange } from '@/lib/date-range';
 import { duration } from '@/lib/example-state';
-import { citedKinds, citedSourceCount, evidenceRows, shortDate, splitSources, trialNamesByNct } from '@/lib/evidence-table';
+import { citedKinds, citedSourceCount, evidenceRows, listPassageIds, shortDate, sourceNumbers, splitSources, trialNamesByNct } from '@/lib/evidence-table';
 import { formatUsd } from '@/lib/labels';
 import { citedSentenceRange, markCited } from '@/lib/sentence';
 import { usePolledTask } from '@/lib/use-polled-task';
@@ -158,6 +158,13 @@ export function TaskLive({ initial }: { initial: TaskView }) {
   const [citedCount, setCitedCount] = useState(0);
   useEffect(() => { setCitedCount(open ? citationLinks(open.id).length : 0); }, [open]);
 
+  // A citation names its passage (P105); its source's number comes from the report's own numbered Sources list.
+  const numbers = useMemo(() => sourceNumbers(splitSources(task.report?.markdown ?? '').sources), [task.report?.markdown]);
+  const sourceOf = useCallback((id: string) => {
+    const n = numbers.byPassage.get(id);
+    return n ? `source ${n} of ${numbers.total}` : undefined;
+  }, [numbers]);
+
   const panel = open && (
     <EvidencePanel
       passageId={open.id}
@@ -168,6 +175,7 @@ export function TaskLive({ initial }: { initial: TaskView }) {
       takeFocus={open.byReader && wide}
       onClose={close}
       onJumpToNextCitation={jumpToNextCitation}
+      sourceLabel={sourceOf(open.id)}
     />
   );
   const sourceCount = task.sources?.length ?? 0;
@@ -204,8 +212,14 @@ export function TaskLive({ initial }: { initial: TaskView }) {
           <p data-rests-on className="max-w-[60rem] text-[0.9375rem] leading-relaxed text-muted">
             Rests on {cited} source{cited === 1 ? '' : 's'}: {citedKinds(rows).join(', ')}.{' '}
             <a href="#sources" onClick={openFold('sources')} className="link">See them all</a>
-            <span className="hidden lg:inline"> · Each numbered mark opens its passage on the right.</span>
-            <span className="lg:hidden"> · Tap a numbered mark to read its passage.</span>
+            <span className="hidden lg:inline"> · Each mark opens its passage on the right.</span>
+            <span className="lg:hidden"> · Tap a mark to read its passage.</span>
+          </p>
+        )}
+        {task.status === 'completed' && numbers.example && (
+          <p data-citation-key className="max-w-[60rem] text-[0.8125rem] leading-relaxed text-muted">
+            Each mark names the passage a sentence rests on, so one source can have several:{' '}
+            <span className="font-mono text-ink">{listPassageIds(numbers.example.ids)}</span> are all source {numbers.example.n}.
           </p>
         )}
       </header>
@@ -245,7 +259,7 @@ export function TaskLive({ initial }: { initial: TaskView }) {
                 </p>
               </div>
             )}
-            <Report markdown={parts.body} onCitation={openPassage} />
+            <Report markdown={parts.body} onCitation={openPassage} sourceOf={sourceOf} />
             {/* Below the report, quieter and folded; each line carries its result. */}
             <div className="border-b border-rule pt-4">
               {rows.length > 0 && (

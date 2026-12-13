@@ -4,6 +4,7 @@
 // of examples needs no change here.
 import { expect, test } from '@playwright/test';
 import { liveExampleFiles } from '../fake-backend/live-examples.ts';
+import { sourceNumbers, splitSources } from '../lib/evidence-table.ts';
 
 interface Saved {
   id: string;
@@ -81,3 +82,19 @@ reports.forEach((e, i) => {
     for (const flag of await flags.all()) await expect(flag).toContainText(/ is not in the /);
   });
 });
+
+for (const [i, task] of reports.entries()) {
+  test(`report example ${i + 1}: the key names a source with several passages, and the panel names each passage's source`, async ({ page }) => {
+    const numbers = sourceNumbers(splitSources(task.report!.markdown).sources);
+    await page.goto(`/t/${task.id}`);
+    const key = page.locator('[data-citation-key]');
+    if (!numbers.example) {
+      await expect(key).toHaveCount(0);
+      return;
+    }
+    await expect(key).toContainText(`are all source ${numbers.example.n}.`);
+    const id = numbers.example.ids[0]!;
+    await page.locator(`.report a.citation[data-passage="${id}"]`).first().click();
+    await expect(page.getByRole('complementary', { name: 'Evidence' }).getByRole('heading', { level: 2 })).toContainText(`source ${numbers.example.n} of ${numbers.total}`);
+  });
+}

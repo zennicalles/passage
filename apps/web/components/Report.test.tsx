@@ -60,4 +60,11 @@ describe('citations inside a Markdown table', () => {
     expect(out).toContain('<td data-label="Primary result">22.9% vs 25.7%</td>');
     expect(out).not.toContain('<th data-label');
   });
+
+  it('adds the citation\'s source to its spoken label and tooltip when the page knows it', () => {
+    const out = renderToStaticMarkup(<Report markdown="Claim [P6](https://x.org/a)." sourceOf={(id) => (id === 'P6' ? 'source 2 of 5' : undefined)} />);
+    expect(out).toContain('aria-label="Evidence P6, source 2 of 5"');
+    expect(out).toContain('title="Passage P6, source 2 of 5"');
+    expect(html('Claim [P6](https://x.org/a).')).toContain('aria-label="Evidence P6"');
+  });
 });

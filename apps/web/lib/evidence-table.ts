@@ -290,6 +290,41 @@ export function citedKinds(rows: EvidenceRow[]): string[] {
 }
 
 /** The report without its closing "## Sources" list, and that list (the page shows it folded, under the table). */
+/** Each cited passage's source number, read from the report's own numbered Sources list
+ *  ("3. [Title](url). Venue, 2022. Cited as P24, P25."), so the page and that list never disagree. */
+export interface SourceNumbers {
+  byPassage: Map<string, number>;
+  total: number;
+  /** The list's first source cited by more than one passage, for the key above the report. */
+  example?: { n: number; ids: string[] };
+}
+
+export function sourceNumbers(sources?: string): SourceNumbers {
+  const byPassage = new Map<string, number>();
+  let total = 0;
+  let example: SourceNumbers['example'];
+  for (const line of (sources ?? '').split('\n')) {
+    const item = /^(\d+)\.\s/.exec(line);
+    if (!item) continue;
+    const n = Number(item[1]);
+    total = Math.max(total, n);
+    const cited = /\bCited as (P\d+(?:,\s*P\d+)*)\./.exec(line);
+    if (!cited) continue;
+    const ids = cited[1]!.split(/,\s*/);
+    for (const id of ids) if (!byPassage.has(id)) byPassage.set(id, n);
+    if (!example && ids.length > 1) example = { n, ids };
+  }
+  return { byPassage, total, example };
+}
+
+/** "P24 and P25", "P105, P106 and P107", "P1, P5 and 3 more". */
+export function listPassageIds(ids: string[]): string {
+  if (ids.length <= 1) return ids.join('');
+  if (ids.length === 2) return `${ids[0]} and ${ids[1]}`;
+  if (ids.length === 3) return `${ids[0]}, ${ids[1]} and ${ids[2]}`;
+  return `${ids.slice(0, 2).join(', ')} and ${ids.length - 2} more`;
+}
+
 export function splitSources(markdown: string): { body: string; sources?: string } {
   const match = /^##\s+Sources\s*$/m.exec(markdown);
   if (!match) return { body: markdown };
