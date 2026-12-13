@@ -180,6 +180,19 @@
   radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 0.14), transparent) right / 0.9rem 100% no-repeat scroll,
   var(--panel); }
 .report th { font-weight: 600; color: var(--muted); font-size: 0.75rem; background: var(--sunk); }
+/* On a phone a wide table (four columns or more, the key studies) shows each row as a card, every cell under its
+   column's name, so no column is hidden off the side. The headings stay for screen readers. */
+@media (max-width: 40rem) {
+  .report table:has(th:nth-child(4)) { display: block; width: auto; overflow: visible; background: none; border: 0; border-radius: 0; }
+  .report table:has(th:nth-child(4)) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .report table:has(th:nth-child(4)) tbody, .report table:has(th:nth-child(4)) tr { display: block; }
+  .report table:has(th:nth-child(4)) tr { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; margin-bottom: 0.75rem; }
+  .report table:has(th:nth-child(4)) td { display: block; min-width: 0; max-width: none; padding: 0.5rem 0.85rem; }
+  .report table:has(th:nth-child(4)) tr td { border-bottom: 1px solid var(--rule); }
+  .report table:has(th:nth-child(4)) tr td:last-child { border-bottom: 0; }
+  .report table:has(th:nth-child(4)) td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 0.1rem;
+    font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.02em; color: var(--muted); }
+}
 .report th, .report td { border-bottom: 1px solid var(--rule); padding: 0.55rem 0.85rem; text-align: left; vertical-align: top; }
 .report tr:last-child td { border-bottom: 0; }
 .report a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 3px; }
@@ -200,7 +213,10 @@
    Grain, a faint surface and three large soft shades drifting slowly. Full on the home page, quieter on reading
    pages so it never sits behind table text, quieter again on a phone. */
 .paper { --grain: 0.14; --surface: 0.15; --fibres: 0.5;
-  position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--paper); pointer-events: none; }
+  position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--paper); pointer-events: none;
+  /* The full window width: with scrollbar-gutter: stable the box stopped a scrollbar's width short of the right edge
+     even where no scrollbar is drawn, leaving a flat strip. A scrollbar, where there is one, draws over it. */
+  right: auto; width: 100vw; }
 .paper-quiet { --grain: 0.06; --fibres: 0.3; }
 @media (max-width: 40rem) {
   .paper { --grain: 0.08; }

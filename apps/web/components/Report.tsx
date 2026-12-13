@@ -9,6 +9,34 @@ import { safeUrl } from '@/lib/safe-url';
 
 export const CITATION_TEXT = /^P\d+$/;
 
+interface HastNode { type: string; tagName?: string; value?: string; properties?: Record<string, unknown>; children?: HastNode[] }
+
+const hastText = (node: HastNode): string => node.type === 'text' ? node.value ?? '' : (node.children ?? []).map(hastText).join('');
+
+/** Gives every table cell its column's heading as data-label, so on a phone a wide table can show each row as a card
+ *  ("Primary result: ...") instead of hiding columns off the side. Runs after sanitizing, which would drop it. */
+function labelTableCells() {
+  return (tree: unknown) => {
+    const walk = (node: HastNode) => {
+      if (node.tagName === 'table') {
+        const rows: HastNode[] = [];
+        const collect = (n: HastNode) => { if (n.tagName === 'tr') rows.push(n); else n.children?.forEach(collect); };
+        collect(node);
+        const cells = (row: HastNode) => (row.children ?? []).filter((c) => c.tagName === 'th' || c.tagName === 'td');
+        const head = rows.find((row) => cells(row).every((c) => c.tagName === 'th'));
+        const labels = head ? cells(head).map((c) => hastText(c).trim()) : [];
+        for (const row of rows) {
+          if (row === head) continue;
+          cells(row).forEach((cell, i) => { if (labels[i]) cell.properties = { ...cell.properties, dataLabel: labels[i] }; });
+        }
+        return;
+      }
+      node.children?.forEach(walk);
+    };
+    walk(tree as HastNode);
+  };
+}
+
 function textOf(children: React.ReactNode): string {
   return Array.isArray(children) ? children.map(textOf).join('') : typeof children === 'string' ? children : '';
 }
@@ -47,7 +75,7 @@ export function Report({ markdown, onCitation }: ReportProps) {
   const body = useMemo(() => (
     <Markdown
       remarkPlugins={[remarkGfm]}
-      rehypePlugins={[rehypeSanitize]}
+      rehypePlugins={[rehypeSanitize, labelTableCells]}
       skipHtml
       disallowedElements={['img']}
       unwrapDisallowed
