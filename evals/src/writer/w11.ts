@@ -7,8 +7,8 @@
 //   sentences   section, cited passage ids, and length in characters
 //   calls       per model call, its output tokens and output limit
 //   flags       per number flag, whether it carries a name and whether it carries foundIn
-//   node --conditions=source src/writer/w11.ts slim --from <runs/w11 dir> --to runs/writer-slim/w11
-//   node --conditions=source src/writer/w11.ts count [--dir runs/writer-slim/w11]   writes runs/w11/code.json
+//   node --conditions=source src/writer/w11.ts slim --from <runs/w11 dir> --to runs/w11/slim
+//   node --conditions=source src/writer/w11.ts count [--dir runs/w11/slim]   writes runs/w11/code.json
 import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,7 +16,7 @@ import type { Source, WrittenSentence } from '@research-service/shared';
 import { designCount, OBSERVATIONAL } from '../../../packages/research/experiments/writer/design-check.ts';
 import { tierOf } from '../../../packages/research/src/write.ts';
 
-export const W11_DIR = fileURLToPath(new URL('../../runs/writer-slim/w11', import.meta.url));
+export const W11_DIR = fileURLToPath(new URL('../../runs/w11/slim', import.meta.url));
 export const W11_CODE = fileURLToPath(new URL('../../runs/w11/code.json', import.meta.url));
 export const TUNING = ['Q1', 'Q2', 'Q4', 'Q5', 'Q7', 'Q9'] as const;
 export const ARMS = ['A', 'B'] as const;
