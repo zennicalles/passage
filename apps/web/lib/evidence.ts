@@ -118,6 +118,8 @@ export function passageForReading(text: string): string {
     // A URL has no spaces: without that limit, an image cut off mid-URL swallowed the text up to the next ")".
     .replace(/!\[[^\]]*\]\([^)\s]*\)/g, '')
     .replace(/\[([^\]]*)\]\((https?:[^)\s]*)\)/g, (_m, words: string, url: string) => words.trim() || url)
+    // A link with no address keeps its words ("[material were not ...]()"); one with no words either goes.
+    .replace(/\[([^\]]*)\]\(\s*\)/g, '$1')
     // Crawled pages keep their heading and bold markers ("#### **Absence of ...**"): keep the words, drop the marks.
     // A single "#" or "*" stays: it can be meaningful ("#1", "P<0.05*").
     .replace(/(^|\s)(?:#{2,6}|#(?=\s))\s+/gm, '$1')
@@ -125,6 +127,9 @@ export function passageForReading(text: string): string {
     .replace(/\*\*([^*\n]+?)\*\*/g, '$1')
     .replace(/\*\*/g, '') // a bold run cut off at the passage's edge
     .replace(/__([^_\n]+?)__/g, '$1')
+    // Italics around words ("*16, 17*"): the words stay. Only a pair that opens after a space or bracket and closes
+    // before one, touching words on its inner sides, so a footnote or significance mark ("HR 0.80*", "p<0.05*") stays.
+    .replace(/(^|[\s([])\*(?=[^\s*])([^*\n]{0,200}?[^\s*])\*(?=$|[\s).,;:\]])/gm, '$1$2')
     // Full-text figure and table wrappers (<FG id=...>, <F href=...>, <TB>): keep what they hold.
     .replace(/<\/?(?:FG|F|TB)(?:\s[^>]*)?>/g, '')
     // A link inside the page keeps its words ("[Ion Errea](#auth)"); a reference mark ("[4](#Aff4)") goes whole, since
