@@ -9,8 +9,8 @@ passage it cites. Sections written by code (the as-of line, "Gaps in the evidenc
 - **API:** https://api-swvnonoweq-ew.a.run.app (public; every route but `/health` needs the reviewer key, sent separately)
 
 **Start here:** open the web app, open a finished example, and click any numbered citation to see the passage
-behind the sentence. The dexamethasone example's headline has a known fault: it gives a figure for all
-patients to two subgroups ([limits](#known-limitations)).
+behind the sentence. Each example is a single run, published as it came; their known
+faults are under [Known limitations](#known-limitations).
 
 ```bash
 API=https://api-swvnonoweq-ew.a.run.app; KEY=<reviewer key>
@@ -285,17 +285,16 @@ reach the writer by content ([more](docs/experiments.md#what-i-would-try-next)).
 
 ## Example output
 
-From the final dexamethasone task, `76krjh3eujdwznyoc63d`, in `evals/examples/76krjh3eujdwznyoc63d/`:
+From the dexamethasone task in the set before, `76krjh3eujdwznyoc63d`, in `evals/examples/76krjh3eujdwznyoc63d/`:
 `queries.json` (every Valyu search in order, with its settings, cost and results), `sources.json` (the selected
 sources, their metadata and which passages the report cites) and `report.md` (the report as served).
 
-The home page links four example tasks: dexamethasone (`76krjh3eujdwznyoc63d`), LK-99 (`llpmcphnuchuenxo6kec`),
-an invented drug, nothing found (`qy7wmch6i53unwkhry7i`), and a simulated provider failure
-(`i4q4vulggehg3hxzlchi`). I remade the examples once, because the code that lays out the report changed; each is a
-single run, published whatever it showed, and the set before stays openable. **The live set's faults:** the
-dexamethasone headline gives the overall rate ratio to two subgroups, a table label is wrong, and COVIDSTEROID2 is
-listed as a gap because its registry has no posted results; LK-99 searched the trial registry for a physics
-question. All are listed with the earlier set in [docs/system.md](docs/system.md#example-output).
+The home page links four example tasks, made once on the final version: dexamethasone (`fdcm4vefexalgpchfaxv`),
+LK-99 (`yhszzxkvvvdikp4525tz`), an invented drug, nothing found (`hscpa7ug2eovfow2s3ov`), and a simulated provider
+failure (`fdnipsci5dxluxzawumb`). Each is a single run, published whatever it showed. I remade the examples twice,
+because the code that lays out the report changed; the sets before stay openable, and their faults (a headline that
+gives the overall figure to two subgroups, a wrong table label) are listed with them in
+[docs/system.md](docs/system.md#example-output).
 
 ## Local setup, environment variables, tests and deploy
 
@@ -309,6 +308,9 @@ pnpm test                      # every unit and contract test, the website's too
 pnpm test:store                # starts the Firestore emulator (needs the gcloud CLI component and Java) and runs every test, none skipped
 pnpm verify:clean              # a fresh clone of HEAD: install, typecheck, lint, every test (emulator ones too), the bundle check
 ```
+
+On every push to main, GitHub Actions runs the commit-message rule, the typecheck, lint and every test on the Firestore
+emulator ([its runs](https://github.com/zennicalles/passage/actions/workflows/checks.yml)).
 
 Running the real backend on your machine (it makes real, paid calls), the emulator tests, the browser tests and
 what `verify:clean` runs are in [docs/setup.md](docs/setup.md).
@@ -359,12 +361,12 @@ The three a user is most likely to meet ([every limitation](docs/limitations.md)
   <!-- claim: heldout-w10 -->.
 
 A figure can be given to the wrong group. I read all 72 saved headline and answer sentences that pair a ratio with
-a patient group; 1 gives the overall figure to a subgroup, the dexamethasone example's
-headline <!-- claim: writer-subgroup-check -->. The reading
+a patient group; 1 gives the overall figure to a subgroup: the headline of an earlier
+dexamethasone example (`76krjh3eujdwznyoc63d`) <!-- claim: writer-subgroup-check -->. The reading
 was not blind. A check by proximity would fire on 57 of the 72, all but one on right sentences, so it is not built.
 
 Also: the writer is not told to rank randomised above observational evidence, and no code check reads which
-patients a figure is said of or the words of a study's label; the live examples show both ([example
+patients a figure is said of or the words of a study's label; earlier examples show both ([example
 output](#example-output)). Papers, the trial registry and the web are searched
 on every question, a physics one included. A step that read each question as clinical or not, and searched
 preprints in place of the registry for the rest, was tried and failed the rule I set before its run: it gained on

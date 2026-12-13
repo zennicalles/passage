@@ -152,7 +152,7 @@ run each, my scorer ([per measure](evaluation.md#a-reference-point-valyu-deepres
 
 ## Example output
 
-From the final dexamethasone task, `76krjh3eujdwznyoc63d`, in `evals/examples/76krjh3eujdwznyoc63d/`:
+From the dexamethasone task `76krjh3eujdwznyoc63d` (the set before), in `evals/examples/76krjh3eujdwznyoc63d/`:
 - `queries.json`: every Valyu search in the order run, with its sub-question or named study, family, datasets,
   settings, result count, cost and time, and the results it returned (title, URL, and which source each became);
 - `sources.json`: the selected sources with their metadata (kind, dataset, DOI, PMID, PMCID or NCT number, date,
@@ -164,23 +164,27 @@ It is built from the stored task and its ledger by `evals/src/run/example-output
 ledger stores each search's response, not its request, so the settings shown are what the pipeline's code at that
 commit sends (the script refuses to run if that code has changed), not a record of the request itself.
 
-The home page links four example tasks, each one unselected run on the final version: dexamethasone
-(`76krjh3eujdwznyoc63d`), LK-99 (`llpmcphnuchuenxo6kec`), an invented drug, nothing found
-(`qy7wmch6i53unwkhry7i`), and a simulated provider failure (`i4q4vulggehg3hxzlchi`). I remade the examples once,
-because the code that lays out the report changed after the set before was made; each is a single run, published
-whatever it showed. The set before stays openable: dexamethasone (`fprjqda6xiuwwwhcocob`), LK-99
-(`azdkv4ihkuqelwzmi6n6`), nothing found (`xzrsarkd7kzu6hv7lg4s`) and the failure (`gmpheg4p53qqy7pn5da6`), with
-`evals/examples/fprjqda6xiuwwwhcocob/` beside the new folder. What differed between the two sets is run-to-run
+The home page links four example tasks, each one unselected run on the final version (13 Dec): dexamethasone
+(`fdcm4vefexalgpchfaxv`), LK-99 (`yhszzxkvvvdikp4525tz`), an invented drug, nothing found
+(`hscpa7ug2eovfow2s3ov`), and a simulated provider failure (`fdnipsci5dxluxzawumb`). They were made after the
+gaps section's registry wording changed; the final dexamethasone headline states RECOVERY's overall rate ratio for
+all patients.
+
+The two sets before stay openable. The set before: dexamethasone (`76krjh3eujdwznyoc63d`), LK-99
+(`llpmcphnuchuenxo6kec`), nothing found (`qy7wmch6i53unwkhry7i`) and the failure (`i4q4vulggehg3hxzlchi`). The one
+before that: dexamethasone (`fprjqda6xiuwwwhcocob`), LK-99 (`azdkv4ihkuqelwzmi6n6`), nothing found
+(`xzrsarkd7kzu6hv7lg4s`) and the failure (`gmpheg4p53qqy7pn5da6`), with `evals/examples/fprjqda6xiuwwwhcocob/`.
+What differed between those two is run-to-run
 variation in the plan: the earlier dexamethasone run's plan named CAPE COD (a pneumonia trial), and its answer set a
-2022 meta-analysis that pools cohort studies beside RECOVERY ([Known limitations](../README.md#known-limitations)); the final
+2022 meta-analysis that pools cohort studies beside RECOVERY ([Known limitations](../README.md#known-limitations)); the later
 run's plan named RECOVERY, CoDEX and the prospective meta-analysis of randomised trials, all found and cited, and it
 puts its one cohort study under its own "Observational data" heading. The earlier LK-99 report had the original
-claim as its only key study; the final one adds five later studies to its table. The final reports have faults of their
+claim as its only key study; the later one adds five later studies to its table. The later reports have faults of their
 own, published as they came: the dexamethasone headline attaches RECOVERY's rate ratio for all patients to the
 ventilated and oxygen groups, whose own ratios are in the same cited passage (the answer below it states the overall
 figure correctly); its table gives a study a label the model got wrong; and the LK-99 gaps list names a paper the
 report cites through other copies. All three are under Known limitations. Three more in the same set: the
-dexamethasone gaps list puts COVIDSTEROID2 under "completed trials with no results posted" because its
+dexamethasone gaps list puts COVIDSTEROID2 under "completed trials with no results posted" (the heading then) because its
 registry record has no posted results, which is not the same as unpublished, and the search did not find a paper for
 it; the CoDEX row's intervention cell gives no dose where the other rows do; and the LK-99 task searched the
 clinical-trials registry twice for a physics question (both empty), because papers, trials and web are searched on
