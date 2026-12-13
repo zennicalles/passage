@@ -5,7 +5,7 @@
 // not in this list, or uses a word we never use for these results.
 //   node src/claims.ts                 rebuild claims/numbers.json from the runs
 //   node src/claims.ts check <file.md> [--section "<heading text>"]   check prose (whole file, or one section)
-import { readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LANDMARKS } from './retrieval/tuning-recount.ts';
@@ -56,6 +56,8 @@ const RAW_NOT_HERE: { ids: string[]; note: string }[] = [
     note: 'The full writer runs are not in the repository (sources\' passages). Slim copies holding what the count reads are in evals/runs/writer-slim, and a test recounts the flags and re-asks in code.json from them; own reports cited is the writer experiment\'s own count, not recounted here.' },
   { ids: ['writer-label-check'],
     note: 'Raw reports not in the repository: the saved writer runs and task views the count read (sources\' passages). The figures are read from the committed code.json, which src/writer/label-check.ts made from them; the research package\'s own script, written separately from the same definitions, gives the same rows.' },
+  { ids: ['retrieval-e23'],
+    note: 'Raw runs not in the repository: the E23 runs before and after (sources\' passages). The figures are recounted from the rows of the committed score-summary.json, which the research package\'s score.ts made from them.' },
   { ids: ['writer-subgroup-check'],
     note: 'Raw reports not in the repository: the saved writer runs and task views the count read (sources\' passages). The figures are read from the committed code.json, which src/writer/subgroup-check.ts made from them; a second script, written separately from the same definitions and not committed, fires on the same sentences.' },
   { ids: ['writer-reask-numbers'],
@@ -553,6 +555,42 @@ export function buildClaims(): Claim[] {
     countedBy: 'code',
     limit: `The narrow form was fitted after seeing where the check fired, so its ${lc.narrow} of ${lc.narrow} are in-sample. That those ${lc.narrow} are real mislabels is a reading by hand, not a blind one. A wrong name that appears in no held source cannot be caught by either form.` },
   [String(lc.narrow), String(lc.rows), String(lc.reports), String(lc.broad)]);
+
+  // E23, the question read as clinical or not: failed its recall rule, not shipped. Recounted here from the research
+  // package's scored rows, and the held-out check from the evaluation's own counts.
+  type E23Row = { arm: 'before' | 'after'; question: string; kind: string | null; held: string[]; trialsSearches: number; valyuUsd: number };
+  type E23Arm = { heldPerRepeat: number[]; held: number; runs: number; meanValyuUsd: number };
+  // The research package's experiment runs move to evals/experiments/retrieval: read the file where it is.
+  const e23File = ['experiments/retrieval/e23/score-summary.json', '../packages/research/experiments/runs/e23/score-summary.json'].find((p) => existsSync(root(p)));
+  if (!e23File) throw new Error('E23: score-summary.json not found');
+  const e23 = json<{ before: E23Arm; after: E23Arm; clause2: string; rows: E23Row[] }>(e23File);
+  const e23Arm = (arm: 'before' | 'after') => {
+    const rows = e23.rows.filter((r) => r.arm === arm);
+    const seen = new Map<string, number>();
+    const perRepeat = [0, 0];
+    for (const r of rows) {
+      const i = seen.get(r.question) ?? 0; // a question's first row is its first repeat
+      seen.set(r.question, i + 1);
+      perRepeat[i]! += r.held.length;
+    }
+    return { perRepeat, held: perRepeat[0]! + perRepeat[1]!, runs: rows.length, questions: seen.size, meanUsd: rows.reduce((n, r) => n + r.valyuUsd, 0) / rows.length };
+  };
+  const e23b = e23Arm('before'), e23a = e23Arm('after');
+  for (const [mine, theirs] of [[e23b, e23.before], [e23a, e23.after]] as const) {
+    if (mine.held !== theirs.held || mine.runs !== theirs.runs || mine.perRepeat.join() !== theirs.heldPerRepeat.join() || Math.abs(mine.meanUsd - theirs.meanValyuUsd) > 5e-6) throw new Error('E23: the recount from the rows differs from the summary');
+  }
+  const e23Read = new Set(e23.rows.filter((r) => r.arm === 'after' && r.kind === 'non_clinical').map((r) => r.question)).size;
+  const e23Trials = e23.rows.filter((r) => r.arm === 'after' && r.kind === 'non_clinical').reduce((n, r) => n + r.trialsSearches, 0);
+  const e23h = json<{ labelled: { clinical: number; non_clinical: number }; clinicalReadClinical: number; nonClinicalReadNonClinical: number }>('runs/e23-heldout/classify.json');
+  const usd3 = (x: number) => `$${x.toFixed(3)}`;
+  add({ id: 'retrieval-e23',
+    statement: `Reading the question as clinical or not, and choosing its sources from that, held ${e23a.held} key records against ${e23b.held} before, summed over two runs of each of ${e23a.questions} questions labelled outside medicine, at a higher mean Valyu cost per run (${usd3(e23a.meanUsd)} against ${usd3(e23b.meanUsd)}), so it was not shipped. On the ${e23h.labelled.clinical + e23h.labelled.non_clinical} held-out questions it read all ${e23h.clinicalReadClinical} clinical ones as clinical, and the ${e23h.labelled.non_clinical} outside medicine as clinical too, under its in-doubt rule`,
+    value: `${e23a.held} against ${e23b.held} key records`,
+    run: `${e23File.replace(/^\.\.\//, '').replace(/^experiments\//, 'evals/experiments/')} (the research package's score.ts; recounted here from its rows) and evals/runs/e23-heldout (classify.json); the change is kept at tag record/90c8f15`,
+    countedOn: `${e23a.questions} tuning and development questions labelled outside medicine, ${e23b.runs} saved runs before and ${e23a.runs} new runs after; the 13 held-out question texts, labelled by the evaluation before the classifier ran`,
+    countedBy: 'code',
+    limit: `Two runs a side: the per-run sums were ${e23b.perRepeat.join(' and ')} before and ${e23a.perRepeat.join(' and ')} after: the two ranges meet at 7. The before runs come from several earlier commits, and the key records of two questions were named after their before runs were seen, which can only favour before. The classifier read ${e23Read} of the ${e23a.questions} as outside medicine, and those runs made ${e23Trials} trial-registry searches. The cost is Valyu's only, per run. On the held-out set only ${e23h.labelled.non_clinical} question is outside medicine.` },
+  [e23a.held, e23b.held, e23a.questions, usd3(e23a.meanUsd), usd3(e23b.meanUsd), e23h.labelled.clinical + e23h.labelled.non_clinical, e23h.clinicalReadClinical, e23h.labelled.non_clinical, ...e23b.perRepeat, ...e23a.perRepeat, e23Read, e23Trials, e23b.runs, 13].map(String));
 
   // A subgroup-figure check, counted on saved reports; not built. The one wrong group is a reading by hand.
   const sg = json<{ reports: number; candidates: number; fires: number; window: number }>('runs/subgroup-check/code.json');
