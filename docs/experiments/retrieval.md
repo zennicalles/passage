@@ -663,7 +663,7 @@ Rule as fixed in "Planned" (E18, amended before the run). Code at b232235 (remov
 (script `run.ts`). One deep round-1 run per question (papers 15, web 10, trials 6, patents 9), 11 tuning questions
 plus q41; shallower arms are each planned search cut to its first N.
 
-| Arm | Blind records (of 17) | Landmarks (of 9: Q1, Q2, Q7, q41) | Valyu, round 1, 12 questions |
+| Arm | Blind records (of 17) | Landmarks held (of 11: Q1 1, Q2 4, Q7 3, q41 3) | Valyu, round 1, 12 questions |
 |---|---|---|---|
 | today (5/5/3/3) | 11 | 9 | $0.54 |
 | papers 10 / 15 | 11 / 11 | 9 / 9 | $0.58 / $0.61 |
