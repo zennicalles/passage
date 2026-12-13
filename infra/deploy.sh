@@ -51,7 +51,8 @@ ANTHROPIC_VERSION="$(latest_secret_version "$ANTHROPIC_SECRET")"
 API_KEYS_VERSION="$(latest_secret_version "$API_KEYS_SECRET")"
 
 # ---------- 2. Worker first: it must understand whatever the new api puts on the queue ----------
-# Private: ingress internal (Cloud Tasks counts as internal) and only tasks-invoker may call it.
+# Private: ingress internal (Cloud Tasks and Cloud Scheduler count as internal), and only two accounts may call it:
+# tasks-invoker (Cloud Tasks, for POST /run) and stale-sweeper (Cloud Scheduler, for POST /sweep, granted in 2b).
 # One task per instance, so a crash hurts one task and the instance's time is that task's compute.
 say "Deploy worker"
 gcloud run deploy worker --image="$IMAGE" --region="$REGION" \
