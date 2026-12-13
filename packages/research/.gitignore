@@ -1,6 +1,0 @@
-# Run folders hold raw Valyu responses (publisher text) and are kept out of git; the scripts that made them are kept.
-experiments/runs/**
-!experiments/runs/**/
-!experiments/runs/**/*.ts
-# A scored result with counts, IDs and costs only (no publishers' text), for the claims.
-!experiments/runs/**/*-summary.json
