@@ -2,8 +2,9 @@ import { createHash } from 'node:crypto';
 import type { SourceFamily } from '@research-service/shared';
 import { WRITER_SYSTEM, writerSchema } from './write-prompts.ts';
 
-// Every prompt here is untested against the model until billing opens. Text a user or a web page wrote is always
-// passed as JSON data after the instructions, never spliced into them.
+// Every prompt here was measured on real model calls; each version's hash is pinned in docs/experiments/retrieval.md
+// with the runs behind it. Text a user or a web page wrote is always passed as JSON data after the instructions,
+// never spliced into them.
 
 export const FAMILY_HELP: Readonly<Record<SourceFamily, string>> = {
   papers: 'peer-reviewed papers in PubMed (trial results, meta-analyses, reviews, mechanistic studies)',
