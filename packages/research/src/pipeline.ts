@@ -577,7 +577,9 @@ export function readKind(text: string): QuestionKindName | undefined {
  * that recorded its plan before this step existed keeps today's path, so its saved search keys keep their queries.
  */
 async function mayAskKind(ctx: PipelineContext): Promise<boolean> {
-  const [kindState, planState] = await Promise.all([ctx.stepState(KIND_STEP), ctx.stepState('plan-1-00')]);
+  // No stepState (an in-process run) means an empty ledger.
+  const state = (key: string) => (ctx.stepState ? ctx.stepState(key) : Promise.resolve(undefined));
+  const [kindState, planState] = await Promise.all([state(KIND_STEP), state('plan-1-00')]);
   return kindState === 'done' || planState === undefined;
 }
 
