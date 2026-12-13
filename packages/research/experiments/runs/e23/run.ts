@@ -6,14 +6,14 @@
 // Run from packages/research:
 //   node --conditions=source experiments/runs/e23/run.ts <out dir> <label> <repeats> <ids, comma-separated>
 //   ids: Q3, Q4, Q9 (tuning), Q12, Q13 (`runs/w7`), LK99 (the dev question q33).
-// Money: each task runs under the product's $0.40 cap; the script stops before a run once $0.60 Valyu is spent.
+// Money: each task runs under the product's $0.40 cap; the script stops before a run once $0.50 Valyu is spent (the item's cap is $0.60 in all).
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createAnthropicClient, createValyuClient } from '@research-service/providers';
 import { commitGuard } from '../../../../../scripts/commit-guard.mjs';
 import { runRetrieval } from '../../../src/retrieval.ts';
 
-const STOP_AT_VALYU_USD = 0.6;
+const STOP_AT_VALYU_USD = 0.5;
 const { label: commit } = commitGuard({ paths: ['packages/research/src', 'packages/shared/src', 'packages/providers/src', 'package.json', 'pnpm-lock.yaml', 'packages/research/package.json', 'packages/research/experiments/runs/e23/run.ts'] });
 
 /** A key from the project's .env (outside the repo), never printed. */
