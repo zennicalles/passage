@@ -930,8 +930,8 @@ a prompt line ("a subgroup's figure must be that subgroup's") or a code check th
 words in the cited passage.
 
 **The count.** Over the same saved reports as the label check (234 reports; tuning runs and examples, no held-out
-run), 72 headline and answer sentences hold a ratio and a group phrase. On my reading, 1 gives the figure to the wrong
-group: the example's headline. On dexamethasone at the shipped prompt that is 1 of 5 runs (the example, and none of
+run), 72 headline and answer sentences hold a ratio and a group phrase. I read all 72 (the writer, not blind): 1
+gives the figure to the wrong group, the example's headline, and it is among the 57 the check below fires on. On dexamethasone at the shipped prompt that is 1 of 5 runs (the example, and none of
 the four W11 replays of the earlier task's evidence).
 
 **Why neither fix is shipped.**
@@ -942,5 +942,5 @@ the four W11 replays of the earlier task's evidence).
   restated line fitted to one sentence is what W11 tested, and its test could show benefit only on the case it came
   from.
 
-**Caveat.** The 1 in 72 is my own reading of my own writer's output, not a blind one; only blind readers could count
-this class properly. The disclosure of the example's headline sits beside its link in the README.
+**Caveat.** 72 read, by the writer, not blind: the 1 in 72 is my reading of my own writer's output, and only blind
+readers could count this class properly. The counts of candidates and fires are evals' claim `writer-subgroup-check`. The disclosure of the example's headline sits beside its link in the README.
