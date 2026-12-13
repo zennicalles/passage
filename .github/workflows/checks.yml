@@ -1,0 +1,56 @@
+# The same checks as `pnpm verify:clean`, on GitHub: commit rule, frozen install, typecheck, lint, and every test,
+# including the store, worker and API tests that need the Firestore emulator. No secrets: provider calls are faked.
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the commit rule reads every commit HEAD can reach
+
+      - uses: pnpm/action-setup@v4 # version from package.json's packageManager
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - uses: actions/setup-java@v4 # the Firestore emulator runs on Java
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: google-github-actions/setup-gcloud@v2 # no sign-in: only the local emulator is used
+        with:
+          install_components: cloud-firestore-emulator
+
+      - name: Commit rule
+        run: node scripts/commit-messages.mjs
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Tests, with the Firestore emulator
+        run: pnpm test:store
