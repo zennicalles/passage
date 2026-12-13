@@ -522,7 +522,7 @@
    "statement": "Example q13: off 0 of 1 ($0.024, 10 s), on 1 of 1 ($0.054, 51 s), control 1 of 1 ($0.051, 49 s). Counter-case q40: off 2 of 2 ($0.055, 20 s), on 1 of 2 ($0.053, 30 s), control 1 of 2 ($0.058, 17 s)",
    "value": "q13 on 1 of 1; q40 on 1 of 2",
    "run": "evals/runs/task3-example (example.json, from evals/runs/heldout-1)",
-   "countedOn": "one held-out question each, first run of each arm, chosen by the rule in RULE.md (committed before looking)",
+   "countedOn": "one held-out question each, first run of each setting, chosen by the rule in RULE.md (committed before looking)",
    "countedBy": "code",
    "limit": "Two questions, one run each: they show the mechanism and its limit, not a rate. In the example the extra-searches control found the study too.",
    "figures": [
@@ -557,7 +557,7 @@
    "statement": "On the 13 held-out questions, blind readers under the sources instrument marked 547 of 615 cited sentences in the shipped writer's reports supported (89%, 86 to 91), 67 partly supported and 1 not supported; 13 of 13 reports completed, at $0.018 and 93 s of writing a report",
    "value": "547/615",
    "run": "evals/runs/heldout-final (tally.json, plan.json; labels in heldout-final-readers)",
-   "countedOn": "every cited sentence of one report per held-out question, written by the shipped writer from the held-out run's saved evidence (arm on), instrument sources",
+   "countedOn": "every cited sentence of one report per held-out question, written by the shipped writer from the held-out run's saved evidence (named-study search on), instrument sources",
    "countedBy": "blind readers",
    "limit": "15 sentences went unanswered (the reader declined them). One report per question; the readers are one model family. The tuning full set under the same instrument was 89%, on different questions. Raw runs not in the repository: the held-out reports and their saved evidence (held-out content and sources' passages). The figures are read from the committed counts, readers' labels and hand reads named in run, made from them by src/writer/heldout-score.ts and src/writer/number-flags.ts.",
    "figures": [
@@ -701,7 +701,7 @@
    "statement": "On the headline, answer and \"where the studies differ\" sentences of three tuning questions, blind readers marked supported: Haiku 5.5 at its default effort (shipped) 35 of 40 (88%), $0.017 and 92 s a report; Haiku 5.5 at effort high 48 of 53 (91%), $0.029 and 175 s a report; Sonnet 5.5 27 of 33 (82%), $0.205 and 48 s a report. At the shipped output limit, effort high was cut off on 6 first answers of 10 (each report then completed at effort low) and on 1 re-ask, whose report failed",
    "value": "35/40 / 48/53 / 27/33",
    "run": "evals/runs/e11 (tally.json, code.json, plan.json; labels in e11-readers)",
-   "countedOn": "Q2, Q5 and Q9 of the tuning set for the readers (sources instrument; reports from the same saved evidence); cost and time counted by code over every question each arm wrote (10, 10 and 5)",
+   "countedOn": "Q2, Q5 and Q9 of the tuning set for the readers (sources instrument; reports from the same saved evidence); cost and time counted by code over every question each setting wrote (10, 10 and 5)",
    "countedBy": "blind readers",
    "limit": "Three questions and part of each report: the ranges overlap and this shows no sign either way, not a ranking. Effort high was measured with a doubled output limit, so it is not the shipped setup. Raw runs not in the repository: the E11 reports and their saved evidence (sources' passages). The code counts are read from the committed code.json, which src/writer/e11.ts made from them.",
    "figures": [
@@ -736,7 +736,7 @@
    "statement": "On ten tuning questions, the table change raised the found named studies a report cites from 15 to 19 of 25, cut numbers not found in the cited passages from 16 to 5 and re-asks from 4 to 3 of 10, and empty key-studies cells on the five questions outside drug trials from 6 to 0; blind readers marked 63 of 70 key-studies cells supported before (90%) and 60 of 64 after (94%); a hand count found 0 and 0 result cells citing a secondary source while a held source of the study's own gave the result",
    "value": "cited 15→19 of 25; cells 63/70→60/64",
    "run": "evals/runs/w7-cells (code.json, tally.json, hand-count.json; labels in w7-cells-readers)",
-   "countedOn": "the same saved evidence for both arms (evals/runs/tuning-on-1), one report per question; readers on the key-studies cells of 4 of the questions (sources instrument); the hand count on 38 and 34 rows, plus 9 on two new questions (0 there)",
+   "countedOn": "the same saved evidence for both settings (evals/runs/tuning-on-1), one report per question; readers on the key-studies cells of 4 of the questions (sources instrument); the hand count on 38 and 34 rows, plus 9 on two new questions (0 there)",
    "countedBy": "code, hand-checked",
    "limit": "Tuning questions, one report each: the writer was changed on these. The readers' ranges overlap, so the cells show no loss, not a gain. Cited means a sentence cites a source the named-study search matched to the study. The full writer runs are not in the repository (sources' passages). Slim copies holding what the count reads are in evals/runs/writer-slim, and a test recounts the committed code.json from them with src/writer/w7-counts.ts.",
    "figures": [
@@ -781,7 +781,7 @@
    "statement": "Putting found named studies' sources first when the writer's input is cut raised the found named studies a report cites from 17 to 21 of 23 in one run and from 16 to 20 in a second; over both runs, numbers found in no cited passage and not a trial's name went from 10 to 4, re-asked reports from 6 to 3 of 12, and trial-name flags stayed at 1 and 1",
    "value": "cited 17→21 and 16→20 of 23; neither-kind flags 10→4; re-asks 6→3 of 12",
    "run": "evals/runs/w8 (code.json)",
-   "countedOn": "six tuning questions (Q1, Q2, Q5, Q7, Q9, Q11), the same saved evidence and writer prompt in every arm, two runs a side; cited as in writer-w7",
+   "countedOn": "six tuning questions (Q1, Q2, Q5, Q7, Q9, Q11), the same saved evidence and writer prompt in every setting, two runs a side; cited as in writer-w7",
    "countedBy": "code",
    "limit": "Tuning questions. Kept under a rule restated after the first run, whose original clause (numbers not found do not rise: 1 to 3) it failed; both runs are reported. The full writer runs are not in the repository (sources' passages). Slim copies holding what the count reads are in evals/runs/writer-slim, and a test recounts the committed code.json from them with src/writer/w7-counts.ts.",
    "figures": [
@@ -873,12 +873,12 @@
   },
   {
    "id": "writer-w10",
-   "statement": "Giving the writer only a named study's own report as its source (others held as related) kept the studies whose own report a report cites at 18 of 19 (18 before); in the first run, numbers found in no cited passage and not a trial's name went from 0 to 5, re-asked reports from 3 to 2 of 5; over four runs an arm on the question where they rose, those flags averaged 0.75 before and 1.0 after",
+   "statement": "Giving the writer only a named study's own report as its source (others held as related) kept the studies whose own report a report cites at 18 of 19 (18 before); in the first run, numbers found in no cited passage and not a trial's name went from 0 to 5, re-asked reports from 3 to 2 of 5; over four runs of each on the question where they rose, those flags averaged 0.75 before and 1.0 after",
    "value": "own cited 18→18 of 19; neither-kind flags 0→5, then means 0.75 and 1.0",
    "run": "evals/runs/w10 (code.json; the W10 experiment runs w10 and w10q5 at a36a6627d7ad, flags and re-asks recounted by src/writer/w7-counts.ts)",
-   "countedOn": "the five tuning questions whose writer input the rule changes (Q1, Q2, Q5, Q7, Q11), one run, then Q5 four times an arm; own reports cited is the report writer's own count under the new definition of own report, the flags and re-asks recounted by src/writer/w7-counts.ts",
+   "countedOn": "the five tuning questions whose writer input the rule changes (Q1, Q2, Q5, Q7, Q11), one run, then Q5 four times each; own reports cited is the writer experiment's own count under the new definition of own report, the flags and re-asks recounted by src/writer/w7-counts.ts",
    "countedBy": "code",
-   "limit": "Tuning questions. The first run failed its number-flag clause (0 to 5, one more allowed); a repeat on the one question where they rose, under a rule fixed before it, settled it. Four of the five flags were figures the writer worked out, not copied. The full writer runs are not in the repository (sources' passages). Slim copies holding what the count reads are in evals/runs/writer-slim, and a test recounts the flags and re-asks in code.json from them; own reports cited is the report writer's own count, not recounted here.",
+   "limit": "Tuning questions. The first run failed its number-flag clause (0 to 5, one more allowed); a repeat on the one question where they rose, under a rule fixed before it, settled it. Four of the five flags were figures the writer worked out, not copied. The full writer runs are not in the repository (sources' passages). Slim copies holding what the count reads are in evals/runs/writer-slim, and a test recounts the flags and re-asks in code.json from them; own reports cited is the writer experiment's own count, not recounted here.",
    "figures": [
     "18",
     "19",
@@ -895,7 +895,7 @@
    "statement": "A rule that randomised evidence leads the answer was tested once and not shipped: at the shipped prompt, 0 of 4 replays of the published dexamethasone task's evidence put the meta-analysis that pools cohort studies in the headline or answer, so the rule had nothing to remove; it also lengthened one answer by 20.4% and raised re-asks from 1 to 2 of 6 and numbers the report checker found in no passage from 1 to 4",
    "value": "published task: 0 of 4 shipped-prompt replays; observational answer sentences beside randomised 0→0 (replays), 0→0 (tuning)",
    "run": "evals/runs/w11 (code.json, recounted by src/writer/w11.ts from the slim copies in evals/runs/w11/slim.json)",
-   "countedOn": "six tuning questions (Q1, Q2, Q4, Q5, Q7, Q9) one run per arm, and four replays per arm of the published dexamethasone task's saved evidence (writer only, no searches)",
+   "countedOn": "six tuning questions (Q1, Q2, Q4, Q5, Q7, Q9) one run per setting, and four replays per setting of the published dexamethasone task's saved evidence (writer only, no searches)",
    "countedBy": "code",
    "limit": "Blind readers were not run: the clauses fixed before the runs had already decided that the rule does not ship, so no reader result could change it. Single runs per question; the length, re-ask and flag margins are within what one run can vary by. The four replays are of the task the rule was written from, so they are in-sample; the published report came from one earlier run, and why it differed is not measured.",
    "figures": [
@@ -914,7 +914,7 @@
    "run": "evals/runs/label-check (code.json, counted by src/writer/label-check.ts)",
    "countedOn": "every saved writer run and published task view, 234 reports with 935 key-studies rows; none held out",
    "countedBy": "code",
-   "limit": "The narrow form was fitted after seeing where the check fired, so its 2 of 2 are in-sample. That those 2 are real mislabels is the report writer's own reading of its own output, not a blind one. A wrong name that appears in no held source cannot be caught by either form. Raw reports not in the repository: the saved writer runs and task views the count read (sources' passages). The figures are read from the committed code.json, which src/writer/label-check.ts made from them; the research package's own script, written separately from the same definitions, gives the same rows.",
+   "limit": "The narrow form was fitted after seeing where the check fired, so its 2 of 2 are in-sample. That those 2 are real mislabels is a reading by hand, not a blind one. A wrong name that appears in no held source cannot be caught by either form. Raw reports not in the repository: the saved writer runs and task views the count read (sources' passages). The figures are read from the committed code.json, which src/writer/label-check.ts made from them; the research package's own script, written separately from the same definitions, gives the same rows.",
    "figures": [
     "2",
     "935",
@@ -924,12 +924,12 @@
   },
   {
    "id": "writer-subgroup-check",
-   "statement": "In 234 saved reports, 72 headline and answer sentences pair a ratio with a patient group; the report writer, reading them, found 1 that gives the overall figure to a subgroup, and a check by proximity, not built, fires on 57 of the 72 (no word of the group within 120 characters of the ratio in the cited passages)",
+   "statement": "In 234 saved reports, 72 headline and answer sentences pair a ratio with a patient group; read by hand, 1 gives the overall figure to a subgroup, and a check by proximity, not built, fires on 57 of the 72 (no word of the group within 120 characters of the ratio in the cited passages)",
    "value": "1 wrong of 72; check fires on 57",
    "run": "evals/runs/subgroup-check (code.json, counted by src/writer/subgroup-check.ts)",
    "countedOn": "every saved writer run and published task view, 234 reports; none held out",
    "countedBy": "code, hand-checked",
-   "limit": "The 1 wrong group comes from the report writer reading all 72 sentences of its own output, not blind. The check's patterns and window were set while looking at these reports, so its rate is in-sample, and it is mostly false alarms: 57 fires for 1 wrong. A wrong group whose words happen to sit near the ratio cannot be caught. Raw reports not in the repository: the saved writer runs and task views the count read (sources' passages). The figures are read from the committed code.json, which src/writer/subgroup-check.ts made from them; the report writer's own script, written separately from the same definitions, fires on the same sentences.",
+   "limit": "The 1 wrong group comes from reading all 72 sentences by hand, not blind. The check's patterns and window were set while looking at these reports, so its rate is in-sample, and it is mostly false alarms: 57 fires for 1 wrong. A wrong group whose words happen to sit near the ratio cannot be caught. Raw reports not in the repository: the saved writer runs and task views the count read (sources' passages). The figures are read from the committed code.json, which src/writer/subgroup-check.ts made from them; a second script, written separately from the same definitions and not committed, fires on the same sentences.",
    "figures": [
     "234",
     "72",
@@ -943,7 +943,7 @@
    "statement": "Adding numbers not found to the writer's one re-ask cut those flags only from 60 to 52 on 20 reports, while re-asks rose from 9 to 18 (45% to 90%) and mean writing time from 46 s to 62 s; it was not kept",
    "value": "flags 60→52; re-asks 45%→90%",
    "run": "evals/runs/w4b (code.json)",
-   "countedOn": "the same 20 saved evidence sets for both arms (ten tuning questions, two repeats)",
+   "countedOn": "the same 20 saved evidence sets for both settings (ten tuning questions, two repeats)",
    "countedBy": "code",
    "limit": "Tuning questions; the writer prompt of that time, not the shipped one. Raw runs not in the repository: the W4 and W4b writer runs (sources' passages). The figures are read from the committed code.json counted from them.",
    "figures": [
@@ -1140,7 +1140,7 @@
    "run": "evals/runs/tuning-recount (rows.json, recounted from the research package's E18 run folders)",
    "countedOn": "11 tuning questions and q41, one repeat",
    "countedBy": "code",
-   "limit": "Tuning set: the questions these choices were tuned on, so the figures favour the chosen settings; key records and landmark studies named by us before the runs; our scorer. One repeat; cost per arm was printed by the run script, not saved, so it is not stated here. Raw runs not in the repository: the research package's run folders (sources' passages). The figures are read from the committed evals/runs/tuning-recount/rows.json, which src/retrieval/tuning-recount.ts made from them.",
+   "limit": "Tuning set: the questions these choices were tuned on, so the figures favour the chosen settings; key records and landmark studies named by us before the runs; our scorer. One repeat; cost per setting was printed by the run script, not saved, so it is not stated here. Raw runs not in the repository: the research package's run folders (sources' passages). The figures are read from the committed evals/runs/tuning-recount/rows.json, which src/retrieval/tuning-recount.ts made from them.",
    "figures": [
     "11",
     "17",
@@ -1173,7 +1173,7 @@
    "statement": "Run to run, the fixed pipeline kept a key study in one repeat but not another 10 times in 58 pairwise chances",
    "value": "10 of 58",
    "run": "evals/runs/tuning-recount (rows.json, recounted from the research package's E10 run folders)",
-   "countedOn": "10 tuning questions × 3 repeats (arm A), each pair of repeats",
+   "countedOn": "10 tuning questions × 3 repeats (the fixed pipeline), each pair of repeats",
    "countedBy": "code",
    "limit": "Tuning set: the questions these choices were tuned on, so the figures favour the chosen settings; key records and landmark studies named by us before the runs; our scorer. The code these runs used is an early state that is not in the submitted repository. Raw runs not in the repository: the research package's run folders (sources' passages). The figures are read from the committed evals/runs/tuning-recount/rows.json, which src/retrieval/tuning-recount.ts made from them.",
    "figures": [

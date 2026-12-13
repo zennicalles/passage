@@ -53,11 +53,11 @@ const RAW_NOT_HERE: { ids: string[]; note: string }[] = [
   { ids: ['writer-w7', 'writer-left-out', 'writer-w8', 'writer-flag-variance'],
     note: 'The full writer runs are not in the repository (sources\' passages). Slim copies holding what the count reads are in evals/runs/writer-slim, and a test recounts the committed code.json from them with src/writer/w7-counts.ts.' },
   { ids: ['writer-w10'],
-    note: 'The full writer runs are not in the repository (sources\' passages). Slim copies holding what the count reads are in evals/runs/writer-slim, and a test recounts the flags and re-asks in code.json from them; own reports cited is the report writer\'s own count, not recounted here.' },
+    note: 'The full writer runs are not in the repository (sources\' passages). Slim copies holding what the count reads are in evals/runs/writer-slim, and a test recounts the flags and re-asks in code.json from them; own reports cited is the writer experiment\'s own count, not recounted here.' },
   { ids: ['writer-label-check'],
     note: 'Raw reports not in the repository: the saved writer runs and task views the count read (sources\' passages). The figures are read from the committed code.json, which src/writer/label-check.ts made from them; the research package\'s own script, written separately from the same definitions, gives the same rows.' },
   { ids: ['writer-subgroup-check'],
-    note: 'Raw reports not in the repository: the saved writer runs and task views the count read (sources\' passages). The figures are read from the committed code.json, which src/writer/subgroup-check.ts made from them; the report writer\'s own script, written separately from the same definitions, fires on the same sentences.' },
+    note: 'Raw reports not in the repository: the saved writer runs and task views the count read (sources\' passages). The figures are read from the committed code.json, which src/writer/subgroup-check.ts made from them; a second script, written separately from the same definitions and not committed, fires on the same sentences.' },
   { ids: ['writer-reask-numbers'],
     note: 'Raw runs not in the repository: the W4 and W4b writer runs (sources\' passages). The figures are read from the committed code.json counted from them.' },
   { ids: ['retrieval-preprints'],
@@ -321,7 +321,7 @@ export function buildClaims(): Claim[] {
   add({ id: 'task3-example',
     statement: `Example ${ex.example.id}: ${exLine(ex.example)}. Counter-case ${ex.counter.id}: ${exLine(ex.counter)}`,
     value: `${ex.example.id} on ${ex.example.on.foundOf}; ${ex.counter.id} on ${ex.counter.on.foundOf}`, run: 'evals/runs/task3-example (example.json, from evals/runs/heldout-1)',
-    countedOn: 'one held-out question each, first run of each arm, chosen by the rule in RULE.md (committed before looking)', countedBy: 'code',
+    countedOn: 'one held-out question each, first run of each setting, chosen by the rule in RULE.md (committed before looking)', countedBy: 'code',
     limit: 'Two questions, one run each: they show the mechanism and its limit, not a rate. In the example the extra-searches control found the study too.' },
   [...exFigs(ex.example), ...exFigs(ex.counter)]);
 
@@ -335,7 +335,7 @@ export function buildClaims(): Claim[] {
   add({ id: 'heldout-writer',
     statement: `On the ${hw.reports} held-out questions, blind readers under the ${hoi} instrument marked ${hw.supported.k} of ${hw.supported.n} cited sentences in the shipped writer's reports supported (${Math.round((hw.supported.k / hw.supported.n) * 100)}%, ${r100(hw.supported.range[0])} to ${r100(hw.supported.range[1])}), ${hw.partly} partly supported and ${hw.notSupported} not supported; ${hw.completed} of ${hw.reports} reports completed, at $${hw.meanCostUsd.toFixed(3)} and ${Math.round(hw.meanSecs)} s of writing a report`,
     value: `${hw.supported.k}/${hw.supported.n}`, run: 'evals/runs/heldout-final (tally.json, plan.json; labels in heldout-final-readers)',
-    countedOn: `every cited sentence of one report per held-out question, written by the shipped writer from the held-out run's saved evidence (arm on), instrument ${hoi}`, countedBy: 'blind readers',
+    countedOn: `every cited sentence of one report per held-out question, written by the shipped writer from the held-out run's saved evidence (named-study search on), instrument ${hoi}`, countedBy: 'blind readers',
     limit: `${hw.unanswered} sentences went unanswered (the reader declined them). One report per question; the readers are one model family. The tuning full set under the same instrument was 89%, on different questions.` },
   [...rateFigures({ k: hw.supported.k, n: hw.supported.n }), r100(hw.supported.range[0]), r100(hw.supported.range[1]), String(hw.partly), String(hw.notSupported), String(hw.completed), String(hw.reports),
     ...usd(hw.meanCostUsd), String(Math.round(hw.meanSecs)), String(hw.unanswered), hoi, '89%']);
@@ -441,7 +441,7 @@ export function buildClaims(): Claim[] {
   add({ id: 'writer-model-choice',
     statement: `On the headline, answer and "where the studies differ" sentences of three tuning questions, blind readers marked supported: ${(['A', 'B', 'C'] as const).map(e11Arm).join('; ')}. At the shipped output limit, effort high was cut off on ${e11c.B32k.firstCutOffs} first answers of ${e11c.B32k.reports} (each report then completed at effort low) and on ${e11c.B32k.cutOffs - e11c.B32k.firstCutOffs} re-ask, whose report failed`,
     value: `${(['A', 'B', 'C'] as const).map((a) => `${e11[a].all.supported}/${e11[a].all.n}`).join(' / ')}`, run: 'evals/runs/e11 (tally.json, code.json, plan.json; labels in e11-readers)',
-    countedOn: 'Q2, Q5 and Q9 of the tuning set for the readers (sources instrument; reports from the same saved evidence); cost and time counted by code over every question each arm wrote (10, 10 and 5)', countedBy: 'blind readers',
+    countedOn: 'Q2, Q5 and Q9 of the tuning set for the readers (sources instrument; reports from the same saved evidence); cost and time counted by code over every question each setting wrote (10, 10 and 5)', countedBy: 'blind readers',
     limit: 'Three questions and part of each report: the ranges overlap and this shows no sign either way, not a ranking. Effort high was measured with a doubled output limit, so it is not the shipped setup.' },
   [...(['A', 'B', 'C'] as const).flatMap((a) => [...rateFigures({ k: e11[a].all.supported, n: e11[a].all.n }), ...usd(e11c[a].meanCostUsd), String(Math.round(e11c[a].meanSecs))]),
     String(e11c.B32k.firstCutOffs), String(e11c.B32k.reports), String(e11c.B32k.cutOffs - e11c.B32k.firstCutOffs),
@@ -459,7 +459,7 @@ export function buildClaims(): Claim[] {
   add({ id: 'writer-w7',
     statement: `On ten tuning questions, the table change raised the found named studies a report cites from ${w7.A.namedCited} to ${w7.B2.namedCited} of ${w7.A.namedFound}, cut numbers not found in the cited passages from ${w7.A.flags} to ${w7.B2.flags} and re-asks from ${w7.A.reAsked} to ${w7.B2.reAsked} of ${w7.A.reports}, and empty key-studies cells on the five questions outside drug trials from ${w7.A.emptyCellsNonTrial} to ${w7.B2.emptyCellsNonTrial}; blind readers marked ${w7r.A.all.supported} of ${w7r.A.all.n} key-studies cells supported before (${cellPct('A')}%) and ${w7r.B2.all.supported} of ${w7r.B2.all.n} after (${cellPct('B2')}%); a hand count found ${hA.secondaryWhileOwnHeldGivesResult} and ${hB.secondaryWhileOwnHeldGivesResult} result cells citing a secondary source while a held source of the study's own gave the result`,
     value: `cited ${w7.A.namedCited}→${w7.B2.namedCited} of ${w7.A.namedFound}; cells ${w7r.A.all.supported}/${w7r.A.all.n}→${w7r.B2.all.supported}/${w7r.B2.all.n}`, run: 'evals/runs/w7-cells (code.json, tally.json, hand-count.json; labels in w7-cells-readers)',
-    countedOn: `the same saved evidence for both arms (evals/runs/tuning-on-1), one report per question; readers on the key-studies cells of 4 of the questions (sources instrument); the hand count on ${hA.rows} and ${hB.rows} rows, plus ${hBn.rows} on two new questions (${hBn.secondaryWhileOwnHeldGivesResult} there)`, countedBy: 'code, hand-checked',
+    countedOn: `the same saved evidence for both settings (evals/runs/tuning-on-1), one report per question; readers on the key-studies cells of 4 of the questions (sources instrument); the hand count on ${hA.rows} and ${hB.rows} rows, plus ${hBn.rows} on two new questions (${hBn.secondaryWhileOwnHeldGivesResult} there)`, countedBy: 'code, hand-checked',
     limit: 'Tuning questions, one report each: the writer was changed on these. The readers\' ranges overlap, so the cells show no loss, not a gain. Cited means a sentence cites a source the named-study search matched to the study.' },
   [String(w7.A.namedCited), String(w7.B2.namedCited), String(w7.A.namedFound), String(w7.A.flags), String(w7.B2.flags), String(w7.A.reAsked), String(w7.B2.reAsked), String(w7.A.reports), String(w7.A.emptyCellsNonTrial), String(w7.B2.emptyCellsNonTrial),
     ...rateFigures({ k: w7r.A.all.supported, n: w7r.A.all.n }), ...rateFigures({ k: w7r.B2.all.supported, n: w7r.B2.all.n }), String(hA.secondaryWhileOwnHeldGivesResult), String(hB.secondaryWhileOwnHeldGivesResult), String(hA.rows), String(hB.rows), String(hBn.rows)]);
@@ -482,7 +482,7 @@ export function buildClaims(): Claim[] {
   add({ id: 'writer-w8',
     statement: `Putting found named studies' sources first when the writer's input is cut raised the found named studies a report cites from ${w8.B2r1.namedCited} to ${w8.Tr1.namedCited} of ${w8.B2r1.namedFound} in one run and from ${w8.B2r2.namedCited} to ${w8.Tr2.namedCited} in a second; over both runs, numbers found in no cited passage and not a trial's name went from ${bN} to ${tN}, re-asked reports from ${bR} to ${tR} of ${w8n}, and trial-name flags stayed at ${bName} and ${tName}`,
     value: `cited ${w8.B2r1.namedCited}→${w8.Tr1.namedCited} and ${w8.B2r2.namedCited}→${w8.Tr2.namedCited} of ${w8.B2r1.namedFound}; neither-kind flags ${bN}→${tN}; re-asks ${bR}→${tR} of ${w8n}`,
-    run: 'evals/runs/w8 (code.json)', countedOn: `six tuning questions (Q1, Q2, Q5, Q7, Q9, Q11), the same saved evidence and writer prompt in every arm, two runs a side; cited as in writer-w7`, countedBy: 'code',
+    run: 'evals/runs/w8 (code.json)', countedOn: `six tuning questions (Q1, Q2, Q5, Q7, Q9, Q11), the same saved evidence and writer prompt in every setting, two runs a side; cited as in writer-w7`, countedBy: 'code',
     limit: 'Tuning questions. Kept under a rule restated after the first run, whose original clause (numbers not found do not rise: 1 to 3) it failed; both runs are reported.' },
   [w8.B2r1.namedCited, w8.Tr1.namedCited, w8.B2r1.namedFound, w8.B2r2.namedCited, w8.Tr2.namedCited, bN, tN, bR, tR, w8n, bName, tName, w8.B2r1.flags, w8.Tr1.flags].map(String));
 
@@ -523,9 +523,9 @@ export function buildClaims(): Claim[] {
   const mean = (a: W10Arm[]) => a.reduce((n, x) => n + x.flagsNeither, 0) / a.length;
   const fmt = (x: number) => x.toFixed(2).replace(/0$/, '');
   add({ id: 'writer-w10',
-    statement: `Giving the writer only a named study's own report as its source (others held as related) kept the studies whose own report a report cites at ${w10.ownReportCited.new} of ${w10.ownReportCited.of} (${w10.ownReportCited.old} before); in the first run, numbers found in no cited passage and not a trial's name went from ${w10.firstRun.old.flagsNeither} to ${w10.firstRun.new.flagsNeither}, re-asked reports from ${w10.firstRun.old.reAsked} to ${w10.firstRun.new.reAsked} of ${w10.firstRun.old.reports}; over four runs an arm on the question where they rose, those flags averaged ${fmt(mean(w10.q5.old))} before and ${fmt(mean(w10.q5.new))} after`,
+    statement: `Giving the writer only a named study's own report as its source (others held as related) kept the studies whose own report a report cites at ${w10.ownReportCited.new} of ${w10.ownReportCited.of} (${w10.ownReportCited.old} before); in the first run, numbers found in no cited passage and not a trial's name went from ${w10.firstRun.old.flagsNeither} to ${w10.firstRun.new.flagsNeither}, re-asked reports from ${w10.firstRun.old.reAsked} to ${w10.firstRun.new.reAsked} of ${w10.firstRun.old.reports}; over four runs of each on the question where they rose, those flags averaged ${fmt(mean(w10.q5.old))} before and ${fmt(mean(w10.q5.new))} after`,
     value: `own cited ${w10.ownReportCited.old}→${w10.ownReportCited.new} of ${w10.ownReportCited.of}; neither-kind flags ${w10.firstRun.old.flagsNeither}→${w10.firstRun.new.flagsNeither}, then means ${fmt(mean(w10.q5.old))} and ${fmt(mean(w10.q5.new))}`,
-    run: 'evals/runs/w10 (code.json; the W10 experiment runs w10 and w10q5 at a36a6627d7ad, flags and re-asks recounted by src/writer/w7-counts.ts)', countedOn: 'the five tuning questions whose writer input the rule changes (Q1, Q2, Q5, Q7, Q11), one run, then Q5 four times an arm; own reports cited is the report writer\'s own count under the new definition of own report, the flags and re-asks recounted by src/writer/w7-counts.ts',
+    run: 'evals/runs/w10 (code.json; the W10 experiment runs w10 and w10q5 at a36a6627d7ad, flags and re-asks recounted by src/writer/w7-counts.ts)', countedOn: 'the five tuning questions whose writer input the rule changes (Q1, Q2, Q5, Q7, Q11), one run, then Q5 four times each; own reports cited is the writer experiment\'s own count under the new definition of own report, the flags and re-asks recounted by src/writer/w7-counts.ts',
     countedBy: 'code',
     limit: `Tuning questions. The first run failed its number-flag clause (${w10.firstRun.old.flagsNeither} to ${w10.firstRun.new.flagsNeither}, one more allowed); a repeat on the one question where they rose, under a rule fixed before it, settled it. Four of the five flags were figures the writer worked out, not copied.` },
   [w10.ownReportCited.old, w10.ownReportCited.new, w10.ownReportCited.of, w10.firstRun.old.flagsNeither, w10.firstRun.new.flagsNeither, w10.firstRun.old.reAsked, w10.firstRun.new.reAsked, w10.firstRun.old.reports, fmt(mean(w10.q5.old)), fmt(mean(w10.q5.new))].map(String));
@@ -538,7 +538,7 @@ export function buildClaims(): Claim[] {
     statement: `A rule that randomised evidence leads the answer was tested once and not shipped: at the shipped prompt, ${w11.A.replaysWithPooledMetaInAnswer} of 4 replays of the published dexamethasone task's evidence put the meta-analysis that pools cohort studies in the headline or answer, so the rule had nothing to remove; it also lengthened one answer by ${q4Rise} and raised re-asks from ${w11.A.reAsked} to ${w11.B.reAsked} of 6 and numbers the report checker found in no passage from ${w11.A.neither} to ${w11.B.neither}`,
     value: `published task: ${w11.A.replaysWithPooledMetaInAnswer} of 4 shipped-prompt replays; observational answer sentences beside randomised ${w11.A.replayCount}→${w11.B.replayCount} (replays), ${w11.A.tuningCount}→${w11.B.tuningCount} (tuning)`,
     run: 'evals/runs/w11 (code.json, recounted by src/writer/w11.ts from the slim copies in evals/runs/w11/slim.json)',
-    countedOn: 'six tuning questions (Q1, Q2, Q4, Q5, Q7, Q9) one run per arm, and four replays per arm of the published dexamethasone task\'s saved evidence (writer only, no searches)',
+    countedOn: 'six tuning questions (Q1, Q2, Q4, Q5, Q7, Q9) one run per setting, and four replays per setting of the published dexamethasone task\'s saved evidence (writer only, no searches)',
     countedBy: 'code',
     limit: 'Blind readers were not run: the clauses fixed before the runs had already decided that the rule does not ship, so no reader result could change it. Single runs per question; the length, re-ask and flag margins are within what one run can vary by. The four replays are of the task the rule was written from, so they are in-sample; the published report came from one earlier run, and why it differed is not measured.' },
   ['0', '4', '6', q4Rise, String(w11.A.reAsked), String(w11.B.reAsked), String(w11.A.neither), String(w11.B.neither), String(w11.A.replaysWithPooledMetaInAnswer)]);
@@ -551,19 +551,19 @@ export function buildClaims(): Claim[] {
     run: 'evals/runs/label-check (code.json, counted by src/writer/label-check.ts)',
     countedOn: `every saved writer run and published task view, ${lc.reports} reports with ${lc.rows} key-studies rows; none held out`,
     countedBy: 'code',
-    limit: `The narrow form was fitted after seeing where the check fired, so its ${lc.narrow} of ${lc.narrow} are in-sample. That those ${lc.narrow} are real mislabels is the report writer's own reading of its own output, not a blind one. A wrong name that appears in no held source cannot be caught by either form.` },
+    limit: `The narrow form was fitted after seeing where the check fired, so its ${lc.narrow} of ${lc.narrow} are in-sample. That those ${lc.narrow} are real mislabels is a reading by hand, not a blind one. A wrong name that appears in no held source cannot be caught by either form.` },
   [String(lc.narrow), String(lc.rows), String(lc.reports), String(lc.broad)]);
 
-  // A subgroup-figure check, counted on saved reports; not built. The one wrong group is the report writer's reading.
+  // A subgroup-figure check, counted on saved reports; not built. The one wrong group is a reading by hand.
   const sg = json<{ reports: number; candidates: number; fires: number; window: number }>('runs/subgroup-check/code.json');
-  const SG_WRONG = 1; // the report writer's reading of the candidate sentences, not counted by code
+  const SG_WRONG = 1; // read by hand from all the candidate sentences, not counted by code
   add({ id: 'writer-subgroup-check',
-    statement: `In ${sg.reports} saved reports, ${sg.candidates} headline and answer sentences pair a ratio with a patient group; the report writer, reading them, found ${SG_WRONG} that gives the overall figure to a subgroup, and a check by proximity, not built, fires on ${sg.fires} of the ${sg.candidates} (no word of the group within ${sg.window} characters of the ratio in the cited passages)`,
+    statement: `In ${sg.reports} saved reports, ${sg.candidates} headline and answer sentences pair a ratio with a patient group; read by hand, ${SG_WRONG} gives the overall figure to a subgroup, and a check by proximity, not built, fires on ${sg.fires} of the ${sg.candidates} (no word of the group within ${sg.window} characters of the ratio in the cited passages)`,
     value: `${SG_WRONG} wrong of ${sg.candidates}; check fires on ${sg.fires}`,
     run: 'evals/runs/subgroup-check (code.json, counted by src/writer/subgroup-check.ts)',
     countedOn: `every saved writer run and published task view, ${sg.reports} reports; none held out`,
     countedBy: 'code, hand-checked',
-    limit: `The ${SG_WRONG} wrong group comes from the report writer reading all ${sg.candidates} sentences of its own output, not blind. The check's patterns and window were set while looking at these reports, so its rate is in-sample, and it is mostly false alarms: ${sg.fires} fires for ${SG_WRONG} wrong. A wrong group whose words happen to sit near the ratio cannot be caught.` },
+    limit: `The ${SG_WRONG} wrong group comes from reading all ${sg.candidates} sentences by hand, not blind. The check's patterns and window were set while looking at these reports, so its rate is in-sample, and it is mostly false alarms: ${sg.fires} fires for ${SG_WRONG} wrong. A wrong group whose words happen to sit near the ratio cannot be caught.` },
   [String(sg.reports), String(sg.candidates), String(SG_WRONG), String(sg.fires), String(sg.window)]);
 
   // W4b: numbers not found added to the one re-ask. Not kept.
@@ -572,7 +572,7 @@ export function buildClaims(): Claim[] {
   add({ id: 'writer-reask-numbers',
     statement: `Adding numbers not found to the writer's one re-ask cut those flags only from ${w4b.W4.numberFlags.flags} to ${w4b.W4b.numberFlags.flags} on ${w4b.W4.reports} reports, while re-asks rose from ${w4b.W4.reAsked} to ${w4b.W4b.reAsked} (${pctOf(w4b.W4.reAsked, w4b.W4.reports)}% to ${pctOf(w4b.W4b.reAsked, w4b.W4b.reports)}%) and mean writing time from ${Math.round(w4b.W4.meanSecs)} s to ${Math.round(w4b.W4b.meanSecs)} s; it was not kept`,
     value: `flags ${w4b.W4.numberFlags.flags}→${w4b.W4b.numberFlags.flags}; re-asks ${pctOf(w4b.W4.reAsked, w4b.W4.reports)}%→${pctOf(w4b.W4b.reAsked, w4b.W4b.reports)}%`, run: 'evals/runs/w4b (code.json)',
-    countedOn: `the same ${w4b.W4.reports} saved evidence sets for both arms (ten tuning questions, two repeats)`, countedBy: 'code',
+    countedOn: `the same ${w4b.W4.reports} saved evidence sets for both settings (ten tuning questions, two repeats)`, countedBy: 'code',
     limit: 'Tuning questions; the writer prompt of that time, not the shipped one.' },
   [String(w4b.W4.numberFlags.flags), String(w4b.W4b.numberFlags.flags), String(w4b.W4.reports), String(w4b.W4.reAsked), String(w4b.W4b.reAsked), `${pctOf(w4b.W4.reAsked, w4b.W4.reports)}%`, `${pctOf(w4b.W4b.reAsked, w4b.W4b.reports)}%`, String(Math.round(w4b.W4.meanSecs)), String(Math.round(w4b.W4b.meanSecs))]);
 
@@ -674,7 +674,7 @@ export function buildClaims(): Claim[] {
   const LANDMARK_TOTAL = deep.lmTotal;
   tuning('tuning-e18', 'e18', `Deeper searches (15 papers, 10 web, 6 trials, 9 patents) kept ${deep.records} of ${deep.recordsTotal} key studies and ${deep.landmarks} of ${LANDMARK_TOTAL} landmarks, against ${today.records} and ${today.landmarks} today`,
     `${deep.records} vs ${today.records} of ${deep.recordsTotal}; ${deep.landmarks} vs ${today.landmarks} of ${LANDMARK_TOTAL}`, '11 tuning questions and q41, one repeat',
-    [deep.records, today.records, deep.recordsTotal, deep.landmarks, today.landmarks, LANDMARK_TOTAL, 15, 10, 6, 9], ' One repeat; cost per arm was printed by the run script, not saved, so it is not stated here.');
+    [deep.records, today.records, deep.recordsTotal, deep.landmarks, today.landmarks, LANDMARK_TOTAL, 15, 10, 6, 9], ' One repeat; cost per setting was printed by the run script, not saved, so it is not stated here.');
   const e19 = (arm: string) => {
     const qs = [...new Set(pick('e19', arm).map((r) => r.question))];
     let worst = 0, flips = 0, union = 0, total = 0;
@@ -697,7 +697,7 @@ export function buildClaims(): Claim[] {
     for (const i of u) if (A[x]!.has(i) !== A[y]!.has(i)) vFlips++;
   }
   tuning('tuning-variance', 'e10', `Run to run, the fixed pipeline kept a key study in one repeat but not another ${vFlips} times in ${vPairs} pairwise chances`, `${vFlips} of ${vPairs}`,
-    '10 tuning questions × 3 repeats (arm A), each pair of repeats', [vFlips, vPairs], EARLY_CODE);
+    '10 tuning questions × 3 repeats (the fixed pipeline), each pair of repeats', [vFlips, vPairs], EARLY_CODE);
   for (const c of claims) {
     const raw = RAW_NOT_HERE.find((r) => r.ids.includes(c.id));
     if (raw) c.limit = `${c.limit} ${raw.note}`;
