@@ -596,6 +596,10 @@ Also: `apps/web/lib/backend.ts` (the only file with the backend key), `apps/web/
   <!-- claim: writer-full-set -->, and gives more number flags <!-- claim: writer-number-flags -->.
 - Its weakest section is "Where the studies differ": 78 of 99 sentences supported, 19 partly, 1 not
   <!-- claim: writer-limits -->.
+- The writer is not told to rank randomised above observational evidence. In the published dexamethasone example
+  the answer set a 2022 meta-analysis that pools cohort studies beside RECOVERY without weighing them. Four replays of
+  that task's evidence at the shipped prompt did not repeat it <!-- claim: writer-evidence-rule -->, but nothing in the prompt or code prevents it. A rule to
+  prevent it was tested and failed its pre-set clauses, so it is not shipped.
 - A summary claim can rest on news coverage of a report the search did not return; the source list shows it.
 - Titles are shown as the provider gives them, so a title cut short stays cut; a named study's name is clipped at
   80 characters.
