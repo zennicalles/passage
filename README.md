@@ -357,10 +357,10 @@ The three a user is most likely to meet ([every limitation](docs/limitations.md)
 - **A result can be cited to a review rather than the study's own paper**: 6 of 35 held-out table rows
   <!-- claim: heldout-w10 -->.
 
-A figure can be given to the wrong group: on my reading, 1 of 72 saved headline and answer sentences that pair a
-ratio with a patient group does so, the dexamethasone example's headline <!-- claim: writer-subgroup-check -->. A
-check by proximity would fire on 57 of the 72, all but one on right sentences, so it is not built; the reading was
-not blind.
+A figure can be given to the wrong group. I read all 72 saved headline and answer sentences that pair a ratio with
+a patient group; 1 gives the overall figure to a subgroup, the dexamethasone example's
+headline <!-- claim: writer-subgroup-check -->. The reading
+was not blind. A check by proximity would fire on 57 of the 72, all but one on right sentences, so it is not built.
 
 Also: the writer is not told to rank randomised above observational evidence, and no code check reads which
 patients a figure is said of or the words of a study's label; the live examples show both ([example
