@@ -43,7 +43,7 @@ browser ──HTTPS──▶ Vercel (Next.js) ──Bearer web key──▶ Clou
 | How background work is queued | One Cloud Tasks queue. The message is named after the task, so a second enqueue is refused by Cloud Tasks itself. At most 4 tasks run at once; 10 attempts, 10–300 s backoff. The worker runs one task per instance |
 | Where task state is stored | Firestore (europe-west1): the task document, one record per step, the cost ledger. Nothing lives only in process memory between steps |
 | Where larger artifacts are stored | Also Firestore: each step record holds its whole Valyu response, capped under the 1 MiB document limit, and the report sits in the task document. One store, one place to read a task back from. Cloud Storage would be the next step if responses grew |
-| How secrets are stored and injected | Secret Manager. The Valyu and Anthropic keys are readable only by the worker's service account, the API's bearer keys only by the api's. Cloud Run injects them as environment variables, pinned to a version at deploy. Vercel holds only the web key, server-side; `check-bundle` searches the built site and, after each deploy, the live pages for it ([how](#the-web-app)) |
+| How secrets are stored and injected | Secret Manager. The Valyu and Anthropic keys are readable only by the worker's service account, the API's bearer keys only by the api's. Cloud Run injects them as environment variables, pinned to a version at deploy. Vercel holds only the web key and the site's access code, server-side; `check-bundle` searches the built site and, after each deploy, the live pages for it ([how](#the-web-app)) |
 | Which model provider | Claude Haiku 5.5 through Anthropic's API ([why](#model-choice-and-limits-per-task)) |
 | How Valyu Search is called | The official `valyu-js` SDK (2.13.1) behind one adapter, `packages/providers/src/valyu-client.ts` ([details](#how-valyu-is-called)) |
 | How it is deployed and updated | `infra/setup.sh` once (safe to rerun), then `infra/deploy.sh` per release: one image built in Cloud Build from the committed tree, the worker deployed first, then the api, then `infra/smoke.sh`. Rollback is one `gcloud run services update-traffic`. A deploy refuses a commit that has not passed `pnpm verify:clean` |
@@ -529,18 +529,24 @@ claim as its only key study; the final one adds five later studies to its table.
 own, published as they came: the dexamethasone headline attaches RECOVERY's rate ratio for all patients to the
 ventilated and oxygen groups, whose own ratios are in the same cited passage (the answer below it states the overall
 figure correctly); its table gives a study a label the model got wrong; and the LK-99 gaps list names a paper the
-report cites through other copies. All three are under Known limitations. An older set (`iyaqettk6kvvayqptolu`, `kailtu6loeaqlckvsxtm`) shows the LK-99 title
+report cites through other copies. All three are under Known limitations. Three more in the same set: the
+dexamethasone gaps list puts COVIDSTEROID2 under "completed trials with no results posted" because its
+registry record has no posted results, which is not the same as unpublished, and the search did not find a paper for
+it; the CoDEX row's intervention cell gives no dose where the other rows do; and the LK-99 task searched the
+clinical-trials registry twice for a physics question (both empty), because papers, trials and web are searched on
+every question. An older set (`iyaqettk6kvvayqptolu`, `kailtu6loeaqlckvsxtm`) shows the LK-99 title
 recall failing. Neither set is typical.
 
 ## Local setup, environment variables, tests and deploy
 
-Needs Node 24 and pnpm 11. Three commands cover a first look and the checks:
+Needs Node 24 and pnpm 11; `verify:clean` also needs the gcloud CLI with its Firestore emulator component, and Java.
+Three commands cover a first look and the checks (`<repo>` is the repository's address, given with the submission):
 
 ```bash
 git clone <repo> && cd <repo> && pnpm install --frozen-lockfile
 pnpm --filter web preview      # no keys, no spend: the site on a fake backend with the live site's four examples, at http://localhost:3000
-pnpm test                      # unit and contract tests; no network, no keys
-pnpm verify:clean              # a fresh clone of HEAD: install, typecheck, lint, every test, the bundle check
+pnpm test                      # unit and contract tests; no network, no keys; skips the emulator tests (saying so) and the website's own
+pnpm verify:clean              # a fresh clone of HEAD: install, typecheck, lint, every test (emulator ones too), the bundle check
 ```
 
 Running the real backend on your machine (it makes real, paid calls), the emulator tests, the browser tests and
