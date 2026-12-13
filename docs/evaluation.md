@@ -1,7 +1,7 @@
 # How I know it works
 
 Every number here is rebuilt from the committed run files ([raw data](#raw-data)), and each sits beside its limit.
-The summary is in the [README](../README.md#how-i-know-it-works).
+The summary is in the [README](../README.md#what-i-measured); the longer account is in [system.md](system.md#how-i-know-it-works).
 
 ## The question set
 
