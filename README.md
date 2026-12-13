@@ -212,9 +212,10 @@ trial's own paper and say whether it is cited; and named studies not found) and 
 
 The planner, the two short retrieval checks (main-paper titles, studies to follow up) and the writer run on **Claude
 Haiku 5.5** (`claude-haiku-5-5`) through Anthropic's API; everything else runs on Google Cloud. I planned on Gemini
-through Vertex AI, but the Google Cloud free-trial credit does not cover Vertex AI, so the one model dependency sits
-outside Google Cloud, behind one interface, `ModelClient` (one call, its worst-case cost, its cost lines). The live
-service builds the Anthropic client in one place (`apps/api/src/wiring.ts`); planning and writing see only the
+through Vertex AI, but on this project's free-trial billing account Vertex AI soon began refusing Gemini calls at
+its global and EU endpoints ("Access requires an eligible paid billing account in a supported region"), and Claude
+on Vertex had no quota on a new project. So the one model dependency sits outside Google Cloud, behind one
+interface, `ModelClient` (one call, its worst-case cost, its cost lines). The live service builds the Anthropic client in one place (`apps/api/src/wiring.ts`); planning and writing see only the
 interface, so another provider is one adapter that brings its own prices and token bound (its schema checks may
 need adapting: the response schemas follow Anthropic's structured-output rules).
 
