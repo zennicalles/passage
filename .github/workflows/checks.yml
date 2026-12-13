@@ -1,5 +1,6 @@
-# The same checks as `pnpm verify:clean`, on GitHub: commit rule, frozen install, typecheck, lint, and every test,
-# including the store, worker and API tests that need the Firestore emulator. No secrets: provider calls are faked.
+# Checks on GitHub: commit rule, frozen install, typecheck, lint, and every test, including the store, worker and API
+# tests that need the Firestore emulator. No secrets: provider calls are faked. The website bundle check (a production
+# build searched for keys and codes) runs only in `pnpm verify:clean`.
 name: checks
 
 on:
