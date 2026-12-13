@@ -20,7 +20,7 @@ describe('evidence details on the page', () => {
     const base = { id: 'S1', title: 't', url: 'https://x.org', source: 's', passages: [] };
     expect(tierLabel({ ...base, tier: 'trial_linked_paper', trialNctId: 'NCT01234567', card: { kind: 'paper' } } as unknown as Source)).toBe('Paper linked to NCT01234567');
     expect(tierLabel({ ...base, tier: 'web', trialNctId: 'NCT01234567', card: { kind: 'web' } } as unknown as Source)).toBe('Web page, reports NCT01234567');
-    expect(tierLabel({ ...base, tier: 'trial_linked_paper', trialNctId: 'NCT01234567', card: { kind: 'paper' } } as unknown as Source, true)).toBe('Paper linked to a trial');
+    expect(tierLabel({ ...base, tier: 'trial_linked_paper', trialNctId: 'NCT01234567', card: { kind: 'paper' } } as unknown as Source, true)).toBe('Listed in a trial record');
     expect(tierLabel({ ...base, card: { kind: 'trial' } } as unknown as Source)).toBe('Clinical trial'); // no tier: the kind
   });
 
@@ -100,6 +100,6 @@ describe('a paper linked to a trial names the trial', () => {
     expect(names.get('NCT05929066')).toBe('TRIUMPH-1');
     expect(tierLabel(paper, false, names.get('NCT05929066'))).toBe('Paper linked to TRIUMPH-1, NCT05929066');
     expect(tierLabel(paper)).toBe('Paper linked to NCT05929066');
-    expect(tierLabel(paper, true, 'TRIUMPH-1')).toBe('Paper linked to a trial');
+    expect(tierLabel(paper, true, 'TRIUMPH-1')).toBe('Listed in a trial record');
   });
 });

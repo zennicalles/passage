@@ -19,7 +19,7 @@ describe('evidence table facts', () => {
     expect(rows.map((r) => r.source.id).sort()).toEqual(['S1', 'S2', 'S20', 'S21', 'S8', 'S9'].sort());
     expect(citedSourceCount(rows)).toBe(7);
     const odyssey = rows.find((r) => r.source.id === 'S21')!;
-    expect(odyssey).toMatchObject({ name: 'ODYSSEY Outcomes', detail: 'NCT01663402', phase: 'Phase 3', size: '18,924', status: 'Completed', results: { kind: 'posted', date: '2019-03-18' } });
+    expect(odyssey).toMatchObject({ name: 'ODYSSEY Outcomes', detail: 'NCT01663402', phase: 'Phase 3', size: '18,924 enrolled', status: 'Completed', results: { kind: 'posted', date: '2019-03-18' } });
     expect(odyssey.reportedIn.map((r) => r.source.id)).toEqual(['S24']);
     expect(odyssey.reportedIn[0]!.name).toBe('Alirocumab and Cardiovascular Outcomes after Acute Coronary Syndrome'); // no "| New England Journal of Medicine"
     const fourier = rows.find((r) => r.source.id === 'S20')!;
@@ -56,6 +56,12 @@ describe('cleanTitle', () => {
       .toBe('Alirocumab and Cardiovascular Outcomes after Acute Coronary Syndrome');
     expect(cleanTitle('PCSK9 inhibitors and outcomes - PMC')).toBe('PCSK9 inhibitors and outcomes');
     expect(cleanTitle('N/A: Evolocumab in practice')).toBe('Evolocumab in practice');
+  });
+  it('turns inline TeX into plain text, and drops a stray dollar left by a title cut short', () => {
+    expect(cleanTitle('Observation in Pb$_{10-x}$Cu$_x$(PO$_4$)$_6$O-based composite')).toBe('Observation in Pb₁₀₋ₓCuₓ(PO₄)₆O-based composite');
+    expect(cleanTitle('First order transition in Pb$_{10-x}$Cu$_x$(PO$_4$)$_6$O ($0.9')).toBe('First order transition in Pb₁₀₋ₓCuₓ(PO₄)₆O (0.9');
+    expect(cleanTitle('Field of $10^{3}$ Oe and $T_{c,onset}$')).toBe('Field of 10³ Oe and Tc,onset');
+    expect(cleanTitle('From $5 to $10 a dose')).toBe('From $5 to $10 a dose');
     expect(cleanTitle('Loss of PCSK9 function lowers LDL. Loss of PCSK9 function lowers LDL.')).toBe('Loss of PCSK9 function lowers LDL');
     expect(cleanTitle('ODYSSEY Outcomes: Evaluation of Cardiovascular Outcomes - a Phase 3 trial')).toBe('ODYSSEY Outcomes: Evaluation of Cardiovascular Outcomes - a Phase 3 trial');
   });

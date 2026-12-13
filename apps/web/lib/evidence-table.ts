@@ -123,7 +123,7 @@ const SITE_SUFFIX = /\s+[-–]\s+(PMC|PubMed|ScienceDirect|Europe PMC|NCBI|Wiley
  * from the end and only when what is left is still a title, since a scientific title almost never uses one.
  */
 export function cleanTitle(title: string): string {
-  let t = title.trim().replace(/^N\/A\s*[:\-–]\s*/i, '');
+  let t = plainMath(title.trim()).replace(/^N\/A\s*[:\-–]\s*/i, '');
   for (;;) {
     const cut = t.lastIndexOf(' | ');
     if (cut < 15 || t.length - cut > 80) break;
@@ -132,6 +132,21 @@ export function cleanTitle(title: string): string {
   t = t.replace(SITE_SUFFIX, '').trim();
   const half = t.match(/^(.{20,}?)[.\s]+\1\.?$/);
   return half ? half[1]! : t;
+}
+
+const SUB: Record<string, string> = Object.fromEntries([...'0123456789+-=()aehijklmnoprstuvx'].map((c, i) => [c, [...'₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ'][i]!]));
+const SUP: Record<string, string> = Object.fromEntries([...'0123456789+-=()in'].map((c, i) => [c, [...'⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁱⁿ'][i]!]));
+
+/** Inline TeX in a title, as arXiv gives it ("Pb$_{10-x}$Cu$_x$"), as plain text: "Pb₁₀₋ₓCuₓ". A sub- or superscript
+ *  with a character Unicode has no small form for stays inline; once a title has TeX, a stray "$" (a title cut short) is dropped. */
+export function plainMath(title: string): string {
+  if (!/\$[^$]*[_^\\][^$]*\$/.test(title)) return title; // no TeX: a "$" is a dollar
+  const script = (s: string, map: Record<string, string>) => ([...s].every((c) => map[c]) ? [...s].map((c) => map[c]).join('') : s);
+  return title
+    .replace(/\$([^$]*)\$/g, (_, math: string) => math
+      .replace(/([_^])(?:\{([^{}]*)\}|(\S))/g, (__, kind: string, group?: string, one?: string) => script(group ?? one ?? '', kind === '_' ? SUB : SUP))
+      .replace(/[{}\\]/g, ''))
+    .replace(/\$/g, '');
 }
 
 /** How many sources the report cites: each row's own source when cited, plus the papers listed under it. */
@@ -216,7 +231,7 @@ function describe(source: Source, asOf: Date): Omit<EvidenceRow, 'source' | 'cit
         detail: card.nctId,
         phase: card.phase ? formatPhase(card.phase) : undefined,
         size: card.enrollmentCount === undefined ? undefined
-          : `${card.enrollmentCount.toLocaleString('en-GB')}${card.enrollmentType === 'estimated' ? ' (planned)' : ''}`,
+          : `${card.enrollmentCount.toLocaleString('en-GB')} ${card.enrollmentType === 'estimated' ? 'planned' : 'enrolled'}`,
         status: card.overallStatus ? formatRegistryValue(card.overallStatus) : undefined,
         results: trialResults(card, asOf),
         date: card.completionDate ? `${status && ENDED.has(status) ? 'Ended' : 'Ends'} ${shortDate(card.completionDate)}` : undefined,
@@ -256,7 +271,7 @@ function hostname(url: string): string | undefined {
 
 const KIND_PLURAL: Record<string, [string, string]> = {
   registry_record: ['registry record', 'registry records'],
-  trial_linked_paper: ['paper linked to a trial', 'papers linked to a trial'],
+  trial_linked_paper: ['paper listed in a trial’s registry record', 'papers listed in trial registry records'],
   journal_paper: ['journal paper', 'journal papers'],
   preprint: ['preprint', 'preprints'],
   drug_label: ['drug label', 'drug labels'],

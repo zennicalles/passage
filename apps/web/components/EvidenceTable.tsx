@@ -81,7 +81,7 @@ export function EvidenceTable({ task, openSourceId, onOpen, bare = false }: {
                     {row.source.card.kind === 'trial' && flagsByNct.get(row.source.card.nctId) ? (
                       <span data-trial-flag className="mt-1 block text-xs text-warn">
                         <span aria-hidden className="alert-dot" />Named in {flagsByNct.get(row.source.card.nctId)} sentence{flagsByNct.get(row.source.card.nctId) === 1 ? '' : 's'} that
-                        cite neither its record nor a paper linked to it (see Checked by code)
+                        cite{flagsByNct.get(row.source.card.nctId) === 1 ? 's' : ''} neither its registry record nor a paper listed in it (see Checked by code)
                       </span>
                     ) : null}
                     {row.reportedIn.length > 0 && (
@@ -106,7 +106,7 @@ export function EvidenceTable({ task, openSourceId, onOpen, bare = false }: {
                     {row.phase || row.size ? (
                       <>
                         {row.phase && <span className="block">{row.phase}</span>}
-                        {row.size && <span className="block font-mono text-xs text-muted">{row.size} enrolled</span>}
+                        {row.size && <span className="block font-mono text-xs text-muted">{row.size}</span>}
                       </>
                     ) : <Dash />}
                   </td>

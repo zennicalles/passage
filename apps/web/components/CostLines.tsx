@@ -17,7 +17,7 @@ function what(line: CostLine): { label: string; unit: string } {
     case 'model_output_tokens': return { label: 'Model, writing', unit: 'tokens' };
     case 'model_thinking_tokens': return { label: 'Model, thinking', unit: 'tokens' };
     case 'compute_seconds': return { label: 'Worker time', unit: 'seconds' };
-    case 'possibly_charged': return { label: 'Calls whose outcome is unknown, counted at most', unit: 'calls' };
+    case 'possibly_charged': return { label: 'Calls that may have been charged (outcome unknown), counted at most', unit: 'calls' };
   }
 }
 
@@ -30,7 +30,8 @@ function priceOf(l: CostLine, unit: string): string {
 }
 
 export function CostLines({ task, bare = false }: { task: TaskView; bare?: boolean }) {
-  const lines = task.cost.lines;
+  // A line that cost nothing at a price of nothing (a call that may have run, to a free service) says nothing about cost.
+  const lines = task.cost.lines?.filter((l) => l.usd > 0 || l.unitPriceUsd > 0);
   if (!lines || lines.length === 0) return null;
   const total = lines.reduce((sum, l) => sum + l.usd, 0);
   const anyEstimated = lines.some((l) => l.estimated);

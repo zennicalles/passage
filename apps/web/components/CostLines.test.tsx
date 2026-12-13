@@ -51,6 +51,6 @@ describe('a worker crash', () => {
     expect(crashed.cost.possiblyChargedUsd).toBeGreaterThan(0);
     const sum = crashed.cost.lines!.reduce((s, l) => s + l.usd, 0);
     expect(sum).toBeCloseTo(crashed.cost.spentUsd + crashed.cost.possiblyChargedUsd, 3);
-    expect(text(<CostLines task={crashed} />)).toContain('Calls whose outcome is unknown, counted at most');
+    expect(text(<CostLines task={crashed} />)).toContain('Calls that may have been charged (outcome unknown), counted at most');
   });
 });
