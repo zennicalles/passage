@@ -31,10 +31,10 @@ jobs:
           node-version: 24
           cache: pnpm
 
-      - uses: actions/setup-java@v4 # the Firestore emulator runs on Java
+      - uses: actions/setup-java@v4 # the current Firestore emulator needs Java 25 or later
         with:
           distribution: temurin
-          java-version: 21
+          java-version: 25
 
       - uses: google-github-actions/setup-gcloud@v2 # no sign-in: only the local emulator is used
         with:
