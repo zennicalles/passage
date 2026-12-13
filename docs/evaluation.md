@@ -59,7 +59,9 @@ writer prompt as it was then (`c18c66ba71bd`). 13 of 13 completed, at $0.018 and
 readers, shown each cited passage and the source's title, venue and year, marked 547 of 615 cited sentences
 supported (89%, 86 to 91), 67 partly supported and 1 not supported <!-- claim: heldout-writer -->. Limit: 15
 sentences went unanswered (the reader declined them); one report per question; the readers are one model family.
-The tuning set scored 89% under the same instrument, on different questions.
+A second reader read a seeded 30% of the sentences; where both answered they agreed on 178 of 184 (kappa 0.85), and
+a third reader settled the 6 splits <!-- claim: heldout-readers -->. The tuning set scored 89% under the same
+instrument, on different questions.
 
 - **The studies the reports were given are used.** Of the 18 expected studies among the reports' sources, the
   reports cite 17 <!-- claim: heldout-studies-cited -->: at least one sentence cites a passage of a source that is
