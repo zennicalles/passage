@@ -272,6 +272,33 @@ describe('worker /run', () => {
   });
 });
 
+describe('worker /sweep (no emulator needed)', () => {
+  it('runs the sweep, answers 200 with how many it repaired, and logs it', async () => {
+    const logs: { severity: string; message: string; fields?: Record<string, unknown> }[] = [];
+    const app = createWorkerApp(async () => ({ status: 200, outcome: 'done' }) as never, (severity, message, fields) => void logs.push({ severity, message, fields }), async () => 3);
+    const res = await app.request('/sweep', { method: 'POST' });
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ repaired: 3 });
+    expect(logs).toMatchObject([{ severity: 'INFO', message: 'sweep: done', fields: { repaired: 3 } }]);
+  });
+
+  it('answers 500 and logs the error when the sweep fails, so the next scheduled call tries again', async () => {
+    const logs: { severity: string; message: string }[] = [];
+    const app = createWorkerApp(async () => ({ status: 200, outcome: 'done' }) as never, (severity, message) => void logs.push({ severity, message }), async () => {
+      throw new Error('firestore unavailable');
+    });
+    const res = await app.request('/sweep', { method: 'POST' });
+    expect(res.status).toBe(500);
+    expect(ErrorBody.parse(await res.json()).error.code).toBe('internal');
+    expect(logs).toMatchObject([{ severity: 'ERROR', message: 'sweep: failed' }]);
+  });
+
+  it('has no /sweep when the worker is built without one', async () => {
+    const app = createWorkerApp(async () => ({ status: 200, outcome: 'done' }) as never, () => {});
+    expect((await app.request('/sweep', { method: 'POST' })).status).toBe(404);
+  });
+});
+
 describe('an unexpected error in a request (no emulator needed)', () => {
   const key = 'sk-ant-api03-AnotherFakeKeyForThisTest7';
   const boom = () => new RangeError(`bad offset with ${key} {"body":"a provider's reply"}`);

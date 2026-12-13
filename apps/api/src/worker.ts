@@ -1,4 +1,4 @@
-// The private worker service (Cloud Run `worker`): POST /run from Cloud Tasks only.
+// The private worker service (Cloud Run `worker`): POST /run from Cloud Tasks, POST /sweep from Cloud Scheduler.
 import { firestoreFromEnv, storeConfigFromEnv } from './config.ts';
 import { createWorkerApp } from './http/worker-app.ts';
 import { stdoutLogger } from './log.ts';
@@ -12,5 +12,6 @@ process.once('SIGTERM', () => shutdown.abort());
 
 const db = firestoreFromEnv();
 const storeConfig = storeConfigFromEnv();
-const deps = workerDepsFromEnv(db, createStore(db, storeConfig), storeConfig, shutdown.signal);
-listen(createWorkerApp((taskId) => runTask(deps, taskId), stdoutLogger), 'worker');
+const store = createStore(db, storeConfig);
+const deps = workerDepsFromEnv(db, store, storeConfig, shutdown.signal);
+listen(createWorkerApp((taskId) => runTask(deps, taskId), stdoutLogger, () => store.sweepStaleTasks()), 'worker');
