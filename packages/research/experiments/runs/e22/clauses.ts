@@ -3,9 +3,13 @@
 // every named study in the saved tuning runs and the published examples, its own sources under the rule before the
 // title clean-up and the own-report rule against the rule now (`ownSources`), and its related sources.
 // Lists every changed match, each way, and every study whose found / not found changes.
-// Run from packages/research:  node --conditions=source experiments/runs/e22/clauses.ts
+// Run from packages/research:  node --conditions=source experiments/runs/e22/clauses.ts [--examples <folder>]
+// --examples: a folder of saved task views (q*.json, each GET /tasks/<id>) to add to the committed examples. The
+// figures in INDEX.md also read two such views not in the repository: the dexamethasone and LK-99 tasks of the earlier
+// example set (fprjqda6xiuwwwhcocob, azdkv4ihkuqelwzmi6n6).
 import { commitGuard } from '../../../../../scripts/commit-guard.mjs';
 import { globSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { NamedStudy, Source } from '@research-service/shared';
 import { ownSources } from '../../../src/pipeline.ts';
@@ -20,8 +24,11 @@ const files = [
   ...globSync('packages/research/experiments/runs/e20/Q*-*.json', { cwd: root }),
   ...globSync('packages/research/experiments/runs/w7/*/ledger.json', { cwd: root }),
   ...globSync('apps/web/fake-backend/examples/live/*.json', { cwd: root }),
-  ...globSync('../agents/handoff/examples/q*.json', { cwd: root }).filter((f) => !f.includes('steps')),
 ];
+const at = process.argv.indexOf('--examples');
+const examples = at > 0 ? process.argv[at + 1] : undefined;
+if (at > 0 && !examples) throw new Error('--examples needs a folder');
+const extra = examples ? globSync('q*.json', { cwd: resolve(examples) }).map((f) => resolve(examples, f)) : [];
 
 // The rule before the title clean-up and the own-report rule (title words without markup clean-up; any source its own search returned whose title
 // names the study), kept here to compare against.
@@ -54,8 +61,8 @@ const where = (f: string) => f.replace(/\\/g, '/').split('/').slice(-2).join('/'
 const line = (s: Source) => `${s.card.kind} | ${s.title.slice(0, 110)}`;
 let studies = 0, before = 0, after = 0, related = 0;
 const removed: string[] = [], added: string[] = [], flips: string[] = [];
-for (const f of files) {
-  const run = JSON.parse(readFileSync(root + f, 'utf8')) as Saved;
+for (const f of [...files.map((x) => root + x), ...extra]) {
+  const run = JSON.parse(readFileSync(f, 'utf8')) as Saved;
   const sources = run.selection?.sources ?? run.sources ?? [];
   for (const n of run.namedStudies ?? run.report?.namedStudies ?? []) {
     if (n.status === 'not_searched') continue;
@@ -71,7 +78,7 @@ for (const f of files) {
     if (Boolean(o.length) !== Boolean(nw.length)) flips.push(`${n.name}: ${o.length ? 'found' : 'not found'} -> ${nw.length ? 'found' : 'not found'}${rel.length ? `, ${rel.length} related held` : ''}  [${where(f)}]`);
   }
 }
-console.log(`At commit ${commit}. ${files.length} files, ${studies} searched named studies; own-source matches ${before} -> ${after}; related ${related}`);
+console.log(`At commit ${commit}. ${files.length + extra.length} files, ${studies} searched named studies; own-source matches ${before} -> ${after}; related ${related}`);
 const keepRelated = removed.filter((r) => r.includes('  -> related')).length;
 console.log(`Labels that change: ${flips.length}. Sources that lose own-report standing but keep related standing: ${keepRelated}. Sources that lose both: ${removed.length - keepRelated}. Sources that gain own-report standing: ${added.length}.`);
 console.log(`\nMatches removed (${removed.length}):`);
