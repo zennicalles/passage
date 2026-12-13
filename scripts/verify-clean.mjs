@@ -93,7 +93,10 @@ async function outer() {
     checker = spawnSync('git', ['-C', dir, 'rev-parse', `${sha}:scripts/verify-clean.mjs`], { encoding: 'utf8' }).stdout.trim() || null;
     if (!checker) throw new Error('this commit has no scripts/verify-clean.mjs');
     const own = join(dir, 'scripts', 'verify-clean.mjs');
-    const { VERIFY_RECORD_DIR: _record, ...env } = process.env;
+    const { VERIFY_RECORD_DIR: _record, ...inherited } = process.env;
+    // Node's shared compile cache keys its entries by file path, and every copy has a new path, so each run would
+    // leave thousands of entries in the user's temp folder that nothing reads again.
+    const env = { ...inherited, NODE_DISABLE_COMPILE_CACHE: '1' };
     if (readFileSync(own, 'utf8').includes('VERIFY_INNER_DIR')) {
       // The commit's own checker runs the steps; its output streams through, and its result comes back in a file.
       const code = await new Promise((done) => {
