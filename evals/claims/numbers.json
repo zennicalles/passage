@@ -738,7 +738,7 @@
    "run": "evals/runs/w7-cells (code.json, tally.json, hand-count.json; labels in w7-cells-readers)",
    "countedOn": "the same saved evidence for both arms (evals/runs/tuning-on-1), one report per question; readers on the key-studies cells of 4 of the questions (sources instrument); the hand count on 38 and 34 rows, plus 9 on two new questions (0 there)",
    "countedBy": "code, hand-checked",
-   "limit": "Tuning questions, one report each: the writer was changed on these. The readers' ranges overlap, so the cells show no loss, not a gain. Cited means a sentence cites a source the named-study search matched to the study. Raw runs not in the repository: the writer runs and their saved evidence (sources' passages). The code counts are read from the committed code.json, which src/writer/w7-counts.ts made from them.",
+   "limit": "Tuning questions, one report each: the writer was changed on these. The readers' ranges overlap, so the cells show no loss, not a gain. Cited means a sentence cites a source the named-study search matched to the study. The full writer runs are not in the repository (sources' passages). Slim copies holding what the count reads are in evals/runs/writer-slim, and a test recounts the committed code.json from them with src/writer/w7-counts.ts.",
    "figures": [
     "15",
     "19",
@@ -770,7 +770,7 @@
    "run": "evals/runs/w7-cells (code.json, arm B2)",
    "countedOn": "one report per tuning question from the same saved evidence; a study counts as cited when a sentence cites a source the named-study search matched to it",
    "countedBy": "code",
-   "limit": "A study can still be named in the text without a citation of its own source; this counts citations only. Tuning questions. Raw runs not in the repository: the writer runs and their saved evidence (sources' passages). The code counts are read from the committed code.json, which src/writer/w7-counts.ts made from them.",
+   "limit": "A study can still be named in the text without a citation of its own source; this counts citations only. Tuning questions. The full writer runs are not in the repository (sources' passages). Slim copies holding what the count reads are in evals/runs/writer-slim, and a test recounts the committed code.json from them with src/writer/w7-counts.ts.",
    "figures": [
     "6",
     "25"
@@ -783,7 +783,7 @@
    "run": "evals/runs/w8 (code.json)",
    "countedOn": "six tuning questions (Q1, Q2, Q5, Q7, Q9, Q11), the same saved evidence and writer prompt in every arm, two runs a side; cited as in writer-w7",
    "countedBy": "code",
-   "limit": "Tuning questions. Kept under a rule restated after the first run, whose original clause (numbers not found do not rise: 1 to 3) it failed; both runs are reported. Raw runs not in the repository: the writer runs and their saved evidence (sources' passages). The code counts are read from the committed code.json, which src/writer/w7-counts.ts made from them.",
+   "limit": "Tuning questions. Kept under a rule restated after the first run, whose original clause (numbers not found do not rise: 1 to 3) it failed; both runs are reported. The full writer runs are not in the repository (sources' passages). Slim copies holding what the count reads are in evals/runs/writer-slim, and a test recounts the committed code.json from them with src/writer/w7-counts.ts.",
    "figures": [
     "17",
     "21",
@@ -805,7 +805,7 @@
    "run": "evals/runs/w8 (code.json, arms B2r1 and B2r2)",
    "countedOn": "six tuning questions, one report each per run",
    "countedBy": "code",
-   "limit": "Six reports per run. It shows that a single run's flag count decides nothing: compare flag counts over repeated runs only. Raw runs not in the repository: the writer runs and their saved evidence (sources' passages). The code counts are read from the committed code.json, which src/writer/w7-counts.ts made from them.",
+   "limit": "Six reports per run. It shows that a single run's flag count decides nothing: compare flag counts over repeated runs only. The full writer runs are not in the repository (sources' passages). Slim copies holding what the count reads are in evals/runs/writer-slim, and a test recounts the committed code.json from them with src/writer/w7-counts.ts.",
    "figures": [
     "1",
     "13",
@@ -878,7 +878,7 @@
    "run": "evals/runs/w10 (code.json; the W10 experiment runs w10 and w10q5 at a36a6627d7ad, flags and re-asks recounted by src/writer/w7-counts.ts)",
    "countedOn": "the five tuning questions whose writer input the rule changes (Q1, Q2, Q5, Q7, Q11), one run, then Q5 four times an arm; own reports cited is the report writer's own count under the new definition of own report, the flags and re-asks recounted by src/writer/w7-counts.ts",
    "countedBy": "code",
-   "limit": "Tuning questions. The first run failed its number-flag clause (0 to 5, one more allowed); a repeat on the one question where they rose, under a rule fixed before it, settled it. Four of the five flags were figures the writer worked out, not copied. Raw runs not in the repository: the writer runs and their saved evidence (sources' passages). The code counts are read from the committed code.json, which src/writer/w7-counts.ts made from them.",
+   "limit": "Tuning questions. The first run failed its number-flag clause (0 to 5, one more allowed); a repeat on the one question where they rose, under a rule fixed before it, settled it. Four of the five flags were figures the writer worked out, not copied. The full writer runs are not in the repository (sources' passages). Slim copies holding what the count reads are in evals/runs/writer-slim, and a test recounts the flags and re-asks in code.json from them; own reports cited is the report writer's own count, not recounted here.",
    "figures": [
     "18",
     "19",
