@@ -1,0 +1,17 @@
+{
+ "about": "NOT SHIPPED: the question-kind step failed its recall clause on tuning questions, so it is not in the product. This is the record of its held-out checks only. The question-kind classifier on the 13 held-out question texts: counts only. Labels were fixed by the evaluation before the run, reading each text against the classifier's own definitions. Run with packages/research/experiments/runs/e23/classify.ts on a file of the held-out texts (from evals/questions/questions.json and split.json). The change is kept at tag record/90c8f15.",
+ "commit": "90c8f15ecbc0",
+ "promptHash": "d340dbc9a24d",
+ "labelled": {
+  "clinical": 12,
+  "non_clinical": 1
+ },
+ "read": {
+  "clinical": 13,
+  "non_clinical": 0,
+  "fallback": 0
+ },
+ "clinicalReadClinical": 12,
+ "nonClinicalReadNonClinical": 0,
+ "modelUsd": 0.0008
+}
