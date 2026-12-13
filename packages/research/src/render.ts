@@ -51,7 +51,7 @@ export interface RenderInput {
   /** The user's question: a name in it ('AlphaFold 3') vouches for the number in that name. */
   question?: string;
   /** The searches run, for the "as of" line and report.asOf. Without them (or searchedAt) both are left out. */
-  searches?: Pick<SearchRecord, 'family' | 'status'>[];
+  searches?: (Pick<SearchRecord, 'family' | 'status'> & { id?: string })[];
   /** When retrieval ended (ISO time). */
   searchedAt?: string;
   /** The user's date range, if set. */
@@ -269,22 +269,45 @@ export function shownName(name: string): string {
   return `${cut || t.slice(0, NAME_CLIP)}…`;
 }
 
-/** Studies the task searched for by name that no search returned (status not_found), one line each. */
+/** The subheading for named studies whose own report is not among the sources held. */
+export const NOT_FOUND_HEADING = 'Named studies whose own report was not found';
+
+/** Said once under that subheading when any name came from the planning step. */
+export const PLAN_NAMES_NOTE =
+  'The planning step names studies from what the model already knows, before any search, so it can name one that is ' +
+  'wrong or off the question. A study it names only by its authors may still be cited above under its paper\'s title.';
+
 /**
- * A study not found: no search returned its own report. When sources that only name it are held (related sources:
- * a review, a commentary, a secondary paper), the line says the main report was not found and how many are held.
+ * One line per named study with status not_found: no held source is its own report (a search may have returned it and
+ * selection left it out, so the line never says no search found it). Each line says where the name came from (the
+ * plan, or a passage the follow-up step read), how many searches by name ran (done, partial or empty; failed ones
+ * said apart), and how many held sources name it in their title (related sources). Studies not searched are left out.
  */
-function missingStudyLines(studies: readonly NamedStudy[]): string[] {
-  return studies
-    .filter((n) => n.status === 'not_found')
-    .map((n) => {
-      const related = n.relatedSourceIds?.length ?? 0;
-      const searches = n.searchIds.length === 1 ? '1 search' : `${n.searchIds.length} searches`;
-      const why = related
-        ? `main report not found; ${related} related ${related === 1 ? 'source' : 'sources'} held`
-        : `not returned by ${searches}`;
-      return `- ${shownName(n.name)}${n.title ? ` ("${n.title}")` : ''}: ${why}.`;
-    });
+function missingStudyLines(
+  studies: readonly NamedStudy[],
+  searches: readonly { id?: string; status: SearchRecord['status'] }[] = [],
+  link: (passageId: string) => string = (id) => id,
+): { lines: string[]; fromPlan: boolean } {
+  const statusOf = new Map(searches.flatMap((x) => (x.id ? [[x.id, x.status] as const] : [])));
+  const missing = studies.filter((n) => n.status === 'not_found');
+  const lines = missing.map((n) => {
+    const known = n.searchIds.filter((id) => statusOf.has(id));
+    const ran = known.length ? known.filter((id) => ['done', 'partial', 'empty'].includes(statusOf.get(id)!)).length : n.searchIds.length;
+    const failed = known.filter((id) => statusOf.get(id) === 'failed').length;
+    const named = n.namedIn.map(link).join(', ');
+    const where = n.origin === 'plan' ? `expected by the plan${named ? `, also named in ${named}` : ''}` : `named in ${named || 'a passage'}`;
+    const runs = `${ran} ${ran === 1 ? 'search' : 'searches'} by name${failed ? `; ${failed} ${failed === 1 ? 'search' : 'searches'} failed` : ''}`;
+    const related = n.relatedSourceIds?.length ?? 0;
+    const titled = related ? `; ${related} held ${related === 1 ? 'source names' : 'sources name'} it in their title` : '';
+    return `- ${shownName(n.name)}${n.title ? ` ("${n.title}")` : ''}: ${where}; its own report is not among the sources held (${runs})${titled}.`;
+  });
+  return { lines, fromPlan: missing.some((n) => n.origin === 'plan') };
+}
+
+/** The not-found subsection, or nothing. */
+function notFoundBlock(m: { lines: string[]; fromPlan: boolean }): string | undefined {
+  if (!m.lines.length) return undefined;
+  return `### ${NOT_FOUND_HEADING}\n\n${m.fromPlan ? `${PLAN_NAMES_NOTE}\n\n` : ''}${m.lines.join('\n')}`;
 }
 
 /** The section that lists gaps, not claims: the web app skips it when counting citations */
@@ -340,14 +363,18 @@ function noResultsLines(held: Source[], searchedAt?: string, cited: ReadonlySet<
   return { lines: order(rows), published: order(publishedRows), others };
 }
 
+/** Under a key-studies table of one row. */
+export const ONE_ROW_NOTE = 'One study is tabled here; what other sources report is under The evidence.';
+
 /** Text safe inside a table cell: pipes escaped, line breaks flattened. */
 function cellText(text: string): string {
   return text.replace(/\s+/g, ' ').replace(/\|/g, '\\|').trim();
 }
 
 /**
- * The key-studies table: a GFM table when there are two rows or more, else the one row as a short list. A result
- * cell whose citations all come from outside the row's own sources (when code knows them) is marked †.
+ * The key-studies table, as a GFM table even for one row. With one row, a line under it says other sources are in the
+ * evidence section, so a single study does not read as the whole picture. A result cell whose citations all come from
+ * outside the row's own sources (when code knows them) is marked †.
  */
 function renderTable(rows: TableRow[], cite: (ids: string[]) => string, sourceIdOf: (passageId: string) => string | undefined): string[] {
   const filled = rows.filter((r) => TABLE_COLUMNS.some((c) => r.cells[c].text.trim()));
@@ -364,14 +391,10 @@ function renderTable(rows: TableRow[], cite: (ids: string[]) => string, sourceId
     return `${text}${secondHand ? ' †' : ''} ${cite(x.passageIds)}`.trim();
   };
   const out: string[] = [];
-  if (filled.length === 1) {
-    const r = filled[0]!;
-    out.push(TABLE_COLUMNS.map((c) => `- ${labels[c]} (${cellText(r.study)}): ${cell(r, c)}`).join('\n'));
-  } else {
-    const lines = [`| Study | ${TABLE_COLUMNS.map((c) => labels[c]).join(' | ')} |`, `|${' --- |'.repeat(TABLE_COLUMNS.length + 1)}`];
-    for (const r of filled) lines.push(`| ${cellText(r.study)} | ${TABLE_COLUMNS.map((c) => cell(r, c)).join(' | ')} |`);
-    out.push(lines.join('\n'));
-  }
+  const lines = [`| Study | ${TABLE_COLUMNS.map((c) => labels[c]).join(' | ')} |`, `|${' --- |'.repeat(TABLE_COLUMNS.length + 1)}`];
+  for (const r of filled) lines.push(`| ${cellText(r.study)} | ${TABLE_COLUMNS.map((c) => cell(r, c)).join(' | ')} |`);
+  out.push(lines.join('\n'));
+  if (filled.length === 1) out.push(ONE_ROW_NOTE);
   if (marked) out.push(SECOND_HAND_NOTE);
   return out;
 }
@@ -477,8 +500,13 @@ export function renderMarkdown(input: RenderInput): string {
   // results, and studies we searched for by name that no search returned.
   const citedPassages = new Set([...citedAs.values()].flatMap((ids) => [...ids]));
   const noResults = noResultsLines(sources, input.searchedAt, citedPassages);
-  const missing = missingStudyLines(input.namedStudies ?? []);
-  if (noResults.lines.length || noResults.published.length || missing.length) {
+  const missing = notFoundBlock(
+    missingStudyLines(input.namedStudies ?? [], input.searches, (id) => {
+      const src = sourceOf.get(id);
+      return src ? `[${id}](${markdownUrl(src.url)})` : id;
+    }),
+  );
+  if (noResults.lines.length || noResults.published.length || missing) {
     blocks.push(`## ${GAPS_HEADING}`);
     if (noResults.lines.length) {
       const rest = noResults.others
@@ -487,7 +515,7 @@ export function renderMarkdown(input: RenderInput): string {
       blocks.push(`### Completed trials with no results posted\n\n${noResults.lines.join('\n')}${rest}`);
     }
     if (noResults.published.length) blocks.push(`### Completed trials with a paper but no results posted to the registry\n\n${noResults.published.join('\n')}`);
-    if (missing.length) blocks.push(`### Named studies searched for and not found\n\n${missing.join('\n')}`);
+    if (missing) blocks.push(missing);
   }
 
   if (citedSources.length) {
@@ -597,8 +625,8 @@ export function noEvidenceReport(input: NoEvidenceInput): PipelineResult {
   const asOf = input.simulated ? undefined : buildAsOf({ searches: input.searches, searchedAt: input.searchedAt, sources: [], ...(input.dateRange ? { dateRange: input.dateRange } : {}) });
   const line = asOfLine(asOf, input.searches, []);
   if (line) blocks.push(line);
-  const missing = input.simulated ? [] : missingStudyLines(input.namedStudies ?? []);
-  if (missing.length) blocks.push(`## ${GAPS_HEADING}`, `### Named studies searched for and not found\n\n${missing.join('\n')}`);
+  const missing = input.simulated ? undefined : notFoundBlock(missingStudyLines(input.namedStudies ?? [], input.searches));
+  if (missing) blocks.push(`## ${GAPS_HEADING}`, missing);
   const report: Report = { markdown: `${blocks.join('\n\n')}\n`, citationCheck: { cited: 0, resolved: 0 }, numbersNotFound: [] };
   if (asOf) report.asOf = asOf;
   if (!input.simulated && input.namedStudies?.length) report.namedStudies = input.namedStudies;
