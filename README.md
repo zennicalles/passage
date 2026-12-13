@@ -252,8 +252,14 @@ before the next step starts.
   worst-case cost reserved, then called, then recorded done with its real cost and the provider's receipt. A
   finished step is never run again; a call in flight at a hard kill runs again, and both attempts count against the
   cap.
-- **Final commit** is one transaction: result, status, lease release and the day's budget together. A task unfinished
-  30 minutes after creation is failed as `timeout` the next time it is read.
+- **Final commit** is one transaction: result, status, lease release and the day's budget together.
+- **Stuck tasks.** A task can be left with no worker: the queue gave up when its ten attempts were used up, or the
+  task was saved but never queued (`enqueue_failed`) and the request was never sent again. Every task has a 30-minute
+  wall clock. Past it, a stuck task is failed as `timeout` and its share of the day's budget goes back as soon as
+  anything touches it: a read of the task, any list that shows it, a worker's claim, or a new task that needs the room
+  (a create repairs stale tasks before it refuses). Each repair logs a warning to alert on. A task nobody reads stays
+  unfinished in storage; that costs nothing and blocks nothing. Production would add a scheduled sweep (Cloud
+  Scheduler calling the same repair every few minutes) to close that too.
 
 | The brief asks | How | Shown by |
 |---|---|---|
@@ -603,3 +609,5 @@ Also: `apps/web/lib/backend.ts` (the only file with the backend key), `apps/web/
 **Running it**
 - Admission reserves the full $0.40 per task, so at most 12 tasks are in flight per $5.
 - A real SIGTERM during a request was tested in process, not live.
+- A task no worker ever starts is failed as timed out 30 minutes after creation when it is next read, listed or
+  needed for budget, not on a schedule; a scheduled sweep would do it unprompted.
