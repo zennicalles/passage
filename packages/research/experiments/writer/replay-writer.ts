@@ -6,7 +6,7 @@
 //     [--dry] [--effort low|medium|high] [--max-tokens 24000] [--number-reask] [--old-trim] [--allow-dirty] [--named-from <dir>] [--design-rule] [--sources-from <runs dir>]
 //     [--model claude-sonnet-5-5]
 //
-// Key: ANTHROPIC_API_KEY from the environment, or else from the .env beside app/. Never printed, written or logged.
+// Key: ANTHROPIC_API_KEY from the environment (node --env-file=<your .env>). Never printed, written or logged.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createAnthropicClient } from '@research-service/providers';
@@ -51,11 +51,9 @@ const { label: commit } = commitGuard({ ignore: ['packages/research/experiments/
 const WRITER_RESERVE_USD = 0.1;
 
 function envKey(name: string): string {
-  if (process.env[name]) return process.env[name];
-  const env = readFileSync(new URL('../../../../../.env', import.meta.url), 'utf8');
-  const line = env.split(/\r?\n/).find((l) => l.startsWith(`${name}=`));
-  if (!line) throw new Error(`${name} is not set`);
-  return line.slice(name.length + 1).trim();
+  const value = process.env[name];
+  if (!value) throw new Error(`${name} is not set: run with node --env-file=<your .env>`);
+  return value;
 }
 
 interface Call {
