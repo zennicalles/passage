@@ -2,7 +2,7 @@
 // no Valyu call. One model call per report, two with a re-ask. Keeps the report, the laid-out sentences and table,
 // and every model call (prompt, answer, tokens incl. thinking, cost, time) for reading and for the evals.
 //
-//   node --conditions=source experiments/writer/replay-writer.ts <runs dir> <out dir> <label> Q2-A-r1 Q7-A-r1 ...
+//   node --conditions=source evals/experiments/writer/replay-writer.ts <runs dir> <out dir> <label> Q2-A-r1 Q7-A-r1 ...
 //     [--dry] [--effort low|medium|high] [--max-tokens 24000] [--number-reask] [--old-trim] [--allow-dirty] [--named-from <dir>] [--design-rule] [--sources-from <runs dir>]
 //     [--model claude-sonnet-5-5]
 //
@@ -12,9 +12,9 @@ import { join } from 'node:path';
 import { createAnthropicClient } from '@research-service/providers';
 import { createInMemoryRunStep } from '@research-service/providers/testing';
 import type { ModelClient, ModelRequest, ModelResponse, NamedStudy, PipelineContext, SearchRecord, Source } from '@research-service/shared';
-import { commitGuard } from '../../../../scripts/commit-guard.mjs';
-import { PROMPT_HASHES } from '../../src/prompts.ts';
-import { WRITER_CALL, writeReport } from '../../src/write.ts';
+import { commitGuard } from '../../../scripts/commit-guard.mjs';
+import { PROMPT_HASHES } from '../../../packages/research/src/prompts.ts';
+import { WRITER_CALL, writeReport } from '../../../packages/research/src/write.ts';
 import { DESIGN_RULE_HASH, DESIGN_RULE_SYSTEM, numberProblems, oldTrim } from './arms.ts';
 
 const argv = process.argv.slice(2);
@@ -47,7 +47,7 @@ const [runsDir, outDir, label, ...ids] = args;
 if (!runsDir || !outDir || !label || !ids.length) throw new Error('usage: replay-writer.ts <runs dir> <out dir> <label> Q2-A-r1 ...');
 
 // The commit the replay ran at; refuses uncommitted code unless --allow-dirty (then labelled "<commit>-dirty").
-const { label: commit } = commitGuard({ ignore: ['packages/research/experiments/writer/runs'] });
+const { label: commit } = commitGuard({ ignore: ['evals/experiments/writer/runs'] });
 
 const WRITER_RESERVE_USD = 0.1;
 

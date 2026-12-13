@@ -1,5 +1,5 @@
 /* eslint-disable no-console -- a command-line script: it prints counts only */
-// The randomised-evidence rule test (the research package's writer INDEX.md, "W11"), recounted by code from slim
+// The randomised-evidence rule test (docs/experiments/writer.md, "W11"), recounted by code from slim
 // copies of its 20 reports: arm A is the shipped prompt and arm B adds the rule; six tuning questions one run each,
 // and four replays each of the published dexamethasone task's saved evidence. The slim copies hold no passage text:
 //   sources     id, tier, and per passage: the observational design word it names (as design-check.ts matches it, or
@@ -13,7 +13,7 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync } from 
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Source, WrittenSentence } from '@research-service/shared';
-import { designCount, OBSERVATIONAL } from '../../../packages/research/experiments/writer/design-check.ts';
+import { designCount, OBSERVATIONAL } from '../../experiments/writer/design-check.ts';
 import { tierOf } from '../../../packages/research/src/write.ts';
 
 /** The 20 slim copies in one file: { "<report folder>": <slim copy> }. */

@@ -2,8 +2,3 @@
 experiments/runs/**
 !experiments/runs/**/
 !experiments/runs/**/*.ts
-# The writer's run folders hold source passages and model text; only their count summaries are kept.
-experiments/writer/runs/**
-!experiments/writer/runs/**/
-!experiments/writer/runs/**/*-summary.txt
-!experiments/writer/runs/**/*.tsv

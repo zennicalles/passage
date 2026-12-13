@@ -1,7 +1,7 @@
 /* eslint-disable no-console -- a command-line report */
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { checkReport } from '../../src/render.ts';
+import { checkReport } from '../../../packages/research/src/render.ts';
 const dir = process.argv[2]!;
 let total = 0;
 const kinds = { name: 0, foundIn: 0, nowhere: 0 };

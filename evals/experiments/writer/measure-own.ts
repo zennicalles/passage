@@ -1,11 +1,11 @@
 // For each report: trial-row result cells (Primary / Key secondary result on a row code can tie to a held trial)
 // and how many cite that trial's own registry record or a paper linked to it. Same rule for every arm.
 //
-//   node --conditions=source experiments/writer/measure-own.ts <report dir> ...   (each dir holds result.json)
+//   node --conditions=source evals/experiments/writer/measure-own.ts <report dir> ...   (each dir holds result.json)
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { PipelineResult, Source } from '@research-service/shared';
-import { trialOf } from '../../src/write.ts';
+import { trialOf } from '../../../packages/research/src/write.ts';
 
 const RESULT = /^(.*), (Primary result|Key secondary result): /;
 const rows: string[] = ['report\ttrial-row result cells\tciting own\tnumbers not found\ttrial flags'];

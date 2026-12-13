@@ -1,11 +1,11 @@
 /* eslint-disable no-console, @typescript-eslint/no-explicit-any */
-// Scores the W11 runs (INDEX.md, "W11") by code: per report, the design count (design-check.ts) with each counted
+// Scores the W11 runs (docs/experiments/writer.md, "W11") by code: per report, the design count (design-check.ts) with each counted
 // sentence, re-asks, a first answer cut off at its token limit, number flags in neither foundIn nor name, and the
 // headline-and-answer length in characters; then totals per arm for the six tuning questions and the four replays.
-//   node --conditions=source experiments/writer/w11-score.ts [runs dir]
+//   node --conditions=source evals/experiments/writer/w11-score.ts [runs dir]
 import { readFileSync } from 'node:fs';
 import { designCount } from './design-check.ts';
-const W = (process.argv[2] ?? 'experiments/writer/runs/w11').replace(/\\/g, '/').replace(/\/?$/, '/');
+const W = (process.argv[2] ?? 'evals/experiments/writer/runs/w11').replace(/\\/g, '/').replace(/\/?$/, '/');
 const load = (d: string) => ({ r: JSON.parse(readFileSync(W + d + '/result.json', 'utf8')), m: JSON.parse(readFileSync(W + d + '/model-calls.json', 'utf8')) });
 const row = (d: string) => {
   const { r, m } = load(d);

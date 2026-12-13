@@ -2,11 +2,11 @@
 // W10's free check: for each tuning question, does the writer's input differ between the saved named studies (old
 // matching) and the retrieval side's re-matched ones (new)? Compares the passages that reach the prompt and the list of studies
 // the writer is told were searched for and found. No model call.
-//   node --conditions=source experiments/writer/w10-check.ts <evidence dir> <re-matched dir>
+//   node --conditions=source evals/experiments/writer/w10-check.ts <evidence dir> <re-matched dir>
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import type { NamedStudy, Source } from '@research-service/shared';
-import { searchedFor, writerInput } from '../../src/write.ts';
+import { searchedFor, writerInput } from '../../../packages/research/src/write.ts';
 
 const [evidenceDir, namedDir] = process.argv.slice(2);
 if (!evidenceDir || !namedDir) throw new Error('usage: w10-check.ts <evidence dir> <re-matched dir>');

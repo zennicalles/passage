@@ -22,14 +22,14 @@ import { TABLE_COLUMNS, WRITER_SYSTEM, writerPrompt, writerSchema, type TableCol
  * old prompt, blind readers' supported share fell from 87% to 71% on Q2, Q5, Q7 (evals 2e22d74). Default effort needs
  * more output room for the new shape (thinking plus the answer). At 24,000 tokens 4 of 22 calls were cut off (thinking
  * ran past about 20,000 tokens), and Haiku 5.5 takes no thinking budget, so PIPELINE_LIMITS.writerMaxOutputTokens is
- * 32,000 (experiments/writer/INDEX.md, "Report shape" and "The new shape, reporting only"). Experiments may override both through WRITER_CALL.
+ * 32,000 (docs/experiments/writer.md, "Report shape" and "The new shape, reporting only"). Experiments may override both through WRITER_CALL.
  */
 export const WRITER_EFFORT: ModelRequest['thinkingLevel'] = undefined;
 export const WRITER_MAX_OUTPUT_TOKENS = PIPELINE_LIMITS.writerMaxOutputTokens;
 
 /**
- * What an experiment may change in the writer call. Only the replay script sets it (experiments/writer/replay-writer.ts,
- * with the arms in experiments/writer/arms.ts); the product sets none of it. system replaces the system prompt;
+ * What an experiment may change in the writer call. Only the replay script sets it (evals/experiments/writer/replay-writer.ts,
+ * with the arms in evals/experiments/writer/arms.ts); the product sets none of it. system replaces the system prompt;
  * namedForTrim replaces the named studies the input trim puts first; extraProblems adds re-ask problems for a checked
  * answer, after the product's own, and an answer with any is asked again.
  */
@@ -304,12 +304,12 @@ const YEAR = /^(?:19|20)\d\d$/;
 /**
  * A year that describes a source: "a 2023 meta-analysis", "the 2021 review", "(2021)". Only these ask for the re-ask; a
  * year that is data ("coverage in 2024") not found in its cited passages stays a flagged number, as every number does
- * (asking about every number doubled the re-ask rate: experiments/writer/INDEX.md, "Numbers not found join the one re-ask").
+ * (asking about every number doubled the re-ask rate: docs/experiments/writer.md, "Numbers not found join the one re-ask").
  */
 const SOURCE_YEAR = /\b(?:a|an|the|this|that|its)\s+((?:19|20)\d\d)\s+(?:[\w-]+\s+){0,2}?(?:meta-?analys[ie]s|(?:systematic\s+)?reviews?|stud(?:y|ies)|trials?|papers?|analys[ie]s|reports?|preprints?|articles?|guidelines?|surveys?|cohorts?|statements?|updates?)\b|\(((?:19|20)\d\d)\)/gi;
 
 /**
- * What a sentence says about its sources must be backed (experiments/writer/INDEX.md, "The new shape, reporting only", round 3). A year must be in a cited passage or be a
+ * What a sentence says about its sources must be backed (docs/experiments/writer.md, "The new shape, reporting only", round 3). A year must be in a cited passage or be a
  * cited source's trusted year (the number check already accepts exactly those, so a year it reports is a guessed
  * one); a kind word ("meta-analysis", "randomised", "preprint") must be in a cited source's title or passage, or its
  * tier; "peer-reviewed" never is.
@@ -432,9 +432,9 @@ export async function writeReport(ctx: PipelineContext, evidence: Evidence, writ
   let written: LaidOut | undefined;
   let problems: string[] = [];
   // Numbers not found do not join the re-ask: it cut them only 60 -> 52 on 20 reports while the re-ask rate went
-  // 45% -> 90% and mean writer time 46 -> 62 s (experiments/writer/INDEX.md, "Numbers not found join the one re-ask").
+  // 45% -> 90% and mean writer time 46 -> 62 s (docs/experiments/writer.md, "Numbers not found join the one re-ask").
   // A first answer cut off at the length limit is asked again at effort low, which bounds the thinking, so the task
-  // ends with a report rather than failing after its searches were paid for. Effort low cost support (experiments/writer/INDEX.md, "The new
+  // ends with a report rather than failing after its searches were paid for. Effort low cost support (docs/experiments/writer.md, "The new
   // shape, reporting only"), so it is the fallback only, and the report records it.
   let fallback = false;
   // A first answer that fitted is a report we hold: if the re-ask is cut off, fails or is unusable, the report is the

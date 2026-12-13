@@ -1,5 +1,5 @@
 /* eslint-disable no-console */
-// Study-label check, counted on saved reports (not built into the product; see INDEX.md, "Not shipped: a study-label
+// Study-label check, counted on saved reports (not built into the product; see docs/experiments/writer.md, "Not shipped: a study-label
 // check"). For each row of a report's key-studies table, the label is the first cell. Its distinguishing words are
 // the label lower-cased, accents dropped, split on spaces and slashes after removing ( ) [ ] , ; : . ' " ’; keeping
 // words of 3 or more characters that are not in GENERIC, not all digits, and not a whole word of the question.
@@ -9,7 +9,7 @@
 //   narrow form: the row fires when a word written Capitalised in the label (one capital then lower-case letters, a
 //   place or a surname) is not backed and does appear in another held source the row does not cite.
 // Reports: every result.json (a writer run) and every 20-character task JSON (a task from the API) under the folders given.
-//   node experiments/writer/label-check.mjs <folder> ... [--files]
+//   node evals/experiments/writer/label-check.mjs <folder> ... [--files]
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 

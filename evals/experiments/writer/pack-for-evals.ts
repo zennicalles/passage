@@ -6,11 +6,11 @@
 // Also prints, per report, the code-counted facts the W4 rule names: words outside the table (links removed),
 // numbers not found, trial flags, writer calls.
 //
-//   node --conditions=source experiments/writer/pack-for-evals.ts <e10 runs dir> <new runs dir> <label> <out dir> Q1-A-r1 ...
+//   node --conditions=source evals/experiments/writer/pack-for-evals.ts <e10 runs dir> <new runs dir> <label> <out dir> Q1-A-r1 ...
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { PipelineResult, SearchRecord, Source } from '@research-service/shared';
-import { buildReport } from '../../src/render.ts';
+import { buildReport } from '../../../packages/research/src/render.ts';
 
 const [runsDir, newDir, label, outDir, ...ids] = process.argv.slice(2);
 if (!runsDir || !newDir || !label || !outDir || !ids.length) throw new Error('usage: pack-for-evals.ts <e10 dir> <new dir> <label> <out dir> Q1-A-r1 ...');

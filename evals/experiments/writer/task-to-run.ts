@@ -2,7 +2,7 @@
 // Turns a finished task, as the API returns it (question, sources, report.namedStudies), into a run folder that
 // replay-writer reads: <out dir>/task-<id>/result.json and run.json. The writer then reruns on the task's own
 // evidence, with no searches. The output holds publisher text, so write it under runs/, which git ignores.
-//   node --conditions=source experiments/writer/task-to-run.ts <task json> <out dir> <id>
+//   node --conditions=source evals/experiments/writer/task-to-run.ts <task json> <out dir> <id>
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { NamedStudy, Source } from '@research-service/shared';

@@ -1,11 +1,11 @@
 /* eslint-disable no-console */
 // Free check for the trim change: old order (no named studies) against new, on saved evidence. No model call.
-//   node --conditions=source experiments/writer/trim-check.ts <evidence dir> [--w7 <runs dir>] [--task <task json>] ...
+//   node --conditions=source evals/experiments/writer/trim-check.ts <evidence dir> [--w7 <runs dir>] [--task <task json>] ...
 // <evidence dir> holds one folder per saved run with a result.json (the tuning evidence); --w7 adds the w7-* runs in
 // <runs dir>; each --task adds one saved task (question, sources, report.namedStudies) as the API returns it.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import type { NamedStudy, Source } from '@research-service/shared';
-import { writerInput } from '../../src/write.ts';
+import { writerInput } from '../../../packages/research/src/write.ts';
 type Psg = Source['passages'][number];
 const argv = process.argv.slice(2);
 const valuesOf = (flag: string) => argv.flatMap((a, i) => (argv[i - 1] === flag ? [a] : []));

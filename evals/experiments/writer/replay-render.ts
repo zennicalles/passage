@@ -2,11 +2,11 @@
 // writer's saved sentences. No model or Valyu call. Prints, per run, the "numbers not found" flags before (as stored)
 // and after, and writes the new Markdown beside a copy of the old for the runs named in --show.
 //
-//   node experiments/writer/replay-render.ts <runs dir> <out dir> [--show Q2-A-r1,Q7-A-r1]
+//   node evals/experiments/writer/replay-render.ts <runs dir> <out dir> [--show Q2-A-r1,Q7-A-r1]
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { SearchRecord, Source, SourceFamily, WrittenSentence } from '@research-service/shared';
-import { buildReport } from '../../src/render.ts';
+import { buildReport } from '../../../packages/research/src/render.ts';
 
 const [runsDir, outDir, ...rest] = process.argv.slice(2);
 if (!runsDir || !outDir) throw new Error('usage: replay-render.ts <runs dir> <out dir> [--show a,b]');

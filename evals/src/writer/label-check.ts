@@ -1,6 +1,6 @@
 /* eslint-disable no-console -- a command-line script: it prints counts and the narrow form's labels only */
 // How often a check on study labels would fire, counted on saved reports. The check is not built into the product.
-// Written from the definitions in the research package's experiments/writer/label-check.mjs, independently of its code,
+// Written from the definitions in evals/experiments/writer/label-check.mjs, independently of its code,
 // so the two counts can be compared. For each row of a report's key-studies table:
 //   label     the row's first cell
 //   words     the label lower-cased, accents dropped, the characters ( ) [ ] , ; : . ' " ’ removed, split on spaces and

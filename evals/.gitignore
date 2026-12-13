@@ -23,3 +23,8 @@ runs/valyu-spend.jsonl
 # agree.ts --c's settled labels, partial (no label where the third reader gave none); the full set is <set>-readers/labels.jsonl.
 runs/*-agree/labels.jsonl
 claims/numbers.json.tmp
+# The writer's run folders hold source passages and model text; only their count summaries are kept.
+experiments/writer/runs/**
+!experiments/writer/runs/**/
+!experiments/writer/runs/**/*-summary.txt
+!experiments/writer/runs/**/*.tsv

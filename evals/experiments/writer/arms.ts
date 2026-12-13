@@ -1,10 +1,10 @@
 // The writer's experiment arms, kept out of the product. replay-writer.ts sets them through WRITER_CALL (src/write.ts),
 // the writer's one override for experiments; none of them is shipped.
 import type { NamedStudy } from '@research-service/shared';
-import type { CheckResult } from '../../src/check.ts';
-import { PROMPT_LAYOUT_VERSION, promptHash } from '../../src/prompts.ts';
-import { WRITER_SYSTEM, writerSchema } from '../../src/write-prompts.ts';
-import { listNumbers, quote, type LaidOut } from '../../src/write.ts';
+import type { CheckResult } from '../../../packages/research/src/check.ts';
+import { PROMPT_LAYOUT_VERSION, promptHash } from '../../../packages/research/src/prompts.ts';
+import { WRITER_SYSTEM, writerSchema } from '../../../packages/research/src/write-prompts.ts';
+import { listNumbers, quote, type LaidOut } from '../../../packages/research/src/write.ts';
 
 /** The rule on weighing designs, as added to the answer's instructions. */
 const DESIGN_RULE =
@@ -13,7 +13,7 @@ const DESIGN_RULE =
 /**
  * The writer's instructions with one rule added on weighing designs: where randomised evidence on the question's
  * comparison is held, the headline and answer report it, and observational or mixed pooled findings go under limits,
- * named by design. Tested and not shipped (INDEX.md, "W11").
+ * named by design. Tested and not shipped (docs/experiments/writer.md, "W11").
  */
 export const DESIGN_RULE_SYSTEM = WRITER_SYSTEM.replace(
   'never join findings from different studies into one claim.\n',

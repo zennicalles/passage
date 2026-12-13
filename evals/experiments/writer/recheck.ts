@@ -1,11 +1,11 @@
 /* eslint-disable no-console -- a command-line report */
 // Re-run the code checks on a run's saved writer answers, with no model call: what would the re-ask have asked?
-//   node --conditions=source experiments/writer/recheck.ts <e10 runs dir> <replay out dir> <label> <run ids...>
+//   node --conditions=source evals/experiments/writer/recheck.ts <e10 runs dir> <replay out dir> <label> <run ids...>
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Source } from '@research-service/shared';
-import { checkReport } from '../../src/render.ts';
-import { layOut, sourceWordProblems, TABLE_SECTION, WriterOutput } from '../../src/write.ts';
+import { checkReport } from '../../../packages/research/src/render.ts';
+import { layOut, sourceWordProblems, TABLE_SECTION, WriterOutput } from '../../../packages/research/src/write.ts';
 
 const [from, out, label, ...ids] = process.argv.slice(2);
 for (const id of ids) {

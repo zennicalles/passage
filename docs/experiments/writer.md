@@ -1,35 +1,16 @@
-**The count, defined in code before any run (design-check.ts).** Every sentence in the headline and answer (section
-0) that rests on an observational-design source, in a report whose headline and answer also hold randomised evidence,
-labelled or not. The fault the reader found is where such a finding stands and what it is set beside, not whether it
-carries a label: the published sentence was itself labelled ("A 2022 systematic review and meta-analysis of 43
-studies, including cohort studies, ..."), so a count of unlabelled sentences only would score that case 0.
-
-How the code decides a design, from the text of the passages a sentence cites (not titles, not tiers, except below):
-- observational: a cited passage contains cohort(s), observational, retrospective, case-control, non-randomised or
-  real-world (whole words, any case);
-- randomised: none of its cited passages is observational, and it cites a registry record or trial-linked paper (by
-  tier), or a passage that contains randomised/randomized or RCT.
-What it can miss: a mixed meta-analysis cited only by a passage that does not name its designs (the published
-sentence cites P25, which does not, and P24, which says "cohort"; with P25 alone it would not be counted); an
-observational study described only as "registry data" or "population-based". What it can wrongly catch: a trial paper
-passage that mentions an observational design in its background or discussion, or "real-world" in passing; such a
-sentence counts as observational even if its finding is randomised.
-The quick check, run at the shipped prompt on saved reports before the rule was written down: w7b2 Q7 counts 1 (a
-genetic study beside the trials), w7b2 Q1 and w10 Q1 and Q7 count 0. In the published example the reviewer's sentence
-is caught (P24 matches "cohort") and RECOVERY's passages (P105, P106) do not match.
-The run's record lists each counted sentence with its passage ids and the word matched, so a reader can check the
-count by eye.
-
 # Writer experiments: from selected evidence to the checked report
 
-The same ground rules as `../INDEX.md`: the rule for keeping a change is written before the run; the writer's own
+The scripts named here, and the count summaries of their runs (`runs/...`), are in `evals/experiments/writer/`;
+run them from the repository root.
+
+The same ground rules as `packages/research/experiments/INDEX.md`: the rule for keeping a change is written before the run; the writer's own
 output is never labelled by whoever changed the writer (the evals package labels it); writer-only replays use the
-saved evidence of the E10 runs (`../runs/e10/`), so they cost nothing in Valyu.
+saved evidence of the E10 runs (`packages/research/experiments/runs/e10/`), so they cost nothing in Valyu.
 
 Replay tool: `replay-render.ts` re-renders and re-checks saved runs from the writer's saved sentences, with no model
 or Valyu call ($0):
 
-    node experiments/writer/replay-render.ts experiments/runs/e10 <out dir> --show Q2-A-r1,Q7-A-r1
+    node evals/experiments/writer/replay-render.ts packages/research/experiments/runs/e10 <out dir> --show Q2-A-r1,Q7-A-r1
 
 ## W3. Report tail and the number check, code only (no prompt change)
 
@@ -320,7 +301,7 @@ Scored by the evaluation's readers with the source cards shown (result to follow
 
 **What changes.** `writerInput` now keeps every passage of a trial's linked papers before other sources' passages when
 the prompt must be cut to the input cap (byPriority itself, the research side's ordering, is unchanged). The full-text passages of
-`../INDEX.md`, "the trial's own paper read in full through Valyu Contents", are unchanged.
+`packages/research/experiments/INDEX.md`, "the trial's own paper read in full through Valyu Contents", are unchanged.
 
 **Rule (written 12 Dec, before the run; amends W5a's).** The current writer (W4c final, prompt c18c66ba71bd, default
 effort, 32,000) on the saved E10 evidence of Q1, Q2, Q5 and Q7 (A arm, first and second repeat), with and without the
@@ -354,7 +335,7 @@ writer's model cost is reported.
 - Readers were not booked (rule 2 failed first). Writer cost about $0.35.
 
 The idea holds only if the research side fetches the trial's primary results paper. Which linked paper to read is
-a retrieval choice, noted in `../INDEX.md`.
+a retrieval choice, noted in `packages/research/experiments/INDEX.md`.
 
 **Full-set result (evaluation commit 1b80677, readers with the source cards shown; Q1-Q5, Q7-Q11 first repeat). Kept: W4c merges.**
 Supported: old 265/300 = 88%, new 407/458 = 89% (pooled +1; paired by question +1, range −4 to +6). The rule's limits
@@ -625,7 +606,7 @@ in the evaluation's same claim family, and never a held-out result.
 - The named sources together take at most 30% of the input cap (NAMED_INPUT_SHARE). Passages past that share wait
   with the rest.
 
-**Free check (writerInput rebuilt from saved evidence; experiments/writer/trim-check.ts).**
+**Free check (writerInput rebuilt from saved evidence; evals/experiments/writer/trim-check.ts).**
 - Passages that look like results newly reach the prompt on 7 of 14 inputs (Q1, Q2, Q5, Q7, Q9, Q11 and q14): 41 of
   104 added passages.
 - 94 passages of other sources leave the prompt.
@@ -743,7 +724,7 @@ example, one per page structure of each source) and its own measurement. The exa
 
 ## W10: a named study's own report, not a source that only names it (rule written 12 Dec, before the run)
 
-**The change (the research side's matching rule, `../INDEX.md`, "a named study's own report against a source that
+**The change (the research side's matching rule, `packages/research/experiments/INDEX.md`, "a named study's own report against a source that
 only names it").** Only a study's own report counts as found, is given to the
 writer as the study's source (studiesSearchedFor), and takes first place in the trim (W8). A source that only names the
 study (a review, commentary, blog, another study, or the trial's secondary or design paper) is related. It is held,
@@ -850,6 +831,28 @@ linked paper), or a passage that says randomised, and none of its passages names
 measure is the observational sentences in a headline and answer that also hold a randomised one. It counts them
 whether or not they are labelled: the rule moves them out of the answer, and the published example's sentence was
 itself labelled ("including cohort studies").
+
+**The count in detail, as written with design-check.ts before any run.** Every sentence in the headline and answer (section
+0) that rests on an observational-design source, in a report whose headline and answer also hold randomised evidence,
+labelled or not. The fault the reader found is where such a finding stands and what it is set beside, not whether it
+carries a label: the published sentence was itself labelled ("A 2022 systematic review and meta-analysis of 43
+studies, including cohort studies, ..."), so a count of unlabelled sentences only would score that case 0.
+
+How the code decides a design, from the text of the passages a sentence cites (not titles, not tiers, except below):
+- observational: a cited passage contains cohort(s), observational, retrospective, case-control, non-randomised or
+  real-world (whole words, any case);
+- randomised: none of its cited passages is observational, and it cites a registry record or trial-linked paper (by
+  tier), or a passage that contains randomised/randomized or RCT.
+What it can miss: a mixed meta-analysis cited only by a passage that does not name its designs (the published
+sentence cites P25, which does not, and P24, which says "cohort"; with P25 alone it would not be counted); an
+observational study described only as "registry data" or "population-based". What it can wrongly catch: a trial paper
+passage that mentions an observational design in its background or discussion, or "real-world" in passing; such a
+sentence counts as observational even if its finding is randomised.
+The quick check, run at the shipped prompt on saved reports before the rule was written down: w7b2 Q7 counts 1 (a
+genetic study beside the trials), w7b2 Q1 and w10 Q1 and Q7 count 0. In the published example the reviewer's sentence
+is caught (P24 matches "cohort") and RECOVERY's passages (P105, P106) do not match.
+The run's record lists each counted sentence with its passage ids and the word matched, so a reader can check the
+count by eye.
 
 **Arms.** A is the shipped prompt; B is A plus the rule (replay --design-rule). Both run at the same commit, from a
 clean worktree, after the history is replaced.

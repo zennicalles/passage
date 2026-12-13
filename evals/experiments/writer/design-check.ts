@@ -3,12 +3,12 @@
 // while the headline or answer also reports randomised evidence. A sentence is observational when a passage it cites
 // names an observational design; randomised when it cites a trial's own source (its registry record or a linked
 // paper) or a passage that says randomised, and none of its cited passages names an observational design.
-// Defined before any run (experiments/writer/INDEX.md, "Randomised evidence leads the answer").
-//   node --conditions=source experiments/writer/design-check.ts <result.json> ...
+// Defined before any run (docs/experiments/writer.md, "Randomised evidence leads the answer").
+//   node --conditions=source evals/experiments/writer/design-check.ts <result.json> ...
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import type { Source, WrittenSentence } from '@research-service/shared';
-import { tierOf } from '../../src/write.ts';
+import { tierOf } from '../../../packages/research/src/write.ts';
 
 export const OBSERVATIONAL = /\b(?:cohorts?|observational|retrospective|case[- ]control|non-?randomi[sz]ed|real[- ]world)\b/i;
 const RANDOMISED = /randomi[sz]|\bRCTs?\b/i;
