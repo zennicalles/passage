@@ -100,7 +100,6 @@ export function createFakeBackend(opts: FakeOptions): Server {
   const tasks = new Map<string, FakeTask>();
   const examples = new Map((opts.examples ?? []).map((t) => [t.id, t]));
   const now = opts.now ?? Date.now;
-  let counter = 0;
 
   return createServer(async (req, res) => {
     const url = new URL(req.url ?? '/', 'http://fake');
@@ -116,6 +115,11 @@ export function createFakeBackend(opts: FakeOptions): Server {
     if (req.method === 'POST' && url.pathname === '/tasks') {
       const checked = validate(await readJson(req));
       if (!checked.ok) return sendError(res, 400, 'validation_failed', checked.message);
+      // Same order and words as the real API: the key is required, checked after the body and before anything else.
+      const key = req.headers['idempotency-key'];
+      if (typeof key !== 'string' || key === '') {
+        return sendError(res, 400, 'validation_failed', 'Send an Idempotency-Key header (a UUID works). Sending the request again with the same key returns the same task.');
+      }
       const simulate = checked.request.options?.simulateFailure;
       if (simulate !== undefined) {
         if (!SIMULATED.includes(simulate)) return sendError(res, 400, 'validation_failed', 'Unknown simulateFailure value.');
@@ -124,8 +128,7 @@ export function createFakeBackend(opts: FakeOptions): Server {
       if (opts.dailyCapReached) {
         return send(res, 429, { error: { code: 'daily_cap_reached', message: 'Today\'s research budget is used up. Try again tomorrow.', retryAfterSeconds: 3600 } });
       }
-      const key = req.headers['idempotency-key'];
-      const id = typeof key === 'string' ? taskIdFor(clientId ?? '', key) : `fake${(++counter).toString().padStart(16, '0')}`;
+      const id = taskIdFor(clientId ?? '', key);
       const existing = tasks.get(id);
       if (existing) {
         const same = JSON.stringify(existing.request) === JSON.stringify(checked.request);
