@@ -2,7 +2,6 @@ import { Source, type NamedStudy, type WrittenSentence } from '@research-service
 import { describe, expect, it } from 'vitest';
 import { readerLanguage, trialAcronym, trialFlags } from './check.ts';
 import { buildReport, checkReport, markCited, ONE_ROW_NOTE, renderMarkdown, SECOND_HAND_NOTE } from './render.ts';
-import { WRITER_SYSTEM, WRITER_SYSTEM_DESIGN_RULE } from './write-prompts.ts';
 import { layOut, problemsOf, REPORT_HEADINGS, searchedFor, sourceWordProblems, tierOf, without, writerInput, type WriterOutput } from './write.ts';
 import { writerPrompt } from './write-prompts.ts';
 import { checkSentences } from './check.ts';
@@ -202,13 +201,11 @@ describe('the re-ask', () => {
     expect(problems[1]).toMatch(/^"The passages give no outcome figures for this trial\." speaks of "The passages"/);
   });
 
-  it('with numbers in the re-ask switched on, quotes a number no cited passage holds, once per sentence', () => {
+  it('does not ask again for a number no cited passage holds', () => {
     const bad = layOut(answer({ answer: [{ text: 'The effect was a 25% and 31% reduction.', passageIds: ['P4'] }] }), sources);
     const check = checkReport({ sentences: bad.sentences, sources, table: bad.table, tableSection: 1 });
+    expect(check.numbersNotFound.map((n) => n.number)).toEqual(['25', '31']);
     expect(problemsOf(true, bad, check)).toEqual([]);
-    expect(problemsOf(true, bad, check, true)).toEqual([
-      '"The effect was a 25% and 31% reduction." gives 25 and 31, which none of its cited passages (P4) holds. Cite the passage that holds them, or leave them out.',
-    ]);
   });
 
   it('readerLanguage: our machinery, not the science', () => {
@@ -354,7 +351,7 @@ describe('what a sentence says about its sources', () => {
     const { laid, result } = check('A 2021 peer-reviewed meta-analysis found HR 0.75.', ['P51']);
     expect([...result.years.values()]).toEqual([['2021']]);
     expect([...result.kinds.values()]).toEqual([['meta-analysis', 'peer-reviewed']]);
-    const problems = problemsOf(true, laid, checkReport({ sentences: laid.sentences, sources: all, question: 'q' }), false, all).join('\n');
+    const problems = problemsOf(true, laid, checkReport({ sentences: laid.sentences, sources: all, question: 'q' }), all).join('\n');
     expect(problems).toContain('gives the year 2021');
     expect(problems).toContain('never call a source peer-reviewed');
   });
@@ -385,13 +382,5 @@ describe('studiesSearchedFor, the named studies the writer is told about', () =>
     const prompt = (studies: { name: string; sourceIds: string[] }[]) => JSON.parse(writerPrompt({ question: 'Q?', notMentioned: [], sources: [], studiesSearchedFor: studies }));
     expect(prompt([{ name: 'DELIVER', sourceIds: ['S1'] }]).studiesSearchedFor).toEqual([{ name: 'DELIVER', sourceIds: ['S1'] }]);
     expect(prompt([])).not.toHaveProperty('studiesSearchedFor');
-  });
-});
-
-describe('the design-rule arm', () => {
-  it('adds the rule to the answer instructions and leaves the shipped prompt as it is', () => {
-    expect(WRITER_SYSTEM_DESIGN_RULE).not.toBe(WRITER_SYSTEM);
-    expect(WRITER_SYSTEM_DESIGN_RULE.replace(/ {3}When the passages hold randomised evidence[^\n]*\n/, '')).toBe(WRITER_SYSTEM);
-    expect(WRITER_SYSTEM).not.toContain('When the passages hold randomised evidence');
   });
 });
