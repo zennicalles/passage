@@ -31,6 +31,19 @@ Chosen by a rule committed before any per-question result was looked at (`evals/
 named three papers; the switch found the 2012 paper and missed the patent (1 of 2, $0.053, 30 s), while "off" found
 both with ordinary searches (2 of 2, $0.055, 20 s); the control found 1 of 2.
 
+## Source family settings
+
+Each family is searched with its own settings (`packages/research/src/families.ts`). Papers, trials and web are
+searched on every question; the rest only when the plan asks.
+
+| Family | Valyu sources | Results | Characters per result | Other |
+|---|---|---|---|---|
+| papers | PubMed | 5 | 4,000 | abstracts included |
+| trials | clinical-trials registry | 3 | 12,000 | |
+| web | web search | 5 | 4,000 | biased toward NEJM, The Lancet, JAMA, PubMed, Nature |
+| patents | US and EPO patents | 3 | 4,000 | strict scope |
+| preprints, labels, compounds | arXiv, bioRxiv, medRxiv; FDA labels; ChEMBL, PubChem | 6 / 2 / 2 | 4,000 | only when the question asks |
+
 ## Retrieval
 
 | Tried | Result | Kept? |
