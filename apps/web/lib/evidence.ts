@@ -117,7 +117,7 @@ export function passageForReading(text: string): string {
   return text
     // A URL has no spaces: without that limit, an image cut off mid-URL swallowed the text up to the next ")".
     .replace(/!\[[^\]]*\]\([^)\s]*\)/g, '')
-    .replace(/\[([^\]]*)\]\((https?:[^)\s]*)\)/g, (_m, words: string, url: string) => words.trim() || url)
+    .replace(/\[([^\]]*)\]\(((?:https?|mailto):[^)\s]*)\)/g, (_m, words: string, url: string) => words.trim() || url.replace(/^mailto:/, ''))
     // A link with no address keeps its words ("[material were not ...]()"); one with no words either goes.
     .replace(/\[([^\]]*)\]\(\s*\)/g, '$1')
     // Crawled pages keep their heading and bold markers ("#### **Absence of ...**"): keep the words, drop the marks.

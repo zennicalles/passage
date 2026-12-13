@@ -49,6 +49,7 @@ describe('passage text for reading', () => {
   it('keeps the words of a link with no address and of italics, but not a footnote or significance mark', () => {
     expect(passageForReading('so the [material were not a result of superconductivity]() at all')).toBe('so the material were not a result of superconductivity at all');
     expect(passageForReading('an empty []() link')).toBe('an empty link');
+    expect(passageForReading('Write to Jin-Won Kim at [Jin1@hankyung.com](mailto:Jin1@hankyung.com)')).toBe('Write to Jin-Won Kim at Jin1@hankyung.com');
     expect(passageForReading('as reported before *16, 17*. The sample')).toBe('as reported before 16, 17. The sample');
     expect(passageForReading('HR 0.80* and 1.2* (p<0.05*); x * y * z; Table 2*')).toBe('HR 0.80* and 1.2* (p<0.05*); x * y * z; Table 2*');
     expect(passageForReading('S cm<sup>-1</sup> at 10<sup>-3</sup>')).toBe('S cm<sup>-1</sup> at 10<sup>-3</sup>');
