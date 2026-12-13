@@ -53,7 +53,7 @@ echo "serving $OLD_REVISION, ready $NEW_REVISION"
 
 say "Create one real task"
 BODY="$(node -e 'console.log(JSON.stringify({question:process.argv[1]}))' "$QUESTION")"
-CREATED="$(api -X POST "$API_URL/tasks" -H 'Content-Type: application/json' -d "$BODY")"
+CREATED="$(api -X POST "$API_URL/tasks" -H 'Content-Type: application/json' -H "Idempotency-Key: $(node -e 'console.log(crypto.randomUUID())')" -d "$BODY")"
 TASK_ID="$(printf '%s' "$CREATED" | json task.id)"
 [ -n "$TASK_ID" ] || fail "no task id in: $CREATED"
 echo "task $TASK_ID"
