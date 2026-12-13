@@ -39,7 +39,7 @@ export function stop(child, port) {
   // On Windows the launcher (cmd, gcloud, python) can exit before the Java process it started, which then has no
   // parent and survives the tree kill above. Stop the emulator on this port by its command line as well.
   if (isWindows && port) {
-    const find = `Get-CimInstance Win32_Process -Filter "Name='java.exe'" | Where-Object { $_.CommandLine -like '*cloud-firestore-emulator*' -and $_.CommandLine -like '*--port=${port} *' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }`;
+    const find = `Get-CimInstance Win32_Process -Filter "Name='java.exe'" | Where-Object { $_.CommandLine -like '*cloud-firestore-emulator*' -and $_.CommandLine -match '--port=${port}(\\s|$)' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }`;
     spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', find], { stdio: 'ignore' });
   }
 }
