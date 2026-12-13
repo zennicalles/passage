@@ -1,7 +1,7 @@
 # What I tried
 
 Each technique was measured under a rule written before its run. The full records, rule first, are in
-`packages/research/experiments/INDEX.md` (retrieval, entries E1 to E22) and
+`docs/experiments/retrieval.md` (retrieval, entries E1 to E22) and
 [`docs/experiments/writer.md`](experiments/writer.md) (the writer, entries W1 to W11; its scripts and run summaries are in `evals/experiments/writer/`); the code in brackets below points
 to the entry. Figures on tuning questions are from the questions the pipeline was tuned on; held-out figures are in
 [evaluation.md](evaluation.md). The summary is in the [README](../README.md#task-3-research-orchestration).

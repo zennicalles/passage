@@ -28,3 +28,9 @@ experiments/writer/runs/**
 !experiments/writer/runs/**/
 !experiments/writer/runs/**/*-summary.txt
 !experiments/writer/runs/**/*.tsv
+# The retrieval experiments' run folders hold raw Valyu responses (publisher text); the scripts and count summaries are kept.
+experiments/retrieval/**
+!experiments/retrieval/**/
+!experiments/retrieval/**/*.ts
+!experiments/retrieval/**/*-summary.json
+!experiments/retrieval/price-probe.json

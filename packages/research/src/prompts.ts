@@ -41,7 +41,7 @@ export const PLANNER_SYSTEM_STUDIES = PLANNER_SYSTEM.replace(
 
 /**
  * One small call after the planner gives each named study's main paper title, so PubMed is searched by the
- * title as well as by the name. Measured in `experiments/INDEX.md`, "a named paper's title from a separate small call" (36 to 39 of 50 key
+ * title as well as by the name. Measured in `docs/experiments/retrieval.md`, "a named paper's title from a separate small call" (36 to 39 of 50 key
  * records, nothing lost).
  */
 export const TITLE_SYSTEM = `You help a research assistant find the published papers of named studies.

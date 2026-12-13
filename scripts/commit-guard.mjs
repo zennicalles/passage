@@ -2,7 +2,7 @@
 // A working folder can hold changes that are not committed yet, so a run can pick up an unsaved change and report
 // it as the committed code's result. Call commitGuard() first and write its `label` into the result.
 //
-//   const { label } = commitGuard({ ignore: ['packages/research/experiments/runs/e22'] });   // your own outputs
+//   const { label } = commitGuard({ ignore: ['evals/experiments/retrieval/e22'] });   // your own outputs
 //   const { label } = commitGuard({ paths: ['packages/research/fixtures', 'packages/research/src/prompts.ts'] });
 //                     (only what the run reads: someone else's unrelated work in progress does not stop it)
 //   node my-run.mjs --allow-dirty    runs anyway; the label then ends in "-dirty" and the changed files are listed

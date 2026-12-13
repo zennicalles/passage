@@ -3,14 +3,14 @@
 The scripts named here, and the count summaries of their runs (`runs/...`), are in `evals/experiments/writer/`;
 run them from the repository root.
 
-The same ground rules as `packages/research/experiments/INDEX.md`: the rule for keeping a change is written before the run; the writer's own
+The same ground rules as `docs/experiments/retrieval.md`: the rule for keeping a change is written before the run; the writer's own
 output is never labelled by whoever changed the writer (the evals package labels it); writer-only replays use the
-saved evidence of the E10 runs (`packages/research/experiments/runs/e10/`), so they cost nothing in Valyu.
+saved evidence of the E10 runs (`evals/experiments/retrieval/e10/`), so they cost nothing in Valyu.
 
 Replay tool: `replay-render.ts` re-renders and re-checks saved runs from the writer's saved sentences, with no model
 or Valyu call ($0):
 
-    node evals/experiments/writer/replay-render.ts packages/research/experiments/runs/e10 <out dir> --show Q2-A-r1,Q7-A-r1
+    node evals/experiments/writer/replay-render.ts evals/experiments/retrieval/e10 <out dir> --show Q2-A-r1,Q7-A-r1
 
 ## W3. Report tail and the number check, code only (no prompt change)
 
@@ -301,7 +301,7 @@ Scored by the evaluation's readers with the source cards shown (result to follow
 
 **What changes.** `writerInput` now keeps every passage of a trial's linked papers before other sources' passages when
 the prompt must be cut to the input cap (byPriority itself, the research side's ordering, is unchanged). The full-text passages of
-`packages/research/experiments/INDEX.md`, "the trial's own paper read in full through Valyu Contents", are unchanged.
+`docs/experiments/retrieval.md`, "the trial's own paper read in full through Valyu Contents", are unchanged.
 
 **Rule (written 12 Dec, before the run; amends W5a's).** The current writer (W4c final, prompt c18c66ba71bd, default
 effort, 32,000) on the saved E10 evidence of Q1, Q2, Q5 and Q7 (A arm, first and second repeat), with and without the
@@ -335,7 +335,7 @@ writer's model cost is reported.
 - Readers were not booked (rule 2 failed first). Writer cost about $0.35.
 
 The idea holds only if the research side fetches the trial's primary results paper. Which linked paper to read is
-a retrieval choice, noted in `packages/research/experiments/INDEX.md`.
+a retrieval choice, noted in `docs/experiments/retrieval.md`.
 
 **Full-set result (evaluation commit 1b80677, readers with the source cards shown; Q1-Q5, Q7-Q11 first repeat). Kept: W4c merges.**
 Supported: old 265/300 = 88%, new 407/458 = 89% (pooled +1; paired by question +1, range −4 to +6). The rule's limits
@@ -724,7 +724,7 @@ example, one per page structure of each source) and its own measurement. The exa
 
 ## W10: a named study's own report, not a source that only names it (rule written 12 Dec, before the run)
 
-**The change (the research side's matching rule, `packages/research/experiments/INDEX.md`, "a named study's own report against a source that
+**The change (the research side's matching rule, `docs/experiments/retrieval.md`, "a named study's own report against a source that
 only names it").** Only a study's own report counts as found, is given to the
 writer as the study's source (studiesSearchedFor), and takes first place in the trim (W8). A source that only names the
 study (a review, commentary, blog, another study, or the trial's secondary or design paper) is related. It is held,

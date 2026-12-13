@@ -1,4 +1,4 @@
-// An experiment, not the product (`experiments/INDEX.md`, "which harness gathers the evidence best"): who decides the searching. The fixed pipeline (arm A) plans once, searches, follows the named
+// An experiment, not the product (`docs/experiments/retrieval.md`, "which harness gathers the evidence best"): who decides the searching. The fixed pipeline (arm A) plans once, searches, follows the named
 // study and stops. These arms let the model decide every search and when to stop, inside a cap on turns, searches
 // and money: B has one search tool over everything, C one tool per source family. Both hand what they found to the
 // same select, writer and checks as A, so a difference in the scores is the harness's, not the writer's.

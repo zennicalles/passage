@@ -252,7 +252,7 @@ function nameNumbers(text: string, vouchers: string[]): Set<string> {
 }
 
 /** Web pages on PubMed carry the record's own date (81 of 81 matched the years of neighbouring PubMed ids:
- * experiments/INDEX.md, "which harness gathers the evidence best"). */
+ * docs/experiments/retrieval.md, "which harness gathers the evidence best"). */
 const DATED_WEB = /(^|\.)pubmed\.ncbi\.nlm\.nih\.gov$/i;
 
 /** A source's date where it can be trusted: not a web page's (often the crawl date), except on PubMed. */
