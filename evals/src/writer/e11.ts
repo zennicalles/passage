@@ -22,13 +22,25 @@ import { countFlags } from './number-flags.ts';
 
 // --seed and --cells reuse this for another round (W7: key-studies cells only); E11 ran with the defaults.
 const seedAt = process.argv.indexOf('--seed');
-const SEED = seedAt > 0 ? process.argv[seedAt + 1]! : 'e11-2026-12-13';
+// --rule-test: the evidence-weighting rule's test (13 Dec), with its own selection rule and seed, fixed before any report.
+const RULE_TEST = process.argv.includes('--rule-test');
+const SEED = seedAt > 0 ? process.argv[seedAt + 1]! : RULE_TEST ? 'rule-test-2026-12-13' : 'e11-2026-12-13';
 const CELLS = process.argv.includes('--cells');
 /** Rule 2: a reader's reason saying the claim holds only for something narrower than the sentence states. */
 export const WIDER = /\b(only (to|for|in|at|on|among|with)|applies only|specifically|narrower|subgroup|sub-group|subset|limited to|restricted to|not (a )?general|not (all|every|overall)|rather than (all|overall|the whole)|for unseen|in one (arm|group|trial|dose|model))\b/i;
 
 type Part = 'headline' | 'answer' | 'limits' | 'cells';
+/**
+ * The rule test's sentences: the headline (section 0, paragraph 0), the answer (section 0, every later paragraph), and
+ * every sentence under the heading that starts "Where the studies differ", subsections included. Nothing else.
+ */
+export function rulePartOf(headings: string[] | undefined, s: { section: number; paragraph?: number }): Part | null {
+  if (s.section === 0) return s.paragraph === 0 ? 'headline' : 'answer';
+  return (headings?.[s.section] ?? '').trim().startsWith('Where the studies differ') ? 'limits' : null;
+}
+
 export function partOf(result: PipelineResult & { headings?: string[] }, s: { section: number; paragraph?: number }): Part | null {
+  if (RULE_TEST) return rulePartOf(result.headings, s);
   if (CELLS) return /^key studies$/i.test((result.headings?.[s.section] ?? '').trim()) ? 'cells' : null;
   if (s.section === 0) return s.paragraph === 0 ? 'headline' : s.paragraph === 1 ? 'answer' : null;
   const h = result.headings?.[s.section] ?? '';
@@ -67,7 +79,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     const w = (f: string, xs: unknown[]) => writeFileSync(join(out, '.private', f), xs.map((x) => JSON.stringify(x)).join('\n') + '\n');
     w('pairs.jsonl', rows.map((r) => r.pair)); w('key.jsonl', rows.map((r) => r.key));
     w('second-pairs.jsonl', rows.slice(0, Math.round(rows.length * 0.3)).map((r) => r.pair));
-    writeFileSync(join(out, 'plan.json'), JSON.stringify({ seed: SEED, parts: CELLS ? 'key-studies cells' : 'headline, answer, differ/limits', instrument: 'sources', arms: arms.map(([a]) => a), questions: qs, pairs: rows.length, wider: WIDER.source }, null, 1) + '\n');
+    writeFileSync(join(out, 'plan.json'), JSON.stringify({ seed: SEED, parts: RULE_TEST ? 'headline (s0 p0), answer (s0 p1+), "Where the studies differ" section' : CELLS ? 'key-studies cells' : 'headline, answer, differ/limits', instrument: 'sources', arms: arms.map(([a]) => a), questions: qs, pairs: rows.length, wider: WIDER.source }, null, 1) + '\n');
     console.log(`${rows.length} sentences (${arms.map(([a]) => `${a} ${rows.filter((r) => r.key.arm === a).length}`).join(', ')})`);
   } else if (cmd === 'code') {
     // Per arm, every question it has, no reader: cost, seconds, re-asks and cut-offs from model-calls.json; key-study
