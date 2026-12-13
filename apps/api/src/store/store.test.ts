@@ -170,6 +170,27 @@ describe.skipIf(!emulator)('store on the Firestore emulator', { timeout: 30_000 
     });
   });
 
+  describe('a task whose enqueue failed, with no Idempotency-Key', () => {
+    it('is failed at once while still queued, and its reservation goes back to the day', async () => {
+      const { store } = setup();
+      const id = await createdId(store);
+      expect(await store.failUnqueued(id)).toBe(true);
+      expect(await store.getTask(id)).toMatchObject({ status: 'failed', error: { reason: 'internal' } });
+      expect((await store.readDay(dayOf(T0)))?.reservedUsd).toBeCloseTo(0, 9);
+      // Done once: a second call changes nothing.
+      expect(await store.failUnqueued(id)).toBe(false);
+    });
+
+    it('is left alone once a worker has it: the enqueue got through after all', async () => {
+      const { store } = setup();
+      const id = await createdId(store);
+      await claimed(store, id);
+      expect(await store.failUnqueued(id)).toBe(false);
+      expect((await store.getTask(id))?.status).toBe('running');
+      expect((await store.readDay(dayOf(T0)))?.reservedUsd).toBeCloseTo(0.4, 9);
+    });
+  });
+
   describe('claim and lease', () => {
     it('claims a queued task, then answers a second claim with held while the lease lives', async () => {
       const { store } = setup();

@@ -22,6 +22,8 @@ export const ErrorBody = z.object({
     code: ErrorCode,
     message: z.string(),
     retryAfterSeconds: z.number().int().positive().optional(),
+    /** On a 503 enqueue_failed with no Idempotency-Key: the task that was saved and then failed unstarted. */
+    taskId: z.string().optional(),
   }),
 });
 export type ErrorBody = z.infer<typeof ErrorBody>;

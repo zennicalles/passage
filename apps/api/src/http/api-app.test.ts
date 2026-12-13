@@ -132,15 +132,16 @@ describe.skipIf(!emulator)('API', { timeout: 30_000 }, () => {
     expect(view.pollAfterMs).toBeGreaterThan(0);
   });
 
-  it('refuses a create with no Idempotency-Key, so a resend can never make a second task', async () => {
-    const { call, store, enqueued } = await setup();
-    const res = await call('/tasks', { method: 'POST', body: { question: QUESTION } });
-    expect(res.status).toBe(400);
-    const { error } = ErrorBody.parse(await res.json());
-    expect(error.code).toBe('validation_failed');
-    expect(error.message).toContain('Idempotency-Key');
-    expect(await store.readDay(dayOf(Date.now()))).toBeUndefined();
-    expect(enqueued).toEqual([]);
+  it('takes the plain request the brief describes, with no Idempotency-Key, and returns a queued task id', async () => {
+    const { call } = await setup({ queue: 'hold' });
+    const plain = () => call('/tasks', { method: 'POST', body: { question: QUESTION } });
+    const first = await plain();
+    expect(first.status).toBe(202);
+    const { task } = (await first.json()) as { task: TaskSummary };
+    expect(task).toMatchObject({ status: 'queued' });
+    // No key, no replay: the same request again is a second task.
+    const second = (await (await plain()).json()) as { task: TaskSummary };
+    expect(second.task.id).not.toBe(task.id);
   });
 
   it('replays the same Idempotency-Key as the same task, and refuses it with a different question', async () => {
@@ -161,10 +162,36 @@ describe.skipIf(!emulator)('API', { timeout: 30_000 }, () => {
     const failed = await post({ question: QUESTION }, { 'Idempotency-Key': key });
     expect(failed.status).toBe(503);
     expect(failed.headers.get('Retry-After')).toBe('5');
-    expect(ErrorBody.parse(await failed.json()).error.code).toBe('enqueue_failed');
+    const { error } = ErrorBody.parse(await failed.json());
+    expect(error.code).toBe('enqueue_failed');
+    expect(error.message).toContain('same Idempotency-Key');
     const retried = await post({ question: QUESTION }, { 'Idempotency-Key': key });
     expect(retried.status).toBe(200);
     expect(enqueued).toHaveLength(1);
+  });
+
+  it('without a key, a failed enqueue fails the saved task at once and gives its reservation back; a resend is a new task', async () => {
+    const { call, store, enqueued } = await setup({ queue: 'fail-once' });
+    const plain = () => call('/tasks', { method: 'POST', body: { question: QUESTION } });
+    const day = dayOf(Date.now());
+    const failed = await plain();
+    expect(failed.status).toBe(503);
+    expect(failed.headers.get('Retry-After')).toBe('5');
+    const { error } = ErrorBody.parse(await failed.json());
+    expect(error).toMatchObject({ code: 'enqueue_failed', retryAfterSeconds: 5 });
+    expect(error.message).toMatch(/not started and nothing was spent/);
+    expect(error.message).toContain('An Idempotency-Key header makes a resend safe');
+    expect(error.message).not.toContain('same Idempotency-Key');
+    const view = await store.getTask(error.taskId!);
+    expect(view).toMatchObject({ status: 'failed', error: { reason: 'internal', retryable: true } });
+    expect(view!.error!.message).toContain('never started');
+    expect((await store.readDay(day))?.reservedUsd).toBeCloseTo(0, 9);
+    const resent = await plain();
+    expect(resent.status).toBe(202);
+    const { task } = (await resent.json()) as { task: TaskSummary };
+    expect(task.id).not.toBe(error.taskId);
+    expect(enqueued).toEqual([task.id]);
+    expect((await store.readDay(day))?.reservedUsd).toBeCloseTo(0.4, 9);
   });
 
   it('limits running tasks per client and spend per day, with Retry-After', async () => {

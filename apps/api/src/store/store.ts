@@ -375,6 +375,24 @@ export function createStore(db: Firestore, config: StoreConfig) {
       };
     },
 
+    /**
+     * A create with no Idempotency-Key whose enqueue failed: the task is failed at once, so its reservation goes back
+     * to the day and a resend makes a fresh task. False if a worker already has it (the enqueue got through after all).
+     */
+    async failUnqueued(taskId: string): Promise<boolean> {
+      let failed = false;
+      await transaction(db, taskId, async (tx) => {
+        failed = false;
+        const task = (await tx.get(taskRef(taskId))).data();
+        if (!task || task.status !== 'queued') return;
+        const day = await readDay(tx, task.day);
+        const lines = await readStepLines(tx, taskId);
+        writeFailed(tx, task, day, { reason: 'internal', detail: 'It could not be queued, so it never started and nothing was spent.', computeUsd: 0, activeMsDelta: 0 }, lines);
+        failed = true;
+      }, { name: 'fail unqueued' });
+      return failed;
+    },
+
     /** The worker's first move on POST /run. */
     async claim(taskId: string): Promise<ClaimOutcome> {
       let expired: TaskDoc | undefined;
