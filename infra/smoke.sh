@@ -54,7 +54,7 @@ authed_curl() { api_curl with-key "$@"; }
 
 say "4. simulated failure runs end to end"
 BODY='{"question":"Smoke test: does the queue reach the worker?","options":{"simulateFailure":"provider_error"}}'
-CREATED="$(authed_curl -X POST "$API_URL/tasks" -H 'Content-Type: application/json' -d "$BODY")"
+CREATED="$(authed_curl -X POST "$API_URL/tasks" -H 'Content-Type: application/json' -H "Idempotency-Key: $(node -e 'console.log(crypto.randomUUID())')" -d "$BODY")"
 TASK_ID="$(printf '%s' "$CREATED" | json task.id)"
 [ -n "$TASK_ID" ] || fail "no task id in: $CREATED"
 echo "task $TASK_ID"
