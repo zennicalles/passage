@@ -2,8 +2,8 @@
 import type { Firestore } from '@google-cloud/firestore';
 import { createAnthropicClient, createValyuClient } from '@research-service/providers';
 import { PIPELINE_LIMITS, runPipeline } from '@research-service/research';
-import { modelIdFromEnv } from './config.ts';
-import { oneOf, required } from './env.ts';
+import { followUpArmFromEnv, modelIdFromEnv } from './config.ts';
+import { required } from './env.ts';
 import { stdoutLogger } from './log.ts';
 import type { Store, StoreConfig } from './store/store.ts';
 import type { WorkerDeps } from './worker/run-task.ts';
@@ -26,7 +26,7 @@ export function workerDepsFromEnv(db: Firestore, store: Store, storeConfig: Stor
     config: {
       heartbeatMs: Math.round(storeConfig.leaseMs / 4),
       maxRuntimeMs: storeConfig.maxRuntimeMs,
-      followUpArm: oneOf('FOLLOW_UP_ARM', ['off', 'control', 'on'] as const, 'on'),
+      followUpArm: followUpArmFromEnv(),
     },
     shutdown,
     startupMs,

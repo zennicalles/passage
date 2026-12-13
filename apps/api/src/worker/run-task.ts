@@ -36,7 +36,7 @@ export { COMPUTE_USD_PER_SECOND };
 export interface WorkerConfig {
   heartbeatMs: number;
   maxRuntimeMs: number;
-  followUpArm: 'off' | 'control' | 'on';
+  followUpArm: 'off' | 'on';
 }
 
 export interface WorkerDeps {

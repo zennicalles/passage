@@ -18,6 +18,17 @@ export function modelIdFromEnv(env: Record<string, string | undefined> = process
   return model;
 }
 
+/**
+ * FOLLOW_UP_ARM: the one switch for named-study search, on (the default) or off, the before and after the README
+ * measures. Anything else refuses to start the worker, as every other setting here does.
+ */
+export function followUpArmFromEnv(env: Record<string, string | undefined> = process.env): 'on' | 'off' {
+  const raw = env.FOLLOW_UP_ARM;
+  if (raw === undefined || raw === '') return 'on';
+  if (raw !== 'on' && raw !== 'off') throw new Error('FOLLOW_UP_ARM must be on or off');
+  return raw;
+}
+
 export function storeConfigFromEnv(): StoreConfig {
   const pricing = modelPricing(modelIdFromEnv());
   return {
