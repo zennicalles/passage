@@ -1,7 +1,12 @@
 import type { Server } from 'node:http';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { isBlockedPort, listenForFetch } from '../tests/listen.ts';
 import { createFakeBackend, loadExamples } from './server.ts';
+
+// Every test starts a real HTTP server on a local port and fetches from it. That takes about 35 ms, but on a machine
+// busy with other test runs the process can wait seconds to be scheduled, and the default 5 s limit once failed a
+// test that was not wrong. The clock is faked, so no test waits on time; 20 s only stops a stalled process.
+vi.setConfig({ testTimeout: 20_000, hookTimeout: 20_000 });
 
 const KEY = 'test-key';
 const TICK = 1000;
