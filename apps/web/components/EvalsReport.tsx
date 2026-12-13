@@ -2,6 +2,8 @@
 // A section that has not been measured is null and says so; it never shows a number.
 import type { EvalsSite } from 'evals/site';
 import { dayDate, pct, pts, usd } from '@/lib/evals-format';
+import { STOP_REASON_LABEL } from '@/lib/labels';
+import type { StopReason } from '@/lib/contract';
 import { BlindReaders, ExpertReview, HarnessSection, JudgeCandidates, OutsideSection, RawOutputs, type RunFile } from './EvalsCompare';
 
 type Retrieval = NonNullable<EvalsSite['retrieval']>;
@@ -20,6 +22,11 @@ const LABELS = {
 } satisfies Record<string, ArmLabel>;
 export const ARM_LABEL: Record<Arm, ArmLabel> = LABELS;
 const ARM_ORDER = Object.keys(LABELS) as Arm[];
+
+/** A task outcome code ("complete_partial") in the words the task page uses for it. */
+function outcomeWords(code: string): string {
+  return STOP_REASON_LABEL[code as StopReason] ?? code.replaceAll('_', ' ');
+}
 
 function NotMeasured({ what }: { what: string }) {
   return <p className="rounded border border-dashed border-rule p-4 text-sm text-muted">{what}: not measured yet.</p>;
@@ -53,27 +60,30 @@ function RangeTrack({ value, range, strong, label }: { value: number; range: [nu
 
 function ArmsTable({ retrieval }: { retrieval: Retrieval }) {
   const arms = ARM_ORDER.filter((a) => retrieval.arms[a]);
+  // On a phone the table keeps its columns and scrolls sideways in its own box, as the other tables here do.
   return (
-    <table className="w-full text-sm">
-      <caption className="sr-only">Expected studies found, per way of searching</caption>
-      <thead className="text-left text-xs text-muted">
-        <tr><th className="py-1 font-normal">Way of searching</th><th className="w-[40%] py-1 font-normal">Share of expected studies found (0–100%)</th><th className="py-1 text-right font-normal">Found</th><th className="whitespace-nowrap py-1 pl-6 text-right font-normal">Cost / question</th><th className="py-1 pl-6 text-right font-normal">Time</th></tr>
-      </thead>
-      <tbody className="divide-y divide-rule">
-        {arms.map((a) => {
-          const s = retrieval.arms[a]!;
-          return (
-            <tr key={a} data-arm={a}>
-              <th scope="row" className="py-2 pr-3 text-left font-normal"><span className={a === 'on' ? 'font-semibold' : ''}>{ARM_LABEL[a].name}</span><br /><span className="text-xs text-muted">{ARM_LABEL[a].detail}</span></th>
-              <td className="py-2 pr-3"><RangeTrack value={s.recall} range={s.range} strong={a === 'on'} label={ARM_LABEL[a].name} /></td>
-              <td className="py-2 text-right font-mono">{pct(s.recall)}<br /><span className="text-xs text-muted">{s.found}/{s.total}</span></td>
-              <td className="whitespace-nowrap py-2 pl-6 text-right font-mono">{usd(s.meanCostUsd)}</td>
-              <td className="whitespace-nowrap py-2 pl-6 text-right font-mono">{s.meanSecs.toFixed(0)} s</td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
+    <div className="overflow-x-auto">
+      <table className="w-full min-w-[36rem] text-sm">
+        <caption className="sr-only">Expected studies found, per way of searching</caption>
+        <thead className="text-left text-xs text-muted">
+          <tr><th className="py-1 font-normal">Way of searching</th><th className="w-[40%] py-1 font-normal">Share of expected studies found (0–100%)</th><th className="py-1 text-right font-normal">Found</th><th className="whitespace-nowrap py-1 pl-6 text-right font-normal">Cost / question</th><th className="py-1 pl-6 text-right font-normal">Time</th></tr>
+        </thead>
+        <tbody className="divide-y divide-rule">
+          {arms.map((a) => {
+            const s = retrieval.arms[a]!;
+            return (
+              <tr key={a} data-arm={a}>
+                <th scope="row" className="py-2 pr-3 text-left font-normal"><span className={a === 'on' ? 'font-semibold' : ''}>{ARM_LABEL[a].name}</span><br /><span className="text-xs text-muted">{ARM_LABEL[a].detail}</span></th>
+                <td className="py-2 pr-3"><RangeTrack value={s.recall} range={s.range} strong={a === 'on'} label={ARM_LABEL[a].name} /></td>
+                <td className="py-2 text-right font-mono">{pct(s.recall)}<br /><span className="text-xs text-muted">{s.found}/{s.total}</span></td>
+                <td className="whitespace-nowrap py-2 pl-6 text-right font-mono">{usd(s.meanCostUsd)}</td>
+                <td className="whitespace-nowrap py-2 pl-6 text-right font-mono">{s.meanSecs.toFixed(0)} s</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -89,41 +99,43 @@ function Comparisons({ retrieval }: { retrieval: Retrieval }) {
   return (
     <div className="space-y-2">
       <h3 className="text-sm font-semibold">Paired by question: the difference, with its 95% range</h3>
-      <table className="w-full text-sm">
-        <caption className="sr-only">Differences in share of expected studies found</caption>
-        <thead className="text-xs text-muted">
-          <tr>
-            <th scope="col" className="py-1 pr-3 text-left font-normal">Second way vs first</th>
-            <th scope="col" className="py-1 pr-3 font-normal">
-              <div className="relative flex h-4 justify-between font-mono text-[0.6875rem]">
-                <span>{pts(-extent)}</span>
-                <span className="absolute -translate-x-1/2" style={{ left: at(0) }}>0</span>
-                <span>{pts(extent)}</span>
-              </div>
-            </th>
-            <th scope="col" className="py-1 text-right font-normal">Difference</th>
-            <th scope="col" className="py-1 pl-4 text-left font-normal">What it shows</th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-rule">
-          {comparisons.map((c) => (
-            <tr key={`${c.a}-${c.b}`} data-verdict={c.verdict}>
-              <th scope="row" className="w-[26%] py-2 pr-3 text-left font-normal">{ARM_LABEL[c.b].name} <span className="text-muted">vs</span> {ARM_LABEL[c.a].name}</th>
-              <td className="w-[30%] min-w-[10rem] py-2 pr-3">
-                <div className="relative h-5" role="img" aria-label={`${pts(c.diff)}, 95% range ${pts(c.range[0])} to ${pts(c.range[1])}`} title={`${pts(c.diff)} (95% range ${pts(c.range[0])} to ${pts(c.range[1])}, p = ${c.p.toFixed(3)})`}>
-                  {noiseFloor && <div className="absolute inset-y-0 bg-rule/60" style={{ left: at(noiseFloor.range[0]), right: `calc(100% - ${at(noiseFloor.range[1])})` }} />}
-                  <div className="absolute inset-x-0 top-1/2 h-px bg-rule" />
-                  <div className="absolute inset-y-0 w-px bg-muted" style={{ left: at(0) }} />
-                  <div className="absolute top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-ink/45" style={{ left: at(c.range[0]), right: `calc(100% - ${at(c.range[1])})` }} />
-                  <div className="absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink ring-2 ring-paper" style={{ left: at(c.diff) }} />
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[36rem] text-sm">
+          <caption className="sr-only">Differences in share of expected studies found</caption>
+          <thead className="text-xs text-muted">
+            <tr>
+              <th scope="col" className="py-1 pr-3 text-left font-normal">Second way vs first</th>
+              <th scope="col" className="py-1 pr-3 font-normal">
+                <div className="relative flex h-4 justify-between font-mono text-[0.6875rem]">
+                  <span>{pts(-extent)}</span>
+                  <span className="absolute -translate-x-1/2" style={{ left: at(0) }}>0</span>
+                  <span>{pts(extent)}</span>
                 </div>
-              </td>
-              <td className="whitespace-nowrap py-2 text-right font-mono">{pts(c.diff)}<span className="block text-xs text-muted">{pts(c.range[0])} to {pts(c.range[1])}</span></td>
-              <td className="py-2 pl-4 text-muted">{verdict(c)}</td>
+              </th>
+              <th scope="col" className="py-1 text-right font-normal">Difference</th>
+              <th scope="col" className="py-1 pl-4 text-left font-normal">What it shows</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody className="divide-y divide-rule">
+            {comparisons.map((c) => (
+              <tr key={`${c.a}-${c.b}`} data-verdict={c.verdict}>
+                <th scope="row" className="w-[26%] py-2 pr-3 text-left font-normal">{ARM_LABEL[c.b].name} <span className="text-muted">vs</span> {ARM_LABEL[c.a].name}</th>
+                <td className="w-[30%] min-w-[10rem] py-2 pr-3">
+                  <div className="relative h-5" role="img" aria-label={`${pts(c.diff)}, 95% range ${pts(c.range[0])} to ${pts(c.range[1])}`} title={`${pts(c.diff)} (95% range ${pts(c.range[0])} to ${pts(c.range[1])}, p = ${c.p.toFixed(3)})`}>
+                    {noiseFloor && <div className="absolute inset-y-0 bg-rule/60" style={{ left: at(noiseFloor.range[0]), right: `calc(100% - ${at(noiseFloor.range[1])})` }} />}
+                    <div className="absolute inset-x-0 top-1/2 h-px bg-rule" />
+                    <div className="absolute inset-y-0 w-px bg-muted" style={{ left: at(0) }} />
+                    <div className="absolute top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-ink/45" style={{ left: at(c.range[0]), right: `calc(100% - ${at(c.range[1])})` }} />
+                    <div className="absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink ring-2 ring-paper" style={{ left: at(c.diff) }} />
+                  </div>
+                </td>
+                <td className="whitespace-nowrap py-2 text-right font-mono">{pts(c.diff)}<span className="block text-xs text-muted">{pts(c.range[0])} to {pts(c.range[1])}</span></td>
+                <td className="py-2 pl-4 text-muted">{verdict(c)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <p className="text-xs text-muted">
         Each bar is a 95% range; the dot is the difference measured. Left of zero: the second way found fewer. {noiseFloor && <>Shaded: how far the same way of searching moves when simply run twice ({pts(noiseFloor.diff)}, range {pts(noiseFloor.range[0])} to {pts(noiseFloor.range[1])}). </>}
         A range that crosses zero is a result: these questions cannot show a difference, though there may be one.
@@ -306,19 +318,21 @@ export function EvalsReport({ site, runFiles = null }: { site: EvalsSite; runFil
       <section aria-labelledby="reliability" className="space-y-3">
         <SectionHead id="reliability" provisional={site.provisional?.reliability} title="Does it survive faults?">Faults injected into a running system, and what it did.</SectionHead>
         {site.reliability.length === 0 ? <NotMeasured what="Fault injection" /> : (
-          <table className="w-full text-sm">
+          <div className="overflow-x-auto">
+          <table className="w-full min-w-[32rem] text-sm">
             <thead className="text-left text-xs text-muted"><tr><th className="py-1 font-normal">Fault</th><th className="py-1 font-normal">Expected</th><th className="py-1 font-normal">Happened</th><th className="py-1 font-normal">Result</th></tr></thead>
             <tbody className="divide-y divide-rule">
               {site.reliability.map((r) => (
                 <tr key={r.fault} data-passed={r.passed}>
                   <td className="py-1.5 pr-3 font-mono text-xs">{r.fault.replaceAll('_', ' ')}</td>
-                  <td className="py-1.5 pr-3">{r.expected}</td>
-                  <td className="py-1.5 pr-3">{r.got ?? <span className="text-faint">{r.fired ? 'nothing recorded' : 'fault did not fire'}</span>}</td>
+                  <td className="py-1.5 pr-3">{outcomeWords(r.expected)}</td>
+                  <td className="py-1.5 pr-3">{r.got ? outcomeWords(r.got) : <span className="text-faint">{r.fired ? 'nothing recorded' : 'fault did not fire'}</span>}</td>
                   <td className="py-1.5">{r.passed ? '✓ Passed' : <><span aria-hidden className="alert-dot" />Failed</>}</td>
                 </tr>
               ))}
             </tbody>
           </table>
+          </div>
         )}
       </section>
 
