@@ -1,3 +1,25 @@
+**The count, defined in code before any run (design-check.ts).** Every sentence in the headline and answer (section
+0) that rests on an observational-design source, in a report whose headline and answer also hold randomised evidence,
+labelled or not. The fault the reader found is where such a finding stands and what it is set beside, not whether it
+carries a label: the published sentence was itself labelled ("A 2022 systematic review and meta-analysis of 43
+studies, including cohort studies, ..."), so a count of unlabelled sentences only would score that case 0.
+
+How the code decides a design, from the text of the passages a sentence cites (not titles, not tiers, except below):
+- observational: a cited passage contains cohort(s), observational, retrospective, case-control, non-randomised or
+  real-world (whole words, any case);
+- randomised: none of its cited passages is observational, and it cites a registry record or trial-linked paper (by
+  tier), or a passage that contains randomised/randomized or RCT.
+What it can miss: a mixed meta-analysis cited only by a passage that does not name its designs (the published
+sentence cites P25, which does not, and P24, which says "cohort"; with P25 alone it would not be counted); an
+observational study described only as "registry data" or "population-based". What it can wrongly catch: a trial paper
+passage that mentions an observational design in its background or discussion, or "real-world" in passing; such a
+sentence counts as observational even if its finding is randomised.
+The quick check, run at the shipped prompt on saved reports before the rule was written down: w7b2 Q7 counts 1 (a
+genetic study beside the trials), w7b2 Q1 and w10 Q1 and Q7 count 0. In the published example the reviewer's sentence
+is caught (P24 matches "cohort") and RECOVERY's passages (P105, P106) do not match.
+The run's record lists each counted sentence with its passage ids and the word matched, so a reader can check the
+count by eye.
+
 # Writer experiments: from selected evidence to the checked report
 
 The same ground rules as `../INDEX.md`: the rule for keeping a change is written before the run; the writer's own
@@ -796,3 +818,53 @@ eight counts and Q5's changed passages are reported.
 - The first run's clause 2 failure is stated above; this repeat, under a rule fixed before it, is
   what settled it.
 
+
+## W11: randomised evidence leads the answer (rule written 12 Dec, before any run)
+
+**Why this change, and how it differs from one we declined.** It was added after an outside reading of a published
+example. In the dexamethasone report, the answer gave a 2022 meta-analysis that pools cohort studies beside RECOVERY
+without weighing randomised against observational evidence. Each sentence matched its passage; the weighting was the
+fault. Earlier we declined a query rule because it was designed on one example with no principle behind it. This rule
+differs in that respect: it states the standard evidence hierarchy generally, not shaped to that example. The tuning
+set shows the fault 0 times in 21 saved reports (a free count at the shipped prompt), so the tuning test below can
+rule out harm there but cannot show benefit.
+
+**The rule (prompt hash ec4252c857e5; shipped prompt 4b18b581fe31 unchanged until it passes).** Added to the
+answer's instructions: "When the passages hold randomised evidence on the comparison the question asks about (a
+randomised trial's record or paper, or a meta-analysis of randomised trials only), the headline and answer report that
+randomised evidence. A finding from observational studies, or from a meta-analysis that pools observational studies
+with trials, does not go in the headline or answer: put it under limits, beside the randomised estimate of the same
+outcome, naming its design as its passage gives it (for example "cohort studies")." The rule does not ask the writer
+to say whether the findings agree: the prompt already forbids comparing estimates for the reader, and side by side
+shows it.
+
+**The count, defined in code before any run (design-check.ts).** In the headline and answer (section 0), a sentence is
+observational when a passage it cites names an observational design (cohort, observational, retrospective,
+case-control, non-randomised, real-world). It is randomised when it cites a trial's own source (registry record or
+linked paper), or a passage that says randomised, and none of its passages names an observational design. The
+measure is the observational sentences in a headline and answer that also hold a randomised one. It counts them
+whether or not they are labelled: the rule moves them out of the answer, and the published example's sentence was
+itself labelled ("including cohort studies").
+
+**Arms.** A is the shipped prompt; B is A plus the rule (replay --design-rule). Both run at the same commit, from a
+clean worktree, after the history is replaced.
+
+**The tests.**
+1. Tuning: Q1, Q2, Q5 and Q7 (randomised evidence in the answer), and Q4 and Q9 (none, so the rule should not fire).
+   One run per arm: 12 reports.
+2. The published dexamethasone task's saved evidence (task-to-run.ts; writer only, no searches): four runs per arm, 8
+   reports. This is the case the rule was written from, so it is in-sample and reported as such.
+
+**B ships only if all of these hold. One attempt: if any fails, the rule is not shipped and the weighting becomes a
+stated limit, naming the example; no second wording.**
+1. Published example: the count is lower in B than in A in total, over the four replays per arm.
+2. Tuning: the same count, summed over the six tuning questions, does not rise in B.
+3. Q4 and Q9: B's headline and answer length (characters) within 20% of A's.
+4. Re-asks and cut-off first answers do not rise (tuning, pooled); number flags in neither foundIn nor name are at
+   most one more.
+5. Readers (evals; headline, answer and "where the studies differ" of Q1, Q2, Q5 and Q7, one report per arm, arms
+   pooled and shuffled): support at most 3 points lower in B. With about 25 sentences an arm, this can catch only a
+   large loss.
+
+If B ships: evals runs one held-out check after the fix, labelled as such, and the examples get their one final
+regeneration, each a single unselected run.
