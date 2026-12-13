@@ -5,7 +5,7 @@
 // not in this list, or uses a word we never use for these results.
 //   node src/claims.ts                 rebuild claims/numbers.json from the runs
 //   node src/claims.ts check <file.md> [--section "<heading text>"]   check prose (whole file, or one section)
-import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LANDMARKS } from './retrieval/tuning-recount.ts';
@@ -560,9 +560,7 @@ export function buildClaims(): Claim[] {
   // package's scored rows, and the held-out check from the evaluation's own counts.
   type E23Row = { arm: 'before' | 'after'; question: string; kind: string | null; held: string[]; trialsSearches: number; valyuUsd: number };
   type E23Arm = { heldPerRepeat: number[]; held: number; runs: number; meanValyuUsd: number };
-  // The research package's experiment runs move to evals/experiments/retrieval: read the file where it is.
-  const e23File = ['experiments/retrieval/e23/score-summary.json', '../packages/research/experiments/runs/e23/score-summary.json'].find((p) => existsSync(root(p)));
-  if (!e23File) throw new Error('E23: score-summary.json not found');
+  const e23File = 'experiments/retrieval/e23/score-summary.json';
   const e23 = json<{ before: E23Arm; after: E23Arm; clause2: string; rows: E23Row[] }>(e23File);
   const e23Arm = (arm: 'before' | 'after') => {
     const rows = e23.rows.filter((r) => r.arm === arm);
