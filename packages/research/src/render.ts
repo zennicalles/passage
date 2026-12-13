@@ -321,7 +321,7 @@ export const REGISTRY_NO_RESULTS_HEADING = 'Registry records with no results pos
 
 /** Said once under that subheading: an empty registry results tab does not mean the trial is unpublished. */
 export const REGISTRY_NO_RESULTS_NOTE =
-  'These trials are marked complete on ClinicalTrials.gov with no results posted there. Their results can still be ' +
+  'These trials are marked complete on ClinicalTrials.gov with no results posted there. Their results may already be ' +
   'published in a journal paper the searches did not return, or in one held here that does not name the trial.';
 
 /**
