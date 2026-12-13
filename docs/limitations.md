@@ -68,8 +68,6 @@ The README lists the three a user is most likely to meet and the examples' fault
 **Running it**
 - Admission reserves the full $0.40 per task, so at most 12 tasks are in flight per $5.
 - A real SIGTERM during a request was tested in process, not live.
-- A task no worker ever starts is failed as timed out 30 minutes after creation when it is next read, listed or
-  needed for budget, not on a schedule; a scheduled sweep would do it unprompted.
 
 ## The final examples' faults
 
