@@ -1,7 +1,7 @@
-import { createScriptedModel, type ScriptedReply } from '@research-service/providers/testing';
+import { createScriptedModel, type MemoryLedger, type ScriptedReply } from '@research-service/providers/testing';
 import { NamedStudy, PipelineStop, ProviderFailure, Report, Source, type ModelRequest, type SearchRecord, type SourceFamily } from '@research-service/shared';
 import { describe, expect, it } from 'vitest';
-import { GAP_SYSTEM, PLANNER_SYSTEM, PLANNER_SYSTEM_STUDIES, TITLE_SYSTEM } from './prompts.ts';
+import { GAP_SYSTEM, KIND_SYSTEM, PLANNER_SYSTEM, PLANNER_SYSTEM_STUDIES, TITLE_SYSTEM } from './prompts.ts';
 import { WRITER_SYSTEM } from './write-prompts.ts';
 import { CUT_OFF_PROBLEM, acceptNames, fixFamilies, isBlog, namedStudyTrail, readKind, readPlan, readStudies, readTitles, searchStatus, type Plan } from './pipeline.ts';
 import { markCited } from './render.ts';
@@ -80,7 +80,7 @@ describe('runPipelineInMemory on the saved Q2 searches', () => {
     expect(result.report.markdown).toMatch(/^\*\*Source S\d+ reports[\s\S]*## The evidence[\s\S]*## Sources/);
     expect(result.report.citationCheck.cited).toBe(result.report.citationCheck.resolved);
     expect([...ledger.steps.keys()].sort()).toEqual(
-      ['check-1-00', 'gap-1-00', 'plan-1-00', 'search-1-00', 'search-1-01', 'search-1-02', 'search-1-03', 'search-2-00', 'search-2-01', 'select-1-00', 'select-2-00', 'write-1-00'].sort(),
+      ['check-1-00', 'domain-1-00', 'gap-1-00', 'plan-1-00', 'search-1-00', 'search-1-01', 'search-1-02', 'search-1-03', 'search-2-00', 'search-2-01', 'select-1-00', 'select-2-00', 'write-1-00'].sort(),
     );
     expect(stages.map((s) => s.stage)).toEqual(['planning', 'searching', 'selecting', 'searching', 'writing', 'checking']);
     expect(valyu.calls.slice(4).map((c) => c.query)).toEqual(r2Queries);
@@ -491,6 +491,80 @@ describe('a question read as outside medicine', () => {
   });
 });
 
+describe('the question kind step: asked beside the planner, replayed on resume, never added to an old task', () => {
+  const kindModel = (kind: string | Error) =>
+    createScriptedModel((request) => {
+      if (request.system === KIND_SYSTEM) {
+        if (kind instanceof Error) throw kind;
+        return { json: { kind } };
+      }
+      if (request.system === PLANNER_SYSTEM_STUDIES) return { json: q2Plan() };
+      throw new Error('unknown step');
+    });
+  const askedKind = (m: ReturnType<typeof kindModel>) => m.calls.filter((c) => c.system === KIND_SYSTEM).length;
+  const run = (m: ReturnType<typeof kindModel>, replayAllFrom?: MemoryLedger) =>
+    runRetrieval(QUESTION, {}, { arm: 'off', valyu: fakeValyu(), model: m, clock: noWait, research: { namedStudies: true, titleSearch: false }, ...(replayAllFrom ? { replayAllFrom } : {}) });
+  const without = (ledger: MemoryLedger, key: string) => ({ ...ledger, steps: new Map([...ledger.steps].filter(([k]) => k !== key)) }) as MemoryLedger;
+
+  it('a new task asks once; outside medicine it searches no trials; the step is outside the call limit', async () => {
+    const m = kindModel('non_clinical');
+    const r = await run(m);
+    expect(askedKind(m)).toBe(1);
+    expect(r.questionKind).toEqual({ kind: 'non_clinical', by: 'model' });
+    expect(r.searches.some((s) => s.family === 'trials')).toBe(false);
+    expect(r.searches.some((s) => s.family === 'preprints')).toBe(true);
+    // Every paid step counts toward the limit except the kind step.
+    const paid = [...r.ledger.steps.values()].filter((st) => st.kind !== 'code');
+    expect(paid.some((st) => st.key === 'domain-1-00')).toBe(true);
+    expect(r.ledger.state().paidSteps).toBe(paid.length - 1);
+  });
+
+  it('a clinical answer leaves the searches exactly as a task without the step', async () => {
+    const clinical = await run(kindModel('clinical'));
+    const failed = await run(kindModel(new Error('no answer')));
+    expect(clinical.questionKind).toEqual({ kind: 'clinical', by: 'model' });
+    expect(failed.questionKind).toEqual({ kind: 'clinical', by: 'fallback' });
+    expect(clinical.searches.map((s) => `${s.family}:${s.query}`)).toEqual(failed.searches.map((s) => `${s.family}:${s.query}`));
+    expect(clinical.searches.some((s) => s.family === 'trials')).toBe(true);
+  });
+
+  it('an unreadable answer reads as clinical, by fallback', async () => {
+    const r = await run(kindModel('physics'));
+    expect(r.questionKind).toEqual({ kind: 'clinical', by: 'fallback' });
+  });
+
+  it('resume with both steps done: the kind is replayed, not asked again', async () => {
+    const first = await run(kindModel('non_clinical'));
+    const m = kindModel('clinical');
+    const again = await run(m, first.ledger);
+    expect(askedKind(m)).toBe(0);
+    expect(again.questionKind).toEqual({ kind: 'non_clinical', by: 'model' });
+    expect(again.searches.map((s) => s.query)).toEqual(first.searches.map((s) => s.query));
+  });
+
+  it('crash after the kind step, before the plan was recorded: the kind is replayed and the plan runs on it', async () => {
+    const first = await run(kindModel('non_clinical'));
+    const m = kindModel('clinical');
+    const again = await run(m, without(first.ledger, 'plan-1-00'));
+    expect(askedKind(m)).toBe(0);
+    expect(again.questionKind).toEqual({ kind: 'non_clinical', by: 'model' });
+    expect(again.searches.some((s) => s.family === 'trials')).toBe(false);
+  });
+
+  it('crash after the plan was recorded, before the kind step was: today\'s path, the step never runs (also a task saved before the step existed)', async () => {
+    const first = await run(kindModel('non_clinical'));
+    const m = kindModel('non_clinical');
+    const again = await run(m, without(first.ledger, 'domain-1-00'));
+    expect(askedKind(m)).toBe(0);
+    expect(again.questionKind).toEqual({ kind: 'clinical', by: 'fallback' });
+    expect(again.ledger.steps.has('domain-1-00')).toBe(false);
+    const today = await run(kindModel(new Error('no answer')));
+    expect(again.searches.map((s) => `${s.family}:${s.query}`).filter((q) => !q.startsWith('preprints'))).toEqual(
+      today.searches.map((s) => `${s.family}:${s.query}`).filter((q) => !q.startsWith('preprints')),
+    );
+  });
+});
+
 describe('the planner names the studies it expects', () => {
   it('keeps usable names with a query that holds the name, five at most, no repeats', () => {
     const text = JSON.stringify({
@@ -699,7 +773,9 @@ describe('the planner names the studies it expects', () => {
     const runArm = async (arm: 'off' | 'on' | 'control') => {
       const m = scripted();
       const run = await runRetrieval(QUESTION, {}, { arm, valyu: fakeValyu(), model: m, clock: noWait });
-      return { run, planner: m.calls[0]!.system, asked: m.calls.map((c) => c.system), round1: run.searches.filter((s) => s.round === 1) };
+      // The question-kind call runs beside the planner and is left out here.
+      const calls = m.calls.filter((c) => c.system !== KIND_SYSTEM);
+      return { run, planner: calls[0]!.system, asked: calls.map((c) => c.system), round1: run.searches.filter((s) => s.round === 1) };
     };
     const off = await runArm('off');
     const on = await runArm('on');

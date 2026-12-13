@@ -265,7 +265,7 @@ async function finishLoop(ctx: PipelineContext, state: LoopState, skipped: boole
     fallback: false,
   };
   const searches = state.runs.map((r) => r.record);
-  return { plan, searches, responses: state.responses, selection, skipped: skipped || searches.some((s) => s.status === 'skipped_budget'), loop, namedStudies: [], searchedAt: new Date().toISOString() };
+  return { plan, searches, responses: state.responses, selection, skipped: skipped || searches.some((s) => s.status === 'skipped_budget'), loop, namedStudies: [], searchedAt: new Date().toISOString(), questionKind: { kind: 'clinical', by: 'fallback' } };
 }
 
 /** Arms B and C on our own loop. */

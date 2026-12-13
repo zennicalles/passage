@@ -6,7 +6,6 @@
 import { readFileSync } from 'node:fs';
 import { createAnthropicClient } from '@research-service/providers';
 import { commitGuard } from '../../../../../scripts/commit-guard.mjs';
-import { split } from '../../../../../evals/src/questions/split.ts';
 import { classifyText } from '../../../src/pipeline.ts';
 import { PROMPT_HASHES } from '../../../src/prompts.ts';
 
@@ -38,7 +37,8 @@ function devQuestions(): { id: string; question: string }[] {
     | { questions: { id: string; question: string }[] }
     | { id: string; question: string }[];
   const qs = Array.isArray(raw) ? raw : raw.questions;
-  const { dev } = split(qs as Parameters<typeof split>[0]);
+  // The evaluation's saved split (evals/questions/split.json): dev questions only, never a held-out one.
+  const { dev } = JSON.parse(readFileSync(new URL('../../../../../evals/questions/split.json', import.meta.url), 'utf8')) as { dev: string[] };
   return qs.filter((q) => dev.includes(q.id)).map((q) => ({ id: q.id, question: q.question }));
 }
 

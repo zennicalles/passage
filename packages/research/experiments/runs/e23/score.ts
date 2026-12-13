@@ -10,9 +10,36 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Source } from '@research-service/shared';
-import { identityOf, isStudy } from '../../../../../evals/src/retrieval/identity.ts';
-import { recordFound } from '../../../../../evals/src/retrieval/score-tuning.ts';
-import { resultsOfSource } from '../../../../../evals/src/retrieval/score.ts';
+
+// The ID match, by the same rules as the evaluation's scorer (evals/src/retrieval/identity.ts) for the ID kinds these
+// keys use: DOI (on the source, its card, or in a publisher URL) and arXiv number. Product-side code may not import
+// evals code, so the rules are restated here; the before figures this prints match the evaluation scorer's.
+const normDoi = (d: string) =>
+  decodeURIComponent(d).trim().toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//, '').replace(/^doi:/, '').replace(/[.,;)\]]+$/, '');
+const DOI_IN_URL = /(?:doi\.org\/|\/doi\/(?:full\/|abs\/|pdf\/)?|\/fulltext\/|\/content\/)(10\.\d{4,9}\/[^?#\s]+?)(?:v\d+)?(?:\/full|\.full|\.pdf)?(?:$|[?#])/i;
+const NATURE = /nature\.com\/articles\/((?:s\d{5}-\d{3}-\d{4,5}-[\dx]|[a-z]+\d+))(?:$|[?#/.])/i;
+const ARXIV = /arxiv\.org\/(?:abs|pdf)\/(\d{4}\.\d{4,5})/i;
+const PUBMED = /pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)\/?(?:$|[?#])/i;
+interface Ids { doi?: string; arxiv?: string; pmid?: string }
+function idsOf(url: string, doi?: string, pmid?: string): Ids {
+  const d = doi || url.match(DOI_IN_URL)?.[1] || (url.match(NATURE) ? `10.1038/${url.match(NATURE)![1]}` : undefined);
+  const ids: Ids = {};
+  if (d) ids.doi = normDoi(d);
+  const p = pmid || url.match(PUBMED)?.[1];
+  if (p) ids.pmid = String(p);
+  const a = url.match(ARXIV)?.[1] ?? ids.doi?.match(/^10\.48550\/arxiv\.(\d{4}\.\d{4,5})/)?.[1];
+  if (a) ids.arxiv = a;
+  return ids;
+}
+function sourceIds(s: Source): Ids[] {
+  const card = (s.card ?? {}) as Record<string, unknown>;
+  return [idsOf(s.url ?? '', s.doi ?? (card.doi as string | undefined), card.pmid as string | undefined), ...(s.links ?? []).map((l) => idsOf(l.url))];
+}
+interface KeyRecord { kind: 'doi' | 'nct' | 'pubchem_cid'; id: string; title: string; pmid?: string }
+function recordFound(rec: KeyRecord, sources: Source[]): boolean {
+  if (rec.kind !== 'doi') throw new Error(`no ${rec.kind} keys expected here`);
+  return sources.some((s) => sourceIds(s).some((i) => i.doi === normDoi(rec.id) || (!!rec.pmid && i.pmid === rec.pmid)));
+}
 
 const arg = (name: string) => {
   const i = process.argv.indexOf(name);
@@ -23,7 +50,6 @@ if (!afterDir) throw new Error('usage: score.ts <after dir> [--data <app folder>
 const data = resolve(arg('--data') ?? fileURLToPath(new URL('../../../../../', import.meta.url)));
 const examples = arg('--examples');
 
-type KeyRecord = Parameters<typeof recordFound>[0];
 const records = new Map<string, KeyRecord[]>(
   (JSON.parse(readFileSync(join(data, 'evals/questions/tuning-records.json'), 'utf8')) as { questions: { id: string; records: KeyRecord[] }[] }).questions.map((q) => [q.id, q.records]),
 );
@@ -68,7 +94,7 @@ for (const folder of existsSync(afterDir) ? readdirSync(afterDir).sort() : []) {
 
 function keysHeld(r: Run): string[] {
   if (ARXIV_KEYS[r.id]) {
-    return ARXIV_KEYS[r.id]!.filter((id) => r.sources.some((s) => resultsOfSource({ links: [], ...s } as Source).some((x) => isStudy(identityOf(x), { arxiv: id }))));
+    return ARXIV_KEYS[r.id]!.filter((id) => r.sources.some((s) => sourceIds(s).some((i) => i.arxiv === id)));
   }
   return (records.get(r.id) ?? []).filter((rec) => recordFound(rec, r.sources)).map((rec) => rec.id);
 }

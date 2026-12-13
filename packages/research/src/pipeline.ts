@@ -590,8 +590,9 @@ async function readQuestionKind(ctx: PipelineContext): Promise<QuestionKind> {
   const out = await ctx
     .runStep({ key: KIND_STEP, kind: 'model', worstCaseUsd: ctx.model.worstCaseUsd(request), optional: true, countsTowardStepLimit: false, run: (signal) => generate(ctx, request, signal) })
     .catch((e: unknown) => {
-      if (e instanceof ProviderFailure) return undefined;
-      throw e;
+      // Any failure of this optional step reads as clinical; only a stop of the whole task goes on up.
+      if (e instanceof PipelineStop || ctx.signal.aborted) throw e;
+      return undefined;
     });
   const kind = out?.status === 'done' ? readKind(out.value.text) : undefined;
   return kind ? { kind, by: 'model' } : FALLBACK_KIND;

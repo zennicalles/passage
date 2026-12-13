@@ -17,12 +17,16 @@ export const schemaHas = (r: ModelRequest, word: string) => JSON.stringify(r.res
 /** The writer's schema has a headline; the follow-up check's has studies and no headline (the writer's has both). */
 export const isWriter = (r: ModelRequest) => schemaHas(r, 'headline');
 export const isFollowUp = (r: ModelRequest) => schemaHas(r, 'studies') && !isWriter(r);
+/** The question-kind call: its schema is the only one with the non_clinical value. */
+export const isKind = (r: ModelRequest) => schemaHas(r, 'non_clinical');
 
 /** Planner, gap check and a writer that cites the first passage of the first three sources. */
 export function pipelineModel(opts: { badWrites?: number; failAll?: boolean; refuseWriter?: boolean; cutOffWriter?: boolean; cutOffReAsk?: boolean; plan?: unknown } = {}) {
   let writes = 0, writerCalls = 0;
   const failures: string[] = [];
   const m = createScriptedModel((request): ScriptedReply => {
+    // The question-kind call runs beside the planner; it is not what these rows test, so it always answers clinical.
+    if (isKind(request)) return { json: { kind: 'clinical' } };
     if (opts.failAll) {
       failures.push('server');
       return { failure: new ProviderFailure('model', 'server', true, 1, 500) };

@@ -11,7 +11,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 // Slowest evals tests take up to 1.5 s alone; a busy PC can make that several times longer. The 5 s default
 // would make the deploy gate depend on machine speed, so this file allows 60 s (a hang still fails).
 vi.setConfig({ testTimeout: 60_000 });
-import { isFollowUp, isWriter, PLAN, pipelineModel, QUESTION, schemaHas } from '../testing/pipeline-model.ts';
+import { isFollowUp, isKind, isWriter, PLAN, pipelineModel, QUESTION, schemaHas } from '../testing/pipeline-model.ts';
 import { assertFired, FAULT_ROWS, FaultNotFired } from './table.ts';
 
 const instant: Clock = { now: () => Date.now(), sleep: async () => {} };
@@ -182,7 +182,7 @@ describe('fault rows produced by the pipeline', () => {
     expect(r.error).toBeUndefined();
     expect(r.outcome).toBe(row(19).expected);
     // The report is written by code: the writer is never called, and no source is claimed.
-    expect(r.model.calls.filter((c) => !schemaHas(c, 'subQuestions') && !isFollowUp(c))).toEqual([]);
+    expect(r.model.calls.filter((c) => !schemaHas(c, 'subQuestions') && !isFollowUp(c) && !isKind(c))).toEqual([]);
     expect(r.out!.result.sources).toEqual([]);
     expect(r.out!.result.report.markdown.length).toBeGreaterThan(0);
   });

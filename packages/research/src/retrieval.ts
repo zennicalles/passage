@@ -66,7 +66,7 @@ const ROUND1_STEP = /^(plan-1|search-1|select-1)-\d{2}$/;
 
 function context(question: string, options: TaskOptions, config: RetrievalConfig, taskId: string) {
   const signal = config.signal ?? new AbortController().signal;
-  const { runStep, ledger, wrapUpReached } = createInMemoryRunStep({
+  const { runStep, ledger, wrapUpReached, stepState } = createInMemoryRunStep({
     capUsd: config.capUsd ?? 0.4,
     writerReserveUsd: config.writerReserveUsd ?? 0,
     ...(config.maxSteps ? { maxSteps: config.maxSteps } : {}),
@@ -87,6 +87,7 @@ function context(question: string, options: TaskOptions, config: RetrievalConfig
     question,
     options,
     runStep,
+    stepState,
     valyu: config.valyu,
     model: config.model,
     progress: {
