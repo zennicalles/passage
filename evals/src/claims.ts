@@ -54,6 +54,8 @@ const RAW_NOT_HERE: { ids: string[]; note: string }[] = [
     note: 'The full writer runs are not in the repository (sources\' passages). Slim copies holding what the count reads are in evals/runs/writer-slim, and a test recounts the committed code.json from them with src/writer/w7-counts.ts.' },
   { ids: ['writer-w10'],
     note: 'The full writer runs are not in the repository (sources\' passages). Slim copies holding what the count reads are in evals/runs/writer-slim, and a test recounts the flags and re-asks in code.json from them; own reports cited is the report writer\'s own count, not recounted here.' },
+  { ids: ['writer-label-check'],
+    note: 'Raw reports not in the repository: the saved writer runs and task views the count read (sources\' passages). The figures are read from the committed code.json, which src/writer/label-check.ts made from them; the research package\'s own script, written separately from the same definitions, gives the same rows.' },
   { ids: ['writer-reask-numbers'],
     note: 'Raw runs not in the repository: the W4 and W4b writer runs (sources\' passages). The figures are read from the committed code.json counted from them.' },
   { ids: ['retrieval-preprints'],
@@ -536,6 +538,17 @@ export function buildClaims(): Claim[] {
     countedBy: 'code',
     limit: 'Blind readers were not run: the clauses fixed before the runs had already decided that the rule does not ship, so no reader result could change it. Single runs per question; the length, re-ask and flag margins are within what one run can vary by. The four replays are of the task the rule was written from, so they are in-sample; the published report came from one earlier run, and why it differed is not measured.' },
   ['0', '4', '6', q4Rise, String(w11.A.reAsked), String(w11.B.reAsked), String(w11.A.neither), String(w11.B.neither), String(w11.A.replaysWithPooledMetaInAnswer)]);
+
+  // A study-label check, counted on saved reports; not built.
+  const lc = json<{ reports: number; rows: number; broad: number; narrow: number }>('runs/label-check/code.json');
+  add({ id: 'writer-label-check',
+    statement: `A check on key-studies labels, not built, would fire on ${lc.narrow} of ${lc.rows} table rows in ${lc.reports} saved reports in its narrow form (a capitalised place or surname in the label that the row's cited sources lack but another held source has), and on ${lc.broad} in a broad form (any distinguishing word of the label missing from the row's cited sources)`,
+    value: `narrow ${lc.narrow} / broad ${lc.broad} of ${lc.rows} rows`,
+    run: 'evals/runs/label-check (code.json, counted by src/writer/label-check.ts)',
+    countedOn: `every saved writer run and published task view, ${lc.reports} reports with ${lc.rows} key-studies rows; none held out`,
+    countedBy: 'code',
+    limit: `The narrow form was fitted after seeing where the check fired, so its ${lc.narrow} of ${lc.narrow} are in-sample. That those ${lc.narrow} are real mislabels is the report writer's own reading of its own output, not a blind one. A wrong name that appears in no held source cannot be caught by either form.` },
+  [String(lc.narrow), String(lc.rows), String(lc.reports), String(lc.broad)]);
 
   // W4b: numbers not found added to the one re-ask. Not kept.
   const w4b = json<Record<'W4' | 'W4b', E11Code & { numberFlags: { flags: number } }>>('runs/w4b/code.json');

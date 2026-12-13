@@ -908,6 +908,21 @@
    ]
   },
   {
+   "id": "writer-label-check",
+   "statement": "A check on key-studies labels, not built, would fire on 2 of 935 table rows in 234 saved reports in its narrow form (a capitalised place or surname in the label that the row's cited sources lack but another held source has), and on 94 in a broad form (any distinguishing word of the label missing from the row's cited sources)",
+   "value": "narrow 2 / broad 94 of 935 rows",
+   "run": "evals/runs/label-check (code.json, counted by src/writer/label-check.ts)",
+   "countedOn": "every saved writer run and published task view, 234 reports with 935 key-studies rows; none held out",
+   "countedBy": "code",
+   "limit": "The narrow form was fitted after seeing where the check fired, so its 2 of 2 are in-sample. That those 2 are real mislabels is the report writer's own reading of its own output, not a blind one. A wrong name that appears in no held source cannot be caught by either form. Raw reports not in the repository: the saved writer runs and task views the count read (sources' passages). The figures are read from the committed code.json, which src/writer/label-check.ts made from them; the research package's own script, written separately from the same definitions, gives the same rows.",
+   "figures": [
+    "2",
+    "935",
+    "234",
+    "94"
+   ]
+  },
+  {
    "id": "writer-reask-numbers",
    "statement": "Adding numbers not found to the writer's one re-ask cut those flags only from 60 to 52 on 20 reports, while re-asks rose from 9 to 18 (45% to 90%) and mean writing time from 46 s to 62 s; it was not kept",
    "value": "flags 60→52; re-asks 45%→90%",
