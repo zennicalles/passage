@@ -16,15 +16,18 @@ import {
   type ValyuSearchResponse,
 } from '@research-service/shared';
 import { z } from 'zod';
-import { DEFAULT_FAMILIES, FAMILY_SEARCH, FOLLOW_UP_SEARCH, searchOptions } from './families.ts';
+import { defaultFamilies, FAMILY_SEARCH, FOLLOW_UP_SEARCH, searchOptions, type QuestionKind, type QuestionKindName } from './families.ts';
 import {
   GAP_SCHEMA,
   GAP_SYSTEM,
+  KIND_SCHEMA,
+  KIND_SYSTEM,
   PLANNER_SYSTEM,
   PLANNER_SYSTEM_STUDIES,
   TITLE_SCHEMA,
   TITLE_SYSTEM,
   gapPrompt,
+  kindPrompt,
   plannerPrompt,
   plannerSchema,
   titlePrompt,
@@ -140,7 +143,7 @@ async function askTitles(ctx: PipelineContext, names: string[]): Promise<Map<str
 }
 
 /** The planner's expected studies, cleaned: a usable name, a query that holds it, no repeats. */
-export function readStudies(text: string): { name: string; query: string; title?: string }[] {
+export function readStudies(text: string, kind: QuestionKindName = 'clinical'): { name: string; query: string; title?: string }[] {
   // Read on their own: names are still useful when the rest of the plan was not.
   const parsed = z
     .object({ expectedStudies: z.array(z.object({ name: z.string(), query: z.string() })) })
@@ -150,7 +153,8 @@ export function readStudies(text: string): { name: string; query: string; title?
     const name = clip(st.name, 80);
     if (normalise(name).length < 3 || out.some((o) => normalise(o.name) === normalise(name))) continue;
     const query = clip(st.query, MAX_QUERY_CHARS);
-    out.push({ name, query: mentionedIn(query, name) ? query : `${name} trial` });
+    // Outside medicine a study is not a trial: its bare name, never "<name> trial".
+    out.push({ name, query: mentionedIn(query, name) ? query : kind === 'clinical' ? `${name} trial` : name });
     if (out.length >= MAX_NAMED_STUDIES) break;
   }
   return out;
@@ -160,8 +164,8 @@ export function readStudies(text: string): { name: string; query: string; title?
  * Every default family the user allows gets at least one search. A missing family takes the first query of the
  * most important sub-question; to stay inside the search limit, second queries of families with more than one go.
  */
-export function fixFamilies(plan: Plan, allowed: SourceFamily[]): Plan {
-  const fixed = DEFAULT_FAMILIES.filter((f) => allowed.includes(f));
+export function fixFamilies(plan: Plan, allowed: SourceFamily[], kind: QuestionKindName = 'clinical'): Plan {
+  const fixed = defaultFamilies(kind).filter((f) => allowed.includes(f));
   const first = plan.searches[0];
   if (!first) return plan;
   const searches = [...plan.searches];
@@ -187,8 +191,8 @@ export function allowedFamilies(chosen?: SourceFamily[]): SourceFamily[] {
 }
 
 /** A plan with no model: the question as the query, once per default family the user allows. */
-export function fallbackPlan(question: string, allowed: SourceFamily[]): Plan {
-  const defaults = DEFAULT_FAMILIES.filter((f) => allowed.includes(f));
+export function fallbackPlan(question: string, allowed: SourceFamily[], kind: QuestionKindName = 'clinical'): Plan {
+  const defaults = defaultFamilies(kind).filter((f) => allowed.includes(f));
   const families = (defaults.length ? defaults : allowed).slice(0, 3);
   const query = clip(question, MAX_QUERY_CHARS);
   return {
@@ -203,9 +207,9 @@ export function fallbackPlan(question: string, allowed: SourceFamily[]): Plan {
  * Check the planner's JSON and turn it into searches: allowed families only, at most 5 sub-questions and 6 queries
  * (every sub-question's first query before any second one), and entities only if the user wrote them.
  */
-export function readPlan(text: string, question: string, allowed: SourceFamily[]): Plan {
+export function readPlan(text: string, question: string, allowed: SourceFamily[], kind: QuestionKindName = 'clinical'): Plan {
   const parsed = PlannerOutput.safeParse(parseJson(text));
-  if (!parsed.success) return fallbackPlan(question, allowed);
+  if (!parsed.success) return fallbackPlan(question, allowed, kind);
   const subs = parsed.data.subQuestions
     .filter((s): s is typeof s & { family: SourceFamily } => (allowed as string[]).includes(s.family))
     .slice(0, 5)
@@ -216,7 +220,7 @@ export function readPlan(text: string, question: string, allowed: SourceFamily[]
       queries: [...new Set(s.queries.map((q) => clip(q, MAX_QUERY_CHARS)).filter(Boolean))].slice(0, 2),
     }))
     .filter((s) => s.queries.length);
-  if (!subs.length) return fallbackPlan(question, allowed);
+  if (!subs.length) return fallbackPlan(question, allowed, kind);
   const searches: PlannedSearch[] = [];
   for (const pass of [0, 1]) {
     for (const s of subs) {
@@ -364,7 +368,7 @@ const GapOutput = z.object({
  * Code decides which names the gap check may follow: the name must appear in a passage it cites, must not be a
  * study we already hold, and at most 3 are kept. The model never sees an expected list.
  */
-export function acceptNames(text: string, sources: Source[]): Omit<GapCheck, 'arm'> {
+export function acceptNames(text: string, sources: Source[], kind: QuestionKindName = 'clinical'): Omit<GapCheck, 'arm'> {
   const parsed = GapOutput.safeParse(parseJson(text));
   const proposed = parsed.success ? parsed.data.studies.map((s) => ({ ...s, name: clip(s.name, 80) })) : [];
   const byId = new Map(sources.flatMap((s) => s.passages.map((p) => [p.id, p.text] as const)));
@@ -385,7 +389,7 @@ export function acceptNames(text: string, sources: Source[]): Omit<GapCheck, 'ar
       accepted.push({
         name: s.name,
         passageIds: s.passageIds.filter((id) => mentionedIn(byId.get(id) ?? '', s.name)),
-        query: mentionedIn(query, s.name) ? query : `${s.name} trial results`,
+        query: mentionedIn(query, s.name) ? query : kind === 'clinical' ? `${s.name} trial results` : s.name,
       });
     }
   }
@@ -407,6 +411,8 @@ function gapInput(question: string, sources: Source[]): string {
 // ---------- the pipeline ----------
 
 export interface RetrievalOutput {
+  /** How the question was read (clinical or not) and so which families code forced. */
+  questionKind: QuestionKind;
   /** The agent-loop arms (an experiment): why the loop stopped and what each turn cost. */
   loop?: LoopRecord;
   plan: Plan;
@@ -551,6 +557,55 @@ function ordinaryQueries(question: string, plan: Plan): (family: SourceFamily) =
   };
 }
 
+/** The question-kind call's output limit: one word of JSON, with room for the model's thinking. */
+export const KIND_MAX_OUTPUT_TOKENS = 2_000;
+const KIND_STEP = 'domain-1-00';
+const FALLBACK_KIND: QuestionKind = { kind: 'clinical', by: 'fallback' };
+
+export function kindRequest(question: string): ModelRequest {
+  return { system: KIND_SYSTEM, prompt: kindPrompt(clip(question, 2000)), maxOutputTokens: KIND_MAX_OUTPUT_TOKENS, responseSchema: KIND_SCHEMA };
+}
+
+/** The model's answer, or undefined when it is not one of the two kinds. */
+export function readKind(text: string): QuestionKindName | undefined {
+  const parsed = z.object({ kind: z.enum(['clinical', 'non_clinical']) }).safeParse(parseJson(text));
+  return parsed.success ? parsed.data.kind : undefined;
+}
+
+/**
+ * Whether to ask: a done kind step is always replayed; otherwise ask only when no plan step was ever recorded. A task
+ * that recorded its plan before this step existed keeps today's path, so its saved search keys keep their queries.
+ */
+async function mayAskKind(ctx: PipelineContext): Promise<boolean> {
+  const [kindState, planState] = await Promise.all([ctx.stepState(KIND_STEP), ctx.stepState('plan-1-00')]);
+  return kindState === 'done' || planState === undefined;
+}
+
+/** The kind step: optional, outside the call limit; any failure, refusal, skip or odd answer reads as clinical. */
+async function readQuestionKind(ctx: PipelineContext): Promise<QuestionKind> {
+  const request = kindRequest(ctx.question);
+  const out = await ctx
+    .runStep({ key: KIND_STEP, kind: 'model', worstCaseUsd: ctx.model.worstCaseUsd(request), optional: true, countsTowardStepLimit: false, run: (signal) => generate(ctx, request, signal) })
+    .catch((e: unknown) => {
+      if (e instanceof ProviderFailure) return undefined;
+      throw e;
+    });
+  const kind = out?.status === 'done' ? readKind(out.value.text) : undefined;
+  return kind ? { kind, by: 'model' } : FALLBACK_KIND;
+}
+
+/** The kind of one question text, outside a task (the experiment scripts): a failure reads as clinical. */
+export async function classifyText(model: ModelClient, question: string, signal: AbortSignal): Promise<QuestionKind & { costUsd: number }> {
+  try {
+    const r = await model.generate(kindRequest(question), signal);
+    const kind = readKind(r.text);
+    return { ...(kind ? { kind, by: 'model' as const } : FALLBACK_KIND), costUsd: r.costUsd };
+  } catch (e) {
+    if (e instanceof ProviderFailure) return { ...FALLBACK_KIND, costUsd: e.costUsd ?? 0 };
+    throw e;
+  }
+}
+
 /** Plan, search, select and the follow-up round: everything before writing. The evals run this alone. */
 export async function research(ctx: PipelineContext, opts: ResearchOptions = {}): Promise<RetrievalOutput> {
   const allowed = allowedFamilies(ctx.options.sourceFamilies);
@@ -565,30 +620,41 @@ export async function research(ctx: PipelineContext, opts: ResearchOptions = {})
     maxOutputTokens: PIPELINE_LIMITS.plannerMaxOutputTokens,
     responseSchema: plannerSchema(allowed, opts.namedStudies),
   };
-  const planned = await ctx.runStep({
-    key: 'plan-1-00',
-    kind: 'model',
-    worstCaseUsd: ctx.model.worstCaseUsd(planRequest),
-    run: (signal) => generate(ctx, planRequest, signal),
-  });
+  // The question's kind is read beside the planner, whose prompt it never touches. Decided before either step starts:
+  // a task that recorded its plan before this step existed keeps today's path (`experiments/INDEX.md`, "the question
+  // read as clinical or not").
+  const askKind = await mayAskKind(ctx);
+  const [questionKind, planned] = await Promise.all([
+    askKind ? readQuestionKind(ctx) : Promise.resolve(FALLBACK_KIND),
+    ctx.runStep({
+      key: 'plan-1-00',
+      kind: 'model',
+      worstCaseUsd: ctx.model.worstCaseUsd(planRequest),
+      run: (signal) => generate(ctx, planRequest, signal),
+    }),
+  ]);
+  await ctx.progress.questionKind?.(questionKind);
   if (planned.status !== 'done') throw stopFor(planned.reason, 'plan-1-00');
-  let plan = readPlan(planned.value.text, ctx.question, allowed);
-  if (opts.families === 'code') plan = fixFamilies(plan, allowed);
+  const kind = questionKind.kind;
+  // Outside medicine the trial registry is never searched, unless the user chose it.
+  const searchable = kind === 'non_clinical' && !ctx.options.sourceFamilies?.length ? allowed.filter((f) => f !== 'trials') : allowed;
+  let plan = readPlan(planned.value.text, ctx.question, searchable, kind);
+  if (opts.families === 'code') plan = fixFamilies(plan, searchable, kind);
   if (opts.namedStudies) {
-    let studies = readStudies(planned.value.text);
+    let studies = readStudies(planned.value.text, kind);
     const ordinary = ctx.followUpArm === 'control' ? ordinaryQueries(ctx.question, plan) : undefined;
     // The control arm asks for titles too, so both arms make the same calls and the same number of searches.
-    const titleSearch = opts.titleSearch && studies.length > 0 && allowed.includes('papers');
+    const titleSearch = opts.titleSearch && studies.length > 0 && searchable.includes('papers');
     if (titleSearch) {
       const titles = await askTitles(ctx, studies.map((s) => s.name));
       studies = studies.map((s) => (titles.has(s.name) ? { ...s, title: titles.get(s.name)! } : s));
     }
     if (!ordinary && studies.length) plan = { ...plan, studies };
     // Decided before any named search is added: the planner itself routed part of the question to preprints.
-    const preprintSearch = opts.preprintSearch && allowed.includes('preprints') && plan.searches.some((s) => s.family === 'preprints');
+    const preprintSearch = opts.preprintSearch && searchable.includes('preprints') && plan.searches.some((s) => s.family === 'preprints');
     for (const st of studies) {
       for (const family of ['trials', 'papers'] as const) {
-        if (!allowed.includes(family)) continue;
+        if (!searchable.includes(family)) continue;
         if (ordinary) {
           plan.searches.push({ subQuestionId: '', family, query: ordinary(family) });
           continue;
@@ -671,7 +737,7 @@ export async function research(ctx: PipelineContext, opts: ResearchOptions = {})
     const failed = round1.filter((r) => r.record.status === 'failed').length;
     if (failed) throw new PipelineStop('provider_error', 'select-1-00', `${failed} of ${round1.length} searches failed.`);
     const searches = round1.map((r) => r.record);
-    return { plan, searches, responses, selection, skipped: false, noEvidence: true, namedStudies: trail(searches), searchedAt: new Date().toISOString() };
+    return { plan, searches, responses, selection, skipped: false, noEvidence: true, namedStudies: trail(searches), searchedAt: new Date().toISOString(), questionKind };
   }
 
   // Round 2: follow the named study (arm 'on'), or the same number of plain searches (arm 'control').
@@ -694,7 +760,7 @@ export async function research(ctx: PipelineContext, opts: ResearchOptions = {})
       optional: true,
       run: async (signal) => {
         const r = await ctx.model.generate(gapRequest, signal);
-        return { value: { modelVersion: r.modelVersion, usage: r.usage, ...acceptNames(r.text, sourcesNow) }, costUsd: r.costUsd };
+        return { value: { modelVersion: r.modelVersion, usage: r.usage, ...acceptNames(r.text, sourcesNow, kind) }, costUsd: r.costUsd };
       },
     }).catch((e: unknown) => {
       if (e instanceof ProviderFailure) return { status: 'failed' as const, kind: e.kind };
@@ -765,7 +831,7 @@ export async function research(ctx: PipelineContext, opts: ResearchOptions = {})
   const searches = [...round1, ...round2].map((r) => r.record);
   // Passages are held here, so any skip (wrap-up at 80%, the cap, the step limit) means a partial report.
   const skipped = searches.some((s) => s.status === 'skipped_budget') || (ctx.followUpArm !== 'off' && !gapCheck);
-  const out: RetrievalOutput = { plan, searches, responses, selection, skipped, namedStudies: trail(searches, gapCheck), searchedAt: new Date().toISOString() };
+  const out: RetrievalOutput = { plan, searches, responses, selection, skipped, namedStudies: trail(searches, gapCheck), searchedAt: new Date().toISOString(), questionKind };
   if (gapCheck) out.gapCheck = gapCheck;
   return out;
 }

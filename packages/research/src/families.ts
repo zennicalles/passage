@@ -48,6 +48,22 @@ function JOURNAL_BIASES(): Record<string, number> {
 
 /** Families searched when the user picks none: the planner may add the others only when the question asks. */
 export const DEFAULT_FAMILIES: readonly SourceFamily[] = ['papers', 'trials', 'web'];
+/**
+ * Families code forces for a question read as outside medicine: preprints in place of the trial registry.
+ * `experiments/INDEX.md`, "the question read as clinical or not".
+ */
+export const NON_CLINICAL_FAMILIES: readonly SourceFamily[] = ['papers', 'preprints', 'web'];
+/** The families code forces for a question of this kind. */
+export function defaultFamilies(kind: QuestionKindName = 'clinical'): readonly SourceFamily[] {
+  return kind === 'non_clinical' ? NON_CLINICAL_FAMILIES : DEFAULT_FAMILIES;
+}
+/** How the question was read: clinical (and every doubt or failure), or clearly outside medicine. */
+export type QuestionKindName = 'clinical' | 'non_clinical';
+/** The kind and how it was reached: the model's answer, or the clinical fallback (a failure, an odd answer, a resume). */
+export interface QuestionKind {
+  kind: QuestionKindName;
+  by: 'model' | 'fallback';
+}
 /** Families the planner may route to only when the question names them (patents, labels, compounds). */
 export const ON_REQUEST_FAMILIES: readonly SourceFamily[] = ['preprints', 'patents', 'drug_labels', 'compounds'];
 
