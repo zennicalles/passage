@@ -563,7 +563,7 @@ export function buildClaims(): Claim[] {
     run: 'evals/runs/subgroup-check (code.json, counted by src/writer/subgroup-check.ts)',
     countedOn: `every saved writer run and published task view, ${sg.reports} reports; none held out`,
     countedBy: 'code, hand-checked',
-    limit: `The ${SG_WRONG} wrong group is the report writer's own reading of its own output, not a blind one. The check's patterns and window were set while looking at these reports, so its rate is in-sample, and it is mostly false alarms: ${sg.fires} fires for ${SG_WRONG} wrong. A wrong group whose words happen to sit near the ratio cannot be caught.` },
+    limit: `The ${SG_WRONG} wrong group comes from the report writer reading all ${sg.candidates} sentences of its own output, not blind. The check's patterns and window were set while looking at these reports, so its rate is in-sample, and it is mostly false alarms: ${sg.fires} fires for ${SG_WRONG} wrong. A wrong group whose words happen to sit near the ratio cannot be caught.` },
   [String(sg.reports), String(sg.candidates), String(SG_WRONG), String(sg.fires), String(sg.window)]);
 
   // W4b: numbers not found added to the one re-ask. Not kept.

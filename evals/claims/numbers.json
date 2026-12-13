@@ -929,7 +929,7 @@
    "run": "evals/runs/subgroup-check (code.json, counted by src/writer/subgroup-check.ts)",
    "countedOn": "every saved writer run and published task view, 234 reports; none held out",
    "countedBy": "code, hand-checked",
-   "limit": "The 1 wrong group is the report writer's own reading of its own output, not a blind one. The check's patterns and window were set while looking at these reports, so its rate is in-sample, and it is mostly false alarms: 57 fires for 1 wrong. A wrong group whose words happen to sit near the ratio cannot be caught. Raw reports not in the repository: the saved writer runs and task views the count read (sources' passages). The figures are read from the committed code.json, which src/writer/subgroup-check.ts made from them; the report writer's own script, written separately from the same definitions, fires on the same sentences.",
+   "limit": "The 1 wrong group comes from the report writer reading all 72 sentences of its own output, not blind. The check's patterns and window were set while looking at these reports, so its rate is in-sample, and it is mostly false alarms: 57 fires for 1 wrong. A wrong group whose words happen to sit near the ratio cannot be caught. Raw reports not in the repository: the saved writer runs and task views the count read (sources' passages). The figures are read from the committed code.json, which src/writer/subgroup-check.ts made from them; the report writer's own script, written separately from the same definitions, fires on the same sentences.",
    "figures": [
     "234",
     "72",
