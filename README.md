@@ -300,12 +300,13 @@ question. All are listed with the earlier set in [docs/system.md](docs/system.md
 ## Local setup, environment variables, tests and deploy
 
 Needs Node 24 and pnpm 11; `verify:clean` also needs the gcloud CLI with its Firestore emulator component, and Java.
-Three commands cover a first look and the checks (`<repo>` is the repository's address, given with the submission):
+Four commands cover a first look and the checks (`<repo>` is the repository's address, given with the submission):
 
 ```bash
 git clone <repo> && cd <repo> && pnpm install --frozen-lockfile
 pnpm --filter web preview      # no keys, no spend: the site on a fake backend with the live site's four examples, at http://localhost:3000
-pnpm test                      # unit and contract tests; no network, no keys; skips the emulator tests (saying so) and the website's own
+pnpm test                      # every unit and contract test, the website's too; no network, no keys; without a Firestore emulator it skips the store, API and worker tests, and its last line says how many
+pnpm test:store                # starts the Firestore emulator (needs the gcloud CLI component and Java) and runs every test, none skipped
 pnpm verify:clean              # a fresh clone of HEAD: install, typecheck, lint, every test (emulator ones too), the bundle check
 ```
 
