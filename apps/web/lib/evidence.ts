@@ -34,7 +34,7 @@ export const KIND_LABEL: Record<CardKind, string> = {
  */
 export function tierLabel(source: Source, short = false, trial?: string): string {
   const linked = source.trialNctId ? `${trial ? `${trial}, ` : ''}${source.trialNctId}` : undefined;
-  if (short && source.tier === 'trial_linked_paper') return 'Paper linked to a trial';
+  if (short && source.tier === 'trial_linked_paper') return 'Listed in a trial record';
   if (short && source.tier === 'web') return 'Web page';
   switch (source.tier) {
     case 'registry_record': return 'Registry record';

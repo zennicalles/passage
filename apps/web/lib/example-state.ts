@@ -7,7 +7,7 @@ export type ExampleState = 'complete' | 'partial' | 'nothing' | 'failed';
 export const EXAMPLE_STATE: Record<ExampleState, { label: string; shows: string }> = {
   complete: { label: 'Complete', shows: 'A finished report. Every claim opens the passage it rests on.' },
   partial: { label: 'Stopped early', shows: 'It reached a limit, kept what it had, and says so.' },
-  nothing: { label: 'Nothing found', shows: 'A result, not a failure: it says what it searched and that finding nothing is not a no.' },
+  nothing: { label: 'Nothing found', shows: 'Found nothing, and says what it searched. That is not evidence of no effect.' },
   failed: { label: 'Failed', shows: 'A visible failure: the reason, and what was spent before it stopped.' },
 };
 

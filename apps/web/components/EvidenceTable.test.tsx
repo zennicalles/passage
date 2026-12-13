@@ -81,7 +81,7 @@ describe('trial flags in the table', () => {
       { sentence: 'DEMO-1 changed practice.', sentenceIndex: 2, nctId: 'NCT09999999', passageIds: [] },
       { sentence: 'DEMO-1 was large.', sentenceIndex: 3, nctId: 'NCT09999999', passageIds: [] },
     ] } } as TaskView;
-    expect(text(<EvidenceTable task={flagged} onOpen={() => {}} />)).toContain('Named in 2 sentences that cite neither its record nor a paper linked to it');
+    expect(text(<EvidenceTable task={flagged} onOpen={() => {}} />)).toContain('Named in 2 sentences that cite neither its registry record nor a paper listed in it');
     expect(text(<EvidenceTable task={demoTask} onOpen={() => {}} />)).not.toContain('Named in');
   });
 });

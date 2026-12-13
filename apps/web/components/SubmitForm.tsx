@@ -82,6 +82,7 @@ export function SubmitForm({ examples, codeHint }: { examples: string[]; codeHin
   return (
     <form onSubmit={onSubmit} className="space-y-3" aria-describedby={error ? 'submit-error' : undefined}>
       <label htmlFor="question" className="block text-sm font-semibold">Research question</label>
+      {needCode && <p data-code-note className="text-xs text-muted">Asking needs the access code that came with this link; the finished examples are open to everyone.</p>}
       <div className="card flex flex-col gap-2 rounded-2xl p-2 focus-within:border-ink">
       <textarea
         ref={box}

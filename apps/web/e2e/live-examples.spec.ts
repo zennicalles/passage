@@ -27,7 +27,7 @@ test('the saved examples cover a report, nothing found and a simulated failure',
 
 test('the home page shows them in order, reports first, the failure labelled simulated', async ({ page }) => {
   await page.goto('/');
-  const row = page.getByRole('region', { name: /See it first/ });
+  const row = page.getByRole('region', { name: /Examples: one for each way/ });
   await expect(row.locator('[data-example-state]')).toHaveCount(examples.length);
   const states = await row.locator('[data-example-state]').evaluateAll((els) => els.map((e) => e.getAttribute('data-example-state')));
   expect(states).toEqual([...reports.map(() => 'complete'), ...nothing.map(() => 'nothing'), ...failed.map(() => 'failed')]);
@@ -37,7 +37,7 @@ test('the home page shows them in order, reports first, the failure labelled sim
 
 test('a nothing-found example opens from the home page as a completed, neutral result', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('region', { name: /See it first/ }).locator('[data-example-state="nothing"] a').first().click();
+  await page.getByRole('region', { name: /Examples: one for each way/ }).locator('[data-example-state="nothing"] a').first().click();
   await page.waitForURL(/\/t\/[A-Za-z0-9_-]+$/);
   // Nothing found is a completed result, shown neutrally, never as a failure.
   await expect(page.locator('[data-status="completed"][data-outcome="no_evidence"]')).toHaveText('Nothing found');

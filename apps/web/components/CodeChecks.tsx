@@ -88,6 +88,16 @@ function PassageLink({ id, onPassage }: { id: string; onPassage: (id: string) =>
 /** Why a number was flagged, in plain words: it belongs to a trial name no cited text gives,
  *  or it sits in another passage of the same source, or it is simply not in the passage cited. Never "in no cited
  *  source": the bare number can appear elsewhere in a cited source beside a different word. */
+const LINK_WORDS = new Set(['to', 'and', 'or', 'of', 'in', 'vs', 'versus', 'the', 'a', 'an', 'at', 'for', 'with', 'by', 'from', 'than', 'on', 'was', 'were', 'is', 'are']);
+
+/** The number with the word after it in the flagged sentence ("6 mg" for 6), when that word is not a number itself. */
+function inContext(flag: NumberNotFound): string | undefined {
+  const at = flag.sentence.indexOf(flag.number);
+  if (at === -1) return undefined;
+  const after = flag.sentence.slice(at + flag.number.length).match(/^\s?([A-Za-zµμ%][\w/%-]*)/);
+  return after && !LINK_WORDS.has(after[1]!.toLowerCase()) ? `${flag.number}${after[0]}` : undefined;
+}
+
 export function NumberFlagNote({ flag, onPassage }: { flag: NumberNotFound; onPassage: (id: string) => void }) {
   const one = flag.passageIds.length === 1;
   const cited = (
@@ -102,7 +112,7 @@ export function NumberFlagNote({ flag, onPassage }: { flag: NumberNotFound; onPa
   }
   return (
     <span data-number-flag={flag.foundIn ? 'found-in' : 'missing'} className="text-muted">
-      — <span className="font-mono text-ink">{flag.number}</span> is not in the {one ? 'passage' : 'passages'} cited {cited}
+      — The number <span className="font-mono text-ink">{flag.number}</span>{inContext(flag) && <> (in “{inContext(flag)}”)</>} is not in the {one ? 'passage' : 'passages'} cited {cited}
       {flag.foundIn ? <>; it appears in <PassageLink id={flag.foundIn} onPassage={onPassage} /> of the same source.</> : '.'}
     </span>
   );

@@ -18,7 +18,7 @@ export function ExampleRow({ tasks }: { tasks: TaskSummary[] }) {
   if (shown.length === 0) return null;
   return (
     <section aria-labelledby="see-it-first" className="space-y-3">
-      <h2 id="see-it-first" className="label">See it first: finished tasks, one in each way a task can end</h2>
+      <h2 id="see-it-first" className="label">Examples: one for each way a question can end</h2>
       <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {shown.map(({ task, state }, i) => (
           <li key={task.id} data-example-state={state} className="rise-in" style={{ '--order': i } as React.CSSProperties}>
