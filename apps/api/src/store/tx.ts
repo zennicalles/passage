@@ -1,7 +1,7 @@
 // Every Firestore transaction on a task goes through here, so contention is measured, not guessed. Firestore calls
 // the callback once per attempt: a second call means the first attempt was aborted by contention and retried.
 // The worker logs a task's figures when its attempt ends, so a live run shows the retry count per task. Only tasks
-// the worker is watching are counted: the api's own transactions (create, cancel, repair) would otherwise add a
+// the worker is watching are counted: the api's own transactions (create, failing a task it could not queue, repair) would otherwise add a
 // record per task that nothing ever takes, and the api process would grow for as long as it runs.
 import type { Firestore, Transaction } from '@google-cloud/firestore';
 import { stdoutLogger, type Logger } from '../log.ts';
