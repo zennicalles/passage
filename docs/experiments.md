@@ -6,6 +6,10 @@ Each technique was measured under a rule written before its run. The full record
 to the entry. Figures on tuning questions are from the questions the pipeline was tuned on; held-out figures are in
 [evaluation.md](evaluation.md). The summary is in the [README](../README.md#task-3-research-orchestration).
 
+Three of the earliest figures (source families fixed in code, the agent loop, and the run-to-run variance count)
+were measured on early states of the code that are not in the submitted history. Their counts are committed
+(`evals/runs/tuning-recount`), not the raw run folders, and each claim's limit says so.
+
 ## How named-study search was built up
 
 On the tuning questions, key studies kept of 50 over two repeats: 16 without it, 32 with the name search
@@ -30,6 +34,19 @@ Chosen by a rule committed before any per-question result was looked at (`evals/
 2012 paper by Jinek and colleagues, and the Broad Institute's patent on CRISPR-Cas9 in eukaryotic cells. The plan
 named three papers; the switch found the 2012 paper and missed the patent (1 of 2, $0.053, 30 s), while "off" found
 both with ordinary searches (2 of 2, $0.055, 20 s); the control found 1 of 2.
+
+## Source family settings
+
+Each family is searched with its own settings (`packages/research/src/families.ts`). Papers, trials and web are
+searched on every question; the rest only when the plan asks.
+
+| Family | Valyu sources | Results | Characters per result | Other |
+|---|---|---|---|---|
+| papers | PubMed | 5 | 4,000 | abstracts included |
+| trials | clinical-trials registry | 3 | 12,000 | |
+| web | web search | 5 | 4,000 | biased toward NEJM, The Lancet, JAMA, PubMed, Nature |
+| patents | US and EPO patents | 3 | 4,000 | strict scope |
+| preprints, labels, compounds | arXiv, bioRxiv, medRxiv; FDA labels; ChEMBL, PubChem | 6 / 2 / 2 | 4,000 | only when the question asks |
 
 ## Retrieval
 
@@ -95,7 +112,9 @@ this is a lean, not a ranking.
 
 - A named-study query worded for what the study is: trial, paper or patent.
 - A hybrid: the plan, then a loop that knows the user's names.
-- A plan cache, so a repeat question runs the same searches and run-to-run variance falls.
+- For run-to-run variation, the union of the named studies from two planner calls, measured against a control with
+  the same number of searches. The variation is in the plan, not the search wording (E19 above). A plan cache would
+  make a repeat question repeat, a plan that missed included: the product fix for stability, not for the miss.
 - A reranker over a deeper pool, measured by the same rule.
 - Choosing which passages of a long source reach the writer by content rather than position. Today the cut keeps a
   trial's linked papers whole, then the found named studies' sources up to 30% of the input, then each other

@@ -18,6 +18,10 @@ curl -sS -X POST "$API/tasks" -H "Authorization: Bearer $KEY" -H 'Content-Type: 
 curl -sS "$API/tasks/<task id from the first reply>" -H "Authorization: Bearer $KEY"
 ```
 
+**How it was made.** I built this with Claude Code, which wrote and tested the code under my direction. I set the
+goals, the constraints and the standard of evidence, made the main scope and product decisions, and I answer for all
+of it.
+
 ## Architecture
 
 ```
@@ -107,8 +111,7 @@ fault" you can make the worker crash mid-task and watch it recover, watch a task
 a search that finds nothing end as a completed "Nothing found" result; these start real tasks, so they need the code
 too.
 
-**With the API.** Every route but `/health` needs `Authorization: Bearer <key>`. Errors are
-`{ "error": { "code", "message", "retryAfterSeconds"? } }`; switch on `code`.
+**With the API.** Every route but `/health` needs `Authorization: Bearer <key>`.
 
 ```bash
 # Create: 202 with a queued task. The same Idempotency-Key returns the same task (200).
@@ -117,23 +120,16 @@ curl -sS -X POST "$API/tasks" -H "Authorization: Bearer $KEY" -H 'Content-Type: 
   -d '{"question":"What did the phase 3 trials of semaglutide show for cardiovascular outcomes?","options":{"dateRange":{"from":"2018-01-01"}}}'
 # Poll: status, progress (stage, steps done of total), cost so far, then the report and sources, or the failure.
 curl -sS "$API/tasks/<task id>" -H "Authorization: Bearer $KEY"
-curl -sS "$API/tasks?ids=<id1>,<id2>" -H "Authorization: Bearer $KEY"   # several at once
-curl -sS "$API/health"                                                  # ?deep=1 also reads the task store
 ```
 
-| Answer | When |
-|---|---|
-| 202 / 200 `{task}` | created / the same Idempotency-Key sent again |
-| 400 `validation_failed`, `simulation_disabled` | bad body; a simulated failure asked for while the server does not allow it |
-| 401 `unauthorized` | missing or wrong key |
-| 409 `idempotency_conflict` | same Idempotency-Key, different question or options |
-| 429 `daily_cap_reached` / `too_many_running` | the day's budget is spent / 2 tasks already running for this client (a courtesy limit; the day budget is the guard) |
-| 503 `enqueue_failed` | saved but not queued: send the same request again |
-| 304 | `If-None-Match` equals the task's version: nothing changed |
+An error is `{ "error": { "code", "message", "retryAfterSeconds"? } }`; switch on `code`. For example, when the
+day's budget is spent, `POST /tasks` answers 429 with `retryAfterSeconds` set to the time left until midnight UTC:
 
-`GET /tasks/:id` says when to poll next (`pollAfterMs`: 2 s, 4 s after 20 s, 8 s after 3 min, 0 once final).
-`options.simulateFailure` (`provider_error`, `timeout`, `no_sources`, `worker_crash`) works only when the server
-sets `ALLOW_SIMULATED_FAILURES=true`; such tasks are marked simulated.
+```json
+{ "error": { "code": "daily_cap_reached", "message": "Today's research budget is used up. New tasks open again after midnight UTC.", "retryAfterSeconds": <seconds> } }
+```
+
+Every status code, the polling pace and the simulated failures: [docs/api.md](docs/api.md).
 
 ## Retrieval strategy
 
@@ -145,16 +141,10 @@ showed what went missing without them ([the record](docs/experiments.md)).
    the names the user wrote (drug, gene, trial) and their synonyms; and up to 5 studies the answer is expected to
    rest on, by name. Round 1 runs at most 6 planned searches, in parallel with the named-study searches (item 4).
    The question is passed as data, never as instructions.
-2. **Families searched with their own settings** (`packages/research/src/families.ts`):
-
-   | Family | Valyu sources | Results | Characters per result | Other |
-   |---|---|---|---|---|
-   | papers | PubMed | 5 | 4,000 | abstracts included |
-   | trials | clinical-trials registry | 3 | 12,000 | |
-   | web | web search | 5 | 4,000 | biased toward NEJM, The Lancet, JAMA, PubMed, Nature |
-   | patents | US and EPO patents | 3 | 4,000 | strict scope |
-   | preprints, labels, compounds | arXiv, bioRxiv, medRxiv; FDA labels; ChEMBL, PubChem | 6 / 2 / 2 | 4,000 | only when the question asks |
-
+2. **Families searched with their own settings** (`packages/research/src/families.ts`): papers (PubMed), trials
+   (the clinical-trials registry) and web on every question; patents, preprints, drug labels and compound
+   databases when the plan asks for them. Each family has its own result count and length per result
+   ([the settings](docs/experiments.md#source-family-settings)).
 3. **Papers, trials and web are fixed in code**, not left to the model: when the model chose, it skipped the
    registry on some questions and the web on others (key studies kept of 50 over two repeats on the tuning
    questions: model's choice 12, fixed by code 16 <!-- claim: tuning-e3-e12 -->).
@@ -181,22 +171,17 @@ showed what went missing without them ([the record](docs/experiments.md)).
    merged; a paper that prints a trial's NCT number is linked to that trial. Each source keeps at most 8 passages,
    numbered once, so the writer cites IDs that code can check.
 
-**Valyu Search API: what I used.** `search` with `includedSources` as dataset IDs (the presets failed in the SDK),
-`scopePolicy: "strict"` for the families that span several datasets, `maxNumResults`, `responseLength` on every
-call (without it, one trial record came back longer than a whole report's input), `maxPrice`, `startDate`/`endDate`
-from the user's date range, `includeAbstracts` for PubMed, and `sourceBiases` for the web family. Each source keeps
-the structured fields Valyu returns for its type, shown on its card: for a trial, phase, status, enrolment, dates,
-whether results are posted, conditions, interventions and sponsor; for a paper, authors, citation, DOI, PMID and
-citation count; for a patent, number, assignee, dates and claims; for a web page, its domain (its date is marked
-unreliable: often the crawl date). I did not use DeepResearch or Answer. Contents was tried for full text
-([experiments](docs/experiments.md)).
-
 ### How Valyu is called
 
-`valyu-client.ts` undoes three things the SDK does, found against a fake server: `search()` has no timeout (the adapter sets
-30 s); it never throws and hides the HTTP status (the adapter puts the status in the error, so a 402 and a 500 are told
-apart); it retries 429 itself (turned off: the adapter retries with Retry-After and paces request starts to one a second per
-task). A search Valyu refuses for price is a free, visible failure.
+Only `search`, through the official `valyu-js` SDK: datasets named by ID, a result count and a response length on
+every call (without the length, one trial record came back longer than a whole report's input), a price ceiling,
+and the user's date range. Each source keeps the structured fields Valyu returns for its type, shown on its card. I
+did not use DeepResearch or Answer; Contents was tried for full text and dropped
+([experiments](docs/experiments.md)). The adapter, `valyu-client.ts`, undoes three things the SDK does, found
+against a fake server: `search()` has no timeout (the adapter sets 30 s); it never throws and hides the HTTP status
+(the adapter puts the status in the error, so a 402 and a 500 are told apart); and it retries 429 itself (turned
+off: the adapter retries with Retry-After and paces request starts to one a second per task). A search Valyu
+refuses for price is a free, visible failure. Every parameter: [docs/api.md](docs/api.md#valyu-search-parameters).
 
 ## The report
 
@@ -430,7 +415,7 @@ near 6x. Vercel's documentation does not say, and I did not measure it.
    research is input-heavy while writing is output-heavy. Fix: one shared limiter that admits a call only if its
    phase's token budget is free (output tokens run out first), then prompt caching and a higher tier.
 
-**Retries never multiply spend.** At most 3 free and 2 paid retries per call, 30 paid calls per task, and a
+**Retries never multiply spend.** At most 2 free and 2 paid retries per call, 30 paid calls per task, and a
 redelivery replays finished steps from the ledger. At scale, lower the queue's concurrency when the 429 rate rises,
 and pause the queue in a full outage.
 
@@ -483,20 +468,26 @@ missed the Broad Institute patent (1 of 2), while "off" found both with ordinary
 looks for papers and trials, not patents, and its name query adds the word "trial" even to a paper: known faults
 ([both questions in full](docs/experiments.md#the-before-and-after-example-in-full)).
 
-**Techniques I explored.** Each rule was written before its run. The six that matter most; the rest, with their
-rules and runs, are in [docs/experiments.md](docs/experiments.md).
+**Techniques I explored.** Each rule was written before its run; the figures, rules and runs are in
+[docs/experiments.md](docs/experiments.md).
+- **Source families fixed in code**, not chosen by the model: kept; the model skipped the registry.
+- **Named-study search**, by name and by recalled title: kept; the improvement described above.
+- **Telling a study's own report from a source that only names it**: kept; "found" now means its own report.
+- **Named-study search in preprints**, keeping only the study itself: kept; costs little, rests on one live case.
+- **An agent loop** in place of the fixed pipeline: dropped; tied, and once wrote about another drug.
+- **Deeper searches**, up to three times the results: dropped; found no more key studies.
+- **Two wordings per planned search**, for steadier repeats: dropped; repeats were no steadier.
+- **Searching patents by title**: dropped; found no more patents.
+- **The trial's paper in full through Valyu Contents**: dropped; paywalled papers came back as abstracts.
+- **A report led by a headline, an answer and a key-studies table**: kept; as well supported, twice the writing cost.
+- **More thinking, or a larger model, for the writer**: not taken; no better beyond noise, dearer.
+- **Asking the writer again about numbers not found**: dropped; doubled the re-asks for little.
 
-| Tried | Result | Kept? |
-|---|---|---|
-| An agent loop in place of the fixed pipeline | tied on the held-out set <!-- claim: heldout-retrieval -->; on the tuning set kept 14 to 18 of 25 key studies against the pipeline's 17 to 18 <!-- claim: tuning-e10 -->; on a tuning run it wrote a report about another drug for an invented one (an observation) | no |
-| Source families fixed in code, not chosen by the model | key studies kept of 50: 12 when the model chose, 16 fixed by code <!-- claim: tuning-e3-e12 --> | yes, as the base design |
-| Deeper searches (up to 3 times the results) | 11 of 17 key studies and 9 of 11 landmarks, the same as today <!-- claim: tuning-e18 --> | no |
-| The trial's own paper in full through Valyu Contents | for main papers in paywalled journals, Contents returned the abstract, which the pipeline already held | no |
-| A report shape a scientist reads first: headline, answer, key-studies table | first test 54% supported against 78% for the old, partly a fault in my own instrument; after two fixes, 89% against 88% <!-- claim: writer-first-w4, writer-full-set --> | yes, at about twice the writing cost |
-| Telling a study's own report from a source that only names it | on the held-out check, 16 of 16 "found" labels on expected studies rest on a source carrying that study's ID (its registration number, DOI, PMID, arXiv ID or patent number, as the question set's answer key gives it; checked independently of the pipeline's own-report rule), against 1 of 17 resting on another work before <!-- claim: heldout-w10 --> | yes |
-
-**What I would try next:** a named-study query worded for what the study is (trial, paper or patent); a plan cache,
-so a repeat question runs the same searches and run-to-run variance falls; and choosing which passages of a long
+**What I would try next:** for run-to-run variation, the union of the named studies from two planner calls,
+measured against a control with the same number of searches. The variation is in the plan, not in the search
+wording: a second wording of each search did not steady repeats <!-- claim: tuning-e19 -->. A plan cache would make
+a repeat question repeat, a plan that missed included: it is the product fix for stability, not for the miss. Also a
+named-study query worded for what the study is (trial, paper or patent), and choosing which passages of a long
 source reach the writer by content rather than position ([more](docs/experiments.md#what-i-would-try-next)).
 
 ## Example output
@@ -524,69 +515,35 @@ the earlier one did not. Neither set is typical.
 
 ## Local setup, environment variables, tests and deploy
 
-Needs Node 24 and pnpm 11. The real backend also needs Java (for the Firestore emulator) and the gcloud CLI.
+Needs Node 24 and pnpm 11. Three commands cover a first look and the checks:
 
 ```bash
 git clone <repo> && cd <repo> && pnpm install --frozen-lockfile
-
-# 1. No keys, no spend: the site on a fake backend, showing the live site's four example reports. Then open http://localhost:3000.
-pnpm --filter web preview                     # Ctrl+C stops both of its processes
-
-# 2. The real backend on this machine. Every task makes real, paid calls (at most $0.40 a task, $5 a day).
-cp .env.example .env                          # fill in VALYU_API_KEY, ANTHROPIC_API_KEY, API_KEYS (e.g. {"local":"<16+ characters>"})
-pnpm dev:backend                              # starts the Firestore emulator; serves on PORT (default 8080)
-curl localhost:8080/health                    # 200; any other route needs Authorization: Bearer <key>
-
-# 3. The site against that backend: in apps/web/.env.local set BACKEND_URL=http://localhost:8080,
-#    BACKEND_API_KEY=<that key> and SITE_GATE=off, then:
-pnpm --filter web dev
-
-# 4. Checks.
-pnpm test                                     # unit and contract tests; no network, no keys
-pnpm test:store                               # store, worker and API tests on the Firestore emulator
-pnpm verify:clean                             # a fresh clone of HEAD: install, typecheck, lint, every test, bundle check (see below)
+pnpm --filter web preview      # no keys, no spend: the site on a fake backend with the live site's four examples, at http://localhost:3000
+pnpm test                      # unit and contract tests; no network, no keys
+pnpm verify:clean              # a fresh clone of HEAD: install, typecheck, lint, every test, the bundle check
 ```
 
-`pnpm verify:clean` clones the commit to a temporary folder and runs that commit's own `scripts/verify-clean.mjs`
-there, so the result reflects the checks as they stood at that commit. That is a frozen install, the typecheck of every
-package, lint, every test (the workspace's with the Firestore emulator, and the website's under its own config,
-counted apart), and the website's bundle check. It prints one PASS or FAIL line with each count. `deploy.sh` and
-`site-deploy.sh` deploy only a commit with a passing record made by that commit's own checker (the record stores
-the checker file's git hash); otherwise they run the check first. The browser tests (`pnpm --filter web e2e`; install Chromium once with
-`pnpm --filter web exec playwright install chromium`) are not part of it: they need two fixed ports, so they are run
-by hand.
+Running the real backend on your machine (it makes real, paid calls), the emulator tests, the browser tests and
+what `verify:clean` runs are in [docs/setup.md](docs/setup.md).
 
-If port 3000 is busy: `PORT=3100 FAKE_PORT=8797 pnpm --filter web preview`, or `pnpm --filter web dev --port 3100`.
-Next.js runs one `next dev` per project folder, whatever the port. With no `.env`, `pnpm dev:backend` lists the
-missing keys and stops. `.env.example` lists every setting a local run reads, with its meaning. Paid providers are
-replaced in tests by a fake Valyu server and a scripted model, driven through the real SDKs.
+**Required environment variables.** Everything else has a default or is set by the deploy scripts
+([all variables](docs/setup.md#environment-variables)).
 
-As the deploy scripts set them; a local run reads `.env` or the defaults.
-
-| Variable | Set on | Value in the deployed service |
+| Variable | Set on | What |
 |---|---|---|
-| `VALYU_API_KEY`, `ANTHROPIC_API_KEY` | worker | Secret Manager, pinned versions |
-| `MODEL_ID` | worker | `claude-haiku-5-5` |
-| `FOLLOW_UP_ARM` | worker | `on`: the Task 3 switch (`off`, `control` = the same number of ordinary extra searches, `on`) |
-| `LEASE_MS` | worker | `120000` (a worker's claim on a task lasts 2 minutes) |
-| `API_KEYS` | api | Secret Manager: the bearer keys the API accepts |
-| `TASKS_QUEUE`, `WORKER_URL`, `TASKS_INVOKER_SA` | api | the queue, the worker's URL, and the service account the queue calls it as |
-| `TASK_CAP_USD`, `DAILY_CAP_USD` | api | `0.40` and `5` |
-| `ALLOW_SIMULATED_FAILURES` | api | `true`, so reviewers can simulate a fault |
-| `GOOGLE_CLOUD_PROJECT`, `GIT_COMMIT` | api, worker | the project; the commit `/health` reports |
-| `PORT` | api, worker | set by Cloud Run |
-| `BACKEND_URL`, `BACKEND_API_KEY`, `SITE_ACCESS_CODE` | Vercel, server only (sensitive) | the API, its web key, the access code |
-| `SITE_GATE` | Vercel | `submit` (reading is open; starting a task needs the access code); `all` (every page asks for it) and `off` are the other modes |
-| `EXAMPLE_TASK_IDS` | Vercel | the finished tasks on the home page |
-
-Vercel's variables are set by `infra/vercel-env.sh`.
+| `VALYU_API_KEY`, `ANTHROPIC_API_KEY` | worker | the provider keys (Secret Manager in the deployed service) |
+| `API_KEYS` | api | the bearer keys the API accepts (Secret Manager) |
+| `BACKEND_URL`, `BACKEND_API_KEY`, `SITE_ACCESS_CODE` | Vercel, server only | the API, its web key, the access code |
 
 **What the daily cap means for a reviewer.** The service spends at most $5 a day. At the measured cost (mean $0.066 a
 completed task <!-- claim: deployed-run-per-task -->, plus about $0.009 for the report shape
-<!-- claim: writer-full-set -->) that is about 60 reports a day. After that, `POST /tasks` answers 429
-`daily_cap_reached` ("New tasks open again after midnight UTC"), and the form says so.
+<!-- claim: writer-full-set -->) that is about 60 reports a day.
+After that, `POST /tasks` answers 429 `daily_cap_reached`, and the form says so.
 
-**Deploy:** `infra/setup.sh` once, then `infra/deploy.sh`. Vercel builds the web app from the repo.
+**Deploy.** `infra/setup.sh` once (safe to rerun), then `infra/deploy.sh` per release: one image built in Cloud
+Build, the worker deployed first, then the api, then `infra/smoke.sh`. A deploy refuses a commit that has not passed
+`pnpm verify:clean`. Vercel builds the web app from the repo; `infra/vercel-env.sh` sets its variables.
 
 ## Where to start reading the code
 
@@ -611,7 +568,8 @@ Also: `apps/web/lib/backend.ts` (the only file with the backend key), `apps/web/
 **The three a user is most likely to meet**
 - **The same question can give a different report on another run.** A key study was kept in one repeat and not
   another 10 times in 58 chances on the development questions <!-- claim: tuning-variance -->; the two example sets
-  above show it. A plan cache is the next thing I would try.
+  above show it. The first thing I would try is the union of two planner calls' named studies
+  ([why](#task-3-research-orchestration)).
 - **A named study is found only if the model recalls its paper's title.** A wrong title means "not found", which the
   gaps section shows (LK-99, one run each way). A study the model gives no title for (often an author-style name)
   gets no title search, and a web copy of its paper is not recognised as its own report.
