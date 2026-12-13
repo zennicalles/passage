@@ -37,7 +37,7 @@ browser ──HTTPS──▶ Vercel (Next.js) ──Bearer web key──▶ Clou
                                                Cloud Tasks queue "research"
                                                           │ POST /run {taskId}, OIDC token
                                                           ▼
-                              Cloud Run "worker" (internal ingress; only the queue's service account may call it)
+                       Cloud Run "worker" (internal ingress; only the queue's and the sweep's accounts may call it)
                                  │ Valyu Search (valyu-js)          │ Anthropic API (Claude Haiku 5.5)
                                  ▼                                  ▼
                            Firestore: task, step ledger (each step with its whole Valyu response), cost ledger
@@ -48,7 +48,7 @@ browser ──HTTPS──▶ Vercel (Next.js) ──Bearer web key──▶ Clou
 | How HTTP requests are served | Cloud Run service `api` (1 vCPU, 512 MiB, scales to zero). `POST /tasks` does one Firestore write and one Cloud Tasks call and returns 202; it never runs research |
 | How background work is queued | One Cloud Tasks queue. The message is named after the task, which stops most double sends, but the design does not rely on it; the lease and generation are the guarantee: a second delivery while the task runs is told to come back, and one after it ends pays for nothing (`run-task.test.ts`). At most 4 tasks run at once; 10 attempts, 10–300 s backoff. The worker runs one task per instance |
 | Where task state is stored | Firestore (europe-west1): the task document, one record per step, the cost ledger. Nothing lives only in process memory between steps |
-| Where larger artifacts are stored | Also Firestore: each step record holds its whole Valyu response, capped under the 1 MiB document limit, and the report sits in the task document. One store, one place to read a task back from. Cloud Storage would be the next step if responses grew |
+| Where larger artifacts are stored | Also Firestore: each step record holds its whole Valyu response, capped under the 1 MiB document limit, and the report and its sources sit in their own document under the task (`tasks/{id}/result/final`), written once by the final commit. One store, one place to read a task back from. Cloud Storage would be the next step if responses grew |
 | How secrets are stored and injected | Secret Manager. The Valyu and Anthropic keys are readable only by the worker's service account, the API's bearer keys only by the api's. Cloud Run injects them as environment variables, pinned to a version at deploy. Vercel holds only the web key and the site's access code, server-side; `check-bundle` searches the built site and, after each deploy, the live pages for it ([how](#the-web-app)) |
 | Which model provider | Claude Haiku 5.5 through Anthropic's API ([why](#model-choice-and-limits-per-task)) |
 | How Valyu Search is called | The official `valyu-js` SDK (2.13.1) behind one adapter, `packages/providers/src/valyu-client.ts` ([details](#how-valyu-is-called)) |
@@ -56,8 +56,8 @@ browser ──HTTPS──▶ Vercel (Next.js) ──Bearer web key──▶ Clou
 
 The web app's /evals page reads data that the evaluation scripts (`evals/`) build from the committed runs.
 
-Five service accounts, one per role (api, worker, queue invoker, image builder, a read-only one for the
-evaluation scripts). A budget alert was set on the project before anything was deployed.
+Six service accounts, one per role (api, worker, queue invoker, image builder, a read-only one for the
+evaluation scripts, and the sweeper that Cloud Scheduler calls the worker's `/sweep` as). A budget alert was set on the project before anything was deployed.
 
 ## What I measured
 

@@ -51,7 +51,7 @@ As the deploy scripts set them; a local run reads `.env` or the defaults.
 |---|---|---|
 | `VALYU_API_KEY`, `ANTHROPIC_API_KEY` | worker | Secret Manager, pinned versions |
 | `MODEL_ID` | api, worker | `claude-haiku-5-5` (the api prices the writer's reserve from it) |
-| `FOLLOW_UP_ARM` | worker | `on`: the Task 3 switch (`off`, `control` = the same number of ordinary extra searches, `on`) |
+| `FOLLOW_UP_ARM` | worker | `on`: the Task 3 switch, `on` or `off`. The control setting (the same number of ordinary extra searches) runs only in the evaluation harness, `evals/src/run/arms-run.ts` |
 | `LEASE_MS` | worker | `120000` (a worker's claim on a task lasts 2 minutes) |
 | `API_KEYS` | api | Secret Manager: the bearer keys the API accepts |
 | `TASKS_QUEUE`, `WORKER_URL`, `TASKS_INVOKER_SA` | api | the queue, the worker's URL, and the service account the queue calls it as |

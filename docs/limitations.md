@@ -19,7 +19,8 @@ The README lists the three a user is most likely to meet and the examples' fault
 
 **Finding the evidence**
 - Every question is searched as a clinical one: the plan always includes the trial registry, which on a question
-  outside medicine comes back empty (the LK-99 example searched it twice, both empty). Reading each question as
+  outside medicine comes back empty (the final LK-99 example searched it three times,
+  all empty). Reading each question as
   clinical or not first, and searching preprints in place of the registry when it is not, was tried and kept fewer
   key papers, so it is not shipped ([figures](experiments.md#retrieval)).
 - Named-study search is worded for clinical trials; it never looks in the patent datasets, and looks in preprints
