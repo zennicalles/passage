@@ -1,11 +1,14 @@
 // Every change to a task is one Firestore transaction. The rules, in the order a task meets them:
-//   create   One transaction: the task document (its id comes from the Idempotency-Key, so a repeat lands on it),
-//            plus the task's whole cap reserved against the day. The day admits tasks; the task admits calls.
+//   create   One transaction: the task document (with an Idempotency-Key its id comes from the key, so a repeat lands
+//            on it; without one the id is random), plus the task's whole cap reserved against the day. The day admits
+//            tasks; the task admits calls. A task with no key whose enqueue failed is failed at once (failUnqueued).
 //   claim    A worker takes the lease: generation + 1. Final → nothing to do. Live lease elsewhere → come back later.
 //            Past the 30-minute wall clock → failed/timeout.
 //   write    Every later write checks the generation first; a worker that lost its lease gets LeaseLost and stops.
 //   finish   One transaction: result doc + final status + lease released + the day settled.
-//   repair   A task left unfinished past its wall clock is failed when someone next reads it. No cron.
+//   repair   A task left unfinished past its wall clock is failed as timeout, its reservation back to the day, when it
+//            is read or listed, a create needs room or a worker claims it, and otherwise by the scheduled sweep
+//            (sweepStaleTasks, the worker's POST /sweep, every five minutes).
 import { FieldPath, Timestamp, type DocumentReference, type Firestore, type Transaction } from '@google-cloud/firestore';
 import { mergeCostLines, type BudgetState } from '@research-service/providers';
 import { FAILURE_MESSAGES, SIMULATED_PREFIX, type CompletedReason, type CostLine, type FailedReason, type Progress, type TaskError, type TaskOptions, type TaskSummary, type TaskView } from '@research-service/shared';
