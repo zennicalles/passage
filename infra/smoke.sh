@@ -2,7 +2,8 @@
 # Smoke test of a deployed revision; costs nothing (no Valyu or model call).
 #   [API_ACCESS=private] infra/smoke.sh <api url> <worker url> [expected commit]
 # Checks: the api is up on the expected commit; the worker refuses a call from the internet; the api refuses a
-# request without a key; a simulated failure goes api -> queue -> worker -> Firestore and ends as asked.
+# request without a key; a simulated failure goes api -> queue -> worker -> Firestore and ends as asked; and the
+# plain call (a question, no Idempotency-Key) still returns a queued task.
 
 source "$(dirname "$0")/config.sh"
 API_URL="$1"; WORKER_URL="$2"; COMMIT="${3:-}"
@@ -69,5 +70,12 @@ SIMULATED="$(printf '%s' "$TASK" | json simulated)"
 [ "$STATUS" = "failed" ] && [ "$OUTCOME" = "provider_error" ] && [ "$SIMULATED" = "true" ] \
   || fail "expected failed/provider_error/simulated, got $STATUS/$OUTCOME/$SIMULATED"
 echo "ok: failed / provider_error / simulated"
+
+say "5. the plain call: a question with no Idempotency-Key gets a queued task"
+CREATED="$(authed_curl -X POST "$API_URL/tasks" -H 'Content-Type: application/json' -d "$BODY")"
+TASK_ID="$(printf '%s' "$CREATED" | json task.id)"
+STATUS="$(printf '%s' "$CREATED" | json task.status)"
+[ -n "$TASK_ID" ] || fail "no task id without an Idempotency-Key: $(printf '%s' "$CREATED" | head -c 300)"
+case "$STATUS" in queued|running|failed|completed) echo "ok: task $TASK_ID ($STATUS)" ;; *) fail "unexpected status '$STATUS' for $TASK_ID" ;; esac
 
 say "Smoke test passed"
