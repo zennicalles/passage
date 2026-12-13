@@ -25,6 +25,9 @@ The README lists the three a user is most likely to meet and the live examples' 
 - A trial's paper is linked to its registry record only when the paper prints the registry number, so a trial can
   appear twice; a registry record of another study whose title names the trial is still accepted as its own; and a
   platform trial such as RECOVERY counts as found without saying which of its comparisons was found.
+- "Completed trials with no results posted" means only that the registry posts none, not that the trial is
+  unpublished. A search by a listed trial's acronym and registry number was tried once: for COVIDSTEROID2 it returned
+  the trial's protocol, not its results paper, so it cannot tell a published trial from an unpublished one.
 
 **Writing the report**
 - The report's shape costs about twice as much to write as the old one, with support no worse and not shown better
