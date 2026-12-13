@@ -138,7 +138,7 @@ export function buildClaims(): Claim[] {
     value: `baseline ${arm('baseline').found}, off ${arm('off').found}, control ${arm('control').found}, on ${lo}-${hi}, loop ${arm('loop').found} of ${nStudies}`,
     run: 'evals/runs/heldout-1, evals/runs/heldout-1-on-r2, evals/runs/heldout-1-on-r3 (research package at 501d63a)',
     countedOn: `the 13 held-out questions, ${nStudies} expected studies, every one reachable by a Valyu search`, countedBy: 'code',
-    limit: `${nStudies} studies only, so the intervals of named-study search and the extra-searches control overlap; one repeat for every arm but named-study search; `
+    limit: `${nStudies} studies only, so the intervals of named-study search and the extra-searches control overlap; one run of every setting but named-study search; `
       + 'our arms are counted on the sources the pipeline kept, the plain search on its raw results; our questions and our scorer. '
       + 'No held-out plan searches preprints (every saved plan read), so the later preprints search for named studies leaves these results unchanged. '
       + 'One finding from these held-out search logs was passed on to retrieval development: on the CRISPR question the named-study search had sent each paper\'s name with "trial" appended. '

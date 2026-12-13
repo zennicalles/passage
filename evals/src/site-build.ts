@@ -101,7 +101,7 @@ export function buildSite(): EvalsSite {
     // Each limit names the result it qualifies, since the page lists them together at the end.
     limits: [`Finding the studies (held-out questions): ${limitOf('heldout-retrieval')}`, `Against Valyu DeepResearch: ${limitOf('deepresearch-heldout')}`, `The deployed run (development questions): ${limitOf('deployed-run')}`],
     notes: {
-      retrieval: `Named-study search found ${onFound.join(', ')} of ${on.total} in its ${onFound.length} repeats; every other arm ran once.`,
+      retrieval: `Named-study search found ${onFound.join(', ')} of ${on.total} in its ${onFound.length} repeats; every other setting ran once.`,
     },
   };
   // questionSet, judge, blind readers and reliability come from site-fill, which reads their own run folders.
