@@ -41,7 +41,10 @@ The README lists the three a user is most likely to meet and the live examples' 
 - A right number can be attached to the wrong group. The number check passes when the figure is in the cited
   passage, and no code check reads which patients it is said of: the final dexamethasone headline gives RECOVERY's
   rate ratio for all patients as the figure for those on ventilation or oxygen. It is the kind of sentence the blind
-  readers mark "partly supported".
+  readers mark "partly supported". On my reading, 1 of 72 saved headline and answer sentences that pair a ratio
+  with a patient group does so <!-- claim: writer-subgroup-check -->. A check by proximity would fire on 57 of the
+  72, all but one on right sentences, and a prompt line would restate a rule the prompt already has, so neither is
+  shipped; the reading was not blind.
 - A study's label in the key-studies table is written by the model, and no code check reads its words. The final
   dexamethasone example labels the high-against-low-dose trial whose paper it cites "(Oklahoma)", the site of a
   different trial among the sources that the report does not cite. The same trial's registry record (HIGHLOWDEXA,
