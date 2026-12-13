@@ -9,30 +9,31 @@
 //   reAsked                  reports whose writer was called more than once (model-calls.json)
 //   emptyCells               key-studies cells that are blank or say "not reported in the sources", on the questions
 //                            outside drug trials (NON_TRIAL)
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { keyStudyRows } from './key-study-cells.ts';
+import { diskIo, type Io } from './pack.ts';
 
 export const NON_TRIAL = ['Q3', 'Q4', 'Q8', 'Q9', 'Q10', 'Q12', 'Q13'];
 type Src = { id: string; url: string; passages: { id: string }[] };
 type Result = { sources: Src[]; sentences: { passageIds: string[] }[]; report: { markdown: string; numbersNotFound: { foundIn?: unknown; name?: unknown }[] } };
 type Named = { name: string; status: string; sourceIds?: string[] };
 
-export function count(evidenceDir: string, spec: string, only?: string[]) {
+export function count(evidenceDir: string, spec: string, only?: string[], io: Io = diskIo) {
   // <dir>, or <dir>::<suffix> when one folder holds several arms' runs (<Q>-A-r1-<label><suffix>).
   const [dir, suffix = ''] = spec.split('::') as [string, string?];
   const per: Record<string, { namedFound: number; namedCited: number; flags: number; flagsNeither: number; flagsFoundIn: number; flagsName: number; reAsked: boolean; emptyCells: number | null }> = {};
-  for (const d of readdirSync(dir).filter((x) => /^Q\d+-A-r1/.test(x) && x.endsWith(suffix) && existsSync(join(dir, x, 'result.json')) && (!only || only.includes(x.split('-')[0]!))).sort()) {
+  for (const d of io.list(dir).filter((x) => /^Q\d+-A-r1/.test(x) && x.endsWith(suffix) && io.exists(join(dir, x, 'result.json')) && (!only || only.includes(x.split('-')[0]!))).sort()) {
     const q = d.split('-')[0]!;
-    const r = JSON.parse(readFileSync(join(dir, d, 'result.json'), 'utf8')) as Result;
-    const evFile = readdirSync(evidenceDir).find((x) => x.endsWith(`-${q}-A-r1`));
-    const ev = evFile ? (JSON.parse(readFileSync(join(evidenceDir, evFile, 'result.json'), 'utf8')) as { sources: Src[]; namedStudies?: Named[] }) : { sources: [], namedStudies: [] };
+    const r = io.readJson<Result>(join(dir, d, 'result.json'));
+    const evFile = io.list(evidenceDir).find((x) => x.endsWith(`-${q}-A-r1`));
+    const ev = evFile ? io.readJson<{ sources: Src[]; namedStudies?: Named[] }>(join(evidenceDir, evFile, 'result.json')) : { sources: [], namedStudies: [] };
     const cited = new Set(r.sentences.flatMap((s) => s.passageIds));
     const citedUrls = new Set(r.sources.filter((s) => s.passages.some((p) => cited.has(p.id))).map((s) => s.url));
     const urlOf = new Map(ev.sources.map((s) => [s.id, s.url]));
     const found = (ev.namedStudies ?? []).filter((n) => n.status.startsWith('found'));
-    const calls = existsSync(join(dir, d, 'model-calls.json')) ? (JSON.parse(readFileSync(join(dir, d, 'model-calls.json'), 'utf8')) as unknown[]).length : 1;
+    const calls = io.exists(join(dir, d, 'model-calls.json')) ? io.readJson<unknown[]>(join(dir, d, 'model-calls.json')).length : 1;
     const rows = keyStudyRows(r.report.markdown);
     per[q] = {
       namedFound: found.length,

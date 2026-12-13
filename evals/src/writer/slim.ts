@@ -6,6 +6,7 @@
 //   model-calls.json  one empty entry per model call (the counter reads only how many)
 // Per evidence folder: sources as id and url; the named studies with their status and source ids.
 //   node --conditions=source src/writer/slim.ts --from <run dir> --to <dir> [--evidence]
+// The committed copies are packed into one JSON file per run set by src/writer/pack.ts (runs/writer-slim/<set>.json).
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';

@@ -535,7 +535,7 @@ export function buildClaims(): Claim[] {
   add({ id: 'writer-evidence-rule',
     statement: `A rule that randomised evidence leads the answer was tested once and not shipped: at the shipped prompt, ${w11.A.replaysWithPooledMetaInAnswer} of 4 replays of the published dexamethasone task's evidence put the meta-analysis that pools cohort studies in the headline or answer, so the rule had nothing to remove; it also lengthened one answer by ${q4Rise} and raised re-asks from ${w11.A.reAsked} to ${w11.B.reAsked} of 6 and numbers the report checker found in no passage from ${w11.A.neither} to ${w11.B.neither}`,
     value: `published task: ${w11.A.replaysWithPooledMetaInAnswer} of 4 shipped-prompt replays; observational answer sentences beside randomised ${w11.A.replayCount}→${w11.B.replayCount} (replays), ${w11.A.tuningCount}→${w11.B.tuningCount} (tuning)`,
-    run: 'evals/runs/w11 (code.json, recounted by src/writer/w11.ts from the slim copies in evals/runs/w11/slim)',
+    run: 'evals/runs/w11 (code.json, recounted by src/writer/w11.ts from the slim copies in evals/runs/w11/slim.json)',
     countedOn: 'six tuning questions (Q1, Q2, Q4, Q5, Q7, Q9) one run per arm, and four replays per arm of the published dexamethasone task\'s saved evidence (writer only, no searches)',
     countedBy: 'code',
     limit: 'Blind readers were not run: the clauses fixed before the runs had already decided that the rule does not ship, so no reader result could change it. Single runs per question; the length, re-ask and flag margins are within what one run can vary by. The four replays are of the task the rule was written from, so they are in-sample; the published report came from one earlier run, and why it differed is not measured.' },

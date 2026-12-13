@@ -1,7 +1,6 @@
-import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { countW11, rowOf, W11_CODE, W11_DIR, type Slim } from './w11.ts';
+import { countW11, rowOf, W11_CODE, W11_SLIM, type Slim } from './w11.ts';
 
 const passage = (id: string, p: Partial<Slim['sources'][0]['passages'][0]> = {}) => ({ id, obs: null, randomised: false, meta: false, ...p });
 
@@ -11,10 +10,11 @@ describe('the randomised-evidence rule test, recounted from its slim copies', ()
   });
 
   it('holds 20 reports and no passage or sentence text', () => {
-    const folders = readdirSync(W11_DIR);
+    const all = JSON.parse(readFileSync(W11_SLIM, 'utf8')) as Record<string, Slim>;
+    const folders = Object.keys(all);
     expect(folders).toHaveLength(20);
     for (const d of folders) {
-      const s = JSON.parse(readFileSync(join(W11_DIR, d, 'slim.json'), 'utf8')) as Slim;
+      const s = all[d]!;
       expect(Object.keys(s).sort()).toEqual(['calls', 'flags', 'sentences', 'sources']);
       for (const src of s.sources) for (const p of src.passages) expect(Object.keys(p).sort()).toEqual(['id', 'meta', 'obs', 'randomised']);
       for (const x of s.sentences) expect(Object.keys(x).sort()).toEqual(['chars', 'passageIds', 'section']);

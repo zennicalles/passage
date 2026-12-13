@@ -7,8 +7,8 @@
 //   sentences   section, cited passage ids, and length in characters
 //   calls       per model call, its output tokens and output limit
 //   flags       per number flag, whether it carries a name and whether it carries foundIn
-//   node --conditions=source src/writer/w11.ts slim --from <runs/w11 dir> --to runs/w11/slim
-//   node --conditions=source src/writer/w11.ts count [--dir runs/w11/slim]   writes runs/w11/code.json
+//   node --conditions=source src/writer/w11.ts slim --from <runs/w11 dir> --to runs/w11/slim.json
+//   node --conditions=source src/writer/w11.ts count [--file runs/w11/slim.json]   writes runs/w11/code.json
 import { mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,7 +16,8 @@ import type { Source, WrittenSentence } from '@research-service/shared';
 import { designCount, OBSERVATIONAL } from '../../../packages/research/experiments/writer/design-check.ts';
 import { tierOf } from '../../../packages/research/src/write.ts';
 
-export const W11_DIR = fileURLToPath(new URL('../../runs/w11/slim', import.meta.url));
+/** The 20 slim copies in one file: { "<report folder>": <slim copy> }. */
+export const W11_SLIM = fileURLToPath(new URL('../../runs/w11/slim.json', import.meta.url));
 export const W11_CODE = fileURLToPath(new URL('../../runs/w11/code.json', import.meta.url));
 export const TUNING = ['Q1', 'Q2', 'Q4', 'Q5', 'Q7', 'Q9'] as const;
 export const ARMS = ['A', 'B'] as const;
@@ -75,8 +76,9 @@ export function rowOf(s: Slim) {
 const folderOf = (arm: string, q: string) => `${q}-A-r1-w11-${arm}`;
 const replayOf = (arm: string, r: number) => `dexa-w11-dexa-${arm}-r${r}`;
 
-export function countW11(dir = W11_DIR) {
-  const load = (d: string) => JSON.parse(readFileSync(join(dir, d, 'slim.json'), 'utf8')) as Slim;
+export function countW11(file = W11_SLIM) {
+  const all = JSON.parse(readFileSync(file, 'utf8')) as Record<string, Slim>;
+  const load = (d: string) => { if (!all[d]) throw new Error(`no slim copy for ${d}`); return all[d]; };
   return Object.fromEntries(ARMS.map((arm) => {
     const tuning = TUNING.map((q) => ({ q, ...rowOf(load(folderOf(arm, q))) }));
     const replays = [1, 2, 3, 4].map((r) => rowOf(load(replayOf(arm, r))));
@@ -98,16 +100,17 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const flag = (n: string) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : undefined; };
   if (process.argv[2] === 'slim') {
     const from = flag('--from')!, to = flag('--to')!;
-    const folders = readdirSync(from).filter((d) => existsSync(join(from, d, 'result.json')));
+    const folders = readdirSync(from).filter((d) => existsSync(join(from, d, 'result.json'))).sort();
+    const out: Record<string, Slim> = {};
     for (const d of folders) {
       const r = JSON.parse(readFileSync(join(from, d, 'result.json'), 'utf8')) as Full;
       const calls = JSON.parse(readFileSync(join(from, d, 'model-calls.json'), 'utf8')) as Call[];
-      mkdirSync(join(to, d), { recursive: true });
-      writeFileSync(join(to, d, 'slim.json'), JSON.stringify(slimW11(r, calls)) + '\n');
+      out[d] = slimW11(r, calls);
     }
-    console.log(`${folders.length} slim copies written`);
+    writeFileSync(to, JSON.stringify(out) + '\n');
+    console.log(`${folders.length} slim copies written to ${to}`);
   } else {
-    const code = countW11(flag('--dir') ?? W11_DIR);
+    const code = countW11(flag('--file') ?? W11_SLIM);
     mkdirSync(join(W11_CODE, '..'), { recursive: true });
     writeFileSync(W11_CODE, JSON.stringify(code, null, 1) + '\n');
     for (const [arm, c] of Object.entries(code)) console.log(arm, JSON.stringify(c));
