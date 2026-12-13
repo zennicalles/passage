@@ -19,7 +19,7 @@ export type TaskOptions = z.infer<typeof TaskOptions>;
 
 /**
  * POST /tasks body.
- * Headers: Authorization: Bearer <key>; Idempotency-Key (optional, a UUID: the same key returns the same task);
+ * Headers: Authorization: Bearer <key>; Idempotency-Key (required, a UUID works: the same key returns the same task);
  * X-Client-Id (optional: the browser's id, which only scopes the paged task list).
  */
 export const CreateTaskRequest = z.object({
