@@ -1,5 +1,5 @@
 // Starts the Firestore emulator on a free port, for pnpm test:store and pnpm dev:backend. Needs the Google Cloud CLI
-// with the emulator component and Java 21+; says so in plain words when either is missing.
+// with the emulator component and Java 25+ (older gcloud releases accept 21); says so in plain words when either is missing.
 import { spawn, spawnSync } from 'node:child_process';
 import { closeSync, existsSync, mkdtempSync, openSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -63,7 +63,7 @@ if (!hasGcloud) {
     `${purpose} need${purpose.endsWith('s') ? '' : 's'} the Firestore emulator, which comes with the Google Cloud CLI, and \`gcloud\` is not on the PATH.\n` +
       'Install the CLI (https://cloud.google.com/sdk/docs/install), then run:\n' +
       '  gcloud components install cloud-firestore-emulator\n' +
-      'Java 21 or later is also needed (on the PATH, or set JAVA_HOME).\n' +
+      'Java 25 or later is also needed (older gcloud releases accept 21), on the PATH or in JAVA_HOME.\n' +
       'Or start an emulator yourself and set FIRESTORE_EMULATOR_HOST=127.0.0.1:<port> before running this.\n',
   );
   process.exit(1);
