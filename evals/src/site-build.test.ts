@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
+import { EXCLUDED, MAP_FILE, tagFor } from './history/commit-map.ts';
 import { buildSite, SITE_FILE } from './site-build.ts';
 import { EvalsSite } from './site.ts';
 
@@ -25,6 +26,15 @@ describe('site/evals.json, the evals page\'s data', () => {
     expect(raw.judge && 'handCheck' in (raw.judge as object)).toBe(false);
     const text = readFileSync(root(SITE_FILE), 'utf8');
     expect(text.match(/not measured|not done yet|provisional|after the report shape|more batches follow/gi) ?? []).toEqual([]);
+  });
+
+  it('names a commit a reader can follow: the page links its record/ tag', () => {
+    // The page shows the run's commit as the tag record/<first 7 characters> (docs/evaluation.md explains the tags).
+    const map = JSON.parse(readFileSync(fileURLToPath(new URL('../../' + MAP_FILE, import.meta.url)), 'utf8')) as { entries: { commit: string; tag: string | null }[] };
+    const entry = map.entries.find((e) => e.commit.startsWith(committed.commit));
+    expect(entry, `site.commit ${committed.commit} is not in the commit map`).toBeDefined();
+    expect(EXCLUDED[committed.commit.slice(0, 7)]).toBeUndefined();
+    expect(entry!.tag).toBe(tagFor(committed.commit));
   });
 
   it('is exactly what the build makes from the committed runs (rebuild: node --conditions=source src/site-build.ts)', () => {
