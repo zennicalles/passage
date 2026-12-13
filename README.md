@@ -625,8 +625,9 @@ Also: `apps/web/lib/backend.ts` (the only file with the backend key), `apps/web/
   whose lead sponsor is the paper's first author, with the same doses and the same day for its primary outcome) is listed under completed
   trials with no results posted, because the paper does not print the registry number (see Finding the evidence).
 - A summary claim can rest on news coverage of a report the search did not return; the source list shows it.
-- Titles are shown as the provider gives them, so a title cut short stays cut; a named study's name is clipped at
-  80 characters.
+- A title cut short by the provider stays cut. The report as the API returns it keeps the provider's title as given;
+  the site shows arXiv TeX as sub- and superscripts but cannot restore the missing end. A named study's name is
+  clipped at 80 characters.
 
 **How it was evaluated**
 - 41 questions I wrote, mostly biomedical; the blind readers are a model, not people.
