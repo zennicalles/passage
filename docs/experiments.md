@@ -6,6 +6,10 @@ Each technique was measured under a rule written before its run. The full record
 to the entry. Figures on tuning questions are from the questions the pipeline was tuned on; held-out figures are in
 [evaluation.md](evaluation.md). The summary is in the [README](../README.md#task-3-research-orchestration).
 
+Three of the earliest figures (source families fixed in code, the agent loop, and the run-to-run variance count)
+were measured on early states of the code that are not in the submitted history. Their counts are committed
+(`evals/runs/tuning-recount`), not the raw run folders, and each claim's limit says so.
+
 ## How named-study search was built up
 
 On the tuning questions, key studies kept of 50 over two repeats: 16 without it, 32 with the name search

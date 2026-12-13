@@ -18,6 +18,10 @@ curl -sS -X POST "$API/tasks" -H "Authorization: Bearer $KEY" -H 'Content-Type: 
 curl -sS "$API/tasks/<task id from the first reply>" -H "Authorization: Bearer $KEY"
 ```
 
+**How it was made.** I built this with Claude Code, which wrote and tested the code under my direction. I set the
+goals, the constraints and the standard of evidence, made the main scope and product decisions, and I answer for all
+of it.
+
 ## Architecture
 
 ```
