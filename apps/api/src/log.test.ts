@@ -2,16 +2,17 @@
 import { describe, expect, it } from 'vitest';
 import { describeBug, redact } from './log.ts';
 
+// Every key below is made up for this test.
 const env = {
-  VALYU_API_KEY: 'vy_live_3fA9cQ2mZ7pL8wR4tK1nB6',
-  ANTHROPIC_API_KEY: 'sk-ant-api03-Zq8sVb2LkW9xNc4TgH7yR1uM',
-  API_KEYS: JSON.stringify({ reviewer: 'rv-7Hk2Qw9Ld4Mz8Px1', web: 'wb-5Tn3Gs8Kc1Vb6Yr2' }),
+  VALYU_API_KEY: 'vy_FAKE_not_a_real_key_0001',
+  ANTHROPIC_API_KEY: 'sk-ant-FAKE-not-a-real-key-0002',
+  API_KEYS: JSON.stringify({ reviewer: 'rv-FAKE-client-key-01', web: 'wb-FAKE-client-key-02' }),
 };
-const secrets = [env.VALYU_API_KEY, env.ANTHROPIC_API_KEY, 'rv-7Hk2Qw9Ld4Mz8Px1', 'wb-5Tn3Gs8Kc1Vb6Yr2'];
+const secrets = [env.VALYU_API_KEY, env.ANTHROPIC_API_KEY, 'rv-FAKE-client-key-01', 'wb-FAKE-client-key-02'];
 
 describe('redact', () => {
   it('cuts every secret in the environment, including each key inside API_KEYS', () => {
-    const text = `failed with ${env.VALYU_API_KEY} and ${env.ANTHROPIC_API_KEY}; client keys rv-7Hk2Qw9Ld4Mz8Px1, wb-5Tn3Gs8Kc1Vb6Yr2`;
+    const text = `failed with ${env.VALYU_API_KEY} and ${env.ANTHROPIC_API_KEY}; client keys rv-FAKE-client-key-01, wb-FAKE-client-key-02`;
     const out = redact(text, env);
     for (const s of secrets) expect(out).not.toContain(s);
     expect(out).toContain('failed with');
