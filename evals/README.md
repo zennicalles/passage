@@ -1,6 +1,6 @@
 # evals
 
-Everything behind the main README's "How we know it works": the questions, the scoring code, the runs, and the
+Everything behind the main README's "What I measured": the questions, the scoring code, the runs, and the
 numbers built from them. No figure in the README or on the `/evals` page is typed by hand: `claims/numbers.json` and
 `site/evals.json` are built by code from the committed run files, and tests fail if either drifts from its build.
 
@@ -22,7 +22,7 @@ Rebuild the numbers and the page data (no paid call):
 ```
 node --conditions=source src/claims.ts
 node --conditions=source src/site-build.ts
-node --conditions=source src/claims.ts check ../README.md --section "How we know it works"
+node --conditions=source src/claims.ts check ../README.md --section "What I measured"
 ```
 
 Paid runs read `VALYU_API_KEY` and `ANTHROPIC_API_KEY` from the environment, log every call's cost to
