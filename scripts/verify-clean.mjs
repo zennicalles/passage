@@ -18,7 +18,7 @@
 // copy and writes <copy>/.verify-result.json: { passed, totals }.
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statfsSync, writeFileSync } from 'node:fs';
-import { constants, setPriority, tmpdir } from 'node:os';
+import { constants, freemem, setPriority, tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -27,6 +27,11 @@ const started = Date.now();
 const innerDir = process.env.VERIFY_INNER_DIR;
 const RESULT_FILE = '.verify-result.json';
 const MIN_FREE_MB = 700;
+// Free memory needed to start: at least 3 GB stays free for everything else on the machine. VERIFY_MIN_FREE_RAM_MB
+// raises it. On a busy machine, VERIFY_MAX_WORKERS (default 4) and VERIFY_SERIAL=1 (one step at a time) lower the peak.
+const MIN_FREE_RAM_MB = Number(process.env.VERIFY_MIN_FREE_RAM_MB) || 3000;
+const MAX_WORKERS = String(Number(process.env.VERIFY_MAX_WORKERS) || 4);
+const SERIAL = process.env.VERIFY_SERIAL === '1';
 const elapsed = () => {
   const seconds = Math.round((Date.now() - started) / 1000);
   return `${Math.floor(seconds / 60)}m${String(seconds % 60).padStart(2, '0')}s`;
@@ -56,6 +61,11 @@ async function outer() {
   const freeMb = Math.floor((bavail * bsize) / 1e6);
   if (freeMb < MIN_FREE_MB) {
     process.stderr.write(`verify:clean: only ${freeMb} MB free in ${tmpdir()} (at least ${MIN_FREE_MB} MB needed). Free some space and run it again.\n`);
+    process.exit(2);
+  }
+  const freeRamMb = Math.floor(freemem() / 1e6);
+  if (freeRamMb < MIN_FREE_RAM_MB) {
+    process.stderr.write(`verify:clean: only ${freeRamMb} MB of memory free (at least ${MIN_FREE_RAM_MB} MB needed). Close something and run it again.\n`);
     process.exit(2);
   }
   const dir = mkdtempSync(join(tmpdir(), `verify-${short}-`));
@@ -194,8 +204,9 @@ async function inner(dir) {
       .concat(['evals'])
       .filter((p) => existsSync(join(dir, p, 'tsconfig.json')));
     let typeOk = 0;
-    for (let i = 0; i < packages.length; i += 2) {
-      const batch = await Promise.all(packages.slice(i, i + 2).map(async (p) => ({ p, r: await run('pnpm', ['exec', 'tsc', '-p', `${p}/tsconfig.json`, '--noEmit']) })));
+    const step = SERIAL ? 1 : 2;
+    for (let i = 0; i < packages.length; i += step) {
+      const batch = await Promise.all(packages.slice(i, i + step).map(async (p) => ({ p, r: await run('pnpm', ['exec', 'tsc', '-p', `${p}/tsconfig.json`, '--noEmit']) })));
       for (const { p, r } of batch) {
         if (r.ok) typeOk++;
         else fail(`typecheck ${p}`, r.out);
@@ -209,17 +220,26 @@ async function inner(dir) {
 
     const { startEmulator } = await import(`file://${join(dir, 'apps/api/scripts/emulator.mjs').replaceAll('\\', '/')}`);
     emulator = await startEmulator('verify:clean');
-    // Two test runs side by side: the workspace's tests (root vitest config, with the Firestore emulator) and the
+    // Two test runs, side by side unless VERIFY_SERIAL=1: the workspace's tests (root vitest config, with the Firestore emulator) and the
     // website's (apps/web has its own vitest config: its tests sit next to the code, not under src/).
     const report = join(dir, 'vitest-report.json');
     const webReport = join(dir, 'vitest-web-report.json');
-    const vitest = (out) => ['exec', 'vitest', 'run', '--maxWorkers', '4', '--reporter=dot', '--reporter=json', `--outputFile.json=${out}`];
-    const [tests, webTests] = await Promise.all([
-      run('pnpm', [...vitest(report), '--project', 'workspace'], { ...emulator.env, FIRESTORE_EMULATOR_HOST: emulator.host }),
-      run('pnpm', ['--filter', 'web', ...vitest(webReport)]),
-    ]);
-    emulator.stop();
-    emulator = undefined;
+    const vitest = (out) => ['exec', 'vitest', 'run', '--maxWorkers', MAX_WORKERS, '--reporter=dot', '--reporter=json', `--outputFile.json=${out}`];
+    const workspaceTests = () =>
+      run('pnpm', [...vitest(report), '--project', 'workspace'], { ...emulator.env, FIRESTORE_EMULATOR_HOST: emulator.host });
+    const websiteTests = () => run('pnpm', ['--filter', 'web', ...vitest(webReport)]);
+    let tests;
+    let webTests;
+    if (SERIAL) {
+      tests = await workspaceTests();
+      emulator.stop();
+      emulator = undefined;
+      webTests = await websiteTests();
+    } else {
+      [tests, webTests] = await Promise.all([workspaceTests(), websiteTests()]);
+      emulator.stop();
+      emulator = undefined;
+    }
     readTests('tests', tests, report);
     readTests('web tests', webTests, webReport);
 
