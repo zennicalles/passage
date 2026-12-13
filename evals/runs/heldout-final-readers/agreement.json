@@ -1,0 +1,41 @@
+{
+ "about": "The held-out reports' blind readers: reader a on every cited sentence, reader b on a seeded 30% (plan.json, second), reader c on the sentences a and b split on or b left unanswered. The settled label is the shared one, else reader c's; off the sample it is reader a's. Counts only: the verdicts quote sources' passages and stay out of the repository.",
+ "readers": {
+  "a": {
+   "model": "claude-fable-5-2",
+   "asked": 630,
+   "answered": 615
+  },
+  "b": {
+   "model": "claude-fable-5-2",
+   "asked": 189,
+   "answered": 184
+  },
+  "c": {
+   "model": "claude-fable-5-2",
+   "asked": 11,
+   "answered": 6
+  }
+ },
+ "n": 184,
+ "agree": 178,
+ "agreement": {
+  "k": 178,
+  "n": 184,
+  "rate": 0.967391304347826,
+  "range": [
+   0.9306937906666767,
+   0.9849713229183864
+  ]
+ },
+ "kappa": {
+  "value": 0.8509316770186334,
+  "range": [
+   0.7204861111111117,
+   0.9520833333333331
+  ]
+ },
+ "splits": 6,
+ "unanswered": 5,
+ "settled": 184
+}

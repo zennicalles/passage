@@ -578,6 +578,29 @@
    ]
   },
   {
+   "id": "heldout-readers",
+   "statement": "On the held-out reports a second blind reader read a seeded 30% of the cited sentences (189); where both answered, the two agreed on 178 of 184 (97%, 93 to 98; kappa 0.85), and a third reader settled the 6 splits. Every other sentence keeps the first reader's label",
+   "value": "178/184 agreed; 6 settled by a third",
+   "run": "evals/runs/heldout-final-readers (agreement.json, labels.jsonl) and evals/runs/heldout-final (plan.json)",
+   "countedOn": "the 630 cited sentences of the 13 held-out reports; the second reader on 189 of them",
+   "countedBy": "blind readers",
+   "limit": "All three readers are the same model (claude-fable-5-2), so agreement between them shows consistency, not independent judgement. 441 sentences had one reader only. The third reader was also asked the 5 the second left unanswered. Raw verdicts not in the repository: the three readers' verdicts quote sources' passages. The figures are read from the committed agreement.json, counted from them; the committed labels.jsonl rebuilds from them exactly.",
+   "figures": [
+    "30%",
+    "189",
+    "178",
+    "184",
+    "97%",
+    "93",
+    "98",
+    "0.85",
+    "6",
+    "630",
+    "441",
+    "5"
+   ]
+  },
+  {
    "id": "heldout-studies-cited",
    "statement": "Of the 18 expected studies among the held-out reports' sources, the reports cite 17; not cited: ARRIVE (q30)",
    "value": "17/18",
