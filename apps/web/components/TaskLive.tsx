@@ -301,7 +301,8 @@ export function TaskLive({ initial }: { initial: TaskView }) {
       <Dialog.Root open={!wide && !!open?.byReader} onOpenChange={(isOpen) => { if (!isOpen) close(); }}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-40 bg-ink/20" />
-          <Dialog.Content aria-describedby={undefined} className="fixed inset-x-0 bottom-0 z-50 max-h-[80vh] overflow-y-auto rounded-t-2xl bg-panel p-1 shadow-[var(--shadow-lift)]">
+          {/* No trigger opens this sheet, so on close focus goes back to the citation that opened it, not to the page top. */}
+          <Dialog.Content aria-describedby={undefined} onCloseAutoFocus={(event) => { event.preventDefault(); openedFrom.current?.focus(); }} className="fixed inset-x-0 bottom-0 z-50 max-h-[80vh] overflow-y-auto rounded-t-2xl bg-panel p-1 shadow-[var(--shadow-lift)]">
             <Dialog.Title className="sr-only">Evidence {open?.id}</Dialog.Title>
             {panel}
           </Dialog.Content>
