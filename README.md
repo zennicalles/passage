@@ -521,9 +521,11 @@ variation in the plan: the earlier dexamethasone run's plan named CAPE COD (a pn
 2022 meta-analysis that pools cohort studies beside RECOVERY ([Known limitations](#known-limitations)); the final
 run's plan named RECOVERY, CoDEX and the prospective meta-analysis of randomised trials, all found and cited, and it
 puts its one cohort study under its own "Observational data" heading. The earlier LK-99 report had the original
-claim as its only key study; the final one adds five later studies to its table. Each final report has a fault of
-its own, also under Known limitations: a study label the model got wrong, and a gaps entry for a paper the report
-cites through other copies. An older set (`iyaqettk6kvvayqptolu`, `kailtu6loeaqlckvsxtm`) shows the LK-99 title
+claim as its only key study; the final one adds five later studies to its table. The final reports have faults of their
+own, published as they came: the dexamethasone headline attaches RECOVERY's rate ratio for all patients to the
+ventilated and oxygen groups, whose own ratios are in the same cited passage (the answer below it states the overall
+figure correctly); its table gives a study a label the model got wrong; and the LK-99 gaps list names a paper the
+report cites through other copies. All three are under Known limitations. An older set (`iyaqettk6kvvayqptolu`, `kailtu6loeaqlckvsxtm`) shows the LK-99 title
 recall failing. Neither set is typical.
 
 ## Local setup, environment variables, tests and deploy
@@ -609,6 +611,10 @@ Also: `apps/web/lib/backend.ts` (the only file with the backend key), `apps/web/
   before (`fprjqda6xiuwwwhcocob`, still openable), the answer set a 2022 meta-analysis that pools cohort studies beside RECOVERY without weighing them. Four replays of
   that task's evidence at the shipped prompt did not repeat it <!-- claim: writer-evidence-rule -->, but nothing in the prompt or code prevents it. A rule to
   prevent it was tested and failed its pre-set clauses, so it is not shipped.
+- A right number can be attached to the wrong group. The number check passes when the figure is in the cited
+  passage, and no code check reads which patients it is said of: the final dexamethasone headline gives RECOVERY's
+  rate ratio for all patients as the figure for those on ventilation or oxygen. It is the kind of sentence the blind
+  readers mark "partly supported".
 - A study's label in the key-studies table is written by the model, and no code check reads its words. The final
   dexamethasone example labels the high-against-low-dose trial whose paper it cites "(Oklahoma)", the site of a
   different trial among the sources that the report does not cite. The same trial's registry record (HIGHLOWDEXA,
