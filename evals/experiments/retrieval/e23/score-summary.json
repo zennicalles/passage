@@ -1,0 +1,358 @@
+{
+ "about": "E23 clauses 2 and 3 (docs/experiments/retrieval.md): key records held per run, by ID; searches; Valyu cost. Before: the saved runs the rule names; after: run.ts at the commit in each run.json.",
+ "before": {
+  "heldPerRepeat": [
+   8,
+   7
+  ],
+  "held": 15,
+  "runs": 12,
+  "meanValyuUsd": 0.029359
+ },
+ "after": {
+  "heldPerRepeat": [
+   7,
+   5
+  ],
+  "held": 12,
+  "runs": 12,
+  "meanValyuUsd": 0.032302
+ },
+ "clause2": "fail",
+ "clause3Cost": "fail",
+ "rows": [
+  {
+   "arm": "before",
+   "question": "Q3",
+   "run": "evals/experiments/retrieval/e20/Q3-before.json",
+   "kind": null,
+   "keyRecords": 3,
+   "held": [
+    "10.1038/s41560-019-0529-5"
+   ],
+   "searches": 9,
+   "trialsSearches": 2,
+   "trialQueries": 2,
+   "valyuUsd": 0.01375
+  },
+  {
+   "arm": "before",
+   "question": "Q3",
+   "run": "evals/runs/tuning-on-1/.private/evidence/tuning-on-1-Q3-A-r1/ledger.json",
+   "kind": null,
+   "keyRecords": 3,
+   "held": [
+    "10.1038/s41560-019-0529-5"
+   ],
+   "searches": 5,
+   "trialsSearches": 1,
+   "trialQueries": 0,
+   "valyuUsd": 0.008125
+  },
+  {
+   "arm": "after",
+   "question": "Q3",
+   "run": "after-Q3-r1",
+   "kind": "non_clinical",
+   "keyRecords": 3,
+   "held": [
+    "10.1038/s41560-019-0529-5"
+   ],
+   "searches": 6,
+   "trialsSearches": 0,
+   "trialQueries": 0,
+   "valyuUsd": 0.015938
+  },
+  {
+   "arm": "after",
+   "question": "Q3",
+   "run": "after-Q3-r2",
+   "kind": "non_clinical",
+   "keyRecords": 3,
+   "held": [],
+   "searches": 6,
+   "trialsSearches": 0,
+   "trialQueries": 0,
+   "valyuUsd": 0.014688
+  },
+  {
+   "arm": "before",
+   "question": "Q4",
+   "run": "evals/experiments/retrieval/e20/Q4-before.json",
+   "kind": null,
+   "keyRecords": 3,
+   "held": [
+    "10.1038/nmat3066"
+   ],
+   "searches": 9,
+   "trialsSearches": 2,
+   "trialQueries": 2,
+   "valyuUsd": 0.034
+  },
+  {
+   "arm": "before",
+   "question": "Q4",
+   "run": "evals/runs/tuning-on-1/.private/evidence/tuning-on-1-Q4-A-r1/ledger.json",
+   "kind": null,
+   "keyRecords": 3,
+   "held": [
+    "10.1038/nmat3066"
+   ],
+   "searches": 9,
+   "trialsSearches": 2,
+   "trialQueries": 2,
+   "valyuUsd": 0.034
+  },
+  {
+   "arm": "after",
+   "question": "Q4",
+   "run": "after-Q4-r1",
+   "kind": "non_clinical",
+   "keyRecords": 3,
+   "held": [
+    "10.1038/nmat3066"
+   ],
+   "searches": 9,
+   "trialsSearches": 0,
+   "trialQueries": 0,
+   "valyuUsd": 0.037125
+  },
+  {
+   "arm": "after",
+   "question": "Q4",
+   "run": "after-Q4-r2",
+   "kind": "non_clinical",
+   "keyRecords": 3,
+   "held": [
+    "10.1038/nmat3066"
+   ],
+   "searches": 9,
+   "trialsSearches": 0,
+   "trialQueries": 0,
+   "valyuUsd": 0.037438
+  },
+  {
+   "arm": "before",
+   "question": "Q9",
+   "run": "evals/experiments/retrieval/e20/Q9-before.json",
+   "kind": null,
+   "keyRecords": 2,
+   "held": [
+    "10.1038/s41586-024-07487-w",
+    "10.1039/D3SC04185A"
+   ],
+   "searches": 14,
+   "trialsSearches": 3,
+   "trialQueries": 2,
+   "valyuUsd": 0.019688
+  },
+  {
+   "arm": "before",
+   "question": "Q9",
+   "run": "evals/runs/tuning-on-1/.private/evidence/tuning-on-1-Q9-A-r1/ledger.json",
+   "kind": null,
+   "keyRecords": 2,
+   "held": [
+    "10.1038/s41586-024-07487-w",
+    "10.1039/D3SC04185A"
+   ],
+   "searches": 14,
+   "trialsSearches": 3,
+   "trialQueries": 0,
+   "valyuUsd": 0.019688
+  },
+  {
+   "arm": "after",
+   "question": "Q9",
+   "run": "after-Q9-r1",
+   "kind": "clinical",
+   "keyRecords": 2,
+   "held": [
+    "10.1038/s41586-024-07487-w",
+    "10.1039/D3SC04185A"
+   ],
+   "searches": 17,
+   "trialsSearches": 3,
+   "trialQueries": 4,
+   "valyuUsd": 0.024063
+  },
+  {
+   "arm": "after",
+   "question": "Q9",
+   "run": "after-Q9-r2",
+   "kind": "clinical",
+   "keyRecords": 2,
+   "held": [
+    "10.1038/s41586-024-07487-w",
+    "10.1039/D3SC04185A"
+   ],
+   "searches": 18,
+   "trialsSearches": 4,
+   "trialQueries": 2,
+   "valyuUsd": 0.024375
+  },
+  {
+   "arm": "before",
+   "question": "Q12",
+   "run": "evals/experiments/retrieval/w7/w7-Q12-A-r1/ledger.json",
+   "kind": null,
+   "keyRecords": 0,
+   "held": [],
+   "searches": 6,
+   "trialsSearches": 1,
+   "trialQueries": 0,
+   "valyuUsd": 0.076688
+  },
+  {
+   "arm": "before",
+   "question": "Q12",
+   "run": "before-Q12-r1",
+   "kind": null,
+   "keyRecords": 0,
+   "held": [],
+   "searches": 6,
+   "trialsSearches": 1,
+   "trialQueries": 0,
+   "valyuUsd": 0.076688
+  },
+  {
+   "arm": "after",
+   "question": "Q12",
+   "run": "after-Q12-r1",
+   "kind": "non_clinical",
+   "keyRecords": 0,
+   "held": [],
+   "searches": 6,
+   "trialsSearches": 0,
+   "trialQueries": 0,
+   "valyuUsd": 0.078563
+  },
+  {
+   "arm": "after",
+   "question": "Q12",
+   "run": "after-Q12-r2",
+   "kind": "non_clinical",
+   "keyRecords": 0,
+   "held": [],
+   "searches": 6,
+   "trialsSearches": 0,
+   "trialQueries": 0,
+   "valyuUsd": 0.078563
+  },
+  {
+   "arm": "before",
+   "question": "Q13",
+   "run": "evals/experiments/retrieval/e20/Q13-before.json",
+   "kind": null,
+   "keyRecords": 2,
+   "held": [
+    "2211.17192",
+    "2302.01318"
+   ],
+   "searches": 14,
+   "trialsSearches": 3,
+   "trialQueries": 4,
+   "valyuUsd": 0.020312
+  },
+  {
+   "arm": "before",
+   "question": "Q13",
+   "run": "evals/experiments/retrieval/w7/w7-Q13-A-r1/ledger.json",
+   "kind": null,
+   "keyRecords": 2,
+   "held": [
+    "2211.17192",
+    "2302.01318"
+   ],
+   "searches": 15,
+   "trialsSearches": 3,
+   "trialQueries": 4,
+   "valyuUsd": 0.022187
+  },
+  {
+   "arm": "after",
+   "question": "Q13",
+   "run": "after-Q13-r1",
+   "kind": "non_clinical",
+   "keyRecords": 2,
+   "held": [
+    "2302.01318"
+   ],
+   "searches": 10,
+   "trialsSearches": 0,
+   "trialQueries": 0,
+   "valyuUsd": 0.0175
+  },
+  {
+   "arm": "after",
+   "question": "Q13",
+   "run": "after-Q13-r2",
+   "kind": "non_clinical",
+   "keyRecords": 2,
+   "held": [],
+   "searches": 14,
+   "trialsSearches": 0,
+   "trialQueries": 0,
+   "valyuUsd": 0.025938
+  },
+  {
+   "arm": "before",
+   "question": "LK99",
+   "run": "apps/web/fake-backend/examples/live/llpmcphnuchuenxo6kec.json",
+   "kind": null,
+   "keyRecords": 3,
+   "held": [
+    "2307.12008",
+    "2308.04353"
+   ],
+   "searches": 10,
+   "trialsSearches": 2,
+   "trialQueries": 3,
+   "valyuUsd": 0.015
+  },
+  {
+   "arm": "before",
+   "question": "LK99",
+   "run": "azdkv4ihkuqelwzmi6n6",
+   "kind": null,
+   "keyRecords": 3,
+   "held": [
+    "2307.12008"
+   ],
+   "searches": 12,
+   "trialsSearches": 3,
+   "trialQueries": 4,
+   "valyuUsd": 0.012188
+  },
+  {
+   "arm": "after",
+   "question": "LK99",
+   "run": "after-LK99-r1",
+   "kind": "non_clinical",
+   "keyRecords": 3,
+   "held": [
+    "2307.12008",
+    "2308.04353"
+   ],
+   "searches": 11,
+   "trialsSearches": 0,
+   "trialQueries": 0,
+   "valyuUsd": 0.017813
+  },
+  {
+   "arm": "after",
+   "question": "LK99",
+   "run": "after-LK99-r2",
+   "kind": "non_clinical",
+   "keyRecords": 3,
+   "held": [
+    "2307.12008",
+    "2308.04353"
+   ],
+   "searches": 9,
+   "trialsSearches": 0,
+   "trialQueries": 0,
+   "valyuUsd": 0.015625
+  }
+ ]
+}

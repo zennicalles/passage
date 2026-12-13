@@ -770,7 +770,7 @@ export async function research(ctx: PipelineContext, opts: ResearchOptions = {})
   return out;
 }
 
-/** Experiment arms (`experiments/INDEX.md`, "which harness gathers the evidence best"; and a different writing model). Unset, the task runs as the product does: the fixed pipeline and ctx.model writing. */
+/** Experiment arms (`docs/experiments/retrieval.md`, "which harness gathers the evidence best"; and a different writing model). Unset, the task runs as the product does: the fixed pipeline and ctx.model writing. */
 export interface PipelineArms {
   /** Gathers the evidence in place of research() (the agent-loop arms). */
   retrieve?: (ctx: PipelineContext) => Promise<RetrievalOutput>;

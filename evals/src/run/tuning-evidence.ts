@@ -1,6 +1,6 @@
 /* eslint-disable no-console -- a command-line script: its printed lines are question ids, counts and costs */
 // Runs the shipped retrieval, named-study search on ("on"), once on the writer's tuning questions, and saves each
-// question's evidence in the layout the writer's replay reads (packages/research/experiments/writer/replay-writer.ts):
+// question's evidence in the layout the writer's replay reads (evals/experiments/writer/replay-writer.ts):
 //   <out>/<label>-<Qid>-A-r1/run.json          { question }
 //   <out>/<label>-<Qid>-A-r1/result.json       { sources, namedStudies }  (the sources the pipeline kept)
 //   <out>/<label>-<Qid>-A-r1/valyu-calls.json  one entry per search: options and result count

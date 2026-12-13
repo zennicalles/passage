@@ -1,5 +1,8 @@
 {
   "extends": "../tsconfig.base.json",
   "compilerOptions": { "noEmit": true, "declaration": false, "sourceMap": false, "resolveJsonModule": true },
-  "include": ["src"]
+  "include": ["src", "experiments/retrieval"],
+  // These three set research options their experiments tried and the product did not keep (patentTitles, depth,
+  // queryVariants): they run only at the commits named in docs/experiments/retrieval.md.
+  "exclude": ["experiments/retrieval/e16/run.ts", "experiments/retrieval/e18/run.ts", "experiments/retrieval/e19/run.ts"]
 }

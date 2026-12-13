@@ -111,7 +111,7 @@ const SPACED_THOUSANDS = /(?<![\p{L}\p{N}.,])\d{1,3}(?:[ \u00a0\u2009\u202f]\d{3
 const LABEL_NUMBER = /\b(?:type|phase|stage|grade|class)\s+(\d+)\b|\b95(?=\s?%\s?(?:CI\b|confidence\s+intervals?\b|credible\s+intervals?\b))/giu;
 
 /**
- * Digits that are not figures (false alarms on the full tuning set, experiments/writer/INDEX.md, "The new shape, reporting only"): a unit's exponent ('S cm-1', 'mAh g-1') and a chemical
+ * Digits that are not figures (false alarms on the full tuning set, docs/experiments/writer.md, "The new shape, reporting only"): a unit's exponent ('S cm-1', 'mAh g-1') and a chemical
  * formula's count after a bracket ('Pb(I0.8Br0.2)3'). A name's number ('TRIUMPH-1') stays checked: it must be vouched
  * for by a cited passage, a cited title or the question (nameNumbers), so an unsourced trial name is caught.
  */
@@ -252,7 +252,7 @@ function nameNumbers(text: string, vouchers: string[]): Set<string> {
 }
 
 /** Web pages on PubMed carry the record's own date (81 of 81 matched the years of neighbouring PubMed ids:
- * experiments/INDEX.md, "which harness gathers the evidence best"). */
+ * docs/experiments/retrieval.md, "which harness gathers the evidence best"). */
 const DATED_WEB = /(^|\.)pubmed\.ncbi\.nlm\.nih\.gov$/i;
 
 /** A source's date where it can be trusted: not a web page's (often the crawl date), except on PubMed. */
