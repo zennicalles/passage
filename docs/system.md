@@ -152,7 +152,8 @@ run each, my scorer ([per measure](evaluation.md#a-reference-point-valyu-deepres
 
 ## Example output
 
-From the dexamethasone task `76krjh3eujdwznyoc63d` (the set before), in `evals/examples/76krjh3eujdwznyoc63d/`:
+From the final dexamethasone task, `fdcm4vefexalgpchfaxv`, in `evals/examples/fdcm4vefexalgpchfaxv/` (the set before's is
+kept beside it, in `evals/examples/76krjh3eujdwznyoc63d/`):
 - `queries.json`: every Valyu search in the order run, with its sub-question or named study, family, datasets,
   settings, result count, cost and time, and the results it returned (title, URL, and which source each became);
 - `sources.json`: the selected sources with their metadata (kind, dataset, DOI, PMID, PMCID or NCT number, date,

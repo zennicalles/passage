@@ -285,7 +285,7 @@ reach the writer by content ([more](docs/experiments.md#what-i-would-try-next)).
 
 ## Example output
 
-From the dexamethasone task in the set before, `76krjh3eujdwznyoc63d`, in `evals/examples/76krjh3eujdwznyoc63d/`:
+From the final dexamethasone task, `fdcm4vefexalgpchfaxv`, in `evals/examples/fdcm4vefexalgpchfaxv/`:
 `queries.json` (every Valyu search in order, with its settings, cost and results), `sources.json` (the selected
 sources, their metadata and which passages the report cites) and `report.md` (the report as served).
 
