@@ -45,6 +45,7 @@ trial account). Run 0 below used Gemini (`gemini-3.8-flash`), which is no longer
 | planner naming studies | `85191645b0ff` | E12 arm |
 | planner naming studies with paper titles | `a6ac7aa2d664` | E15 arm (not kept; option removed 12 Dec, with a test that the default search list did not change) |
 | named studies' paper titles, separate call | `6c7e8a0a7470` | E15c (measured as `TITLE_SYSTEM` in `runs/e15b/replay.ts`, same text and schema); product from 12 Dec |
+| question read as clinical or not, separate call | `d340dbc9a24d` | E23 (rule and prompt text fixed before any run, under "Planned") |
 | named patents by title | `f9d184f2586a` | E16 arm (not kept; code in 12c798b, removed after) |
 | query variants | `3c0d6de70a5b` | E19 arm (not kept; code in a379a92, removed after) |
 | loop (E10 arms B and C) | `be58e9c97471` | E10 arms |

@@ -3,7 +3,7 @@ import { NamedStudy, PipelineStop, ProviderFailure, Report, Source, type ModelRe
 import { describe, expect, it } from 'vitest';
 import { GAP_SYSTEM, PLANNER_SYSTEM, PLANNER_SYSTEM_STUDIES, TITLE_SYSTEM } from './prompts.ts';
 import { WRITER_SYSTEM } from './write-prompts.ts';
-import { CUT_OFF_PROBLEM, acceptNames, fixFamilies, isBlog, namedStudyTrail, readPlan, readStudies, readTitles, searchStatus, type Plan } from './pipeline.ts';
+import { CUT_OFF_PROBLEM, acceptNames, fixFamilies, isBlog, namedStudyTrail, readKind, readPlan, readStudies, readTitles, searchStatus, type Plan } from './pipeline.ts';
 import { markCited } from './render.ts';
 import { runPipelineInMemory, runRetrieval } from './retrieval.ts';
 import { fakeValyu } from './test-support/fake-valyu.ts';
@@ -438,6 +438,56 @@ describe('code makes sure every default family gets a search', () => {
 
   it('adds nothing the user did not allow', () => {
     expect(fixFamilies(plan(['papers']), ['papers']).searches).toHaveLength(1);
+  });
+});
+
+describe('a question read as outside medicine', () => {
+  const plan = (families: SourceFamily[]): Plan => ({
+    items: [{ id: 'q1', question: 'q', family: 'papers' }],
+    searches: families.map((family, i) => ({ subQuestionId: 'q1', family, query: `query ${i}` })),
+    entities: [],
+    fallback: false,
+  });
+
+  it('code forces preprints in place of the trial registry; clinical keeps today\'s families', () => {
+    const all: SourceFamily[] = ['papers', 'preprints', 'trials', 'web'];
+    expect(fixFamilies(plan(['papers']), all, 'non_clinical').searches.map((s) => s.family)).toEqual(['papers', 'preprints', 'web']);
+    expect(fixFamilies(plan(['papers']), all, 'clinical').searches.map((s) => s.family)).toEqual(['papers', 'trials', 'web']);
+    expect(fixFamilies(plan(['papers']), all)).toEqual(fixFamilies(plan(['papers']), all, 'clinical'));
+  });
+
+  it('a named study whose query lacks its name is searched by its bare name, never "<name> trial"', () => {
+    const text = JSON.stringify({ subQuestions: [], expectedStudies: [{ name: 'LK-99 single crystal', query: 'copper lead apatite crystal' }] });
+    expect(readStudies(text, 'non_clinical')).toEqual([{ name: 'LK-99 single crystal', query: 'LK-99 single crystal' }]);
+    expect(readStudies(text)).toEqual([{ name: 'LK-99 single crystal', query: 'LK-99 single crystal trial' }]);
+  });
+
+  it('a follow-up name with no usable query is searched by its bare name', () => {
+    const sources = [
+      Source.parse({
+        id: 'S1',
+        url: 'https://arxiv.org/abs/2308.00001',
+        title: 'A replication',
+        links: [],
+        source: 'valyu/valyu-arxiv',
+        family: 'preprints',
+        valyuId: 'a',
+        metadata: {},
+        card: { kind: 'preprint' },
+        passages: [{ id: 'P1', sourceId: 'S1', order: 0, text: 'Unlike the Cu2S transition study, we see no drop.' }],
+        foundBy: [],
+      }),
+    ];
+    const text = JSON.stringify({ studies: [{ name: 'Cu2S transition study', passageIds: ['P1'], query: 'resistivity drop' }] });
+    expect(acceptNames(text, sources, 'non_clinical').accepted[0]!.query).toBe('Cu2S transition study');
+    expect(acceptNames(text, sources).accepted[0]!.query).toBe('Cu2S transition study trial results');
+  });
+
+  it('reads only the two kinds; anything else is no answer (and the task then reads clinical)', () => {
+    expect(readKind('{"kind":"non_clinical"}')).toBe('non_clinical');
+    expect(readKind('```json\n{"kind":"clinical"}\n```')).toBe('clinical');
+    expect(readKind('{"kind":"physics"}')).toBeUndefined();
+    expect(readKind('not json')).toBeUndefined();
   });
 });
 
