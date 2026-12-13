@@ -1,6 +1,7 @@
 import type { AsOf, DateRange, NamedStudy, PipelineResult, Report, SearchRecord, Source, SourceFamily, WrittenSentence } from '@research-service/shared';
 import { checkSentences, citedIds, reliableDate, sourceYears, stripCitations, trialFlags, type CheckResult } from './check.ts';
 import { FAMILY_SEARCH } from './families.ts';
+import { titleNames } from './select.ts';
 import { TABLE_COLUMNS, type TableColumn } from './write-prompts.ts';
 
 export interface TableCell {
@@ -315,6 +316,33 @@ export const GAPS_HEADING = 'Gaps in the evidence';
 
 const MONTH_MS = 30.44 * 24 * 3600 * 1000;
 
+/** The subheading for completed trials whose registry record has no results posted. */
+export const REGISTRY_NO_RESULTS_HEADING = 'Registry records with no results posted';
+
+/** Said once under that subheading: an empty registry results tab does not mean the trial is unpublished. */
+export const REGISTRY_NO_RESULTS_NOTE =
+  'These trials are marked complete on ClinicalTrials.gov with no results posted there. Their results may already be ' +
+  'published in a journal paper the searches did not return, or in one held here that does not name the trial.';
+
+/**
+ * The first passage of another held source that names a registry record's trial: its NCT id anywhere (title,
+ * citation or passage text), its acronym in a title as a whole word, or its acronym in passage text written exactly as
+ * the registry writes it (case-sensitive, whole word), since acronyms such as RECOVERY are also ordinary words. Naming a
+ * trial is not publishing its results: only a paper linked by its own fields says that.
+ */
+function namingPassage(record: Source, held: readonly Source[], acronym?: string): { id: string; url: string } | undefined {
+  if (record.card.kind !== 'trial') return undefined;
+  const nct = record.card.nctId;
+  const exact = acronym ? new RegExp(`(?<![A-Za-z0-9])${acronym.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z0-9])`) : undefined;
+  for (const s of held) {
+    if (s === record || !s.passages.length) continue;
+    const inPassage = s.passages.find((p) => p.text.includes(nct) || Boolean(exact?.test(p.text)));
+    if (inPassage) return { id: inPassage.id, url: s.url };
+    if (s.title.includes(nct) || (s.citation ?? '').includes(nct) || Boolean(acronym && titleNames(s.title, acronym))) return { id: s.passages[0]!.id, url: s.url };
+  }
+  return undefined;
+}
+
 /**
  * Completed interventional trials held with no results posted, biggest first, each with the months between its
  * completion date and the search; `others` counts every other held registry record with no results (not completed,
@@ -346,18 +374,21 @@ function noResultsLines(held: Source[], searchedAt?: string, cited: ReadonlySet<
       c.enrollmentCount !== undefined ? `${c.enrollmentCount.toLocaleString('en-GB')} ${c.enrollmentType === 'estimated' ? 'planned' : 'enrolled'}` : undefined,
       `completed ${monthYear(done!)}`,
     ].filter(Boolean);
-    // A paper that states this trial's registration number is held: its results are published, just not posted to the
-    // registry. Said by code, so the gaps section never contradicts a report that cites that paper.
+    // A paper that states this trial's registration number is held. It may be the results paper or only the protocol,
+    // so the line says a paper is held, never that results are published. Said by code, so the gaps section never
+    // contradicts a report that cites that paper.
     const papers = held.filter((x) => x.tier === 'trial_linked_paper' && x.trialNctId === c.nctId);
     const citedIds = papers.flatMap((x) => x.passages.filter((q) => cited.has(q.id)).map((q) => q.id));
     const link = `[${p.id}](${markdownUrl(s.url)})`;
     if (papers.length) {
-      const said = citedIds.length ? `results published (cited as ${citedIds.join(', ')}), not posted to the registry` : 'a linked paper is held but not cited; no results posted to the registry';
+      const said = citedIds.length ? `a paper stating its registration number is cited (${citedIds.join(', ')}); no results posted to the registry` : 'a paper stating its registration number is held but not cited; no results posted to the registry';
       publishedRows.push({ n: c.enrollmentCount ?? 0, line: `- ${linkText(name)} (${c.nctId}): ${[...facts, said].join(', ')} ${link}.` });
       continue;
     }
-    facts.push(months >= 1 ? `no results posted ${months} ${months === 1 ? 'month' : 'months'} later` : 'no results posted yet');
-    rows.push({ n: c.enrollmentCount ?? 0, line: `- ${linkText(name)} (${c.nctId}): ${facts.join(', ')} ${link}.` });
+    facts.push(months >= 1 ? `no results posted on the registry ${months} ${months === 1 ? 'month' : 'months'} later` : 'no results posted on the registry yet');
+    const naming = namingPassage(s, held, acronym && !/^N\/A$/i.test(acronym) ? acronym : undefined);
+    const named = naming ? `; a held source names it: [${naming.id}](${markdownUrl(naming.url)})` : '';
+    rows.push({ n: c.enrollmentCount ?? 0, line: `- ${linkText(name)} (${c.nctId}): ${facts.join(', ')} ${link}${named}.` });
   }
   const order = (r: { n: number; line: string }[]) => r.sort((a, b) => b.n - a.n).map((x) => x.line);
   return { lines: order(rows), published: order(publishedRows), others };
@@ -510,9 +541,9 @@ export function renderMarkdown(input: RenderInput): string {
     blocks.push(`## ${GAPS_HEADING}`);
     if (noResults.lines.length) {
       const rest = noResults.others
-        ? `\n\n${noResults.others} other registered ${noResults.others === 1 ? 'study' : 'studies'} found ${noResults.others === 1 ? 'has' : 'have'} no results posted either: not yet completed, observational, or of unstated type.`
+        ? `\n\n${noResults.others} other registry ${noResults.others === 1 ? 'record' : 'records'} found ${noResults.others === 1 ? 'has' : 'have'} no results posted either: not yet completed, observational, or of unstated type.`
         : '';
-      blocks.push(`### Completed trials with no results posted\n\n${noResults.lines.join('\n')}${rest}`);
+      blocks.push(`### ${REGISTRY_NO_RESULTS_HEADING}\n\n${REGISTRY_NO_RESULTS_NOTE}\n\n${noResults.lines.join('\n')}${rest}`);
     }
     if (noResults.published.length) blocks.push(`### Completed trials with a paper but no results posted to the registry\n\n${noResults.published.join('\n')}`);
     if (missing) blocks.push(missing);
