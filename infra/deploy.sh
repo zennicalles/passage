@@ -3,7 +3,7 @@
 # Run from the repo root after infra/setup.sh:   infra/deploy.sh
 # API_ACCESS=public (default) lets anyone reach the api; every /tasks route still needs one of its bearer keys.
 # API_ACCESS=private keeps it behind Cloud Run IAM: only you can call it, with an identity token.
-# Optional: FOLLOW_UP_ARM=off|control|on.
+# Optional: FOLLOW_UP_ARM=on|off.
 # Min instances: a deploy keeps the api's current value. API_MIN_INSTANCES=1 keeps one api instance warm (no cold
 # start, about $0.32 a day); API_MIN_INSTANCES=0 lets it scale to zero again. The worker always scales to zero.
 #
@@ -62,6 +62,21 @@ gcloud run deploy worker --image="$IMAGE" --region="$REGION" \
   --set-env-vars="GOOGLE_CLOUD_PROJECT=$PROJECT,MODEL_ID=$MODEL_ID,LEASE_MS=120000,FOLLOW_UP_ARM=${FOLLOW_UP_ARM:-on},GIT_COMMIT=$COMMIT"
 retry gcloud run services add-iam-policy-binding worker --region="$REGION" \
   --member="serviceAccount:$INVOKER_SA" --role=roles/run.invoker --format=none
+
+# ---------- 2b. Stale-task sweep: every 5 minutes, Cloud Scheduler calls the worker's POST /sweep ----------
+# It fails tasks whose deadline has passed and returns their reserved budget, so nothing waits for a reader to
+# look. Its own account may only invoke the worker. Price: no charge per run; 3 jobs per billing account are free.
+say "Stale-task sweep"
+retry gcloud run services add-iam-policy-binding worker --region="$REGION" \
+  --member="serviceAccount:$SWEEPER_SA" --role=roles/run.invoker --format=none
+SWEEP_JOB=(--location="$REGION" --schedule="*/5 * * * *" --time-zone=Etc/UTC --uri="$WORKER_URL/sweep"
+  --http-method=POST --oidc-service-account-email="$SWEEPER_SA" --oidc-token-audience="$WORKER_URL"
+  --attempt-deadline=120s --max-retry-attempts=0)
+if gcloud scheduler jobs describe stale-sweep --location="$REGION" >/dev/null 2>&1; then
+  gcloud scheduler jobs update http stale-sweep "${SWEEP_JOB[@]}" --format=none
+else
+  gcloud scheduler jobs create http stale-sweep "${SWEEP_JOB[@]}" --format=none
+fi
 
 # ---------- 3. Api: public by default; every /tasks route checks its own bearer key ----------
 export API_ACCESS="${API_ACCESS:-public}"
