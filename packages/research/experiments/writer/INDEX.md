@@ -602,6 +602,11 @@ by code, so the README uses these.
   now gone. W8 covers the input limit for found named studies only.
 - **A single run's flag count decides nothing.** In W8, the same arm (B2, same prompt, same evidence) flagged 1 number
   in one run and 13 in the next, on the same six questions. Compare flag counts over repeated runs only.
+- **Designs are not weighed against each other in the answer.** The writer is not told to rank randomised above
+  observational evidence. In the published dexamethasone example the answer set a 2022 meta-analysis that pools cohort
+  studies beside RECOVERY without weighing them. Four replays of that task's evidence at the shipped prompt did not
+  repeat it (W11), but nothing in the prompt or code prevents it. A rule to prevent it was tested and failed its
+  pre-set clauses (W11), so it is not shipped.
 - **Display limits.** A title is shown as the provider gives it, so one cut short by the provider stays cut. A named
   study's name reaches the writer clipped at 80 characters; one that long is shown to its last whole word, with an
   ellipsis.
@@ -868,3 +873,30 @@ stated limit, naming the example; no second wording.**
 
 If B ships: evals runs one held-out check after the fix, labelled as such, and the examples get their one final
 regeneration, each a single unselected run.
+
+**W11 results (one attempt, from a clean worktree at 00158d0, the commit after this rule was recorded; runs/w11;
+$0.32; scored by w11-score.ts).** The rule is **not shipped**: clauses 1, 3 and 4 fail. The weighting stays a stated
+limit (above, "Designs are not weighed against each other in the answer").
+
+| clause | A (shipped) | B (rule) | holds? |
+|---|---|---|---|
+| 1. published task, count over 4 replays (in-sample) | 0 | 0 | no: B is not lower |
+| 2. tuning, count over 6 questions | 0 | 0 | yes |
+| 3. Q4 / Q9 headline and answer, characters | 494 / 691 | 595 / 685 | no: Q4 +20.4% (Q9 -0.9%) |
+| 4a. re-asks, tuning | 1 of 6 | 2 of 6 | no: up |
+| 4b. first answers cut off, tuning | 0 | 0 | yes |
+| 4c. number flags in neither foundIn nor name, tuning | 1 | 4 | no: +3 |
+| 5. readers | not run | not run | moot |
+
+- Clause 1 is the one that decides. At the shipped prompt, none of the four replays of the published task's evidence
+  put the meta-analysis (P24, P25) in the headline or answer: every one cites only RECOVERY's linked papers (P105 to
+  P107) and, in three, a second trial's linked paper (P9, P10). So the fault the reader found did not recur on this
+  evidence, and the rule had nothing to remove. The published report came from one earlier run; why it differed is not
+  measured here.
+- Clauses 3 and 4 fail by small margins on single runs (Q4 by 0.4 points; the flag counts are within what W8 showed
+  one run can vary by). They are reported as fixed beforehand; the result does not hang on them, since clause 1 fails.
+- Clause 5 (readers) was not scored: clauses 1, 3 and 4 had already decided, so no reader result could ship the rule.
+  Since 3 and 4 are single-run margins inside the noise W8 showed, the outcome rests on clause 1.
+- The design count was 0 in every report of both arms. The tuning questions with randomised evidence (Q1, Q2, Q5, Q7)
+  cited no observational source in the headline or answer in either arm, as the free check before the rule suggested.
+
